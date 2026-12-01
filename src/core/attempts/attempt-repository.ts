@@ -1,0 +1,149 @@
+import { attemptSchema } from '../../domain/schema';
+import type { Attempt, JsonValue } from '../../domain/types';
+import { ATTEMPT_STORAGE_VERSION, attemptStorageKey, type AttemptStore } from './storage';
+
+/**
+ * Per-course attempt persistence over an `AttemptStore`.
+ *
+ * The stored record is the service's own format and is validated strictly on
+ * the way in and on the way out: one versioned record per course, a single
+ * in-progress `current` attempt, and a `submitted` history whose entries are
+ * submitted attempts carrying an exam result. Any violation - unreadable
+ * JSON, a future version, a course ID that does not match the key, a record
+ * that fails the domain attempt schema, a submitted attempt without a
+ * usable result, or duplicated attempt IDs - discards that course's whole
+ * record and reports a recoverable warning, never touching other courses.
+ */
+
+export interface StoredCourseAttempts {
+  current: Attempt | null;
+  submitted: Attempt[];
+}
+
+export interface LoadedCourseAttempts extends StoredCourseAttempts {
+  /** Set when the stored record was malformed and had to be discarded. */
+  warning?: string;
+}
+
+export interface AttemptRepository {
+  load(courseId: string): LoadedCourseAttempts;
+  save(courseId: string, state: StoredCourseAttempts): void;
+}
+
+class StoredRecordError extends Error {}
+
+/** Minimal shape check for the exam result a submitted attempt must carry. */
+function isExamResultLike(value: JsonValue | undefined): boolean {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const record = value as Record<string, unknown>;
+  return (
+    typeof record.points === 'number' &&
+    Number.isFinite(record.points) &&
+    typeof record.maxPoints === 'number' &&
+    Number.isFinite(record.maxPoints) &&
+    Array.isArray(record.questionResults)
+  );
+}
+
+function parseAttempt(value: unknown, courseId: string): Attempt {
+  const parsed = attemptSchema.safeParse(value);
+  if (!parsed.success) {
+    throw new StoredRecordError(parsed.error.issues[0]?.message ?? 'schema mismatch');
+  }
+  const attempt = parsed.data as Attempt;
+  if (attempt.courseId !== courseId) {
+    throw new StoredRecordError(`attempt course ID ${attempt.courseId} does not match ${courseId}`);
+  }
+  return attempt;
+}
+
+/** Semantic checks on already-parsed attempts. Throws StoredRecordError on violation. */
+function validateState(state: StoredCourseAttempts, courseId: string): void {
+  if (state.current !== null) {
+    if (state.current.status !== 'in-progress') {
+      throw new StoredRecordError('current attempt is not in progress');
+    }
+    if (!state.current.examSnapshot) {
+      throw new StoredRecordError('current attempt has no exam snapshot');
+    }
+  }
+  const seenIds = new Set<string>();
+  state.submitted.forEach((attempt) => {
+    if (seenIds.has(attempt.id)) throw new StoredRecordError(`duplicate attempt ID ${attempt.id}`);
+    seenIds.add(attempt.id);
+    if (attempt.status !== 'submitted') {
+      throw new StoredRecordError(`attempt ${attempt.id} is not submitted`);
+    }
+    if (!isExamResultLike(attempt.result)) {
+      throw new StoredRecordError(`attempt ${attempt.id} has no exam result`);
+    }
+    if (state.current && attempt.id === state.current.id) {
+      throw new StoredRecordError(`attempt ${attempt.id} is both current and submitted`);
+    }
+  });
+  if (courseId.trim().length === 0) throw new StoredRecordError('empty course ID');
+}
+
+function parseStoredRecord(raw: string, courseId: string): StoredCourseAttempts {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new StoredRecordError('malformed JSON');
+  }
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new StoredRecordError('not a record');
+  }
+  const record = parsed as Record<string, unknown>;
+  if (record.version !== ATTEMPT_STORAGE_VERSION)
+    throw new StoredRecordError('unsupported version');
+  if (record.courseId !== courseId) throw new StoredRecordError('course ID mismatch');
+  const currentCandidate = record.current ?? null;
+  const submittedCandidate = record.submitted;
+  if (submittedCandidate === undefined || !Array.isArray(submittedCandidate)) {
+    throw new StoredRecordError('missing submitted history');
+  }
+  const state: StoredCourseAttempts = {
+    current: currentCandidate === null ? null : parseAttempt(currentCandidate, courseId),
+    submitted: submittedCandidate.map((value) => parseAttempt(value, courseId)),
+  };
+  validateState(state, courseId);
+  return state;
+}
+
+/** Creates a repository over a store. */
+export function createAttemptRepository(store: AttemptStore): AttemptRepository {
+  return {
+    load(courseId: string): LoadedCourseAttempts {
+      const raw = store.read(courseId);
+      if (raw === null) return { current: null, submitted: [] };
+      try {
+        return parseStoredRecord(raw, courseId);
+      } catch (error) {
+        const reason = error instanceof StoredRecordError ? error.message : 'unreadable record';
+        return {
+          current: null,
+          submitted: [],
+          warning: `Stored attempts for course ${courseId} were discarded: ${reason}.`,
+        };
+      }
+    },
+    save(courseId: string, state: StoredCourseAttempts): void {
+      // Parse before writing so only schema-valid attempts ever reach storage.
+      const parsed: StoredCourseAttempts = {
+        current: state.current === null ? null : parseAttempt(state.current, courseId),
+        submitted: state.submitted.map((attempt) => parseAttempt(attempt, courseId)),
+      };
+      validateState(parsed, courseId);
+      const record = {
+        version: ATTEMPT_STORAGE_VERSION,
+        courseId,
+        current: parsed.current,
+        submitted: parsed.submitted,
+      };
+      store.write(courseId, JSON.stringify(record));
+    },
+  };
+}
+
+export { attemptStorageKey };

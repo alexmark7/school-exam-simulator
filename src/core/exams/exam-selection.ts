@@ -1,0 +1,77 @@
+import type { Exam, Question, QuestionBank } from '../../domain/types';
+
+/**
+ * Resolving the questions an exam references.
+ *
+ * An `Exam` stores stable question IDs only, so every consumer that needs the
+ * question content - grading, topic practice, review - resolves the IDs
+ * against the course's question banks. Resolution is strict: unknown or
+ * duplicated IDs are data errors the course validator already rejects, so
+ * they throw instead of being silently skipped.
+ */
+
+/** Where `questionsById` finds questions: an array, an ID-keyed record, or question banks. */
+export type QuestionSourceLike =
+  readonly Question[] | Readonly<Record<string, Question>> | readonly QuestionBank[];
+
+/** All unique question IDs an exam references, in page order. */
+export function examQuestionIds(exam: Exam): string[] {
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  exam.pages.forEach((page) => {
+    page.questionIds.forEach((questionId) => {
+      if (seen.has(questionId)) {
+        throw new Error(`Exam ${exam.id} references question ${questionId} more than once.`);
+      }
+      seen.add(questionId);
+      ids.push(questionId);
+    });
+  });
+  return ids;
+}
+
+/** Indexes questions by ID. Throws on duplicated IDs across the source. */
+export function questionsById(source: QuestionSourceLike): Map<string, Question> {
+  const map = new Map<string, Question>();
+  const add = (id: string, question: Question) => {
+    if (map.has(id)) {
+      throw new Error(
+        `Question ${id} appears in more than one bank; IDs must be unique per course.`,
+      );
+    }
+    map.set(id, question);
+  };
+  if (Array.isArray(source)) {
+    const looksLikeBank = (source as readonly unknown[]).some(
+      (value) =>
+        typeof value === 'object' &&
+        value !== null &&
+        'questions' in (value as Record<string, unknown>),
+    );
+    if (looksLikeBank) {
+      (source as readonly QuestionBank[]).forEach((bank) => {
+        bank.questions.forEach((question) => add(question.id, question));
+      });
+    } else {
+      (source as readonly Question[]).forEach((question) => add(question.id, question));
+    }
+    return map;
+  }
+  Object.entries(source as Readonly<Record<string, Question>>).forEach(([id, question]) => {
+    add(id, question);
+  });
+  return map;
+}
+
+/** The exam's questions in page order. Throws listing every unresolvable ID. */
+export function resolveExamQuestions(exam: Exam, source: QuestionSourceLike): Question[] {
+  const byId = questionsById(source);
+  const ids = examQuestionIds(exam);
+  const missing = ids.filter((id) => !byId.has(id));
+  if (missing.length > 0) {
+    throw new Error(
+      `Exam ${exam.id} references unknown questions: ${missing.join(', ')}. Provide the course's question banks.`,
+    );
+  }
+  return ids.map((id) => byId.get(id) as Question);
+}
