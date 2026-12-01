@@ -3,3 +3,4 @@ docs/superpowers/
 node_modules/
 dist/
 reference/web1/source/
+test-results/

@@ -9,6 +9,8 @@ if (!rootElement) {
   throw new Error('The application root element is missing.');
 }
 
+document.title = 'School Exam Simulator';
+
 createRoot(rootElement).render(
   <StrictMode>
     <App />
