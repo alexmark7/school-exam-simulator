@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCourse, getExam, registerCourse } from '../../src/domain/course-registry';
+import { getCourse, getExam, listCourses, registerCourse } from '../../src/domain/course-registry';
 import { getGrader, getRenderer, registerGrader, registerRenderer } from '../../src/domain/registry';
 import { loadDemoCourses } from '../../src/data/loaders';
 
@@ -26,6 +26,14 @@ describe('domain registries', () => {
     expect(javaExam?.pages[0].questionIds).toHaveLength(2);
     expect(text?.topics.map((topic) => topic.id)).toEqual(['synthetic-text.claims']);
     expect(text?.id).not.toBe(java?.id);
+  });
+
+  it('lists registered courses without exposing the mutable registry map', () => {
+    const listed = listCourses();
+
+    expect(listed.map((course) => course.id)).toEqual(['synthetic-java', 'synthetic-text', 'web1']);
+    expect(listed).not.toBe(listCourses());
+    expect(listed[0]).toBe(getCourse('synthetic-java'));
   });
 
   it('registers renderers and graders by question type without course IDs', () => {

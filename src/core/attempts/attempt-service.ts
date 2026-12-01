@@ -21,7 +21,7 @@ import { createBrowserAttemptStore, type AttemptStore } from './storage';
  * the same snapshot, empty answers, no flags, and zero elapsed time. Old
  * submissions are always retained. All storage is per-course and versioned;
  * malformed stored state is discarded with a recoverable warning surfaced
- * through `restoreAttempt` and `listAttemptSummaries`.
+ * through `restoreAttempt`; callers should restore before listing history.
  *
  * The service never imports React and never branches on a specific course ID;
  * it resolves questions through the course registration the caller provides.
@@ -63,6 +63,8 @@ export interface AttemptService {
   retryAttempt(attempt: Attempt): Attempt;
   /** Lists the course's submitted attempts, newest first. */
   listAttemptSummaries(courseId: string): AttemptSummary[];
+  /** Reads one submitted attempt for a course, preserving its stored result. */
+  getSubmittedAttempt(courseId: string, attemptId: string): SubmittedAttempt | undefined;
 }
 
 export interface AttemptServiceOptions {
@@ -267,6 +269,16 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
         };
       });
       return summaries.sort((a, b) => (b.submittedAt ?? -Infinity) - (a.submittedAt ?? -Infinity));
+    },
+
+    getSubmittedAttempt(courseId: string, attemptId: string): SubmittedAttempt | undefined {
+      const submitted = loadState(courseId).submitted.find((candidate) => candidate.id === attemptId);
+      if (!submitted || submitted.status !== 'submitted') return undefined;
+      const submittedAt = readSubmittedAt(submitted);
+      return {
+        ...submitted,
+        ...(submittedAt === undefined ? {} : { submittedAt }),
+      };
     },
   };
 }

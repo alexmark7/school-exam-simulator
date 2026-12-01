@@ -38,6 +38,10 @@ export function getCourse(courseId: string): CourseRegistration | undefined {
   return courses.get(courseId);
 }
 
+export function listCourses(): CourseRegistration[] {
+  return [...courses.values()];
+}
+
 export function getExam(courseId: string, examId: string): Exam | undefined {
   return courses.get(courseId)?.exams.find((exam) => exam.id === examId);
 }

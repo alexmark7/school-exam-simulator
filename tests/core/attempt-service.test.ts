@@ -254,6 +254,22 @@ describe('attempt service: submitAttempt', () => {
     expect(summaries[0].submittedAt).toBeTypeOf('number');
   });
 
+  it('opens a submitted attempt by course and attempt ID after a restart', () => {
+    const { service, store } = createHarness();
+    const submitted = service.submitAttempt({
+      ...service.createAttempt(javaExam()),
+      answers: javaAnswers(),
+    });
+    const restarted = createAttemptService({
+      getRegistration: (courseId) => getCourse(courseId),
+      store,
+    });
+
+    expect(restarted.getSubmittedAttempt(JAVA_COURSE, submitted.id)).toEqual(submitted);
+    expect(restarted.getSubmittedAttempt(JAVA_COURSE, 'missing-attempt')).toBeUndefined();
+    expect(restarted.getSubmittedAttempt(TEXT_COURSE, submitted.id)).toBeUndefined();
+  });
+
   it('submits exactly once', () => {
     const { service } = createHarness();
     const attempt = service.createAttempt(javaExam());
