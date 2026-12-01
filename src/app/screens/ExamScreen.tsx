@@ -1,0 +1,295 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ExamHeader } from '../components/ExamHeader';
+import { PageNavigator } from '../components/PageNavigator';
+import { QuestionStatus } from '../components/QuestionStatus';
+import { SubmissionDialog, type SubmissionEntry } from '../components/SubmissionDialog';
+import { AppLink } from '../components/AppLink';
+import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
+import { MaterialView } from '../../components/questions/CodeBlock';
+import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import type { AnswerValue, CourseRegistration, Question } from '../../domain/types';
+import type { AppStore, AppState, CourseSession, ExamUiState } from '../state/app-store';
+import { answerProgress, emptyAnswerFor, type AnswerProgress } from '../state/answer-status';
+import { ExamOverview, type OverviewPage } from './ExamOverview';
+
+const freshExamUi = (): ExamUiState => ({
+  pageIndex: 0,
+  overviewOpen: false,
+  submissionOpen: false,
+});
+
+interface PageQuestionView {
+  question: Question;
+  localNumber: number;
+  progress: AnswerProgress;
+  flagged: boolean;
+  answer: AnswerValue;
+}
+
+/** Builds one page's view models: page-local numbering and stored state. */
+function pageQuestions(
+  questionIds: readonly string[],
+  byId: Map<string, Question>,
+  answers: Record<string, AnswerValue>,
+  flags: readonly string[],
+): PageQuestionView[] {
+  return questionIds.map((questionId, index) => {
+    const question = byId.get(questionId);
+    if (!question) throw new Error(`Question ${questionId} is missing from the course banks.`);
+    const answer = answers[questionId] ?? emptyAnswerFor(question);
+    return {
+      question,
+      localNumber: index + 1,
+      progress: answerProgress(question, answer),
+      flagged: flags.includes(questionId),
+      answer,
+    };
+  });
+}
+
+/**
+ * The running exam screen.
+ *
+ * Everything the learner sees comes from the attempt's immutable exam
+ * snapshot: page materials, page-local numbering, and the questions rendered
+ * through the shared registry in strict exam mode, so no feedback or answer
+ * key can appear before submission. Every answer, flag, and page change is
+ * saved immediately; elapsed time ticks while the screen is open.
+ */
+export function ExamScreen({
+  store,
+  state,
+  course,
+  session,
+}: {
+  store: AppStore;
+  state: AppState;
+  course: CourseRegistration;
+  session: CourseSession;
+}) {
+  const courseId = course.id;
+  const attempt = session.attempt;
+  const snapshot = attempt?.examSnapshot;
+  const attemptId = attempt?.id;
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const questions = useMemo(() => {
+    if (!snapshot) return null;
+    try {
+      return resolveExamQuestions(snapshot, course.questionBanks);
+    } catch {
+      return null;
+    }
+  }, [snapshot, course.questionBanks]);
+
+  useEffect(() => {
+    if (attemptId === undefined) return;
+    const timer = window.setInterval(() => store.addElapsed(courseId, 1), 1000);
+    return () => window.clearInterval(timer);
+  }, [store, courseId, attemptId]);
+
+  if (!attempt || !snapshot) {
+    return (
+      <>
+        <header className="screen-header">
+          <p className="eyebrow">{course.title}</p>
+          <h2>No exam in progress</h2>
+          <p className="muted">This course has no exam in progress right now.</p>
+          <AppLink
+            to={{ name: 'course', courseId }}
+            store={store}
+            ariaLabel="Choose an exam on the course dashboard"
+            className="app-link is-button-link"
+          >
+            Choose an exam
+          </AppLink>
+        </header>
+      </>
+    );
+  }
+
+  if (!questions) {
+    return (
+      <>
+        <header className="screen-header">
+          <p className="eyebrow">{course.title}</p>
+          <h2>{snapshot.title}</h2>
+          <div role="alert" className="notice notice-error">
+            <p>
+              This exam snapshot references questions that are missing from the course data, so it
+              cannot be shown.
+            </p>
+          </div>
+          <AppLink to={{ name: 'course', courseId }} store={store}>
+            Course dashboard
+          </AppLink>
+        </header>
+      </>
+    );
+  }
+
+  const examUi = state.examUi[courseId] ?? freshExamUi();
+  const pageCount = snapshot.pages.length;
+  const pageIndex = Math.min(Math.max(0, examUi.pageIndex), pageCount - 1);
+  const page = snapshot.pages[pageIndex];
+
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const answers = attempt.answers;
+  const flags = attempt.flaggedQuestionIds ?? [];
+  const pageQuestionViews = pageQuestions(page.questionIds, byId, answers, flags);
+
+  const allQuestionViews = snapshot.pages.map((entry, entryIndex) =>
+    pageQuestions(entry.questionIds, byId, answers, flags).map((view) => ({
+      ...view,
+      pageIndex: entryIndex,
+    })),
+  );
+
+  const overviewPages: OverviewPage[] = snapshot.pages.map((entry, entryIndex) => ({
+    pageIndex: entryIndex,
+    title: entry.title,
+    questions: allQuestionViews[entryIndex].map((view) => ({
+      localNumber: view.localNumber,
+      progress: view.progress,
+      flagged: view.flagged,
+    })),
+  }));
+
+  const entryOf = (view: { pageIndex: number; localNumber: number }): SubmissionEntry => ({
+    pageIndex: view.pageIndex,
+    localNumber: view.localNumber,
+  });
+  const unansweredEntries = allQuestionViews
+    .flat()
+    .filter((view) => view.progress === 'unanswered')
+    .map(entryOf);
+  const partialEntries = allQuestionViews
+    .flat()
+    .filter((view) => view.progress === 'partial')
+    .map(entryOf);
+  const flaggedEntries = allQuestionViews
+    .flat()
+    .filter((view) => view.flagged)
+    .map(entryOf);
+
+  const blueprint = course.blueprints.find((entry) => entry.id === snapshot.blueprintId);
+  const plannedSeconds = blueprint ? blueprint.durationMinutes * 60 : null;
+  const remainingSeconds =
+    plannedSeconds === null ? null : Math.max(0, plannedSeconds - (attempt.elapsedSeconds ?? 0));
+
+  const confirmSubmission = (): void => {
+    const result = store.submitCurrent(courseId);
+    if (result.status === 'submitted') return;
+    setSubmitError(result.message);
+    store.setSubmissionOpen(courseId, false);
+  };
+
+  return (
+    <div className="exam-screen">
+      <ExamHeader
+        store={store}
+        courseId={courseId}
+        courseTitle={course.title}
+        examTitle={snapshot.title}
+        pageIndex={pageIndex}
+        pageCount={pageCount}
+        elapsedSeconds={attempt.elapsedSeconds ?? 0}
+        remainingSeconds={remainingSeconds}
+        overviewOpen={examUi.overviewOpen}
+        onToggleOverview={() => store.setOverviewOpen(courseId, !examUi.overviewOpen)}
+        onSubmit={() => {
+          setSubmitError(null);
+          store.setSubmissionOpen(courseId, true);
+        }}
+      />
+
+      {session.error ? (
+        <div role="alert" className="notice notice-error">
+          <p>{session.error}</p>
+          <button
+            type="button"
+            className="app-button is-quiet"
+            onClick={() => store.clearError(courseId)}
+          >
+            Clear this notice
+          </button>
+        </div>
+      ) : null}
+      {submitError ? (
+        <div role="alert" className="notice notice-error">
+          <p>{submitError}</p>
+        </div>
+      ) : null}
+
+      <section className="exam-page" aria-label={`Page ${pageIndex + 1}: ${page.title}`}>
+        {page.materials && page.materials.length > 0 ? (
+          <section className="page-materials" role="region" aria-label="Shared page materials">
+            {page.materials.map((material) => (
+              <MaterialView
+                key={material.id}
+                material={material}
+                idPrefix={`page-${pageIndex + 1}-${material.id}`}
+              />
+            ))}
+          </section>
+        ) : null}
+        {page.title ? <p className="page-title">{page.title}</p> : null}
+        {pageQuestionViews.map((view) => (
+          <section className="exam-question" key={view.question.id} aria-label={`Question ${view.localNumber}`}>
+            <div className="exam-question-meta">
+              <p className="question-number">Question {view.localNumber}</p>
+              <QuestionStatus progress={view.progress} flagged={view.flagged} />
+              <button
+                type="button"
+                className="flag-button"
+                aria-pressed={view.flagged}
+                aria-label={
+                  view.flagged
+                    ? `Remove flag from question ${view.localNumber}`
+                    : `Flag question ${view.localNumber} for review`
+                }
+                onClick={() => store.toggleFlag(courseId, view.question.id)}
+              >
+                {view.flagged ? 'Unflag' : 'Flag'}
+              </button>
+            </div>
+            <QuestionRenderer
+              question={view.question}
+              answer={view.answer}
+              mode="exam"
+              onChange={(next) => store.setAnswer(courseId, view.question.id, next)}
+              idPrefix={`q-${view.question.id}`}
+            />
+          </section>
+        ))}
+      </section>
+
+      <PageNavigator
+        pageIndex={pageIndex}
+        pageCount={pageCount}
+        onPrevious={() => store.goToPage(courseId, pageIndex - 1)}
+        onNext={() => store.goToPage(courseId, pageIndex + 1)}
+      />
+
+      {examUi.overviewOpen ? (
+        <ExamOverview
+          pages={overviewPages}
+          onJumpTo={(targetPage) => {
+            store.setOverviewOpen(courseId, false);
+            store.goToPage(courseId, targetPage);
+          }}
+          onClose={() => store.setOverviewOpen(courseId, false)}
+        />
+      ) : null}
+      {examUi.submissionOpen ? (
+        <SubmissionDialog
+          unanswered={unansweredEntries}
+          partial={partialEntries}
+          flagged={flaggedEntries}
+          onConfirm={confirmSubmission}
+          onCancel={() => store.setSubmissionOpen(courseId, false)}
+        />
+      ) : null}
+    </div>
+  );
+}
