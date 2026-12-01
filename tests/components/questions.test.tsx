@@ -86,6 +86,20 @@ describe('question renderer registry', () => {
   });
 });
 
+describe('strict exam-mode leakage with placed answers', () => {
+  it('does not add correctness attributes to an annotation target after placement', async () => {
+    const rendered = renderQuestion(annotationFixture);
+    const annotation = screen.getByRole('button', { name: 'Function name' });
+    const target = screen.getByRole('button', { name: /Annotation target 1/ });
+
+    await rendered.user.click(annotation);
+    await rendered.user.click(target);
+
+    expect(rendered.container.querySelectorAll('[data-correct]')).toHaveLength(0);
+    expect(rendered.container.textContent).not.toMatch(/correct|expected|accepted/i);
+  });
+});
+
 describe('single-select rendering', () => {
   it('shows the prompt, answer letters, and a radio group with stable option IDs', () => {
     renderQuestion(singleQ);

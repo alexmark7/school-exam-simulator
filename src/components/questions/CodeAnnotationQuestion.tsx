@@ -188,7 +188,13 @@ export function CodeAnnotationQuestion({
                   key={index}
                   className="annotation-target"
                   data-target-id={segment.entry.target.id}
-                  data-correct={placedId === undefined ? undefined : reviewStateFor(segment.entry.target.id) === 'correct' ? 'true' : 'false'}
+                  data-correct={
+                    reviewStateFor(segment.entry.target.id) === undefined
+                      ? undefined
+                      : reviewStateFor(segment.entry.target.id) === 'correct'
+                        ? 'true'
+                        : 'false'
+                  }
                 >
                   <ZoneButton
                     zoneId={segment.entry.target.id}
