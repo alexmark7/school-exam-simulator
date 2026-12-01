@@ -1,17 +1,26 @@
 import { z } from 'zod';
 import { QUESTION_TYPES } from './question-types';
+import type { JsonValue } from './types';
 
 const nonEmptyId = z.string().trim().min(1);
-const jsonValueSchema: z.ZodTypeAny = z.lazy(() =>
-  z.union([
-    z.string(),
-    z.number().finite(),
-    z.boolean(),
-    z.null(),
-    z.array(jsonValueSchema),
-    z.record(z.string(), jsonValueSchema),
-  ]),
+const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(
+  () =>
+    z.union([
+      z.string(),
+      z.number().finite(),
+      z.boolean(),
+      z.null(),
+      z.array(jsonValueSchema),
+      z.record(z.string(), jsonValueSchema),
+    ]) as z.ZodType<JsonValue>,
 );
+
+const answerValueSchema = z.union([
+  z.null(),
+  z.string(),
+  z.array(z.string()),
+  z.record(z.string(), z.union([z.string(), z.array(z.string()), z.null(), z.undefined()])),
+]);
 
 const provenanceSchema = z
   .object({
@@ -60,22 +69,32 @@ const optionSchema = z.object({ id: nonEmptyId, label: z.string(), description: 
 const matrixRowSchema = z
   .object({ id: nonEmptyId, label: z.string(), graded: z.boolean().optional(), sourceNote: z.string().optional() })
   .passthrough();
-const tileSchema = z.object({ id: nonEmptyId, label: z.string() }).passthrough();
-const categorySchema = z.object({ id: nonEmptyId, label: z.string() }).passthrough();
-const slotSchema = z.object({ id: nonEmptyId, placeholder: z.string().optional(), acceptedAlternatives: z.array(z.string()).optional() }).passthrough();
-const annotationTargetSchema = z.object({
-  id: nonEmptyId,
-  label: z.string().optional(),
-  start: z.number().int().nonnegative().optional(),
-  end: z.number().int().nonnegative().optional(),
-}).passthrough();
-const layoutCellSchema = z.object({
-  id: nonEmptyId,
-  row: z.number().int().nonnegative(),
-  column: z.number().int().nonnegative(),
-  rowSpan: z.number().int().positive().optional(),
-  columnSpan: z.number().int().positive().optional(),
-}).passthrough();
+const tileSchema = z.object({ id: nonEmptyId, label: z.string() }).catchall(jsonValueSchema);
+const categorySchema = z.object({ id: nonEmptyId, label: z.string() }).catchall(jsonValueSchema);
+const slotSchema = z
+  .object({
+    id: nonEmptyId,
+    placeholder: z.string().optional(),
+    acceptedAlternatives: z.array(z.string()).optional(),
+  })
+  .catchall(jsonValueSchema);
+const annotationTargetSchema = z
+  .object({
+    id: nonEmptyId,
+    label: z.string().optional(),
+    start: z.number().int().nonnegative().optional(),
+    end: z.number().int().nonnegative().optional(),
+  })
+  .catchall(jsonValueSchema);
+const layoutCellSchema = z
+  .object({
+    id: nonEmptyId,
+    row: z.number().int().nonnegative(),
+    column: z.number().int().nonnegative(),
+    rowSpan: z.number().int().positive().optional(),
+    columnSpan: z.number().int().positive().optional(),
+  })
+  .catchall(jsonValueSchema);
 
 export const gradingRuleSchema = z
   .object({
@@ -98,7 +117,7 @@ export const gradingRuleSchema = z
     partialCredit: z.boolean().optional(),
     sourceNote: z.string().optional(),
   })
-  .passthrough();
+  .catchall(jsonValueSchema);
 
 const questionBaseSchema = z
   .object({
@@ -138,7 +157,7 @@ const questionSchemas = [
   }),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[5]),
-    code: z.string().optional(),
+    code: z.string(),
     slots: z.array(slotSchema).min(1),
   }),
   questionBaseSchema.extend({
@@ -190,7 +209,7 @@ export const blueprintSchema = z
     pageQuestionIds: z.array(z.array(nonEmptyId)).optional(),
     scoring: z
       .object({ defaultPoints: z.number().finite().nonnegative(), partialCredit: z.boolean().optional() })
-      .passthrough(),
+      .catchall(jsonValueSchema),
   })
   .passthrough();
 
@@ -226,7 +245,7 @@ export const attemptSchema = z
     examId: nonEmptyId,
     examVersion: z.number().int().positive().optional(),
     examSnapshot: examSchema.optional(),
-    answers: z.record(z.string(), jsonValueSchema),
+    answers: z.record(z.string(), answerValueSchema),
     elapsedSeconds: z.number().finite().nonnegative().optional(),
     flaggedQuestionIds: z.array(nonEmptyId).optional(),
     status: z.enum(['in-progress', 'submitted']),

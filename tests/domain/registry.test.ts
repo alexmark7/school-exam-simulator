@@ -17,6 +17,11 @@ describe('domain registries', () => {
     ]);
     expect(java?.defaultLanguage).toBe('java');
     expect(java?.examIds).toContain('synthetic-java.quick-check.exam');
+    expect(java?.blueprints).toHaveLength(1);
+    expect(java?.blueprints[0].questionIds).toHaveLength(2);
+    expect(java?.blueprints[0].durationMinutes).toBe(15);
+    expect(java?.blueprints[0].language).toBe('java');
+    expect(java?.blueprints[0].scoring).toEqual({ defaultPoints: 1, partialCredit: true });
     expect(javaExam?.pages).toHaveLength(1);
     expect(javaExam?.pages[0].questionIds).toHaveLength(2);
     expect(text?.topics.map((topic) => topic.id)).toEqual(['synthetic-text.claims']);
