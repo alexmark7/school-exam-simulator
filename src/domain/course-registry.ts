@@ -1,4 +1,5 @@
 import { demoCourses } from '../data/demo-courses';
+import { web1CourseBundle } from '../data/web1/course';
 import type { Course, CourseRegistration, Exam, ImportBundle } from './types';
 import { validateImport } from './validate-import';
 
@@ -48,3 +49,5 @@ export function clearCourses(): void {
 for (const bundle of demoCourses) {
   registerCourse(bundle);
 }
+
+registerCourse(web1CourseBundle);

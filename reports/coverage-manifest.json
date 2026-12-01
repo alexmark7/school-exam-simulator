@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-09",
+  "generatedAt": "2026-12-01",
   "approvalScope": {
-    "approvedTrackedContent": "The reconstructed WEB1 source package may be tracked in this private GitHub repository.",
+    "approvedTrackedContent": "The reconstructed WEB1 source package and the migrated WEB1 data layer may be tracked in this private GitHub repository.",
     "excludedLocalContent": [
       "Original screenshots",
       "Private course notes",
@@ -29,8 +29,14 @@
       "id": "web1-json",
       "path": "/home/alex/Downloads/School_Exam_Simulator_Agent_Package_v3/reference/web1/web1_exam_data.json",
       "kind": "legacy-data",
-      "status": "read-and-to-be-migrated",
-      "trackedCopy": "reference/web1/source/web1_exam_data.json"
+      "status": "migrated",
+      "trackedCopy": "reference/web1/source/web1_exam_data.json",
+      "migration": {
+        "canonicalBank": "web1-reconstructed-v1",
+        "archiveBank": "web1-reconstruction-archive-v1",
+        "fidelityChecks": "src/data/migrate-legacy-web1.ts via tests/data/web1-content.test.ts",
+        "decisions": "40 positional decisions recorded in WEB1_MIGRATION_DECISIONS"
+      }
     },
     {
       "id": "web1-prototype",
@@ -59,11 +65,68 @@
       "kind": "existing-course-work",
       "status": "delegated-analysis-complete",
       "trackedCopy": "reports/web1-note-analysis.md"
+    },
+    {
+      "id": "web1-canonical-data",
+      "path": "src/data/web1/reconstructed-exam.ts",
+      "kind": "migrated-course-data",
+      "status": "authored-and-reviewed",
+      "trackedCopy": "data/web1/web1-course-bundle.json"
+    },
+    {
+      "id": "web1-repair-records",
+      "path": "src/data/web1/repaired-exam.ts",
+      "kind": "migrated-course-data",
+      "status": "authored-and-reviewed",
+      "trackedCopy": "data/web1/web1-course-bundle.json"
+    },
+    {
+      "id": "web1-generated-mock",
+      "path": "src/data/generate-web1-mock.ts",
+      "kind": "seeded-generator",
+      "status": "implemented-and-reviewed",
+      "trackedCopy": "data/web1/web1-course-bundle.json",
+      "defaultSeed": "web1-generated-mock-v1"
+    },
+    {
+      "id": "web1-content-review",
+      "path": "reports/web1-content-review.md",
+      "kind": "educational-review",
+      "status": "complete",
+      "trackedCopy": "reports/web1-content-review.md"
     }
   ],
   "coverageSummary": {
     "reconstructedPages": 12,
     "reconstructedQuestions": 40,
+    "reconstructedBankQuestions": 40,
+    "archiveOriginalQuestions": 8,
+    "repairedQuestionIds": [
+      "web1.p01.q02",
+      "web1.p01.q05",
+      "web1.p03.q01",
+      "web1.p04.q01",
+      "web1.p04.q03",
+      "web1.p04.q05",
+      "web1.p05.q03",
+      "web1.p06.q03",
+      "web1.p09.q03",
+      "web1.p10.q01"
+    ],
+    "generatedMockPages": 12,
+    "generatedMockQuestions": 25,
+    "generatedMockDefaultSeed": "web1-generated-mock-v1",
+    "noteBackedAdditionalConcepts": [
+      "css-inheritance",
+      "flexbox",
+      "alt-text",
+      "keyboard-focus",
+      "closures",
+      "textcontent-vs-innerhtml",
+      "removeeventlistener",
+      "response-ok",
+      "async-await"
+    ],
     "web1NotesAnalyzedByDelegates": true,
     "screenshotsAvailable": false,
     "officialExamDurationVerified": false,

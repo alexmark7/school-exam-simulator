@@ -347,4 +347,57 @@ describe('validateImport', () => {
     expect(report.valid).toBe(true);
     expect(report.errors).toHaveLength(0);
   });
+
+  it('rejects duplicate token bank IDs within a code-completion question', () => {
+    const bundle = cloneJava();
+    const question = bundle.questionBanks[0].questions[0] as unknown as Record<string, unknown>;
+    question.type = 'code-completion';
+    question.code = '<p>{{slot-1}}</p>';
+    question.slots = [{ id: 'slot-1', placeholder: '___' }];
+    question.tokens = [
+      { id: 'token-a', label: '<b>' },
+      { id: 'token-a', label: '</b>' },
+    ];
+    question.grading = { mode: 'code-slots', expected: { 'slot-1': 'token-a' }, maxPoints: 1 };
+
+    const report = validateImport(bundle);
+
+    expect(report.valid).toBe(false);
+    expect(
+      report.errors.some(
+        (error) =>
+          error.code === 'duplicate-id' && error.path.includes('tokens.1.id'),
+      ),
+    ).toBe(true);
+  });
+
+  it('rejects duplicate layout cell IDs across visual-choice choices', () => {
+    const bundle = cloneJava();
+    const question = bundle.questionBanks[0].questions[0] as unknown as Record<string, unknown>;
+    question.type = 'visual-choice';
+    question.choices = [
+      {
+        id: 'choice-a',
+        label: 'Layout A',
+        layout: [{ id: 'shared-cell', row: 0, column: 0, label: 'A' }],
+      },
+      {
+        id: 'choice-b',
+        label: 'Layout B',
+        layout: [{ id: 'shared-cell', row: 0, column: 0, label: 'B' }],
+      },
+    ];
+    question.grading = { mode: 'visual-choice', expected: 'choice-a', maxPoints: 1 };
+
+    const report = validateImport(bundle);
+
+    expect(report.valid).toBe(false);
+    expect(
+      report.errors.some(
+        (error) =>
+          error.code === 'duplicate-id' &&
+          error.path.includes('choices.1.layout.0.id'),
+      ),
+    ).toBe(true);
+  });
 });

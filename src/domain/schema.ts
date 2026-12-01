@@ -96,6 +96,10 @@ const layoutCellSchema = z
   })
   .catchall(jsonValueSchema);
 
+const visualChoiceOptionSchema = tileSchema.extend({
+  layout: z.array(layoutCellSchema).optional(),
+});
+
 export const gradingRuleSchema = z
   .object({
     mode: z.enum([
@@ -131,6 +135,8 @@ const questionBaseSchema = z
     difficulty: z.string().optional(),
     grading: gradingRuleSchema,
     explanation: z.string().optional(),
+    learningObjective: z.string().optional(),
+    generationSeed: z.string().optional(),
   })
   .passthrough();
 
@@ -159,6 +165,8 @@ const questionSchemas = [
     type: z.literal(QUESTION_TYPES[5]),
     code: z.string(),
     slots: z.array(slotSchema).min(1),
+    tokens: z.array(tileSchema).optional(),
+    allowTokenReuse: z.boolean().optional(),
   }),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[6]),
@@ -168,7 +176,7 @@ const questionSchemas = [
   }),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[7]),
-    choices: z.array(tileSchema).min(1),
+    choices: z.array(visualChoiceOptionSchema).min(1),
     layout: z.array(layoutCellSchema).optional(),
   }),
   questionBaseSchema.extend({

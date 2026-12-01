@@ -1,0 +1,5040 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "id": "web1",
+    "title": "WEB1 Web Development",
+    "description": "Reconstructed WEB1 practice course built from photographed WISEflow exam pages and the course note archive. This is a reconstruction, not an official exam copy.",
+    "defaultLanguage": "en",
+    "topics": [
+      {
+        "id": "web1.html-fundamentals",
+        "courseId": "web1",
+        "title": "HTML Fundamentals",
+        "description": "Semantic and non-semantic elements, links and URL forms, tag nesting, and table structure."
+      },
+      {
+        "id": "web1.css-fundamentals",
+        "courseId": "web1",
+        "title": "CSS Fundamentals",
+        "description": "Selectors, specificity, the cascade, inheritance, the box model, and external stylesheets."
+      },
+      {
+        "id": "web1.responsive-design",
+        "courseId": "web1",
+        "title": "Responsive Design",
+        "description": "Media queries, viewport thresholds, and flexible multi-column layouts."
+      },
+      {
+        "id": "web1.css-grid",
+        "courseId": "web1",
+        "title": "CSS Grid",
+        "description": "Grid columns, row and column spanning, auto-placement, and the gap property."
+      },
+      {
+        "id": "web1.html-forms",
+        "courseId": "web1",
+        "title": "HTML Forms and Validation",
+        "description": "Form controls, native validation attributes, submission behaviour, and the :valid and :invalid pseudo-classes."
+      },
+      {
+        "id": "web1.web-accessibility",
+        "courseId": "web1",
+        "title": "Web Accessibility",
+        "description": "Skip links, screen-reader order, colour contrast, alt text, and automated audit limitations."
+      },
+      {
+        "id": "web1.js-variables-scope",
+        "courseId": "web1",
+        "title": "JavaScript Variables and Scope",
+        "description": "const, let, and var declarations, global and local scope, shadowing, and reassignment rules."
+      },
+      {
+        "id": "web1.js-functions",
+        "courseId": "web1",
+        "title": "JavaScript Functions",
+        "description": "Parameters, arguments, return statements, nested calls, and function terminology."
+      },
+      {
+        "id": "web1.dom-manipulation",
+        "courseId": "web1",
+        "title": "DOM Manipulation",
+        "description": "Selecting elements and predicting browser output after text and style updates."
+      },
+      {
+        "id": "web1.js-events",
+        "courseId": "web1",
+        "title": "JavaScript Event Handling",
+        "description": "Event registration, event types, handlers, and state toggling on click."
+      },
+      {
+        "id": "web1.json",
+        "courseId": "web1",
+        "title": "JSON",
+        "description": "JSON arrays and objects, indexing, property access, and JSON.stringify output."
+      },
+      {
+        "id": "web1.fetch-api",
+        "courseId": "web1",
+        "title": "Fetch API",
+        "description": "Requesting data with fetch, converting responses, promises, and rejected versus HTTP error handling."
+      }
+    ],
+    "blueprintIds": [
+      "web1.reconstructed.blueprint",
+      "web1.generated.blueprint"
+    ],
+    "examIds": [
+      "web1.reconstructed.exam",
+      "web1.generated.mock.exam"
+    ]
+  },
+  "blueprints": [
+    {
+      "id": "web1.reconstructed.blueprint",
+      "courseId": "web1",
+      "title": "WEB1 reconstructed test exam",
+      "durationMinutes": 60,
+      "language": "en",
+      "pageQuestionIds": [
+        [
+          "web1.p01.q01",
+          "web1.p01.q02",
+          "web1.p01.q03",
+          "web1.p01.q04",
+          "web1.p01.q05"
+        ],
+        [
+          "web1.p02.q01",
+          "web1.p02.q02",
+          "web1.p02.q03",
+          "web1.p02.q04",
+          "web1.p02.q05"
+        ],
+        [
+          "web1.p03.q01"
+        ],
+        [
+          "web1.p04.q01",
+          "web1.p04.q02",
+          "web1.p04.q03",
+          "web1.p04.q04",
+          "web1.p04.q05"
+        ],
+        [
+          "web1.p05.q01",
+          "web1.p05.q02",
+          "web1.p05.q03",
+          "web1.p05.q04",
+          "web1.p05.q05"
+        ],
+        [
+          "web1.p06.q01",
+          "web1.p06.q02",
+          "web1.p06.q03"
+        ],
+        [
+          "web1.p07.q01",
+          "web1.p07.q02"
+        ],
+        [
+          "web1.p08.q01",
+          "web1.p08.q02"
+        ],
+        [
+          "web1.p09.q01",
+          "web1.p09.q02",
+          "web1.p09.q03"
+        ],
+        [
+          "web1.p10.q01"
+        ],
+        [
+          "web1.p11.q01",
+          "web1.p11.q02",
+          "web1.p11.q03"
+        ],
+        [
+          "web1.p12.q01",
+          "web1.p12.q02",
+          "web1.p12.q03",
+          "web1.p12.q04",
+          "web1.p12.q05"
+        ]
+      ],
+      "scoring": {
+        "defaultPoints": 1,
+        "partialCredit": true
+      }
+    },
+    {
+      "id": "web1.generated.blueprint",
+      "courseId": "web1",
+      "title": "WEB1 generated mock exam",
+      "durationMinutes": 45,
+      "language": "en",
+      "pageQuestionIds": [
+        [
+          "web1.gen.p01.q01",
+          "web1.gen.p01.q02",
+          "web1.gen.p01.q03"
+        ],
+        [
+          "web1.gen.p02.q01",
+          "web1.gen.p02.q02",
+          "web1.gen.p02.q03"
+        ],
+        [
+          "web1.gen.p03.q01",
+          "web1.gen.p03.q02"
+        ],
+        [
+          "web1.gen.p04.q01",
+          "web1.gen.p04.q02"
+        ],
+        [
+          "web1.gen.p05.q01",
+          "web1.gen.p05.q02"
+        ],
+        [
+          "web1.gen.p06.q01",
+          "web1.gen.p06.q02"
+        ],
+        [
+          "web1.gen.p07.q01"
+        ],
+        [
+          "web1.gen.p08.q01"
+        ],
+        [
+          "web1.gen.p09.q01",
+          "web1.gen.p09.q02"
+        ],
+        [
+          "web1.gen.p10.q01",
+          "web1.gen.p10.q02"
+        ],
+        [
+          "web1.gen.p11.q01",
+          "web1.gen.p11.q02"
+        ],
+        [
+          "web1.gen.p12.q01",
+          "web1.gen.p12.q02",
+          "web1.gen.p12.q03"
+        ]
+      ],
+      "scoring": {
+        "defaultPoints": 1,
+        "partialCredit": true
+      }
+    }
+  ],
+  "questionBanks": [
+    {
+      "id": "web1-reconstructed-v1",
+      "courseId": "web1",
+      "version": 1,
+      "questions": [
+        {
+          "id": "web1.p01.q01",
+          "courseId": "web1",
+          "type": "categorisation",
+          "prompt": "Classify the following HTML elements as semantic or non-semantic.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Original prompt not captured; reconstructed from visible elements.",
+            "confidence": "inferred"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "categorisation",
+            "maxPoints": 1,
+            "expected": {
+              "tile-div": "category-non-semantic",
+              "tile-nav": "category-semantic",
+              "tile-span": "category-non-semantic",
+              "tile-main": "category-semantic",
+              "tile-header": "category-semantic",
+              "tile-section": "category-semantic"
+            }
+          },
+          "tiles": [
+            {
+              "id": "tile-div",
+              "label": "<div>"
+            },
+            {
+              "id": "tile-nav",
+              "label": "<nav>"
+            },
+            {
+              "id": "tile-span",
+              "label": "<span>"
+            },
+            {
+              "id": "tile-main",
+              "label": "<main>"
+            },
+            {
+              "id": "tile-header",
+              "label": "<header>"
+            },
+            {
+              "id": "tile-section",
+              "label": "<section>"
+            }
+          ],
+          "categories": [
+            {
+              "id": "category-semantic",
+              "label": "Semantic"
+            },
+            {
+              "id": "category-non-semantic",
+              "label": "Non-semantic"
+            }
+          ],
+          "explanation": "<nav>, <main>, <header>, and <section> describe the meaning of their content, so they are semantic. <div> and <span> are generic containers without meaning, so they are non-semantic."
+        },
+        {
+          "id": "web1.p01.q02",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each HTML <a> element with what happens when it is clicked.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Email option inferred; malformed attribute pair normalized. The photographed attribute pair shows a \"+\" between the URL and target and omits a closing quote; the original form is preserved in the archive variant."
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-schedule": "target-page",
+              "frag-mailto": "target-email",
+              "frag-registration": "target-section",
+              "frag-external": "target-new-tab"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-schedule",
+              "label": "href=\"schedule.html\""
+            },
+            {
+              "id": "frag-mailto",
+              "label": "href=\"mailto:info@webdevsummit.com\""
+            },
+            {
+              "id": "frag-registration",
+              "label": "href=\"#registration\""
+            },
+            {
+              "id": "frag-external",
+              "label": "href=\"https://www.webdevsummit.com\" target=\"_blank\""
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-new-tab",
+              "label": "Opens a new browser tab"
+            },
+            {
+              "id": "target-section",
+              "label": "Navigates to a section on the same page"
+            },
+            {
+              "id": "target-email",
+              "label": "Opens the default email application"
+            },
+            {
+              "id": "target-page",
+              "label": "Navigates to another page on the same website"
+            }
+          ],
+          "oneToOne": true,
+          "explanation": "schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href=\"#registration\" jumps to the element with that id on the same page. An absolute https: URL with target=\"_blank\" opens a new browser tab."
+        },
+        {
+          "id": "web1.p01.q03",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "Classify the following statement as true or false.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 4,
+            "expected": {
+              "row-a": "true",
+              "row-b": "false",
+              "row-c": "true",
+              "row-d": "true"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-a",
+              "label": "The URL \"schedule.html\" is an example of a relative URL."
+            },
+            {
+              "id": "row-b",
+              "label": "A relative URL must always include the full file path from the server root."
+            },
+            {
+              "id": "row-c",
+              "label": "An absolute URL includes the full web address including protocol."
+            },
+            {
+              "id": "row-d",
+              "label": "A relative URL depends on the current page’s location."
+            }
+          ],
+          "columns": [
+            "true",
+            "false"
+          ],
+          "explanation": "\"schedule.html\" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true."
+        },
+        {
+          "id": "web1.p01.q04",
+          "courseId": "web1",
+          "type": "code-completion",
+          "prompt": "Arrange the HTML tags so that they are nested correctly. The text \"Registration closes on 1 October.\" should be bold, italic, and underlined.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "open-1": "token-b-open",
+              "open-2": "token-i-open",
+              "open-3": "token-u-open",
+              "close-1": "token-u-close",
+              "close-2": "token-i-close",
+              "close-3": "token-b-close"
+            },
+            "acceptedAlternatives": [
+              {
+                "open-1": "token-b-open",
+                "open-2": "token-u-open",
+                "open-3": "token-i-open",
+                "close-1": "token-i-close",
+                "close-2": "token-u-close",
+                "close-3": "token-b-close"
+              },
+              {
+                "open-1": "token-i-open",
+                "open-2": "token-b-open",
+                "open-3": "token-u-open",
+                "close-1": "token-u-close",
+                "close-2": "token-b-close",
+                "close-3": "token-i-close"
+              },
+              {
+                "open-1": "token-i-open",
+                "open-2": "token-u-open",
+                "open-3": "token-b-open",
+                "close-1": "token-b-close",
+                "close-2": "token-u-close",
+                "close-3": "token-i-close"
+              },
+              {
+                "open-1": "token-u-open",
+                "open-2": "token-b-open",
+                "open-3": "token-i-open",
+                "close-1": "token-i-close",
+                "close-2": "token-b-close",
+                "close-3": "token-u-close"
+              },
+              {
+                "open-1": "token-u-open",
+                "open-2": "token-i-open",
+                "open-3": "token-b-open",
+                "close-1": "token-b-close",
+                "close-2": "token-i-close",
+                "close-3": "token-u-close"
+              }
+            ],
+            "sourceNote": "Any nesting order of the three opening tags is accepted as long as the closing tags appear in the reverse order."
+          },
+          "code": "<p>\n    {{open-1}}{{open-2}}{{open-3}}Registration closes on 1 October.{{close-1}}{{close-2}}{{close-3}}\n</p>",
+          "slots": [
+            {
+              "id": "open-1",
+              "placeholder": "___"
+            },
+            {
+              "id": "open-2",
+              "placeholder": "___"
+            },
+            {
+              "id": "open-3",
+              "placeholder": "___"
+            },
+            {
+              "id": "close-1",
+              "placeholder": "___"
+            },
+            {
+              "id": "close-2",
+              "placeholder": "___"
+            },
+            {
+              "id": "close-3",
+              "placeholder": "___"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "token-u-open",
+              "label": "<u>"
+            },
+            {
+              "id": "token-pre-close",
+              "label": "</pre>"
+            },
+            {
+              "id": "token-q-close",
+              "label": "</q>"
+            },
+            {
+              "id": "token-q-open",
+              "label": "<q>"
+            },
+            {
+              "id": "token-b-open",
+              "label": "<b>"
+            },
+            {
+              "id": "token-i-open",
+              "label": "<i>"
+            },
+            {
+              "id": "token-b-close",
+              "label": "</b>"
+            },
+            {
+              "id": "token-i-close",
+              "label": "</i>"
+            },
+            {
+              "id": "token-s-close",
+              "label": "</s>"
+            },
+            {
+              "id": "token-pre-open",
+              "label": "<pre>"
+            },
+            {
+              "id": "token-s-open",
+              "label": "<s>"
+            },
+            {
+              "id": "token-u-close",
+              "label": "</u>"
+            }
+          ],
+          "explanation": "The three opening tags may be nested in any order, but the closing tags must appear in the reverse order so each element closes before the elements that contain it. All six opening permutations are accepted."
+        },
+        {
+          "id": "web1.p01.q05",
+          "courseId": "web1",
+          "type": "code-completion",
+          "prompt": "You have to add a table to the website with some information about the schedule. Complete the HTML code below by selecting and drag and drop the correct tags into the empty containers. The completed code should create a 2 × 2 table where text in the first row is bold and centered.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Closing row tag added to the cropped tag bank; tags are reusable. The photographed seven-token bank is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "slot-01": "token-table-open",
+              "slot-02": "token-tr-open",
+              "slot-03": "token-th-open",
+              "slot-04": "token-th-close",
+              "slot-05": "token-th-open",
+              "slot-06": "token-th-close",
+              "slot-07": "token-tr-close",
+              "slot-08": "token-tr-open",
+              "slot-09": "token-td-open",
+              "slot-10": "token-td-close",
+              "slot-11": "token-td-open",
+              "slot-12": "token-td-close",
+              "slot-13": "token-tr-close",
+              "slot-14": "token-table-close"
+            }
+          },
+          "code": "{{slot-01}}\n    {{slot-02}}\n        {{slot-03}}Time{{slot-04}}\n        {{slot-05}}Event{{slot-06}}\n    {{slot-07}}\n    {{slot-08}}\n        {{slot-09}}9:00 AM{{slot-10}}\n        {{slot-11}}Welcome Reception{{slot-12}}\n    {{slot-13}}\n{{slot-14}}",
+          "slots": [
+            {
+              "id": "slot-01",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-02",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-03",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-04",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-05",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-06",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-07",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-08",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-09",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-10",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-11",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-12",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-13",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-14",
+              "placeholder": "___"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "token-table-close",
+              "label": "</table>"
+            },
+            {
+              "id": "token-td-open",
+              "label": "<td>"
+            },
+            {
+              "id": "token-th-close",
+              "label": "</th>"
+            },
+            {
+              "id": "token-td-close",
+              "label": "</td>"
+            },
+            {
+              "id": "token-tr-open",
+              "label": "<tr>"
+            },
+            {
+              "id": "token-table-open",
+              "label": "<table>"
+            },
+            {
+              "id": "token-th-open",
+              "label": "<th>"
+            },
+            {
+              "id": "token-tr-close",
+              "label": "</tr>"
+            }
+          ],
+          "allowTokenReuse": true,
+          "explanation": "A table opens with <table>, each row with <tr>, and each cell with <td>. Header cells use <th>, which renders bold and centered, matching the first row of the 2 × 2 schedule. Closing tags mirror the opening order, and the reused row, header, and data tags require token reuse."
+        },
+        {
+          "id": "web1.p02.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "The website is using external CSS. What is the advantage of external CSS?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-reusable"
+          },
+          "options": [
+            {
+              "id": "opt-overrides",
+              "label": "It overrides all other styles."
+            },
+            {
+              "id": "opt-reusable",
+              "label": "It can be reused across multiple pages."
+            },
+            {
+              "id": "opt-inside-html",
+              "label": "It must be written inside HTML."
+            },
+            {
+              "id": "opt-one-element",
+              "label": "It only affects one element."
+            }
+          ],
+          "explanation": "External CSS lives in its own file and can be linked from every page of a site, so one stylesheet is reused across multiple pages. It does not override other styles by itself, it is not written inside the HTML, and it can target more than one element."
+        },
+        {
+          "id": "web1.p02.q02",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "The website uses different CSS selectors. Match the selector with its specificity level.",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-element": "target-lowest",
+              "frag-inline": "target-highest",
+              "frag-id": "target-high",
+              "frag-class": "target-medium"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-element",
+              "label": "div"
+            },
+            {
+              "id": "frag-inline",
+              "label": "style=\"\""
+            },
+            {
+              "id": "frag-id",
+              "label": "#awesomeProducts"
+            },
+            {
+              "id": "frag-class",
+              "label": ".content"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-lowest",
+              "label": "Lowest specificity"
+            },
+            {
+              "id": "target-medium",
+              "label": "Medium specificity"
+            },
+            {
+              "id": "target-high",
+              "label": "High specificity"
+            },
+            {
+              "id": "target-highest",
+              "label": "Highest specificity"
+            }
+          ],
+          "oneToOne": true,
+          "explanation": "Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=\"\"), so the four selectors map to lowest, medium, high, and highest specificity."
+        },
+        {
+          "id": "web1.p02.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What color will the text inside the <p> elements be?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "The photographed answer choices omit \"p\" after #awesomeProducts; the wording is retained as photographed."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-red-blue"
+          },
+          "options": [
+            {
+              "id": "opt-black-black",
+              "label": "#awesomeProducts = black / #mission p = black"
+            },
+            {
+              "id": "opt-blue-blue",
+              "label": "#awesomeProducts = blue / #mission p = blue"
+            },
+            {
+              "id": "opt-red-red",
+              "label": "#awesomeProducts = red / #mission p = red"
+            },
+            {
+              "id": "opt-red-blue",
+              "label": "#awesomeProducts = red / #mission p = blue"
+            },
+            {
+              "id": "opt-red-black",
+              "label": "#awesomeProducts = red / #mission p = black"
+            }
+          ],
+          "explanation": "The paragraph inside #awesomeProducts carries the inline style color: red, and inline styles beat the p { color: blue } stylesheet rule. The paragraph inside #mission has no inline style, so the stylesheet rule applies and the text is blue."
+        },
+        {
+          "id": "web1.p02.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is the total width of the <div> elements?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-130px"
+          },
+          "options": [
+            {
+              "id": "opt-100px",
+              "label": "100px"
+            },
+            {
+              "id": "opt-120px",
+              "label": "120px"
+            },
+            {
+              "id": "opt-130px",
+              "label": "130px"
+            },
+            {
+              "id": "opt-150px",
+              "label": "150px"
+            },
+            {
+              "id": "opt-window-width",
+              "label": "100% of the browser window width."
+            }
+          ],
+          "explanation": "With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px."
+        },
+        {
+          "id": "web1.p02.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which CSS selector targets only the <h2> tag with the text \"Mission\"?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-id-mission-h2"
+          },
+          "options": [
+            {
+              "id": "opt-class-mission-h2",
+              "label": ".mission h2"
+            },
+            {
+              "id": "opt-id-mission-h2",
+              "label": "#mission h2"
+            },
+            {
+              "id": "opt-main-h2",
+              "label": "main h2"
+            },
+            {
+              "id": "opt-h2-id-mission",
+              "label": "h2#mission"
+            }
+          ],
+          "explanation": "#mission h2 selects h2 elements inside the element with id=\"mission\", which is exactly the \"Mission\" heading. .mission h2 needs a class, main h2 also matches the Products heading, and h2#mission would require the id on the h2 itself."
+        },
+        {
+          "id": "web1.p03.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "How many columns are shown at 400px screen width (see code below)?",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Only A and B visible; C added for practice. Other original choices unknown. The photographed option set is preserved in the archive variant."
+          },
+          "material": {
+            "id": "web1.p03.q01.mat.css",
+            "type": "code",
+            "language": "css",
+            "title": "CSS",
+            "content": ".container {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n}\n\n@media (max-width: 800px) {\n    .container {\n        grid-template-columns: 1fr 1fr;\n    }\n}\n\n@media (max-width: 500px) {\n    .container {\n        grid-template-columns: 1fr;\n    }\n}"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-1-column"
+          },
+          "options": [
+            {
+              "id": "opt-3-columns",
+              "label": "3"
+            },
+            {
+              "id": "opt-2-columns",
+              "label": "2"
+            },
+            {
+              "id": "opt-1-column",
+              "label": "1"
+            }
+          ],
+          "explanation": "At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column."
+        },
+        {
+          "id": "web1.p04.q01",
+          "courseId": "web1",
+          "type": "visual-choice",
+          "prompt": "How will the items be placed in the grid?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "A and B visible; C reconstructed from the shared CSS and cropped diagram. Other options unknown. The visible option set is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "visual-choice",
+            "maxPoints": 1,
+            "expected": "choice-c"
+          },
+          "choices": [
+            {
+              "id": "choice-a",
+              "label": "Layout A",
+              "layout": [
+                {
+                  "id": "choice-a-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-a-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-a-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-a-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "D"
+                }
+              ]
+            },
+            {
+              "id": "choice-b",
+              "label": "Layout B",
+              "layout": [
+                {
+                  "id": "choice-b-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-b-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-b-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-b-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-c",
+              "label": "Layout C",
+              "layout": [
+                {
+                  "id": "choice-c-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "columnSpan": 2,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-c-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-c-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-c-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-c-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            }
+          ],
+          "explanation": "Item A spans grid-column 1 / 3, filling the whole first row across the two columns. Auto-placement then puts B and C in the second row and D in the third row, leaving the second cell of the third row empty."
+        },
+        {
+          "id": "web1.p04.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does the CSS rule \".a { grid-column: 1 / 3; }\" do?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-spans-both"
+          },
+          "options": [
+            {
+              "id": "opt-spans-both",
+              "label": "Spans across both columns in the CSS grid"
+            },
+            {
+              "id": "opt-column-1-only",
+              "label": "Places item in column 1 only"
+            },
+            {
+              "id": "opt-start-1-width-3",
+              "label": "Places the item starting in column 1 with a width of 3 columns"
+            },
+            {
+              "id": "opt-creates-column",
+              "label": "Creates a new column"
+            },
+            {
+              "id": "opt-moves-row-3",
+              "label": "Moves item to row 3"
+            }
+          ],
+          "explanation": "grid-column: 1 / 3 makes the item start in column line 1 and end at column line 3, so it spans both columns of the two-column grid."
+        },
+        {
+          "id": "web1.p04.q03",
+          "courseId": "web1",
+          "type": "visual-choice",
+          "prompt": "What would the layout look like if the .a rule was removed?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "C only partially visible; D letter and full layout inferred from cropped C/D row and the code. The visible option set is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "visual-choice",
+            "maxPoints": 1,
+            "expected": "choice-d"
+          },
+          "choices": [
+            {
+              "id": "choice-a",
+              "label": "Layout A",
+              "layout": [
+                {
+                  "id": "choice-a-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-a-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": ""
+                },
+                {
+                  "id": "choice-a-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-a-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-a-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-a-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-b",
+              "label": "Layout B",
+              "layout": [
+                {
+                  "id": "choice-b-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-b-r0c2",
+                  "row": 0,
+                  "column": 2,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-b-r0c3",
+                  "row": 0,
+                  "column": 3,
+                  "label": "D"
+                }
+              ]
+            },
+            {
+              "id": "choice-c",
+              "label": "Layout C",
+              "layout": [
+                {
+                  "id": "choice-c-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "columnSpan": 2,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-c-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-c-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-c-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-c-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-d",
+              "label": "Layout D",
+              "layout": [
+                {
+                  "id": "choice-d-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-d-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-d-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-d-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "D"
+                }
+              ]
+            }
+          ],
+          "explanation": "Without the .a rule every item is one cell wide, so auto-placement simply fills the two columns in order: A and B in the first row and C and D in the second row."
+        },
+        {
+          "id": "web1.p04.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is the effect of \"gap: 10px\" in this layout?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-adds-space"
+          },
+          "options": [
+            {
+              "id": "opt-adds-space",
+              "label": "Adds space between items"
+            },
+            {
+              "id": "opt-increases-size",
+              "label": "Increases item size"
+            },
+            {
+              "id": "opt-adds-margin",
+              "label": "Adds margin to container"
+            },
+            {
+              "id": "opt-positions-differently",
+              "label": "Positions items differently"
+            }
+          ],
+          "explanation": "gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position."
+        },
+        {
+          "id": "web1.p04.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What happens if a fifth element is added?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Original A–D have no correct option with the shown .a rule; E added for a valid practice question. The photographed option set is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-fills-third-row-cell"
+          },
+          "options": [
+            {
+              "id": "opt-new-column",
+              "label": "It creates a new column"
+            },
+            {
+              "id": "opt-overlaps",
+              "label": "It overlaps existing items"
+            },
+            {
+              "id": "opt-disappears",
+              "label": "It disappears"
+            },
+            {
+              "id": "opt-new-row",
+              "label": "It creates a new row automatically"
+            },
+            {
+              "id": "opt-fills-third-row-cell",
+              "label": "It fills the empty cell in the existing third row (added for practice)"
+            }
+          ],
+          "explanation": "With A spanning the first row, B and C fill the second row and D takes the first cell of the third row. A fifth item therefore fills the remaining empty cell of that existing third row."
+        },
+        {
+          "id": "web1.p05.q01",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "Classify the statements below as true or false based on the following code.",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "First Name source is missing; that row is not graded. The First Name field and its constraints are not captured, so the row is excluded from the maximum score."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 3,
+            "expected": {
+              "row-email-format": "true",
+              "row-age-above-65": "false",
+              "row-comment-single-line": "false"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-email-format",
+              "label": "The Email field checks whether the input looks like an email address"
+            },
+            {
+              "id": "row-age-above-65",
+              "label": "The Age field accepts values above 65"
+            },
+            {
+              "id": "row-first-name",
+              "label": "The First Name field must contain at least 2 characters",
+              "graded": false,
+              "sourceNote": "The First Name field and its constraints are missing from the reconstruction; this row is not graded."
+            },
+            {
+              "id": "row-comment-single-line",
+              "label": "The Comment field accepts only one line of text"
+            }
+          ],
+          "columns": [
+            "true",
+            "false"
+          ],
+          "explanation": "The email input has type=\"email\", so the browser checks the format. The age input has max=\"65\", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false."
+        },
+        {
+          "id": "web1.p05.q02",
+          "courseId": "web1",
+          "type": "multi-select",
+          "prompt": "The user fills in all fields correctly and clicks Submit. Which statements are correct? (Multiple responses can be selected)",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Grading assumes the opening form has no method attribute; it is not captured.",
+            "confidence": "assumed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "all",
+            "maxPoints": 1,
+            "expected": [
+              "opt-name-attribute",
+              "opt-address-bar",
+              "opt-default-get"
+            ]
+          },
+          "options": [
+            {
+              "id": "opt-name-attribute",
+              "label": "Each field is sent using its \"name\" attribute, e.g. \"firstName=Ada\""
+            },
+            {
+              "id": "opt-address-bar",
+              "label": "The submitted data is visible in the browser’s address bar"
+            },
+            {
+              "id": "opt-default-get",
+              "label": "With no \"method\" attribute, the data is sent with GET"
+            },
+            {
+              "id": "opt-id-attribute",
+              "label": "Each field is sent using its \"id\" attribute"
+            },
+            {
+              "id": "opt-fieldset-combined",
+              "label": "The <fieldset> tag groups the fields, so they are sent as one combined value"
+            }
+          ],
+          "explanation": "Form fields are submitted as name/value pairs, the pair list is appended to the URL for a GET submission, and a form without a method attribute defaults to GET. The id attribute and fieldset grouping do not change what is sent."
+        },
+        {
+          "id": "web1.p05.q03",
+          "courseId": "web1",
+          "type": "multi-select",
+          "prompt": "Based on the code above, which text input in the <textarea> field can be submitted? (Select all that apply.)",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Original was single-choice; changed to multi-select because the shown textarea is not required and accepts an empty value. The original single-select form is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "all",
+            "maxPoints": 1,
+            "expected": [
+              "opt-web1-exam",
+              "opt-empty"
+            ]
+          },
+          "options": [
+            {
+              "id": "opt-hello",
+              "label": "\"Hello\""
+            },
+            {
+              "id": "opt-web1-exam",
+              "label": "\"This is the WEB1 exam\""
+            },
+            {
+              "id": "opt-hi",
+              "label": "\"Hi\""
+            },
+            {
+              "id": "opt-empty",
+              "label": "\"\" (empty text)"
+            }
+          ],
+          "explanation": "The textarea has minlength=\"10\" and is not required, so \"This is the WEB1 exam\" (20 characters) passes and the empty value is also accepted. \"Hello\" and \"Hi\" are too short."
+        },
+        {
+          "id": "web1.p05.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Based on the code above, which of the following formats for telephone number would be considered valid?",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-123-45-678"
+          },
+          "options": [
+            {
+              "id": "opt-abc-12-345",
+              "label": "ABC-12-345"
+            },
+            {
+              "id": "opt-123-45-678",
+              "label": "123-45-678"
+            },
+            {
+              "id": "opt-12-345-678",
+              "label": "12-345-678"
+            },
+            {
+              "id": "opt-1234-56-78",
+              "label": "1234-56-78"
+            },
+            {
+              "id": "opt-12345678",
+              "label": "12345678"
+            }
+          ],
+          "explanation": "The pattern [0-9]{3}-[0-9]{2}-[0-9]{3} requires exactly three digits, two digits, and three digits separated by hyphens, which only \"123-45-678\" satisfies."
+        },
+        {
+          "id": "web1.p05.q05",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "We will add the CSS code below to out HTML form. Classify each field value according to whether it will receive a green border (:valid) or a red border (:invalid).",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Original wording retained, including the \"out HTML form\" typo visible in the photograph."
+          },
+          "material": {
+            "id": "web1.p05.q05.mat.css",
+            "type": "code",
+            "language": "css",
+            "title": "CSS",
+            "content": "input:invalid {\n    border: 2px solid red;\n}\n\ninput:valid {\n    border: 2px solid green;\n}"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 10,
+            "expected": {
+              "row-a": "red-border",
+              "row-b": "red-border",
+              "row-c": "green-border",
+              "row-d": "green-border",
+              "row-e": "red-border",
+              "row-f": "green-border",
+              "row-g": "green-border",
+              "row-h": "red-border",
+              "row-i": "green-border",
+              "row-j": "green-border"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-a",
+              "label": "A. Age: 16"
+            },
+            {
+              "id": "row-b",
+              "label": "B. Email: @via.dk"
+            },
+            {
+              "id": "row-c",
+              "label": "C. Age: 64"
+            },
+            {
+              "id": "row-d",
+              "label": "D. Email: frontend.dev@example.com"
+            },
+            {
+              "id": "row-e",
+              "label": "E. Phone: 33344555"
+            },
+            {
+              "id": "row-f",
+              "label": "F. Email: grace.hopper@navy.mil"
+            },
+            {
+              "id": "row-g",
+              "label": "G. Phone: 333-44-555"
+            },
+            {
+              "id": "row-h",
+              "label": "H. Email: student.via.dk"
+            },
+            {
+              "id": "row-i",
+              "label": "I. Age: 18"
+            },
+            {
+              "id": "row-j",
+              "label": "J. Phone: 777-88-999"
+            }
+          ],
+          "columns": [
+            "green-border",
+            "red-border"
+          ],
+          "explanation": ":invalid fields get the red border and :valid fields the green border. Age 16 is under min=\"18\" and age 64 and 18 are within 18-65. \"@via.dk\" and \"student.via.dk\" are not valid email addresses. Phones must match the 3-2-3 digit pattern, so 33344555 is invalid while 333-44-555 and 777-88-999 are valid."
+        },
+        {
+          "id": "web1.p06.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is the primary purpose of a skip link?",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-jump-to-content"
+          },
+          "options": [
+            {
+              "id": "opt-validate-forms",
+              "label": "Validate forms"
+            },
+            {
+              "id": "opt-change-text-size",
+              "label": "Change text size"
+            },
+            {
+              "id": "opt-open-new-tab",
+              "label": "Open a new browser tab"
+            },
+            {
+              "id": "opt-jump-to-content",
+              "label": "Jump directly to important content"
+            }
+          ],
+          "explanation": "A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content."
+        },
+        {
+          "id": "web1.p06.q02",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "Classify the following statement as true or false.",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Original wording retained, including the \"blind user\" wording visible in the photograph."
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 4,
+            "expected": {
+              "row-only-blind": "false",
+              "row-source-order": "true",
+              "row-contrast": "true",
+              "row-removing-css": "true"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-only-blind",
+              "label": "Accessibility is only relevant for blind user"
+            },
+            {
+              "id": "row-source-order",
+              "label": "Screen readers read content based on the HTML source order"
+            },
+            {
+              "id": "row-contrast",
+              "label": "Good color contrast improves readability"
+            },
+            {
+              "id": "row-removing-css",
+              "label": "Removing CSS can help evaluate accessibility"
+            }
+          ],
+          "columns": [
+            "true",
+            "false"
+          ],
+          "explanation": "Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense."
+        },
+        {
+          "id": "web1.p06.q03",
+          "courseId": "web1",
+          "type": "multi-select",
+          "prompt": "Based on th code snippet above, which issues would Lighthouse likely report under Accessibility? Multiple answers options may be correct.",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "Uses the likely intended accessibility answer; generic link text may be reported under SEO depending on Lighthouse version. Original wording retained, including the \"th code\" typo."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "all",
+            "maxPoints": 1,
+            "expected": [
+              "opt-poor-contrast",
+              "opt-generic-link-text",
+              "opt-missing-alt"
+            ]
+          },
+          "options": [
+            {
+              "id": "opt-poor-contrast",
+              "label": "Poor color contrast"
+            },
+            {
+              "id": "opt-generic-link-text",
+              "label": "Generic link text (\"Click here\")"
+            },
+            {
+              "id": "opt-relative-url",
+              "label": "Link uses a relative URL"
+            },
+            {
+              "id": "opt-p-element",
+              "label": "The text is placed inside a <p> element"
+            },
+            {
+              "id": "opt-one-image",
+              "label": "The page contains only one image"
+            },
+            {
+              "id": "opt-missing-alt",
+              "label": "Missing alt text"
+            }
+          ],
+          "explanation": "The light grey #cccccc paragraph text on a white background fails contrast, \"Click here\" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute."
+        },
+        {
+          "id": "web1.p07.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed first?",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-hi"
+          },
+          "options": [
+            {
+              "id": "opt-error",
+              "label": "Error"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-hello",
+              "label": "Hello"
+            },
+            {
+              "id": "opt-hi",
+              "label": "Hi"
+            }
+          ],
+          "explanation": "greet() declares its own local message, so the first console.log inside the function prints \"Hi\" while the outer message still holds \"Hello\"."
+        },
+        {
+          "id": "web1.p07.q02",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "Classify the following statement as true or false.",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 3,
+            "expected": {
+              "row-global-changed": "false",
+              "row-local-scope": "true",
+              "row-two-variables": "true"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-global-changed",
+              "label": "A. The global variable is changed by the function"
+            },
+            {
+              "id": "row-local-scope",
+              "label": "B. The variable inside greet() has local scope"
+            },
+            {
+              "id": "row-two-variables",
+              "label": "C. Two different variables named message exist"
+            }
+          ],
+          "columns": [
+            "true",
+            "false"
+          ],
+          "explanation": "The function only assigns to its own local message, so the global variable is unchanged (false). The variable inside greet() has local scope (true), and two different variables named message exist (true)."
+        },
+        {
+          "id": "web1.p08.q01",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Classify each statement according to whether it applies to const, let, or var. (Answer options can be reused.)",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "The photographed reusable-options remark is merged into the prompt wording."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-cannot-reassign": "target-const",
+              "frag-function-scope": "target-var",
+              "frag-reassignable-block": "target-let"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-cannot-reassign",
+              "label": "Cannot be reassigned after initialization"
+            },
+            {
+              "id": "frag-function-scope",
+              "label": "Has function scope rather than block scope"
+            },
+            {
+              "id": "frag-reassignable-block",
+              "label": "Can be reassigned, but is block-scoped"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-const",
+              "label": "const"
+            },
+            {
+              "id": "target-var",
+              "label": "var"
+            },
+            {
+              "id": "target-let",
+              "label": "let"
+            }
+          ],
+          "allowReuse": true,
+          "explanation": "const cannot be reassigned after initialization, var has function scope rather than block scope, and let can be reassigned while staying block-scoped."
+        },
+        {
+          "id": "web1.p08.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed by the following code?",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "material": {
+            "id": "web1.p08.q02.mat.js",
+            "type": "code",
+            "language": "javascript",
+            "title": "JavaScript",
+            "content": "const age = 20;\nage = 21;\n\nconsole.log(age);"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-error"
+          },
+          "options": [
+            {
+              "id": "opt-21",
+              "label": "21"
+            },
+            {
+              "id": "opt-20",
+              "label": "20"
+            },
+            {
+              "id": "opt-error",
+              "label": "An error"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            }
+          ],
+          "explanation": "Assigning to a const variable throws a TypeError at runtime, so the console.log line never runs and the program stops with an error."
+        },
+        {
+          "id": "web1.p09.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed by the first console.log()?",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-result-10"
+          },
+          "options": [
+            {
+              "id": "opt-result-10",
+              "label": "Result: 10"
+            },
+            {
+              "id": "opt-20",
+              "label": "20"
+            },
+            {
+              "id": "opt-result-5",
+              "label": "Result: 5"
+            },
+            {
+              "id": "opt-10",
+              "label": "10"
+            }
+          ],
+          "explanation": "calculate(5) returns 10, display(10) returns \"Result: 10\", and that string is what the first console.log prints."
+        },
+        {
+          "id": "web1.p09.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed by the second console.log()?",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-10"
+          },
+          "options": [
+            {
+              "id": "opt-5",
+              "label": "5"
+            },
+            {
+              "id": "opt-10",
+              "label": "10"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-20",
+              "label": "20"
+            }
+          ],
+          "explanation": "calculate only assigns to its own local x, so the global x keeps its original value 10 at the second console.log."
+        },
+        {
+          "id": "web1.p09.q03",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each code fragment with its role.",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "The photographed question is an unlabeled pointer diagram over the shared code; it is converted to a matching table in the reconstruction’s top-to-bottom pointer order."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-calculate-name": "target-function-name",
+              "frag-return-x": "target-return-statement",
+              "frag-parameter-value": "target-parameter",
+              "frag-function-call": "target-function-call",
+              "frag-argument-5": "target-argument"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-calculate-name",
+              "label": "calculate (in function calculate(a))"
+            },
+            {
+              "id": "frag-return-x",
+              "label": "return x;"
+            },
+            {
+              "id": "frag-parameter-value",
+              "label": "value (in function display(value))"
+            },
+            {
+              "id": "frag-function-call",
+              "label": "calculate(5) (inside display(...))"
+            },
+            {
+              "id": "frag-argument-5",
+              "label": "5 (in calculate(5))"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-return-statement",
+              "label": "Return statement"
+            },
+            {
+              "id": "target-function-call",
+              "label": "Function call"
+            },
+            {
+              "id": "target-argument",
+              "label": "Argument"
+            },
+            {
+              "id": "target-parameter",
+              "label": "Parameter"
+            },
+            {
+              "id": "target-function-name",
+              "label": "Function name"
+            }
+          ],
+          "oneToOne": true,
+          "explanation": "calculate is the function name, return x; is the return statement, value is the parameter, calculate(5) inside display(...) is the function call, and the 5 passed in is the argument."
+        },
+        {
+          "id": "web1.p10.q01",
+          "courseId": "web1",
+          "type": "visual-completion",
+          "prompt": "How will the output in the browser window look after executing the JavaScript?",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "provenance": {
+            "source": "repaired",
+            "note": "The original drag-and-drop tiles are unlettered; stable letters and text/colour/size metadata are added for practice and font sizes are relative rather than the photographed pixels. The unlettered tile set is preserved in the archive variant."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "visual-completion",
+            "maxPoints": 2,
+            "expected": {
+              "cell-heading": "tile-b",
+              "cell-paragraph": "tile-c"
+            }
+          },
+          "tiles": [
+            {
+              "id": "tile-a",
+              "label": "A",
+              "text": "Welcome",
+              "color": "red",
+              "size": "large"
+            },
+            {
+              "id": "tile-b",
+              "label": "B",
+              "text": "WEB1 Exam",
+              "color": "black",
+              "size": "large"
+            },
+            {
+              "id": "tile-c",
+              "label": "C",
+              "text": "Ready",
+              "color": "red",
+              "size": "small"
+            },
+            {
+              "id": "tile-d",
+              "label": "D",
+              "text": "Not started",
+              "color": "red",
+              "size": "small"
+            },
+            {
+              "id": "tile-e",
+              "label": "E",
+              "text": "Ready",
+              "color": "black",
+              "size": "small"
+            },
+            {
+              "id": "tile-f",
+              "label": "F",
+              "text": "Not started",
+              "color": "black",
+              "size": "small"
+            },
+            {
+              "id": "tile-g",
+              "label": "G",
+              "text": "WEB1 Exam",
+              "color": "red",
+              "size": "large"
+            },
+            {
+              "id": "tile-h",
+              "label": "H",
+              "text": "Welcome",
+              "color": "black",
+              "size": "large"
+            }
+          ],
+          "cells": [
+            {
+              "id": "cell-heading",
+              "row": 0,
+              "column": 0,
+              "label": "Heading"
+            },
+            {
+              "id": "cell-paragraph",
+              "row": 1,
+              "column": 0,
+              "label": "Paragraph"
+            }
+          ],
+          "explanation": "The script sets the heading text to \"WEB1 Exam\" without touching its colour, so the heading shows \"WEB1 Exam\" in black at heading size. It sets the paragraph text to \"Ready\" and its colour to red, so the paragraph shows \"Ready\" in red at paragraph size."
+        },
+        {
+          "id": "web1.p11.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is displayed after the first click?",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-running"
+          },
+          "options": [
+            {
+              "id": "opt-ready",
+              "label": "Ready"
+            },
+            {
+              "id": "opt-running",
+              "label": "Running"
+            },
+            {
+              "id": "opt-text",
+              "label": "text"
+            },
+            {
+              "id": "opt-empty",
+              "label": "Nothing (the <p> element is empty)"
+            }
+          ],
+          "explanation": "The click handler runs once: text is \"Ready\", so it becomes \"Running\", and the handler writes \"Running\" into the paragraph."
+        },
+        {
+          "id": "web1.p11.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is shown after the 4th click?",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-ready"
+          },
+          "options": [
+            {
+              "id": "opt-ready",
+              "label": "Ready"
+            },
+            {
+              "id": "opt-running",
+              "label": "Running"
+            },
+            {
+              "id": "opt-text",
+              "label": "text"
+            },
+            {
+              "id": "opt-empty",
+              "label": "Nothing (the <p> element is empty)"
+            }
+          ],
+          "explanation": "The handler toggles the text on every click: Running, Ready, Running, Ready. After the fourth click the paragraph shows \"Ready\" again."
+        },
+        {
+          "id": "web1.p11.q03",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each code fragment with its role.",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-anonymous-function": "target-event-handler",
+              "frag-registration": "target-registers-listener",
+              "frag-click-type": "target-event-type",
+              "frag-content-update": "target-updates-content"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-anonymous-function",
+              "label": "function () {}"
+            },
+            {
+              "id": "frag-registration",
+              "label": "addEventListener()"
+            },
+            {
+              "id": "frag-click-type",
+              "label": "\"click\""
+            },
+            {
+              "id": "frag-content-update",
+              "label": "document.getElementById(\"message\").textContent"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-event-type",
+              "label": "Event type"
+            },
+            {
+              "id": "target-registers-listener",
+              "label": "Registers an event listener"
+            },
+            {
+              "id": "target-event-handler",
+              "label": "Event handler"
+            },
+            {
+              "id": "target-updates-content",
+              "label": "Updates content on the page"
+            }
+          ],
+          "oneToOne": true,
+          "explanation": "function () {} is the event handler, addEventListener() registers the event listener, \"click\" is the event type, and updating .textContent changes the content on the page."
+        },
+        {
+          "id": "web1.p12.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "How many objects are stored in the JSON array?",
+          "topics": [
+            "web1.json"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2"
+          },
+          "options": [
+            {
+              "id": "opt-0",
+              "label": "0"
+            },
+            {
+              "id": "opt-1",
+              "label": "1"
+            },
+            {
+              "id": "opt-2",
+              "label": "2"
+            },
+            {
+              "id": "opt-4",
+              "label": "4"
+            }
+          ],
+          "explanation": "The JSON array holds two objects, one for the keyboard and one for the mouse."
+        },
+        {
+          "id": "web1.p12.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What value does data[1].name return?",
+          "topics": [
+            "web1.json"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-mouse"
+          },
+          "options": [
+            {
+              "id": "opt-keyboard",
+              "label": "Keyboard"
+            },
+            {
+              "id": "opt-mouse",
+              "label": "Mouse"
+            },
+            {
+              "id": "opt-299",
+              "label": "299"
+            },
+            {
+              "id": "opt-149",
+              "label": "149"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            }
+          ],
+          "explanation": "Array indexes start at 0, so data[1] is the second object, the mouse, and .name reads its \"name\" property, \"Mouse\"."
+        },
+        {
+          "id": "web1.p12.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does this code print?",
+          "topics": [
+            "web1.json"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "The photographed option B shows outer single quotes around the JSON.stringify output; console.log itself does not display quotes around the string. The photographed option wording is preserved."
+          },
+          "material": {
+            "id": "web1.p12.q03.mat.js",
+            "type": "code",
+            "language": "javascript",
+            "title": "JavaScript",
+            "content": "console.log(JSON.stringify(data));"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-json-string"
+          },
+          "options": [
+            {
+              "id": "opt-space-separated",
+              "label": "299 149"
+            },
+            {
+              "id": "opt-json-string",
+              "label": "'[{\"name\":\"Keyboard\",\"price\":299},{\"name\":\"Mouse\",\"price\":149}]'"
+            },
+            {
+              "id": "opt-key-value-lines",
+              "label": "Keyboard: 299\nMouse: 149"
+            },
+            {
+              "id": "opt-names-only",
+              "label": "Keyboard Mouse"
+            }
+          ],
+          "explanation": "JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them."
+        },
+        {
+          "id": "web1.p12.q04",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each code fragment with its purpose (from the JavaScript code).",
+          "topics": [
+            "web1.json",
+            "web1.fetch-api"
+          ],
+          "provenance": {
+            "source": "reconstructed"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-fetch-call": "target-request-json",
+              "frag-response-json": "target-convert-response",
+              "frag-data-index": "target-second-object",
+              "frag-data-name": "target-access-name"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-fetch-call",
+              "label": "fetch(\"products.json\")"
+            },
+            {
+              "id": "frag-response-json",
+              "label": "response.json()"
+            },
+            {
+              "id": "frag-data-index",
+              "label": "data[1]"
+            },
+            {
+              "id": "frag-data-name",
+              "label": "data[1].name"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-access-name",
+              "label": "Accesses the product name"
+            },
+            {
+              "id": "target-convert-response",
+              "label": "Converts the response to JavaScript object"
+            },
+            {
+              "id": "target-request-json",
+              "label": "Requests the JSON file"
+            },
+            {
+              "id": "target-second-object",
+              "label": "Accesses the second object in the array"
+            }
+          ],
+          "oneToOne": true,
+          "explanation": "fetch(\"products.json\") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name."
+        },
+        {
+          "id": "web1.p12.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "You want to display \"Error loading data\" in the console log if products.json cannot be loaded. Which code should be added?",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "As intended for a rejected promise; HTTP error statuses require an explicit response.ok check."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-catch-error"
+          },
+          "options": [
+            {
+              "id": "opt-then-error",
+              "label": ".then(error => {\n    console.log(\"Error loading data\");\n})"
+            },
+            {
+              "id": "opt-finally-error",
+              "label": ".finally(error => {\n    console.log(\"Error loading data\");\n});"
+            },
+            {
+              "id": "opt-error-method",
+              "label": ".error(error => {\n    console.log(\"Error loading data\");\n})"
+            },
+            {
+              "id": "opt-catch-error",
+              "label": ".catch(error => {\n    console.log(\"Error loading data\");\n})"
+            }
+          ],
+          "explanation": "A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler."
+        }
+      ]
+    },
+    {
+      "id": "web1-reconstruction-archive-v1",
+      "courseId": "web1",
+      "version": 1,
+      "questions": [
+        {
+          "id": "web1.archive.p01.q02",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each HTML <a> element with what happens when it is clicked.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p01.q02. The photographed attribute pair is malformed: a \"+\" appears between the URL and target and a closing quote is missing after the URL."
+          },
+          "difficulty": "introductory",
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-schedule": "target-page",
+              "frag-mailto": "target-email",
+              "frag-registration": "target-section",
+              "frag-external": "target-new-tab"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-schedule",
+              "label": "href=\"schedule.html\""
+            },
+            {
+              "id": "frag-mailto",
+              "label": "href=\"mailto:info@webdevsummit.com\""
+            },
+            {
+              "id": "frag-registration",
+              "label": "href=\"#registration\""
+            },
+            {
+              "id": "frag-external",
+              "label": "href=\"https://www.webdevsummit.com + target=\"_blank\""
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-new-tab",
+              "label": "Opens a new browser tab"
+            },
+            {
+              "id": "target-section",
+              "label": "Navigates to a section on the same page"
+            },
+            {
+              "id": "target-email",
+              "label": "Opens the default email application"
+            },
+            {
+              "id": "target-page",
+              "label": "Navigates to another page on the same website"
+            }
+          ],
+          "oneToOne": true
+        },
+        {
+          "id": "web1.archive.p01.q05",
+          "courseId": "web1",
+          "type": "code-completion",
+          "prompt": "You have to add a table to the website with some information about the schedule. Complete the HTML code below by selecting and drag and drop the correct tags into the empty containers. The completed code should create a 2 × 2 table where text in the first row is bold and centered.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p01.q05, showing the photographed seven-token bank without the closing row tag."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "ungraded",
+            "maxPoints": 0,
+            "sourceNote": "The visible tag bank omits a closing row tag, so the photographed bank cannot complete the table. The repaired variant adds </tr>."
+          },
+          "code": "{{slot-01}}\n    {{slot-02}}\n        {{slot-03}}Time{{slot-04}}\n        {{slot-05}}Event{{slot-06}}\n    {{slot-07}}\n    {{slot-08}}\n        {{slot-09}}9:00 AM{{slot-10}}\n        {{slot-11}}Welcome Reception{{slot-12}}\n    {{slot-13}}\n{{slot-14}}",
+          "slots": [
+            {
+              "id": "slot-01",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-02",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-03",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-04",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-05",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-06",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-07",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-08",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-09",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-10",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-11",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-12",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-13",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-14",
+              "placeholder": "___"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "token-table-close",
+              "label": "</table>"
+            },
+            {
+              "id": "token-td-open",
+              "label": "<td>"
+            },
+            {
+              "id": "token-th-close",
+              "label": "</th>"
+            },
+            {
+              "id": "token-td-close",
+              "label": "</td>"
+            },
+            {
+              "id": "token-tr-open",
+              "label": "<tr>"
+            },
+            {
+              "id": "token-table-open",
+              "label": "<table>"
+            },
+            {
+              "id": "token-th-open",
+              "label": "<th>"
+            }
+          ],
+          "allowTokenReuse": true
+        },
+        {
+          "id": "web1.archive.p03.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "How many columns are shown at 400px screen width (see code below)?",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p03.q01 with only the two visible options."
+          },
+          "material": {
+            "id": "web1.archive.p03.q01.mat.css",
+            "type": "code",
+            "language": "css",
+            "title": "CSS",
+            "content": ".container {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n}\n\n@media (max-width: 800px) {\n    .container {\n        grid-template-columns: 1fr 1fr;\n    }\n}\n\n@media (max-width: 500px) {\n    .container {\n        grid-template-columns: 1fr;\n    }\n}"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "ungraded",
+            "maxPoints": 0,
+            "sourceNote": "Only options A (3) and B (2) were visible; the correct answer was among the cropped choices, so no provisional key is recorded."
+          },
+          "options": [
+            {
+              "id": "opt-3-columns",
+              "label": "3"
+            },
+            {
+              "id": "opt-2-columns",
+              "label": "2"
+            }
+          ]
+        },
+        {
+          "id": "web1.archive.p04.q01",
+          "courseId": "web1",
+          "type": "visual-choice",
+          "prompt": "How will the items be placed in the grid?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p04.q01 with only the two fully visible layouts."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "ungraded",
+            "maxPoints": 0,
+            "sourceNote": "Only layouts A and B were fully visible; the correct layout was cropped and is reconstructed in the repaired variant."
+          },
+          "choices": [
+            {
+              "id": "choice-a",
+              "label": "Layout A",
+              "layout": [
+                {
+                  "id": "choice-a-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-a-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-a-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-a-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "D"
+                }
+              ]
+            },
+            {
+              "id": "choice-b",
+              "label": "Layout B",
+              "layout": [
+                {
+                  "id": "choice-b-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-b-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-b-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-b-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "web1.archive.p04.q03",
+          "courseId": "web1",
+          "type": "visual-choice",
+          "prompt": "What would the layout look like if the .a rule was removed?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p04.q03 with only the two fully visible layouts; layout C was partially visible and a further fragment could not be assigned."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "ungraded",
+            "maxPoints": 0,
+            "sourceNote": "Layout C is only partially visible and the cropped C/D fragment cannot be assigned to an option with certainty, so no provisional key is recorded."
+          },
+          "choices": [
+            {
+              "id": "choice-a",
+              "label": "Layout A",
+              "layout": [
+                {
+                  "id": "choice-a-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-a-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": ""
+                },
+                {
+                  "id": "choice-a-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-a-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-a-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-a-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-b",
+              "label": "Layout B",
+              "layout": [
+                {
+                  "id": "choice-b-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-b-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-b-r0c2",
+                  "row": 0,
+                  "column": 2,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-b-r0c3",
+                  "row": 0,
+                  "column": 3,
+                  "label": "D"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "web1.archive.p04.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What happens if a fifth element is added?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p04.q05 with the four visible options."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "ungraded",
+            "maxPoints": 0,
+            "sourceNote": "The visible options contain no defensible correct answer for the shown code and the original wording may be ambiguous; the repaired variant adds a fifth option."
+          },
+          "options": [
+            {
+              "id": "opt-new-column",
+              "label": "It creates a new column"
+            },
+            {
+              "id": "opt-overlaps",
+              "label": "It overlaps existing items"
+            },
+            {
+              "id": "opt-disappears",
+              "label": "It disappears"
+            },
+            {
+              "id": "opt-new-row",
+              "label": "It creates a new row automatically"
+            }
+          ]
+        },
+        {
+          "id": "web1.archive.p05.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Based on the code above, which text input in the <textarea> field can be submitted?",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired single-select original of web1.p05.q03. The photographed exam expected one answer; the repaired variant is multi-select and also accepts the empty value.",
+            "confidence": "inferred"
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-web1-exam"
+          },
+          "options": [
+            {
+              "id": "opt-hello",
+              "label": "\"Hello\""
+            },
+            {
+              "id": "opt-web1-exam",
+              "label": "\"This is the WEB1 exam\""
+            },
+            {
+              "id": "opt-hi",
+              "label": "\"Hi\""
+            },
+            {
+              "id": "opt-empty",
+              "label": "\"\" (empty text)"
+            }
+          ]
+        },
+        {
+          "id": "web1.archive.p10.q01",
+          "courseId": "web1",
+          "type": "visual-completion",
+          "prompt": "How will the output in the browser window look after executing the JavaScript?",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "provenance": {
+            "source": "reconstructed",
+            "note": "Unrepaired original of web1.p10.q01. The photographed drag-and-drop tiles are unlettered, so the tile labels carry the tile text itself."
+          },
+          "difficulty": "intermediate",
+          "grading": {
+            "mode": "visual-completion",
+            "maxPoints": 2,
+            "expected": {
+              "cell-heading": "tile-web1-exam-black",
+              "cell-paragraph": "tile-ready-red"
+            }
+          },
+          "tiles": [
+            {
+              "id": "tile-welcome-red",
+              "label": "Welcome",
+              "text": "Welcome",
+              "color": "red",
+              "size": "large"
+            },
+            {
+              "id": "tile-web1-exam-black",
+              "label": "WEB1 Exam",
+              "text": "WEB1 Exam",
+              "color": "black",
+              "size": "large"
+            },
+            {
+              "id": "tile-ready-red",
+              "label": "Ready",
+              "text": "Ready",
+              "color": "red",
+              "size": "small"
+            },
+            {
+              "id": "tile-not-started-red",
+              "label": "Not started",
+              "text": "Not started",
+              "color": "red",
+              "size": "small"
+            },
+            {
+              "id": "tile-ready-black",
+              "label": "Ready",
+              "text": "Ready",
+              "color": "black",
+              "size": "small"
+            },
+            {
+              "id": "tile-not-started-black",
+              "label": "Not started",
+              "text": "Not started",
+              "color": "black",
+              "size": "small"
+            },
+            {
+              "id": "tile-web1-exam-red",
+              "label": "WEB1 Exam",
+              "text": "WEB1 Exam",
+              "color": "red",
+              "size": "large"
+            },
+            {
+              "id": "tile-welcome-black",
+              "label": "Welcome",
+              "text": "Welcome",
+              "color": "black",
+              "size": "large"
+            }
+          ],
+          "cells": [
+            {
+              "id": "cell-heading",
+              "row": 0,
+              "column": 0,
+              "label": "Heading"
+            },
+            {
+              "id": "cell-paragraph",
+              "row": 1,
+              "column": 0,
+              "label": "Paragraph"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web1-generated-mock-v1",
+      "courseId": "web1",
+      "version": 1,
+      "questions": [
+        {
+          "id": "web1.gen.p01.q01",
+          "courseId": "web1",
+          "type": "categorisation",
+          "prompt": "Classify the following HTML elements as semantic or non-semantic.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p01.semantic-elements.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: semantic HTML)"
+            ]
+          },
+          "grading": {
+            "mode": "categorisation",
+            "maxPoints": 1,
+            "expected": {
+              "tile-span": "category-non-semantic",
+              "tile-nav": "category-semantic",
+              "tile-div": "category-non-semantic",
+              "tile-header": "category-semantic",
+              "tile-article": "category-semantic"
+            }
+          },
+          "tiles": [
+            {
+              "id": "tile-span",
+              "label": "<span>"
+            },
+            {
+              "id": "tile-nav",
+              "label": "<nav>"
+            },
+            {
+              "id": "tile-div",
+              "label": "<div>"
+            },
+            {
+              "id": "tile-header",
+              "label": "<header>"
+            },
+            {
+              "id": "tile-article",
+              "label": "<article>"
+            }
+          ],
+          "categories": [
+            {
+              "id": "category-semantic",
+              "label": "Semantic"
+            },
+            {
+              "id": "category-non-semantic",
+              "label": "Non-semantic"
+            }
+          ],
+          "learningObjective": "Classify HTML elements as semantic or non-semantic by the meaning they convey.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.semantic-elements"
+        },
+        {
+          "id": "web1.gen.p01.q02",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Match each HTML <a> element with what happens when it is clicked.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p01.link-behaviour.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: links and URL forms)"
+            ]
+          },
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-page": "target-page",
+              "frag-mailto": "target-email",
+              "frag-anchor": "target-section",
+              "frag-external": "target-new-tab"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-page",
+              "label": "href=\"schedule.html\""
+            },
+            {
+              "id": "frag-mailto",
+              "label": "href=\"mailto:info@webdevsummit.com\""
+            },
+            {
+              "id": "frag-anchor",
+              "label": "href=\"#registration\""
+            },
+            {
+              "id": "frag-external",
+              "label": "href=\"https://devharbor.io\" target=\"_blank\""
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-new-tab",
+              "label": "Opens a new browser tab"
+            },
+            {
+              "id": "target-section",
+              "label": "Navigates to a section on the same page"
+            },
+            {
+              "id": "target-email",
+              "label": "Opens the default email application"
+            },
+            {
+              "id": "target-page",
+              "label": "Navigates to another page on the same website"
+            }
+          ],
+          "oneToOne": true,
+          "learningObjective": "Predict what happens when different href forms and target attributes are clicked.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.link-behaviour"
+        },
+        {
+          "id": "web1.gen.p01.q03",
+          "courseId": "web1",
+          "type": "code-completion",
+          "prompt": "Arrange the HTML tags so that they are nested correctly. The text \"The workshop starts on Friday.\" should be italic, strongly important, emphasized.",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p01.nesting.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: document structure and nesting)"
+            ]
+          },
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "slot-01": "token-i-open",
+              "slot-02": "token-strong-open",
+              "slot-03": "token-em-open",
+              "slot-04": "token-em-close",
+              "slot-05": "token-strong-close",
+              "slot-06": "token-i-close"
+            },
+            "acceptedAlternatives": [
+              {
+                "slot-01": "token-i-open",
+                "slot-02": "token-em-open",
+                "slot-03": "token-strong-open",
+                "slot-04": "token-strong-close",
+                "slot-05": "token-em-close",
+                "slot-06": "token-i-close"
+              },
+              {
+                "slot-01": "token-strong-open",
+                "slot-02": "token-i-open",
+                "slot-03": "token-em-open",
+                "slot-04": "token-em-close",
+                "slot-05": "token-i-close",
+                "slot-06": "token-strong-close"
+              },
+              {
+                "slot-01": "token-strong-open",
+                "slot-02": "token-em-open",
+                "slot-03": "token-i-open",
+                "slot-04": "token-i-close",
+                "slot-05": "token-em-close",
+                "slot-06": "token-strong-close"
+              },
+              {
+                "slot-01": "token-em-open",
+                "slot-02": "token-i-open",
+                "slot-03": "token-strong-open",
+                "slot-04": "token-strong-close",
+                "slot-05": "token-i-close",
+                "slot-06": "token-em-close"
+              },
+              {
+                "slot-01": "token-em-open",
+                "slot-02": "token-strong-open",
+                "slot-03": "token-i-open",
+                "slot-04": "token-i-close",
+                "slot-05": "token-strong-close",
+                "slot-06": "token-em-close"
+              }
+            ],
+            "sourceNote": "Any nesting order of the three opening tags is accepted as long as the closing tags appear in the reverse order."
+          },
+          "code": "<p>\n    {{slot-01}}{{slot-02}}{{slot-03}}The workshop starts on Friday.{{slot-04}}{{slot-05}}{{slot-06}}\n</p>",
+          "slots": [
+            {
+              "id": "slot-01",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-02",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-03",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-04",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-05",
+              "placeholder": "___"
+            },
+            {
+              "id": "slot-06",
+              "placeholder": "___"
+            }
+          ],
+          "tokens": [
+            {
+              "id": "token-mark-open",
+              "label": "<mark>"
+            },
+            {
+              "id": "token-em-close",
+              "label": "</em>"
+            },
+            {
+              "id": "token-b-open",
+              "label": "<b>"
+            },
+            {
+              "id": "token-mark-close",
+              "label": "</mark>"
+            },
+            {
+              "id": "token-b-close",
+              "label": "</b>"
+            },
+            {
+              "id": "token-i-open",
+              "label": "<i>"
+            },
+            {
+              "id": "token-strong-close",
+              "label": "</strong>"
+            },
+            {
+              "id": "token-i-close",
+              "label": "</i>"
+            },
+            {
+              "id": "token-strong-open",
+              "label": "<strong>"
+            },
+            {
+              "id": "token-em-open",
+              "label": "<em>"
+            }
+          ],
+          "learningObjective": "Nest inline HTML elements correctly, closing tags in the reverse opening order.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.nesting"
+        },
+        {
+          "id": "web1.gen.p02.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is the total width of the <div> elements?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p02.box-model-width.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: box model)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-120px"
+          },
+          "options": [
+            {
+              "id": "opt-window-width",
+              "label": "100% of the browser window width."
+            },
+            {
+              "id": "opt-100px",
+              "label": "100px"
+            },
+            {
+              "id": "opt-120px",
+              "label": "120px"
+            },
+            {
+              "id": "opt-110px",
+              "label": "110px"
+            }
+          ],
+          "learningObjective": "Compute the total rendered width of a content-box element from its width, padding, and border.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.box-model-width"
+        },
+        {
+          "id": "web1.gen.p02.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "The stylesheet styles paragraphs but never sets a width on them. Which property, set on a parent element, is inherited by child elements that have no rule of their own?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p02.inheritance.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: cascade, specificity, and inheritance)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-color"
+          },
+          "options": [
+            {
+              "id": "opt-color",
+              "label": "color"
+            },
+            {
+              "id": "opt-width",
+              "label": "width"
+            },
+            {
+              "id": "opt-padding",
+              "label": "padding"
+            },
+            {
+              "id": "opt-border",
+              "label": "border"
+            }
+          ],
+          "learningObjective": "Distinguish inherited CSS properties such as color from non-inherited layout properties such as width, padding, and border.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.inheritance"
+        },
+        {
+          "id": "web1.gen.p02.q03",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "The website uses different CSS selectors. Match the selector with its specificity level.",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p02.specificity.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: selectors and specificity)"
+            ]
+          },
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "frag-element": "target-lowest",
+              "frag-class": "target-medium",
+              "frag-id": "target-high",
+              "frag-inline": "target-highest"
+            }
+          },
+          "fragments": [
+            {
+              "id": "frag-element",
+              "label": "div"
+            },
+            {
+              "id": "frag-class",
+              "label": ".card"
+            },
+            {
+              "id": "frag-id",
+              "label": "#gallery"
+            },
+            {
+              "id": "frag-inline",
+              "label": "style=\"\""
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-lowest",
+              "label": "Lowest specificity"
+            },
+            {
+              "id": "target-medium",
+              "label": "Medium specificity"
+            },
+            {
+              "id": "target-high",
+              "label": "High specificity"
+            },
+            {
+              "id": "target-highest",
+              "label": "Highest specificity"
+            }
+          ],
+          "oneToOne": true,
+          "learningObjective": "Order element, class, id, and inline selectors by CSS specificity.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.specificity"
+        },
+        {
+          "id": "web1.gen.p03.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "How many columns are shown at 807px screen width (see code below)?",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p03.media-query-columns.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: responsive design and media queries)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2-columns"
+          },
+          "options": [
+            {
+              "id": "opt-1-column",
+              "label": "1"
+            },
+            {
+              "id": "opt-2-columns",
+              "label": "2"
+            },
+            {
+              "id": "opt-3-columns",
+              "label": "3"
+            }
+          ],
+          "learningObjective": "Apply media-query precedence to decide how many columns render at a given width.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p03.media-query-columns"
+        },
+        {
+          "id": "web1.gen.p03.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "A photo gallery uses the CSS below. What happens when the items no longer fit on one line?",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p03.flexbox-wrap.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: Flexbox)"
+            ]
+          },
+          "material": {
+            "id": "web1.gen.p03.q02.mat.css",
+            "type": "code",
+            "language": "css",
+            "title": "CSS",
+            "content": ".gallery {\n    display: flex;\n    flex-wrap: wrap;\n}"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-wrap-new-lines"
+          },
+          "options": [
+            {
+              "id": "opt-stack-like-blocks",
+              "label": "The items stack vertically like block elements"
+            },
+            {
+              "id": "opt-wrap-new-lines",
+              "label": "The items wrap onto new lines"
+            },
+            {
+              "id": "opt-overflow-one-line",
+              "label": "The items overflow the container on a single line"
+            },
+            {
+              "id": "opt-shrink-to-zero",
+              "label": "The items shrink until they disappear"
+            }
+          ],
+          "learningObjective": "Explain how flex-wrap moves overflowing items onto new lines in a flex container.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p03.flexbox-wrap"
+        },
+        {
+          "id": "web1.gen.p04.q01",
+          "courseId": "web1",
+          "type": "visual-choice",
+          "prompt": "How will the items be placed in the grid?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p04.grid-layout-choice.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: Grid)"
+            ]
+          },
+          "grading": {
+            "mode": "visual-choice",
+            "maxPoints": 1,
+            "expected": "choice-spanning"
+          },
+          "choices": [
+            {
+              "id": "choice-spanning",
+              "label": "Layout 1",
+              "layout": [
+                {
+                  "id": "choice-spanning-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "columnSpan": 2,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-spanning-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-spanning-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-spanning-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-spanning-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-doubled",
+              "label": "Layout 3",
+              "layout": [
+                {
+                  "id": "choice-doubled-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-doubled-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-doubled-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-doubled-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-doubled-r2c0",
+                  "row": 2,
+                  "column": 0,
+                  "label": "D"
+                },
+                {
+                  "id": "choice-doubled-r2c1",
+                  "row": 2,
+                  "column": 1,
+                  "label": ""
+                }
+              ]
+            },
+            {
+              "id": "choice-plain",
+              "label": "Layout 2",
+              "layout": [
+                {
+                  "id": "choice-plain-r0c0",
+                  "row": 0,
+                  "column": 0,
+                  "label": "A"
+                },
+                {
+                  "id": "choice-plain-r0c1",
+                  "row": 0,
+                  "column": 1,
+                  "label": "B"
+                },
+                {
+                  "id": "choice-plain-r1c0",
+                  "row": 1,
+                  "column": 0,
+                  "label": "C"
+                },
+                {
+                  "id": "choice-plain-r1c1",
+                  "row": 1,
+                  "column": 1,
+                  "label": "D"
+                }
+              ]
+            }
+          ],
+          "learningObjective": "Predict how auto-placement arranges items when one item spans every column.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.grid-layout-choice"
+        },
+        {
+          "id": "web1.gen.p04.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What happens if a fifth element is added?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p04.fifth-item.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: Grid auto-placement)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-fill-existing-row"
+          },
+          "options": [
+            {
+              "id": "opt-create-new-row",
+              "label": "It creates a new row (row 3) automatically"
+            },
+            {
+              "id": "opt-fill-existing-row",
+              "label": "It fills the empty cell next to D in the existing row 3"
+            },
+            {
+              "id": "opt-overlaps",
+              "label": "It overlaps existing items"
+            },
+            {
+              "id": "opt-new-column",
+              "label": "It creates a new column"
+            }
+          ],
+          "learningObjective": "Trace where auto-placement puts a fifth item after a full-width first row.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.fifth-item"
+        },
+        {
+          "id": "web1.gen.p05.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Based on the code above, which of the following telephone number formats would be considered valid?",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p05.phone-pattern.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: forms and native validation)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-807-464-6021"
+          },
+          "options": [
+            {
+              "id": "opt-8006-006-1850",
+              "label": "8006-006-1850"
+            },
+            {
+              "id": "opt-8482950325",
+              "label": "8482950325"
+            },
+            {
+              "id": "opt-807-464-6021",
+              "label": "807-464-6021"
+            },
+            {
+              "id": "opt-a13-239-1100",
+              "label": "A13-239-1100"
+            }
+          ],
+          "learningObjective": "Check candidate phone numbers against a digit-group pattern attribute.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.phone-pattern"
+        },
+        {
+          "id": "web1.gen.p05.q02",
+          "courseId": "web1",
+          "type": "matrix",
+          "prompt": "Classify each candidate Age value according to whether it will pass the Age field validation.",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p05.age-validity-matrix.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: native validation)"
+            ]
+          },
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 4,
+            "expected": {
+              "row-age-16": "invalid",
+              "row-age-17": "valid",
+              "row-age-66": "valid",
+              "row-age-67": "invalid"
+            }
+          },
+          "rows": [
+            {
+              "id": "row-age-16",
+              "label": "Age: 16"
+            },
+            {
+              "id": "row-age-17",
+              "label": "Age: 17"
+            },
+            {
+              "id": "row-age-66",
+              "label": "Age: 66"
+            },
+            {
+              "id": "row-age-67",
+              "label": "Age: 67"
+            }
+          ],
+          "columns": [
+            "valid",
+            "invalid"
+          ],
+          "learningObjective": "Classify age values against the min and max attributes of a number input.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.age-validity-matrix"
+        },
+        {
+          "id": "web1.gen.p06.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "The page shows pottery.jpg, a meaningful photo described as \"A potter shaping a clay bowl\". Which image element is the most accessible choice?",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p06.alt-text.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: accessible link and image text)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-descriptive-alt"
+          },
+          "options": [
+            {
+              "id": "opt-generic-alt",
+              "label": "<img src=\"pottery.jpg\" alt=\"image\">"
+            },
+            {
+              "id": "opt-missing-alt",
+              "label": "<img src=\"pottery.jpg\">"
+            },
+            {
+              "id": "opt-empty-alt",
+              "label": "<img src=\"pottery.jpg\" alt=\"\">"
+            },
+            {
+              "id": "opt-descriptive-alt",
+              "label": "<img src=\"pottery.jpg\" alt=\"A potter shaping a clay bowl\">"
+            }
+          ],
+          "learningObjective": "Choose meaningful alt text for an informative image and reject generic or missing alt values.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.alt-text"
+        },
+        {
+          "id": "web1.gen.p06.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which of these elements is focusable and activatable with the keyboard by default, without any extra attributes or scripts?",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p06.keyboard-focus.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/ (concept: keyboard focus)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-button"
+          },
+          "options": [
+            {
+              "id": "opt-div",
+              "label": "<div>"
+            },
+            {
+              "id": "opt-button",
+              "label": "<button>"
+            },
+            {
+              "id": "opt-h2",
+              "label": "<h2>"
+            },
+            {
+              "id": "opt-span",
+              "label": "<span>"
+            }
+          ],
+          "learningObjective": "Identify elements that receive keyboard focus by default, without extra attributes or scripts.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.keyboard-focus"
+        },
+        {
+          "id": "web1.gen.p07.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed first?",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p07.shadowed-output.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: scope and shadowing)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-stop"
+          },
+          "options": [
+            {
+              "id": "opt-error",
+              "label": "Error"
+            },
+            {
+              "id": "opt-stop",
+              "label": "Stop"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-start",
+              "label": "Start"
+            }
+          ],
+          "learningObjective": "Trace a shadowed local variable to predict the first console output.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.shadowed-output"
+        },
+        {
+          "id": "web1.gen.p08.q01",
+          "courseId": "web1",
+          "type": "matching",
+          "prompt": "Classify each statement according to whether it applies to const, let, or var. (Answer options can be reused.)",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p08.declaration-matching.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: const and let, var, scope)"
+            ]
+          },
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "expected": {
+              "stmt-initial-value": "target-const",
+              "stmt-hoisted-undefined": "target-var",
+              "stmt-tdz": "target-let"
+            }
+          },
+          "fragments": [
+            {
+              "id": "stmt-initial-value",
+              "label": "Must be given a value when it is declared"
+            },
+            {
+              "id": "stmt-hoisted-undefined",
+              "label": "Is hoisted with the value undefined"
+            },
+            {
+              "id": "stmt-tdz",
+              "label": "Throws a ReferenceError before its declaration inside the block"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-let",
+              "label": "let"
+            },
+            {
+              "id": "target-var",
+              "label": "var"
+            },
+            {
+              "id": "target-const",
+              "label": "const"
+            }
+          ],
+          "allowReuse": true,
+          "learningObjective": "Map declaration statements to the const, let, or var keyword they describe.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.declaration-matching"
+        },
+        {
+          "id": "web1.gen.p09.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is printed by the console.log()?",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p09.nested-call-output.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: function parameters and arguments)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-result-14"
+          },
+          "options": [
+            {
+              "id": "opt-result-7",
+              "label": "Result: 7"
+            },
+            {
+              "id": "opt-result-14",
+              "label": "Result: 14"
+            },
+            {
+              "id": "opt-14",
+              "label": "14"
+            },
+            {
+              "id": "opt-7",
+              "label": "7"
+            }
+          ],
+          "learningObjective": "Evaluate a nested function call and predict the formatted console output.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.nested-call-output"
+        },
+        {
+          "id": "web1.gen.p09.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does the third next() call return?",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p09.closure-counter.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: closures)",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09/ (revised topic/session material; preferred snapshot)"
+            ]
+          },
+          "material": {
+            "id": "web1.gen.p09.q02.mat.js",
+            "type": "code",
+            "language": "javascript",
+            "title": "JavaScript",
+            "content": "function makeCounter() {\n    let count = 3;\n    return function () {\n        count += 1;\n        return count;\n    };\n}\n\nconst next = makeCounter();\nnext();\nnext();\nnext();"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-6"
+          },
+          "options": [
+            {
+              "id": "opt-6",
+              "label": "6"
+            },
+            {
+              "id": "opt-5",
+              "label": "5"
+            },
+            {
+              "id": "opt-3",
+              "label": "3"
+            },
+            {
+              "id": "opt-7",
+              "label": "7"
+            }
+          ],
+          "learningObjective": "Trace a counter closure to predict the value returned by the third call.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.closure-counter"
+        },
+        {
+          "id": "web1.gen.p10.q01",
+          "courseId": "web1",
+          "type": "visual-completion",
+          "prompt": "How will the output in the browser window look after executing the JavaScript?",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p10.browser-output.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: DOM selection and mutation)"
+            ]
+          },
+          "grading": {
+            "mode": "visual-completion",
+            "maxPoints": 2,
+            "expected": {
+              "cell-heading": "tile-chapter-two-black",
+              "cell-paragraph": "tile-ready-crimson"
+            }
+          },
+          "tiles": [
+            {
+              "id": "tile-chapter-two-black",
+              "label": "Chapter Two",
+              "text": "Chapter Two",
+              "color": "black",
+              "size": "large"
+            },
+            {
+              "id": "tile-standby-crimson",
+              "label": "Standby",
+              "text": "Standby",
+              "color": "crimson",
+              "size": "small"
+            },
+            {
+              "id": "tile-hello-there-black",
+              "label": "Hello there",
+              "text": "Hello there",
+              "color": "black",
+              "size": "large"
+            },
+            {
+              "id": "tile-ready-crimson",
+              "label": "Ready",
+              "text": "Ready",
+              "color": "crimson",
+              "size": "small"
+            },
+            {
+              "id": "tile-chapter-two-crimson",
+              "label": "Chapter Two",
+              "text": "Chapter Two",
+              "color": "crimson",
+              "size": "large"
+            },
+            {
+              "id": "tile-hello-there-crimson",
+              "label": "Hello there",
+              "text": "Hello there",
+              "color": "crimson",
+              "size": "large"
+            },
+            {
+              "id": "tile-standby-black",
+              "label": "Standby",
+              "text": "Standby",
+              "color": "black",
+              "size": "small"
+            },
+            {
+              "id": "tile-ready-black",
+              "label": "Ready",
+              "text": "Ready",
+              "color": "black",
+              "size": "small"
+            }
+          ],
+          "cells": [
+            {
+              "id": "cell-heading",
+              "row": 0,
+              "column": 0,
+              "label": "Heading"
+            },
+            {
+              "id": "cell-paragraph",
+              "row": 1,
+              "column": 0,
+              "label": "Paragraph"
+            }
+          ],
+          "learningObjective": "Predict the browser window after textContent and style.color updates run.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p10.browser-output"
+        },
+        {
+          "id": "web1.gen.p10.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "A script writes learner-supplied text into a paragraph. Which element property shows the text as plain text and never parses embedded tags?",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p10.textcontent-vs-innerhtml.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: textContent versus innerHTML)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-textcontent"
+          },
+          "options": [
+            {
+              "id": "opt-value",
+              "label": "value"
+            },
+            {
+              "id": "opt-outerhtml",
+              "label": "outerHTML"
+            },
+            {
+              "id": "opt-textcontent",
+              "label": "textContent"
+            },
+            {
+              "id": "opt-innerhtml",
+              "label": "innerHTML"
+            }
+          ],
+          "learningObjective": "Choose textContent over innerHTML when learner-supplied text must never be parsed as HTML.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p10.textcontent-vs-innerhtml"
+        },
+        {
+          "id": "web1.gen.p11.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What is shown after the 4th click?",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p11.toggle-clicks.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: event registration)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-idle"
+          },
+          "options": [
+            {
+              "id": "opt-idle",
+              "label": "Idle"
+            },
+            {
+              "id": "opt-busy",
+              "label": "Busy"
+            },
+            {
+              "id": "opt-text",
+              "label": "text"
+            },
+            {
+              "id": "opt-empty",
+              "label": "Nothing (the <p> element is empty)"
+            }
+          ],
+          "learningObjective": "Simulate repeated click handling to predict the toggled message text.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.toggle-clicks"
+        },
+        {
+          "id": "web1.gen.p11.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "The click handler should stop running when the user leaves the page section. Which method removes a handler that was registered with addEventListener()?",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p11.remove-event-listener.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: registering and removing event handlers)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-removeeventlistener"
+          },
+          "options": [
+            {
+              "id": "opt-off",
+              "label": "off()"
+            },
+            {
+              "id": "opt-removeeventlistener",
+              "label": "removeEventListener()"
+            },
+            {
+              "id": "opt-detachevent",
+              "label": "detachEvent()"
+            },
+            {
+              "id": "opt-unbind",
+              "label": "unbind()"
+            }
+          ],
+          "learningObjective": "Name the method that removes a handler registered with addEventListener.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.remove-event-listener"
+        },
+        {
+          "id": "web1.gen.p12.q01",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does the console.log() print?",
+          "topics": [
+            "web1.json"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p12.json-indexing.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: JSON parsing and indexing)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-349"
+          },
+          "options": [
+            {
+              "id": "opt-449",
+              "label": "449"
+            },
+            {
+              "id": "opt-349",
+              "label": "349"
+            },
+            {
+              "id": "opt-undefined",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-849",
+              "label": "849"
+            }
+          ],
+          "learningObjective": "Read a JSON array by index and access a property of the selected record.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.json-indexing"
+        },
+        {
+          "id": "web1.gen.p12.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "The fetch call finishes, but the server answers 404 Not Found. The promise is not rejected. What must the code check to detect this?",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p12.fetch-status-check.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: Fetch response and HTTP error handling)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-response-ok"
+          },
+          "options": [
+            {
+              "id": "opt-response-ok",
+              "label": "response.ok"
+            },
+            {
+              "id": "opt-promise-status",
+              "label": "promise.status"
+            },
+            {
+              "id": "opt-catch-covers-http",
+              "label": "Nothing: .catch already covers HTTP errors"
+            },
+            {
+              "id": "opt-response-rejected",
+              "label": "response.rejected"
+            }
+          ],
+          "learningObjective": "Distinguish rejected fetch promises from resolved HTTP errors and check response.ok for the latter.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.fetch-status-check"
+        },
+        {
+          "id": "web1.gen.p12.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which rewrite of the .then(response => response.json()) chain behaves the same way inside an async function?",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated from the course note archive; this concept may exceed the photographed WEB1 exam scope. Generated practice item from base web1.gen.p12.async-await.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/ (concept: promises and async/await)",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09/ (revised topic/session material; preferred snapshot)"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-await-both"
+          },
+          "options": [
+            {
+              "id": "opt-await-both",
+              "label": "const response = await fetch(\"products.json\");\nconst data = await response.json();"
+            },
+            {
+              "id": "opt-await-json-only",
+              "label": "const data = await response.json();"
+            },
+            {
+              "id": "opt-no-await",
+              "label": "const data = response.json();"
+            },
+            {
+              "id": "opt-await-fetch-only",
+              "label": "const data = await fetch(\"products.json\");"
+            }
+          ],
+          "learningObjective": "Rewrite a .then fetch chain as an equivalent async/await sequence.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.async-await"
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "web1.reconstructed.exam",
+      "courseId": "web1",
+      "blueprintId": "web1.reconstructed.blueprint",
+      "title": "WEB1 reconstructed test exam",
+      "version": 1,
+      "pages": [
+        {
+          "id": "web1.reconstructed.page-01",
+          "title": "HTML Fundamentals",
+          "questionIds": [
+            "web1.p01.q01",
+            "web1.p01.q02",
+            "web1.p01.q03",
+            "web1.p01.q04",
+            "web1.p01.q05"
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-02",
+          "title": "CSS Fundamentals",
+          "questionIds": [
+            "web1.p02.q01",
+            "web1.p02.q02",
+            "web1.p02.q03",
+            "web1.p02.q04",
+            "web1.p02.q05"
+          ],
+          "materials": [
+            {
+              "id": "web1.p02.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML",
+              "content": "<!DOCTYPE html>\n<html>\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>WEB1 Exam</title>\n    <link href=\"css/styles.css\" type=\"text/css\" rel=\"stylesheet\" />\n</head>\n\n<body>\n    <header>\n        <h1>Awesome Products</h1>\n        <nav>\n            <ul>\n                <li><a href=\"index.html\">Home</a></li>\n                <li><a href=\"products.html\">Products</a></li>\n                <li><a href=\"about.html\">About</a></li>\n                <li><a href=\"contact.html\">Contact</a></li>\n            </ul>\n        </nav>\n    </header>\n\n    <main>\n        <div id=\"awesomeProducts\" class=\"content\">\n            <h2>Products</h2>\n            <img src=\"shoppingBasket.png\" alt=\"Shopping basket image\" />\n            <p style=\"color: red;\">\n                Buy awesome products from our online store! We offer a wide range of high-quality items, including\n                electronics, fashion, home goods, and more. Our products are carefully selected to ensure that you get\n                the best value for your money. Shop now and enjoy fast shipping and excellent customer service.\n            </p>\n        </div>\n\n        <div id=\"mission\" class=\"content\">\n            <h2>Mission</h2>\n            <img src=\"mission.png\" alt=\"Mission image\" />\n            <p>\n                <!-- Remaining HTML not captured -->\n            </p>\n        </div>\n    </main>\n</body>\n</html>"
+            },
+            {
+              "id": "web1.p02.mat.css",
+              "type": "code",
+              "language": "css",
+              "title": "css/styles.css",
+              "content": "div {\n    width: 100px;\n    padding: 10px;\n    border: 5px solid black;\n    box-sizing: content-box;\n}\n\np {\n    color: blue;\n}"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-03",
+          "title": "Responsive Design",
+          "questionIds": [
+            "web1.p03.q01"
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-04",
+          "title": "CSS Grid",
+          "questionIds": [
+            "web1.p04.q01",
+            "web1.p04.q02",
+            "web1.p04.q03",
+            "web1.p04.q04",
+            "web1.p04.q05"
+          ],
+          "materials": [
+            {
+              "id": "web1.p04.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML and CSS",
+              "content": "<head>\n    <meta charset=\"utf-8\">\n    <title>WEB1 Exam</title>\n    <style>\n        .container {\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 10px;\n        }\n\n        .item {\n            background-color: lightblue;\n            padding: 20px;\n            text-align: center;\n        }\n\n        .a {\n            grid-column: 1 / 3;\n        }\n    </style>\n</head>\n\n<body>\n    <div class=\"container\">\n        <div class=\"item a\">A</div>\n        <div class=\"item b\">B</div>\n        <div class=\"item c\">C</div>\n        <div class=\"item d\">D</div>\n    </div>"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-05",
+          "title": "HTML Forms and Validation",
+          "questionIds": [
+            "web1.p05.q01",
+            "web1.p05.q02",
+            "web1.p05.q03",
+            "web1.p05.q04",
+            "web1.p05.q05"
+          ],
+          "materials": [
+            {
+              "id": "web1.p05.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML",
+              "content": "<!-- Beginning of form, fieldset, First Name and Last Name input omitted: not visible -->\n    <!-- Last Name input begins above the visible area -->\n        id=\"lastName\"\n        name=\"lastName\"\n        required\n        minlength=\"2\"\n        maxlength=\"20\">\n\n    <label for=\"email\">Email</label>\n    <input\n        type=\"email\"\n        id=\"email\"\n        name=\"email\"\n        required>\n\n    <label for=\"phone\">Phone Number</label>\n    <input\n        type=\"tel\"\n        id=\"phone\"\n        name=\"phone\"\n        pattern=\"[0-9]{3}-[0-9]{2}-[0-9]{3}\"\n        required>\n\n    <label for=\"age\">Age</label>\n    <input\n        type=\"number\"\n        id=\"age\"\n        name=\"age\"\n        min=\"18\"\n        max=\"65\">\n\n    <label for=\"comment\">Comment</label>\n    <textarea\n        id=\"comment\"\n        name=\"comment\"\n        minlength=\"10\"\n        maxlength=\"100\">\n    </textarea><!-- Closing tag inferred -->\n\n    <!-- Any intervening content is not visible -->\n    <input type=\"submit\" value=\"Submit\">\n</fieldset>\n</form>"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-06",
+          "title": "Web Accessibility",
+          "questionIds": [
+            "web1.p06.q01",
+            "web1.p06.q02",
+            "web1.p06.q03"
+          ],
+          "materials": [
+            {
+              "id": "web1.p06.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML",
+              "content": "<body>\n    <a href=\"#main-content\">Skip to main content</a>\n\n    <header>\n        <h1>VIA Travel</h1>\n    </header>\n\n    <nav>\n        <a href=\"index.html\">Home</a>\n        <a href=\"destinations.html\">Read more</a>\n    </nav>\n\n    <main id=\"main-content\">\n        <h2>Paris</h2>\n\n        <img src=\"paris.jpg\">\n\n        <p style=\"color: #cccccc; background: #ffffff;\">\n            Visit Paris this summer.\n        </p>\n\n        <a href=\"booking.html\">Click here</a>\n    </main>\n\n    <!-- Footer opening tag partially visible; footer contents missing -->\n</body>"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-07",
+          "title": "JavaScript Variable Scope",
+          "questionIds": [
+            "web1.p07.q01",
+            "web1.p07.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.p07.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "Shared JavaScript",
+              "content": "let message = \"Hello\";\nfunction greet() {\n    let message = \"Hi\";\n    console.log(message);\n}\n\ngreet();\nconsole.log(message);"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-08",
+          "title": "JavaScript Variable Declarations",
+          "questionIds": [
+            "web1.p08.q01",
+            "web1.p08.q02"
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-09",
+          "title": "JavaScript Functions",
+          "questionIds": [
+            "web1.p09.q01",
+            "web1.p09.q02",
+            "web1.p09.q03"
+          ],
+          "materials": [
+            {
+              "id": "web1.p09.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "Shared JavaScript",
+              "content": "let x = 10;\n\nfunction calculate(a) {\n    let x = a * 2;\n    return x;\n}\n\nfunction display(value) {\n    return \"Result: \" + value;\n}\n\nlet result = display(calculate(5));\n\nconsole.log(result);\nconsole.log(x);"
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-10",
+          "title": "DOM Manipulation",
+          "questionIds": [
+            "web1.p10.q01"
+          ],
+          "materials": [
+            {
+              "id": "web1.p10.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "HTML",
+              "content": "<h1 id=\"title\">Welcome</h1>\n\n<p id=\"status\">Not started</p>"
+            },
+            {
+              "id": "web1.p10.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "let heading = document.getElementById(\"title\");\n\nlet status = document.getElementById(\"status\");\n\nheading.textContent = \"WEB1 Exam\";\n\nstatus.style.color = \"red\";\n\nstatus.textContent = \"Ready\";"
+            },
+            {
+              "id": "web1.p10.mat.preview",
+              "type": "browser-preview",
+              "title": "Browser window before JavaScript",
+              "tiles": [
+                {
+                  "id": "web1.p10.preview.heading",
+                  "text": "Welcome",
+                  "color": "black",
+                  "size": "large"
+                },
+                {
+                  "id": "web1.p10.preview.paragraph",
+                  "text": "Not started",
+                  "color": "black",
+                  "size": "small"
+                }
+              ],
+              "viewport": {
+                "width": 360,
+                "height": 160
+              }
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-11",
+          "title": "JavaScript Event Handling",
+          "questionIds": [
+            "web1.p11.q01",
+            "web1.p11.q02",
+            "web1.p11.q03"
+          ],
+          "materials": [
+            {
+              "id": "web1.p11.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "HTML",
+              "content": "<button id=\"btn\">Change</button>\n\n<p id=\"message\">Ready</p>"
+            },
+            {
+              "id": "web1.p11.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "let text = \"Ready\";\n\ndocument.getElementById(\"btn\")\n    .addEventListener(\"click\", function () {\n\n        if (text === \"Ready\") {\n            text = \"Running\";\n        }\n        else {\n            text = \"Ready\";\n        }\n\n        document.getElementById(\"message\")\n            .textContent = text;\n    });"
+            },
+            {
+              "id": "web1.p11.mat.preview",
+              "type": "browser-preview",
+              "title": "Browser window (initial state)",
+              "tiles": [
+                {
+                  "id": "web1.p11.preview.button",
+                  "text": "Change",
+                  "control": "button"
+                },
+                {
+                  "id": "web1.p11.preview.message",
+                  "text": "Ready"
+                }
+              ],
+              "viewport": {
+                "width": 360,
+                "height": 160
+              }
+            }
+          ]
+        },
+        {
+          "id": "web1.reconstructed.page-12",
+          "title": "JSON and Fetch API",
+          "questionIds": [
+            "web1.p12.q01",
+            "web1.p12.q02",
+            "web1.p12.q03",
+            "web1.p12.q04",
+            "web1.p12.q05"
+          ],
+          "materials": [
+            {
+              "id": "web1.p12.mat.json",
+              "type": "code",
+              "language": "json",
+              "title": "products.json",
+              "content": "[\n    {\n        \"name\": \"Keyboard\",\n        \"price\": 299\n    },\n    {\n        \"name\": \"Mouse\",\n        \"price\": 149\n    }\n]"
+            },
+            {
+              "id": "web1.p12.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "fetch(\"products.json\")\n    .then(response => response.json())\n    .then(data => {\n        console.log(data[1].price);\n    });"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web1.generated.mock.exam",
+      "courseId": "web1",
+      "blueprintId": "web1.generated.blueprint",
+      "title": "WEB1 generated mock exam",
+      "version": 1,
+      "pages": [
+        {
+          "id": "web1.generated.page-01",
+          "title": "HTML Fundamentals",
+          "questionIds": [
+            "web1.gen.p01.q01",
+            "web1.gen.p01.q02",
+            "web1.gen.p01.q03"
+          ]
+        },
+        {
+          "id": "web1.generated.page-02",
+          "title": "CSS Fundamentals",
+          "questionIds": [
+            "web1.gen.p02.q01",
+            "web1.gen.p02.q02",
+            "web1.gen.p02.q03"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p02.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML",
+              "content": "<!DOCTYPE html>\n<html>\n\n<head>\n    <meta charset=\"utf-8\">\n    <title>Northside Books</title>\n    <link href=\"css/styles.css\" type=\"text/css\" rel=\"stylesheet\" />\n</head>\n\n<body>\n    <header>\n        <h1>Northside Books</h1>\n    </header>\n\n    <main>\n        <div id=\"gallery\" class=\"card\">\n            <h2>Products</h2>\n            <p style=\"color: red;\">\n                Browse the current Northside Books catalogue and find your favourites.\n            </p>\n        </div>\n\n        <div id=\"mission\" class=\"card\">\n            <h2>Mission</h2>\n            <p>\n                Good tools make good work.\n            </p>\n        </div>\n    </main>\n</body>\n</html>"
+            },
+            {
+              "id": "web1.gen.p02.mat.css",
+              "type": "code",
+              "language": "css",
+              "title": "css/styles.css",
+              "content": "div {\n    width: 100px;\n    padding: 5px;\n    border: 5px solid black;\n    box-sizing: content-box;\n}\n\np {\n    color: green;\n}"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-03",
+          "title": "Responsive Design",
+          "questionIds": [
+            "web1.gen.p03.q01",
+            "web1.gen.p03.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p03.mat.css",
+              "type": "code",
+              "language": "css",
+              "title": "CSS",
+              "content": ".cards {\n    display: grid;\n    grid-template-columns: 1fr 1fr 1fr;\n}\n\n@media (max-width: 900px) {\n    .cards {\n        grid-template-columns: 1fr 1fr;\n    }\n}\n\n@media (max-width: 500px) {\n    .cards {\n        grid-template-columns: 1fr;\n    }\n}"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-04",
+          "title": "CSS Grid",
+          "questionIds": [
+            "web1.gen.p04.q01",
+            "web1.gen.p04.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p04.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML and CSS",
+              "content": "<head>\n    <meta charset=\"utf-8\">\n    <title>WEB1 Practice</title>\n    <style>\n        .container {\n            display: grid;\n            grid-template-columns: 1fr 1fr;\n            gap: 8px;\n        }\n\n        .item {\n            background-color: lightblue;\n            padding: 20px;\n            text-align: center;\n        }\n\n        .a {\n            grid-column: 1 / 3;\n        }\n    </style>\n</head>\n\n<body>\n    <div class=\"container\">\n        <div class=\"item a\">A</div>\n        <div class=\"item b\">B</div>\n        <div class=\"item c\">C</div>\n        <div class=\"item d\">D</div>\n    </div>"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-05",
+          "title": "HTML Forms and Validation",
+          "questionIds": [
+            "web1.gen.p05.q01",
+            "web1.gen.p05.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p05.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "Shared HTML",
+              "content": "<form>\n    <fieldset>\n        <label for=\"age\">Age</label>\n        <input\n            type=\"number\"\n            id=\"age\"\n            name=\"age\"\n            min=\"17\"\n            max=\"66\">\n\n        <label for=\"phone\">Phone Number</label>\n        <input\n            type=\"tel\"\n            id=\"phone\"\n            name=\"phone\"\n            pattern=\"[0-9]{3}-[0-9]{3}-[0-9]{4}\"\n            required>\n    </fieldset>\n</form>"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-06",
+          "title": "Web Accessibility",
+          "questionIds": [
+            "web1.gen.p06.q01",
+            "web1.gen.p06.q02"
+          ]
+        },
+        {
+          "id": "web1.generated.page-07",
+          "title": "JavaScript Variable Scope",
+          "questionIds": [
+            "web1.gen.p07.q01"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p07.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "Shared JavaScript",
+              "content": "let label = \"Start\";\nfunction update() {\n    let label = \"Stop\";\n    console.log(label);\n}\n\nupdate();\nconsole.log(label);"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-08",
+          "title": "JavaScript Variable Declarations",
+          "questionIds": [
+            "web1.gen.p08.q01"
+          ]
+        },
+        {
+          "id": "web1.generated.page-09",
+          "title": "JavaScript Functions",
+          "questionIds": [
+            "web1.gen.p09.q01",
+            "web1.gen.p09.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p09.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "Shared JavaScript",
+              "content": "function scale(n) {\n    return n * 2;\n}\n\nfunction describe(value) {\n    return \"Result: \" + value;\n}\n\nconsole.log(describe(scale(7)));"
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-10",
+          "title": "DOM Manipulation",
+          "questionIds": [
+            "web1.gen.p10.q01",
+            "web1.gen.p10.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p10.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "HTML",
+              "content": "<h1 id=\"title\">Hello there</h1>\n\n<p id=\"status\">Standby</p>"
+            },
+            {
+              "id": "web1.gen.p10.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "let heading = document.getElementById(\"title\");\n\nlet status = document.getElementById(\"status\");\n\nheading.textContent = \"Chapter Two\";\n\nstatus.style.color = \"crimson\";\n\nstatus.textContent = \"Ready\";"
+            },
+            {
+              "id": "web1.gen.p10.mat.preview",
+              "type": "browser-preview",
+              "title": "Browser window before JavaScript",
+              "tiles": [
+                {
+                  "id": "web1.gen.p10.preview.heading",
+                  "text": "Hello there",
+                  "color": "black",
+                  "size": "large"
+                },
+                {
+                  "id": "web1.gen.p10.preview.paragraph",
+                  "text": "Standby",
+                  "color": "black",
+                  "size": "small"
+                }
+              ],
+              "viewport": {
+                "width": 360,
+                "height": 160
+              }
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-11",
+          "title": "JavaScript Event Handling",
+          "questionIds": [
+            "web1.gen.p11.q01",
+            "web1.gen.p11.q02"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p11.mat.html",
+              "type": "code",
+              "language": "html",
+              "title": "HTML",
+              "content": "<button id=\"btn\">Change</button>\n\n<p id=\"message\">Idle</p>"
+            },
+            {
+              "id": "web1.gen.p11.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "let text = \"Idle\";\n\ndocument.getElementById(\"btn\")\n    .addEventListener(\"click\", function () {\n\n        if (text === \"Idle\") {\n            text = \"Busy\";\n        }\n        else {\n            text = \"Idle\";\n        }\n\n        document.getElementById(\"message\")\n            .textContent = text;\n    });"
+            },
+            {
+              "id": "web1.gen.p11.mat.preview",
+              "type": "browser-preview",
+              "title": "Browser window (initial state)",
+              "tiles": [
+                {
+                  "id": "web1.gen.p11.preview.button",
+                  "text": "Change",
+                  "control": "button"
+                },
+                {
+                  "id": "web1.gen.p11.preview.message",
+                  "text": "Idle"
+                }
+              ],
+              "viewport": {
+                "width": 360,
+                "height": 160
+              }
+            }
+          ]
+        },
+        {
+          "id": "web1.generated.page-12",
+          "title": "JSON and Fetch API",
+          "questionIds": [
+            "web1.gen.p12.q01",
+            "web1.gen.p12.q02",
+            "web1.gen.p12.q03"
+          ],
+          "materials": [
+            {
+              "id": "web1.gen.p12.mat.json",
+              "type": "code",
+              "language": "json",
+              "title": "products.json",
+              "content": "[\n    {\n        \"name\": \"Monitor\",\n        \"price\": 349\n    },\n    {\n        \"name\": \"Webcam\",\n        \"price\": 849\n    },\n    {\n        \"name\": \"Dock\",\n        \"price\": 449\n    },\n    {\n        \"name\": \"Cable\",\n        \"price\": 299\n    }\n]"
+            },
+            {
+              "id": "web1.gen.p12.mat.js",
+              "type": "code",
+              "language": "javascript",
+              "title": "JavaScript",
+              "content": "fetch(\"products.json\")\n    .then(response => response.json())\n    .then(data => {\n        console.log(data[0].price);\n    });"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

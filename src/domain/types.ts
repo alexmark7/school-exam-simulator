@@ -188,6 +188,10 @@ export interface QuestionBase {
   difficulty?: 'introductory' | 'intermediate' | 'advanced' | string;
   grading: GradingRule;
   explanation?: string;
+  /** Generated practice: the learning objective, stored separately from the learner-visible prompt. */
+  learningObjective?: string;
+  /** Generated practice: the reproducible seed used to derive this item. */
+  generationSeed?: string;
 }
 
 export interface SingleSelectQuestion extends QuestionBase {
@@ -225,6 +229,10 @@ export interface CodeCompletionQuestion extends QuestionBase {
   type: 'code-completion';
   code: string;
   slots: CodeSlot[];
+  /** Reusable drag-and-drop token bank shown beside the code. */
+  tokens?: MatchingTile[];
+  /** Whether one token may fill more than one slot. */
+  allowTokenReuse?: boolean;
 }
 
 export interface CodeAnnotationQuestion extends QuestionBase {
@@ -234,9 +242,17 @@ export interface CodeAnnotationQuestion extends QuestionBase {
   annotations: MatchingTile[];
 }
 
+export interface VisualChoiceOption {
+  id: string;
+  label: string;
+  /** Per-choice visual layout geometry for sketch-style answer options. */
+  layout?: LayoutCell[];
+  [key: string]: JsonValue | LayoutCell[] | undefined;
+}
+
 export interface VisualChoiceQuestion extends QuestionBase {
   type: 'visual-choice';
-  choices: MatchingTile[];
+  choices: VisualChoiceOption[];
   layout?: LayoutCell[];
 }
 

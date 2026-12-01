@@ -288,9 +288,26 @@ function addQuestionChecks(
   if ('tiles' in question) checkLocalIds(question.tiles, 'tiles');
   if ('categories' in question) checkLocalIds(question.categories, 'categories');
   if ('slots' in question) checkLocalIds(question.slots, 'slots');
+  if ('tokens' in question) checkLocalIds(question.tokens, 'tokens');
   if ('annotations' in question) checkLocalIds(question.annotations, 'annotations');
   if ('choices' in question) checkLocalIds(question.choices, 'choices');
   if ('cells' in question) checkLocalIds(question.cells, 'cells');
+  if (question.type === 'visual-choice') {
+    const layoutCellIds = new Set<string>();
+    const checkLayoutCell = (cells: Array<{ id: string }> | undefined, collection: string) => {
+      cells?.forEach((cell, cellIndex) => {
+        const cellPath = `${questionPath}.${collection}.${cellIndex}.id`;
+        if (layoutCellIds.has(cell.id)) {
+          errors.push(issue(cellPath, `Duplicate ID ${cell.id}`, 'duplicate-id'));
+        }
+        layoutCellIds.add(cell.id);
+      });
+    };
+    question.choices.forEach((choice, choiceIndex) => {
+      checkLayoutCell(choice.layout, `choices.${choiceIndex}.layout`);
+    });
+    checkLayoutCell(question.layout, 'layout');
+  }
 
   if (question.material) addMaterialChecks(question.material, `${questionPath}.material`, errors);
   addMaterialCollectionChecks(question.materials, `${questionPath}.materials`, errors);

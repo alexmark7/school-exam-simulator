@@ -162,4 +162,57 @@ describe('domain import schema', () => {
 
     expect(importBundleSchema.safeParse(bundle).success).toBe(true);
   });
+
+  it('preserves WEB1 payload extensions: tokens, per-choice layouts, learning metadata', () => {
+    const bundle = structuredClone(syntheticJavaBundle) as unknown as TestBundle;
+    const question = bundle.questionBanks[0].questions[0] as unknown as Record<string, unknown>;
+    question.type = 'code-completion';
+    question.code = '<p>{{slot-1}}</p>';
+    question.slots = [{ id: 'slot-1', placeholder: '___' }];
+    question.tokens = [
+      { id: 'token-a', label: '<b>' },
+      { id: 'token-b', label: '</b>' },
+    ];
+    question.allowTokenReuse = true;
+    question.learningObjective = 'Close opened elements in the correct order.';
+    question.generationSeed = 'web1:v1:attempt-1:base';
+    question.grading = { mode: 'code-slots', expected: { 'slot-1': 'token-a' }, maxPoints: 1 };
+
+    const result = importBundleSchema.parse(bundle);
+    const parsed = result.questionBanks[0].questions[0];
+    if (parsed.type !== 'code-completion') throw new Error('expected code-completion');
+    expect(parsed.tokens?.map((token) => token.id)).toEqual(['token-a', 'token-b']);
+    expect(parsed.allowTokenReuse).toBe(true);
+    expect(parsed.learningObjective).toBe('Close opened elements in the correct order.');
+    expect(parsed.generationSeed).toBe('web1:v1:attempt-1:base');
+
+    const visual = {
+      ...question,
+      id: 'synthetic-java.q2',
+      type: 'visual-choice',
+      choices: [
+        {
+          id: 'choice-a',
+          label: 'Layout A',
+          layout: [{ id: 'choice-a-r0c0', row: 0, column: 0, columnSpan: 2, label: 'A' }],
+        },
+        {
+          id: 'choice-b',
+          label: 'Layout B',
+          layout: [
+            { id: 'choice-b-r0c0', row: 0, column: 0, label: 'B' },
+            { id: 'choice-b-r0c1', row: 0, column: 1, label: '' },
+          ],
+        },
+      ],
+      grading: { mode: 'visual-choice', expected: 'choice-a', maxPoints: 1 },
+    } as unknown as Record<string, unknown>;
+    type BundleQuestion = (typeof bundle.questionBanks)[0]['questions'][number];
+    bundle.questionBanks[0].questions[1] = visual as unknown as BundleQuestion;
+    const visualResult = importBundleSchema.parse(bundle);
+    const parsedVisual = visualResult.questionBanks[0].questions[1];
+    if (parsedVisual.type !== 'visual-choice') throw new Error('expected visual-choice');
+    expect(parsedVisual.choices[0].layout?.[0]).toMatchObject({ columnSpan: 2, label: 'A' });
+    expect(parsedVisual.grading.expected).toBe('choice-a');
+  });
 });
