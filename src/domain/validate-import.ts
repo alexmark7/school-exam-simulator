@@ -1,4 +1,4 @@
-import type { Exam, GradingMode, ImportBundle, Material, Question } from './types';
+import type { Exam, GradingMode, ImportBundle, Material, Question, Topic } from './types';
 import type { QuestionType } from './question-types';
 import { importBundleSchema } from './schema';
 
@@ -81,6 +81,17 @@ function addRecordIdChecks(
     }
     ids.add(id);
   });
+}
+
+function addTopicOwnershipCheck(
+  topic: Topic,
+  path: string,
+  courseId: string,
+  errors: ValidationIssue[],
+): void {
+  if (topic.courseId !== undefined && topic.courseId !== courseId) {
+    errors.push(issue(path, `Topic must belong to course ${courseId}`, 'course-ownership'));
+  }
 }
 
 function addCourseOwner(owners: CourseOwners, id: string, courseId: string): void {
@@ -311,6 +322,9 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
   const errors: ValidationIssue[] = [];
   const courseId = bundle.course.id;
   const topicIds = addDuplicateChecks(bundle.course.topics, 'course.topics', errors);
+  bundle.course.topics.forEach((topic, index) => {
+    addTopicOwnershipCheck(topic, `course.topics.${index}.courseId`, courseId, errors);
+  });
   addStringDuplicateChecks(bundle.course.blueprintIds, 'course.blueprintIds', errors);
   addStringDuplicateChecks(bundle.course.examIds, 'course.examIds', errors);
 

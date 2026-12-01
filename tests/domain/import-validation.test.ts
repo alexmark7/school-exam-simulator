@@ -4,7 +4,7 @@ import textMatrixBundle from '../../data/demo/text-matrix-fixture.json';
 import { validateImport } from '../../src/domain/validate-import';
 
 type MutableBundle = {
-  course: { topics: Array<{ id: string }> };
+  course: { topics: Array<{ id: string; courseId?: string }> };
   blueprints: Array<{ id: string; courseId: string; pageQuestionIds?: string[][] }>;
   questionBanks: Array<{
     questions: Array<{
@@ -64,6 +64,21 @@ describe('validateImport', () => {
     expect(report.valid).toBe(false);
     expect(report.errors.some((error) => error.path.includes('topics'))).toBe(true);
     expect(report.errors.some((error) => error.path.includes('exams.0.courseId'))).toBe(true);
+  });
+
+  it('rejects a topic that belongs to another course', () => {
+    const bundle = cloneJava();
+    bundle.course.topics[0].courseId = 'other-course';
+
+    const report = validateImport(bundle);
+
+    expect(report.valid).toBe(false);
+    expect(
+      report.errors.some(
+        (error) =>
+          error.path === 'course.topics.0.courseId' && error.code === 'course-ownership',
+      ),
+    ).toBe(true);
   });
 
   it('rejects malformed input without executing imported content', () => {
