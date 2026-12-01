@@ -1,0 +1,215 @@
+import type { DragEvent } from 'react';
+import type {
+  LayoutCell,
+  MatchingTile,
+  VisualCompletionQuestion as VisualCompletionModel,
+} from '../../domain/types';
+import type { QuestionRendererProps } from './renderer-registry';
+import {
+  assignPlacement,
+  describeBrowserTile,
+  emitZoneKeyedAnswer,
+  findKeyForValue,
+  placementMessage,
+  readAnswerRecord,
+  removalMessage,
+  removeZoneAssignment,
+  useDragSelection,
+  writeAnswerRecord,
+} from './drag-state';
+import { Announcer, BrowserTileContent, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+
+/**
+ * Visual completion renderer: a browser-window layout whose labelled cells are
+ * drop zones, plus a draggable bank of text/colour/size tiles. The answer maps
+ * each cell (zone) to the tile (item) placed in it.
+ *
+ * The expected after state is never prefilled - cells start empty and the
+ * learner composes the output themselves. A tile occupies one cell at a time;
+ * placing it elsewhere moves it. Tile colour and size come from the tile data
+ * and only known-safe colour keywords are applied as styles; the metadata is
+ * always visible as text as well.
+ */
+
+function isUsableSpan(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 1;
+}
+
+function isUsableCell(cell: LayoutCell): boolean {
+  return (
+    typeof cell.row === 'number' &&
+    Number.isInteger(cell.row) &&
+    cell.row >= 0 &&
+    typeof cell.column === 'number' &&
+    Number.isInteger(cell.column) &&
+    cell.column >= 0
+  );
+}
+
+function cellLabel(cell: LayoutCell): string {
+  return typeof cell.label === 'string' && cell.label !== '' ? cell.label : cell.id;
+}
+
+export function VisualCompletionQuestion({
+  question,
+  answer,
+  onChange,
+  mode,
+  feedback,
+}: QuestionRendererProps<VisualCompletionModel>) {
+  const record = readAnswerRecord(answer);
+  const selection = useDragSelection();
+  const review = mode === 'review' ? feedback : undefined;
+
+  const tileById = new Map<string, MatchingTile>(question.tiles.map((tile) => [tile.id, tile]));
+  const cellById = new Map<string, LayoutCell>(question.cells.map((cell) => [cell.id, cell]));
+  const cells = question.cells.filter(isUsableCell);
+  const zoneLabel = (cellId: string) => `${cellLabel(cellById.get(cellId) ?? { id: cellId, row: 0, column: 0 })} area`;
+
+  let rows = 0;
+  let columns = 0;
+  cells.forEach((cell) => {
+    rows = Math.max(rows, cell.row + (isUsableSpan(cell.rowSpan) ? cell.rowSpan : 1));
+    columns = Math.max(columns, cell.column + (isUsableSpan(cell.columnSpan) ? cell.columnSpan : 1));
+  });
+
+  const place = (cellId: string, tileId: string) => {
+    const result = assignPlacement(record, { direction: 'zone-keyed', reuseAllowed: false }, cellId, tileId);
+    onChange(writeAnswerRecord(result.record));
+    const placedTile = tileById.get(tileId);
+    selection.announce(
+      placementMessage(
+        placedTile !== undefined ? describeBrowserTile(placedTile) : tileId,
+        zoneLabel(cellId),
+        result.replacedItemId !== undefined && tileById.get(result.replacedItemId) !== undefined
+          ? describeBrowserTile(tileById.get(result.replacedItemId) as MatchingTile)
+          : undefined,
+        result.movedFromZoneId !== undefined ? zoneLabel(result.movedFromZoneId) : undefined,
+      ),
+    );
+    selection.clear();
+  };
+
+  const dropPlace = (event: DragEvent<HTMLButtonElement>, cellId: string) => {
+    event.preventDefault();
+    const tileId = event.dataTransfer.getData('text/plain');
+    if (!tileById.has(tileId)) {
+      selection.announce('That tile does not belong to this question.');
+      return;
+    }
+    place(cellId, tileId);
+  };
+
+  const remove = (cellId: string) => {
+    const removed = removeZoneAssignment(record, cellId);
+    if (removed.removedItemId === undefined) return;
+    const tile = tileById.get(removed.removedItemId);
+    emitZoneKeyedAnswer(onChange, removed.record);
+    selection.announce(
+      removalMessage(tile !== undefined ? describeBrowserTile(tile) : removed.removedItemId, zoneLabel(cellId)),
+    );
+  };
+
+  return (
+    <div className="visual-completion">
+      <div className="browser-frame" aria-label="Browser window layout">
+        <div
+          className="completion-grid"
+          style={{
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+          }}
+        >
+          {cells.map((cell) => {
+            const placedTileId = record[cell.id];
+            const placedTile = placedTileId !== undefined ? tileById.get(placedTileId) : undefined;
+            const label = cellLabel(cell);
+            const assignment = review?.assignments?.find((entry) => entry.keyId === cell.id);
+            const reviewState =
+              assignment === undefined
+                ? undefined
+                : assignment.correct
+                  ? 'correct'
+                  : assignment.answered
+                    ? 'incorrect'
+                    : 'unanswered';
+            return (
+              <div
+                key={cell.id}
+                className="completion-cell"
+                data-cell-id={cell.id}
+                style={{
+                  gridRow: `${cell.row + 1} / span ${isUsableSpan(cell.rowSpan) ? cell.rowSpan : 1}`,
+                  gridColumn: `${cell.column + 1} / span ${isUsableSpan(cell.columnSpan) ? cell.columnSpan : 1}`,
+                }}
+              >
+                <span className="cell-label">{label}</span>
+                <ZoneButton
+                  zoneId={cell.id}
+                  name={`${label} area`}
+                  occupied={placedTileId !== undefined}
+                  hasSelection={selection.selectedItemId !== null}
+                  onPlace={() => {
+                    const selected = selection.selectedItemId;
+                    if (selected !== null) {
+                      place(cell.id, selected);
+                    }
+                  }}
+                  onDropItem={(event) => dropPlace(event, cell.id)}
+                  onRemove={() => remove(cell.id)}
+                  onCancelSelection={selection.cancel}
+                  onEmptyClick={() => selection.announce('Select a tile first.')}
+                  reviewState={reviewState}
+                >
+                  {placedTile !== undefined ? (
+                    <BrowserTileContent tile={placedTile} />
+                  ) : placedTileId !== undefined ? (
+                    'Previously placed tile'
+                  ) : (
+                    'Drop or place a tile here'
+                  )}
+                </ZoneButton>
+                {placedTile !== undefined ? (
+                  <RemoveButton
+                    name={`Remove ${describeBrowserTile(placedTile)} from ${label}`}
+                    onRemove={() => remove(cell.id)}
+                  >
+                    Remove
+                  </RemoveButton>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="tile-bank">
+        <p className="bank-title">Tiles</p>
+        <ul className="tile-list">
+          {question.tiles.map((tile) => {
+            const used = findKeyForValue(record, tile.id) !== undefined;
+            return (
+              <li key={tile.id}>
+                <TileButton
+                  tileId={tile.id}
+                  label={describeBrowserTile(tile)}
+                  selected={selection.selectedItemId === tile.id}
+                  usedSomewhere={used}
+                  onSelect={() => selection.select(tile.id, describeBrowserTile(tile))}
+                  onCancel={selection.cancel}
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData('text/plain', tile.id);
+                    event.dataTransfer.effectAllowed = 'copy';
+                  }}
+                >
+                  <BrowserTileContent tile={tile} />
+                </TileButton>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="bank-hint">Each tile fills one area of the browser window.</p>
+      </div>
+      <Announcer message={selection.announcement} />
+    </div>
+  );
+}

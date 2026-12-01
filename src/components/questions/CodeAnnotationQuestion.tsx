@@ -1,0 +1,291 @@
+import { Fragment } from 'react';
+import type { DragEvent } from 'react';
+import type { AnnotationTarget, CodeAnnotationQuestion as CodeAnnotationModel } from '../../domain/types';
+import type { QuestionRendererProps } from './renderer-registry';
+import {
+  assignPlacement,
+  emitZoneKeyedAnswer,
+  findKeyForValue,
+  placementMessage,
+  readAnswerRecord,
+  removalMessage,
+  removeZoneAssignment,
+  useDragSelection,
+  writeAnswerRecord,
+} from './drag-state';
+import { Announcer, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+
+/**
+ * Code annotation renderer: annotation targets anchored into the code and a
+ * draggable annotation bank. The answer maps each target (zone) to the
+ * annotation (item) placed on it.
+ *
+ * A target with a usable, non-overlapping `start`/`end` range is highlighted
+ * in place as a marked, keyboard-activatable anchor. Targets without usable
+ * offsets fall back to a labelled marker list under the code, so malformed or
+ * partially captured data never breaks the question. Annotation placement
+ * follows the same stable-ID tile model as the other drag families; each
+ * annotation is placed on one target at a time and placing it elsewhere moves
+ * it.
+ */
+
+interface RangedTarget {
+  target: AnnotationTarget;
+  marker: number;
+  start: number;
+  end: number;
+}
+
+interface AnnotationSegments {
+  segments: Array<{ kind: 'text'; text: string } | { kind: 'target'; entry: RangedTarget; text: string }>;
+  ranged: RangedTarget[];
+  fallback: Array<{ target: AnnotationTarget; marker: number }>;
+}
+
+function targetLabel(target: AnnotationTarget): string {
+  return target.label ?? target.id;
+}
+
+function buildAnnotationSegments(code: string, targets: readonly AnnotationTarget[]): AnnotationSegments {
+  const entries = targets.map((target, index) => ({ target, marker: index + 1 }));
+
+  const candidates: Array<{ target: AnnotationTarget; marker: number; start: number; end: number; valid: boolean }> =
+    entries.map((entry) => {
+      const { start, end } = entry.target;
+      const valid =
+        typeof start === 'number' &&
+        typeof end === 'number' &&
+        Number.isInteger(start) &&
+        Number.isInteger(end) &&
+        start >= 0 &&
+        end > start &&
+        end <= code.length;
+      return {
+        target: entry.target,
+        marker: entry.marker,
+        start: valid && typeof start === 'number' ? start : -1,
+        end: valid && typeof end === 'number' ? end : -1,
+        valid,
+      };
+    });
+
+  // Greedy range selection in document order; overlapping or malformed ranges
+  // degrade to the labelled-marker fallback instead of corrupting the code.
+  const accepted: RangedTarget[] = [];
+  let cursor = 0;
+  candidates
+    .filter((candidate) => candidate.valid)
+    .sort((a, b) => a.start - b.start)
+    .forEach((candidate) => {
+      if (candidate.start >= cursor) {
+        accepted.push({ target: candidate.target, marker: candidate.marker, start: candidate.start, end: candidate.end });
+        cursor = candidate.end;
+      } else {
+        candidate.valid = false;
+      }
+    });
+
+  const fallback = candidates
+    .filter((candidate) => !candidate.valid)
+    .map((candidate) => ({ target: candidate.target, marker: candidate.marker }));
+
+  const segments: AnnotationSegments['segments'] = [];
+  let textCursor = 0;
+  accepted.forEach((entry) => {
+    if (entry.start > textCursor) {
+      segments.push({ kind: 'text', text: code.slice(textCursor, entry.start) });
+    }
+    segments.push({ kind: 'target', entry, text: code.slice(entry.start, entry.end) });
+    textCursor = entry.end;
+  });
+  if (textCursor < code.length) {
+    segments.push({ kind: 'text', text: code.slice(textCursor) });
+  }
+
+  return { segments, ranged: accepted, fallback };
+}
+
+export function CodeAnnotationQuestion({
+  question,
+  answer,
+  onChange,
+  mode,
+  feedback,
+}: QuestionRendererProps<CodeAnnotationModel>) {
+  const record = readAnswerRecord(answer);
+  const selection = useDragSelection();
+  const review = mode === 'review' ? feedback : undefined;
+
+  const annotationById = new Map(question.annotations.map((annotation) => [annotation.id, annotation]));
+  const { segments, fallback } = buildAnnotationSegments(question.code, question.targets);
+  const languageLabel = question.language ?? 'code';
+
+  const annotationLabel = (annotationId: string) =>
+    annotationById.get(annotationId)?.label ?? annotationId;
+
+  const place = (targetId: string, annotationId: string) => {
+    const result = assignPlacement(
+      record,
+      { direction: 'zone-keyed', reuseAllowed: false },
+      targetId,
+      annotationId,
+    );
+    onChange(writeAnswerRecord(result.record));
+    selection.announce(
+      placementMessage(
+        annotationLabel(annotationId),
+        `annotation target ${targetId}`,
+        result.replacedItemId !== undefined ? annotationLabel(result.replacedItemId) : undefined,
+        result.movedFromZoneId !== undefined ? `annotation target ${result.movedFromZoneId}` : undefined,
+      ),
+    );
+    selection.clear();
+  };
+
+  const dropPlace = (event: DragEvent<HTMLButtonElement>, targetId: string) => {
+    event.preventDefault();
+    const annotationId = event.dataTransfer.getData('text/plain');
+    if (!annotationById.has(annotationId)) {
+      selection.announce('That annotation does not belong to this question.');
+      return;
+    }
+    place(targetId, annotationId);
+  };
+
+  const remove = (targetId: string) => {
+    const removed = removeZoneAssignment(record, targetId);
+    if (removed.removedItemId === undefined) return;
+    emitZoneKeyedAnswer(onChange, removed.record);
+    selection.announce(removalMessage(annotationLabel(removed.removedItemId), `annotation target ${targetId}`));
+  };
+
+  const reviewStateFor = (targetId: string) => {
+    const assignment = review?.assignments?.find((entry) => entry.keyId === targetId);
+    if (assignment === undefined) return undefined;
+    return assignment.correct ? 'correct' : assignment.answered ? 'incorrect' : 'unanswered';
+  };
+
+  const placedContent = (targetId: string, placeholder: string) => {
+    const placedId = record[targetId];
+    if (placedId === undefined) return placeholder;
+    const annotation = annotationById.get(placedId);
+    return annotation !== undefined ? annotation.label : 'Previously placed annotation';
+  };
+
+  return (
+    <div className="code-annotation">
+      <div className="code-frame" data-language={languageLabel}>
+        <span className="code-language">{languageLabel}</span>
+        <pre className="code-pre">
+          <code>
+            {segments.map((segment, index) => {
+              if (segment.kind === 'text') {
+                return <Fragment key={index}>{segment.text}</Fragment>;
+              }
+              const placedId = record[segment.entry.target.id];
+              return (
+                <mark
+                  key={index}
+                  className="annotation-target"
+                  data-target-id={segment.entry.target.id}
+                  data-correct={placedId === undefined ? undefined : reviewStateFor(segment.entry.target.id) === 'correct' ? 'true' : 'false'}
+                >
+                  <ZoneButton
+                    zoneId={segment.entry.target.id}
+                    name={`Annotation target ${segment.entry.marker}: ${targetLabel(segment.entry.target)}`}
+                    occupied={placedId !== undefined}
+                    hasSelection={selection.selectedItemId !== null}
+                    onPlace={() => {
+                      const selected = selection.selectedItemId;
+                      if (selected !== null) {
+                        place(segment.entry.target.id, selected);
+                      }
+                    }}
+                    onDropItem={(event) => dropPlace(event, segment.entry.target.id)}
+                    onRemove={() => remove(segment.entry.target.id)}
+                    onCancelSelection={selection.cancel}
+                    onEmptyClick={() => selection.announce('Select an annotation first.')}
+                    reviewState={reviewStateFor(segment.entry.target.id)}
+                    className="annotation-anchor"
+                  >
+                    {placedContent(segment.entry.target.id, segment.text)}
+                  </ZoneButton>
+                  <sup className="target-marker" aria-hidden="true">
+                    {segment.entry.marker}
+                  </sup>
+                </mark>
+              );
+            })}
+          </code>
+        </pre>
+      </div>
+      {fallback.length > 0 ? (
+        <ul className="annotation-fallback">
+          {fallback.map((entry) => {
+            const placedId = record[entry.target.id];
+            return (
+              <li key={entry.target.id} className="fallback-target" data-target-id={entry.target.id}>
+                <span className="zone-label">
+                  {`Target ${entry.marker}: ${targetLabel(entry.target)}`}
+                </span>
+                <ZoneButton
+                  zoneId={entry.target.id}
+                  name={`Annotation target ${entry.marker}: ${targetLabel(entry.target)}`}
+                  occupied={placedId !== undefined}
+                  hasSelection={selection.selectedItemId !== null}
+                  onPlace={() => {
+                    const selected = selection.selectedItemId;
+                    if (selected !== null) {
+                      place(entry.target.id, selected);
+                    }
+                  }}
+                  onDropItem={(event) => dropPlace(event, entry.target.id)}
+                  onRemove={() => remove(entry.target.id)}
+                  onCancelSelection={selection.cancel}
+                  onEmptyClick={() => selection.announce('Select an annotation first.')}
+                  reviewState={reviewStateFor(entry.target.id)}
+                >
+                  {placedContent(entry.target.id, 'Drop or place an annotation here')}
+                </ZoneButton>
+                {placedId !== undefined ? (
+                  <RemoveButton
+                    name={`Remove ${placedContent(entry.target.id, '')} from target ${entry.marker}`}
+                    onRemove={() => remove(entry.target.id)}
+                  >
+                    Remove
+                  </RemoveButton>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      <div className="tile-bank">
+        <p className="bank-title">Annotations</p>
+        <ul className="tile-list">
+          {question.annotations.map((annotation) => {
+            const used = findKeyForValue(record, annotation.id) !== undefined;
+            return (
+              <li key={annotation.id}>
+                <TileButton
+                  tileId={annotation.id}
+                  label={annotation.label}
+                  selected={selection.selectedItemId === annotation.id}
+                  usedSomewhere={used}
+                  onSelect={() => selection.select(annotation.id, annotation.label)}
+                  onCancel={selection.cancel}
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData('text/plain', annotation.id);
+                    event.dataTransfer.effectAllowed = 'copy';
+                  }}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        <p className="bank-hint">Each annotation labels one target.</p>
+      </div>
+      <Announcer message={selection.announcement} />
+    </div>
+  );
+}

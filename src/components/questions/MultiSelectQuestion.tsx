@@ -1,0 +1,62 @@
+import type { MultiSelectQuestion as MultiSelectModel } from '../../domain/types';
+import type { QuestionRendererProps } from './renderer-registry';
+import { formatOptionLetter } from './drag-state';
+
+/**
+ * Multi-select renderer: native, independent checkboxes over stable option
+ * IDs. The emitted array is always a fresh array in question display order;
+ * the incoming answer is never mutated and duplicates are never produced.
+ */
+export function MultiSelectQuestion({
+  question,
+  answer,
+  onChange,
+  idPrefix,
+}: QuestionRendererProps<MultiSelectModel>) {
+  const prefix = idPrefix ?? question.id;
+  const selected = Array.isArray(answer)
+    ? answer.filter((value): value is string => typeof value === 'string')
+    : [];
+
+  const toggle = (optionId: string) => {
+    const chosen = new Set(selected);
+    if (chosen.has(optionId)) {
+      chosen.delete(optionId);
+    } else {
+      chosen.add(optionId);
+    }
+    onChange(question.options.filter((option) => chosen.has(option.id)).map((option) => option.id));
+  };
+
+  return (
+    <div className="option-list" role="group" aria-labelledby={`${prefix}-prompt`}>
+      {question.options.map((option, index) => {
+        const inputId = `${prefix}-option-${option.id}`;
+        const letter = formatOptionLetter(index, option.label);
+        return (
+          <div key={option.id} className="option" data-option-id={option.id}>
+            <input
+              type="checkbox"
+              id={inputId}
+              name={`${prefix}-choice`}
+              value={option.id}
+              checked={selected.includes(option.id)}
+              onChange={() => toggle(option.id)}
+            />
+            <label htmlFor={inputId}>
+              {letter !== null ? (
+                <span className="option-letter" aria-hidden="true">
+                  {letter}
+                </span>
+              ) : null}
+              <span className="option-label">{option.label}</span>
+              {option.description !== undefined ? (
+                <span className="option-description">{option.description}</span>
+              ) : null}
+            </label>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

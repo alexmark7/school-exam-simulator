@@ -1,0 +1,189 @@
+import type { DragEvent, ReactNode } from 'react';
+import type { MatchingTile } from '../../domain/types';
+import { browserTileStyle, SAFE_TILE_COLORS } from './drag-state';
+
+/**
+ * Native controls shared by every drag-capable question family.
+ *
+ * Bank tiles and drop zones are real `<button>`s, so click, Enter, and Space
+ * all activate them natively and they are reachable by keyboard tabbing alone.
+ * Escape cancels an active selection; Delete or Backspace removes the
+ * assignment in the focused zone; an explicit Remove button offers the same
+ * removal without a keyboard. Native HTML5 drag events are wired alongside the
+ * button semantics so both interaction styles perform the same operation.
+ */
+
+/** Polite live region for placement and removal announcements. */
+export function Announcer({ message }: { message: string }) {
+  return (
+    <div className="sr-only" role="status" aria-live="polite">
+      {message}
+    </div>
+  );
+}
+
+export interface TileButtonProps {
+  tileId: string;
+  /** Full accessible name of the tile. */
+  label: string;
+  selected: boolean;
+  /** True when the tile currently holds an assignment somewhere. */
+  usedSomewhere: boolean;
+  onSelect: () => void;
+  onCancel: () => void;
+  onDragStart: (event: DragEvent<HTMLButtonElement>) => void;
+  /** Optional rich content (letter, browser text, colour, size); defaults to the plain label. */
+  children?: ReactNode;
+}
+
+/** One bank tile: a native button that is also natively draggable. */
+export function TileButton({
+  tileId,
+  label,
+  selected,
+  usedSomewhere,
+  onSelect,
+  onCancel,
+  onDragStart,
+  children,
+}: TileButtonProps) {
+  return (
+    <button
+      type="button"
+      className="tile-button"
+      data-tile-id={tileId}
+      data-selected={selected || undefined}
+      data-used={usedSomewhere || undefined}
+      draggable
+      aria-pressed={selected}
+      aria-label={label}
+      onClick={onSelect}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onCancel();
+        }
+      }}
+      onDragStart={onDragStart}
+    >
+      {children ?? label}
+    </button>
+  );
+}
+
+export interface ZoneButtonProps {
+  zoneId: string;
+  /** Full accessible name of the zone, e.g. `Answer area for href="index.html"`. */
+  name: string;
+  occupied: boolean;
+  /** False for zones that hold lists (categories); their removal happens per placed item. */
+  removable?: boolean;
+  hasSelection: boolean;
+  onPlace: () => void;
+  onDropItem: (event: DragEvent<HTMLButtonElement>) => void;
+  onRemove: () => void;
+  onCancelSelection: () => void;
+  /** Clicking an empty zone with no selection. */
+  onEmptyClick?: () => void;
+  /** Review-mode correctness of this zone's assignment; never rendered in exam mode. */
+  reviewState?: 'correct' | 'incorrect' | 'unanswered';
+  className?: string;
+  children: ReactNode;
+}
+
+/** One drop zone: a native button that also accepts HTML5 drops. */
+export function ZoneButton({
+  zoneId,
+  name,
+  occupied,
+  removable = true,
+  hasSelection,
+  onPlace,
+  onDropItem,
+  onRemove,
+  onCancelSelection,
+  onEmptyClick,
+  reviewState,
+  className,
+  children,
+}: ZoneButtonProps) {
+  return (
+    <button
+      type="button"
+      className={className === undefined ? 'zone-button' : `zone-button ${className}`}
+      data-zone-id={zoneId}
+      data-occupied={occupied || undefined}
+      data-correct={reviewState === undefined ? undefined : reviewState === 'correct' ? 'true' : 'false'}
+      aria-label={name}
+      onClick={() => {
+        if (hasSelection) {
+          onPlace();
+        } else {
+          onEmptyClick?.();
+        }
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onCancelSelection();
+        } else if (removable && occupied && (event.key === 'Delete' || event.key === 'Backspace')) {
+          event.preventDefault();
+          onRemove();
+        }
+      }}
+      onDragOver={(event) => event.preventDefault()}
+      onDrop={onDropItem}
+    >
+      {children}
+    </button>
+  );
+}
+
+export interface RemoveButtonProps {
+  /** Full accessible name, e.g. `Remove <tr> from Row 2`. */
+  name: string;
+  onRemove: () => void;
+  children: ReactNode;
+}
+
+/** Explicit removal control rendered beside an occupied zone or placed tile. */
+export function RemoveButton({ name, onRemove, children }: RemoveButtonProps) {
+  return (
+    <button type="button" className="remove-button" aria-label={name} onClick={onRemove}>
+      {children}
+    </button>
+  );
+}
+
+/**
+ * Rich content of a browser-output tile: the letter badge, the styled text,
+ * and the visible colour/size metadata. Everything is data-driven text; the
+ * tile is never interpreted as markup.
+ */
+export function BrowserTileContent({ tile }: { tile: MatchingTile }) {
+  const text = typeof tile.text === 'string' ? tile.text : undefined;
+  const color = typeof tile.color === 'string' ? tile.color : undefined;
+  const size = typeof tile.size === 'string' ? tile.size : undefined;
+  return (
+    <span className="browser-tile">
+      <span className="tile-letter" aria-hidden="true">
+        {tile.label}
+      </span>
+      {text !== undefined ? (
+        <span className="tile-text" style={browserTileStyle(color, size)}>
+          {text}
+        </span>
+      ) : null}
+      {color !== undefined || size !== undefined ? (
+        <span className="tile-meta">
+          {color !== undefined && SAFE_TILE_COLORS.has(color) ? (
+            <span className="color-dot" style={{ backgroundColor: color }} aria-hidden="true" />
+          ) : null}
+          {color !== undefined ? <span>{color}</span> : null}
+          {color !== undefined && size !== undefined ? <span aria-hidden="true">, </span> : null}
+          {size !== undefined ? <span>{size}</span> : null}
+        </span>
+      ) : null}
+    </span>
+  );
+}

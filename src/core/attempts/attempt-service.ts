@@ -32,6 +32,18 @@ export interface SubmittedAttempt extends Attempt {
   submittedAt: number;
 }
 
+/**
+ * A submitted attempt as persisted history can honestly describe it. The
+ * repository guarantees stored history records are submitted, but
+ * `submittedAt` is a schema-passthrough field, so restored or imported
+ * records may not carry it. `submitAttempt` still returns the stricter
+ * `SubmittedAttempt`, whose timestamp is always concrete.
+ */
+export interface StoredSubmittedAttempt extends Attempt {
+  status: 'submitted';
+  submittedAt?: number;
+}
+
 export interface RestoredAttempt {
   /** The course's single in-progress attempt, when one was saved. */
   attempt?: Attempt;
@@ -64,7 +76,7 @@ export interface AttemptService {
   /** Lists the course's submitted attempts, newest first. */
   listAttemptSummaries(courseId: string): AttemptSummary[];
   /** Reads one submitted attempt for a course, preserving its stored result. */
-  getSubmittedAttempt(courseId: string, attemptId: string): SubmittedAttempt | undefined;
+  getSubmittedAttempt(courseId: string, attemptId: string): StoredSubmittedAttempt | undefined;
 }
 
 export interface AttemptServiceOptions {
@@ -271,12 +283,15 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       return summaries.sort((a, b) => (b.submittedAt ?? -Infinity) - (a.submittedAt ?? -Infinity));
     },
 
-    getSubmittedAttempt(courseId: string, attemptId: string): SubmittedAttempt | undefined {
+    getSubmittedAttempt(courseId: string, attemptId: string): StoredSubmittedAttempt | undefined {
       const submitted = loadState(courseId).submitted.find((candidate) => candidate.id === attemptId);
       if (!submitted || submitted.status !== 'submitted') return undefined;
       const submittedAt = readSubmittedAt(submitted);
       return {
         ...submitted,
+        // The guard above proved the record is submitted; restating it keeps
+        // the honest narrowed type without a cast.
+        status: 'submitted' as const,
         ...(submittedAt === undefined ? {} : { submittedAt }),
       };
     },

@@ -270,6 +270,34 @@ describe('attempt service: submitAttempt', () => {
     expect(restarted.getSubmittedAttempt(TEXT_COURSE, submitted.id)).toBeUndefined();
   });
 
+  it('resolves submitted history records even when the passthrough timestamp is absent', () => {
+    const { service, store } = createHarness();
+    const submitted = service.submitAttempt({
+      ...service.createAttempt(javaExam()),
+      answers: javaAnswers(),
+    });
+
+    // Simulate a legacy or imported record that predates the timestamp field.
+    const raw = JSON.parse(store.read(JAVA_COURSE) ?? '{}') as {
+      submitted?: Array<Record<string, unknown>>;
+    };
+    delete raw.submitted?.[0]?.submittedAt;
+    store.rawWrite(JAVA_COURSE, JSON.stringify(raw));
+
+    const restarted = createAttemptService({
+      getRegistration: (courseId) => getCourse(courseId),
+      store,
+    });
+    const restored = restarted.getSubmittedAttempt(JAVA_COURSE, submitted.id);
+
+    expect(restored).toBeDefined();
+    expect(restored?.id).toBe(submitted.id);
+    expect(restored?.status).toBe('submitted');
+    expect(restored?.result).toEqual(submitted.result);
+    expect(restored?.submittedAt).toBeUndefined();
+    expect(restarted.listAttemptSummaries(JAVA_COURSE)[0].submittedAt).toBeUndefined();
+  });
+
   it('submits exactly once', () => {
     const { service } = createHarness();
     const attempt = service.createAttempt(javaExam());

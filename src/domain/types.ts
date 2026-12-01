@@ -228,6 +228,8 @@ export interface CategorisationQuestion extends QuestionBase {
 export interface CodeCompletionQuestion extends QuestionBase {
   type: 'code-completion';
   code: string;
+  /** Optional syntax label shown beside the inline code; renderers show a generic label when absent. */
+  language?: string;
   slots: CodeSlot[];
   /** Reusable drag-and-drop token bank shown beside the code. */
   tokens?: MatchingTile[];
@@ -238,6 +240,8 @@ export interface CodeCompletionQuestion extends QuestionBase {
 export interface CodeAnnotationQuestion extends QuestionBase {
   type: 'code-annotation';
   code: string;
+  /** Optional syntax label shown beside the code; renderers show a generic label when absent. */
+  language?: string;
   targets: AnnotationTarget[];
   annotations: MatchingTile[];
 }

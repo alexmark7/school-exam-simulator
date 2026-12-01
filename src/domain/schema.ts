@@ -164,6 +164,7 @@ const questionSchemas = [
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[5]),
     code: z.string(),
+    language: z.string().trim().min(1).optional(),
     slots: z.array(slotSchema).min(1),
     tokens: z.array(tileSchema).optional(),
     allowTokenReuse: z.boolean().optional(),
@@ -171,6 +172,7 @@ const questionSchemas = [
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[6]),
     code: z.string(),
+    language: z.string().trim().min(1).optional(),
     targets: z.array(annotationTargetSchema).min(1),
     annotations: z.array(tileSchema).min(1),
   }),

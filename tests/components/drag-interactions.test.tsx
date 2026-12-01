@@ -1,0 +1,497 @@
+import { fireEvent, screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { gradeQuestion } from '../../src/core/grading/grader';
+import {
+  annotationFixture,
+  correctAnswerFor,
+  findWeb1Question,
+  makeDataTransfer,
+  renderQuestion,
+} from './question-fixtures';
+
+const matchingQ = findWeb1Question('web1.p01.q02', 'matching');
+const reuseMatchingQ = findWeb1Question('web1.p08.q01', 'matching');
+const categorisationQ = findWeb1Question('web1.p01.q01', 'categorisation');
+const nestingQ = findWeb1Question('web1.p01.q04', 'code-completion');
+const tableQ = findWeb1Question('web1.p01.q05', 'code-completion');
+const visualCompletionQ = findWeb1Question('web1.p10.q01', 'visual-completion');
+
+/** Selects a bank tile with the pointer, then activates a zone with the given key. */
+async function selectAndPlace(
+  rendered: ReturnType<typeof renderQuestion>,
+  tileName: string,
+  zoneName: string,
+): Promise<void> {
+  await rendered.user.click(screen.getByRole('button', { name: tileName }));
+  await rendered.user.click(screen.getByRole('button', { name: zoneName }));
+}
+
+describe('matching interactions (one-to-one)', () => {
+  const pageZone = 'Answer area for href="schedule.html"';
+
+  it('places an answer through native drag start and drop', () => {
+    const rendered = renderQuestion(matchingQ);
+    const dataTransfer = makeDataTransfer();
+
+    fireEvent.dragStart(screen.getByRole('button', { name: 'Navigates to another page on the same website' }), {
+      dataTransfer,
+    });
+    fireEvent.drop(screen.getByRole('button', { name: pageZone }), { dataTransfer });
+
+    expect(rendered.latestAnswer()).toEqual({ 'frag-schedule': 'target-page' });
+    expect(screen.getByRole('button', { name: pageZone }).textContent).toBe(
+      'Navigates to another page on the same website',
+    );
+  });
+
+  it('places an answer by clicking a tile and then a zone', async () => {
+    const rendered = renderQuestion(matchingQ);
+
+    await selectAndPlace(rendered, 'Opens the default email application', pageZone);
+
+    expect(rendered.latestAnswer()).toEqual({ 'frag-schedule': 'target-email' });
+    expect(screen.getByRole('status').textContent).toMatch(/Placed/);
+  });
+
+  it('places an answer with Enter and with Space on focused buttons', async () => {
+    const rendered = renderQuestion(matchingQ);
+
+    const tabTile = screen.getByRole('button', { name: 'Opens a new browser tab' });
+    tabTile.focus();
+    await rendered.user.keyboard('{Enter}');
+    expect(tabTile).toHaveAttribute('aria-pressed', 'true');
+
+    const sectionZone = screen.getByRole('button', { name: 'Answer area for href="#registration"' });
+    sectionZone.focus();
+    await rendered.user.keyboard('{Enter}');
+    expect(rendered.latestAnswer()).toEqual({ 'frag-registration': 'target-new-tab' });
+
+    const externalTile = screen.getByRole('button', { name: 'Opens a new browser tab' });
+    externalTile.focus();
+    // `[Space]` (physical code) is the descriptor for the real space key; the
+    // native button then activates on keyup, exactly as in browsers.
+    await rendered.user.keyboard('[Space]');
+    expect(externalTile).toHaveAttribute('aria-pressed', 'true');
+
+    const externalZone = screen.getByRole('button', {
+      name: 'Answer area for href="https://www.webdevsummit.com" target="_blank"',
+    });
+    externalZone.focus();
+    await rendered.user.keyboard('[Space]');
+    // This question is one-to-one: placing the already-used target into a new
+    // fragment with Space moves the assignment instead of duplicating it.
+    expect(rendered.latestAnswer()).toEqual({ 'frag-external': 'target-new-tab' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+  });
+
+  it('replaces an occupied zone and returns the previous answer to the bank', async () => {
+    const rendered = renderQuestion(matchingQ, {
+      answer: { 'frag-schedule': 'target-page' },
+    });
+
+    await selectAndPlace(rendered, 'Navigates to a section on the same page', pageZone);
+
+    expect(rendered.latestAnswer()).toEqual({ 'frag-schedule': 'target-section' });
+    expect(screen.getByRole('status').textContent).toMatch(/replacing/);
+  });
+
+  it('moves a placed answer to another fragment under one-to-one rules', async () => {
+    const rendered = renderQuestion(matchingQ, {
+      answer: { 'frag-schedule': 'target-page' },
+    });
+    expect(
+      screen.getByRole('button', { name: 'Navigates to another page on the same website' }),
+    ).toHaveAttribute('data-used', 'true');
+
+    // The used tile stays selectable: selecting it and placing it elsewhere moves it.
+    await selectAndPlace(
+      rendered,
+      'Navigates to another page on the same website',
+      'Answer area for href="mailto:info@webdevsummit.com"',
+    );
+
+    expect(rendered.latestAnswer()).toEqual({ 'frag-mailto': 'target-page' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+    expect(screen.getByRole('button', { name: pageZone }).textContent).toBe('Drop or place an answer here');
+  });
+
+  it('removes a placed answer with Delete, Backspace, and the Remove button', async () => {
+    const rendered = renderQuestion(matchingQ, {
+      answer: { 'frag-schedule': 'target-page', 'frag-registration': 'target-new-tab' },
+    });
+
+    const scheduleZone = screen.getByRole('button', { name: pageZone });
+    scheduleZone.focus();
+    await rendered.user.keyboard('{Delete}');
+    expect(rendered.latestAnswer()).toEqual({ 'frag-registration': 'target-new-tab' });
+
+    const registrationZone = screen.getByRole('button', { name: 'Answer area for href="#registration"' });
+    registrationZone.focus();
+    await rendered.user.keyboard('{Backspace}');
+    expect(rendered.latestAnswer()).toBeNull();
+    expect(screen.getByRole('status').textContent).toMatch(/Removed/);
+
+    await selectAndPlace(rendered, 'Opens the default email application', pageZone);
+    await rendered.user.click(
+      screen.getByRole('button', {
+        name: 'Remove Opens the default email application from href="schedule.html"',
+      }),
+    );
+    expect(rendered.latestAnswer()).toBeNull();
+  });
+
+  it('cancels a selection with Escape and announces the cancellation', async () => {
+    const rendered = renderQuestion(matchingQ);
+
+    const tile = screen.getByRole('button', { name: 'Opens a new browser tab' });
+    tile.focus();
+    await rendered.user.click(tile);
+    expect(tile).toHaveAttribute('aria-pressed', 'true');
+
+    await rendered.user.keyboard('{Escape}');
+    expect(tile).not.toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('status').textContent).toBe('Selection cancelled.');
+
+    const zone = screen.getByRole('button', { name: pageZone });
+    zone.focus();
+    await rendered.user.keyboard('{Enter}');
+    expect(rendered.latestAnswer()).toBeNull();
+    expect(rendered.onChangeSpy).not.toHaveBeenCalled();
+    expect(screen.getByRole('status').textContent).toMatch(/Select an answer option first/);
+  });
+
+  it('lets one answer fill several fragments when the question allows reuse', async () => {
+    const rendered = renderQuestion(reuseMatchingQ);
+
+    expect(screen.getByText('Each answer option can be used more than once.')).toBeInTheDocument();
+
+    await selectAndPlace(rendered, 'let', 'Answer area for Can be reassigned, but is block-scoped');
+    expect(rendered.latestAnswer()).toEqual({ 'frag-reassignable-block': 'target-let' });
+
+    await selectAndPlace(rendered, 'let', 'Answer area for Cannot be reassigned after initialization');
+    expect(rendered.latestAnswer()).toEqual({
+      'frag-reassignable-block': 'target-let',
+      'frag-cannot-reassign': 'target-let',
+    });
+  });
+
+  it('ignores drops of tiles that do not belong to the question', () => {
+    const rendered = renderQuestion(matchingQ);
+    const dataTransfer = makeDataTransfer();
+    dataTransfer.setData('text/plain', 'tile-from-another-question');
+
+    fireEvent.drop(screen.getByRole('button', { name: pageZone }), { dataTransfer });
+
+    expect(rendered.latestAnswer()).toBeNull();
+    expect(rendered.onChangeSpy).not.toHaveBeenCalled();
+    expect(screen.getByRole('status').textContent).toMatch(/does not belong to this question/);
+  });
+});
+
+describe('categorisation interactions', () => {
+  const semanticZone = 'Category Semantic';
+  const nonSemanticZone = 'Category Non-semantic';
+
+  it('assigns a tile to a category and lists it inside the category', async () => {
+    const rendered = renderQuestion(categorisationQ);
+
+    await selectAndPlace(rendered, '<div>', semanticZone);
+
+    expect(rendered.latestAnswer()).toEqual({ 'tile-div': 'category-semantic' });
+    const semantic = rendered.container.querySelector('[data-category-id="category-semantic"]');
+    expect(semantic).not.toBeNull();
+    expect(within(semantic as HTMLElement).getByText('<div>')).toBeInTheDocument();
+  });
+
+  it('moves a tile between categories without leaving a copy behind', async () => {
+    const rendered = renderQuestion(categorisationQ, { answer: { 'tile-div': 'category-semantic' } });
+
+    await selectAndPlace(rendered, '<div>', nonSemanticZone);
+
+    expect(rendered.latestAnswer()).toEqual({ 'tile-div': 'category-non-semantic' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+    const semantic = rendered.container.querySelector('[data-category-id="category-semantic"]');
+    expect(within(semantic as HTMLElement).queryByText('<div>')).toBeNull();
+  });
+
+  it('returns a tile to the bank and announces the return', async () => {
+    const rendered = renderQuestion(categorisationQ, { answer: { 'tile-nav': 'category-semantic' } });
+
+    await rendered.user.click(screen.getByRole('button', { name: 'Return <nav> to the tile bank' }));
+
+    expect(rendered.latestAnswer()).toEqual({});
+    expect(screen.getByRole('status').textContent).toMatch(/Returned/);
+  });
+
+  it('accepts native drops into a category and holds several tiles at once', () => {
+    const rendered = renderQuestion(categorisationQ, { answer: { 'tile-main': 'category-semantic' } });
+    const dataTransfer = makeDataTransfer();
+
+    fireEvent.dragStart(screen.getByRole('button', { name: '<section>' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('button', { name: semanticZone }), { dataTransfer });
+
+    expect(rendered.latestAnswer()).toEqual({
+      'tile-main': 'category-semantic',
+      'tile-section': 'category-semantic',
+    });
+    const semantic = rendered.container.querySelector('[data-category-id="category-semantic"]');
+    expect(semantic?.querySelectorAll('.placed-tile')).toHaveLength(2);
+  });
+
+  it('does not bind Delete on the category zone: removal happens per placed tile', async () => {
+    const rendered = renderQuestion(categorisationQ, { answer: { 'tile-div': 'category-semantic' } });
+
+    const zone = screen.getByRole('button', { name: semanticZone });
+    zone.focus();
+    await rendered.user.keyboard('{Delete}');
+
+    expect(rendered.latestAnswer()).toEqual({ 'tile-div': 'category-semantic' });
+  });
+});
+
+describe('code completion interactions', () => {
+  it('preserves the authored code exactly, with slots as inline placeholders', () => {
+    const rendered = renderQuestion(nestingQ);
+
+    expect(rendered.container.querySelector('.code-language')?.textContent).toBe('code');
+    expect(rendered.container.querySelector('pre')?.textContent).toBe(
+      nestingQ.code.replace(/\{\{[^{}]+\}\}/g, '___'),
+    );
+  });
+
+  it('places a token into an inline slot and renders the token label in place', async () => {
+    const rendered = renderQuestion(nestingQ);
+
+    await selectAndPlace(rendered, '<b>', 'Code slot open-1');
+
+    expect(rendered.latestAnswer()).toEqual({ 'open-1': 'token-b-open' });
+    expect(screen.getByRole('button', { name: 'Code slot open-1' }).textContent).toBe('<b>');
+  });
+
+  it('replaces an occupied slot and moves a token that is placed twice', async () => {
+    const rendered = renderQuestion(nestingQ, { answer: { 'open-1': 'token-b-open' } });
+
+    await selectAndPlace(rendered, '<i>', 'Code slot open-1');
+    expect(rendered.latestAnswer()).toEqual({ 'open-1': 'token-i-open' });
+    expect(screen.getByRole('status').textContent).toMatch(/replacing/);
+
+    await selectAndPlace(rendered, '<i>', 'Code slot open-2');
+    expect(rendered.latestAnswer()).toEqual({ 'open-2': 'token-i-open' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+  });
+
+  it('removes a placed token with Delete and Backspace on the focused slot', async () => {
+    const rendered = renderQuestion(nestingQ, {
+      answer: { 'open-1': 'token-b-open', 'close-1': 'token-b-close' },
+    });
+
+    const openSlot = screen.getByRole('button', { name: 'Code slot open-1' });
+    openSlot.focus();
+    await rendered.user.keyboard('{Delete}');
+    expect(rendered.latestAnswer()).toEqual({ 'close-1': 'token-b-close' });
+
+    const closeSlot = screen.getByRole('button', { name: 'Code slot close-1' });
+    closeSlot.focus();
+    await rendered.user.keyboard('{Backspace}');
+    expect(rendered.latestAnswer()).toBeNull();
+  });
+
+  it('lets one token fill several slots when token reuse is allowed', async () => {
+    const rendered = renderQuestion(tableQ);
+
+    expect(screen.getByText('Each token can be used in more than one slot.')).toBeInTheDocument();
+
+    await selectAndPlace(rendered, '<tr>', 'Code slot slot-02');
+    await selectAndPlace(rendered, '<tr>', 'Code slot slot-08');
+
+    expect(rendered.latestAnswer()).toEqual({ 'slot-02': 'token-tr-open', 'slot-08': 'token-tr-open' });
+  });
+
+  it('composes an accepted alternate nesting order through the UI and grades full credit', async () => {
+    const rendered = renderQuestion(nestingQ);
+
+    // An accepted alternative order: <i> <b> <u> ... </u> </b> </i>.
+    const placements: Array<[string, string]> = [
+      ['<i>', 'Code slot open-1'],
+      ['<b>', 'Code slot open-2'],
+      ['<u>', 'Code slot open-3'],
+      ['</u>', 'Code slot close-1'],
+      ['</b>', 'Code slot close-2'],
+      ['</i>', 'Code slot close-3'],
+    ];
+    for (const [tile, zone] of placements) {
+      await selectAndPlace(rendered, tile, zone);
+    }
+
+    const answer = rendered.latestAnswer();
+    expect(answer).toEqual({
+      'open-1': 'token-i-open',
+      'open-2': 'token-b-open',
+      'open-3': 'token-u-open',
+      'close-1': 'token-u-close',
+      'close-2': 'token-b-close',
+      'close-3': 'token-i-close',
+    });
+    const graded = gradeQuestion(nestingQ, answer);
+    expect(graded.points).toBe(1);
+    expect(graded.correct).toBe(true);
+    // The production grader reports which accepted key variant matched.
+    expect(graded.note).toBe('Matched an accepted alternative answer key.');
+  });
+});
+
+describe('code annotation interactions (synthetic fixture)', () => {
+  it('highlights ranged targets in the code and lists offset-less targets as labelled markers', () => {
+    const rendered = renderQuestion(annotationFixture);
+
+    const ranged = screen.getByRole('button', { name: 'Annotation target 1: greet (the function name)' });
+    expect(ranged.textContent).toBe('greet');
+    expect(screen.getByRole('button', { name: 'Annotation target 2: name (the parameter)' }).textContent).toBe(
+      'name',
+    );
+    expect(rendered.container.querySelector('.target-marker')?.textContent).toBe('1');
+
+    const fallback = screen.getByRole('button', { name: 'Annotation target 3: The return statement' });
+    expect(fallback.textContent).toBe('Drop or place an annotation here');
+    expect(screen.getByText('Target 3: The return statement')).toBeInTheDocument();
+  });
+
+  it('places, moves, and removes annotations through the stable-ID tile model', async () => {
+    const rendered = renderQuestion(annotationFixture);
+
+    const functionTile = screen.getByRole('button', { name: 'Function name' });
+    functionTile.focus();
+    await rendered.user.keyboard('{Enter}');
+    const rangedZone = screen.getByRole('button', { name: 'Annotation target 1: greet (the function name)' });
+    rangedZone.focus();
+    await rendered.user.keyboard('{Enter}');
+    expect(rendered.latestAnswer()).toEqual({ 'target-function-name': 'annotation-function-name' });
+
+    // One annotation labels one target: selecting it again and activating
+    // another target moves the assignment.
+    const functionTileAgain = screen.getByRole('button', { name: 'Function name' });
+    functionTileAgain.focus();
+    await rendered.user.keyboard('[Space]');
+    expect(functionTileAgain).toHaveAttribute('aria-pressed', 'true');
+    const parameterZone = screen.getByRole('button', { name: 'Annotation target 2: name (the parameter)' });
+    parameterZone.focus();
+    await rendered.user.keyboard('[Space]');
+    expect(rendered.latestAnswer()).toEqual({ 'target-parameter': 'annotation-function-name' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+
+    parameterZone.focus();
+    await rendered.user.keyboard('{Delete}');
+    expect(rendered.latestAnswer()).toBeNull();
+
+    // The fallback target accepts a placement too, via its Remove button removal.
+    await selectAndPlace(rendered, 'Return statement', 'Annotation target 3: The return statement');
+    expect(rendered.latestAnswer()).toEqual({ 'target-return': 'annotation-return-statement' });
+    await rendered.user.click(
+      screen.getByRole('button', { name: 'Remove Return statement from target 3' }),
+    );
+    expect(rendered.latestAnswer()).toBeNull();
+  });
+
+  it('composes the full annotation key through the UI and grades full credit', async () => {
+    const rendered = renderQuestion(annotationFixture);
+
+    await selectAndPlace(rendered, 'Function name', 'Annotation target 1: greet (the function name)');
+    await selectAndPlace(rendered, 'Parameter', 'Annotation target 2: name (the parameter)');
+    await selectAndPlace(rendered, 'Return statement', 'Annotation target 3: The return statement');
+
+    const graded = gradeQuestion(annotationFixture, rendered.latestAnswer());
+    expect(graded.points).toBe(3);
+    expect(graded.correct).toBe(true);
+    expect(graded.assignments).toHaveLength(3);
+  });
+});
+
+describe('visual completion interactions', () => {
+  const tileB = 'B: WEB1 Exam, black, large';
+  const tileH = 'H: Welcome, black, large';
+
+  it('places a browser tile into a labelled cell and shows its colour and size', async () => {
+    const rendered = renderQuestion(visualCompletionQ);
+
+    await selectAndPlace(rendered, tileB, 'Heading area');
+
+    expect(rendered.latestAnswer()).toEqual({ 'cell-heading': 'tile-b' });
+    const zone = rendered.container.querySelector('[data-cell-id="cell-heading"] .zone-button');
+    expect(zone).not.toBeNull();
+    const styled = zone?.querySelector('.tile-text') as HTMLElement;
+    expect(styled.textContent).toBe('WEB1 Exam');
+    expect(styled.style.color).toBe('black');
+    expect(styled.style.fontSize).toBe('1.4rem');
+    expect(zone?.textContent).toContain('black');
+    expect(zone?.textContent).toContain('large');
+  });
+
+  it('replaces an occupied cell and moves a tile between cells', async () => {
+    const rendered = renderQuestion(visualCompletionQ, { answer: { 'cell-heading': 'tile-b' } });
+
+    await selectAndPlace(rendered, tileH, 'Heading area');
+    expect(rendered.latestAnswer()).toEqual({ 'cell-heading': 'tile-h' });
+    expect(screen.getByRole('status').textContent).toMatch(/replacing/);
+
+    await selectAndPlace(rendered, tileH, 'Paragraph area');
+    expect(rendered.latestAnswer()).toEqual({ 'cell-paragraph': 'tile-h' });
+    expect(screen.getByRole('status').textContent).toMatch(/Moved/);
+    expect(
+      screen.getByRole('button', { name: 'Heading area' }).textContent,
+    ).toBe('Drop or place a tile here');
+  });
+
+  it('removes a placed tile with the Remove button and with Delete on the cell', async () => {
+    const rendered = renderQuestion(visualCompletionQ, { answer: { 'cell-heading': 'tile-b' } });
+
+    await rendered.user.click(screen.getByRole('button', { name: `Remove ${tileB} from Heading` }));
+    expect(rendered.latestAnswer()).toBeNull();
+
+    await selectAndPlace(rendered, tileB, 'Paragraph area');
+    const zone = screen.getByRole('button', { name: 'Paragraph area' });
+    zone.focus();
+    await rendered.user.keyboard('{Delete}');
+    expect(rendered.latestAnswer()).toBeNull();
+  });
+
+  it('accepts native drops into a cell', () => {
+    const rendered = renderQuestion(visualCompletionQ);
+    const dataTransfer = makeDataTransfer();
+
+    fireEvent.dragStart(screen.getByRole('button', { name: 'C: Ready, red, small' }), { dataTransfer });
+    fireEvent.drop(screen.getByRole('button', { name: 'Paragraph area' }), { dataTransfer });
+
+    expect(rendered.latestAnswer()).toEqual({ 'cell-paragraph': 'tile-c' });
+  });
+
+  it('degrades safely when a tile carries a colour that is not a known-safe name', async () => {
+    const hostile = {
+      ...visualCompletionQ,
+      tiles: visualCompletionQ.tiles.map((tile) =>
+        tile.id === 'tile-a' ? { ...tile, color: 'url(javascript:alert(1))' } : tile,
+      ),
+    };
+    const rendered = renderQuestion(hostile);
+
+    await selectAndPlace(rendered, 'A: Welcome, url(javascript:alert(1)), large', 'Heading area');
+
+    expect(rendered.latestAnswer()).toEqual({ 'cell-heading': 'tile-a' });
+    const styled = rendered.container.querySelector(
+      '[data-cell-id="cell-heading"] .zone-button .tile-text',
+    ) as HTMLElement;
+    expect(styled.textContent).toBe('Welcome');
+    expect(styled.style.color).toBe('');
+  });
+
+  it('composes the full key through the UI and grades full credit', async () => {
+    const rendered = renderQuestion(visualCompletionQ);
+
+    await selectAndPlace(rendered, tileB, 'Heading area');
+    await selectAndPlace(rendered, 'C: Ready, red, small', 'Paragraph area');
+
+    const graded = gradeQuestion(visualCompletionQ, rendered.latestAnswer());
+    expect(graded.points).toBe(2);
+    expect(graded.correct).toBe(true);
+    expect(gradeQuestion(visualCompletionQ, correctAnswerFor(visualCompletionQ)).points).toBe(2);
+  });
+});
