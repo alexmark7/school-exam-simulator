@@ -1,0 +1,247 @@
+import { z } from 'zod';
+import { QUESTION_TYPES } from './question-types';
+
+const nonEmptyId = z.string().trim().min(1);
+const jsonValueSchema: z.ZodTypeAny = z.lazy(() =>
+  z.union([
+    z.string(),
+    z.number().finite(),
+    z.boolean(),
+    z.null(),
+    z.array(jsonValueSchema),
+    z.record(z.string(), jsonValueSchema),
+  ]),
+);
+
+const provenanceSchema = z
+  .object({
+    source: z.enum(['reconstructed', 'repaired', 'generated']),
+    note: z.string().optional(),
+    sourceRefs: z.array(z.string().min(1)).optional(),
+    confidence: z.enum(['observed', 'inferred', 'assumed']).optional(),
+  })
+  .strict();
+
+const materialBaseSchema = z.object({
+  id: nonEmptyId,
+  title: z.string().optional(),
+  description: z.string().optional(),
+});
+
+const materialSchemas = [
+  materialBaseSchema.extend({ type: z.literal('text'), content: z.string() }),
+  materialBaseSchema.extend({
+    type: z.literal('code'),
+    language: z.string().trim().min(1),
+    content: z.string(),
+  }),
+  materialBaseSchema.extend({
+    type: z.literal('table'),
+    columns: z.array(z.string()),
+    rows: z.array(z.object({ id: nonEmptyId, cells: z.array(z.string()) }).passthrough()),
+  }),
+  materialBaseSchema.extend({
+    type: z.literal('diagram'),
+    nodes: z.array(z.record(z.string(), jsonValueSchema)),
+    edges: z.array(z.record(z.string(), jsonValueSchema)).optional(),
+  }),
+  materialBaseSchema.extend({ type: z.literal('image'), src: z.string().min(1), alt: z.string() }),
+  materialBaseSchema.extend({ type: z.literal('math'), content: z.string() }),
+  materialBaseSchema.extend({
+    type: z.literal('browser-preview'),
+    tiles: z.array(z.record(z.string(), jsonValueSchema)),
+    viewport: z.object({ width: z.number().positive(), height: z.number().positive() }).optional(),
+  }),
+] as const;
+
+export const materialSchema = z.discriminatedUnion('type', materialSchemas);
+
+const optionSchema = z.object({ id: nonEmptyId, label: z.string(), description: z.string().optional() }).passthrough();
+const matrixRowSchema = z
+  .object({ id: nonEmptyId, label: z.string(), graded: z.boolean().optional(), sourceNote: z.string().optional() })
+  .passthrough();
+const tileSchema = z.object({ id: nonEmptyId, label: z.string() }).passthrough();
+const categorySchema = z.object({ id: nonEmptyId, label: z.string() }).passthrough();
+const slotSchema = z.object({ id: nonEmptyId, placeholder: z.string().optional(), acceptedAlternatives: z.array(z.string()).optional() }).passthrough();
+const annotationTargetSchema = z.object({
+  id: nonEmptyId,
+  label: z.string().optional(),
+  start: z.number().int().nonnegative().optional(),
+  end: z.number().int().nonnegative().optional(),
+}).passthrough();
+const layoutCellSchema = z.object({
+  id: nonEmptyId,
+  row: z.number().int().nonnegative(),
+  column: z.number().int().nonnegative(),
+  rowSpan: z.number().int().positive().optional(),
+  columnSpan: z.number().int().positive().optional(),
+}).passthrough();
+
+export const gradingRuleSchema = z
+  .object({
+    mode: z.enum([
+      'exact',
+      'any',
+      'all',
+      'per-row',
+      'matching',
+      'categorisation',
+      'code-slots',
+      'annotation',
+      'visual-choice',
+      'visual-completion',
+      'ungraded',
+    ]),
+    expected: jsonValueSchema.optional(),
+    acceptedAlternatives: z.array(jsonValueSchema).optional(),
+    maxPoints: z.number().finite().nonnegative(),
+    partialCredit: z.boolean().optional(),
+    sourceNote: z.string().optional(),
+  })
+  .passthrough();
+
+const questionBaseSchema = z
+  .object({
+    id: nonEmptyId,
+    courseId: nonEmptyId,
+    prompt: z.string(),
+    topics: z.array(nonEmptyId),
+    provenance: provenanceSchema,
+    material: materialSchema.optional(),
+    materials: z.array(materialSchema).optional(),
+    difficulty: z.string().optional(),
+    grading: gradingRuleSchema,
+    explanation: z.string().optional(),
+  })
+  .passthrough();
+
+const questionSchemas = [
+  questionBaseSchema.extend({ type: z.literal(QUESTION_TYPES[0]), options: z.array(optionSchema).min(1) }),
+  questionBaseSchema.extend({ type: z.literal(QUESTION_TYPES[1]), options: z.array(optionSchema).min(1) }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[2]),
+    rows: z.array(matrixRowSchema).min(1),
+    columns: z.array(nonEmptyId).min(1),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[3]),
+    fragments: z.array(tileSchema).min(1),
+    targets: z.array(tileSchema).min(1),
+    allowReuse: z.boolean().optional(),
+    oneToOne: z.boolean().optional(),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[4]),
+    tiles: z.array(tileSchema).min(1),
+    categories: z.array(categorySchema).min(1),
+    allowReuse: z.boolean().optional(),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[5]),
+    code: z.string().optional(),
+    slots: z.array(slotSchema).min(1),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[6]),
+    code: z.string(),
+    targets: z.array(annotationTargetSchema).min(1),
+    annotations: z.array(tileSchema).min(1),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[7]),
+    choices: z.array(tileSchema).min(1),
+    layout: z.array(layoutCellSchema).optional(),
+  }),
+  questionBaseSchema.extend({
+    type: z.literal(QUESTION_TYPES[8]),
+    tiles: z.array(tileSchema).min(1),
+    cells: z.array(layoutCellSchema).min(1),
+  }),
+] as const;
+
+export const questionSchema = z.discriminatedUnion('type', questionSchemas);
+
+export const topicSchema = z
+  .object({ id: nonEmptyId, title: z.string().min(1), description: z.string().optional(), courseId: nonEmptyId.optional() })
+  .strict();
+
+export const courseSchema = z
+  .object({
+    id: nonEmptyId,
+    title: z.string().min(1),
+    description: z.string().optional(),
+    isSynthetic: z.boolean().optional(),
+    defaultLanguage: z.string().min(1).optional(),
+    supportedLanguages: z.array(z.string().min(1)).optional(),
+    topics: z.array(topicSchema),
+    blueprintIds: z.array(nonEmptyId),
+    examIds: z.array(nonEmptyId).optional(),
+  })
+  .strict();
+
+export const blueprintSchema = z
+  .object({
+    id: nonEmptyId,
+    courseId: nonEmptyId,
+    title: z.string().min(1),
+    durationMinutes: z.number().int().positive(),
+    language: z.string().min(1).optional(),
+    questionIds: z.array(nonEmptyId).optional(),
+    pageQuestionIds: z.array(z.array(nonEmptyId)).optional(),
+    scoring: z
+      .object({ defaultPoints: z.number().finite().nonnegative(), partialCredit: z.boolean().optional() })
+      .passthrough(),
+  })
+  .passthrough();
+
+export const questionBankSchema = z
+  .object({ id: nonEmptyId, courseId: nonEmptyId, version: z.number().int().positive(), questions: z.array(questionSchema) })
+  .passthrough();
+
+export const examPageSchema = z
+  .object({
+    id: nonEmptyId,
+    title: z.string().min(1),
+    questionIds: z.array(nonEmptyId),
+    materials: z.array(materialSchema).optional(),
+    materialIds: z.array(nonEmptyId).optional(),
+  })
+  .passthrough();
+
+export const examSchema = z
+  .object({
+    id: nonEmptyId,
+    courseId: nonEmptyId,
+    blueprintId: nonEmptyId,
+    title: z.string().min(1),
+    version: z.number().int().positive(),
+    pages: z.array(examPageSchema).min(1),
+  })
+  .passthrough();
+
+export const attemptSchema = z
+  .object({
+    id: nonEmptyId,
+    courseId: nonEmptyId,
+    examId: nonEmptyId,
+    examVersion: z.number().int().positive().optional(),
+    examSnapshot: examSchema.optional(),
+    answers: z.record(z.string(), jsonValueSchema),
+    elapsedSeconds: z.number().finite().nonnegative().optional(),
+    flaggedQuestionIds: z.array(nonEmptyId).optional(),
+    status: z.enum(['in-progress', 'submitted']),
+    result: jsonValueSchema.optional(),
+  })
+  .passthrough();
+
+export const importBundleSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    course: courseSchema,
+    blueprints: z.array(blueprintSchema),
+    questionBanks: z.array(questionBankSchema),
+    exams: z.array(examSchema),
+    attempts: z.array(attemptSchema).optional(),
+  });
+
+export type ImportBundleInput = z.input<typeof importBundleSchema>;
