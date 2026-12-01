@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Exam Simulator: dev server",
+      "type": "shell",
+      "command": "npm run dev -- --host 127.0.0.1",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Exam Simulator: test",
+      "type": "shell",
+      "command": "npm test -- --run",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Exam Simulator: validate",
+      "type": "shell",
+      "command": "npm run typecheck && npm run lint && npm run build",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

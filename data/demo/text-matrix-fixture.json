@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "id": "synthetic-text",
+    "title": "Synthetic Text Analysis",
+    "description": "A non-programming fixture for matrix and course-isolation tests.",
+    "isSynthetic": true,
+    "topics": [{ "id": "synthetic-text.claims", "title": "Claims and evidence" }],
+    "blueprintIds": ["synthetic-text.quick-check"]
+  },
+  "blueprints": [
+    {
+      "id": "synthetic-text.quick-check",
+      "courseId": "synthetic-text",
+      "title": "Text quick check",
+      "durationMinutes": 10,
+      "questionIds": ["synthetic-text.q1"],
+      "scoring": { "defaultPoints": 1, "partialCredit": true }
+    }
+  ],
+  "questionBanks": [
+    {
+      "id": "synthetic-text-bank-v1",
+      "courseId": "synthetic-text",
+      "version": 1,
+      "questions": [
+        {
+          "id": "synthetic-text.q1",
+          "courseId": "synthetic-text",
+          "type": "matrix",
+          "prompt": "Classify each statement about the passage.",
+          "topics": ["synthetic-text.claims"],
+          "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
+          "material": {
+            "id": "synthetic-text.q1.passage",
+            "type": "text",
+            "content": "A short passage used to test a claim and its supporting evidence."
+          },
+          "rows": [{ "id": "has-evidence", "label": "The passage includes evidence." }],
+          "columns": ["true", "false"],
+          "grading": { "mode": "per-row", "expected": { "has-evidence": "true" }, "maxPoints": 1 },
+          "explanation": "The passage explicitly mentions supporting evidence."
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "synthetic-text.quick-check.exam",
+      "courseId": "synthetic-text",
+      "blueprintId": "synthetic-text.quick-check",
+      "title": "Text quick check",
+      "version": 1,
+      "pages": [
+        {
+          "id": "synthetic-text.quick-check.page-1",
+          "title": "Claims",
+          "questionIds": ["synthetic-text.q1"]
+        }
+      ]
+    }
+  ]
+}

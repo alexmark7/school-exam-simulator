@@ -1,0 +1,23 @@
+# Dependencies and generated build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Private course material and learner exports
+data/local/*
+!data/local/.gitkeep
+data/exports/
+reference/web1/screenshots/
+reference/web1/private-notes/
+playwright-report/
+test-results/
+
+# Local editor and operating-system files
+.DS_Store
+.vscode/*.local.json

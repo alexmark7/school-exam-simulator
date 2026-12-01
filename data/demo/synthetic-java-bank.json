@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "id": "synthetic-java",
+    "title": "Synthetic Java Fundamentals",
+    "description": "Synthetic demonstration content for registry and renderer tests.",
+    "isSynthetic": true,
+    "defaultLanguage": "java",
+    "topics": [
+      { "id": "synthetic-java.variables", "title": "Variables and types" },
+      { "id": "synthetic-java.control-flow", "title": "Control flow" }
+    ],
+    "blueprintIds": ["synthetic-java.quick-check"]
+  },
+  "blueprints": [
+    {
+      "id": "synthetic-java.quick-check",
+      "courseId": "synthetic-java",
+      "title": "Java quick check",
+      "durationMinutes": 15,
+      "language": "java",
+      "questionIds": ["synthetic-java.q1", "synthetic-java.q2"],
+      "scoring": { "defaultPoints": 1, "partialCredit": true }
+    }
+  ],
+  "questionBanks": [
+    {
+      "id": "synthetic-java-bank-v1",
+      "courseId": "synthetic-java",
+      "version": 1,
+      "questions": [
+        {
+          "id": "synthetic-java.q1",
+          "courseId": "synthetic-java",
+          "type": "single-select",
+          "prompt": "Which type stores a whole-number value in this example?",
+          "topics": ["synthetic-java.variables"],
+          "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
+          "material": {
+            "id": "synthetic-java.q1.code",
+            "type": "code",
+            "language": "java",
+            "content": "int attempts = 3;"
+          },
+          "options": [
+            { "id": "integer", "label": "int" },
+            { "id": "text", "label": "String" },
+            { "id": "decimal", "label": "double" }
+          ],
+          "grading": { "mode": "exact", "expected": "integer", "maxPoints": 1 },
+          "explanation": "The int type stores whole-number values."
+        },
+        {
+          "id": "synthetic-java.q2",
+          "courseId": "synthetic-java",
+          "type": "matrix",
+          "prompt": "Classify each statement about the loop.",
+          "topics": ["synthetic-java.control-flow"],
+          "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
+          "material": {
+            "id": "synthetic-java.q2.code",
+            "type": "code",
+            "language": "java",
+            "content": "for (int index = 0; index < 2; index++) {\n  System.out.println(index);\n}"
+          },
+          "rows": [
+            { "id": "prints-two-values", "label": "The loop prints two values." },
+            { "id": "starts-at-one", "label": "The first value printed is 1." }
+          ],
+          "columns": ["true", "false"],
+          "grading": {
+            "mode": "per-row",
+            "expected": { "prints-two-values": "true", "starts-at-one": "false" },
+            "maxPoints": 2
+          },
+          "explanation": "The loop starts at zero and runs while index is less than two."
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "synthetic-java.quick-check.exam",
+      "courseId": "synthetic-java",
+      "blueprintId": "synthetic-java.quick-check",
+      "title": "Java quick check",
+      "version": 1,
+      "pages": [
+        {
+          "id": "synthetic-java.quick-check.page-1",
+          "title": "Variables and control flow",
+          "questionIds": ["synthetic-java.q1", "synthetic-java.q2"]
+        }
+      ]
+    }
+  ]
+}
