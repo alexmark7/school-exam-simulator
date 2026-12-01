@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a local-first, course-independent React and TypeScript exam simulator with the complete reconstructed WEB1 experience, functional topic practice, synthetic Java extensibility, validated imports, persistence, grading, and browser-tested interactions.
+**Goal:** Build a local-first, course-independent React and TypeScript exam simulator with the complete reconstructed WEB1 experience, seeded random question variations, notes-backed topic expansion, functional topic practice, synthetic Java extensibility, validated imports, persistence, grading, and browser-tested interactions.
 
 **Architecture:** Vite hosts a React application. Typed course, exam, question, attempt, grading, and import contracts live in `src/domain`. Course content is registered through manifests and versioned data modules. A renderer and grader registry maps stable question-type IDs to reusable components and pure grading functions. The UI layer consumes immutable exam snapshots and a storage repository without inspecting course IDs.
 
@@ -20,6 +20,7 @@
 - Imported code is rendered as data and is never executed by the application.
 - Original screenshots, private notes, credentials, `.env` files, dependency directories, build output, and personal attempt exports are ignored by default.
 - The reconstructed WEB1 data is approved for tracked files and a private GitHub repository. Original screenshots and private notes remain local unless separately approved.
+- Generated WEB1 practice may vary scenario values, option order, distractors, code parameters, and visual arrangements through a seeded generator. Every generated item records its seed, source note references, topic, learning objective, and generated provenance so a learner can reproduce an attempt and the educational review can verify it.
 - Current Chromium is the browser-test target. Keyboard and click/select fallbacks are required for drag interactions, with touch-friendly controls where practical.
 - No AI service, backend, Java runtime, or paid API is required for ordinary practice.
 
@@ -152,7 +153,7 @@
 
 - [ ] **Step 5: Build the initial generated WEB1 mock exam from the note map.**
 
-  Use the delegated note reports and `reports/coverage-manifest.json` as source references. Generate new scenarios and distractors across the same 12-page structure, include topics in the notes that are absent from the reconstructed sample where suitable, group questions around shared materials, and label every question `generated`. Store source references and learning objectives separately from learner-visible prompts.
+  Use the delegated note reports and `reports/coverage-manifest.json` as source references. Generate new scenarios and distractors across the same 12-page structure, include topics in the notes that are absent from the reconstructed sample where suitable, group questions around shared materials, and label every question `generated`. Store source references and learning objectives separately from learner-visible prompts. Add seeded variation factories so repeated practice can change supported values, option order, distractors, code parameters, and visual arrangements while preserving reproducibility for tests and attempt review.
 
 - [ ] **Step 6: Add tests for shuffle-safe grading and unresolved rows.**
 
@@ -186,7 +187,7 @@
 
 - [ ] **Step 3: Write attempt lifecycle tests.**
 
-  Assert attempts include an immutable exam snapshot and version, preserve stable answers, track flags and elapsed time, submit once, retry with a clean answer map, and retain old submitted attempts. Assert topic practice selects only the requested course topics and uses that course’s blueprint and scoring.
+  Assert attempts include an immutable exam snapshot and version, preserve stable answers, track flags and elapsed time, submit once, retry with a clean answer map, and retain old submitted attempts. Assert topic practice selects only the requested course topics and uses that course’s blueprint and scoring. Assert seeded generated exams reproduce the same item IDs and prompts for the same seed and produce a changed but valid variation for a different seed.
 
 - [ ] **Step 4: Implement versioned local persistence.**
 
