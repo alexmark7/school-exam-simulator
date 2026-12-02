@@ -1,5 +1,6 @@
 import type { SingleSelectQuestion as SingleSelectModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
+import { Bilingual } from './answer-controls';
 import { formatOptionLetter } from './drag-state';
 
 /**
@@ -24,28 +25,44 @@ export function SingleSelectQuestion({
       {question.options.map((option, index) => {
         const inputId = `${prefix}-option-${option.id}`;
         const letter = formatOptionLetter(index, option.label);
+        const labelledBy = option.description !== undefined ? `${inputId}-en ${inputId}-desc` : `${inputId}-en`;
         return (
-          <div key={option.id} className="option" data-option-id={option.id}>
+          <label
+            key={option.id}
+            className="option"
+            data-option-id={option.id}
+            data-selected={selected === option.id ? 'true' : undefined}
+          >
             <input
               type="radio"
               id={inputId}
               name={`${prefix}-choice`}
               value={option.id}
+              aria-labelledby={option.labelDa ? labelledBy : undefined}
+              aria-describedby={option.labelDa ? `${inputId}-da` : undefined}
               checked={selected === option.id}
               onChange={() => onChange(option.id)}
             />
-            <label htmlFor={inputId}>
+            <span className="option-body">
               {letter !== null ? (
                 <span className="option-letter" aria-hidden="true">
                   {letter}
                 </span>
               ) : null}
-              <span className="option-label">{option.label}</span>
+              <Bilingual
+                className="option-label"
+                en={option.label}
+                da={option.labelDa}
+                enId={`${inputId}-en`}
+                daId={`${inputId}-da`}
+              />
               {option.description !== undefined ? (
-                <span className="option-description">{option.description}</span>
+                <span className="option-description" id={`${inputId}-desc`}>
+                  {option.description}
+                </span>
               ) : null}
-            </label>
-          </div>
+            </span>
+          </label>
         );
       })}
     </div>

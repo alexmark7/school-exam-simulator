@@ -12,7 +12,7 @@ import {
   useDragSelection,
   writeAnswerRecord,
 } from './drag-state';
-import { Announcer, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 
 /**
  * Matching renderer: fragments as labelled drop zones, targets as a draggable
@@ -102,7 +102,10 @@ export function MatchingQuestion({
               data-correct={reviewState === undefined ? undefined : reviewState === 'correct' ? 'true' : 'false'}
             >
               <span className="zone-label">
-                {fragment.code === true ? <code className="matching-code">{fragment.label}</code> : fragment.label}
+                <Bilingual
+                  en={fragment.code === true ? <code className="matching-code">{fragment.label}</code> : fragment.label}
+                  da={fragment.labelDa}
+                />
               </span>
               <ZoneButton
                 zoneId={fragment.id}
@@ -122,7 +125,7 @@ export function MatchingQuestion({
                 reviewState={reviewState}
               >
                 {placedTarget !== undefined
-                  ? placedTarget.label
+                  ? <Bilingual en={placedTarget.label} da={placedTarget.labelDa} />
                   : placedTargetId !== undefined
                     ? 'Previously placed answer'
                     : 'Drop or place an answer here'}
@@ -155,6 +158,7 @@ export function MatchingQuestion({
                 <TileButton
                   tileId={target.id}
                   label={target.label}
+                  labelDa={target.labelDa}
                   selected={selection.selectedItemId === target.id}
                   usedSomewhere={used}
                   onSelect={() => selection.select(target.id, target.label)}

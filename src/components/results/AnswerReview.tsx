@@ -1,5 +1,6 @@
 import type { Question } from '../../domain/types';
 import type { KeyedAssignmentGrade, MatrixRowGrade, QuestionGradeResult } from '../../core/grading/result-types';
+import { Bilingual } from '../questions/answer-controls';
 import { describeBrowserTile, humanizeLabel } from '../questions/drag-state';
 
 /**
@@ -184,7 +185,9 @@ export function AnswerReview({
         {feedback.explanation !== undefined ? (
           <div className="review-fact">
             <dt>Explanation</dt>
-            <dd>{feedback.explanation}</dd>
+            <dd>
+              <Bilingual as="div" en={feedback.explanation} da={question.explanationDa} />
+            </dd>
           </div>
         ) : null}
         <div className="review-fact">

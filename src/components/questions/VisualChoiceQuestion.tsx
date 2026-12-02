@@ -1,4 +1,5 @@
 import type { LayoutCell, VisualChoiceQuestion as VisualChoiceModel } from '../../domain/types';
+import { Bilingual } from './answer-controls';
 import type { QuestionRendererProps } from './renderer-registry';
 
 /**
@@ -86,7 +87,12 @@ export function VisualChoiceQuestion({
         const titleId = `${prefix}-choice-title-${choice.id}`;
         const layout = choice.layout ?? question.layout ?? [];
         return (
-          <div key={choice.id} className="choice-card" data-choice-id={choice.id}>
+          <label
+            key={choice.id}
+            className="choice-card"
+            data-choice-id={choice.id}
+            data-selected={selected === choice.id ? 'true' : undefined}
+          >
             <input
               type="radio"
               id={inputId}
@@ -95,14 +101,13 @@ export function VisualChoiceQuestion({
               checked={selected === choice.id}
               onChange={() => onChange(choice.id)}
               aria-labelledby={titleId}
+              aria-describedby={choice.labelDa ? `${titleId}-da` : undefined}
             />
-            <label htmlFor={inputId} className="choice-card-label">
-              <span className="choice-title" id={titleId}>
-                {choice.label}
-              </span>
+            <span className="choice-card-label">
+              <Bilingual className="choice-title" en={choice.label} da={choice.labelDa} enId={titleId} daId={`${titleId}-da`} />
               <ChoiceGrid layout={layout} />
-            </label>
-          </div>
+            </span>
+          </label>
         );
       })}
     </div>

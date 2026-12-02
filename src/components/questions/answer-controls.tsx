@@ -13,6 +13,33 @@ import { browserTileStyle, SAFE_TILE_COLORS } from './drag-state';
  * button semantics so both interaction styles perform the same operation.
  */
 
+export interface BilingualProps {
+  en: ReactNode;
+  da?: string;
+  as?: 'span' | 'div';
+  /** IDs let a control name itself by the English part and describe itself by the Danish. */
+  enId?: string;
+  daId?: string;
+  className?: string;
+}
+
+/** English text with its Danish translation beneath it, when one exists. */
+export function Bilingual({ en, da, as = 'span', enId, daId, className }: BilingualProps) {
+  const Tag = as;
+  return (
+    <Tag className={className === undefined ? 'bi' : `bi ${className}`}>
+      <span className="bi-en" id={enId}>
+        {en}
+      </span>
+      {da ? (
+        <span className="bi-da" lang="da" id={daId}>
+          {da}
+        </span>
+      ) : null}
+    </Tag>
+  );
+}
+
 /** Polite live region for placement and removal announcements. */
 export function Announcer({ message }: { message: string }) {
   return (
@@ -26,6 +53,8 @@ export interface TileButtonProps {
   tileId: string;
   /** Full accessible name of the tile. */
   label: string;
+  /** Danish text shown under the default label; never part of the accessible name. */
+  labelDa?: string;
   selected: boolean;
   /** True when the tile currently holds an assignment somewhere. */
   usedSomewhere: boolean;
@@ -40,6 +69,7 @@ export interface TileButtonProps {
 export function TileButton({
   tileId,
   label,
+  labelDa,
   selected,
   usedSomewhere,
   onSelect,
@@ -66,7 +96,7 @@ export function TileButton({
       }}
       onDragStart={onDragStart}
     >
-      {children ?? label}
+      {children ?? <Bilingual en={label} da={labelDa} />}
     </button>
   );
 }
