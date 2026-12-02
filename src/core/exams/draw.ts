@@ -1,0 +1,208 @@
+import { orderableIds } from '../../domain/question-order';
+import type {
+  DrawPage,
+  Exam,
+  ExamPage,
+  GeneratedRef,
+  GeneratorMap,
+  NoteInfo,
+  Question,
+  QuestionGenerator,
+  QuestionOrder,
+  Topic,
+  TypeKey,
+} from '../../domain/types';
+import { rngFromSeed, type Rng } from '../random';
+import { buildGenerated, typeKeyOf } from './generators';
+
+/**
+ * Drawing a concrete exam from a definition. Each page takes questions from
+ * the note pools and single-question generators that match it, spreads them
+ * across notes, meets the page's type quotas, and prefers questions the
+ * learner has not seen recently. The result stores only IDs, option orders,
+ * and generator references, so a stored attempt resolves the same forever.
+ * Course-independent: nothing here knows about any course, topic, or note.
+ */
+
+export interface DrawInput {
+  /** The registered definition; its ID, version, and blueprint carry over. */
+  exam: Exam;
+  pages: DrawPage[];
+  questions: readonly Question[];
+  generators: GeneratorMap;
+  seed: string;
+  /** Question IDs and generator IDs from the learner's recent attempts. */
+  recentIds: ReadonlySet<string>;
+}
+
+interface Candidate {
+  group: string;
+  typeKey: TypeKey;
+  recent: boolean;
+  question?: Question;
+  generator?: QuestionGenerator;
+}
+
+const overlaps = (a: readonly string[] | undefined, b: readonly string[]) =>
+  (a ?? []).some((value) => b.includes(value));
+
+function matchesPage(page: DrawPage, topics: readonly string[], noteId: string | undefined): boolean {
+  if (overlaps(page.excludeTopicIds, topics)) return false;
+  if (page.noteIds?.length) return noteId !== undefined && page.noteIds.includes(noteId);
+  return overlaps(page.topicIds, topics);
+}
+
+const groupOf = (noteId: string | undefined, topics: readonly string[]) => noteId ?? `topic:${topics[0] ?? ''}`;
+
+function shuffledOrder(question: Question, rng: Rng): QuestionOrder | undefined {
+  if (question.fixedOrder) return undefined;
+  const order: QuestionOrder = {};
+  for (const [key, ids] of Object.entries(orderableIds(question)) as Array<[keyof QuestionOrder, string[]]>) {
+    if (ids && ids.length > 1) (order as Record<string, string[]>)[key] = rng.shuffle(ids);
+  }
+  return Object.keys(order).length > 0 ? order : undefined;
+}
+
+export function drawExam(input: DrawInput): Exam {
+  const { exam, pages, questions, generators, seed, recentIds } = input;
+  const usedQuestions = new Set<string>();
+  const usedGenerators = new Set<string>();
+  const order: Record<string, QuestionOrder> = {};
+  const generated: GeneratedRef[] = [];
+
+  const drawnPages: ExamPage[] = pages.map((page) => {
+    const rng = rngFromSeed(`${seed}:${page.id}`);
+    const scenarioIds: string[] = [];
+    let materials: ExamPage['materials'];
+
+    if (page.scenario?.generatorIds.length) {
+      const ref = { generatorId: rng.pick(page.scenario.generatorIds), seed: `${seed}:${page.id}` };
+      const instance = buildGenerated(ref, generators);
+      generated.push(ref);
+      usedGenerators.add(ref.generatorId);
+      scenarioIds.push(...instance.questions.map((question) => question.id));
+      materials = instance.materials;
+    }
+
+    const candidates: Candidate[] = [];
+    questions.forEach((question) => {
+      if (usedQuestions.has(question.id) || !matchesPage(page, question.topics, question.noteId)) return;
+      candidates.push({
+        group: groupOf(question.noteId, question.topics),
+        typeKey: typeKeyOf(question),
+        recent: recentIds.has(question.id),
+        question,
+      });
+    });
+    generators.forEach((generator) => {
+      if (generator.typeKey === 'case' || usedGenerators.has(generator.id)) return;
+      if (!matchesPage(page, generator.topics, generator.noteId)) return;
+      candidates.push({
+        group: groupOf(generator.noteId, generator.topics),
+        typeKey: generator.typeKey,
+        recent: recentIds.has(generator.id),
+        generator,
+      });
+    });
+
+    const shuffled = rng.shuffle(candidates);
+    const taken = new Set<Candidate>();
+    const typeCounts = new Map<TypeKey, number>();
+    const room = () => page.count - scenarioIds.length - taken.size;
+    const canTake = (candidate: Candidate) => {
+      const max = page.maxTypes?.[candidate.typeKey];
+      return !taken.has(candidate) && (max === undefined || (typeCounts.get(candidate.typeKey) ?? 0) < max);
+    };
+    const take = (candidate: Candidate) => {
+      taken.add(candidate);
+      typeCounts.set(candidate.typeKey, (typeCounts.get(candidate.typeKey) ?? 0) + 1);
+    };
+
+    const minTypes = Object.entries(page.minTypes ?? {}).sort(([a], [b]) => (a < b ? -1 : 1)) as Array<
+      [TypeKey, number]
+    >;
+    for (const [typeKey, minimum] of minTypes) {
+      for (const recent of [false, true]) {
+        for (const candidate of shuffled) {
+          if ((typeCounts.get(typeKey) ?? 0) >= minimum || room() <= 0) break;
+          if (candidate.typeKey === typeKey && candidate.recent === recent && canTake(candidate)) take(candidate);
+        }
+      }
+    }
+
+    const groups = rng.shuffle([...new Set(candidates.map((candidate) => candidate.group))].sort());
+    for (const recent of [false, true]) {
+      let progressed = true;
+      while (progressed && room() > 0) {
+        progressed = false;
+        for (const group of groups) {
+          if (room() <= 0) break;
+          const next = shuffled.find(
+            (candidate) => candidate.group === group && candidate.recent === recent && canTake(candidate),
+          );
+          if (next) {
+            take(next);
+            progressed = true;
+          }
+        }
+      }
+    }
+
+    const picks = rng.shuffle(shuffled.filter((candidate) => taken.has(candidate))).map((candidate) => {
+      if (candidate.question) {
+        usedQuestions.add(candidate.question.id);
+        const questionOrder = shuffledOrder(candidate.question, rng);
+        if (questionOrder) order[candidate.question.id] = questionOrder;
+        return [candidate.question.id];
+      }
+      const generator = candidate.generator as QuestionGenerator;
+      const ref = { generatorId: generator.id, seed: `${seed}:${page.id}:${generator.id}` };
+      usedGenerators.add(generator.id);
+      generated.push(ref);
+      return buildGenerated(ref, generators).questions.map((question) => question.id);
+    });
+
+    return {
+      id: page.id,
+      title: page.title,
+      questionIds: [...scenarioIds, ...picks.flat()],
+      ...(materials?.length ? { materials } : {}),
+    };
+  });
+
+  const definition: Exam = { ...exam };
+  delete definition.order;
+  delete definition.generated;
+  return {
+    ...definition,
+    pages: drawnPages,
+    seed,
+    ...(Object.keys(order).length > 0 ? { order } : {}),
+    ...(generated.length > 0 ? { generated } : {}),
+  };
+}
+
+/** The single page of a topic drill. Drills of 10 or more include a typed-code question when the pool has one. */
+export function drillPages(
+  topicIds: string[],
+  noteIds: string[] | undefined,
+  size: number,
+  notes: readonly NoteInfo[],
+  topics: readonly Pick<Topic, 'id' | 'title'>[] = [],
+): DrawPage[] {
+  const titleOf = (id: string, entries: readonly { id: string; title: string }[]) =>
+    entries.find((entry) => entry.id === id)?.title ?? id;
+  const title = noteIds?.length
+    ? noteIds.map((id) => titleOf(id, notes)).join(' · ')
+    : topicIds.map((id) => titleOf(id, topics)).join(' · ');
+  return [
+    {
+      id: 'drill',
+      title,
+      count: size,
+      topicIds,
+      ...(noteIds?.length ? { noteIds } : {}),
+      ...(size >= 10 ? { minTypes: { typed: 1 } } : {}),
+    },
+  ];
+}

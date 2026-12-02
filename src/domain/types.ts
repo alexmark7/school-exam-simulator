@@ -436,13 +436,41 @@ export interface QuestionGenerator {
 
 export type GeneratorMap = ReadonlyMap<string, QuestionGenerator>;
 
+/** A vault note a question pool is written against. */
+export interface NoteInfo {
+  id: string;
+  title: string;
+  topicIds: string[];
+}
+
+/** One page of a drawn exam: where its questions come from and how many. */
+export interface DrawPage {
+  id: string;
+  title: string;
+  count: number;
+  topicIds?: string[];
+  noteIds?: string[];
+  excludeTopicIds?: string[];
+  minTypes?: Partial<Record<TypeKey, number>>;
+  maxTypes?: Partial<Record<TypeKey, number>>;
+  /** Fill the page from one case generator, picked at random. */
+  scenario?: { generatorIds: string[] };
+}
+
+export interface DrawBlueprint {
+  id: string;
+  pages: DrawPage[];
+}
+
 export interface CourseRegistration extends Course {
   blueprints: ExamBlueprint[];
   questionBanks: QuestionBank[];
   exams: Exam[];
   attempts?: Attempt[];
-  /** Code-only extension; never part of an import bundle. */
+  /** Code-only extensions; never part of an import bundle. */
   generators?: GeneratorMap;
+  drawBlueprints?: DrawBlueprint[];
+  notes?: NoteInfo[];
 }
 
 export interface RendererContext {
