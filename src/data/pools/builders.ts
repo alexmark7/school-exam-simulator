@@ -108,7 +108,17 @@ export interface OutputArgs extends Common {
   /** Extra context after "What is printed?". */
   prompt?: T;
   language?: CodeLanguage;
+  /**
+   * How `scripts/check-pool.ts` proves the keyed output. Default: run `code`
+   * itself (Java statements are wrapped in a main method with java.util.*
+   * imported). A string is a complete program to run instead; `false` skips
+   * the run (only for code that cannot run outside a browser).
+   */
+  run?: string | false;
 }
+
+/** Output questions and how to run them, for `scripts/check-pool.ts`; never part of the question. */
+export const outputRuns = new WeakMap<object, { language: CodeLanguage; code: string; run?: string | false; answer: string }>();
 
 export interface BugArgs extends Prompted {
   code: string;
@@ -360,12 +370,15 @@ export function poolBuilder(courseId: string, noteId: string, topicIds: string[]
         ? { en: 'What is logged?', da: 'Hvad bliver logget?' }
         : { en: 'What is printed?', da: 'Hvad bliver udskrevet?' };
       const prompt = args.prompt ? { en: `${ask.en} ${args.prompt.en}`, da: `${ask.da} ${args.prompt.da}` } : ask;
-      return single({
-        ...args,
+      const { run, ...rest } = args;
+      const question = single({
+        ...rest,
         prompt,
         language,
         options: args.options.map((output) => ({ en: output, da: output })),
       });
+      outputRuns.set(question, { language, code: args.code, run, answer: args.options[args.answer] });
+      return question;
     },
 
     /** Spot the bug: the learner marks the one line that is wrong. */

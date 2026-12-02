@@ -16,7 +16,7 @@ import { listCourses } from '../src/domain/course-registry';
 import type { CodeCompletionQuestion } from '../src/domain/types';
 
 type Answer = Record<string, string>;
-interface Run {
+export interface Run {
   question: CodeCompletionQuestion;
   label: string;
   answer: Answer;
@@ -29,7 +29,7 @@ interface Outcome {
 
 const TIMEOUT_MS = 20_000;
 
-function exec(command: string, args: string[], options: { cwd?: string; input?: string } = {}): Promise<Outcome> {
+export function exec(command: string, args: string[], options: { cwd?: string; input?: string } = {}): Promise<Outcome> {
   return new Promise((resolvePromise) => {
     const child = spawn(command, args, { cwd: options.cwd, timeout: TIMEOUT_MS });
     let output = '';
@@ -63,7 +63,7 @@ function javaMainClass(source: string): string {
   return classes[classes.length - 1][1];
 }
 
-async function runJava(source: string): Promise<Outcome> {
+export async function runJava(source: string): Promise<Outcome> {
   const dir = mkdtempSync(join(tmpdir(), 'code-check-'));
   try {
     const name = javaMainClass(source);
@@ -76,7 +76,7 @@ async function runJava(source: string): Promise<Outcome> {
   }
 }
 
-async function execute(run: Run): Promise<Outcome> {
+export async function execute(run: Run): Promise<Outcome> {
   const check = run.question.codeCheck!;
   let source: string;
   try {
@@ -87,7 +87,7 @@ async function execute(run: Run): Promise<Outcome> {
   return check.language === 'java' ? runJava(source) : exec('node', ['--input-type=module'], { input: source });
 }
 
-function runsFor(question: CodeCompletionQuestion): Run[] {
+export function runsFor(question: CodeCompletionQuestion): Run[] {
   const expected = question.grading.expected as Answer;
   const runs: Run[] = [{ question, label: 'expected answer', answer: expected, shouldPass: true }];
   question.slots.forEach((slot) => {
@@ -139,4 +139,4 @@ async function main() {
   console.log(`Code checks: ${runs.length} runs passed (${questions.length} questions).`);
 }
 
-void main();
+if (process.argv[1]?.endsWith('check-code-answers.ts')) void main();
