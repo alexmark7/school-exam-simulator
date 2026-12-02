@@ -97,12 +97,27 @@ for (const viewport of VIEWPORTS) {
       expect(second).toHaveLength(10);
       expect(second).not.toEqual(first);
 
-      // The drill pools are bilingual: clicking an answer's Danish line selects it.
-      const option = page.locator('.option').filter({ has: page.locator('.bi-da') }).first();
+      // The drill pools are bilingual: clicking an answer's Danish line selects it. Not every
+      // random draw has a choice with its own Danish line, so draw again until one does.
+      const option = page.locator('.option, .matrix-option').filter({ has: page.locator('.bi-da') }).first();
+      for (let attempt = 0; attempt < 5 && (await option.count()) === 0; attempt += 1) {
+        await submit(page);
+        await page.getByRole('link', { name: 'Course dashboard' }).click();
+        await start();
+      }
       await expect(option).toBeVisible();
       await option.locator('.bi-da').click();
       await expect(option.locator('input')).toBeChecked();
       expect(await option.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
+      // A long answer wraps beside its letter, never onto a line of its own below it.
+      const below = await page.locator('.option').evaluateAll((options) =>
+        options.filter((element) => {
+          const letter = element.querySelector('.option-letter')?.getBoundingClientRect();
+          const label = element.querySelector('.option-label')?.getBoundingClientRect();
+          return letter && label && label.top >= letter.bottom - 2;
+        }).length,
+      );
+      expect(below).toBe(0);
       await expectNoHorizontalOverflow(page);
     });
 
