@@ -30,6 +30,11 @@ function extensionErrors(registration: CourseRegistration, extensions: CourseExt
     if (generator.id !== id) errors.push(`generator ${id} is registered under another ID ${generator.id}`);
     check(generator.topics, topics, 'topic', `generator ${id}`);
     check(generator.noteId === undefined ? [] : [generator.noteId], notes, 'note', `generator ${id}`);
+    if (generator.typeKey !== 'case') {
+      // A drawn page counts a single-question generator as one slot.
+      const built = generator.build('registration-check', `${id}~registration-check`).questions.length;
+      if (built !== 1) errors.push(`generator ${id} builds ${built} questions; only case generators may build several`);
+    }
   });
   extensions?.drawBlueprints.forEach((blueprint) =>
     blueprint.pages.forEach((page) => {

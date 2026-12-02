@@ -189,6 +189,10 @@ export function drawExam(input: DrawInput): Exam {
     };
   });
 
+  if (drawnPages.every((page) => page.questionIds.length === 0)) {
+    throw new Error(`No questions are available for ${exam.title} yet.`);
+  }
+
   const definition: Exam = { ...exam };
   delete definition.order;
   delete definition.generated;
@@ -199,6 +203,30 @@ export function drawExam(input: DrawInput): Exam {
     ...(Object.keys(order).length > 0 ? { order } : {}),
     ...(generated.length > 0 ? { generated } : {}),
   };
+}
+
+/**
+ * How many questions a drill can draw per topic and per note: live bank
+ * questions plus one per single-question generator. Case generators belong
+ * to mock pages only. Topics and notes without any are absent.
+ */
+export function drawableCounts(
+  questions: readonly Question[],
+  generators: GeneratorMap,
+): { topics: Map<string, number>; notes: Map<string, number> } {
+  const topics = new Map<string, number>();
+  const notes = new Map<string, number>();
+  const add = (topicIds: readonly string[], noteId: string | undefined) => {
+    topicIds.forEach((id) => topics.set(id, (topics.get(id) ?? 0) + 1));
+    if (noteId !== undefined) notes.set(noteId, (notes.get(noteId) ?? 0) + 1);
+  };
+  questions.forEach((question) => {
+    if (!question.retired) add(question.topics, question.noteId);
+  });
+  generators.forEach((generator) => {
+    if (generator.typeKey !== 'case') add(generator.topics, generator.noteId);
+  });
+  return { topics, notes };
 }
 
 /** The single page of a topic drill. Drills of 10 or more include a typed-code question when the pool has one. */

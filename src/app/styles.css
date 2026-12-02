@@ -1446,6 +1446,14 @@ div.bi {
   accent-color: var(--accent);
 }
 
+.topic-count {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
 .topic-entry {
   display: grid;
   gap: 0.25rem;

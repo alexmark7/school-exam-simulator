@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawExam, drillPages, type DrawInput } from '../../src/core/exams/draw';
+import { drawableCounts, drawExam, drillPages, type DrawInput } from '../../src/core/exams/draw';
 import { resolveExamPages } from '../../src/core/exams/exam-selection';
 import { typeKeyOf } from '../../src/core/exams/generators';
 import { isPermutation, orderableIds } from '../../src/domain/question-order';
@@ -253,6 +253,20 @@ describe('drawExam', () => {
     expect(pages[0].materials).toEqual([refresher]);
     expect(pages[1].materials?.map((material) => material.id)).toEqual(['refresher', 'demo.case.a@1~seed-1:case.uml']);
     expect(resolveExamPages(exam, generators)).toEqual(pages);
+  });
+
+  it('refuses to draw an exam that matches no questions, rather than starting it empty', () => {
+    expect(() => drawExam(input([{ id: 'p1', title: 'One', count: 5, topicIds: ['nothing'] }]))).toThrow(
+      /No questions are available for Demo mock yet/,
+    );
+  });
+
+  it('counts the drawable questions per topic and note, one per single-question generator', () => {
+    const counts = drawableCounts(pool, generators);
+    const live = pool.filter((question) => !question.retired);
+    expect(counts.notes.get('n1')).toBe(live.filter((question) => question.noteId === 'n1').length + 1);
+    expect(counts.notes.get('n2')).toBe(live.filter((question) => question.noteId === 'n2').length);
+    expect(counts.topics.get('nothing')).toBeUndefined();
   });
 
   it('draws single-question generators as candidates with their own seed', () => {

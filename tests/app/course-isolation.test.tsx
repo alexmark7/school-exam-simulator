@@ -131,6 +131,18 @@ describe('course isolation: topics and practice', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent(/Select at least one topic/);
   });
+
+  it('offers only topics and notes that have questions, with how many each has', () => {
+    const { store } = createAppHarness({ hash: '#/course/web1' });
+    renderApp(store);
+
+    expect(screen.queryByRole('checkbox', { name: 'Select topic: Web foundations and tools' })).not.toBeInTheDocument();
+    const offered = screen.getAllByRole('checkbox', { name: /^Select (topic|note): / });
+    expect(offered.length).toBeGreaterThan(0);
+    offered.forEach((checkbox) =>
+      expect(checkbox.closest('label')).toHaveTextContent(/\d+ questions?$/),
+    );
+  });
 });
 
 describe('course isolation: storage', () => {

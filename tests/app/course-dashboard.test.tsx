@@ -23,8 +23,18 @@ const drawnMock: Exam = {
 /** The synthetic Java course with notes and a drawn mock added. */
 function javaWithDraws(): CourseRegistration[] {
   const java = getCourse(JAVA)!;
+  // Tag one question of each topic with its note, so both notes have questions to draw.
+  const noteOf = (topics: readonly string[]) =>
+    topics.includes(VARIABLES) ? `${JAVA}.note.types` : topics.includes(CONTROL) ? `${JAVA}.note.loops` : undefined;
   const extended: CourseRegistration = {
     ...java,
+    questionBanks: java.questionBanks.map((bank) => ({
+      ...bank,
+      questions: bank.questions.map((question) => {
+        const noteId = noteOf(question.topics);
+        return noteId ? { ...question, noteId } : question;
+      }),
+    })),
     exams: [...java.exams, drawnMock],
     notes: [
       { id: `${JAVA}.note.types`, title: 'Primitive types', topicIds: [VARIABLES] },
@@ -71,6 +81,9 @@ describe('course dashboard: drill picker', () => {
     renderApp(store);
 
     await user.click(screen.getAllByText('Choose notes')[1]);
+    expect(screen.getByRole('checkbox', { name: 'Select note: Loops' }).closest('label')).toHaveTextContent(
+      /Loops\d+ questions?$/,
+    );
     await user.click(screen.getByRole('checkbox', { name: 'Select note: Loops' }));
     expect(screen.getByRole('checkbox', { name: 'Select topic: Control flow' })).toBeChecked();
     await user.click(screen.getByRole('button', { name: 'Start topic practice' }));

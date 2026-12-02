@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AppLink } from '../components/AppLink';
-import { createDrill } from '../../core/exams/draw';
+import { createDrill, drawableCounts } from '../../core/exams/draw';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type {
   Attempt,
@@ -96,7 +96,15 @@ export function CourseDashboard({
     setConflict(result.message);
   };
 
-  const notesOf = (topicId: string) => notes.filter((note) => note.topicIds.includes(topicId));
+  // Only topics and notes with questions are offered, so a drill never starts empty.
+  const counts = drawableCounts(
+    course.questionBanks.flatMap((bank) => bank.questions),
+    course.generators ?? new Map(),
+  );
+  const practiceTopicList = course.topics.filter((topic) => counts.topics.has(topic.id));
+  const notesOf = (topicId: string) =>
+    notes.filter((note) => note.topicIds.includes(topicId) && counts.notes.has(note.id));
+  const countLabel = (count = 0) => `${count} ${count === 1 ? 'question' : 'questions'}`;
 
   const togglePracticeTopic = (topicId: string): void => {
     if (practiceTopics.includes(topicId)) {
@@ -246,13 +254,15 @@ export function CourseDashboard({
         <h3 id="practice-title">Topic practice</h3>
         {course.topics.length === 0 ? (
           <p className="empty-note">No topics are registered for this course yet.</p>
+        ) : practiceTopicList.length === 0 ? (
+          <p className="empty-note">No practice questions are available for this course yet.</p>
         ) : (
           <form className="practice-form" onSubmit={(event) => event.preventDefault()}>
             <p className="muted">Each start draws new questions from the chosen topics.</p>
             <fieldset className="topic-fieldset">
               <legend>Select topics</legend>
               <div className="topic-options">
-                {course.topics.map((topic) => {
+                {practiceTopicList.map((topic) => {
                   const topicNotes = notesOf(topic.id);
                   return (
                     <div key={topic.id} className="topic-entry">
@@ -264,6 +274,7 @@ export function CourseDashboard({
                           onChange={() => togglePracticeTopic(topic.id)}
                         />
                         <span>{topic.title}</span>
+                        <span className="topic-count">{countLabel(counts.topics.get(topic.id))}</span>
                       </label>
                       {topicNotes.length > 0 ? (
                         <details className="topic-notes">
@@ -278,6 +289,7 @@ export function CourseDashboard({
                                   onChange={() => togglePracticeNote(topic.id, note.id)}
                                 />
                                 <span>{note.title}</span>
+                                <span className="topic-count">{countLabel(counts.notes.get(note.id))}</span>
                               </label>
                             ))}
                           </div>

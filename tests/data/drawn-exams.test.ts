@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { drawExam, drawPagesFor } from '../../src/core/exams/draw';
+import { createDrill, drawExam, drawPagesFor } from '../../src/core/exams/draw';
 import { resolveExamPages, resolveExamQuestions } from '../../src/core/exams/exam-selection';
 import { gradeQuestion } from '../../src/core/grading/grader';
 import { generateWeb1Mock } from '../../src/data/generate-web1-mock';
@@ -224,6 +224,34 @@ describe('course registration extensions', () => {
       broken([{ id: 'p', title: 'P', count: 1, scenario: { generatorIds: ['web1.gone@1'] } }]),
     ).toThrow(/web1\.gone@1/);
     registerCourse(web1CourseBundle, { replaceExisting: true, extensions });
+  });
+
+  it('rejects a single-question generator that builds several questions', () => {
+    const extensions = courseExtensions.web1;
+    const [scenario] = [...extensions.generators.values()];
+    const multi = { ...scenario, id: 'web1.multi@1', typeKey: 'single-select' as const };
+    expect(() =>
+      registerCourse(web1CourseBundle, {
+        replaceExisting: true,
+        extensions: { ...extensions, generators: new Map([...extensions.generators, [multi.id, multi]]) },
+      }),
+    ).toThrow(/web1\.multi@1 builds \d+ questions/);
+    registerCourse(web1CourseBundle, { replaceExisting: true, extensions });
+  });
+});
+
+describe('drills on topics without questions', () => {
+  it('refuses to start a drill on a topic with no questions yet', () => {
+    const course = web1();
+    const exam = createDrill(course, ['web1.web-foundations'], undefined, 10);
+    expect(() => drawExam({
+      exam,
+      pages: drawPagesFor(course, exam),
+      questions: course.questionBanks.flatMap((bank) => bank.questions),
+      generators: course.generators ?? new Map(),
+      seed: 'empty',
+      recentIds: new Set(),
+    })).toThrow(/No questions are available/);
   });
 });
 
