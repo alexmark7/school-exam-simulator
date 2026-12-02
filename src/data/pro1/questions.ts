@@ -3,6 +3,7 @@ import type {
   CodeCompletionQuestion,
   MatrixQuestion,
   Material,
+  MatchingQuestion,
   Question,
   SingleSelectQuestion,
 } from '../../domain/types';
@@ -33,6 +34,35 @@ export function questionsFor(topic: string, ...notes: string[]) {
   });
 
   return {
+    typed(
+      slug: string, prompt: string, code: string, slot: string, expected: string,
+      explanation: string, acceptedAlternatives?: string[],
+    ): CodeCompletionQuestion {
+      return {
+        ...base(slug, prompt, explanation),
+        type: 'code-completion',
+        inputMode: 'typed',
+        code,
+        language: 'java',
+        slots: [{ id: slot, ...(acceptedAlternatives ? { acceptedAlternatives } : {}) }],
+        grading: { mode: 'code-slots', maxPoints: 1, expected: { [slot]: expected } },
+      };
+    },
+    matchBlocks(slug: string, prompt: string, pairs: [string, string][], explanation: string): MatchingQuestion {
+      const fragments = pairs.map(([label], index) => ({ id: `block-${index + 1}`, label, code: true }));
+      const targets = pairs.map(([, label], index) => ({ id: `job-${index + 1}`, label }));
+      return {
+        ...base(slug, prompt, explanation),
+        type: 'matching',
+        fragments,
+        targets: [...targets.slice(1), targets[0]],
+        oneToOne: true,
+        grading: {
+          mode: 'matching', maxPoints: 1, partialCredit: true,
+          expected: Object.fromEntries(fragments.map(({ id }, index) => [id, targets[index].id])),
+        },
+      };
+    },
     choice(
       slug: string,
       prompt: string,

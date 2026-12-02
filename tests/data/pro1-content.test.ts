@@ -78,7 +78,7 @@ describe('built-in PRO1 assessments', () => {
   it('integrates three UML case pages while keeping earlier mock questions available', () => {
     const course = registeredPro1();
     const mock = course.exams.find(({ id }) => id === 'pro1.mock.exam')!;
-    expect(mock.version).toBe(2);
+    expect(mock.version).toBe(3);
     expect(mock.pages.slice(-3).map((page) => page.id)).toEqual([
       'pro1.mock.greenhouse',
       'pro1.mock.museum',

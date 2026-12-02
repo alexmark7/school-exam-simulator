@@ -67,6 +67,8 @@ export function CodeCompletionQuestion({
 
   const slotsById = new Map<string, CodeSlot>(question.slots.map((slot) => [slot.id, slot]));
   const tokens = question.tokens ?? [];
+  const typed = question.inputMode === 'typed';
+  const rawAnswer = typeof answer === 'object' && answer !== null && !Array.isArray(answer) ? answer : {};
   const tokenById = new Map(tokens.map((token) => [token.id, token]));
   const segments = parseCodeSegments(question.code, new Set(slotsById.keys()));
   const languageLabel = question.language ?? 'code';
@@ -130,6 +132,23 @@ export function CodeCompletionQuestion({
                     : assignment.answered
                       ? 'incorrect'
                       : 'unanswered';
+              if (typed) {
+                const value = rawAnswer[segment.slotId];
+                return (
+                  <textarea
+                    key={index}
+                    className="typed-code-slot"
+                    aria-label={`Code answer: ${slot.id}`}
+                    value={typeof value === 'string' ? value : ''}
+                    onChange={(event) => onChange({ ...rawAnswer, [slot.id]: event.target.value })}
+                    rows={3}
+                    readOnly={mode === 'review'}
+                    spellCheck={false}
+                    autoCapitalize="off"
+                    autoCorrect="off"
+                  />
+                );
+              }
               return (
                 <ZoneButton
                   key={index}
@@ -161,6 +180,9 @@ export function CodeCompletionQuestion({
           </code>
         </pre>
       </div>
+      {typed && mode === 'exam' ? (
+        <p className="bank-hint">Type only the missing code. Compare with the accepted snippets after submitting.</p>
+      ) : null}
       {tokens.length > 0 ? (
         <div className="tile-bank">
           <p className="bank-title">Tokens</p>

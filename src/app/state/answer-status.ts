@@ -20,7 +20,8 @@ export function emptyAnswerFor(question: Question): AnswerValue {
 }
 
 function isFilled(value: unknown): boolean {
-  return value !== null && value !== undefined && value !== '';
+  return value !== null && value !== undefined &&
+    (typeof value !== 'string' || value.trim().length > 0);
 }
 
 /** Record progress across answerable keys: none, some, or all filled. */

@@ -7,7 +7,9 @@ School Exam Simulator is a local-first React and TypeScript application for prac
 
 Every question has an English and a Danish prompt. Answer choices and code in the original written exams stay as authored. The written mocks use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are not executed in the browser, and written attempts are stored locally.
 
-Use the last three pages of the PRO1 mock to practise explaining UML aloud, then complete the Java snippets. The mock grades answer choices and code slots, not the spoken explanation.
+Use the last three pages of the PRO1 mock to practise explaining UML aloud, then complete the Java snippets and write the for-each loop for each scenario. The mock grades answers and code slots, not the spoken explanation.
+
+PRO1 topic practice rotates between authored sets for sessions 5–14. Choose **Try another set** after submitting. Exceptions has three sets; the other supported topics have two. Some questions ask you to type a missing Java snippet. Those slots check accepted answers (ignoring Java token spacing), rather than running or compiling your submission. Full mock retries keep the original questions.
 
 ## Prerequisites
 

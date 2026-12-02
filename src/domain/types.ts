@@ -259,6 +259,7 @@ export interface CodeCompletionQuestion extends QuestionBase {
   /** Optional syntax label shown beside the inline code; renderers show a generic label when absent. */
   language?: string;
   slots: CodeSlot[];
+  inputMode?: 'typed';
   /** Reusable drag-and-drop token bank shown beside the code. */
   tokens?: MatchingTile[];
   /** Whether one token may fill more than one slot. */
@@ -324,6 +325,7 @@ export interface ExamPage {
   questionIds: string[];
   materials?: Material[];
   materialIds?: string[];
+  practiceGroup?: string;
 }
 
 export interface Exam {
@@ -333,6 +335,7 @@ export interface Exam {
   title: string;
   version: number;
   practiceOnly?: boolean;
+  practiceSelection?: { sourceExamId: string; topicIds: string[] };
   pages: ExamPage[];
 }
 

@@ -145,6 +145,27 @@ h2 {
   line-height: 1.45;
 }
 
+.typed-code-slot {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 34rem);
+  min-width: 10rem;
+  margin: 0.35rem 0;
+  padding: 0.5rem;
+  border: 1px solid #829e8a;
+  border-radius: 0.4rem;
+  background: #f3f8f3;
+  color: #18232c;
+  font: inherit;
+  resize: vertical;
+  tab-size: 4;
+}
+
+.matching-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .uml-figure {
   min-width: 0;
   margin: 0.75rem 0 1.1rem;

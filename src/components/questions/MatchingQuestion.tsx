@@ -101,7 +101,9 @@ export function MatchingQuestion({
               data-fragment-id={fragment.id}
               data-correct={reviewState === undefined ? undefined : reviewState === 'correct' ? 'true' : 'false'}
             >
-              <span className="zone-label">{fragment.label}</span>
+              <span className="zone-label">
+                {fragment.code === true ? <code className="matching-code">{fragment.label}</code> : fragment.label}
+              </span>
               <ZoneButton
                 zoneId={fragment.id}
                 name={`Answer area for ${fragment.label}`}

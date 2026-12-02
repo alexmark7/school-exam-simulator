@@ -168,6 +168,15 @@ function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
     count: 'result--',
     find: 'return null',
   }[operation];
+  const loopExplanation = `Visit each object in list order and use its boolean method as the condition. ${
+    operation === 'find'
+      ? 'Return immediately at the first match and return null only after the loop if there was no match.'
+      : operation === 'count'
+        ? 'Increment only for matches; 0 is the result if none match.'
+        : 'Add matches to the new result list, not the original. With no matches the new list is empty.'
+  }`;
+  const loopHeader = `for (${base} item : items)`;
+  const loopCondition = `if (item.${predicate}())`;
   const getter = `get${count[0].toUpperCase()}${count.slice(1)}`;
 
   const diagramQuestion =
@@ -310,26 +319,42 @@ ${initialise}    for (${base} item : {{source}}) {
 }`,
         [wrongAction, 'items', result, `item.${predicate}()`, onMatch],
         { source: 2, predicate: 4, match: 5, end: 3 },
-        `Visit each object in list order and use its boolean method as the condition. ${
-          operation === 'find'
-            ? 'Return immediately at the first match and return null only after the loop if there was no match.'
-            : operation === 'count'
-              ? 'Increment only for matches; 0 is the result if none match.'
-              : 'Add matches to the new result list, not the original. With no matches the new list is empty.'
-        }`,
+        loopExplanation,
       ),
       `Udfyld ${method}() i ${group}. Metoden ${taskDa}. Et objekt matcher, når ${predicate}() returnerer true. Brug den viste for-each-løkke uden at ændre items.`,
     ),
   ];
 
+  const typedLoop = fromMock(
+    forLoops.typed(
+      `${id}-write-loop`,
+      `Write the for-each loop in ${method}(). Use item as the loop variable. An item matches when ${predicate}() returns true. The method ${taskEn}; do not modify items. Write only the loop, not the last return statement.`,
+      `public ${returnType} ${method}() {\n${initialise}{{loop}}\n    return ${result};\n}`,
+      'loop',
+      `${loopHeader} {\n    ${loopCondition} {\n        ${onMatch};\n    }\n}`,
+      loopExplanation,
+      [
+        `${loopHeader} { ${loopCondition} ${onMatch}; }`,
+        `${loopHeader} ${loopCondition} ${onMatch};`,
+        ...(operation === 'count' ? [
+          `${loopHeader} { ${loopCondition} { ++result; } }`,
+          `${loopHeader} { ${loopCondition} { result += 1; } }`,
+          `${loopHeader} { ${loopCondition} ++result; }`,
+          `${loopHeader} { ${loopCondition} result += 1; }`,
+        ] : []),
+      ],
+    ),
+    `Skriv for-each-løkken i ${method}(). Brug item som løkkevariabel. Et objekt matcher, når ${predicate}() returnerer true. Metoden ${taskDa}; ændr ikke items. Skriv kun løkken, ikke den afsluttende return-sætning.`,
+  );
+  const questionIds = [...questions.slice(0, -1), typedLoop].map((question) => question.id);
   return {
     page: {
       id: `pro1.mock.${id}`,
       title,
-      questionIds: questions.map((question) => question.id),
+      questionIds,
       materials: [diagram],
     },
-    questions,
+    questions: [...questions, typedLoop],
   };
 }
 

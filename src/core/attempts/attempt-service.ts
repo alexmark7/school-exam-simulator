@@ -1,6 +1,7 @@
 import type { Attempt, CourseRegistration, Exam, JsonValue } from '../../domain/types';
 import { gradeExam } from '../grading/grader';
 import { resolveExamQuestions } from '../exams/exam-selection';
+import { nextTopicPractice } from '../exams/topic-practice';
 import { createExamSnapshot, deepFreeze } from './attempt-snapshot';
 import {
   createAttemptRepository,
@@ -18,7 +19,8 @@ import { createBrowserAttemptStore, type AttemptStore } from './storage';
  * `submitAttempt` grades once against the snapshot, stores the result on the
  * attempt, moves it to the submitted history, and throws on any second
  * submission of the same attempt ID; `retryAttempt` starts a clean retry with
- * the same snapshot, empty answers, no flags, and zero elapsed time. Old
+ * empty answers, no flags, and zero elapsed time. Topic drills with variants
+ * switch sets; other retries retain the original snapshot. Old
  * submissions are always retained. All storage is per-course and versioned;
  * malformed stored state is discarded with a recoverable warning surfaced
  * through `restoreAttempt`; callers should restore before listing history.
@@ -73,7 +75,7 @@ export interface AttemptService {
   restoreAttempt(courseId: string): RestoredAttempt;
   /** Grades the attempt against its snapshot, stores the result, and moves it to the submitted history. */
   submitAttempt(attempt: Attempt): SubmittedAttempt;
-  /** Starts a clean retry of the same exam snapshot: new ID, empty answers, no flags, zero elapsed time. */
+  /** Starts a clean attempt, rotating the question set when the practice source offers variants. */
   retryAttempt(attempt: Attempt): Attempt;
   /** Lists the course's submitted attempts, newest first. */
   listAttemptSummaries(courseId: string): AttemptSummary[];
@@ -257,12 +259,16 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
 
     retryAttempt(attempt: Attempt): Attempt {
       const snapshot = snapshotOf(attempt, 'retry');
+      const course = getRegistration(attempt.courseId);
+      const next = course && nextTopicPractice(
+        snapshot, course.exams, course.topics.map(({ id }) => id), course.questionBanks,
+      );
       return {
         id: newAttemptId(),
         courseId: attempt.courseId,
         examId: attempt.examId,
-        examVersion: attempt.examVersion ?? snapshot.version,
-        examSnapshot: snapshot,
+        examVersion: next?.version ?? attempt.examVersion ?? snapshot.version,
+        examSnapshot: next ? createExamSnapshot(next) : snapshot,
         answers: {},
         flaggedQuestionIds: [],
         elapsedSeconds: 0,

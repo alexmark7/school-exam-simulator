@@ -40,12 +40,13 @@ test('solves a bilingual UML case inside the 40-question PRO1 mock', async ({ pa
   await expect(
     page.getByRole('img', { name: 'Museets udstilling / The museum exhibition' }),
   ).toBeVisible();
-  await expect(page.getByText(/Complete countNeedingInspection/)).toBeVisible();
+  await expect(page.getByText(/Write the for-each loop in countNeedingInspection/)).toBeVisible();
   await page.getByRole('button', { name: 'Go to next page' }).click();
   await expect(
     page.getByRole('img', { name: 'Cykeludlejningen / The bike hire station' }),
   ).toBeVisible();
-  await expect(page.getByText(/Complete findFirstAvailable/)).toBeVisible();
+  await expect(page.getByText(/Write the for-each loop in findFirstAvailable/)).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Code answer: loop' })).toBeVisible();
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();

@@ -12,6 +12,7 @@ import { objectsAndRelationships } from './objects-and-relationships';
 import { optionalPractice } from './optional-practice';
 import { pro1PromptsDa } from './prompts-da';
 import { pro1MockCases } from './mock-cases';
+import { pro1PracticeVariants } from './practice-variants';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
@@ -43,17 +44,28 @@ const mockPages = [
   ...pro1MockCases.map(({ page }) => page),
 ];
 
-const practicePages = topics.map((topic) => ({
-  ...page(`practice.${topic.id}`, topic.title, topic.practice),
-  materials: [
-    {
+const variantsByTopic = new Map(pro1PracticeVariants.map((entry) => [entry.topic, entry]));
+const practicePages = topics.flatMap<ExamPage>((topic) => {
+  const set = variantsByTopic.get(topic.id);
+  const original = {
+    ...page(`practice.${topic.id}`, topic.title, topic.practice),
+    materials: [{
       id: `${courseId}.practice.${topic.id}.refresher`,
       type: 'text' as const,
       title: 'Refresher',
       content: topic.refresher,
-    },
-  ],
-}));
+    }],
+  };
+  if (!set) return [original];
+  return [
+    ...(set.replaceOriginal ? [] : [{ ...original, practiceGroup: topic.id }]),
+    ...set.variants.map((variant) => ({
+      ...original,
+      ...page(`practice.${topic.id}.${variant.id}`, topic.title, variant.questions),
+      practiceGroup: topic.id,
+    })),
+  ];
+});
 
 function assessment(
   kind: 'mock' | 'practice',
@@ -75,21 +87,23 @@ function assessment(
     courseId,
     blueprintId: blueprint.id,
     title,
-    version: kind === 'mock' ? 2 : 1,
+    version: kind === 'mock' ? 3 : 2,
     pages,
     ...(kind === 'practice' ? { practiceOnly: true } : {}),
   };
   const bank: QuestionBank = {
     id: `${courseId}.${kind}.bank`,
     courseId,
-    version: kind === 'mock' ? 2 : 1,
+    version: kind === 'mock' ? 3 : 2,
     // Keep retired question IDs available for earlier saved exam snapshots.
     questions: [
       ...topics.flatMap((topic) => topic[kind]).map((question) => ({
         ...question,
         promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
       })),
-      ...(kind === 'mock' ? pro1MockCases.flatMap(({ questions }) => questions) : []),
+      ...(kind === 'mock'
+        ? pro1MockCases.flatMap(({ questions }) => questions)
+        : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
     ],
   };
   return { blueprint, exam, bank };

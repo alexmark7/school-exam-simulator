@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AppLink } from '../components/AppLink';
-import { selectTopicPractice } from '../../core/exams/topic-practice';
+import { selectTopicPractice, topicPracticeExamId } from '../../core/exams/topic-practice';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type {
   Attempt,
@@ -99,7 +99,11 @@ export function CourseDashboard({
       return;
     }
     try {
-      const practiceExam = selectTopicPractice(sourceExam, practiceTopics, course.questionBanks);
+      const previousId = summaries.find(({ examId }) =>
+        examId === topicPracticeExamId(sourceExam.id, practiceTopics),
+      )?.attemptId;
+      const previous = previousId ? store.submittedAttempt(courseId, previousId)?.examSnapshot : undefined;
+      const practiceExam = selectTopicPractice(sourceExam, practiceTopics, course.questionBanks, previous);
       const result = store.startExam(courseId, practiceExam);
       if (result.status === 'started') return;
       setConflict(result.message);
@@ -226,6 +230,9 @@ export function CourseDashboard({
           <p className="empty-note">Topic practice needs a registered exam for this course.</p>
         ) : (
           <form className="practice-form" onSubmit={(event) => event.preventDefault()}>
+            {practiceSources.some((exam) => exam.pages.some((page) => page.practiceGroup)) ? (
+              <p className="muted">Supported topics rotate to another question set after you submit.</p>
+            ) : null}
             {practiceSources.length > 1 ? (
               <label className="practice-source">
                 Practice source exam

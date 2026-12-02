@@ -162,6 +162,7 @@ function scoreRecordKeys(
   alternatives: ReadonlyArray<Record<string, string>>,
   answer: AnswerValue,
   slotAlternatives: Readonly<Record<string, readonly string[]>> = {},
+  equal: (expected: string, value: string) => boolean = (expected, value) => expected === value,
 ): RecordKeyOutcome {
   const keyIds = Object.keys(primary);
   const unansweredKeys = (): ScoredKey[] =>
@@ -202,8 +203,11 @@ function scoreRecordKeys(
     if (usableString(value)) answeredKeys.push({ keyId, value });
   });
 
-  const isCorrectUnder = (mapping: Record<string, string>, keyId: string, value: string): boolean =>
-    mapping[keyId] === value || (slotAlternatives[keyId] ?? []).includes(value);
+  const isCorrectUnder = (mapping: Record<string, string>, keyId: string, value: string): boolean => {
+    const expected = mapping[keyId];
+    return (expected !== undefined && equal(expected, value)) ||
+      (slotAlternatives[keyId]?.some((alternative) => equal(alternative, value)) ?? false);
+  };
 
   const matchedMapping = mappings.find((mapping) =>
     answeredKeys.every((key) => isCorrectUnder(mapping, key.keyId, key.value)),
@@ -659,6 +663,13 @@ function gradePerRowMode(question: Question, answer: AnswerValue): ModeGrade {
   };
 }
 
+// Compare the common tokens used by short Java slots, not whole-program equivalence.
+// Keep literals, identifiers and multi-character operators intact when ignoring spacing.
+function javaSlotTokens(code: string): string {
+  const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\p{L}_$][\p{L}\p{N}_$]*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFdDlL]?|>>>=|>>>|>>=|<<=|==|!=|<=|>=|&&|\|\||\+\+|--|->|::|\.\.\.|<<|>>|[+\-*/%&|^]=|\/\/|\/\*|\*\/|\S/gu;
+  return JSON.stringify(code.match(tokens) ?? []);
+}
+
 /** Shared grader for the keyed record modes. */
 function gradeKeyedMode(question: Question, answer: AnswerValue): ModeGrade {
   const rule = question.grading;
@@ -689,7 +700,12 @@ function gradeKeyedMode(question: Question, answer: AnswerValue): ModeGrade {
     });
   }
 
-  const outcome = scoreRecordKeys(primary, alternatives, answer, slotAlternatives);
+  const compareTypedCode = question.type === 'code-completion' && question.inputMode === 'typed'
+    ? (expected: string, value: string) => question.language === 'java'
+      ? javaSlotTokens(expected) === javaSlotTokens(value)
+      : expected.trim() === value.trim()
+    : undefined;
+  const outcome = scoreRecordKeys(primary, alternatives, answer, slotAlternatives, compareTypedCode);
   if (outcome.status !== 'ok') {
     return {
       answered: outcome.status === 'malformed',

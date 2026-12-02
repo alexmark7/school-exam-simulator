@@ -126,6 +126,7 @@ export function ResultsScreen({
   const byId = new Map((questions ?? []).map((question: Question) => [question.id, question]));
   const pagesByFirstQuestion = new Map(submittedSnapshot?.pages.map((page) => [page.questionIds[0], page]));
   const examTitle = submittedSnapshot?.title ?? 'Submitted exam';
+  const canRotate = submittedSnapshot?.practiceSelection !== undefined;
 
   return (
     <div className="results-screen">
@@ -244,14 +245,14 @@ export function ResultsScreen({
         <button
           type="button"
           className="app-button"
-          aria-label={`Retry exam: ${examTitle}`}
+          aria-label={`${canRotate ? 'Try another set' : 'Retry exam'}: ${examTitle}`}
           onClick={() => {
             const retry = store.retrySubmitted(courseId, attemptId);
             if (retry.status === 'started') return;
             setConflict(retry.message);
           }}
         >
-          Retry this exam
+          {canRotate ? 'Try another set' : 'Retry this exam'}
         </button>
         <AppLink
           to={{ name: 'history', courseId }}

@@ -188,6 +188,7 @@ const questionSchemas = [
     code: z.string(),
     language: z.string().trim().min(1).optional(),
     slots: z.array(slotSchema).min(1),
+    inputMode: z.literal('typed').optional(),
     tokens: z.array(tileSchema).optional(),
     allowTokenReuse: z.boolean().optional(),
   }),
@@ -256,6 +257,7 @@ export const examPageSchema = z
     questionIds: z.array(nonEmptyId),
     materials: z.array(materialSchema).optional(),
     materialIds: z.array(nonEmptyId).optional(),
+    practiceGroup: nonEmptyId.optional(),
   })
   .passthrough();
 
@@ -267,6 +269,7 @@ export const examSchema = z
     title: z.string().min(1),
     version: z.number().int().positive(),
     practiceOnly: z.boolean().optional(),
+    practiceSelection: z.object({ sourceExamId: nonEmptyId, topicIds: z.array(nonEmptyId).min(1) }).optional(),
     pages: z.array(examPageSchema).min(1),
   })
   .passthrough();

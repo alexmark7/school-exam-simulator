@@ -29,6 +29,7 @@ export function selectTopicPractice(
   exam: Exam,
   topicIds: readonly string[],
   questions: QuestionSourceLike,
+  previous?: Exam,
 ): Exam {
   const requested: string[] = [];
   topicIds.forEach((topicId) => {
@@ -49,7 +50,7 @@ export function selectTopicPractice(
     );
   }
 
-  const pages = exam.pages
+  const eligible = exam.pages
     .map((page) => ({
       ...page,
       questionIds: page.questionIds.filter((questionId) => {
@@ -59,18 +60,59 @@ export function selectTopicPractice(
     }))
     .filter((page) => page.questionIds.length > 0);
 
-  if (pages.length === 0) {
+  if (eligible.length === 0) {
     throw new Error(
       `No questions in exam ${exam.id} cover the requested topics: ${requested.join(', ')}.`,
     );
   }
 
+  const id = topicPracticeExamId(exam.id, requested);
+  const previousPages = new Set(previous?.id === id ? previous.pages.map((page) => page.id) : []);
+  const groups = new Map<string, typeof eligible>();
+  for (const page of eligible) {
+    if (page.practiceGroup === undefined) continue;
+    const variants = groups.get(page.practiceGroup) ?? [];
+    variants.push(page);
+    groups.set(page.practiceGroup, variants);
+  }
+  const pages = eligible.flatMap((page) => {
+    if (page.practiceGroup === undefined) return [page];
+    const group = groups.get(page.practiceGroup)!;
+    if (page !== group[0]) return [];
+    return [group[(group.findIndex(({ id }) => previousPages.has(id)) + 1) % group.length]];
+  });
+
   return {
-    id: topicPracticeExamId(exam.id, requested),
+    id,
     courseId: exam.courseId,
     blueprintId: exam.blueprintId,
     title: `${exam.title}${PRACTICE_TITLE_SUFFIX}`,
     version: exam.version,
     pages,
+    ...(groups.size > 0 ? { practiceSelection: { sourceExamId: exam.id, topicIds: requested.sort() } } : {}),
   };
+}
+
+/** Rebuilds only opt-in topic drills; a retry of a full exam keeps its snapshot. */
+export function nextTopicPractice(
+  previous: Exam,
+  sources: readonly Exam[],
+  topicIds: readonly string[],
+  questions: QuestionSourceLike,
+): Exam | undefined {
+  // Existing practice snapshots predate explicit selection metadata.
+  const source = sources.find((exam) =>
+    exam.practiceOnly &&
+    (previous.practiceSelection
+      ? exam.id === previous.practiceSelection.sourceExamId
+      : previous.id.startsWith(`${exam.id}:practice:`)) &&
+    exam.pages.some((page) => page.practiceGroup !== undefined),
+  );
+  if (!source) return undefined;
+  const selected = previous.practiceSelection?.topicIds ??
+    previous.id.slice(`${source.id}:practice:`.length).split('+');
+  if (selected.some((id) => !topicIds.includes(id)) ||
+      topicPracticeExamId(source.id, selected) !== previous.id) return undefined;
+  const next = selectTopicPractice(source, selected, questions, previous);
+  return next.practiceSelection ? next : undefined;
 }
