@@ -4,6 +4,7 @@ import type {
   AnswerValue,
   CourseRegistration,
   ImportBundle,
+  Question,
 } from '../../src/domain/types';
 import { validateImport } from '../../src/domain/validate-import';
 import { getCourse } from '../../src/domain/course-registry';
@@ -581,7 +582,15 @@ describe('attempt service: seeded generated exams', () => {
       (bank) => bank.id === 'web1-generated-mock-v1',
     );
     expect(registered).toBeDefined();
-    expect(registered?.questions).toEqual(first.bank.questions);
+    // The registered bank adds only draw metadata: retired scenario items and note tags.
+    const withoutDrawMetadata = (questions: Question[] = []) =>
+      questions.map((question) => {
+        const copy = { ...question };
+        delete copy.retired;
+        delete copy.noteId;
+        return copy;
+      });
+    expect(withoutDrawMetadata(registered?.questions)).toEqual(first.bank.questions);
   });
 
   it('produces a changed but valid variation for a different seed', () => {

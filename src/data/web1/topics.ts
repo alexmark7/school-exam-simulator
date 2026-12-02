@@ -1,7 +1,8 @@
 import type { Topic } from '../../domain/types';
 
 /**
- * The 12 WEB1 topics. The topic list is course-independent data: every WEB1
+ * The 12 WEB1 exam topics, plus three drill-only topics for notes the exam
+ * pages do not test. The topic list is course-independent data: every WEB1
  * question, bank, and exam references these IDs, and no renderer or grader
  * may branch on them. Topics 1-12 mirror the photographed WISEflow page
  * topics; the JSON and Fetch topics share the final exam page.
@@ -102,6 +103,29 @@ export const web1Topics: Topic[] = [
     title: 'Fetch API',
     description:
       'Requesting data with fetch, converting responses, promises, and rejected versus HTTP error handling.',
+  },
+  {
+    id: 'web1.web-foundations',
+    courseId: 'web1',
+    title: 'Web foundations and tools',
+    description:
+      'How the web delivers a page, hosting with GitHub Pages, and the browser developer tools.',
+    drillOnly: true,
+  },
+  {
+    id: 'web1.web-design-ux',
+    courseId: 'web1',
+    title: 'Web design and UX',
+    description:
+      'UX and UI, wireframes and prototypes, design systems, heuristic evaluation and usability testing.',
+    drillOnly: true,
+  },
+  {
+    id: 'web1.js-dates-regex-timers',
+    courseId: 'web1',
+    title: 'Dates, regular expressions and timers',
+    description: 'The Date object, regular expressions, and setTimeout and setInterval.',
+    drillOnly: true,
   },
 ];
 

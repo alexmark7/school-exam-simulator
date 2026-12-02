@@ -76,15 +76,23 @@ export function drawExam(input: DrawInput): Exam {
   const drawnPages: ExamPage[] = pages.map((page) => {
     const rng = rngFromSeed(`${seed}:${page.id}`);
     const scenarioIds: string[] = [];
-    const materials: Material[] = [...(page.materials ?? [])];
 
+    let title = page.title;
     if (page.scenario?.generatorIds.length) {
-      const ref = { generatorId: rng.pick(page.scenario.generatorIds), seed: `${seed}:${page.id}` };
+      // A case is used once per exam while others remain, and recently seen cases come last.
+      const unused = page.scenario.generatorIds.filter((id) => !usedGenerators.has(id));
+      const open = unused.length > 0 ? unused : page.scenario.generatorIds;
+      const fresh = open.filter((id) => !recentIds.has(id));
+      const ref = { generatorId: rng.pick(fresh.length > 0 ? fresh : open), seed: `${seed}:${page.id}` };
       const instance = buildGenerated(ref, generators);
       generated.push(ref);
       usedGenerators.add(ref.generatorId);
+      instance.questions.forEach((question) => {
+        const questionOrder = shuffledOrder(question, rng);
+        if (questionOrder) order[question.id] = questionOrder;
+      });
       scenarioIds.push(...instance.questions.map((question) => question.id));
-      materials.push(...(instance.materials ?? []));
+      title = instance.title ?? title;
     }
 
     const candidates: Candidate[] = [];
@@ -175,9 +183,9 @@ export function drawExam(input: DrawInput): Exam {
 
     return {
       id: page.id,
-      title: page.title,
+      title,
       questionIds: [...scenarioIds, ...picks.flat()],
-      ...(materials.length ? { materials } : {}),
+      ...(page.materials?.length ? { materials: page.materials } : {}),
     };
   });
 

@@ -9,21 +9,19 @@ test('the old course import URL is unavailable', async ({ page }) => {
 test('runs the PRO1 mock and keeps its progress within PRO1', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Open course: PRO1 Programming 1 (Java)' }).click();
-  await expect(page.getByText('40 questions · 12 pages · 60-minute practice target')).toBeVisible();
+  await expect(
+    page.getByText('40 questions · 12 pages · new questions each attempt · 60-minute practice target'),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
   await page.getByRole('button', { name: 'Exam overview' }).click();
   await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(40);
-  await page.getByRole('button', { name: 'Go to page 3, question 1', exact: true }).click();
-  await page
-    .getByRole('region', { name: 'Question 1', exact: true })
-    .getByRole('radio', { name: '9', exact: true })
-    .check();
+  await page.getByRole('button', { name: 'Go to page 1, question 1', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
-  await expect(page.getByText('1 of 40 points')).toBeVisible();
+  await expect(page.getByText('0 of 40 points')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('1 of 40 points')).toBeVisible();
+  await expect(page.getByText('0 of 40 points')).toBeVisible();
   await page.getByRole('link', { name: 'Course dashboard' }).click();
   await page.getByRole('link', { name: 'Back to course selection' }).click();
   await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).click();
@@ -52,24 +50,25 @@ test('returns to the question in view after refreshing a Java mock', async ({ pa
   await page.goto('/#/course/pro1');
   await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
   await page.getByRole('button', { name: 'Exam overview' }).click();
-  await page.getByRole('button', { name: 'Go to page 3, question 2', exact: true }).click();
+  // Every drawn case page asks for the constructor second, whichever case it is.
+  await page.getByRole('button', { name: 'Go to page 10, question 2', exact: true }).click();
 
   const second = page.getByRole('region', { name: 'Question 2', exact: true });
   await expect(second.getByText('Question 2', { exact: true })).toBeInViewport();
-  await expect(second.getByText('How many times does the inner body execute in total?')).toBeVisible();
-  await expect(second.getByText('Hvor mange gange udføres kroppen af den inderste løkke i alt?'))
-    .toHaveAttribute('lang', 'da');
-  await second.getByRole('radio', { name: '6', exact: true }).check();
+  await expect(second.getByText(/^Complete the field, constructor, and getter\./)).toBeVisible();
+  await expect(second.locator('[lang="da"]').first()).toBeVisible();
+  await second.getByRole('button', { name: 'extends', exact: true }).click();
+  await second.getByRole('button', { name: 'Code slot inheritance' }).click();
 
   const third = page.getByRole('region', { name: 'Question 3', exact: true });
   await third.evaluate((question) => question.scrollIntoView({ block: 'start' }));
   await expect(third.getByText('Question 3', { exact: true })).toBeInViewport();
   await page.reload();
 
-  await expect(page.locator('header').getByText('Page 3 of 12')).toBeVisible();
+  await expect(page.locator('header').getByText('Page 10 of 12')).toBeVisible();
   await expect(third.getByText('Question 3', { exact: true })).toBeInViewport();
   await expect(second.getByText('Question 2', { exact: true })).not.toBeInViewport();
-  await expect(second.getByRole('radio', { name: '6', exact: true })).toBeChecked();
+  await expect(second.getByRole('button', { name: 'Code slot inheritance' })).toHaveText('extends');
 });
 
 test('contains wide Java code within the mobile exam page', async ({ page }) => {

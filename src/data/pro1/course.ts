@@ -14,13 +14,13 @@ import { pro1PromptsDa } from './prompts-da';
 import { pro1MockCases } from './mock-cases';
 import { pro1PracticeVariants } from './practice-variants';
 import { poolQuestionsFor } from '../pools';
+import { withNoteTag } from '../registrations';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
 const practiceTitle = 'PRO1 Java practice';
 const coreTopics = [...controlAndData, ...objectsAndRelationships];
 const topics = [...foundations, ...coreTopics, ...optionalPractice];
-const replacedByCaseQuestions = new Set(['pro1.s07.call', 'pro1.s11.constructor-chaining']);
 /** Topics whose notes all have a complete pool: their older practice questions are no longer drawn. */
 const supersededByPools = new Set(['pro1.s09']);
 
@@ -28,24 +28,8 @@ function page(id: string, title: string, questions: Question[]): ExamPage {
   return { id: `${courseId}.${id}`, title, questionIds: questions.map((question) => question.id) };
 }
 
-const mockPages = [
-  page(
-    'mock.basics',
-    'Java basics and types',
-    foundations.slice(0, 2).flatMap((topic) => topic.mock),
-  ),
-  page(
-    'mock.branches',
-    'Conditions, switch and enums',
-    foundations.slice(2).flatMap((topic) => topic.mock),
-  ),
-  ...coreTopics.slice(0, -3).map((topic) => page(
-    `mock.${topic.id}`,
-    topic.title,
-    topic.mock.filter(({ id }) => !replacedByCaseQuestions.has(id)),
-  )),
-  ...pro1MockCases.map(({ page }) => page),
-];
+/** The mock is drawn on start from `pro1.mock.draw`; the page here is only a placeholder. */
+const mockPages: ExamPage[] = [{ id: `${courseId}.mock.drawn`, title: 'Drawn on start', questionIds: [] }];
 
 const variantsByTopic = new Map(pro1PracticeVariants.map((entry) => [entry.topic, entry]));
 const practicePages = topics.flatMap<ExamPage>((topic) => {
@@ -82,7 +66,7 @@ function assessment(
     title,
     ...(durationMinutes === undefined ? {} : { durationMinutes }),
     language: 'en',
-    pageQuestionIds: pages.map(({ questionIds }) => questionIds),
+    ...(kind === 'mock' ? {} : { pageQuestionIds: pages.map(({ questionIds }) => questionIds) }),
     scoring: { defaultPoints: 1, partialCredit: true },
   };
   const exam: Exam = {
@@ -90,9 +74,11 @@ function assessment(
     courseId,
     blueprintId: blueprint.id,
     title,
-    version: kind === 'mock' ? 3 : 2,
+    version: kind === 'mock' ? 4 : 2,
     pages,
-    ...(kind === 'practice' ? { practiceOnly: true } : {}),
+    ...(kind === 'practice'
+      ? { practiceOnly: true }
+      : { draw: { kind: 'blueprint' as const, blueprintId: `${courseId}.mock.draw` } }),
   };
   const bank: QuestionBank = {
     id: `${courseId}.${kind}.bank`,
@@ -105,12 +91,13 @@ function assessment(
           ...question,
           promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
         })),
+        // The UML cases are drawn through their generators; these copies only resolve old snapshots.
         ...(kind === 'mock'
-          ? pro1MockCases.flatMap(({ questions }) => questions)
+          ? pro1MockCases.flatMap(({ questions }) => questions.map((question) => ({ ...question, retired: true })))
           : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
       ].map((question) => (kind === 'practice' && question.topics.some((topic) => supersededByPools.has(topic))
         ? { ...question, retired: true }
-        : question)),
+        : withNoteTag(question))),
       ...(kind === 'practice' ? poolQuestionsFor(courseId) : []),
     ],
   };

@@ -1,6 +1,12 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 
-test('solves a bilingual UML case inside the 40-question PRO1 mock', async ({ page }) => {
+/** The accessible name of a diagram, which its title element supplies. */
+const nameOf = (diagram: Locator) =>
+  diagram.evaluate((element) => document.getElementById(element.getAttribute('aria-labelledby') ?? '')?.textContent ?? '');
+
+const CASE_TITLES = /^(Drivhuset \/ The greenhouse|Museets udstilling \/ The museum exhibition|Cykeludlejningen \/ The bike hire station)$/;
+
+test('solves bilingual UML cases inside the 40-question PRO1 mock, a different case on each case page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/#/course/pro1');
   await expect(page.getByRole('link', { name: /oral practice/i })).toHaveCount(0);
@@ -9,9 +15,12 @@ test('solves a bilingual UML case inside the 40-question PRO1 mock', async ({ pa
   await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(40);
   await page.getByRole('button', { name: 'Go to page 10, question 1', exact: true }).click();
 
-  const diagram = page.getByRole('img', { name: 'Drivhuset / The greenhouse' });
+  // The three case pages draw different cases at random; they share one diagram shape.
+  const firstCase = page.getByRole('img', { name: CASE_TITLES });
+  await expect(firstCase).toBeVisible();
+  const firstTitle = await nameOf(firstCase);
+  const diagram = page.getByRole('img', { name: firstTitle, exact: true });
   await expect(diagram).toBeVisible();
-  await expect(diagram.getByText('Plant', { exact: true })).toBeVisible();
   await expect(diagram.locator('[data-uml-relation="composition"]')).toHaveCount(1);
   await expect(diagram.locator('[data-uml-relation="aggregation"]')).toHaveCount(1);
   await expect(diagram.locator('[data-uml-relation="generalization"]')).toHaveCount(2);
@@ -36,17 +45,17 @@ test('solves a bilingual UML case inside the 40-question PRO1 mock', async ({ pa
   await expect(constructor.getByRole('button', { name: 'Code slot inheritance' })).toHaveText(
     'extends',
   );
-  await page.getByRole('button', { name: 'Go to next page' }).click();
-  await expect(
-    page.getByRole('img', { name: 'Museets udstilling / The museum exhibition' }),
-  ).toBeVisible();
-  await expect(page.getByText(/Write the for-each loop in countNeedingInspection/)).toBeVisible();
-  await page.getByRole('button', { name: 'Go to next page' }).click();
-  await expect(
-    page.getByRole('img', { name: 'Cykeludlejningen / The bike hire station' }),
-  ).toBeVisible();
-  await expect(page.getByText(/Write the for-each loop in findFirstAvailable/)).toBeVisible();
-  await expect(page.getByRole('textbox', { name: 'Code answer: loop' })).toBeVisible();
+  const titles = [firstTitle];
+  for (const pageNumber of [11, 12]) {
+    await page.getByRole('button', { name: 'Go to next page' }).click();
+    await expect(page.locator('header').getByText(`Page ${pageNumber} of 12`)).toBeVisible();
+    const caseDiagram = page.getByRole('img', { name: CASE_TITLES });
+    await expect(caseDiagram).toBeVisible();
+    titles.push(await nameOf(caseDiagram));
+    await expect(page.getByText(/Write the for-each loop in /)).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Code answer: loop' })).toBeVisible();
+  }
+  expect(new Set(titles).size).toBe(3);
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();

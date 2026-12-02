@@ -420,6 +420,8 @@ export type TypeKey = Question['type'] | 'typed';
 export interface GeneratedInstance {
   questions: Question[];
   materials?: Material[];
+  /** A scenario's own page title, e.g. the case name. */
+  title?: string;
 }
 
 /**
@@ -476,6 +478,9 @@ export interface CourseRegistration extends Course {
   drawBlueprints?: DrawBlueprint[];
   notes?: NoteInfo[];
 }
+
+/** The code-only parts of a registration, attached by `registerCourse`. */
+export type CourseExtensions = Required<Pick<CourseRegistration, 'generators' | 'drawBlueprints' | 'notes'>>;
 
 export interface RendererContext {
   mode: 'exam' | 'review';

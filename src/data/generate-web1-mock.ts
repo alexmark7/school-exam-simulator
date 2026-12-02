@@ -1,5 +1,5 @@
 import { createRng, hashString, type Rng } from '../core/random';
-import type { Exam, ExamBlueprint, Material, Question, QuestionBank } from '../domain/types';
+import type { Exam, ExamBlueprint, ExamPage, Material, Question, QuestionBank } from '../domain/types';
 import { additionalMockQuestions } from './web1/additional-mock-questions';
 import { generatedPromptsDa } from './web1/prompts-da';
 import {
@@ -1497,60 +1497,67 @@ export interface GeneratedWeb1Mock {
   exam: Exam;
 }
 
+export const WEB1_MOCK_PAGE_COUNT = WEB1_MOCK_PAGE_SPECS.length;
+
+/** Builds one page of the generated WEB1 mock for a seed; pages are independent of each other. */
+export function generateWeb1MockPage(seed: string, pageIndex: number): { page: ExamPage; questions: Question[] } {
+  const pageSpec = WEB1_MOCK_PAGE_SPECS[pageIndex];
+  if (!pageSpec) throw new Error(`The generated WEB1 mock has no page ${pageIndex + 1}.`);
+  const pageRng = createRng(hashString(deriveQuestionSeed(seed, pageSpec.baseId)));
+  const built = pageSpec.build(pageRng);
+  const additions: GeneratedQuestionSpec[] = (additionalMockQuestions[pageIndex + 1] ?? []).map(
+    ([topic, prompt, expected, distractors, explanation], index) => {
+      const id = `${pageSpec.baseId.replace('.page-', '.p')}.q${String(built.questions.length + index + 1).padStart(2, '0')}`;
+      const isFrontend = pageIndex < 6;
+      const options = [expected, ...distractors].map((label) => option(`opt-${hashString(label)}`, label));
+      return {
+        id,
+        baseId: id,
+        topics: [`web1.${topic}`],
+        sourceRefs: isFrontend
+          ? [NOTE_ANALYSIS_HTML_CSS, NOTE_ARCHIVE_HTML_CSS]
+          : [NOTE_ANALYSIS_JS, NOTE_ARCHIVE_JS],
+        learningObjective: explanation,
+        create: (rng) => web1Single(id, {
+          prompt,
+          topics: [`web1.${topic}`],
+          provenance: PLACEHOLDER,
+          options: rng.shuffle(options),
+          grading: { mode: 'exact', maxPoints: 1, expected: options[0].id },
+          explanation,
+        }),
+      };
+    },
+  );
+  const questions: Question[] = [...built.questions, ...additions].map((spec) => {
+    const questionSeed = deriveQuestionSeed(seed, spec.baseId);
+    const questionRng = createRng(hashString(questionSeed));
+    const draft = spec.create(questionRng);
+    const note = [spec.note, `Generated practice item from base ${spec.baseId}.`]
+      .filter(Boolean)
+      .join(' ');
+    return {
+      ...draft,
+      promptDa: spec.promptDa ?? generatedPromptsDa[spec.id.slice('web1.gen.'.length)],
+      provenance: web1Provenance('generated', note, { sourceRefs: spec.sourceRefs }),
+      learningObjective: spec.learningObjective,
+      generationSeed: questionSeed,
+    } as Question;
+  });
+  return {
+    page: web1Page(
+      pageSpec.id,
+      pageSpec.title,
+      questions.map((question) => question.id),
+      built.materials,
+    ),
+    questions,
+  };
+}
+
 /** Builds the complete generated WEB1 mock exam for one attempt seed. */
 export function generateWeb1Mock(seed: string): GeneratedWeb1Mock {
-  const pages = WEB1_MOCK_PAGE_SPECS.map((pageSpec, pageIndex) => {
-    const pageRng = createRng(hashString(deriveQuestionSeed(seed, pageSpec.baseId)));
-    const built = pageSpec.build(pageRng);
-    const additions: GeneratedQuestionSpec[] = (additionalMockQuestions[pageIndex + 1] ?? []).map(
-      ([topic, prompt, expected, distractors, explanation], index) => {
-        const id = `${pageSpec.baseId.replace('.page-', '.p')}.q${String(built.questions.length + index + 1).padStart(2, '0')}`;
-        const isFrontend = pageIndex < 6;
-        const options = [expected, ...distractors].map((label) => option(`opt-${hashString(label)}`, label));
-        return {
-          id,
-          baseId: id,
-          topics: [`web1.${topic}`],
-          sourceRefs: isFrontend
-            ? [NOTE_ANALYSIS_HTML_CSS, NOTE_ARCHIVE_HTML_CSS]
-            : [NOTE_ANALYSIS_JS, NOTE_ARCHIVE_JS],
-          learningObjective: explanation,
-          create: (rng) => web1Single(id, {
-            prompt,
-            topics: [`web1.${topic}`],
-            provenance: PLACEHOLDER,
-            options: rng.shuffle(options),
-            grading: { mode: 'exact', maxPoints: 1, expected: options[0].id },
-            explanation,
-          }),
-        };
-      },
-    );
-    const questions: Question[] = [...built.questions, ...additions].map((spec) => {
-      const questionSeed = deriveQuestionSeed(seed, spec.baseId);
-      const questionRng = createRng(hashString(questionSeed));
-      const draft = spec.create(questionRng);
-      const note = [spec.note, `Generated practice item from base ${spec.baseId}.`]
-        .filter(Boolean)
-        .join(' ');
-      return {
-        ...draft,
-        promptDa: spec.promptDa ?? generatedPromptsDa[spec.id.slice('web1.gen.'.length)],
-        provenance: web1Provenance('generated', note, { sourceRefs: spec.sourceRefs }),
-        learningObjective: spec.learningObjective,
-        generationSeed: questionSeed,
-      } as Question;
-    });
-    return {
-      page: web1Page(
-        pageSpec.id,
-        pageSpec.title,
-        questions.map((question) => question.id),
-        built.materials,
-      ),
-      questions,
-    };
-  });
+  const pages = WEB1_MOCK_PAGE_SPECS.map((_, pageIndex) => generateWeb1MockPage(seed, pageIndex));
 
   const bank = web1Bank(
     'web1-generated-mock-v1',

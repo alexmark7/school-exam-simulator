@@ -1,4 +1,6 @@
-import type { ExamBlueprint, ImportBundle } from '../../domain/types';
+import type { Exam, ExamBlueprint, ImportBundle, Question, QuestionBank } from '../../domain/types';
+import { withNoteTag } from '../registrations';
+import { WEB1_SCENARIO_QUESTION_IDS } from './scenario-generators';
 import { WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS, web1ReconstructedBank, web1ReconstructedExam } from './reconstructed-exam';
 import { web1ReconstructionArchiveBank } from './repaired-exam';
 import {
@@ -11,9 +13,9 @@ import { web1Topics } from './topics';
 import { web1Blueprint, web1CourseBase } from './question-builders';
 
 /**
- * The WEB1 course manifest: 12 topics, the reconstructed 12-page exam with
- * its 40 stable questions, the unrepaired archive bank kept separately, and
- * the seeded generated mock exam. Registering the bundle validates every
+ * The WEB1 course manifest: 12 exam topics and 3 drill-only topics, the
+ * reconstructed 12-page exam with its 40 stable questions, the unrepaired
+ * archive bank kept separately, and the generated mock, drawn per attempt. Registering the bundle validates every
  * reference through the shared domain validator; nothing here branches on
  * the course ID.
  */
@@ -38,6 +40,36 @@ const earlierMockBlueprint: ExamBlueprint = {
 
 const blueprints = [web1ReconstructedBlueprint, web1GeneratedMockBlueprint, earlierMockBlueprint];
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
+
+/**
+ * The reconstructed exam stays a fixed, unseen benchmark: its questions are
+ * never drawn into drills or the generated mock.
+ */
+const reconstructedBank: QuestionBank = {
+  ...web1ReconstructedBank,
+  questions: web1ReconstructedBank.questions.map(retire),
+};
+
+/**
+ * Seed-dependent items now come fresh from the scenario generators; the
+ * stable items join their notes' pools. Every ID stays for saved attempts.
+ */
+const generatedMockBank: QuestionBank = {
+  ...web1GeneratedMockBank,
+  questions: web1GeneratedMockBank.questions.map((question) =>
+    WEB1_SCENARIO_QUESTION_IDS.has(question.id) ? retire(question) : withNoteTag(question),
+  ),
+};
+
+/** Drawn on start from `web1.generated.draw`; the page here is only a placeholder. */
+const generatedMockExam: Exam = {
+  ...web1GeneratedMockExam,
+  version: 3,
+  draw: { kind: 'blueprint', blueprintId: 'web1.generated.draw' },
+  pages: [{ id: 'web1.generated.drawn', title: 'Drawn on start', questionIds: [] }],
+};
+
 export const web1CourseBundle: ImportBundle = {
   schemaVersion: 1,
   course: web1CourseBase(
@@ -46,8 +78,8 @@ export const web1CourseBundle: ImportBundle = {
     web1Topics,
   ),
   blueprints,
-  questionBanks: [web1ReconstructedBank, web1ReconstructionArchiveBank, web1GeneratedMockBank],
-  exams: [web1ReconstructedExam, web1GeneratedMockExam],
+  questionBanks: [reconstructedBank, web1ReconstructionArchiveBank, generatedMockBank],
+  exams: [web1ReconstructedExam, generatedMockExam],
 };
 
 export const WEB1_RECONSTRUCTED_PAGE_QUESTION_COUNTS = WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS.map(

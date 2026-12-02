@@ -1,4 +1,4 @@
-import type { Exam, Question, QuestionBank } from '../../domain/types';
+import type { Exam, ExamPage, Material, Question, QuestionBank } from '../../domain/types';
 import { applyOrder, buildGenerated, type GeneratorMap } from './generators';
 
 /**
@@ -91,4 +91,26 @@ export function resolveExamQuestions(
     );
   }
   return ids.map((id) => applyOrder(byId.get(id) as Question, exam.order?.[id]));
+}
+
+/**
+ * The exam's pages with each generated instance's materials (a case diagram,
+ * a page's code) after the page's own. Snapshots store only the generator
+ * reference, so the materials are rebuilt here rather than kept per attempt.
+ */
+export function resolveExamPages(exam: Exam, generators?: GeneratorMap): ExamPage[] {
+  if (!exam.generated?.length || !generators) return exam.pages;
+  const extra = new Map<number, Material[]>();
+  exam.generated.forEach((ref) => {
+    const instance = buildGenerated(ref, generators);
+    const firstId = instance.questions[0]?.id;
+    const pageIndex = exam.pages.findIndex((page) => page.questionIds.includes(firstId));
+    if (pageIndex < 0 || !instance.materials?.length) return;
+    extra.set(pageIndex, [...(extra.get(pageIndex) ?? []), ...instance.materials]);
+  });
+  return exam.pages.map((page, index) => {
+    const known = new Set(page.materials?.map((material) => material.id));
+    const added = (extra.get(index) ?? []).filter((material) => !known.has(material.id));
+    return added.length > 0 ? { ...page, materials: [...(page.materials ?? []), ...added] } : page;
+  });
 }

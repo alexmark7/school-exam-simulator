@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { resolveExamQuestions } from '../../src/core/exams/exam-selection';
 import { getCourse } from '../../src/domain/course-registry';
 import type { Question } from '../../src/domain/types';
 import { allPools } from '../../src/data/pools';
@@ -47,11 +48,30 @@ function missingDanish(question: Question): string[] {
   return missing;
 }
 
-/** Questions a learner can meet today: every non-retired question of the real courses. */
-function reachableQuestions(): Question[] {
-  return ['pro1', 'web1'].flatMap((courseId) =>
-    getCourse(courseId)!.questionBanks.flatMap((bank) => bank.questions.filter((question) => !question.retired)),
-  );
+const GENERATOR_SEEDS = ['danish-1', 'danish-2', 'danish-3', 'danish-4', 'danish-5'];
+
+/**
+ * Questions a learner can meet today, by a stable key: every non-retired bank
+ * question, every question of a fixed learner exam, and what every generator
+ * builds, keyed `<generator ID><suffix>` (e.g. `web1.scenario.page-01@1.q01`).
+ */
+function reachableQuestions(): Array<{ id: string; question: Question }> {
+  return ['pro1', 'web1'].flatMap((courseId) => {
+    const course = getCourse(courseId)!;
+    const live = course.questionBanks.flatMap((bank) => bank.questions.filter((question) => !question.retired));
+    const fixed = course.exams
+      .filter((exam) => !exam.draw && !exam.practiceOnly)
+      .flatMap((exam) => resolveExamQuestions(exam, course.questionBanks));
+    const generated = [...(course.generators?.values() ?? [])].flatMap((generator) =>
+      GENERATOR_SEEDS.flatMap((seed) =>
+        generator.build(seed, 'instance').questions.map((question) => ({
+          id: question.id.replace(/^instance/, generator.id),
+          question,
+        })),
+      ),
+    );
+    return [...[...live, ...fixed].map((question) => ({ id: question.id, question })), ...generated];
+  });
 }
 
 describe('Danish completeness', () => {
@@ -64,7 +84,13 @@ describe('Danish completeness', () => {
   });
 
   it('only the questions listed in danish-pending.json still lack Danish, and the list is current', () => {
-    const lacking = [...new Set(reachableQuestions().filter((question) => missingDanish(question).length > 0).map(({ id }) => id))].sort();
+    const lacking = [
+      ...new Set(
+        reachableQuestions()
+          .filter(({ question }) => missingDanish(question).length > 0)
+          .map(({ id }) => id),
+      ),
+    ].sort();
     expect(lacking, 'Update tests/data/danish-pending.json: remove translated IDs, never add new ones').toEqual(
       [...pending].sort(),
     );

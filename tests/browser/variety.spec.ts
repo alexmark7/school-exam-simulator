@@ -2,13 +2,30 @@ import { expect, test, type Page } from '@playwright/test';
 
 const TITLE = '09 · Exceptions · practice';
 
-/** The question IDs of the stored current PRO1 attempt. */
-async function currentQuestionIds(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
-    const raw = localStorage.getItem('ses:attempts:v1:pro1');
-    const stored = raw ? (JSON.parse(raw) as { current: { examSnapshot: { pages: { questionIds: string[] }[] } } | null }) : null;
-    return stored?.current?.examSnapshot.pages.flatMap((entry) => entry.questionIds) ?? [];
-  });
+type StoredCurrent = {
+  examSnapshot: { pages: { questionIds: string[] }[] };
+  answers: Record<string, unknown>;
+} | null;
+
+/** The stored current attempt of a course. */
+async function current(page: Page, courseId: string): Promise<StoredCurrent> {
+  return page.evaluate((id) => {
+    const raw = localStorage.getItem(`ses:attempts:v1:${id}`);
+    return raw ? ((JSON.parse(raw) as { current: StoredCurrent }).current ?? null) : null;
+  }, courseId);
+}
+
+/** The question IDs, in order, of the stored current attempt. */
+async function currentQuestionIds(page: Page, courseId = 'pro1'): Promise<string[]> {
+  return (await current(page, courseId))?.examSnapshot.pages.flatMap((entry) => entry.questionIds) ?? [];
+}
+
+async function expectNoHorizontalOverflow(page: Page): Promise<void> {
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
 }
 
 async function submit(page: Page): Promise<void> {
@@ -45,3 +62,116 @@ test('draws a drill, keeps it across reload, and repeats or redraws it from the 
   expect(fresh).toHaveLength(5);
   expect(fresh.filter((id) => first.includes(id))).toEqual([]);
 });
+
+const VIEWPORTS = [
+  { name: 'Pixel 7', width: 412, height: 915 },
+  { name: 'desktop', width: 1280, height: 800 },
+];
+
+const MOCKS = [
+  { courseId: 'pro1', title: 'PRO1 Java mock exam' },
+  { courseId: 'web1', title: 'WEB1 generated mock exam' },
+];
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`at ${viewport.name} size`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto('/');
+      await page.evaluate(() => localStorage.clear());
+    });
+
+    test('starts a different drill each time on the same topic', async ({ page }) => {
+      await page.goto('/#/course/pro1');
+      const start = async () => {
+        await page.getByRole('checkbox', { name: /Select topic: 09 · Exceptions/ }).check();
+        await page.getByRole('button', { name: 'Start topic practice' }).click();
+        await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
+        return currentQuestionIds(page);
+      };
+      const first = await start();
+      expect(first).toHaveLength(10);
+      await submit(page);
+      await page.getByRole('link', { name: 'Course dashboard' }).click();
+      const second = await start();
+      expect(second).toHaveLength(10);
+      expect(second).not.toEqual(first);
+
+      // The drill pools are bilingual: clicking an answer's Danish line selects it.
+      const option = page.locator('.option').filter({ has: page.locator('.bi-da') }).first();
+      await expect(option).toBeVisible();
+      await option.locator('.bi-da').click();
+      await expect(option.locator('input')).toBeChecked();
+      expect(await option.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
+      await expectNoHorizontalOverflow(page);
+    });
+
+    for (const mock of MOCKS) {
+      test(`draws new ${mock.courseId} mock questions on each retry and repeats them on request`, async ({ page }) => {
+        await page.goto(`/#/course/${mock.courseId}`);
+        await page.getByRole('button', { name: `Start exam: ${mock.title}` }).click();
+        await expect(page.locator('header').getByText('Page 1 of 12')).toBeVisible();
+        const first = await currentQuestionIds(page, mock.courseId);
+        expect(first).toHaveLength(40);
+        await expectNoHorizontalOverflow(page);
+
+        // Clicking the text of an answer box, not just its control, selects it.
+        let pageNumber = 1;
+        while ((await page.locator('.option').count()) === 0 && pageNumber < 12) {
+          await page.getByRole('button', { name: 'Go to next page' }).click();
+          pageNumber += 1;
+          await expect(page.locator('header').getByText(`Page ${pageNumber} of 12`)).toBeVisible();
+        }
+        const option = page.locator('.option').first();
+        await option.locator('.option-label').click();
+        await expect(option.locator('input')).toBeChecked();
+        expect(await option.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe('3px');
+        await expectNoHorizontalOverflow(page);
+
+        // A refresh keeps the questions, their order, the answer and the page.
+        const before = await current(page, mock.courseId);
+        expect(Object.keys(before?.answers ?? {})).toHaveLength(1);
+        await page.reload();
+        await expect(page.locator('header').getByText(`Page ${pageNumber} of 12`)).toBeVisible();
+        const after = await current(page, mock.courseId);
+        expect(after?.examSnapshot).toEqual(before?.examSnapshot);
+        expect(after?.answers).toEqual(before?.answers);
+        await expect(option.locator('input')).toBeChecked();
+
+        await submit(page);
+        await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+        await expect(page.getByRole('button', { name: /^Retry exam:/ })).toHaveCount(0);
+        await page.getByRole('button', { name: `New questions: ${mock.title}` }).click();
+        const second = await currentQuestionIds(page, mock.courseId);
+        expect(second).toHaveLength(40);
+        expect(second).not.toEqual(first);
+
+        await submit(page);
+        await page.getByRole('button', { name: `New questions: ${mock.title}` }).click();
+        const third = await currentQuestionIds(page, mock.courseId);
+        expect(third).toHaveLength(40);
+        expect(third).not.toEqual(second);
+
+        await submit(page);
+        await page.getByRole('button', { name: `Repeat these questions: ${mock.title}` }).click();
+        expect(await currentQuestionIds(page, mock.courseId)).toEqual(third);
+        await expectNoHorizontalOverflow(page);
+      });
+    }
+
+    test('offers only "Retry this exam" after the reconstructed WEB1 exam', async ({ page }) => {
+      await page.goto('/#/course/web1');
+      await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).click();
+      const first = await currentQuestionIds(page, 'web1');
+      await submit(page);
+      await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^New questions/ })).toHaveCount(0);
+      await expect(page.getByRole('button', { name: /^Repeat these questions/ })).toHaveCount(0);
+      const retry = page.getByRole('button', { name: 'Retry exam: WEB1 reconstructed test exam' });
+      await expect(retry).toHaveText('Retry this exam');
+      await retry.click();
+      expect(await currentQuestionIds(page, 'web1')).toEqual(first);
+      await expectNoHorizontalOverflow(page);
+    });
+  });
+}

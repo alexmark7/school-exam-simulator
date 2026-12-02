@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { drawExam, drillPages, type DrawInput } from '../../src/core/exams/draw';
+import { resolveExamPages } from '../../src/core/exams/exam-selection';
 import { typeKeyOf } from '../../src/core/exams/generators';
 import { isPermutation, orderableIds } from '../../src/domain/question-order';
 import type { DrawPage, Exam, Question, QuestionGenerator } from '../../src/domain/types';
@@ -199,10 +200,47 @@ describe('drawExam', () => {
     const [ref] = exam.generated!;
     expect(ref.seed).toBe('seed-1:case');
     expect(exam.pages[0].questionIds).toEqual([`${ref.generatorId}~${ref.seed}.q1`, `${ref.generatorId}~${ref.seed}.q2`]);
-    expect(exam.pages[0].materials?.[0]).toMatchObject({ type: 'text' });
+    expect(resolveExamPages(exam, generators)[0].materials?.[0]).toMatchObject({ type: 'text' });
   });
 
-  it('keeps the page materials ahead of scenario materials', () => {
+  it('gives every scenario page of one exam a different case, preferring cases not seen recently', () => {
+    const cases = ['a', 'b', 'c', 'd'].map(caseGenerator);
+    const caseMap = new Map(cases.map((generator) => [generator.id, generator]));
+    const ids = cases.map((generator) => generator.id);
+    const pages: DrawPage[] = [1, 2, 3].map((index) => ({
+      id: `case${index}`,
+      title: 'Case',
+      count: 2,
+      scenario: { generatorIds: ids },
+    }));
+    for (const seed of ['s1', 's2', 's3', 's4', 's5', 's6']) {
+      const exam = drawExam(input(pages, { seed, generators: caseMap }));
+      expect(new Set(exam.generated?.map((ref) => ref.generatorId)).size, seed).toBe(3);
+      const avoided = drawExam(
+        input(pages, { seed, generators: caseMap, recentIds: new Set(['demo.case.a@1', 'demo.case.b@1']) }),
+      );
+      expect(avoided.generated?.map((ref) => ref.generatorId).slice(0, 2).sort(), seed).toEqual([
+        'demo.case.c@1',
+        'demo.case.d@1',
+      ]);
+    }
+  });
+
+  it('titles a scenario page after its case and shuffles the case questions like pool questions', () => {
+    const titled: QuestionGenerator = {
+      ...caseGenerator('t'),
+      build: (seed, instanceId) => ({ ...caseGenerator('t').build(seed, instanceId), title: 'The titled case' }),
+    };
+    const exam = drawExam(
+      input([{ id: 'case', title: 'Case', count: 2, scenario: { generatorIds: [titled.id] } }], {
+        generators: new Map([[titled.id, titled]]),
+      }),
+    );
+    expect(exam.pages[0].title).toBe('The titled case');
+    expect(exam.pages[0].questionIds.every((id) => exam.order?.[id]?.options?.length === 4)).toBe(true);
+  });
+
+  it('stores only the page materials and rebuilds scenario materials after them', () => {
     const refresher = { id: 'refresher', type: 'text' as const, content: 'Remember this.' };
     const exam = drawExam(
       input([
@@ -210,8 +248,11 @@ describe('drawExam', () => {
         { id: 'case', title: 'Case', count: 2, materials: [refresher], scenario: { generatorIds: ['demo.case.a@1'] } },
       ]),
     );
-    expect(exam.pages[0].materials).toEqual([refresher]);
-    expect(exam.pages[1].materials?.map((material) => material.id)).toEqual(['refresher', 'demo.case.a@1~seed-1:case.uml']);
+    expect(exam.pages.map((page) => page.materials)).toEqual([[refresher], [refresher]]);
+    const pages = resolveExamPages(exam, generators);
+    expect(pages[0].materials).toEqual([refresher]);
+    expect(pages[1].materials?.map((material) => material.id)).toEqual(['refresher', 'demo.case.a@1~seed-1:case.uml']);
+    expect(resolveExamPages(exam, generators)).toEqual(pages);
   });
 
   it('draws single-question generators as candidates with their own seed', () => {

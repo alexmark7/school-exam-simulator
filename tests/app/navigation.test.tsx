@@ -88,7 +88,10 @@ describe('navigation: per-course blueprints and content', () => {
     renderApp(store);
 
     expect(screen.getByText('Reconstructed with repairs')).toBeInTheDocument();
-    expect(screen.getAllByText('40 questions · 12 pages · 60-minute practice target')).toHaveLength(2);
+    expect(screen.getByText('40 questions · 12 pages · 60-minute practice target')).toBeInTheDocument();
+    expect(
+      screen.getByText('40 questions · 12 pages · new questions each attempt · 60-minute practice target'),
+    ).toBeInTheDocument();
     expect(screen.getByText('Generated practice content')).toBeInTheDocument();
     // The synthetic Java exam never leaks into WEB1.
     expect(screen.queryByText('15 minutes')).not.toBeInTheDocument();

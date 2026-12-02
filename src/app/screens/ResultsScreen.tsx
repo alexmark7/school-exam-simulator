@@ -3,7 +3,7 @@ import { ProgressSummary } from '../components/ProgressSummary';
 import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
-import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import { resolveExamPages, resolveExamQuestions } from '../../core/exams/exam-selection';
 import { parseLegacyPracticeTopics } from '../../core/exams/topic-practice';
 import { gradeQuestion } from '../../core/grading/grader';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
@@ -128,7 +128,15 @@ export function ResultsScreen({
 
   const result = readExamResult(submitted.result);
   const byId = new Map((questions ?? []).map((question: Question) => [question.id, question]));
-  const pagesByFirstQuestion = new Map(submittedSnapshot?.pages.map((page) => [page.questionIds[0], page]));
+  const resolvedPages = (() => {
+    if (!submittedSnapshot) return [];
+    try {
+      return resolveExamPages(submittedSnapshot, course.generators);
+    } catch {
+      return submittedSnapshot.pages;
+    }
+  })();
+  const pagesByFirstQuestion = new Map(resolvedPages.map((page) => [page.questionIds[0], page]));
   const examTitle = submittedSnapshot?.title ?? 'Submitted exam';
   // Drawn exams and old topic practices can be redrawn; fixed exams only repeat.
   const canDrawFresh =

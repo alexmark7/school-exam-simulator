@@ -254,5 +254,21 @@
     "web1.p12.q04": "f5c8708dff5f39220225608e73b9fff202aad760518a6c16b9f49afe70c34a8e",
     "web1.p12.q05": "c304e5dbdccf040d662ab5c313457ebf66facefd41e1d018fc47095888f9c021"
   },
-  "generators": {}
+  "generators": {
+    "pro1.case.bike-hire@1": "a02a8331f40b0c193ab78296c32fc36bd58ce4f85bd0fb5ab9da2d39fed44b95",
+    "pro1.case.greenhouse@1": "7f9f5c13c26d0c4303ead04c1175e40dd91249e8caf6e4cc690191ef8f4a782f",
+    "pro1.case.museum@1": "05107dda00c344170b9e40ad3ce00b218717f827f489c9ffe0c59f817d2d7ee0",
+    "web1.scenario.page-01@1": "95f11b80b330ddea991985a320e5b081a4e326d328068ca48406f4a71b8c38cc",
+    "web1.scenario.page-02@1": "e45b56248c40abfe5dbedaa4b1faf9be0fb17c284304d14f2773bf26195fc68f",
+    "web1.scenario.page-03@1": "ef648d66865969dca3f6b359493e44987905610c7091eee9a72fde450983b973",
+    "web1.scenario.page-04@1": "829755bdcf3c8551d9de11bb5d953bec5aba809ad93b3fec2242f10bec9e3154",
+    "web1.scenario.page-05@1": "ed71f89ed54651f191e55577abac919c2e247321f7c3cf7c63edff5fbd0ea38a",
+    "web1.scenario.page-06@1": "ec9f447a72cca9d362cbc5f4f7ab25ae1b82e02601dcdda08810839c7112d445",
+    "web1.scenario.page-07@1": "12dc0df7e1c82808627de7172e5b934de7c62f1a8c7d7e0347e920514e68cb88",
+    "web1.scenario.page-08@1": "678985d5b2f7cecbb699ca44ef1edcc1a00eec0c98a97947d22fb61206ed1a2c",
+    "web1.scenario.page-09@1": "bcb1f183481bb8943fdadd2970136c4c5953372891ad855497ef8cea0b8d019e",
+    "web1.scenario.page-10@1": "b51862f2ae0d385f1fb96e7036b3e87d26c5f229195b0f6fc02a2d78106a0c64",
+    "web1.scenario.page-11@1": "28129eba3a8ee3dc2f2940e1b28ccc41e8181e45f1a2107afeef1e7360e8b2de",
+    "web1.scenario.page-12@1": "222f956706afe9aa7933cd86334ee606eb9fff6eb22b402900c5429389d2dade"
+  }
 }

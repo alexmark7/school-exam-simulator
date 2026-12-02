@@ -75,10 +75,10 @@ describe('PRO1 practice variation', () => {
   });
 
   it('includes a typed enhanced-for exercise in each UML case of the 40-question mock', () => {
-    const mock = course.exams.find((exam) => !exam.practiceOnly)!;
-    expect(mock.pages.flatMap(({ questionIds }) => questionIds)).toHaveLength(40);
-    for (const page of mock.pages.slice(-3)) {
-      const questions = resolveExamQuestions({ ...mock, pages: [page] }, course.questionBanks);
+    const cases = [...course.generators!.values()].filter(({ typeKey }) => typeKey === 'case');
+    expect(cases.length).toBeGreaterThanOrEqual(3);
+    for (const generator of cases) {
+      const questions = generator.build('seed', `${generator.id}~seed`).questions;
       expect(questions[3]).toMatchObject({ type: 'code-completion', inputMode: 'typed' });
     }
     expect(course.questionBanks.flatMap(({ questions }) => questions).some(
