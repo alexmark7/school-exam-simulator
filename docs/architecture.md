@@ -10,11 +10,12 @@ School Exam Simulator uses one course-independent assessment engine. Vite serves
 - `src/core/grading` maps the same question-type IDs to pure graders. Graders return points, maximum points, accepted-answer details, explanations, and provenance without depending on React.
 - `src/core/attempts` creates immutable exam snapshots, tracks answer values by stable question ID, persists in-progress attempts, and stores submitted results separately.
 - `src/app` owns navigation, screens, local state, and the course-first user experience. It consumes domain and core interfaces rather than encoding course content.
+- `src/app/import` reads local JSON files, presents validation issues, and calls the registry only after explicit confirmation of a valid bundle.
 
 ## Data flow
 
 1. A built-in or imported course bundle is validated against the versioned schema.
-2. The registry stores course-scoped topics, banks, blueprints, and exams.
+2. The import review keeps the parsed bundle in memory until the learner confirms registration. The registry then stores course-scoped topics, banks, blueprints, and exams for the current browser session.
 3. Starting an exam creates an immutable snapshot for the attempt.
 4. Question renderers write serializable answers keyed by stable question IDs.
 5. Submission passes the snapshot and answers to pure graders.
@@ -25,6 +26,17 @@ Imported code is displayed as text or structured data. It is never evaluated by 
 ## Course isolation
 
 Every topic, blueprint, bank, exam, question, and attempt reference includes a course ID or resolves through a course-scoped parent. Topic practice, history, scoring, and imports filter through the selected course. A synthetic Java course can therefore use a shorter blueprint, Java materials, and different scoring defaults without changing the WEB1 engine.
+
+## Domain walkthrough
+
+- A `Course` owns its `Topic` taxonomy and references its available blueprints and exams.
+- A `QuestionBank` stores versioned stable-ID questions. Each `Question` records its type, prompt, topics, provenance, materials, and grading rule.
+- An `ExamBlueprint` describes duration, page grouping, language, and scoring defaults. An `Exam` is an assembled immutable snapshot with `ExamPage` records and shared materials.
+- An `Attempt` stores the selected course and exam snapshot, answers, flags, elapsed time, status, and a submitted result snapshot.
+- The renderer registry maps each question type to a React renderer. The grader registry maps the same type ID to a pure scoring function.
+- Import validation checks the complete bundle before registration. Scoring is unofficial practice feedback. The browser import path reads local files and keeps registered imports in the current session.
+
+The synthetic Java fixture follows the same data-only path as WEB1 with Java-labelled code and a short matrix exam. It demonstrates the engine's course independence and does not contain authentic PRO1 material. PRO1 content is intentionally excluded because no approved source bundle is present.
 
 ## Repository paths
 

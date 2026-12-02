@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import type { CourseRegistration } from '../../src/domain/types';
-import { listCourses } from '../../src/domain/course-registry';
+import { listCourses, registerCourse } from '../../src/domain/course-registry';
 import {
   createAttemptService,
   type AttemptService,
@@ -54,6 +54,7 @@ export function createAppHarness(options: HarnessOptions = {}): AppHarness {
     service,
     listCourses: () => courses,
     getCourse: (courseId) => courses.find((candidate) => candidate.id === courseId),
+    registerCourse,
     initialHash: window.location.hash,
   });
   return { store, attemptStore, service, courses };

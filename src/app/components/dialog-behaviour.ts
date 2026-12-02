@@ -7,6 +7,11 @@ import { useEffect, useRef, type RefObject } from 'react';
  */
 export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElement | null> {
   const dialogRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -16,7 +21,7 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== 'Tab') return;
@@ -41,7 +46,7 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
 
     document.addEventListener('keydown', handleKeyDown, true);
     return () => document.removeEventListener('keydown', handleKeyDown, true);
-  }, [onClose]);
+  }, []);
 
   return dialogRef;
 }

@@ -1,5 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 import type { CourseRegistration } from '../../src/domain/types';
 import { createAppHarness, renderApp } from './test-harness';
@@ -147,6 +148,14 @@ describe('navigation: deep links and unknown references', () => {
     expect(screen.getByRole('link', { name: 'Back to course selection' })).toBeInTheDocument();
   });
 
+  it('treats malformed percent escapes as an honest unknown route', () => {
+    const { store } = createAppHarness({ hash: '#/course/50%' });
+    renderApp(store);
+
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to course selection' })).toBeInTheDocument();
+  });
+
   it('keeps the import entry point reachable with an honest placeholder', async () => {
     const { store } = createAppHarness();
     const user = userEvent.setup();
@@ -156,9 +165,29 @@ describe('navigation: deep links and unknown references', () => {
 
     expect(screen.getByRole('heading', { name: 'Import a course' })).toBeInTheDocument();
     expect(
-      screen.getByText(/Importing and validating a course bundle will be added/),
+      screen.getByText(/Choose a JSON course bundle/),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to course selection' })).toBeInTheDocument();
+  });
+
+  it('previews a valid local bundle and registers it only after confirmation', async () => {
+    const { store } = createAppHarness();
+    const user = userEvent.setup();
+    renderApp(store);
+
+    await user.click(screen.getByRole('link', { name: 'Import a course' }));
+    const input = screen.getByLabelText('Course bundle JSON file');
+    const file = new File([await readFile('data/demo/synthetic-java-bank.json', 'utf8')], 'synthetic-java-copy.json', {
+      type: 'application/json',
+    });
+    await user.upload(input, file);
+
+    expect(await screen.findByRole('status')).toHaveTextContent('Validation passed');
+    expect(screen.getByText('Synthetic Java Fundamentals')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Register imported course' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Register imported course' }));
+    expect(await screen.findByRole('heading', { name: 'Synthetic Java Fundamentals' })).toBeInTheDocument();
   });
 
   it('links the attempt history from the course dashboard', async () => {

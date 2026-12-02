@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "validate:data": "tsx scripts/validate-data.ts",
+    "coverage:report": "tsx scripts/generate-coverage-report.ts",
     "export:web1": "tsx scripts/export-web1-bundle.ts",
     "typecheck": "tsc -b"
   },

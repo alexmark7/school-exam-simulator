@@ -267,6 +267,28 @@ describe('exam flow: submission confirmation', () => {
     expect(within(dialog).getByText('No question is partly answered.')).toBeInTheDocument();
     expect(within(dialog).getByText('No question is flagged for review.')).toBeInTheDocument();
   });
+
+  it('keeps dialog focus on the selected action while elapsed time re-renders', async () => {
+    vi.useFakeTimers();
+    try {
+      const { store } = createAppHarness({ hash: '#/course/synthetic-java' });
+      renderApp(store);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Start exam: Java quick check' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit exam' }));
+      const keepWorking = screen.getByRole('button', { name: 'Keep working' });
+      keepWorking.focus();
+      expect(document.activeElement).toBe(keepWorking);
+
+      await act(async () => {
+        vi.advanceTimersByTime(1_000);
+      });
+
+      expect(document.activeElement).toBe(keepWorking);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe('exam flow: results, retry, and history', () => {

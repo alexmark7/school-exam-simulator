@@ -1,6 +1,6 @@
 import { demoCourses } from '../data/demo-courses';
 import { web1CourseBundle } from '../data/web1/course';
-import type { Course, CourseRegistration, Exam, ImportBundle } from './types';
+import type { CourseRegistration, Exam, ImportBundle } from './types';
 import { validateImport } from './validate-import';
 
 const courses = new Map<string, CourseRegistration>();
@@ -16,7 +16,7 @@ function toRegistration(bundle: ImportBundle): CourseRegistration {
   };
 }
 
-export function registerCourse(bundle: ImportBundle | CourseRegistration): Course {
+export function registerCourse(bundle: ImportBundle | CourseRegistration): CourseRegistration {
   const candidate = 'course' in bundle ? bundle : {
     schemaVersion: 1 as const,
     course: bundle,

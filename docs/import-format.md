@@ -40,6 +40,8 @@ npm run validate:data -- data/demo/synthetic-java-bank.json
 
 In the browser, choose the import action, select a JSON file, inspect validation errors and warnings, and confirm a clean import. Files remain local to the browser session. Do not place private notes, credentials, screenshots, or personal attempt exports in tracked paths.
 
+The browser import has two stages. File selection creates an in-memory validation report. The course registry changes only after **Register imported course** is selected for a valid bundle. A rejected or malformed file cannot change the current registry.
+
 ## Adding a course
 
 1. Create a unique course ID and define its topics.
