@@ -4,6 +4,8 @@ import { getCourse } from '../../src/domain/course-registry';
 import type { Question } from '../../src/domain/types';
 import { allPools } from '../../src/data/pools';
 import { missingDanish } from '../../src/data/pools/danish';
+import { pro1AnswersDa } from '../../src/data/pro1/answers-da';
+import { web1AnswersDa } from '../../src/data/web1/answers-da';
 import pending from './danish-pending.json';
 
 const GENERATOR_SEEDS = ['danish-1', 'danish-2', 'danish-3', 'danish-4', 'danish-5'];
@@ -66,5 +68,56 @@ describe('Danish completeness', () => {
       fragments: [{ id: 'f', label: 'x = 1;', code: true }], targets: [{ id: 't', label: 'Assignment' }],
     } as Question;
     expect(missingDanish(question)).toEqual(['targets.t']);
+  });
+});
+
+describe('Danish overlays', () => {
+  const overlays = { pro1: pro1AnswersDa, web1: web1AnswersDa };
+
+  it.each(Object.entries(overlays))('%s: every entry names a real field and is translated', (courseId, overlay) => {
+    const course = getCourse(courseId)!;
+    const byId = new Map(course.questionBanks.flatMap((bank) => bank.questions.map((question) => [question.id, question] as const)));
+    const problems: string[] = [];
+    Object.entries(overlay).forEach(([id, fields]) => {
+      const question = byId.get(id);
+      if (!question) return problems.push(`${id}: unknown question`);
+      const english = { ...question, promptDa: undefined, explanationDa: undefined, columnsDa: undefined } as Question;
+      const paths = new Set(missingDanish(stripDanish(english)));
+      Object.entries(fields).forEach(([path, value]) => {
+        if (!paths.has(path)) problems.push(`${id}: unknown field ${path}`);
+        if (!value.trim() || value.trim() === 'TODO') problems.push(`${id}: ${path} is not translated`);
+      });
+    });
+    expect(problems).toEqual([]);
+  });
+});
+
+function stripDanish(question: Question): Question {
+  const strip = <Item extends object>(items: readonly Item[]) => items.map((item) => ({ ...item, labelDa: undefined }));
+  const next = { ...question } as Record<string, unknown>;
+  ['options', 'rows', 'fragments', 'targets', 'tiles', 'categories', 'annotations', 'choices'].forEach((key) => {
+    if (Array.isArray(next[key])) next[key] = strip(next[key] as object[]);
+  });
+  return next as unknown as Question;
+}
+
+describe('WEB1 scenario labels', () => {
+  it('never shows an English sentence as its Danish', () => {
+    const english = /\b(the|a|an|is|it|to|of|and|on|opens|creates|cannot|must|has|nothing|specificity)\b/i;
+    const leftovers = new Set<string>();
+    [...getCourse('web1')!.generators!.values()].forEach((generator) =>
+      Array.from({ length: 40 }, (_, index) => `label-${index}`).forEach((seed) =>
+        generator.build(seed, 'I').questions.forEach((question) => {
+          const labels = 'options' in question ? question.options
+            : question.type === 'matching' ? [...question.fragments.filter((tile) => !tile.code), ...question.targets]
+            : question.type === 'categorisation' ? [...question.tiles, ...question.categories]
+            : question.type === 'matrix' ? question.rows : [];
+          labels
+            .filter((item) => item.labelDa === item.label && /\s/.test(item.label.trim()) && english.test(item.label.replace(/<[^>]*>|"[^"]*"/g, '')))
+            .forEach((item) => leftovers.add(item.label));
+        }),
+      ),
+    );
+    expect([...leftovers]).toEqual([]);
   });
 });

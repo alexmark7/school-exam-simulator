@@ -15,6 +15,8 @@ import { pro1MockCases } from './mock-cases';
 import { pro1PracticeVariants } from './practice-variants';
 import { poolQuestionsFor } from '../pools';
 import { withNoteTag } from '../registrations';
+import { withDanish } from '../danish-overlay';
+import { pro1AnswersDa } from './answers-da';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
@@ -97,7 +99,7 @@ function assessment(
           : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
       ].map((question) => (kind === 'practice' && question.topics.some((topic) => supersededByPools.has(topic))
         ? { ...question, retired: true }
-        : withNoteTag(question))),
+        : withNoteTag(question))).map((question) => withDanish(question, pro1AnswersDa)),
       ...(kind === 'practice' ? poolQuestionsFor(courseId) : []),
     ],
   };

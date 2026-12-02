@@ -1,5 +1,8 @@
 import type { Exam, ExamBlueprint, ImportBundle, Question, QuestionBank } from '../../domain/types';
 import { withNoteTag } from '../registrations';
+import { withDanish } from '../danish-overlay';
+import { web1AnswersDa } from './answers-da';
+import { poolQuestionsFor } from '../pools';
 import { WEB1_SCENARIO_QUESTION_IDS } from './scenario-generators';
 import { WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS, web1ReconstructedBank, web1ReconstructedExam } from './reconstructed-exam';
 import { web1ReconstructionArchiveBank } from './repaired-exam';
@@ -70,6 +73,14 @@ const generatedMockExam: Exam = {
   pages: [{ id: 'web1.generated.drawn', title: 'Drawn on start', questionIds: [] }],
 };
 
+/** The note pools: drawn by drills and, for exam topics, by the generated mock. */
+const poolBank: QuestionBank = {
+  id: 'web1.pools.bank',
+  courseId: 'web1',
+  version: 1,
+  questions: poolQuestionsFor('web1'),
+};
+
 export const web1CourseBundle: ImportBundle = {
   schemaVersion: 1,
   course: web1CourseBase(
@@ -78,7 +89,13 @@ export const web1CourseBundle: ImportBundle = {
     web1Topics,
   ),
   blueprints,
-  questionBanks: [reconstructedBank, web1ReconstructionArchiveBank, generatedMockBank],
+  questionBanks: [
+    ...[reconstructedBank, web1ReconstructionArchiveBank, generatedMockBank].map((bank) => ({
+      ...bank,
+      questions: bank.questions.map((question) => withDanish(question, web1AnswersDa)),
+    })),
+    ...(poolBank.questions.length > 0 ? [poolBank] : []),
+  ],
   exams: [web1ReconstructedExam, generatedMockExam],
 };
 

@@ -1,5 +1,6 @@
 import type { QuestionGenerator } from '../../domain/types';
 import { generateWeb1MockPage, WEB1_MOCK_PAGE_COUNT } from '../generate-web1-mock';
+import { withScenarioDanish } from './scenario-danish';
 
 /**
  * The items of each generated WEB1 mock page whose content changes with the
@@ -54,7 +55,7 @@ function scenarioGenerator(pageIndex: number): QuestionGenerator {
       const { page, questions } = generateWeb1MockPage(seed, pageIndex);
       return rename(
         {
-          questions: questions.filter((question) => items.has(question.id)),
+          questions: questions.filter((question) => items.has(question.id)).map(withScenarioDanish),
           materials: page.materials ?? [],
         },
         prefix,

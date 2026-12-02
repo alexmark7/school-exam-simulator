@@ -312,42 +312,51 @@
           "tiles": [
             {
               "id": "tile-div",
-              "label": "<div>"
+              "label": "<div>",
+              "labelDa": "<div>"
             },
             {
               "id": "tile-nav",
-              "label": "<nav>"
+              "label": "<nav>",
+              "labelDa": "<nav>"
             },
             {
               "id": "tile-span",
-              "label": "<span>"
+              "label": "<span>",
+              "labelDa": "<span>"
             },
             {
               "id": "tile-main",
-              "label": "<main>"
+              "label": "<main>",
+              "labelDa": "<main>"
             },
             {
               "id": "tile-header",
-              "label": "<header>"
+              "label": "<header>",
+              "labelDa": "<header>"
             },
             {
               "id": "tile-section",
-              "label": "<section>"
+              "label": "<section>",
+              "labelDa": "<section>"
             }
           ],
           "categories": [
             {
               "id": "category-semantic",
-              "label": "Semantic"
+              "label": "Semantic",
+              "labelDa": "Semantisk"
             },
             {
               "id": "category-non-semantic",
-              "label": "Non-semantic"
+              "label": "Non-semantic",
+              "labelDa": "Ikke-semantisk"
             }
           ],
           "explanation": "<nav>, <main>, <header>, and <section> describe the meaning of their content, so they are semantic. <div> and <span> are generic containers without meaning, so they are non-semantic.",
           "promptDa": "Inddel følgende HTML-elementer i semantiske og ikke-semantiske elementer.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "<nav>, <main>, <header> og <section> beskriver betydningen af deres indhold og er derfor semantiske. <div> og <span> er generiske containere uden betydning og er derfor ikke-semantiske."
         },
         {
           "id": "web1.p01.q02",
@@ -375,43 +384,52 @@
           "fragments": [
             {
               "id": "frag-schedule",
-              "label": "href=\"schedule.html\""
+              "label": "href=\"schedule.html\"",
+              "labelDa": "href=\"schedule.html\""
             },
             {
               "id": "frag-mailto",
-              "label": "href=\"mailto:info@webdevsummit.com\""
+              "label": "href=\"mailto:info@webdevsummit.com\"",
+              "labelDa": "href=\"mailto:info@webdevsummit.com\""
             },
             {
               "id": "frag-registration",
-              "label": "href=\"#registration\""
+              "label": "href=\"#registration\"",
+              "labelDa": "href=\"#registration\""
             },
             {
               "id": "frag-external",
-              "label": "href=\"https://www.webdevsummit.com\" target=\"_blank\""
+              "label": "href=\"https://www.webdevsummit.com\" target=\"_blank\"",
+              "labelDa": "href=\"https://www.webdevsummit.com\" target=\"_blank\""
             }
           ],
           "targets": [
             {
               "id": "target-new-tab",
-              "label": "Opens a new browser tab"
+              "label": "Opens a new browser tab",
+              "labelDa": "Åbner en ny fane i browseren"
             },
             {
               "id": "target-section",
-              "label": "Navigates to a section on the same page"
+              "label": "Navigates to a section on the same page",
+              "labelDa": "Navigerer til en sektion på samme side"
             },
             {
               "id": "target-email",
-              "label": "Opens the default email application"
+              "label": "Opens the default email application",
+              "labelDa": "Åbner standard-e-mailprogrammet"
             },
             {
               "id": "target-page",
-              "label": "Navigates to another page on the same website"
+              "label": "Navigates to another page on the same website",
+              "labelDa": "Navigerer til en anden side på det samme websted"
             }
           ],
           "oneToOne": true,
           "explanation": "schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href=\"#registration\" jumps to the element with that id on the same page. An absolute https: URL with target=\"_blank\" opens a new browser tab.",
           "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "schedule.html er en relativ URL til en anden side på det samme websted. Et mailto:-link åbner standard-e-mailprogrammet. href=\"#registration\" springer til elementet med det id på samme side. En absolut https:-URL med target=\"_blank\" åbner en ny fane i browseren."
         },
         {
           "id": "web1.p01.q03",
@@ -438,19 +456,23 @@
           "rows": [
             {
               "id": "row-a",
-              "label": "The URL \"schedule.html\" is an example of a relative URL."
+              "label": "The URL \"schedule.html\" is an example of a relative URL.",
+              "labelDa": "URL'en \"schedule.html\" er et eksempel på en relativ URL."
             },
             {
               "id": "row-b",
-              "label": "A relative URL must always include the full file path from the server root."
+              "label": "A relative URL must always include the full file path from the server root.",
+              "labelDa": "En relativ URL skal altid indeholde den fulde filsti fra serverens rod."
             },
             {
               "id": "row-c",
-              "label": "An absolute URL includes the full web address including protocol."
+              "label": "An absolute URL includes the full web address including protocol.",
+              "labelDa": "En absolut URL indeholder den fulde webadresse inklusive protokol."
             },
             {
               "id": "row-d",
-              "label": "A relative URL depends on the current page’s location."
+              "label": "A relative URL depends on the current page’s location.",
+              "labelDa": "En relativ URL afhænger af den aktuelle sides placering."
             }
           ],
           "columns": [
@@ -459,7 +481,12 @@
           ],
           "explanation": "\"schedule.html\" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true.",
           "promptDa": "Angiv, om hvert udsagn er sandt eller falsk.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "\"schedule.html\" er relativ i forhold til den aktuelle side, så A og D er sande. En relativ URL behøver aldrig den fulde sti på serveren, så B er falsk. En absolut URL indeholder altid protokollen og den fulde adresse, så C er sand.",
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ]
         },
         {
           "id": "web1.p01.q04",
@@ -607,7 +634,8 @@
           ],
           "explanation": "The three opening tags may be nested in any order, but the closing tags must appear in the reverse order so each element closes before the elements that contain it. All six opening permutations are accepted.",
           "promptDa": "Placér HTML-tags, så de er korrekt indlejret. Teksten \"Registration closes on 1 October.\" skal stå med fed, kursiv og understregning.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "De tre starttags kan indlejres i vilkårlig rækkefølge, men sluttaggene skal optræde i omvendt rækkefølge, så hvert element afsluttes, inden de elementer, der indeholder det, afsluttes. Alle seks permutationer af starttags accepteres."
         },
         {
           "id": "web1.p01.q05",
@@ -738,7 +766,8 @@
           "allowTokenReuse": true,
           "explanation": "A table opens with <table>, each row with <tr>, and each cell with <td>. Header cells use <th>, which renders bold and centered, matching the first row of the 2 × 2 schedule. Closing tags mirror the opening order, and the reused row, header, and data tags require token reuse.",
           "promptDa": "Tilføj en tabel til webstedet med oplysninger om programmet. Træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "En tabel åbnes med <table>, hver række med <tr> og hver celle med <td>. Overskriftsceller bruger <th>, som gengives med fed skrift og centreret, svarende til den første række i 2 × 2-skemaet. Sluttaggene spejler rækkefølgen af starttags, og de genbrugte række-, overskrifts- og datatags kræver token-genbrug."
         },
         {
           "id": "web1.p02.q01",
@@ -760,24 +789,29 @@
           "options": [
             {
               "id": "opt-overrides",
-              "label": "It overrides all other styles."
+              "label": "It overrides all other styles.",
+              "labelDa": "Det tilsidesætter alle andre styles."
             },
             {
               "id": "opt-reusable",
-              "label": "It can be reused across multiple pages."
+              "label": "It can be reused across multiple pages.",
+              "labelDa": "Det kan genbruges på tværs af flere sider."
             },
             {
               "id": "opt-inside-html",
-              "label": "It must be written inside HTML."
+              "label": "It must be written inside HTML.",
+              "labelDa": "Det skal skrives inde i HTML-koden."
             },
             {
               "id": "opt-one-element",
-              "label": "It only affects one element."
+              "label": "It only affects one element.",
+              "labelDa": "Det påvirker kun ét element."
             }
           ],
           "explanation": "External CSS lives in its own file and can be linked from every page of a site, so one stylesheet is reused across multiple pages. It does not override other styles by itself, it is not written inside the HTML, and it can target more than one element.",
           "promptDa": "Webstedet bruger et eksternt CSS-stilark. Hvad er fordelen ved det?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Ekstern CSS ligger i sin egen fil og kan linkes fra alle sider på et websted, så ét stylesheet genbruges på tværs af flere sider. Det tilsidesætter ikke andre styles af sig selv, det skrives ikke inde i HTML-koden, og det kan ramme mere end ét element."
         },
         {
           "id": "web1.p02.q02",
@@ -804,43 +838,52 @@
           "fragments": [
             {
               "id": "frag-element",
-              "label": "div"
+              "label": "div",
+              "labelDa": "div"
             },
             {
               "id": "frag-inline",
-              "label": "style=\"\""
+              "label": "style=\"\"",
+              "labelDa": "style=\"\""
             },
             {
               "id": "frag-id",
-              "label": "#awesomeProducts"
+              "label": "#awesomeProducts",
+              "labelDa": "#awesomeProducts"
             },
             {
               "id": "frag-class",
-              "label": ".content"
+              "label": ".content",
+              "labelDa": ".content"
             }
           ],
           "targets": [
             {
               "id": "target-lowest",
-              "label": "Lowest specificity"
+              "label": "Lowest specificity",
+              "labelDa": "Lavest specificitet"
             },
             {
               "id": "target-medium",
-              "label": "Medium specificity"
+              "label": "Medium specificity",
+              "labelDa": "Middel specificitet"
             },
             {
               "id": "target-high",
-              "label": "High specificity"
+              "label": "High specificity",
+              "labelDa": "Høj specificitet"
             },
             {
               "id": "target-highest",
-              "label": "Highest specificity"
+              "label": "Highest specificity",
+              "labelDa": "Højest specificitet"
             }
           ],
           "oneToOne": true,
           "explanation": "Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=\"\"), so the four selectors map to lowest, medium, high, and highest specificity.",
           "promptDa": "Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Specificiteten stiger fra elementselektorer (div) over klasse-selektorer (.content) og id-selektorer (#awesomeProducts) til inline-styles (style=\"\"), så de fire selektorer svarer til lavest, middel, høj og højest specificitet."
         },
         {
           "id": "web1.p02.q03",
@@ -863,28 +906,34 @@
           "options": [
             {
               "id": "opt-black-black",
-              "label": "#awesomeProducts = black / #mission p = black"
+              "label": "#awesomeProducts = black / #mission p = black",
+              "labelDa": "#awesomeProducts = sort / #mission p = sort"
             },
             {
               "id": "opt-blue-blue",
-              "label": "#awesomeProducts = blue / #mission p = blue"
+              "label": "#awesomeProducts = blue / #mission p = blue",
+              "labelDa": "#awesomeProducts = blå / #mission p = blå"
             },
             {
               "id": "opt-red-red",
-              "label": "#awesomeProducts = red / #mission p = red"
+              "label": "#awesomeProducts = red / #mission p = red",
+              "labelDa": "#awesomeProducts = rød / #mission p = rød"
             },
             {
               "id": "opt-red-blue",
-              "label": "#awesomeProducts = red / #mission p = blue"
+              "label": "#awesomeProducts = red / #mission p = blue",
+              "labelDa": "#awesomeProducts = rød / #mission p = blå"
             },
             {
               "id": "opt-red-black",
-              "label": "#awesomeProducts = red / #mission p = black"
+              "label": "#awesomeProducts = red / #mission p = black",
+              "labelDa": "#awesomeProducts = rød / #mission p = sort"
             }
           ],
           "explanation": "The paragraph inside #awesomeProducts carries the inline style color: red, and inline styles beat the p { color: blue } stylesheet rule. The paragraph inside #mission has no inline style, so the stylesheet rule applies and the text is blue.",
           "promptDa": "Hvilken farve får teksten i <p>-elementerne?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Afsnittet inde i #awesomeProducts har inline-stylen color: red, og inline-styles slår stylesheet-reglen p { color: blue }. Afsnittet inde i #mission har ingen inline-style, så stylesheet-reglen gælder, og teksten er blå."
         },
         {
           "id": "web1.p02.q04",
@@ -906,28 +955,34 @@
           "options": [
             {
               "id": "opt-100px",
-              "label": "100px"
+              "label": "100px",
+              "labelDa": "100px"
             },
             {
               "id": "opt-120px",
-              "label": "120px"
+              "label": "120px",
+              "labelDa": "120px"
             },
             {
               "id": "opt-130px",
-              "label": "130px"
+              "label": "130px",
+              "labelDa": "130px"
             },
             {
               "id": "opt-150px",
-              "label": "150px"
+              "label": "150px",
+              "labelDa": "150px"
             },
             {
               "id": "opt-window-width",
-              "label": "100% of the browser window width."
+              "label": "100% of the browser window width.",
+              "labelDa": "100% af browserens vinduesbredde."
             }
           ],
           "explanation": "With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px.",
           "promptDa": "Hvor brede er <div>-elementerne i alt?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Med box-sizing: content-box gengives div-elementet med 100px indholdsbredde plus 10px padding på hver side og 5px border på hver side: 100 + 20 + 20 = 130px."
         },
         {
           "id": "web1.p02.q05",
@@ -949,24 +1004,29 @@
           "options": [
             {
               "id": "opt-class-mission-h2",
-              "label": ".mission h2"
+              "label": ".mission h2",
+              "labelDa": ".mission h2"
             },
             {
               "id": "opt-id-mission-h2",
-              "label": "#mission h2"
+              "label": "#mission h2",
+              "labelDa": "#mission h2"
             },
             {
               "id": "opt-main-h2",
-              "label": "main h2"
+              "label": "main h2",
+              "labelDa": "main h2"
             },
             {
               "id": "opt-h2-id-mission",
-              "label": "h2#mission"
+              "label": "h2#mission",
+              "labelDa": "h2#mission"
             }
           ],
           "explanation": "#mission h2 selects h2 elements inside the element with id=\"mission\", which is exactly the \"Mission\" heading. .mission h2 needs a class, main h2 also matches the Products heading, and h2#mission would require the id on the h2 itself.",
           "promptDa": "Hvilken CSS-selektor vælger kun <h2>-elementet med teksten \"Mission\"?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "#mission h2 vælger h2-elementer inde i elementet med id=\"mission\", og det er netop overskriften \"Mission\". .mission h2 kræver en klasse, main h2 matcher også overskriften Products, og h2#mission ville kræve id'et på selve h2-elementet."
         },
         {
           "id": "web1.p03.q01",
@@ -996,20 +1056,24 @@
           "options": [
             {
               "id": "opt-3-columns",
-              "label": "3"
+              "label": "3",
+              "labelDa": "3"
             },
             {
               "id": "opt-2-columns",
-              "label": "2"
+              "label": "2",
+              "labelDa": "2"
             },
             {
               "id": "opt-1-column",
-              "label": "1"
+              "label": "1",
+              "labelDa": "1"
             }
           ],
           "explanation": "At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column.",
           "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Ved 400px matcher begge medieforespørgsler, og da de har samme specificitet, vinder den sidste regel, der matcher. Derfor gælder reglen for 500px, og containeren viser én enkelt kolonne."
         },
         {
           "id": "web1.p04.q01",
@@ -1058,7 +1122,8 @@
                   "column": 1,
                   "label": "D"
                 }
-              ]
+              ],
+              "labelDa": "Layout A"
             },
             {
               "id": "choice-b",
@@ -1100,7 +1165,8 @@
                   "column": 1,
                   "label": ""
                 }
-              ]
+              ],
+              "labelDa": "Layout B"
             },
             {
               "id": "choice-c",
@@ -1137,12 +1203,14 @@
                   "column": 1,
                   "label": ""
                 }
-              ]
+              ],
+              "labelDa": "Layout C"
             }
           ],
           "explanation": "Item A spans grid-column 1 / 3, filling the whole first row across the two columns. Auto-placement then puts B and C in the second row and D in the third row, leaving the second cell of the third row empty.",
           "promptDa": "Hvordan placeres elementerne i gitteret?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Element A spænder over grid-column 1 / 3 og fylder hele første række over de to kolonner. Den automatiske placering sætter derefter B og C i anden række og D i tredje række, så den anden celle i tredje række står tom."
         },
         {
           "id": "web1.p04.q02",
@@ -1164,28 +1232,34 @@
           "options": [
             {
               "id": "opt-spans-both",
-              "label": "Spans across both columns in the CSS grid"
+              "label": "Spans across both columns in the CSS grid",
+              "labelDa": "Spænder over begge kolonner i CSS-griddet"
             },
             {
               "id": "opt-column-1-only",
-              "label": "Places item in column 1 only"
+              "label": "Places item in column 1 only",
+              "labelDa": "Placerer elementet kun i kolonne 1"
             },
             {
               "id": "opt-start-1-width-3",
-              "label": "Places the item starting in column 1 with a width of 3 columns"
+              "label": "Places the item starting in column 1 with a width of 3 columns",
+              "labelDa": "Placerer elementet med start i kolonne 1 og en bredde på 3 kolonner"
             },
             {
               "id": "opt-creates-column",
-              "label": "Creates a new column"
+              "label": "Creates a new column",
+              "labelDa": "Opretter en ny kolonne"
             },
             {
               "id": "opt-moves-row-3",
-              "label": "Moves item to row 3"
+              "label": "Moves item to row 3",
+              "labelDa": "Flytter elementet til række 3"
             }
           ],
           "explanation": "grid-column: 1 / 3 makes the item start in column line 1 and end at column line 3, so it spans both columns of the two-column grid.",
           "promptDa": "Hvad gør CSS-reglen \".a { grid-column: 1 / 3; }\"?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "grid-column: 1 / 3 får elementet til at starte ved kolonnelinje 1 og slutte ved kolonnelinje 3, så det spænder over begge kolonner i gitteret med to kolonner."
         },
         {
           "id": "web1.p04.q03",
@@ -1246,7 +1320,8 @@
                   "column": 1,
                   "label": ""
                 }
-              ]
+              ],
+              "labelDa": "Layout A"
             },
             {
               "id": "choice-b",
@@ -1276,7 +1351,8 @@
                   "column": 3,
                   "label": "D"
                 }
-              ]
+              ],
+              "labelDa": "Layout B"
             },
             {
               "id": "choice-c",
@@ -1313,7 +1389,8 @@
                   "column": 1,
                   "label": ""
                 }
-              ]
+              ],
+              "labelDa": "Layout C"
             },
             {
               "id": "choice-d",
@@ -1343,12 +1420,14 @@
                   "column": 1,
                   "label": "D"
                 }
-              ]
+              ],
+              "labelDa": "Layout D"
             }
           ],
           "explanation": "Without the .a rule every item is one cell wide, so auto-placement simply fills the two columns in order: A and B in the first row and C and D in the second row.",
           "promptDa": "Hvordan ser layoutet ud, hvis reglen for .a fjernes?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Uden reglen for .a er hvert element én celle bredt, så den automatiske placering blot fylder de to kolonner i rækkefølge: A og B i første række og C og D i anden række."
         },
         {
           "id": "web1.p04.q04",
@@ -1370,24 +1449,29 @@
           "options": [
             {
               "id": "opt-adds-space",
-              "label": "Adds space between items"
+              "label": "Adds space between items",
+              "labelDa": "Tilføjer plads mellem elementerne"
             },
             {
               "id": "opt-increases-size",
-              "label": "Increases item size"
+              "label": "Increases item size",
+              "labelDa": "Øger elementernes størrelse"
             },
             {
               "id": "opt-adds-margin",
-              "label": "Adds margin to container"
+              "label": "Adds margin to container",
+              "labelDa": "Tilføjer margin til containeren"
             },
             {
               "id": "opt-positions-differently",
-              "label": "Positions items differently"
+              "label": "Positions items differently",
+              "labelDa": "Placerer elementerne anderledes"
             }
           ],
           "explanation": "gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position.",
           "promptDa": "Hvilken virkning har \"gap: 10px\" i dette layout?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "gap angiver størrelsen på mellemrummene mellem gitterets rækker og kolonner, så det tilføjer plads mellem elementerne uden at ændre deres størrelse eller placering."
         },
         {
           "id": "web1.p04.q05",
@@ -1410,28 +1494,34 @@
           "options": [
             {
               "id": "opt-new-column",
-              "label": "It creates a new column"
+              "label": "It creates a new column",
+              "labelDa": "Det opretter en ny kolonne"
             },
             {
               "id": "opt-overlaps",
-              "label": "It overlaps existing items"
+              "label": "It overlaps existing items",
+              "labelDa": "Det overlapper eksisterende elementer"
             },
             {
               "id": "opt-disappears",
-              "label": "It disappears"
+              "label": "It disappears",
+              "labelDa": "Det forsvinder"
             },
             {
               "id": "opt-new-row",
-              "label": "It creates a new row automatically"
+              "label": "It creates a new row automatically",
+              "labelDa": "Det opretter automatisk en ny række"
             },
             {
               "id": "opt-fills-third-row-cell",
-              "label": "It fills the empty cell in the existing third row (added for practice)"
+              "label": "It fills the empty cell in the existing third row (added for practice)",
+              "labelDa": "Det udfylder den tomme celle i den eksisterende tredje række (tilføjet som øvelse)"
             }
           ],
           "explanation": "With A spanning the first row, B and C fill the second row and D takes the first cell of the third row. A fifth item therefore fills the remaining empty cell of that existing third row.",
           "promptDa": "Hvad sker der, hvis der tilføjes et femte element?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Når A spænder over første række, udfylder B og C anden række, og D tager den første celle i tredje række. Et femte element udfylder derfor den resterende tomme celle i den eksisterende tredje række."
         },
         {
           "id": "web1.p05.q01",
@@ -1458,21 +1548,25 @@
           "rows": [
             {
               "id": "row-email-format",
-              "label": "The Email field checks whether the input looks like an email address"
+              "label": "The Email field checks whether the input looks like an email address",
+              "labelDa": "E-mailfeltet kontrollerer, om inputtet ligner en e-mailadresse"
             },
             {
               "id": "row-age-above-65",
-              "label": "The Age field accepts values above 65"
+              "label": "The Age field accepts values above 65",
+              "labelDa": "Alderfeltet accepterer værdier over 65"
             },
             {
               "id": "row-first-name",
               "label": "The First Name field must contain at least 2 characters",
               "graded": false,
-              "sourceNote": "The First Name field and its constraints are missing from the reconstruction; this row is not graded."
+              "sourceNote": "The First Name field and its constraints are missing from the reconstruction; this row is not graded.",
+              "labelDa": "Fornavnsfeltet skal indeholde mindst 2 tegn"
             },
             {
               "id": "row-comment-single-line",
-              "label": "The Comment field accepts only one line of text"
+              "label": "The Comment field accepts only one line of text",
+              "labelDa": "Kommentarfeltet accepterer kun én linje tekst"
             }
           ],
           "columns": [
@@ -1481,7 +1575,12 @@
           ],
           "explanation": "The email input has type=\"email\", so the browser checks the format. The age input has max=\"65\", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false.",
           "promptDa": "Angiv ud fra koden, om hvert udsagn er sandt eller falsk.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "E-mailfeltet har type=\"email\", så browseren kontrollerer formatet. Alderfeltet har max=\"65\", så det afviser værdier over 65. Et <textarea>-element kan indeholde flere linjer tekst, så udsagnet om kommentarfeltet er falsk.",
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ]
         },
         {
           "id": "web1.p05.q02",
@@ -1509,28 +1608,34 @@
           "options": [
             {
               "id": "opt-name-attribute",
-              "label": "Each field is sent using its \"name\" attribute, e.g. \"firstName=Ada\""
+              "label": "Each field is sent using its \"name\" attribute, e.g. \"firstName=Ada\"",
+              "labelDa": "Hvert felt sendes med sin \"name\"-attribut, f.eks. \"firstName=Ada\""
             },
             {
               "id": "opt-address-bar",
-              "label": "The submitted data is visible in the browser’s address bar"
+              "label": "The submitted data is visible in the browser’s address bar",
+              "labelDa": "De indsendte data er synlige i browserens adresselinje"
             },
             {
               "id": "opt-default-get",
-              "label": "With no \"method\" attribute, the data is sent with GET"
+              "label": "With no \"method\" attribute, the data is sent with GET",
+              "labelDa": "Uden en \"method\"-attribut sendes dataene med GET"
             },
             {
               "id": "opt-id-attribute",
-              "label": "Each field is sent using its \"id\" attribute"
+              "label": "Each field is sent using its \"id\" attribute",
+              "labelDa": "Hvert felt sendes med sin \"id\"-attribut"
             },
             {
               "id": "opt-fieldset-combined",
-              "label": "The <fieldset> tag groups the fields, so they are sent as one combined value"
+              "label": "The <fieldset> tag groups the fields, so they are sent as one combined value",
+              "labelDa": "<fieldset>-elementet grupperer felterne, så de sendes som én samlet værdi"
             }
           ],
           "explanation": "Form fields are submitted as name/value pairs, the pair list is appended to the URL for a GET submission, and a form without a method attribute defaults to GET. The id attribute and fieldset grouping do not change what is sent.",
           "promptDa": "Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Formularfelter indsendes som navn/værdi-par, parlisten tilføjes til URL'en ved indsendelse med GET, og en formular uden method-attribut bruger GET som standard. id-attributten og grupperingen med fieldset ændrer ikke på, hvad der sendes."
         },
         {
           "id": "web1.p05.q03",
@@ -1556,24 +1661,29 @@
           "options": [
             {
               "id": "opt-hello",
-              "label": "\"Hello\""
+              "label": "\"Hello\"",
+              "labelDa": "\"Hello\""
             },
             {
               "id": "opt-web1-exam",
-              "label": "\"This is the WEB1 exam\""
+              "label": "\"This is the WEB1 exam\"",
+              "labelDa": "\"This is the WEB1 exam\""
             },
             {
               "id": "opt-hi",
-              "label": "\"Hi\""
+              "label": "\"Hi\"",
+              "labelDa": "\"Hi\""
             },
             {
               "id": "opt-empty",
-              "label": "\"\" (empty text)"
+              "label": "\"\" (empty text)",
+              "labelDa": "\"\" (tom tekst)"
             }
           ],
           "explanation": "The textarea has minlength=\"10\" and is not required, so \"This is the WEB1 exam\" (20 characters) passes and the empty value is also accepted. \"Hello\" and \"Hi\" are too short.",
           "promptDa": "Hvilke af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor? Vælg alle relevante svar.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "<textarea>-feltet har minlength=\"10\" og er ikke required, så \"This is the WEB1 exam\" (20 tegn) accepteres, og den tomme værdi accepteres også. \"Hello\" og \"Hi\" er for korte."
         },
         {
           "id": "web1.p05.q04",
@@ -1595,28 +1705,34 @@
           "options": [
             {
               "id": "opt-abc-12-345",
-              "label": "ABC-12-345"
+              "label": "ABC-12-345",
+              "labelDa": "ABC-12-345"
             },
             {
               "id": "opt-123-45-678",
-              "label": "123-45-678"
+              "label": "123-45-678",
+              "labelDa": "123-45-678"
             },
             {
               "id": "opt-12-345-678",
-              "label": "12-345-678"
+              "label": "12-345-678",
+              "labelDa": "12-345-678"
             },
             {
               "id": "opt-1234-56-78",
-              "label": "1234-56-78"
+              "label": "1234-56-78",
+              "labelDa": "1234-56-78"
             },
             {
               "id": "opt-12345678",
-              "label": "12345678"
+              "label": "12345678",
+              "labelDa": "12345678"
             }
           ],
           "explanation": "The pattern [0-9]{3}-[0-9]{2}-[0-9]{3} requires exactly three digits, two digits, and three digits separated by hyphens, which only \"123-45-678\" satisfies.",
           "promptDa": "Hvilket af de viste telefonnummerformater accepteres ifølge koden ovenfor?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Mønsteret [0-9]{3}-[0-9]{2}-[0-9]{3} kræver præcis tre cifre, to cifre og tre cifre adskilt af bindestreger, hvilket kun \"123-45-678\" opfylder."
         },
         {
           "id": "web1.p05.q05",
@@ -1657,43 +1773,53 @@
           "rows": [
             {
               "id": "row-a",
-              "label": "A. Age: 16"
+              "label": "A. Age: 16",
+              "labelDa": "A. Alder: 16"
             },
             {
               "id": "row-b",
-              "label": "B. Email: @via.dk"
+              "label": "B. Email: @via.dk",
+              "labelDa": "B. E-mail: @via.dk"
             },
             {
               "id": "row-c",
-              "label": "C. Age: 64"
+              "label": "C. Age: 64",
+              "labelDa": "C. Alder: 64"
             },
             {
               "id": "row-d",
-              "label": "D. Email: frontend.dev@example.com"
+              "label": "D. Email: frontend.dev@example.com",
+              "labelDa": "D. E-mail: frontend.dev@example.com"
             },
             {
               "id": "row-e",
-              "label": "E. Phone: 33344555"
+              "label": "E. Phone: 33344555",
+              "labelDa": "E. Telefon: 33344555"
             },
             {
               "id": "row-f",
-              "label": "F. Email: grace.hopper@navy.mil"
+              "label": "F. Email: grace.hopper@navy.mil",
+              "labelDa": "F. E-mail: grace.hopper@navy.mil"
             },
             {
               "id": "row-g",
-              "label": "G. Phone: 333-44-555"
+              "label": "G. Phone: 333-44-555",
+              "labelDa": "G. Telefon: 333-44-555"
             },
             {
               "id": "row-h",
-              "label": "H. Email: student.via.dk"
+              "label": "H. Email: student.via.dk",
+              "labelDa": "H. E-mail: student.via.dk"
             },
             {
               "id": "row-i",
-              "label": "I. Age: 18"
+              "label": "I. Age: 18",
+              "labelDa": "I. Alder: 18"
             },
             {
               "id": "row-j",
-              "label": "J. Phone: 777-88-999"
+              "label": "J. Phone: 777-88-999",
+              "labelDa": "J. Telefon: 777-88-999"
             }
           ],
           "columns": [
@@ -1702,7 +1828,12 @@
           ],
           "explanation": ":invalid fields get the red border and :valid fields the green border. Age 16 is under min=\"18\" and age 64 and 18 are within 18-65. \"@via.dk\" and \"student.via.dk\" are not valid email addresses. Phones must match the 3-2-3 digit pattern, so 33344555 is invalid while 333-44-555 and 777-88-999 are valid.",
           "promptDa": "CSS-koden nedenfor tilføjes til HTML-formularen. Inddel feltværdierne efter, om de får en grøn kant (:valid) eller en rød kant (:invalid).",
-          "retired": true
+          "retired": true,
+          "explanationDa": ":invalid-felter får den røde kant, og :valid-felter får den grønne kant. Alder 16 er under min=\"18\", og alder 64 og 18 ligger inden for 18-65. \"@via.dk\" og \"student.via.dk\" er ikke gyldige e-mailadresser. Telefonnumre skal matche mønsteret med 3-2-3 cifre, så 33344555 er ugyldigt, mens 333-44-555 og 777-88-999 er gyldige.",
+          "columnsDa": [
+            "Grøn kant",
+            "Rød kant"
+          ]
         },
         {
           "id": "web1.p06.q01",
@@ -1724,24 +1855,29 @@
           "options": [
             {
               "id": "opt-validate-forms",
-              "label": "Validate forms"
+              "label": "Validate forms",
+              "labelDa": "Validere formularer"
             },
             {
               "id": "opt-change-text-size",
-              "label": "Change text size"
+              "label": "Change text size",
+              "labelDa": "Ændre tekststørrelse"
             },
             {
               "id": "opt-open-new-tab",
-              "label": "Open a new browser tab"
+              "label": "Open a new browser tab",
+              "labelDa": "Åbne en ny fane i browseren"
             },
             {
               "id": "opt-jump-to-content",
-              "label": "Jump directly to important content"
+              "label": "Jump directly to important content",
+              "labelDa": "Springe direkte til vigtigt indhold"
             }
           ],
           "explanation": "A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content.",
           "promptDa": "Hvad er det primære formål med et springlink (skip link)?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Et springlink er det første link på siden, der kan få fokus, og det fører tastatur- og skærmlæserbrugere direkte forbi den gentagne navigation til hovedindholdet."
         },
         {
           "id": "web1.p06.q02",
@@ -1769,19 +1905,23 @@
           "rows": [
             {
               "id": "row-only-blind",
-              "label": "Accessibility is only relevant for blind user"
+              "label": "Accessibility is only relevant for blind user",
+              "labelDa": "Tilgængelighed er kun relevant for blinde brugere"
             },
             {
               "id": "row-source-order",
-              "label": "Screen readers read content based on the HTML source order"
+              "label": "Screen readers read content based on the HTML source order",
+              "labelDa": "Skærmlæsere læser indhold ud fra HTML-kildens rækkefølge"
             },
             {
               "id": "row-contrast",
-              "label": "Good color contrast improves readability"
+              "label": "Good color contrast improves readability",
+              "labelDa": "God farvekontrast forbedrer læsbarheden"
             },
             {
               "id": "row-removing-css",
-              "label": "Removing CSS can help evaluate accessibility"
+              "label": "Removing CSS can help evaluate accessibility",
+              "labelDa": "At fjerne CSS kan hjælpe med at vurdere tilgængeligheden"
             }
           ],
           "columns": [
@@ -1790,7 +1930,12 @@
           ],
           "explanation": "Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense.",
           "promptDa": "Angiv, om hvert udsagn er sandt eller falsk.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Tilgængelighed hjælper brugere med visuelle, motoriske, kognitive og hørelsesmæssige behov, ikke kun blinde brugere. Skærmlæsere følger HTML-kildens rækkefølge, god kontrast forbedrer læsbarheden, og at fjerne CSS er en hurtig måde at kontrollere, at indholdets rækkefølge og struktur stadig giver mening.",
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ]
         },
         {
           "id": "web1.p06.q03",
@@ -1817,32 +1962,39 @@
           "options": [
             {
               "id": "opt-poor-contrast",
-              "label": "Poor color contrast"
+              "label": "Poor color contrast",
+              "labelDa": "Dårlig farvekontrast"
             },
             {
               "id": "opt-generic-link-text",
-              "label": "Generic link text (\"Click here\")"
+              "label": "Generic link text (\"Click here\")",
+              "labelDa": "Generisk linktekst (\"Click here\")"
             },
             {
               "id": "opt-relative-url",
-              "label": "Link uses a relative URL"
+              "label": "Link uses a relative URL",
+              "labelDa": "Linket bruger en relativ URL"
             },
             {
               "id": "opt-p-element",
-              "label": "The text is placed inside a <p> element"
+              "label": "The text is placed inside a <p> element",
+              "labelDa": "Teksten står inde i et <p>-element"
             },
             {
               "id": "opt-one-image",
-              "label": "The page contains only one image"
+              "label": "The page contains only one image",
+              "labelDa": "Siden indeholder kun ét billede"
             },
             {
               "id": "opt-missing-alt",
-              "label": "Missing alt text"
+              "label": "Missing alt text",
+              "labelDa": "Manglende alt-tekst"
             }
           ],
           "explanation": "The light grey #cccccc paragraph text on a white background fails contrast, \"Click here\" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute.",
           "promptDa": "Hvilke problemer vil Lighthouse sandsynligvis rapportere under Accessibility ud fra koden ovenfor? Flere svar kan være korrekte.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Den lysegrå #cccccc-tekst i afsnittet på hvid baggrund opfylder ikke kontrastkravene, \"Click here\" er generisk linktekst, der ikke fortæller, hvor linket fører hen, og billedet paris.jpg har ingen alt-attribut."
         },
         {
           "id": "web1.p07.q01",
@@ -1864,24 +2016,29 @@
           "options": [
             {
               "id": "opt-error",
-              "label": "Error"
+              "label": "Error",
+              "labelDa": "Fejl"
             },
             {
               "id": "opt-undefined",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             },
             {
               "id": "opt-hello",
-              "label": "Hello"
+              "label": "Hello",
+              "labelDa": "Hello"
             },
             {
               "id": "opt-hi",
-              "label": "Hi"
+              "label": "Hi",
+              "labelDa": "Hi"
             }
           ],
           "explanation": "greet() declares its own local message, so the first console.log inside the function prints \"Hi\" while the outer message still holds \"Hello\".",
           "promptDa": "Hvad bliver udskrevet først?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "greet() deklarerer sin egen lokale message, så det første console.log inde i funktionen udskriver \"Hi\", mens den ydre variabel message stadig indeholder \"Hello\"."
         },
         {
           "id": "web1.p07.q02",
@@ -1907,15 +2064,18 @@
           "rows": [
             {
               "id": "row-global-changed",
-              "label": "A. The global variable is changed by the function"
+              "label": "A. The global variable is changed by the function",
+              "labelDa": "A. Den globale variabel ændres af funktionen"
             },
             {
               "id": "row-local-scope",
-              "label": "B. The variable inside greet() has local scope"
+              "label": "B. The variable inside greet() has local scope",
+              "labelDa": "B. Variablen inde i greet() har lokalt scope"
             },
             {
               "id": "row-two-variables",
-              "label": "C. Two different variables named message exist"
+              "label": "C. Two different variables named message exist",
+              "labelDa": "C. Der findes to forskellige variabler med navnet message"
             }
           ],
           "columns": [
@@ -1924,7 +2084,12 @@
           ],
           "explanation": "The function only assigns to its own local message, so the global variable is unchanged (false). The variable inside greet() has local scope (true), and two different variables named message exist (true).",
           "promptDa": "Angiv, om hvert udsagn er sandt eller falsk.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Funktionen tildeler kun til sin egen lokale message, så den globale variabel er uændret (falsk). Variablen inde i greet() har lokalt scope (sandt), og der findes to forskellige variabler med navnet message (sandt).",
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ]
         },
         {
           "id": "web1.p08.q01",
@@ -1951,35 +2116,42 @@
           "fragments": [
             {
               "id": "frag-cannot-reassign",
-              "label": "Cannot be reassigned after initialization"
+              "label": "Cannot be reassigned after initialization",
+              "labelDa": "Kan ikke tildeles en ny værdi efter initialiseringen"
             },
             {
               "id": "frag-function-scope",
-              "label": "Has function scope rather than block scope"
+              "label": "Has function scope rather than block scope",
+              "labelDa": "Har funktions-scope i stedet for blok-scope"
             },
             {
               "id": "frag-reassignable-block",
-              "label": "Can be reassigned, but is block-scoped"
+              "label": "Can be reassigned, but is block-scoped",
+              "labelDa": "Kan tildeles en ny værdi, men har blok-scope"
             }
           ],
           "targets": [
             {
               "id": "target-const",
-              "label": "const"
+              "label": "const",
+              "labelDa": "const"
             },
             {
               "id": "target-var",
-              "label": "var"
+              "label": "var",
+              "labelDa": "var"
             },
             {
               "id": "target-let",
-              "label": "let"
+              "label": "let",
+              "labelDa": "let"
             }
           ],
           "allowReuse": true,
           "explanation": "const cannot be reassigned after initialization, var has function scope rather than block scope, and let can be reassigned while staying block-scoped.",
           "promptDa": "Inddel udsagnene efter, om de gælder for const, let eller var. Svarmulighederne kan genbruges.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "const kan ikke tildeles en ny værdi efter initialiseringen, var har funktions-scope i stedet for blok-scope, og let kan tildeles en ny værdi, men har blok-scope."
         },
         {
           "id": "web1.p08.q02",
@@ -2008,24 +2180,29 @@
           "options": [
             {
               "id": "opt-21",
-              "label": "21"
+              "label": "21",
+              "labelDa": "21"
             },
             {
               "id": "opt-20",
-              "label": "20"
+              "label": "20",
+              "labelDa": "20"
             },
             {
               "id": "opt-error",
-              "label": "An error"
+              "label": "An error",
+              "labelDa": "En fejl"
             },
             {
               "id": "opt-undefined",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             }
           ],
           "explanation": "Assigning to a const variable throws a TypeError at runtime, so the console.log line never runs and the program stops with an error.",
           "promptDa": "Hvad udskriver denne kode?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Tildeling til en const-variabel kaster en TypeError under kørslen, så linjen med console.log bliver aldrig udført, og programmet stopper med en fejl."
         },
         {
           "id": "web1.p09.q01",
@@ -2047,24 +2224,29 @@
           "options": [
             {
               "id": "opt-result-10",
-              "label": "Result: 10"
+              "label": "Result: 10",
+              "labelDa": "Result: 10"
             },
             {
               "id": "opt-20",
-              "label": "20"
+              "label": "20",
+              "labelDa": "20"
             },
             {
               "id": "opt-result-5",
-              "label": "Result: 5"
+              "label": "Result: 5",
+              "labelDa": "Result: 5"
             },
             {
               "id": "opt-10",
-              "label": "10"
+              "label": "10",
+              "labelDa": "10"
             }
           ],
           "explanation": "calculate(5) returns 10, display(10) returns \"Result: 10\", and that string is what the first console.log prints.",
           "promptDa": "Hvad udskriver det første kald til console.log()?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "calculate(5) returnerer 10, display(10) returnerer \"Result: 10\", og det er den streng, det første console.log udskriver."
         },
         {
           "id": "web1.p09.q02",
@@ -2086,24 +2268,29 @@
           "options": [
             {
               "id": "opt-5",
-              "label": "5"
+              "label": "5",
+              "labelDa": "5"
             },
             {
               "id": "opt-10",
-              "label": "10"
+              "label": "10",
+              "labelDa": "10"
             },
             {
               "id": "opt-undefined",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             },
             {
               "id": "opt-20",
-              "label": "20"
+              "label": "20",
+              "labelDa": "20"
             }
           ],
           "explanation": "calculate only assigns to its own local x, so the global x keeps its original value 10 at the second console.log.",
           "promptDa": "Hvad udskriver det andet kald til console.log()?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "calculate tildeler kun til sin egen lokale x, så den globale x beholder sin oprindelige værdi 10 ved det andet console.log."
         },
         {
           "id": "web1.p09.q03",
@@ -2132,51 +2319,62 @@
           "fragments": [
             {
               "id": "frag-calculate-name",
-              "label": "calculate (in function calculate(a))"
+              "label": "calculate (in function calculate(a))",
+              "labelDa": "calculate (i function calculate(a))"
             },
             {
               "id": "frag-return-x",
-              "label": "return x;"
+              "label": "return x;",
+              "labelDa": "return x;"
             },
             {
               "id": "frag-parameter-value",
-              "label": "value (in function display(value))"
+              "label": "value (in function display(value))",
+              "labelDa": "value (i function display(value))"
             },
             {
               "id": "frag-function-call",
-              "label": "calculate(5) (inside display(...))"
+              "label": "calculate(5) (inside display(...))",
+              "labelDa": "calculate(5) (inde i display(...))"
             },
             {
               "id": "frag-argument-5",
-              "label": "5 (in calculate(5))"
+              "label": "5 (in calculate(5))",
+              "labelDa": "5 (i calculate(5))"
             }
           ],
           "targets": [
             {
               "id": "target-return-statement",
-              "label": "Return statement"
+              "label": "Return statement",
+              "labelDa": "Return-sætning"
             },
             {
               "id": "target-function-call",
-              "label": "Function call"
+              "label": "Function call",
+              "labelDa": "Funktionskald"
             },
             {
               "id": "target-argument",
-              "label": "Argument"
+              "label": "Argument",
+              "labelDa": "Argument"
             },
             {
               "id": "target-parameter",
-              "label": "Parameter"
+              "label": "Parameter",
+              "labelDa": "Parameter"
             },
             {
               "id": "target-function-name",
-              "label": "Function name"
+              "label": "Function name",
+              "labelDa": "Funktionsnavn"
             }
           ],
           "oneToOne": true,
           "explanation": "calculate is the function name, return x; is the return statement, value is the parameter, calculate(5) inside display(...) is the function call, and the 5 passed in is the argument.",
           "promptDa": "Match hvert kodestykke med dets rolle.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "calculate er funktionsnavnet, return x; er return-sætningen, value er parameteren, calculate(5) inde i display(...) er funktionskaldet, og 5-tallet, der sendes ind, er argumentet."
         },
         {
           "id": "web1.p10.q01",
@@ -2273,7 +2471,8 @@
           ],
           "explanation": "The script sets the heading text to \"WEB1 Exam\" without touching its colour, so the heading shows \"WEB1 Exam\" in black at heading size. It sets the paragraph text to \"Ready\" and its colour to red, so the paragraph shows \"Ready\" in red at paragraph size.",
           "promptDa": "Hvad vises i browservinduet, når JavaScript-koden er kørt?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Scriptet sætter overskriftens tekst til \"WEB1 Exam\" uden at ændre farven, så overskriften viser \"WEB1 Exam\" i sort og i overskriftsstørrelse. Det sætter afsnittets tekst til \"Ready\" og farven til rød, så afsnittet viser \"Ready\" i rød og i afsnitsstørrelse."
         },
         {
           "id": "web1.p11.q01",
@@ -2295,24 +2494,29 @@
           "options": [
             {
               "id": "opt-ready",
-              "label": "Ready"
+              "label": "Ready",
+              "labelDa": "Ready"
             },
             {
               "id": "opt-running",
-              "label": "Running"
+              "label": "Running",
+              "labelDa": "Running"
             },
             {
               "id": "opt-text",
-              "label": "text"
+              "label": "text",
+              "labelDa": "text"
             },
             {
               "id": "opt-empty",
-              "label": "Nothing (the <p> element is empty)"
+              "label": "Nothing (the <p> element is empty)",
+              "labelDa": "Ingenting (<p>-elementet er tomt)"
             }
           ],
           "explanation": "The click handler runs once: text is \"Ready\", so it becomes \"Running\", and the handler writes \"Running\" into the paragraph.",
           "promptDa": "Hvad vises efter det første klik?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Klikhåndteringen kører én gang: variablen text indeholder \"Ready\", så den bliver \"Running\", og håndteringen skriver \"Running\" ind i afsnittet."
         },
         {
           "id": "web1.p11.q02",
@@ -2334,24 +2538,29 @@
           "options": [
             {
               "id": "opt-ready",
-              "label": "Ready"
+              "label": "Ready",
+              "labelDa": "Ready"
             },
             {
               "id": "opt-running",
-              "label": "Running"
+              "label": "Running",
+              "labelDa": "Running"
             },
             {
               "id": "opt-text",
-              "label": "text"
+              "label": "text",
+              "labelDa": "text"
             },
             {
               "id": "opt-empty",
-              "label": "Nothing (the <p> element is empty)"
+              "label": "Nothing (the <p> element is empty)",
+              "labelDa": "Ingenting (<p>-elementet er tomt)"
             }
           ],
           "explanation": "The handler toggles the text on every click: Running, Ready, Running, Ready. After the fourth click the paragraph shows \"Ready\" again.",
           "promptDa": "Hvad vises efter det fjerde klik?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Håndteringen skifter teksten ved hvert klik: Running, Ready, Running, Ready. Efter det fjerde klik viser afsnittet igen \"Ready\"."
         },
         {
           "id": "web1.p11.q03",
@@ -2378,43 +2587,52 @@
           "fragments": [
             {
               "id": "frag-anonymous-function",
-              "label": "function () {}"
+              "label": "function () {}",
+              "labelDa": "function () {}"
             },
             {
               "id": "frag-registration",
-              "label": "addEventListener()"
+              "label": "addEventListener()",
+              "labelDa": "addEventListener()"
             },
             {
               "id": "frag-click-type",
-              "label": "\"click\""
+              "label": "\"click\"",
+              "labelDa": "\"click\""
             },
             {
               "id": "frag-content-update",
-              "label": "document.getElementById(\"message\").textContent"
+              "label": "document.getElementById(\"message\").textContent",
+              "labelDa": "document.getElementById(\"message\").textContent"
             }
           ],
           "targets": [
             {
               "id": "target-event-type",
-              "label": "Event type"
+              "label": "Event type",
+              "labelDa": "Hændelsestype"
             },
             {
               "id": "target-registers-listener",
-              "label": "Registers an event listener"
+              "label": "Registers an event listener",
+              "labelDa": "Registrerer en hændelseslytter"
             },
             {
               "id": "target-event-handler",
-              "label": "Event handler"
+              "label": "Event handler",
+              "labelDa": "Hændelseshåndtering"
             },
             {
               "id": "target-updates-content",
-              "label": "Updates content on the page"
+              "label": "Updates content on the page",
+              "labelDa": "Opdaterer indholdet på siden"
             }
           ],
           "oneToOne": true,
           "explanation": "function () {} is the event handler, addEventListener() registers the event listener, \"click\" is the event type, and updating .textContent changes the content on the page.",
           "promptDa": "Match hvert kodestykke med dets rolle.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "function () {} er hændelseshåndteringen, addEventListener() registrerer hændelseslytteren, \"click\" er hændelsestypen, og opdatering af .textContent ændrer indholdet på siden."
         },
         {
           "id": "web1.p12.q01",
@@ -2436,24 +2654,29 @@
           "options": [
             {
               "id": "opt-0",
-              "label": "0"
+              "label": "0",
+              "labelDa": "0"
             },
             {
               "id": "opt-1",
-              "label": "1"
+              "label": "1",
+              "labelDa": "1"
             },
             {
               "id": "opt-2",
-              "label": "2"
+              "label": "2",
+              "labelDa": "2"
             },
             {
               "id": "opt-4",
-              "label": "4"
+              "label": "4",
+              "labelDa": "4"
             }
           ],
           "explanation": "The JSON array holds two objects, one for the keyboard and one for the mouse.",
           "promptDa": "Hvor mange objekter er der i JSON-arrayet?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "JSON-arrayet indeholder to objekter, ét for tastaturet og ét for musen."
         },
         {
           "id": "web1.p12.q02",
@@ -2475,28 +2698,34 @@
           "options": [
             {
               "id": "opt-keyboard",
-              "label": "Keyboard"
+              "label": "Keyboard",
+              "labelDa": "Keyboard"
             },
             {
               "id": "opt-mouse",
-              "label": "Mouse"
+              "label": "Mouse",
+              "labelDa": "Mouse"
             },
             {
               "id": "opt-299",
-              "label": "299"
+              "label": "299",
+              "labelDa": "299"
             },
             {
               "id": "opt-149",
-              "label": "149"
+              "label": "149",
+              "labelDa": "149"
             },
             {
               "id": "opt-undefined",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             }
           ],
           "explanation": "Array indexes start at 0, so data[1] is the second object, the mouse, and .name reads its \"name\" property, \"Mouse\".",
           "promptDa": "Hvilken værdi giver data[1].name?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "Indeks i et array starter ved 0, så data[1] er det andet objekt, musen, og .name læser dens \"name\"-egenskab, som er \"Mouse\"."
         },
         {
           "id": "web1.p12.q03",
@@ -2526,24 +2755,29 @@
           "options": [
             {
               "id": "opt-space-separated",
-              "label": "299 149"
+              "label": "299 149",
+              "labelDa": "299 149"
             },
             {
               "id": "opt-json-string",
-              "label": "'[{\"name\":\"Keyboard\",\"price\":299},{\"name\":\"Mouse\",\"price\":149}]'"
+              "label": "'[{\"name\":\"Keyboard\",\"price\":299},{\"name\":\"Mouse\",\"price\":149}]'",
+              "labelDa": "'[{\"name\":\"Keyboard\",\"price\":299},{\"name\":\"Mouse\",\"price\":149}]'"
             },
             {
               "id": "opt-key-value-lines",
-              "label": "Keyboard: 299\nMouse: 149"
+              "label": "Keyboard: 299\nMouse: 149",
+              "labelDa": "Keyboard: 299 Mouse: 149"
             },
             {
               "id": "opt-names-only",
-              "label": "Keyboard Mouse"
+              "label": "Keyboard Mouse",
+              "labelDa": "Keyboard Mouse"
             }
           ],
           "explanation": "JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them.",
           "promptDa": "Hvad udskriver denne kode?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "JSON.stringify returnerer arrayet som én JSON-tekststreng, og det er den, console.log udskriver. Den svarmulighed, der ses på billedet, viser enkelte anførselstegn yderst omkring strengen; selve konsollen viser dem ikke."
         },
         {
           "id": "web1.p12.q04",
@@ -2571,43 +2805,52 @@
           "fragments": [
             {
               "id": "frag-fetch-call",
-              "label": "fetch(\"products.json\")"
+              "label": "fetch(\"products.json\")",
+              "labelDa": "fetch(\"products.json\")"
             },
             {
               "id": "frag-response-json",
-              "label": "response.json()"
+              "label": "response.json()",
+              "labelDa": "response.json()"
             },
             {
               "id": "frag-data-index",
-              "label": "data[1]"
+              "label": "data[1]",
+              "labelDa": "data[1]"
             },
             {
               "id": "frag-data-name",
-              "label": "data[1].name"
+              "label": "data[1].name",
+              "labelDa": "data[1].name"
             }
           ],
           "targets": [
             {
               "id": "target-access-name",
-              "label": "Accesses the product name"
+              "label": "Accesses the product name",
+              "labelDa": "Tilgår produktets navn"
             },
             {
               "id": "target-convert-response",
-              "label": "Converts the response to JavaScript object"
+              "label": "Converts the response to JavaScript object",
+              "labelDa": "Konverterer svaret til JavaScript-objekter"
             },
             {
               "id": "target-request-json",
-              "label": "Requests the JSON file"
+              "label": "Requests the JSON file",
+              "labelDa": "Anmoder om JSON-filen"
             },
             {
               "id": "target-second-object",
-              "label": "Accesses the second object in the array"
+              "label": "Accesses the second object in the array",
+              "labelDa": "Tilgår det andet objekt i arrayet"
             }
           ],
           "oneToOne": true,
           "explanation": "fetch(\"products.json\") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name.",
           "promptDa": "Match hvert kodestykke fra JavaScript-koden med dets formål.",
-          "retired": true
+          "retired": true,
+          "explanationDa": "fetch(\"products.json\") anmoder om JSON-filen, response.json() konverterer svaret til JavaScript-objekter, data[1] tilgår det andet objekt i arrayet, og data[1].name tilgår produktets navn."
         },
         {
           "id": "web1.p12.q05",
@@ -2630,24 +2873,29 @@
           "options": [
             {
               "id": "opt-then-error",
-              "label": ".then(error => {\n    console.log(\"Error loading data\");\n})"
+              "label": ".then(error => {\n    console.log(\"Error loading data\");\n})",
+              "labelDa": ".then(error => {     console.log(\"Error loading data\"); })"
             },
             {
               "id": "opt-finally-error",
-              "label": ".finally(error => {\n    console.log(\"Error loading data\");\n});"
+              "label": ".finally(error => {\n    console.log(\"Error loading data\");\n});",
+              "labelDa": ".finally(error => {     console.log(\"Error loading data\"); });"
             },
             {
               "id": "opt-error-method",
-              "label": ".error(error => {\n    console.log(\"Error loading data\");\n})"
+              "label": ".error(error => {\n    console.log(\"Error loading data\");\n})",
+              "labelDa": ".error(error => {     console.log(\"Error loading data\"); })"
             },
             {
               "id": "opt-catch-error",
-              "label": ".catch(error => {\n    console.log(\"Error loading data\");\n})"
+              "label": ".catch(error => {\n    console.log(\"Error loading data\");\n})",
+              "labelDa": ".catch(error => {     console.log(\"Error loading data\"); })"
             }
           ],
           "explanation": "A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler.",
           "promptDa": "Du vil udskrive \"Error loading data\" i konsollen, hvis products.json ikke kan indlæses. Hvilken kode skal tilføjes?",
-          "retired": true
+          "retired": true,
+          "explanationDa": "En .catch-håndtering kører, når fetch-løftet afvises, for eksempel når netværksanmodningen fejler. Bemærk, at en HTTP-fejlstatus som 404 ikke afviser løftet; fejl på HTTP-niveau kræver en eksplicit kontrol af response.ok i en .then-håndtering."
         }
       ]
     },
@@ -3542,25 +3790,30 @@
           "options": [
             {
               "id": "opt-3634334373",
-              "label": "<label>Price</label>"
+              "label": "<label>Price</label>",
+              "labelDa": "<label>Price</label>"
             },
             {
               "id": "opt-2843359334",
-              "label": "<th scope=\"row\">Price</th>"
+              "label": "<th scope=\"row\">Price</th>",
+              "labelDa": "<th scope=\"row\">Price</th>"
             },
             {
               "id": "opt-2826341620",
-              "label": "<th scope=\"col\">Price</th>"
+              "label": "<th scope=\"col\">Price</th>",
+              "labelDa": "<th scope=\"col\">Price</th>"
             },
             {
               "id": "opt-612245748",
-              "label": "<td scope=\"col\">Price</td>"
+              "label": "<td scope=\"col\">Price</td>",
+              "labelDa": "<td scope=\"col\">Price</td>"
             }
           ],
           "promptDa": "Hvilken HTML-kode gør en celle til kolonneoverskrift for datacellerne under den?",
           "learningObjective": "A th cell is a header. scope=\"col\" identifies the cells in its column.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q04",
-          "noteId": "web.html.11-tables"
+          "noteId": "web.html.11-tables",
+          "explanationDa": "En th-celle er en overskriftscelle. scope=\"col\" identificerer cellerne i dens kolonne."
         },
         {
           "id": "web1.gen.p01.q05",
@@ -3587,25 +3840,30 @@
           "options": [
             {
               "id": "opt-1413469565",
-              "label": "../../assets/guide.pdf"
+              "label": "../../assets/guide.pdf",
+              "labelDa": "../../assets/guide.pdf"
             },
             {
               "id": "opt-1348318008",
-              "label": "./assets/guide.pdf"
+              "label": "./assets/guide.pdf",
+              "labelDa": "./assets/guide.pdf"
             },
             {
               "id": "opt-3166950260",
-              "label": "../assets/guide.pdf"
+              "label": "../assets/guide.pdf",
+              "labelDa": "../assets/guide.pdf"
             },
             {
               "id": "opt-1521957496",
-              "label": "courses/assets/guide.pdf"
+              "label": "courses/assets/guide.pdf",
+              "labelDa": "courses/assets/guide.pdf"
             }
           ],
           "promptDa": "Hvilken href fører fra /courses/web1/index.html til /courses/assets/guide.pdf uden at starte ved webstedets rod?",
           "learningObjective": "The first .. moves from /courses/web1/ to /courses/. The remaining segments select the PDF.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q05",
-          "noteId": "web.html.09-links"
+          "noteId": "web.html.09-links",
+          "explanationDa": "Det første .. flytter fra /courses/web1/ til /courses/. De resterende segmenter udvælger PDF-filen."
         },
         {
           "id": "web1.gen.p02.q01",
@@ -3675,19 +3933,23 @@
           "options": [
             {
               "id": "opt-color",
-              "label": "color"
+              "label": "color",
+              "labelDa": "color"
             },
             {
               "id": "opt-width",
-              "label": "width"
+              "label": "width",
+              "labelDa": "width"
             },
             {
               "id": "opt-padding",
-              "label": "padding"
+              "label": "padding",
+              "labelDa": "padding"
             },
             {
               "id": "opt-border",
-              "label": "border"
+              "label": "border",
+              "labelDa": "border"
             }
           ],
           "promptDa": "Stilarket formaterer afsnittene, men angiver ingen bredde på dem. Hvilken egenskab på et forældreelement arves af børn uden en egen regel for egenskaben?",
@@ -3788,25 +4050,30 @@
           "options": [
             {
               "id": "opt-3452433533",
-              "label": "200px"
+              "label": "200px",
+              "labelDa": "200px"
             },
             {
               "id": "opt-882577781",
-              "label": "176px"
+              "label": "176px",
+              "labelDa": "176px"
             },
             {
               "id": "opt-531330339",
-              "label": "224px"
+              "label": "224px",
+              "labelDa": "224px"
             },
             {
               "id": "opt-2014417769",
-              "label": "172px"
+              "label": "172px",
+              "labelDa": "172px"
             }
           ],
           "promptDa": "En boks har width: 200px, padding: 12px, border: 2px solid og box-sizing: border-box. Hvor bredt er indholdsområdet?",
           "learningObjective": "Both horizontal paddings and both borders are included in the declared 200px. The content has 200 − 24 − 4 = 172px.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q04",
-          "noteId": "web.css.05-box-model"
+          "noteId": "web.css.05-box-model",
+          "explanationDa": "Begge vandrette padding-værdier og begge border-værdier er inkluderet i de angivne 200px. Indholdet har 200 − 24 − 4 = 172px."
         },
         {
           "id": "web1.gen.p02.q05",
@@ -3833,25 +4100,30 @@
           "options": [
             {
               "id": "opt-259032690",
-              "label": "main article p"
+              "label": "main article p",
+              "labelDa": "main article p"
             },
             {
               "id": "opt-2932005064",
-              "label": "#cart p"
+              "label": "#cart p",
+              "labelDa": "#cart p"
             },
             {
               "id": "opt-3393972369",
-              "label": ".panel .active p"
+              "label": ".panel .active p",
+              "labelDa": ".panel .active p"
             },
             {
               "id": "opt-3084931048",
-              "label": "[data-open] .active"
+              "label": "[data-open] .active",
+              "labelDa": "[data-open] .active"
             }
           ],
           "promptDa": "Alle selektorerne matcher det samme element. Hvilken selektor har størst specificitet, når oprindelse, vigtighed og kaskadelag er ens?",
           "learningObjective": "An ID beats any number of classes, attributes, and type selectors when comparing specificity.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q05",
-          "noteId": "web.css.03-cascade-and-specificity"
+          "noteId": "web.css.03-cascade-and-specificity",
+          "explanationDa": "En id-selektor slår et vilkårligt antal klasse-, attribut- og typeselektorer, når specificiteten sammenlignes."
         },
         {
           "id": "web1.gen.p03.q01",
@@ -3924,19 +4196,23 @@
           "options": [
             {
               "id": "opt-stack-like-blocks",
-              "label": "The items stack vertically like block elements"
+              "label": "The items stack vertically like block elements",
+              "labelDa": "Elementerne stables lodret som block-elementer"
             },
             {
               "id": "opt-wrap-new-lines",
-              "label": "The items wrap onto new lines"
+              "label": "The items wrap onto new lines",
+              "labelDa": "Elementerne ombrydes til nye linjer"
             },
             {
               "id": "opt-overflow-one-line",
-              "label": "The items overflow the container on a single line"
+              "label": "The items overflow the container on a single line",
+              "labelDa": "Elementerne flyder ud over containeren på én linje"
             },
             {
               "id": "opt-shrink-to-zero",
-              "label": "The items shrink until they disappear"
+              "label": "The items shrink until they disappear",
+              "labelDa": "Elementerne formindskes, indtil de forsvinder"
             }
           ],
           "promptDa": "Et billedgalleri bruger CSS-koden nedenfor. Hvad sker der, når elementerne ikke længere kan være på én linje?",
@@ -4150,25 +4426,30 @@
           "options": [
             {
               "id": "opt-1660124279",
-              "label": "grid-column: 2 / 4"
+              "label": "grid-column: 2 / 4",
+              "labelDa": "grid-column: 2 / 4"
             },
             {
               "id": "opt-2050566516",
-              "label": "grid-column: 3 / 4"
+              "label": "grid-column: 3 / 4",
+              "labelDa": "grid-column: 3 / 4"
             },
             {
               "id": "opt-1609791422",
-              "label": "grid-column: 2 / 3"
+              "label": "grid-column: 2 / 3",
+              "labelDa": "grid-column: 2 / 3"
             },
             {
               "id": "opt-516474939",
-              "label": "grid-column: 1 / 3"
+              "label": "grid-column: 1 / 3",
+              "labelDa": "grid-column: 1 / 3"
             }
           ],
           "promptDa": "Et CSS-grid har tre eksplicitte kolonner. Hvilken deklaration får et element til at spænde over kolonne to og tre?",
           "learningObjective": "The three columns are bounded by lines 1 through 4. Lines 2 and 4 enclose columns 2 and 3.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q03",
-          "noteId": "web.css.11-grid"
+          "noteId": "web.css.11-grid",
+          "explanationDa": "De tre kolonner afgrænses af linjerne 1 til 4. Linjerne 2 og 4 omslutter kolonnerne 2 og 3."
         },
         {
           "id": "web1.gen.p04.q04",
@@ -4195,25 +4476,30 @@
           "options": [
             {
               "id": "opt-977284310",
-              "label": "12px of padding inside every grid item"
+              "label": "12px of padding inside every grid item",
+              "labelDa": "12px padding indeni hvert grid-element"
             },
             {
               "id": "opt-2261684324",
-              "label": "12px before the first row and after the last"
+              "label": "12px before the first row and after the last",
+              "labelDa": "12px før den første række og efter den sidste"
             },
             {
               "id": "opt-328475371",
-              "label": "12px between adjacent columns"
+              "label": "12px between adjacent columns",
+              "labelDa": "12px mellem tilstødende kolonner"
             },
             {
               "id": "opt-1217730693",
-              "label": "12px between adjacent rows"
+              "label": "12px between adjacent rows",
+              "labelDa": "12px mellem tilstødende rækker"
             }
           ],
           "promptDa": "Hvad tilføjer row-gap: 12px i et CSS-grid?",
           "learningObjective": "A row gap is a gutter between rows. The grid container’s outer spacing is controlled separately.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q04",
-          "noteId": "web.css.11-grid"
+          "noteId": "web.css.11-grid",
+          "explanationDa": "Et row gap er et mellemrum mellem rækker. Grid-containerens ydre afstand styres separat."
         },
         {
           "id": "web1.gen.p05.q01",
@@ -4337,25 +4623,30 @@
           "options": [
             {
               "id": "opt-783196707",
-              "label": "Use the same id and distinct names"
+              "label": "Use the same id and distinct names",
+              "labelDa": "Brug det samme id og forskellige names"
             },
             {
               "id": "opt-928354657",
-              "label": "Use distinct names and the same value"
+              "label": "Use distinct names and the same value",
+              "labelDa": "Brug forskellige names og samme værdi"
             },
             {
               "id": "opt-1156142245",
-              "label": "Use the same name and distinct values"
+              "label": "Use the same name and distinct values",
+              "labelDa": "Brug samme name og forskellige værdier"
             },
             {
               "id": "opt-2788972795",
-              "label": "Omit both names and use distinct values"
+              "label": "Omit both names and use distinct values",
+              "labelDa": "Udelad begge names og brug forskellige værdier"
             }
           ],
           "promptDa": "To radioknapper i samme formular skal indsende ét leveringsvalg med navnet delivery. Hvordan skal deres name- og value-attributter sættes?",
           "learningObjective": "Radio buttons sharing a name in the same form are a group. The selected radio contributes its value under that name.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q03",
-          "noteId": "web.html.18-form-controls"
+          "noteId": "web.html.18-form-controls",
+          "explanationDa": "Radioknapper, der deler det samme name i samme formular, udgør en gruppe. Den valgte radioknap sender sin værdi med under dette name."
         },
         {
           "id": "web1.gen.p05.q04",
@@ -4382,25 +4673,30 @@
           "options": [
             {
               "id": "opt-2659770390",
-              "label": "No entry"
+              "label": "No entry",
+              "labelDa": "Ingen post"
             },
             {
               "id": "opt-4105460201",
-              "label": "The value Ada"
+              "label": "The value Ada",
+              "labelDa": "Værdien Ada"
             },
             {
               "id": "opt-3246578137",
-              "label": "An entry with an empty value"
+              "label": "An entry with an empty value",
+              "labelDa": "En post med en tom værdi"
             },
             {
               "id": "opt-4274473860",
-              "label": "An entry with the value disabled"
+              "label": "An entry with the value disabled",
+              "labelDa": "En post med værdien disabled"
             }
           ],
           "promptDa": "En formular indeholder et deaktiveret inputfelt med name sat og værdien Ada. Hvad sender browserens almindelige formularindsendelse for dette felt?",
           "learningObjective": "Disabled controls are excluded when the browser constructs the form data.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q04",
-          "noteId": "web.html.20-form-submission"
+          "noteId": "web.html.20-form-submission",
+          "explanationDa": "Deaktiverede kontroller udelades, når browseren konstruerer formulardataene."
         },
         {
           "id": "web1.gen.p06.q01",
@@ -4470,19 +4766,23 @@
           "options": [
             {
               "id": "opt-div",
-              "label": "<div>"
+              "label": "<div>",
+              "labelDa": "<div>"
             },
             {
               "id": "opt-button",
-              "label": "<button>"
+              "label": "<button>",
+              "labelDa": "<button>"
             },
             {
               "id": "opt-h2",
-              "label": "<h2>"
+              "label": "<h2>",
+              "labelDa": "<h2>"
             },
             {
               "id": "opt-span",
-              "label": "<span>"
+              "label": "<span>",
+              "labelDa": "<span>"
             }
           ],
           "promptDa": "Hvilket element kan som standard få fokus og aktiveres med tastaturet uden ekstra attributter eller scripts?",
@@ -4515,25 +4815,30 @@
           "options": [
             {
               "id": "opt-3531695986",
-              "label": "aria-label=\"Open cart\" on the button"
+              "label": "aria-label=\"Open cart\" on the button",
+              "labelDa": "aria-label=\"Open cart\" på knappen"
             },
             {
               "id": "opt-2866811215",
-              "label": "class=\"open-cart\" on the button"
+              "label": "class=\"open-cart\" on the button",
+              "labelDa": "class=\"open-cart\" på knappen"
             },
             {
               "id": "opt-800684831",
-              "label": "tabindex=\"0\" on the button"
+              "label": "tabindex=\"0\" on the button",
+              "labelDa": "tabindex=\"0\" på knappen"
             },
             {
               "id": "opt-4090412320",
-              "label": "aria-hidden=\"true\" on the button"
+              "label": "aria-hidden=\"true\" on the button",
+              "labelDa": "aria-hidden=\"true\" på knappen"
             }
           ],
           "promptDa": "En knap med kun et ikon åbner indkøbskurven. Hvordan får knappen et brugbart tilgængeligt navn?",
           "learningObjective": "An aria-label gives the button a name assistive technology can announce. Focusability and CSS classes do not supply that name.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.q03",
-          "noteId": "web.html.21-aria"
+          "noteId": "web.html.21-aria",
+          "explanationDa": "En aria-label giver knappen et navn, som hjælpeteknologien kan oplæse. Fokuserbarhed og CSS-klasser giver ikke det navn."
         },
         {
           "id": "web1.gen.p07.q01",
@@ -4604,25 +4909,30 @@
           "options": [
             {
               "id": "opt-923577301",
-              "label": "2"
+              "label": "2",
+              "labelDa": "2"
             },
             {
               "id": "opt-2606869827",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             },
             {
               "id": "opt-1193888557",
-              "label": "The outer global total is required"
+              "label": "The outer global total is required",
+              "labelDa": "Den ydre globale variabel total kræves"
             },
             {
               "id": "opt-1584292854",
-              "label": "A ReferenceError occurs"
+              "label": "A ReferenceError occurs",
+              "labelDa": "Der opstår en ReferenceError"
             }
           ],
           "promptDa": "I en funktion deklareres var total = 2 i en if-blok, som bliver udført. Hvad kan koden efter blokken i samme funktion læse fra total?",
           "learningObjective": "A var declaration is scoped to the function. Once its assignment executes, the value is also readable after the block.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.q02",
-          "noteId": "web.js.12-scope"
+          "noteId": "web.js.12-scope",
+          "explanationDa": "En var-erklæring har funktionsomfang. Så snart dens tildeling udføres, kan værdien også læses efter blokken."
         },
         {
           "id": "web1.gen.p08.q01",
@@ -4708,25 +5018,30 @@
           "options": [
             {
               "id": "opt-1177336087",
-              "label": "cart = 2;"
+              "label": "cart = 2;",
+              "labelDa": "cart = 2;"
             },
             {
               "id": "opt-3947967850",
-              "label": "cart = { count: 2 };"
+              "label": "cart = { count: 2 };",
+              "labelDa": "cart = { count: 2 };"
             },
             {
               "id": "opt-1340352008",
-              "label": "cart.count = 2;"
+              "label": "cart.count = 2;",
+              "labelDa": "cart.count = 2;"
             },
             {
               "id": "opt-2044701143",
-              "label": "const cart = { count: 2 };"
+              "label": "const cart = { count: 2 };",
+              "labelDa": "const cart = { count: 2 };"
             }
           ],
           "promptDa": "Efter const cart = { count: 1 }: Hvilken linje er gyldig og ændrer count til 2?",
           "learningObjective": "const prevents reassignment of the variable. The ordinary object it refers to still permits changes to its properties.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.q02",
-          "noteId": "web.js.04-variables"
+          "noteId": "web.js.04-variables",
+          "explanationDa": "const forhindrer omtildeling af variablen. Det almindelige objekt, den refererer til, tillader stadig ændringer af dets egenskaber."
         },
         {
           "id": "web1.gen.p09.q01",
@@ -4849,25 +5164,30 @@
           "options": [
             {
               "id": "opt-2606869827",
-              "label": "undefined"
+              "label": "undefined",
+              "labelDa": "undefined"
             },
             {
               "id": "opt-184981848",
-              "label": "false"
+              "label": "false",
+              "labelDa": "false"
             },
             {
               "id": "opt-2035604755",
-              "label": "The value of the last expression"
+              "label": "The value of the last expression",
+              "labelDa": "Værdien af det sidste udtryk"
             },
             {
               "id": "opt-1996966820",
-              "label": "null"
+              "label": "null",
+              "labelDa": "null"
             }
           ],
           "promptDa": "Hvilken værdi giver et JavaScript-funktionskald, når funktionen når slutningen uden en return-sætning?",
           "learningObjective": "JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.q03",
-          "noteId": "web.js.08-functions"
+          "noteId": "web.js.08-functions",
+          "explanationDa": "JavaScript returnerer undefined, når udførelsen når til slutningen af en almindelig funktion uden en eksplicit returværdi."
         },
         {
           "id": "web1.gen.p10.q01",
@@ -4994,19 +5314,23 @@
           "options": [
             {
               "id": "opt-value",
-              "label": "value"
+              "label": "value",
+              "labelDa": "value"
             },
             {
               "id": "opt-outerhtml",
-              "label": "outerHTML"
+              "label": "outerHTML",
+              "labelDa": "outerHTML"
             },
             {
               "id": "opt-textcontent",
-              "label": "textContent"
+              "label": "textContent",
+              "labelDa": "textContent"
             },
             {
               "id": "opt-innerhtml",
-              "label": "innerHTML"
+              "label": "innerHTML",
+              "labelDa": "innerHTML"
             }
           ],
           "promptDa": "Et script indsætter brugerens tekst i et afsnit. Hvilken egenskab på elementet viser indholdet som almindelig tekst uden at fortolke eventuelle HTML-tags?",
@@ -5082,19 +5406,23 @@
           "options": [
             {
               "id": "opt-off",
-              "label": "off()"
+              "label": "off()",
+              "labelDa": "off()"
             },
             {
               "id": "opt-removeeventlistener",
-              "label": "removeEventListener()"
+              "label": "removeEventListener()",
+              "labelDa": "removeEventListener()"
             },
             {
               "id": "opt-detachevent",
-              "label": "detachEvent()"
+              "label": "detachEvent()",
+              "labelDa": "detachEvent()"
             },
             {
               "id": "opt-unbind",
-              "label": "unbind()"
+              "label": "unbind()",
+              "labelDa": "unbind()"
             }
           ],
           "promptDa": "Klikhåndteringen skal stoppe, når brugeren forlader afsnittet. Hvilken metode fjerner en hændelseshåndtering oprettet med addEventListener()?",
@@ -5127,25 +5455,30 @@
           "options": [
             {
               "id": "opt-146765798",
-              "label": "event.target.blur()"
+              "label": "event.target.blur()",
+              "labelDa": "event.target.blur()"
             },
             {
               "id": "opt-2449750061",
-              "label": "event.stopImmediatePropagation()"
+              "label": "event.stopImmediatePropagation()",
+              "labelDa": "event.stopImmediatePropagation()"
             },
             {
               "id": "opt-2090101004",
-              "label": "event.stopPropagation()"
+              "label": "event.stopPropagation()",
+              "labelDa": "event.stopPropagation()"
             },
             {
               "id": "opt-609496767",
-              "label": "event.preventDefault()"
+              "label": "event.preventDefault()",
+              "labelDa": "event.preventDefault()"
             }
           ],
           "promptDa": "Hvad forhindrer browserens almindelige formularindsendelse i en submit-hændelseshåndtering uden at forhindre andre lyttere i at køre?",
           "learningObjective": "Preventing the default action and stopping event propagation are separate operations.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.q03",
-          "noteId": "web.js.23-events"
+          "noteId": "web.js.23-events",
+          "explanationDa": "At forhindre standardhandlingen og at stoppe hændelsespropageringen er to separate operationer."
         },
         {
           "id": "web1.gen.p12.q01",
@@ -5215,19 +5548,23 @@
           "options": [
             {
               "id": "opt-response-ok",
-              "label": "response.ok"
+              "label": "response.ok",
+              "labelDa": "response.ok"
             },
             {
               "id": "opt-promise-status",
-              "label": "promise.status"
+              "label": "promise.status",
+              "labelDa": "promise.status"
             },
             {
               "id": "opt-catch-covers-http",
-              "label": "Nothing: .catch already covers HTTP errors"
+              "label": "Nothing: .catch already covers HTTP errors",
+              "labelDa": "Intet: .catch dækker allerede HTTP-fejl"
             },
             {
               "id": "opt-response-rejected",
-              "label": "response.rejected"
+              "label": "response.rejected",
+              "labelDa": "response.rejected"
             }
           ],
           "promptDa": "fetch-kaldet afsluttes med HTTP 404 Not Found, uden at dets promise afvises. Hvad skal koden kontrollere for at opdage det?",
@@ -5260,19 +5597,23 @@
           "options": [
             {
               "id": "opt-await-both",
-              "label": "const response = await fetch(\"products.json\");\nconst data = await response.json();"
+              "label": "const response = await fetch(\"products.json\");\nconst data = await response.json();",
+              "labelDa": "const response = await fetch(\"products.json\"); const data = await response.json();"
             },
             {
               "id": "opt-await-json-only",
-              "label": "const data = await response.json();"
+              "label": "const data = await response.json();",
+              "labelDa": "const data = await response.json();"
             },
             {
               "id": "opt-no-await",
-              "label": "const data = response.json();"
+              "label": "const data = response.json();",
+              "labelDa": "const data = response.json();"
             },
             {
               "id": "opt-await-fetch-only",
-              "label": "const data = await fetch(\"products.json\");"
+              "label": "const data = await fetch(\"products.json\");",
+              "labelDa": "const data = await fetch(\"products.json\");"
             }
           ],
           "promptDa": "Hvilken omskrivning af .then(response => response.json()) opfører sig på samme måde i en async-funktion?",
@@ -5305,25 +5646,30 @@
           "options": [
             {
               "id": "opt-2947264319",
-              "label": "{'active':true}"
+              "label": "{'active':true}",
+              "labelDa": "{'active':true}"
             },
             {
               "id": "opt-3017693197",
-              "label": "{\"active\":True}"
+              "label": "{\"active\":True}",
+              "labelDa": "{\"active\":True}"
             },
             {
               "id": "opt-237168237",
-              "label": "{\"active\":true}"
+              "label": "{\"active\":true}",
+              "labelDa": "{\"active\":true}"
             },
             {
               "id": "opt-444489097",
-              "label": "{active:true}"
+              "label": "{active:true}",
+              "labelDa": "{active:true}"
             }
           ],
           "promptDa": "Hvilken streng er gyldig JSON for et objekt med en boolesk egenskab ved navn active?",
           "learningObjective": "JSON object keys use double quotes, and the boolean literals are lowercase true and false.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q04",
-          "noteId": "web.js.20-json"
+          "noteId": "web.js.20-json",
+          "explanationDa": "Nøgler i et JSON-objekt skrives med dobbelte anførselstegn, og de booleske literaler er true og false med små bogstaver."
         },
         {
           "id": "web1.gen.p12.q05",
@@ -5350,25 +5696,30 @@
           "options": [
             {
               "id": "opt-927188338",
-              "label": "await JSON.parse(response)"
+              "label": "await JSON.parse(response)",
+              "labelDa": "await JSON.parse(response)"
             },
             {
               "id": "opt-3266972219",
-              "label": "await response.headers.json()"
+              "label": "await response.headers.json()",
+              "labelDa": "await response.headers.json()"
             },
             {
               "id": "opt-2647964299",
-              "label": "await response.json()"
+              "label": "await response.json()",
+              "labelDa": "await response.json()"
             },
             {
               "id": "opt-1889829884",
-              "label": "await JSON.stringify(response)"
+              "label": "await JSON.stringify(response)",
+              "labelDa": "await JSON.stringify(response)"
             }
           ],
           "promptDa": "Hvilket udtryk læser og fortolker JSON-indholdet fra response, når response er et Fetch Response-objekt?",
           "learningObjective": "Response.json() consumes the body asynchronously and parses its JSON text into a JavaScript value.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q05",
-          "noteId": "web.js.28-fetch-api"
+          "noteId": "web.js.28-fetch-api",
+          "explanationDa": "Response.json() forbruger svarets body asynkront og parser JSON-teksten til en JavaScript-værdi."
         }
       ]
     }

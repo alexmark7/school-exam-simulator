@@ -90,9 +90,20 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
   const forInheritance = questionsFor('s14', '30 Inheritance', '31 Abstract Classes & Interfaces');
   const forRelationships = questionsFor('s12', '29 Relationships', '25 ArrayLists');
   const forLoops = questionsFor('s05', '19 For Loop', '25 ArrayLists');
-  const fromMock = (question: Question, promptDa: string): Question => ({
+  /** Adds the Danish: prompt, explanation and, in order, the option or category labels. Code tiles read the same. */
+  const fromMock = (question: Question, promptDa: string, explanationDa: string, labelsDa: string[] = []): Question => ({
     ...question,
     promptDa,
+    explanationDa,
+    ...(question.type === 'single-select'
+      ? { options: question.options.map((option, index) => ({ ...option, labelDa: labelsDa[index] })) }
+      : {}),
+    ...(question.type === 'categorisation'
+      ? {
+          categories: question.categories.map((category, index) => ({ ...category, labelDa: labelsDa[index] })),
+          tiles: question.tiles.map((tile) => ({ ...tile, labelDa: tile.label })),
+        }
+      : {}),
     provenance: {
       ...question.provenance,
       note: 'Original practice adapted from the UML and live-coding part of the PRO1 mock oral exam.',
@@ -150,6 +161,13 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
     count: 'returns the number of matches',
     find: 'returns the first match in order, or null if nothing matches',
   }[operation];
+  const loopExplanationDa = `Gå igennem hvert objekt i listens rækkefølge, og brug dets boolean-metode som betingelse. ${
+    operation === 'find'
+      ? 'Returnér med det samme ved det første match, og returnér først null efter løkken, hvis intet matchede.'
+      : operation === 'count'
+        ? 'Tæl kun op ved match; resultatet er 0, hvis intet matcher.'
+        : 'Tilføj match til den nye resultatliste, ikke til den oprindelige. Uden match er den nye liste tom.'
+  }`;
   const taskDa = {
     filter: 'returnerer en ny liste med alle match i listens rækkefølge',
     count: 'returnerer antallet af match',
@@ -200,6 +218,8 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
             `The open diamond marks aggregation, and the 0..* labels allow multiple links in both directions. The filled diamond marks composition. The open arrow marks a navigable association. The hollow triangle points to the superclass.`,
           ),
           'Brug UML-diagrammet. Match hvert klassepar med den viste relation. Forklar højt, hvad 0..* betyder.',
+          'Den åbne diamant markerer aggregering, og 0..* i begge ender tillader flere forbindelser begge veje. Den udfyldte diamant markerer komposition. Den åbne pil markerer en navigerbar association. Den hule trekant peger på superklassen.',
+          ['Association', 'Aggregering', 'Komposition', 'Nedarvning'],
         )
       : operation === 'find'
         ? fromMock(
@@ -216,6 +236,13 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
               `The open arrow points to the class that can be navigated to. The 1 at the ${checker} end means one per ${base}. A + operation is public; a − field is private.`,
             ),
             `Brug UML-diagrammet. Hvad betyder forbindelsen fra ${base} til ${checker}, og hvad betyder + ved isActive()? Forklar dit valg højt.`,
+            `Den åbne pil peger på den klasse, man kan navigere til. 1 i ${checker}-enden betyder én pr. ${base}. En operation med + er public; et felt med − er private.`,
+            [
+              `Hvert ${base}-objekt refererer til ét ${checker}-objekt, og isActive() er public.`,
+              `Hvert ${base}-objekt refererer til nul eller flere ${checker}-objekter, og isActive() er private.`,
+              `${checker} arver fra ${base}, og isActive() er public.`,
+              `${base} arver fra ${checker}, og isActive() er private.`,
+            ],
           )
         : fromMock(
             forUml.choice(
@@ -231,6 +258,13 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
               `A hollow triangle points to the superclass, so ${subtype} extends ${base}. An italic class name indicates an abstract class. The filled diamond marks composition at ${owner}; the hollow diamond marks aggregation at ${group}. A + operation is public and a − field is private.`,
             ),
             `Brug UML-diagrammet. Hvilket udsagn forklarer ${subtype}, ${base} og den udfyldte diamant korrekt? Forklar dit valg højt, før du svarer.`,
+            `En hul trekant peger på superklassen, så ${subtype} arver fra ${base}. Et klassenavn i kursiv betyder en abstrakt klasse. Den udfyldte diamant markerer komposition ved ${owner}; den hule diamant markerer aggregering ved ${group}. En operation med + er public, og et felt med − er private.`,
+            [
+              `${base} arver fra ${subtype}; den udfyldte diamant markerer en almindelig association.`,
+              `${subtype} arver fra ${base}; den udfyldte diamant markerer komposition med ${owner} som helheden.`,
+              `${subtype} implementerer interfacet ${base}; den udfyldte diamant markerer aggregering.`,
+              `${subtype} ejer ${base}; den udfyldte diamant markerer nedarvning.`,
+            ],
           );
 
   const questions = [
@@ -276,6 +310,7 @@ final class ${subtype} {{inheritance}} ${base} {
         `LocalDate stores a date without the time. extends declares inheritance and super(code) initializes the base state. Reject bad arguments before assignment; this.${count} refers to the instance field rather than the parameter that shadows it. The getter returns the int without exposing the field for direct writes.`,
       ),
       `Udfyld feltet, konstruktøren og getteren. ${date} gemmer en dato uden klokkeslæt. Antag, at ${base}(String code) findes. Afvis værdier under ${minimum}, før det private felt får en værdi.`,
+      `LocalDate gemmer en dato uden klokkeslæt. extends erklærer nedarvning, og super(code) initialiserer basisklassens tilstand. Afvis ugyldige argumenter før tildelingen; this.${count} henviser til instansfeltet og ikke til parameteren, der skygger for det. Getteren returnerer int-værdien uden at give direkte skriveadgang til feltet.`,
     ),
     fromMock(
       forRelationships.complete(
@@ -304,6 +339,7 @@ private final {{elementType}} items = {{create}};
         `One required association is a single reference. ${predicate}() delegates to ${checker}. The aggregation is 0..* on both ends; a group can store a growing List<${base}> containing instances of either subtype. ArrayList is the concrete implementation.`,
       ),
       `Brug multipliciteterne i UML-diagrammet til at udfylde deklarationerne. Hvert ${base}-objekt får præcis én ${checker} i konstruktøren. Hvert ${group}-objekt kan indeholde begge subtyper. Brug de eksisterende importer af List og ArrayList.`,
+      `En påkrævet association er én enkelt reference. ${predicate}() uddelegerer til ${checker}. Aggregeringen er 0..* i begge ender; en gruppe kan gemme en voksende List<${base}> med instanser af begge subtyper. ArrayList er den konkrete implementering.`,
     ),
     fromMock(
       forLoops.complete(
@@ -322,6 +358,7 @@ ${initialise}    for (${base} item : {{source}}) {
         loopExplanation,
       ),
       `Udfyld ${method}() i ${group}. Metoden ${taskDa}. Et objekt matcher, når ${predicate}() returnerer true. Brug den viste for-each-løkke uden at ændre items.`,
+      loopExplanationDa,
     ),
   ];
 
@@ -345,6 +382,7 @@ ${initialise}    for (${base} item : {{source}}) {
       ],
     ),
     `Skriv for-each-løkken i ${method}(). Brug item som løkkevariabel. Et objekt matcher, når ${predicate}() returnerer true. Metoden ${taskDa}; ændr ikke items. Skriv kun løkken, ikke den afsluttende return-sætning.`,
+    loopExplanationDa,
   );
   const questionIds = [...questions.slice(0, -1), typedLoop].map((question) => question.id);
   return {
