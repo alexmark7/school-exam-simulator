@@ -79,7 +79,9 @@ describe('PRO1 practice variation', () => {
     expect(cases.length).toBeGreaterThanOrEqual(3);
     for (const generator of cases) {
       const questions = generator.build('seed', `${generator.id}~seed`).questions;
-      expect(questions[3]).toMatchObject({ type: 'code-completion', inputMode: 'typed' });
+      expect(questions[3]).toMatchObject({
+        type: 'code-completion', inputMode: 'typed', codeCheck: { language: 'java' },
+      });
     }
     expect(course.questionBanks.flatMap(({ questions }) => questions).some(
       ({ id }) => id === 'pro1.s05.greenhouse-loop',

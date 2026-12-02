@@ -1,4 +1,7 @@
 import type { ExamPage, Question, UmlMaterial } from '../../domain/types';
+import { caseSpecs as loansBookingsWards } from './case-specs-loans-bookings-wards';
+import { caseSpecs as parkingFestivalRecycling } from './case-specs-parking-festival-recycling';
+import { caseSpecs as schoolDeliveryGym } from './case-specs-school-delivery-gym';
 import { questionsFor } from './questions';
 
 export type Case = {
@@ -67,6 +70,9 @@ export const caseSpecs: Case[] = [
     method: 'findFirstAvailable',
     operation: 'find',
   },
+  ...loansBookingsWards,
+  ...schoolDeliveryGym,
+  ...parkingFestivalRecycling,
 ];
 
 export function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
@@ -362,8 +368,41 @@ ${initialise}    for (${base} item : {{source}}) {
     ),
   ];
 
+  const checkMatches = {
+    filter: `if (!result.equals(List.of(first, second))) throw new AssertionError("wrong matches or order");`,
+    count: `if (result != 2) throw new AssertionError("wrong count");`,
+    find: `if (result != first) throw new AssertionError("not the first match");`,
+  }[operation];
+  const checkNoMatches = {
+    filter: `if (!result.isEmpty()) throw new AssertionError("should be empty");`,
+    count: `if (result != 0) throw new AssertionError("should be zero");`,
+    find: `if (result != null) throw new AssertionError("should be null");`,
+  }[operation];
+  const typedLoopHarness = `import java.util.*;
+public class Main {
+  record ${base}(int id, boolean matches) {
+    boolean ${predicate}() { return matches; }
+  }
+  static ${returnType} ${method}(List<${base}> items) {
+${initialise}    {{answer}}
+    return ${result};
+  }
+  public static void main(String[] args) {
+    var miss = new ${base}(0, false);
+    var first = new ${base}(1, true);
+    var second = new ${base}(2, true);
+    {
+      var result = ${method}(List.of(miss, first, miss, second));
+      ${checkMatches}
+    }
+    {
+      var result = ${method}(List.of(miss));
+      ${checkNoMatches}
+    }
+  }
+}`;
   const typedLoop = fromMock(
-    forLoops.typed(
+    { ...forLoops.typed(
       `${id}-write-loop`,
       `Write the for-each loop in ${method}(). Use item as the loop variable. An item matches when ${predicate}() returns true. The method ${taskEn}; do not modify items. Write only the loop, not the last return statement.`,
       `public ${returnType} ${method}() {\n${initialise}{{loop}}\n    return ${result};\n}`,
@@ -380,7 +419,7 @@ ${initialise}    for (${base} item : {{source}}) {
           `${loopHeader} { ${loopCondition} result += 1; }`,
         ] : []),
       ],
-    ),
+    ), codeCheck: { language: 'java', harness: typedLoopHarness } },
     `Skriv for-each-løkken i ${method}(). Brug item som løkkevariabel. Et objekt matcher, når ${predicate}() returnerer true. Metoden ${taskDa}; ændr ikke items. Skriv kun løkken, ikke den afsluttende return-sætning.`,
     loopExplanationDa,
   );
