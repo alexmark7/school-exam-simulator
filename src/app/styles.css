@@ -1312,14 +1312,14 @@ h2 {
   max-width: 32rem;
 }
 
-.practice-source {
+.practice-size {
   display: grid;
   gap: 0.35rem;
   color: #18232c;
   font-weight: 600;
 }
 
-.practice-source select {
+.practice-size select {
   padding: 0.5rem 0.6rem;
   border: 1px solid #b9c8bb;
   border-radius: 0.6rem;
@@ -1358,6 +1358,33 @@ h2 {
 
 .topic-option input {
   accent-color: #52745b;
+}
+
+.topic-entry {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.topic-notes {
+  margin-left: 1.6rem;
+}
+
+.topic-notes summary {
+  width: fit-content;
+  padding: 0.15rem 0;
+  color: #38603f;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.topic-note-options {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.topic-option.is-note {
+  font-size: 0.95rem;
 }
 
 .progress-lines {

@@ -6,6 +6,7 @@ import type {
   ExamPage,
   GeneratedRef,
   GeneratorMap,
+  Material,
   NoteInfo,
   Question,
   QuestionGenerator,
@@ -14,6 +15,7 @@ import type {
   TypeKey,
 } from '../../domain/types';
 import { rngFromSeed, type Rng } from '../random';
+import { questionsById } from './exam-selection';
 import { buildGenerated, typeKeyOf } from './generators';
 
 /**
@@ -74,7 +76,7 @@ export function drawExam(input: DrawInput): Exam {
   const drawnPages: ExamPage[] = pages.map((page) => {
     const rng = rngFromSeed(`${seed}:${page.id}`);
     const scenarioIds: string[] = [];
-    let materials: ExamPage['materials'];
+    const materials: Material[] = [...(page.materials ?? [])];
 
     if (page.scenario?.generatorIds.length) {
       const ref = { generatorId: rng.pick(page.scenario.generatorIds), seed: `${seed}:${page.id}` };
@@ -82,7 +84,7 @@ export function drawExam(input: DrawInput): Exam {
       generated.push(ref);
       usedGenerators.add(ref.generatorId);
       scenarioIds.push(...instance.questions.map((question) => question.id));
-      materials = instance.materials;
+      materials.push(...(instance.materials ?? []));
     }
 
     const candidates: Candidate[] = [];
@@ -168,7 +170,7 @@ export function drawExam(input: DrawInput): Exam {
       id: page.id,
       title: page.title,
       questionIds: [...scenarioIds, ...picks.flat()],
-      ...(materials?.length ? { materials } : {}),
+      ...(materials.length ? { materials } : {}),
     };
   });
 
@@ -240,9 +242,28 @@ export function drawPagesFor(course: CourseRegistration, exam: Exam): DrawPage[]
   const draw = exam.draw;
   if (!draw) throw new Error(`Exam ${exam.id} is not drawn.`);
   if (draw.kind === 'drill') {
-    return drillPages(draw.topicIds, draw.noteIds, draw.size, course.notes ?? [], course.topics);
+    const materials = drillMaterials(course, draw.topicIds);
+    return drillPages(draw.topicIds, draw.noteIds, draw.size, course.notes ?? [], course.topics).map((page) =>
+      materials.length > 0 ? { ...page, materials } : page,
+    );
   }
   const blueprint = course.drawBlueprints?.find((entry) => entry.id === draw.blueprintId);
   if (!blueprint) throw new Error(`Exam ${exam.id} draws from unknown blueprint ${draw.blueprintId}.`);
   return blueprint.pages;
+}
+
+/** The text materials (refreshers) of the course's practice pages that cover any of `topicIds`. */
+export function drillMaterials(course: CourseRegistration, topicIds: readonly string[]): Material[] {
+  const byId = questionsById(course.questionBanks);
+  const found = new Map<string, Material>();
+  course.exams
+    .filter((exam) => exam.practiceOnly)
+    .forEach((exam) =>
+      exam.pages.forEach((page) => {
+        const covers = page.questionIds.some((id) => byId.get(id)?.topics.some((topic) => topicIds.includes(topic)));
+        if (!covers) return;
+        page.materials?.filter((material) => material.type === 'text').forEach((material) => found.set(material.id, material));
+      }),
+    );
+  return [...found.values()];
 }

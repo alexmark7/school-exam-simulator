@@ -4,6 +4,7 @@ import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import { parseLegacyPracticeTopics } from '../../core/exams/topic-practice';
 import { gradeQuestion } from '../../core/grading/grader';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
 import type {
@@ -129,7 +130,15 @@ export function ResultsScreen({
   const byId = new Map((questions ?? []).map((question: Question) => [question.id, question]));
   const pagesByFirstQuestion = new Map(submittedSnapshot?.pages.map((page) => [page.questionIds[0], page]));
   const examTitle = submittedSnapshot?.title ?? 'Submitted exam';
-  const canRotate = submittedSnapshot?.practiceSelection !== undefined;
+  // Drawn exams and old topic practices can be redrawn; fixed exams only repeat.
+  const canDrawFresh =
+    submittedSnapshot !== undefined &&
+    (submittedSnapshot.draw !== undefined || parseLegacyPracticeTopics(submittedSnapshot.id) !== undefined);
+  const retry = (fresh: boolean): void => {
+    const result = store.retrySubmitted(courseId, attemptId, fresh);
+    if (result.status === 'started') return;
+    setConflict(result.message);
+  };
 
   return (
     <div className="results-screen">
@@ -249,18 +258,35 @@ export function ResultsScreen({
       </section>
 
       <div className="results-actions">
-        <button
-          type="button"
-          className="app-button"
-          aria-label={`${canRotate ? 'Try another set' : 'Retry exam'}: ${examTitle}`}
-          onClick={() => {
-            const retry = store.retrySubmitted(courseId, attemptId, canRotate);
-            if (retry.status === 'started') return;
-            setConflict(retry.message);
-          }}
-        >
-          {canRotate ? 'Try another set' : 'Retry this exam'}
-        </button>
+        {canDrawFresh ? (
+          <>
+            <button
+              type="button"
+              className="app-button"
+              aria-label={`New questions: ${examTitle}`}
+              onClick={() => retry(true)}
+            >
+              New questions
+            </button>
+            <button
+              type="button"
+              className="app-button is-quiet"
+              aria-label={`Repeat these questions: ${examTitle}`}
+              onClick={() => retry(false)}
+            >
+              Repeat these questions
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="app-button"
+            aria-label={`Retry exam: ${examTitle}`}
+            onClick={() => retry(false)}
+          >
+            Retry this exam
+          </button>
+        )}
         <AppLink
           to={{ name: 'history', courseId }}
           store={store}

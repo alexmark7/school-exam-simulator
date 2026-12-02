@@ -457,6 +457,8 @@ export interface DrawPage {
   maxTypes?: Partial<Record<TypeKey, number>>;
   /** Fill the page from one case generator, picked at random. */
   scenario?: { generatorIds: string[] };
+  /** Shown on the drawn page before any scenario materials, e.g. a refresher. */
+  materials?: Material[];
 }
 
 export interface DrawBlueprint {

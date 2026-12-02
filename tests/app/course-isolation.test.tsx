@@ -106,7 +106,7 @@ describe('course isolation: topics and practice', () => {
     expect(within(javaTopics).queryByRole('checkbox', { name: /HTML Fundamentals/ })).not.toBeInTheDocument();
   });
 
-  it('builds topic practice from the selected course exam and topics only', async () => {
+  it('draws topic practice from the selected course topics only', async () => {
     const { store } = createAppHarness({ hash: '#/course/synthetic-java' });
     const user = userEvent.setup();
     renderApp(store);
@@ -114,7 +114,7 @@ describe('course isolation: topics and practice', () => {
     await user.click(screen.getByRole('checkbox', { name: 'Select topic: Variables and types' }));
     await user.click(screen.getByRole('button', { name: 'Start topic practice' }));
 
-    const title = screen.getByRole('heading', { name: 'Java quick check (topic practice)' });
+    const title = screen.getByRole('heading', { name: 'Variables and types · practice' });
     expect(title).toBeInTheDocument();
     // Only the one selected-topic question is on the practice exam.
     expect(screen.getAllByText(/^Question 1$/)).toHaveLength(1);

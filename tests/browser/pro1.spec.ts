@@ -38,9 +38,7 @@ test('opens a separate untimed topic drill with its refresher', async ({ page })
   await page.getByRole('checkbox', { name: 'Select topic: Streams (optional)' }).check();
   await page.getByRole('button', { name: 'Start topic practice' }).click();
 
-  await expect(
-    page.getByRole('heading', { name: 'PRO1 Java practice (topic practice)' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Streams (optional) · practice' })).toBeVisible();
   await expect(
     page.getByText(/In a stream pipeline, filter keeps matching elements/),
   ).toBeVisible();

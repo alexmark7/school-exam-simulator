@@ -186,6 +186,18 @@ describe('drawExam', () => {
     expect(exam.pages[0].materials?.[0]).toMatchObject({ type: 'text' });
   });
 
+  it('keeps the page materials ahead of scenario materials', () => {
+    const refresher = { id: 'refresher', type: 'text' as const, content: 'Remember this.' };
+    const exam = drawExam(
+      input([
+        { id: 'p1', title: 'One', count: 2, noteIds: ['n2'], materials: [refresher] },
+        { id: 'case', title: 'Case', count: 2, materials: [refresher], scenario: { generatorIds: ['demo.case.a@1'] } },
+      ]),
+    );
+    expect(exam.pages[0].materials).toEqual([refresher]);
+    expect(exam.pages[1].materials?.map((material) => material.id)).toEqual(['refresher', 'demo.case.a@1~seed-1:case.uml']);
+  });
+
   it('draws single-question generators as candidates with their own seed', () => {
     const ids = new Set<string>();
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
