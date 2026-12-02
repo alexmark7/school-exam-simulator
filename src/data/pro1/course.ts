@@ -13,6 +13,7 @@ import { optionalPractice } from './optional-practice';
 import { pro1PromptsDa } from './prompts-da';
 import { pro1MockCases } from './mock-cases';
 import { pro1PracticeVariants } from './practice-variants';
+import { poolQuestionsFor } from '../pools';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
@@ -20,6 +21,8 @@ const practiceTitle = 'PRO1 Java practice';
 const coreTopics = [...controlAndData, ...objectsAndRelationships];
 const topics = [...foundations, ...coreTopics, ...optionalPractice];
 const replacedByCaseQuestions = new Set(['pro1.s07.call', 'pro1.s11.constructor-chaining']);
+/** Topics whose notes all have a complete pool: their older practice questions are no longer drawn. */
+const supersededByPools = new Set(['pro1.s09']);
 
 function page(id: string, title: string, questions: Question[]): ExamPage {
   return { id: `${courseId}.${id}`, title, questionIds: questions.map((question) => question.id) };
@@ -97,13 +100,18 @@ function assessment(
     version: kind === 'mock' ? 3 : 2,
     // Keep retired question IDs available for earlier saved exam snapshots.
     questions: [
-      ...topics.flatMap((topic) => topic[kind]).map((question) => ({
-        ...question,
-        promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
-      })),
-      ...(kind === 'mock'
-        ? pro1MockCases.flatMap(({ questions }) => questions)
-        : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
+      ...[
+        ...topics.flatMap((topic) => topic[kind]).map((question) => ({
+          ...question,
+          promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
+        })),
+        ...(kind === 'mock'
+          ? pro1MockCases.flatMap(({ questions }) => questions)
+          : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
+      ].map((question) => (kind === 'practice' && question.topics.some((topic) => supersededByPools.has(topic))
+        ? { ...question, retired: true }
+        : question)),
+      ...(kind === 'practice' ? poolQuestionsFor(courseId) : []),
     ],
   };
   return { blueprint, exam, bank };

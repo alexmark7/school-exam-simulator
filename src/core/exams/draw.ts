@@ -141,9 +141,16 @@ export function drawExam(input: DrawInput): Exam {
         progressed = false;
         for (const group of groups) {
           if (room() <= 0) break;
-          const next = shuffled.find(
-            (candidate) => candidate.group === group && candidate.recent === recent && canTake(candidate),
-          );
+          // Within a note, prefer the interaction type used least on this page so far.
+          const next = shuffled
+            .filter((candidate) => candidate.group === group && candidate.recent === recent && canTake(candidate))
+            .reduce<Candidate | undefined>(
+              (best, candidate) =>
+                best === undefined || (typeCounts.get(candidate.typeKey) ?? 0) < (typeCounts.get(best.typeKey) ?? 0)
+                  ? candidate
+                  : best,
+              undefined,
+            );
           if (next) {
             take(next);
             progressed = true;

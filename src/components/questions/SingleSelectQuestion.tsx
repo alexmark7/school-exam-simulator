@@ -1,6 +1,7 @@
 import type { SingleSelectQuestion as SingleSelectModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
+import { danish } from './danish';
 import { formatOptionLetter } from './drag-state';
 
 /**
@@ -38,8 +39,8 @@ export function SingleSelectQuestion({
               id={inputId}
               name={`${prefix}-choice`}
               value={option.id}
-              aria-labelledby={option.labelDa ? labelledBy : undefined}
-              aria-describedby={option.labelDa ? `${inputId}-da` : undefined}
+              aria-labelledby={danish(option.label, option.labelDa) ? labelledBy : undefined}
+              aria-describedby={danish(option.label, option.labelDa) ? `${inputId}-da` : undefined}
               checked={selected === option.id}
               onChange={() => onChange(option.id)}
             />

@@ -1,5 +1,6 @@
 import type { DragEvent, ReactNode } from 'react';
 import type { MatchingTile } from '../../domain/types';
+import { danish } from './danish';
 import { browserTileStyle, SAFE_TILE_COLORS } from './drag-state';
 
 /**
@@ -26,14 +27,15 @@ export interface BilingualProps {
 /** English text with its Danish translation beneath it, when one exists. */
 export function Bilingual({ en, da, as = 'span', enId, daId, className }: BilingualProps) {
   const Tag = as;
+  const shown = danish(en, da);
   return (
     <Tag className={className === undefined ? 'bi' : `bi ${className}`}>
       <span className="bi-en" id={enId}>
         {en}
       </span>
-      {da ? (
+      {shown ? (
         <span className="bi-da" lang="da" id={daId}>
-          {da}
+          {shown}
         </span>
       ) : null}
     </Tag>

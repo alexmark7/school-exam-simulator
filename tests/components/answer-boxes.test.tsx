@@ -42,6 +42,22 @@ describe('Bilingual', () => {
     expect(container.querySelectorAll('.bi-da')).toHaveLength(1);
     expect(container.querySelectorAll('.bi-en')).toHaveLength(2);
   });
+
+  it('hides a Danish text that reads the same as the English', () => {
+    const { container } = render(<Bilingual en="20!end" da="20!end" />);
+    expect(container.querySelectorAll('.bi-da')).toHaveLength(0);
+  });
+
+  it('gives an option whose Danish equals its English no dangling description', () => {
+    const same: SingleSelectQuestion = {
+      ...single,
+      options: single.options.map((option) => ({ ...option, labelDa: option.label })),
+    };
+    renderQuestion(same);
+    const radio = screen.getByRole('radio', { name: same.options[1].label });
+    expect(radio).not.toHaveAttribute('aria-describedby');
+    expect(radio).not.toHaveAttribute('aria-labelledby');
+  });
 });
 
 describe('answer boxes', () => {

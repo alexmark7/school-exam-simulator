@@ -157,6 +157,22 @@ describe('drawExam', () => {
     expect(perNote).toEqual([2, 2, 2]);
   });
 
+  it('mixes interaction types even when one type dominates the pool, without leaving the page short', () => {
+    const lopsided: Question[] = [
+      ...Array.from({ length: 12 }, (_, index) => ({ ...makeQuestion('n1', 0), id: `demo.n1.single${index}` })),
+      ...[1, 2, 3].flatMap((kind) => [0, 1].map((copy) => ({ ...makeQuestion('n1', kind), id: `demo.n1.k${kind}.${copy}` }))),
+    ];
+    const kindsOf = (exam: Exam) =>
+      exam.pages[0].questionIds.map((id) => typeKeyOf(lopsided.find((question) => question.id === id)!));
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+      const page = (count: number) => [{ id: 'p1', title: 'One', count, noteIds: ['n1'] }];
+      const small = kindsOf(drawExam(input(page(6), { seed, questions: lopsided, generators: new Map() })));
+      expect(new Set(small).size, seed).toBe(4);
+      expect(small.filter((kind) => kind === 'single-select').length, seed).toBeLessThanOrEqual(3);
+      expect(kindsOf(drawExam(input(page(18), { seed, questions: lopsided, generators: new Map() })))).toHaveLength(18);
+    }
+  });
+
   it('returns everything available when the pool is smaller than the page', () => {
     const exam = drawExam(
       input([{ id: 'p1', title: 'One', count: 20, noteIds: ['n2'] }], { generators: new Map() }),

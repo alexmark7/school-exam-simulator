@@ -1,6 +1,7 @@
 import type { MultiSelectQuestion as MultiSelectModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
+import { danish } from './danish';
 import { formatOptionLetter } from './drag-state';
 
 /**
@@ -47,8 +48,8 @@ export function MultiSelectQuestion({
               id={inputId}
               name={`${prefix}-choice`}
               value={option.id}
-              aria-labelledby={option.labelDa ? labelledBy : undefined}
-              aria-describedby={option.labelDa ? `${inputId}-da` : undefined}
+              aria-labelledby={danish(option.label, option.labelDa) ? labelledBy : undefined}
+              aria-describedby={danish(option.label, option.labelDa) ? `${inputId}-da` : undefined}
               checked={selected.includes(option.id)}
               onChange={() => toggle(option.id)}
             />

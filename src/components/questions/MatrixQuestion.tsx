@@ -1,6 +1,7 @@
 import type { MatrixQuestion as MatrixModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
+import { danish } from './danish';
 import { humanizeLabel, readAnswerRecord, writeAnswerRecord } from './drag-state';
 
 /**
@@ -37,8 +38,8 @@ export function MatrixQuestion({
           >
             <fieldset
               className="matrix-fieldset"
-              aria-labelledby={row.labelDa ? `${prefix}-row-${row.id}-en` : undefined}
-              aria-describedby={row.labelDa ? `${prefix}-row-${row.id}-da` : undefined}
+              aria-labelledby={danish(row.label, row.labelDa) ? `${prefix}-row-${row.id}-en` : undefined}
+              aria-describedby={danish(row.label, row.labelDa) ? `${prefix}-row-${row.id}-da` : undefined}
             >
               <legend className="matrix-row-label">
                 <Bilingual en={row.label} da={row.labelDa} enId={`${prefix}-row-${row.id}-en`} daId={`${prefix}-row-${row.id}-da`} />
@@ -46,7 +47,7 @@ export function MatrixQuestion({
               <div className="matrix-row-options">
                 {question.columns.map((column, columnIndex) => {
                   const inputId = `${prefix}-row-${row.id}-${column}`;
-                  const columnDa = question.columnsDa?.[columnIndex];
+                  const columnDa = danish(humanizeLabel(column), question.columnsDa?.[columnIndex]);
                   return (
                     <label
                       key={column}

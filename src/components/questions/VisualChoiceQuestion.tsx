@@ -1,5 +1,6 @@
 import type { LayoutCell, VisualChoiceQuestion as VisualChoiceModel } from '../../domain/types';
 import { Bilingual } from './answer-controls';
+import { danish } from './danish';
 import type { QuestionRendererProps } from './renderer-registry';
 
 /**
@@ -101,7 +102,7 @@ export function VisualChoiceQuestion({
               checked={selected === choice.id}
               onChange={() => onChange(choice.id)}
               aria-labelledby={titleId}
-              aria-describedby={choice.labelDa ? `${titleId}-da` : undefined}
+              aria-describedby={danish(choice.label, choice.labelDa) ? `${titleId}-da` : undefined}
             />
             <span className="choice-card-label">
               <Bilingual className="choice-title" en={choice.label} da={choice.labelDa} enId={titleId} daId={`${titleId}-da`} />
