@@ -1,4 +1,5 @@
 import type { Exam, Question, QuestionBank } from '../../domain/types';
+import { applyOrder, buildGenerated, type GeneratorMap } from './generators';
 
 /**
  * Resolving the questions an exam references.
@@ -63,9 +64,25 @@ export function questionsById(source: QuestionSourceLike): Map<string, Question>
   return map;
 }
 
-/** The exam's questions in page order. Throws listing every unresolvable ID. */
-export function resolveExamQuestions(exam: Exam, source: QuestionSourceLike): Question[] {
+/**
+ * The exam's questions in page order, with any stored option order applied.
+ * Generated instances are rebuilt from `exam.generated`. Throws listing every
+ * unresolvable ID.
+ */
+export function resolveExamQuestions(
+  exam: Exam,
+  source: QuestionSourceLike,
+  generators?: GeneratorMap,
+): Question[] {
   const byId = questionsById(source);
+  if (exam.generated?.length) {
+    if (!generators) {
+      throw new Error(`Exam ${exam.id} has generated questions; pass the course's generators.`);
+    }
+    exam.generated.forEach((ref) => {
+      buildGenerated(ref, generators).questions.forEach((question) => byId.set(question.id, question));
+    });
+  }
   const ids = examQuestionIds(exam);
   const missing = ids.filter((id) => !byId.has(id));
   if (missing.length > 0) {
@@ -73,5 +90,5 @@ export function resolveExamQuestions(exam: Exam, source: QuestionSourceLike): Qu
       `Exam ${exam.id} references unknown questions: ${missing.join(', ')}. Provide the course's question banks.`,
     );
   }
-  return ids.map((id) => byId.get(id) as Question);
+  return ids.map((id) => applyOrder(byId.get(id) as Question, exam.order?.[id]));
 }

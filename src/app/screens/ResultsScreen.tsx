@@ -94,7 +94,7 @@ export function ResultsScreen({
   const questions = (() => {
     if (!submittedSnapshot) return null;
     try {
-      return resolveExamQuestions(submittedSnapshot, course.questionBanks);
+      return resolveExamQuestions(submittedSnapshot, course.questionBanks, course.generators);
     } catch {
       return null;
     }

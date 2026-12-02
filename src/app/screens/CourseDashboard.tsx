@@ -177,7 +177,7 @@ export function CourseDashboard({
               const provenanceLabel = (() => {
                 try {
                   return provenanceSummary(
-                    resolveExamQuestions(exam, course.questionBanks).map(
+                    resolveExamQuestions(exam, course.questionBanks, course.generators).map(
                       (question) => question.provenance.source,
                     ),
                   );

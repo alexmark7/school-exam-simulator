@@ -412,11 +412,37 @@ export interface ImportBundle {
   attempts?: Attempt[];
 }
 
+/** Question types plus `typed`, which is code completion answered by typing. */
+export type TypeKey = Question['type'] | 'typed';
+
+export interface GeneratedInstance {
+  questions: Question[];
+  materials?: Material[];
+}
+
+/**
+ * A versioned source of seeded questions. The ID carries the version
+ * (`…@1`); once a version has shipped its output is frozen by the
+ * fingerprint test, and a fix ships as a new version.
+ */
+export interface QuestionGenerator {
+  id: string;
+  topics: string[];
+  noteId?: string;
+  /** `case` generators fill a whole scenario page; the rest yield one question. */
+  typeKey: TypeKey | 'case';
+  build(seed: string, instanceId: string): GeneratedInstance;
+}
+
+export type GeneratorMap = ReadonlyMap<string, QuestionGenerator>;
+
 export interface CourseRegistration extends Course {
   blueprints: ExamBlueprint[];
   questionBanks: QuestionBank[];
   exams: Exam[];
   attempts?: Attempt[];
+  /** Code-only extension; never part of an import bundle. */
+  generators?: GeneratorMap;
 }
 
 export interface RendererContext {

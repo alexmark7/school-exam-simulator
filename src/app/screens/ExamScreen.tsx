@@ -90,11 +90,11 @@ export function ExamScreen({
   const questions = useMemo(() => {
     if (!snapshot) return null;
     try {
-      return resolveExamQuestions(snapshot, course.questionBanks);
+      return resolveExamQuestions(snapshot, course.questionBanks, course.generators);
     } catch {
       return null;
     }
-  }, [snapshot, course.questionBanks]);
+  }, [snapshot, course.questionBanks, course.generators]);
 
   useEffect(() => {
     if (attemptId === undefined) return;

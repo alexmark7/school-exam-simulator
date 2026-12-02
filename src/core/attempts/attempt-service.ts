@@ -231,7 +231,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       }
       const registration = requireRegistration(attempt.courseId, 'submit an attempt');
       const snapshot = snapshotOf(attempt, 'submit');
-      const questions = resolveExamQuestions(snapshot, registration.questionBanks);
+      const questions = resolveExamQuestions(snapshot, registration.questionBanks, registration.generators);
       const result = gradeExam(snapshot, attempt.answers, questions);
 
       const state = loadState(attempt.courseId);

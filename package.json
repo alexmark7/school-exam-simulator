@@ -15,6 +15,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "coverage:report": "tsx scripts/generate-coverage-report.ts",
     "export:web1": "tsx scripts/export-web1-bundle.ts",
+    "fingerprints": "tsx scripts/fingerprint-content.ts",
     "typecheck": "tsc -b"
   },
   "dependencies": {
