@@ -67,6 +67,8 @@ export interface AttemptService {
   createAttempt(exam: Exam): Attempt;
   /** Persists `attempt` as the course's current in-progress attempt, preserving the submitted history. */
   saveAttempt(attempt: Attempt): Attempt;
+  /** Removes only the current in-progress attempt, preserving submitted history. */
+  clearCurrentAttempt(courseId: string): boolean;
   /** Reads the course's current in-progress attempt, reporting any storage-recovery warning. */
   restoreAttempt(courseId: string): RestoredAttempt;
   /** Grades the attempt against its snapshot, stores the result, and moves it to the submitted history. */
@@ -198,6 +200,13 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       const state = loadState(attempt.courseId);
       repository.save(attempt.courseId, { current: saved, submitted: state.submitted });
       return saved;
+    },
+
+    clearCurrentAttempt(courseId: string): boolean {
+      const state = loadState(courseId);
+      if (state.current === null) return false;
+      repository.save(courseId, { current: null, submitted: state.submitted });
+      return true;
     },
 
     restoreAttempt(courseId: string): RestoredAttempt {

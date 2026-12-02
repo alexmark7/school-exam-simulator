@@ -10,12 +10,12 @@ School Exam Simulator uses one course-independent assessment engine. Vite serves
 - `src/core/grading` maps the same question-type IDs to pure graders. Graders return points, maximum points, accepted-answer details, explanations, and provenance without depending on React.
 - `src/core/attempts` creates immutable exam snapshots, tracks answer values by stable question ID, persists in-progress attempts, and stores submitted results separately.
 - `src/app` owns navigation, screens, local state, and the course-first user experience. It consumes domain and core interfaces rather than encoding course content.
-- `src/app/import` reads local JSON files, presents validation issues, and calls the registry only after explicit confirmation of a valid bundle.
+- `src/app/import` reads local JSON files, presents validation issues, and calls the registry only after explicit confirmation of a valid bundle. Existing course IDs are rejected before registry mutation.
 
 ## Data flow
 
 1. A built-in or imported course bundle is validated against the versioned schema.
-2. The import review keeps the parsed bundle in memory until the learner confirms registration. The registry then stores course-scoped topics, banks, blueprints, and exams for the current browser session.
+2. The import review keeps the parsed bundle in memory until the learner confirms registration. The registry rejects an existing course ID and otherwise stores course-scoped topics, banks, blueprints, and exams for the current browser session.
 3. Starting an exam creates an immutable snapshot for the attempt.
 4. Question renderers write serializable answers keyed by stable question IDs.
 5. Submission passes the snapshot and answers to pure graders.

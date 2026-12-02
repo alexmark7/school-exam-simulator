@@ -5,6 +5,10 @@ import { validateImport } from './validate-import';
 
 const courses = new Map<string, CourseRegistration>();
 
+export interface RegisterCourseOptions {
+  replaceExisting?: boolean;
+}
+
 function toRegistration(bundle: ImportBundle): CourseRegistration {
   return {
     ...bundle.course,
@@ -16,7 +20,10 @@ function toRegistration(bundle: ImportBundle): CourseRegistration {
   };
 }
 
-export function registerCourse(bundle: ImportBundle | CourseRegistration): CourseRegistration {
+export function registerCourse(
+  bundle: ImportBundle | CourseRegistration,
+  options: RegisterCourseOptions = {},
+): CourseRegistration {
   const candidate = 'course' in bundle ? bundle : {
     schemaVersion: 1 as const,
     course: bundle,
@@ -30,6 +37,9 @@ export function registerCourse(bundle: ImportBundle | CourseRegistration): Cours
     throw new Error(`Cannot register invalid course: ${report.errors.map((error) => `${error.path} ${error.message}`).join('; ')}`);
   }
   const registration = toRegistration(report.data);
+  if (courses.has(registration.id) && !options.replaceExisting) {
+    throw new Error(`Course ${registration.id} is already registered.`);
+  }
   courses.set(registration.id, registration);
   return registration;
 }

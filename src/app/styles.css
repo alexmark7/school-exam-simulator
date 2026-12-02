@@ -1027,6 +1027,15 @@ h2 {
   background: #f0f7f0;
 }
 
+.app-button.is-danger {
+  border-color: #8b3030;
+  background: #8b3030;
+}
+
+.app-button.is-danger:hover {
+  background: #6f2424;
+}
+
 .notice {
   display: flex;
   flex-wrap: wrap;

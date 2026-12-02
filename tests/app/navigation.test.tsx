@@ -177,7 +177,11 @@ describe('navigation: deep links and unknown references', () => {
 
     await user.click(screen.getByRole('link', { name: 'Import a course' }));
     const input = screen.getByLabelText('Course bundle JSON file');
-    const file = new File([await readFile('data/demo/synthetic-java-bank.json', 'utf8')], 'synthetic-java-copy.json', {
+    const bundle = (await readFile('data/demo/synthetic-java-bank.json', 'utf8')).replaceAll(
+      'synthetic-java',
+      'imported-synthetic-java',
+    );
+    const file = new File([bundle], 'synthetic-java-copy.json', {
       type: 'application/json',
     });
     await user.upload(input, file);

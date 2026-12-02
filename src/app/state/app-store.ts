@@ -186,6 +186,8 @@ export interface AppStore {
   addElapsed(courseId: string, seconds: number): void;
   /** Grades and stores the course's current attempt, then shows results. */
   submitCurrent(courseId: string): SubmitResult;
+  /** Clears an unusable current attempt while preserving submitted history. */
+  clearCurrentAttempt(courseId: string): boolean;
   /** Starts a clean retry of one submitted attempt, if the slot is free. */
   retrySubmitted(courseId: string, attemptId: string): RetryResult;
   dismissWarning(courseId: string): void;
@@ -445,6 +447,23 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       });
       if (result.status === 'submitted') syncHashToRoute();
       return result;
+    },
+
+    clearCurrentAttempt(courseId: string): boolean {
+      try {
+        if (!service.clearCurrentAttempt(courseId)) return false;
+      } catch (error) {
+        commit((draft) => {
+          patchSession(draft, courseId, { error: `The current exam could not be cleared: ${messageOf(error)}` });
+        });
+        return false;
+      }
+      commit((draft) => {
+        patchSession(draft, courseId, { attempt: null, error: null });
+        applyRoute(draft, { name: 'course', courseId });
+      });
+      syncHashToRoute();
+      return true;
     },
 
     retrySubmitted(courseId: string, attemptId: string): RetryResult {

@@ -101,4 +101,12 @@ describe('browser import file reading and review data', () => {
     registerCourse(imported);
     expect(getCourse(importedId)?.title).toBe('Synthetic Java Fundamentals');
   });
+
+  it('rejects a course ID collision without replacing the existing registration', async () => {
+    const result = await readImportFile(fileLike(await demoText()));
+    expect(result.report.data).toBeDefined();
+
+    expect(() => registerCourse(result.report.data!)).toThrow(/already registered/);
+    expect(getCourse('synthetic-java')?.title).toBe('Synthetic Java Fundamentals');
+  });
 });

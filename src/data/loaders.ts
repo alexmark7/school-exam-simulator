@@ -3,13 +3,13 @@ import { demoCourses } from './demo-courses';
 import { web1CourseBundle } from './web1/course';
 
 export function loadDemoCourses() {
-  demoCourses.forEach((bundle) => registerCourse(bundle));
+  demoCourses.forEach((bundle) => registerCourse(bundle, { replaceExisting: true }));
   return demoCourses;
 }
 
 /** Re-registers the built-in WEB1 course (reconstruction, archive, and generated mock). */
 export function loadWeb1Course() {
-  registerCourse(web1CourseBundle);
+  registerCourse(web1CourseBundle, { replaceExisting: true });
   return web1CourseBundle;
 }
 

@@ -22,7 +22,7 @@ The initial bundle shape is:
 
 ## Stable identifiers
 
-IDs are strings and are unique within their collection and course. Answers reference option, row, tile, category, and slot IDs instead of array positions. This keeps grading stable when a renderer shuffles visible options.
+IDs are strings and are unique within their collection and course. A bundle must also use a course ID that is not already registered in the current browser session. The registry rejects collisions without replacing the existing course. Answers reference option, row, tile, category, and slot IDs instead of array positions. This keeps grading stable when a renderer shuffles visible options.
 
 Questions include a course ID, provenance value, topic IDs, difficulty, supported question type, learner-facing prompt, and a grading rule. Provenance uses `reconstructed`, `repaired`, or `generated`. A question with unresolved source constraints can use an `ungraded` rule and a source note so it does not reduce the score denominator.
 

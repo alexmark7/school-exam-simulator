@@ -89,7 +89,7 @@ describe('WEB1 course bundle structure', () => {
   });
 
   it('registers as a course with 12 topics and its two learner exams', () => {
-    registerCourse(web1CourseBundle);
+    registerCourse(web1CourseBundle, { replaceExisting: true });
     const course = getCourse('web1');
 
     expect(course?.topics.map((topic) => topic.id)).toEqual([...WEB1_TOPIC_IDS]);

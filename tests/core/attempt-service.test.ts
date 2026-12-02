@@ -372,6 +372,21 @@ describe('attempt service: submitAttempt', () => {
     expect(() => service.submitAttempt(drifted)).toThrow('unknown questions');
   });
 
+  it('clears an unusable current attempt while preserving submitted history', () => {
+    const { service } = createHarness();
+    const submitted = service.submitAttempt({
+      ...service.createAttempt(javaExam()),
+      answers: javaAnswers(),
+    });
+    const current = service.saveAttempt(service.createAttempt(javaExam()));
+
+    expect(service.clearCurrentAttempt(JAVA_COURSE)).toBe(true);
+    expect(service.restoreAttempt(JAVA_COURSE).attempt).toBeUndefined();
+    expect(service.getSubmittedAttempt(JAVA_COURSE, submitted.id)?.id).toBe(submitted.id);
+    expect(service.clearCurrentAttempt(JAVA_COURSE)).toBe(false);
+    expect(current.status).toBe('in-progress');
+  });
+
   it('keeps attempts of different courses in separate storage records', () => {
     const { service, store } = createHarness();
     service.saveAttempt({ ...service.createAttempt(javaExam()), answers: javaAnswers() });

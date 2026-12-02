@@ -119,7 +119,18 @@ export function ExamScreen({
               This exam snapshot references questions that are missing from the course data, so it
               cannot be shown.
             </p>
+            <p>
+              The in-progress attempt cannot be graded with the current course registration. You can
+              clear this unavailable attempt and start a new one.
+            </p>
           </div>
+          <button
+            type="button"
+            className="app-button is-danger"
+            onClick={() => store.clearCurrentAttempt(courseId)}
+          >
+            Clear unavailable attempt
+          </button>
           <AppLink to={{ name: 'course', courseId }} store={store}>
             Course dashboard
           </AppLink>
