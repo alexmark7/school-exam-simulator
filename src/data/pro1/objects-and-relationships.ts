@@ -155,7 +155,7 @@ export const objectsAndRelationships: TopicContent[] = [
     mock: [
       relationships.choice(
         'one-many',
-        'What does the diagram say about each Book?',
+        'What is the exact multiplicity of Library for one Book in this diagram?',
         [
           'It belongs to exactly one Library',
           'It belongs to zero or more libraries',
@@ -323,8 +323,8 @@ export const objectsAndRelationships: TopicContent[] = [
       inheritance.choice(
         'dispatch',
         'Which value is printed?',
-        ['base', 'child', 'basechild', 'The assignment fails to compile'],
-        2,
+        ['base', 'The assignment fails to compile', 'basechild', 'child'],
+        4,
         'The variable is declared as Badge but refers to a Gold object. Java dispatches the overridden instance method to Gold.',
         'class Badge { String label() { return "base"; } }\nclass Gold extends Badge {\n    @Override String label() { return "child"; }\n}\nBadge badge = new Gold();\nSystem.out.println(badge.label());',
       ),
@@ -405,6 +405,20 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         3,
         'A final class cannot be subclassed. The private field only restricts access to the field.',
+      ),
+      inheritance.choice(
+        'abstract-method',
+        'What must a concrete subclass of Shape do if it inherits the abstract method double area()?',
+        ['Call area() from its constructor', 'Provide an implementation of area()', 'Declare Shape as an interface', 'Make area() static'],
+        2,
+        'A concrete class must implement all inherited abstract methods that still lack an implementation.',
+      ),
+      inheritance.choice(
+        'interface-reference',
+        'Printable p refers to an Invoice. Printable declares void print(), while only Invoice declares int total(). Which call is valid through p as declared?',
+        ['p.total()', 'Both calls are valid', 'p.print()', 'Neither call is valid'],
+        3,
+        'The declared reference type determines which methods a caller may invoke. The implementing object supplies the runtime implementation of print().',
       ),
     ],
   },

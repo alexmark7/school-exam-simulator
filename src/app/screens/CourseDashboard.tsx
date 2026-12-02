@@ -281,7 +281,9 @@ export function CourseDashboard({
             <li>No progress to show yet: this course has no registered exams.</li>
           ) : (
             exams.map((exam) => {
-              const forExam = summaries.filter((summary) => summary.examId === exam.id);
+              const forExam = summaries.filter(
+                (summary) => summary.examId === exam.id && (summary.examVersion ?? 1) === exam.version,
+              );
               if (forExam.length === 0) {
                 return <li key={exam.id}>{exam.title} — no attempts yet</li>;
               }

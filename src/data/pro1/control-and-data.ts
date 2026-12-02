@@ -31,8 +31,8 @@ export const controlAndData: TopicContent[] = [
       loops.choice(
         'nested',
         'How many times does the inner body execute in total?',
-        ['3', '4', '6', '9'],
-        3,
+        ['3', '4', '9', '6'],
+        4,
         'The inner loop runs 1, 2 and 3 times for the three values of row.',
         'for (int row = 1; row <= 3; row++) {\n    for (int col = 0; col < row; col++) {\n        System.out.print("*");\n    }\n}',
       ),
@@ -160,7 +160,7 @@ export const controlAndData: TopicContent[] = [
     mock: [
       records.choice(
         'accessor',
-        'Given record Ticket(int seat, String zone) {}, which expression reads the seat from Ticket ticket?',
+        'Given record Ticket(int seat, String zone) {}, which expression calls the generated public accessor for seat on Ticket ticket?',
         ['ticket.getSeat()', 'ticket.seat()', 'ticket.seat', 'Ticket.seat()'],
         2,
         'The generated public accessor is named exactly like the record component.',
@@ -176,8 +176,8 @@ export const controlAndData: TopicContent[] = [
       records.choice(
         'equality',
         'What is printed?',
-        ['false false', 'true true', 'false true', 'true false'],
-        3,
+        ['false false', 'true true', 'true false', 'false true'],
+        4,
         'The two constructor calls create distinct objects. The generated record equals method compares the component values.',
         'record Point(int x, int y) {}\nPoint a = new Point(2, 3);\nPoint b = new Point(2, 3);\nSystem.out.println((a == b) + " " + a.equals(b));',
       ),
@@ -318,10 +318,10 @@ export const controlAndData: TopicContent[] = [
         [
           'Always extend IOException',
           'Wrap the call in a finally block',
-          'Catch the exception or declare it with throws',
           'Only add a Javadoc @throws tag',
+          'Catch the exception or declare it with throws',
         ],
-        3,
+        4,
         'IOException is checked, so the caller must handle it or declare that it may propagate.',
       ),
     ],

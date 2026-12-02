@@ -105,6 +105,21 @@ describe('navigation: per-course blueprints and content', () => {
     expect(screen.queryByText(/45 minutes|60 minutes/)).not.toBeInTheDocument();
   });
 
+  it('keeps earlier WEB1 mock results in history without counting them toward the new mock', () => {
+    const { courses, store, service } = createAppHarness({ hash: '#/course/web1' });
+    const mock = courses.find(({ id }) => id === 'web1')!.exams.find(({ id }) => id === 'web1.generated.mock.exam')!;
+    service.submitAttempt(service.createAttempt({
+      ...mock,
+      version: 1,
+      blueprintId: 'web1.generated.blueprint',
+      pages: mock.pages.slice(0, 1),
+    }));
+    renderApp(store);
+
+    expect(screen.getByText('WEB1 generated mock exam — no attempts yet')).toBeInTheDocument();
+    expect(screen.getByText('1 submitted attempt')).toBeInTheDocument();
+  });
+
   it('keeps a course without registered content honestly empty', () => {
     const { store } = createAppHarness({
       courses: [emptyCourseRegistration()],
