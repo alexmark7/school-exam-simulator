@@ -1,5 +1,6 @@
 import { orderableIds } from '../../domain/question-order';
 import type {
+  CourseRegistration,
   DrawPage,
   Exam,
   ExamPage,
@@ -86,7 +87,8 @@ export function drawExam(input: DrawInput): Exam {
 
     const candidates: Candidate[] = [];
     questions.forEach((question) => {
-      if (usedQuestions.has(question.id) || !matchesPage(page, question.topics, question.noteId)) return;
+      if (question.retired || usedQuestions.has(question.id)) return;
+      if (!matchesPage(page, question.topics, question.noteId)) return;
       candidates.push({
         group: groupOf(question.noteId, question.topics),
         typeKey: typeKeyOf(question),
@@ -205,4 +207,42 @@ export function drillPages(
       ...(size >= 10 ? { minTypes: { typed: 1 } } : {}),
     },
   ];
+}
+
+/**
+ * The definition of a topic drill: drawn fresh on every start. Runs under the
+ * course's practice blueprint when it has one, else its first blueprint.
+ */
+export function createDrill(
+  course: CourseRegistration,
+  topicIds: string[],
+  noteIds: string[] | undefined,
+  size: number,
+): Exam {
+  const topics = [...topicIds].sort();
+  const notes = noteIds?.length ? [...noteIds].sort() : undefined;
+  const [page] = drillPages(topics, notes, size, course.notes ?? [], course.topics);
+  const blueprint = course.blueprints.find((entry) => entry.id.includes('practice')) ?? course.blueprints[0];
+  if (!blueprint) throw new Error(`Cannot create a drill: course ${course.id} has no blueprint.`);
+  return {
+    id: `${course.id}.drill:${[...topics, ...(notes ?? [])].join('+')}`,
+    courseId: course.id,
+    blueprintId: blueprint.id,
+    title: `${page.title} · practice`,
+    version: 1,
+    draw: { kind: 'drill', topicIds: topics, ...(notes ? { noteIds: notes } : {}), size },
+    pages: [{ id: 'drill', title: page.title, questionIds: [] }],
+  };
+}
+
+/** The pages a definition is drawn from. Throws when a blueprint reference is unknown. */
+export function drawPagesFor(course: CourseRegistration, exam: Exam): DrawPage[] {
+  const draw = exam.draw;
+  if (!draw) throw new Error(`Exam ${exam.id} is not drawn.`);
+  if (draw.kind === 'drill') {
+    return drillPages(draw.topicIds, draw.noteIds, draw.size, course.notes ?? [], course.topics);
+  }
+  const blueprint = course.drawBlueprints?.find((entry) => entry.id === draw.blueprintId);
+  if (!blueprint) throw new Error(`Exam ${exam.id} draws from unknown blueprint ${draw.blueprintId}.`);
+  return blueprint.pages;
 }

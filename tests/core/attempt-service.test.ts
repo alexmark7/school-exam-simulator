@@ -226,6 +226,16 @@ describe('attempt service: submitAttempt', () => {
     expect(Object.keys(result)).not.toContain('courseId');
   });
 
+  it('stores only per-question scores; review detail is rebuilt by regrading', () => {
+    const { service } = createHarness();
+    const submitted = service.submitAttempt({ ...service.createAttempt(javaExam()), answers: javaAnswers() });
+    const result = submitted.result as { questionResults: Array<Record<string, unknown>> };
+    expect(result.questionResults).toEqual([
+      { questionId: 'synthetic-java.q1', answered: true, correct: true, points: 1, maxPoints: 1 },
+      { questionId: 'synthetic-java.q2', answered: true, correct: true, points: 2, maxPoints: 2 },
+    ]);
+  });
+
   it('stores a result that survives a JSON round trip unchanged', () => {
     const { service } = createHarness();
     const attempt = service.createAttempt(javaExam());

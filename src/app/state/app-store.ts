@@ -176,8 +176,8 @@ export interface AppStore {
   submitCurrent(courseId: string): SubmitResult;
   /** Clears an unusable current attempt while preserving submitted history. */
   clearCurrentAttempt(courseId: string): boolean;
-  /** Starts a clean retry of one submitted attempt, if the slot is free. */
-  retrySubmitted(courseId: string, attemptId: string): RetryResult;
+  /** Starts a clean retry of one submitted attempt, if the slot is free; `fresh` draws new questions. */
+  retrySubmitted(courseId: string, attemptId: string, fresh?: boolean): RetryResult;
   dismissWarning(courseId: string): void;
   clearError(courseId: string): void;
 }
@@ -459,7 +459,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       return true;
     },
 
-    retrySubmitted(courseId: string, attemptId: string): RetryResult {
+    retrySubmitted(courseId: string, attemptId: string, fresh = false): RetryResult {
       const result = commit((draft): RetryResult => {
         const submitted = service.getSubmittedAttempt(courseId, attemptId);
         if (!submitted) {
@@ -473,7 +473,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
           return { status: 'blocked', message: blockedMessage(session.attempt) };
         }
         try {
-          const retry = service.saveAttempt(service.retryAttempt(submitted));
+          const retry = service.saveAttempt(service.retryAttempt(submitted, { fresh }));
           patchSession(draft, courseId, { attempt: retry, error: null });
           applyRoute(draft, { name: 'exam', courseId });
           return { status: 'started', attempt: retry };

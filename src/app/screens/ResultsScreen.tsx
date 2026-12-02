@@ -4,6 +4,7 @@ import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import { gradeQuestion } from '../../core/grading/grader';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
 import type {
   QuestionGradeResult,
@@ -71,8 +72,10 @@ function readExamResult(result: JsonValue | undefined): ExamResultView {
  * The stored result screen.
  *
  * Review mode is reachable only here, from a stored submitted attempt: the
- * score, topic breakdown, and per-question feedback all come from the
- * attempt's stored result, never a fresh re-grade. Retry is offered through
+ * score, topic breakdown, and per-question scores come from the attempt's
+ * stored result. Newer results store scores only; their review detail is
+ * rebuilt by regrading the frozen question against the stored answer, with
+ * the stored score kept. Retry is offered through
  * the one-current-attempt policy; an unknown reference is refused honestly.
  */
 export function ResultsScreen({
@@ -205,8 +208,12 @@ export function ResultsScreen({
         {result.questionResults.length === 0 ? (
           <p className="empty-note">No question results are recorded for this attempt.</p>
         ) : (
-          result.questionResults.map((feedback, index) => {
-            const question = byId.get(feedback.questionId);
+          result.questionResults.map((stored, index) => {
+            const question = byId.get(stored.questionId);
+            const feedback: QuestionGradeResult =
+              question && stored.mode === undefined
+                ? { ...gradeQuestion(question, submitted.answers[stored.questionId] ?? null), ...stored }
+                : stored;
             const answer =
               question !== undefined
                 ? submitted.answers[feedback.questionId] ?? emptyAnswerFor(question)
@@ -247,7 +254,7 @@ export function ResultsScreen({
           className="app-button"
           aria-label={`${canRotate ? 'Try another set' : 'Retry exam'}: ${examTitle}`}
           onClick={() => {
-            const retry = store.retrySubmitted(courseId, attemptId);
+            const retry = store.retrySubmitted(courseId, attemptId, canRotate);
             if (retry.status === 'started') return;
             setConflict(retry.message);
           }}

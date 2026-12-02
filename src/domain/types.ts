@@ -229,6 +229,8 @@ export interface QuestionBase {
   noteSection?: string;
   /** Option order carries meaning, so drawn exams never shuffle it. */
   fixedOrder?: boolean;
+  /** Kept only so old attempts resolve; never drawn into new exams. */
+  retired?: boolean;
   /** Generated practice: the learning objective, stored separately from the learner-visible prompt. */
   learningObjective?: string;
   /** Generated practice: the reproducible seed used to derive this item. */

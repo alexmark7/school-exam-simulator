@@ -2655,6 +2655,7 @@
             }
           ],
           "oneToOne": true,
+          "retired": true,
           "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket."
         },
         {
@@ -2765,6 +2766,7 @@
             }
           ],
           "allowTokenReuse": true,
+          "retired": true,
           "promptDa": "Tilføj en tabel til webstedet med oplysninger om programmet. Træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret."
         },
         {
@@ -2802,6 +2804,7 @@
               "label": "2"
             }
           ],
+          "retired": true,
           "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor."
         },
         {
@@ -2896,6 +2899,7 @@
               ]
             }
           ],
+          "retired": true,
           "promptDa": "Hvordan placeres elementerne i gitteret?"
         },
         {
@@ -2990,6 +2994,7 @@
               ]
             }
           ],
+          "retired": true,
           "promptDa": "Hvordan ser layoutet ud, hvis reglen for .a fjernes?"
         },
         {
@@ -3028,6 +3033,7 @@
               "label": "It creates a new row automatically"
             }
           ],
+          "retired": true,
           "promptDa": "Hvad sker der, hvis der tilføjes et femte element?"
         },
         {
@@ -3067,6 +3073,7 @@
               "label": "\"\" (empty text)"
             }
           ],
+          "retired": true,
           "promptDa": "Hvilken af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor?"
         },
         {
@@ -3162,6 +3169,7 @@
               "label": "Paragraph"
             }
           ],
+          "retired": true,
           "promptDa": "Hvad vises i browservinduet, når JavaScript-koden er kørt?"
         }
       ]

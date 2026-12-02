@@ -61,6 +61,17 @@ export interface QuestionGradeResult {
   assignments?: KeyedAssignmentGrade[];
 }
 
+/**
+ * The per-question score kept on a stored attempt. Review detail (accepted
+ * answers, rows, explanations) is rebuilt by regrading the question against
+ * the stored answer; shipped question meaning is frozen by fingerprint, so the
+ * rebuilt detail matches the score.
+ */
+export type StoredQuestionScore = Pick<
+  QuestionGradeResult,
+  'questionId' | 'answered' | 'correct' | 'points' | 'maxPoints'
+>;
+
 /** Points accumulated per topic. A question with several topics counts toward each of them. */
 export interface TopicTotal {
   topicId: string;
@@ -85,4 +96,9 @@ export interface ExamGradeResult {
   topicTotals: TopicTotal[];
   /** Answer keys that do not belong to any exam question (stale UI state), reported, never graded. */
   ignoredAnswerIds: string[];
+}
+
+/** The exam result as stored on a submitted attempt. */
+export interface StoredExamResult extends Omit<ExamGradeResult, 'questionResults'> {
+  questionResults: StoredQuestionScore[];
 }

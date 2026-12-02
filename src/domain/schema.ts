@@ -161,6 +161,7 @@ const questionBaseSchema = z
     noteId: nonEmptyId.optional(),
     noteSection: z.string().optional(),
     fixedOrder: z.boolean().optional(),
+    retired: z.boolean().optional(),
     learningObjective: z.string().optional(),
     generationSeed: z.string().optional(),
   })

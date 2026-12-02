@@ -373,8 +373,8 @@ const archiveQuestions: Question[] = [
   }),
 ];
 
-/** Archive bank: the unrepaired originals, kept separate from the practice variants. */
+/** Archive bank: the unrepaired originals, kept so old attempts resolve; never drawn. */
 export const web1ReconstructionArchiveBank: QuestionBank = web1Bank(
   'web1-reconstruction-archive-v1',
-  archiveQuestions,
+  archiveQuestions.map((question) => ({ ...question, retired: true })),
 );
