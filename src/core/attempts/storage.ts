@@ -51,28 +51,32 @@ export function createBrowserAttemptStore(scope: StorageScope = globalThis): Att
       return null;
     }
   };
-  const memoryFallback = createMemoryAttemptStore();
+  const pendingWrites = new Map<string, string>();
   return {
     read: (courseId) => {
+      // A rejected write can leave an older record readable in localStorage.
+      const pending = pendingWrites.get(courseId);
+      if (pending !== undefined) return pending;
       const storage = resolve();
       try {
         if (storage) return storage.getItem(attemptStorageKey(courseId));
       } catch {
-        // Fall through to the session fallback.
+        // The browser record is unavailable.
       }
-      return memoryFallback.read(courseId);
+      return null;
     },
     write: (courseId, value) => {
       const storage = resolve();
       try {
         if (storage) {
           storage.setItem(attemptStorageKey(courseId), value);
+          pendingWrites.delete(courseId);
           return;
         }
       } catch {
         // Fall through to the session fallback.
       }
-      memoryFallback.write(courseId, value);
+      pendingWrites.set(courseId, value);
     },
   };
 }

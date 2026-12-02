@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AnswerValue, Attempt, JsonValue } from '../../src/domain/types';
 import type { SubmittedAttempt } from '../../src/core/attempts/attempt-service';
 import {
@@ -360,6 +360,28 @@ describe('persistence: store implementations', () => {
     const repository = withStore(store);
     repository.save(COURSE_A, { current: currentAttempt(COURSE_A), submitted: [] });
     expect(repository.load(COURSE_A).current?.id).toBe(`${COURSE_A}-current`);
+  });
+
+  it('reads the latest saved attempt when localStorage accepts reads but rejects writes', () => {
+    const repository = withStore(createBrowserAttemptStore());
+    repository.save(COURSE_A, { current: currentAttempt(COURSE_A), submitted: [] });
+    const updated = {
+      ...currentAttempt(COURSE_A),
+      answers: { [`${COURSE_A}.q1`]: 'opt-b' },
+    };
+    const blockedWrite = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+    });
+    try {
+      repository.save(COURSE_A, { current: updated, submitted: [] });
+    } finally {
+      blockedWrite.mockRestore();
+    }
+    expect(repository.load(COURSE_A).current?.answers).toEqual({ [`${COURSE_A}.q1`]: 'opt-b' });
+
+    repository.save(COURSE_A, { current: null, submitted: [] });
+    expect(repository.load(COURSE_A).current).toBeNull();
+    expect(withStore(createBrowserAttemptStore()).load(COURSE_A).current).toBeNull();
   });
 
   it('falls back to session memory when localStorage is absent', () => {
