@@ -163,6 +163,16 @@ export function CourseDashboard({
         </section>
       ) : null}
 
+      {courseId === 'pro1' ? (
+        <section className="dashboard-section" aria-labelledby="oral-title">
+          <h3 id="oral-title"><span lang="da">Mundtlig PRO1</span> / Oral practice</h3>
+          <p className="muted">Three Danish-first UML and live coding cases, with English prompts and Java starter files.</p>
+          <AppLink to={{ name: 'oral', courseId }} store={store} className="app-link is-button-link">
+            <span lang="da">Start Mundtlig PRO1</span> / Start oral practice
+          </AppLink>
+        </section>
+      ) : null}
+
       <section className="dashboard-section" aria-labelledby="exams-title">
         <h3 id="exams-title">Exams</h3>
         {exams.length === 0 ? (

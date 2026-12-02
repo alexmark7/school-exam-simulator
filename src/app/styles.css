@@ -139,6 +139,85 @@ h2 {
   line-height: 1.45;
 }
 
+.question-prompt-translation {
+  margin: -0.65rem 0 1rem;
+  color: #485851;
+  line-height: 1.45;
+}
+
+.oral-practice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.oral-controls,
+.oral-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.oral-controls label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.oral-controls select {
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #aebeb2;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: inherit;
+}
+
+.oral-clock {
+  padding: 0.45rem 0.55rem;
+  color: #355342;
+  font-variant-numeric: tabular-nums;
+}
+
+.oral-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.oral-reference,
+.oral-task {
+  min-width: 0;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  border: 1px solid #d8e0d8;
+  border-radius: 1rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.oral-step-actions,
+.oral-practice summary {
+  margin: 0.75rem 0;
+}
+
+.oral-practice summary {
+  cursor: pointer;
+  color: #355342;
+}
+
+.oral-practice .code-pre {
+  overflow-wrap: normal;
+}
+
+@media (max-width: 50rem) {
+  .oral-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .unsupported-question,
 .material-fallback {
   margin: 0.5rem 0 0;

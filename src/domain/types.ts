@@ -181,6 +181,7 @@ export interface QuestionBase {
   id: string;
   courseId: string;
   prompt: string;
+  promptDa?: string;
   topics: string[];
   provenance: Provenance;
   material?: Material;

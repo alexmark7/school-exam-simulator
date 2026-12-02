@@ -28,6 +28,9 @@ export function QuestionRenderer({
       <h3 className="question-prompt" id={`${prefix}-prompt`}>
         {question.prompt}
       </h3>
+      {question.promptDa ? (
+        <p className="question-prompt-translation" lang="da">{question.promptDa}</p>
+      ) : null}
       {question.material !== undefined ? (
         <MaterialView material={question.material} idPrefix={`${prefix}-material`} />
       ) : null}

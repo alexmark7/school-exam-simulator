@@ -37,6 +37,7 @@ export type AppRoute =
   | { name: 'landing' }
   | { name: 'course'; courseId: string }
   | { name: 'exam'; courseId: string }
+  | { name: 'oral'; courseId: 'pro1' }
   | { name: 'history'; courseId: string }
   | { name: 'results'; courseId: string; attemptId: string }
   | { name: 'unknown'; hash: string };
@@ -60,6 +61,9 @@ export function parseHash(raw: string): AppRoute {
     const courseId = segments[1];
     if (segments.length === 2) return { name: 'course', courseId };
     if (segments.length === 3 && segments[2] === 'exam') return { name: 'exam', courseId };
+    if (segments.length === 3 && segments[2] === 'oral' && courseId === 'pro1') {
+      return { name: 'oral', courseId };
+    }
     if (segments.length === 3 && segments[2] === 'history') return { name: 'history', courseId };
     if (segments.length === 4 && segments[2] === 'results') {
       return { name: 'results', courseId, attemptId: segments[3] };
@@ -78,6 +82,8 @@ export function hashFor(route: AppRoute): string {
       return `#/course/${encodeURIComponent(route.courseId)}`;
     case 'exam':
       return `#/course/${encodeURIComponent(route.courseId)}/exam`;
+    case 'oral':
+      return '#/course/pro1/oral';
     case 'history':
       return `#/course/${encodeURIComponent(route.courseId)}/history`;
     case 'results':
@@ -260,7 +266,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   };
 
   const courseOfRoute = (route: AppRoute): string | null =>
-    route.name === 'course' || route.name === 'exam' || route.name === 'history' ||
+    route.name === 'course' || route.name === 'exam' || route.name === 'history' || route.name === 'oral' ||
       route.name === 'results'
       ? route.courseId
       : null;

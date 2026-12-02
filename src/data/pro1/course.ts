@@ -10,6 +10,7 @@ import { controlAndData } from './control-and-data';
 import { foundations } from './foundations';
 import { objectsAndRelationships } from './objects-and-relationships';
 import { optionalPractice } from './optional-practice';
+import { pro1PromptsDa } from './prompts-da';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
@@ -75,7 +76,10 @@ function assessment(
     id: `${courseId}.${kind}.bank`,
     courseId,
     version: 1,
-    questions: topics.flatMap((topic) => topic[kind]),
+    questions: topics.flatMap((topic) => topic[kind]).map((question) => ({
+      ...question,
+      promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
+    })),
   };
   return { blueprint, exam, bank };
 }

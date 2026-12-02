@@ -1,5 +1,6 @@
 import type { Exam, ExamBlueprint, Material, Question, QuestionBank } from '../domain/types';
 import { additionalMockQuestions } from './web1/additional-mock-questions';
+import { generatedPromptsDa } from './web1/prompts-da';
 import {
   option,
   tile,
@@ -112,6 +113,7 @@ const beyondExamNote =
  * ------------------------------------------------------------------ */
 
 export interface GeneratedQuestionSpec {
+  promptDa?: string;
   id: string;
   /** Stable family id recorded in provenance and used to derive the seed. */
   baseId: string;
@@ -147,12 +149,12 @@ const NESTING_TEXTS = [
   'The workshop starts on Friday.',
 ] as const;
 const NESTING_ELEMENTS = [
-  { open: '<b>', close: '</b>', effect: 'bold', id: 'b' },
-  { open: '<i>', close: '</i>', effect: 'italic', id: 'i' },
-  { open: '<u>', close: '</u>', effect: 'underlined', id: 'u' },
-  { open: '<em>', close: '</em>', effect: 'emphasized', id: 'em' },
-  { open: '<strong>', close: '</strong>', effect: 'strongly important', id: 'strong' },
-  { open: '<mark>', close: '</mark>', effect: 'highlighted', id: 'mark' },
+  { open: '<b>', close: '</b>', effect: 'bold', effectDa: 'med fed skrift', id: 'b' },
+  { open: '<i>', close: '</i>', effect: 'italic', effectDa: 'med kursiv', id: 'i' },
+  { open: '<u>', close: '</u>', effect: 'underlined', effectDa: 'understreget', id: 'u' },
+  { open: '<em>', close: '</em>', effect: 'emphasized', effectDa: 'betonet', id: 'em' },
+  { open: '<strong>', close: '</strong>', effect: 'strongly important', effectDa: 'markeret som særlig vigtig', id: 'strong' },
+  { open: '<mark>', close: '</mark>', effect: 'highlighted', effectDa: 'fremhævet med markering', id: 'mark' },
 ] as const;
 
 function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
@@ -238,6 +240,7 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
       },
       {
         id: 'web1.gen.p01.q03',
+        promptDa: `Placér HTML-tags, så de er korrekt indlejret. Teksten "${nestingText}" skal vises sådan: ${nestingChoice.map((element) => element.effectDa).join(', ')}.`,
         baseId: 'web1.gen.p01.nesting',
         topics: ['web1.html-fundamentals'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: document structure and nesting)`],
@@ -531,6 +534,7 @@ function page03(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
     questions: [
       {
         id: 'web1.gen.p03.q01',
+        promptDa: `Hvor mange kolonner vises ved en skærmbredde på ${width}px? Brug koden nedenfor.`,
         baseId: 'web1.gen.p03.media-query-columns',
         topics: ['web1.responsive-design'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: responsive design and media queries)`],
@@ -885,16 +889,17 @@ function page05(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
 
 function page06(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const photo = rng.pick(['harbour.jpg', 'reading-room.jpg', 'pottery.jpg']);
-  const description = rng.pick([
-    'Fishing boats in the harbour at sunset',
-    'Students reading at long wooden tables',
-    'A potter shaping a clay bowl',
-  ]);
+  const [description, descriptionDa] = rng.pick([
+    ['Fishing boats in the harbour at sunset', 'Fiskerbåde i havnen ved solnedgang'],
+    ['Students reading at long wooden tables', 'Studerende læser ved lange træborde'],
+    ['A potter shaping a clay bowl', 'En keramiker former en lerskål'],
+  ] as const);
   return {
     materials: [],
     questions: [
       {
         id: 'web1.gen.p06.q01',
+        promptDa: `Siden viser ${photo}, et billede med motivet "${descriptionDa}". Hvilket billedelement er det mest tilgængelige valg?`,
         baseId: 'web1.gen.p06.alt-text',
         topics: ['web1.web-accessibility'],
         sourceRefs: [
@@ -1328,6 +1333,7 @@ document.getElementById("btn")
     questions: [
       {
         id: 'web1.gen.p11.q01',
+        promptDa: `Hvad vises efter det ${clicks}. klik?`,
         baseId: 'web1.gen.p11.toggle-clicks',
         topics: ['web1.js-events'],
         sourceRefs: [NOTE_ANALYSIS_JS, `${NOTE_ARCHIVE_JS} (concept: event registration)`],
@@ -1564,6 +1570,7 @@ export function generateWeb1Mock(seed: string): GeneratedWeb1Mock {
         .join(' ');
       return {
         ...draft,
+        promptDa: spec.promptDa ?? generatedPromptsDa[spec.id.slice('web1.gen.'.length)],
         provenance: web1Provenance('generated', note, { sourceRefs: spec.sourceRefs }),
         learningObjective: spec.learningObjective,
         generationSeed: questionSeed,

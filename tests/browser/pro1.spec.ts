@@ -58,6 +58,9 @@ test('returns to the question in view after refreshing a Java mock', async ({ pa
 
   const second = page.getByRole('region', { name: 'Question 2', exact: true });
   await expect(second.getByText('Question 2', { exact: true })).toBeInViewport();
+  await expect(second.getByText('How many times does the inner body execute in total?')).toBeVisible();
+  await expect(second.getByText('Hvor mange gange udføres kroppen af den inderste løkke i alt?'))
+    .toHaveAttribute('lang', 'da');
   await second.getByRole('radio', { name: '6', exact: true }).check();
 
   const third = page.getByRole('region', { name: 'Question 3', exact: true });

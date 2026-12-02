@@ -324,7 +324,8 @@
               "label": "Non-semantic"
             }
           ],
-          "explanation": "<nav>, <main>, <header>, and <section> describe the meaning of their content, so they are semantic. <div> and <span> are generic containers without meaning, so they are non-semantic."
+          "explanation": "<nav>, <main>, <header>, and <section> describe the meaning of their content, so they are semantic. <div> and <span> are generic containers without meaning, so they are non-semantic.",
+          "promptDa": "Inddel følgende HTML-elementer i semantiske og ikke-semantiske elementer."
         },
         {
           "id": "web1.p01.q02",
@@ -386,7 +387,8 @@
             }
           ],
           "oneToOne": true,
-          "explanation": "schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href=\"#registration\" jumps to the element with that id on the same page. An absolute https: URL with target=\"_blank\" opens a new browser tab."
+          "explanation": "schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href=\"#registration\" jumps to the element with that id on the same page. An absolute https: URL with target=\"_blank\" opens a new browser tab.",
+          "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket."
         },
         {
           "id": "web1.p01.q03",
@@ -432,7 +434,8 @@
             "true",
             "false"
           ],
-          "explanation": "\"schedule.html\" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true."
+          "explanation": "\"schedule.html\" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true.",
+          "promptDa": "Angiv, om hvert udsagn er sandt eller falsk."
         },
         {
           "id": "web1.p01.q04",
@@ -578,7 +581,8 @@
               "label": "</u>"
             }
           ],
-          "explanation": "The three opening tags may be nested in any order, but the closing tags must appear in the reverse order so each element closes before the elements that contain it. All six opening permutations are accepted."
+          "explanation": "The three opening tags may be nested in any order, but the closing tags must appear in the reverse order so each element closes before the elements that contain it. All six opening permutations are accepted.",
+          "promptDa": "Placér HTML-tags, så de er korrekt indlejret. Teksten \"Registration closes on 1 October.\" skal stå med fed, kursiv og understregning."
         },
         {
           "id": "web1.p01.q05",
@@ -707,7 +711,8 @@
             }
           ],
           "allowTokenReuse": true,
-          "explanation": "A table opens with <table>, each row with <tr>, and each cell with <td>. Header cells use <th>, which renders bold and centered, matching the first row of the 2 × 2 schedule. Closing tags mirror the opening order, and the reused row, header, and data tags require token reuse."
+          "explanation": "A table opens with <table>, each row with <tr>, and each cell with <td>. Header cells use <th>, which renders bold and centered, matching the first row of the 2 × 2 schedule. Closing tags mirror the opening order, and the reused row, header, and data tags require token reuse.",
+          "promptDa": "Tilføj en tabel til webstedet med oplysninger om programmet. Træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret."
         },
         {
           "id": "web1.p02.q01",
@@ -744,7 +749,8 @@
               "label": "It only affects one element."
             }
           ],
-          "explanation": "External CSS lives in its own file and can be linked from every page of a site, so one stylesheet is reused across multiple pages. It does not override other styles by itself, it is not written inside the HTML, and it can target more than one element."
+          "explanation": "External CSS lives in its own file and can be linked from every page of a site, so one stylesheet is reused across multiple pages. It does not override other styles by itself, it is not written inside the HTML, and it can target more than one element.",
+          "promptDa": "Webstedet bruger et eksternt CSS-stilark. Hvad er fordelen ved det?"
         },
         {
           "id": "web1.p02.q02",
@@ -805,7 +811,8 @@
             }
           ],
           "oneToOne": true,
-          "explanation": "Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=\"\"), so the four selectors map to lowest, medium, high, and highest specificity."
+          "explanation": "Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=\"\"), so the four selectors map to lowest, medium, high, and highest specificity.",
+          "promptDa": "Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau."
         },
         {
           "id": "web1.p02.q03",
@@ -847,7 +854,8 @@
               "label": "#awesomeProducts = red / #mission p = black"
             }
           ],
-          "explanation": "The paragraph inside #awesomeProducts carries the inline style color: red, and inline styles beat the p { color: blue } stylesheet rule. The paragraph inside #mission has no inline style, so the stylesheet rule applies and the text is blue."
+          "explanation": "The paragraph inside #awesomeProducts carries the inline style color: red, and inline styles beat the p { color: blue } stylesheet rule. The paragraph inside #mission has no inline style, so the stylesheet rule applies and the text is blue.",
+          "promptDa": "Hvilken farve får teksten i <p>-elementerne?"
         },
         {
           "id": "web1.p02.q04",
@@ -888,7 +896,8 @@
               "label": "100% of the browser window width."
             }
           ],
-          "explanation": "With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px."
+          "explanation": "With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px.",
+          "promptDa": "Hvor brede er <div>-elementerne i alt?"
         },
         {
           "id": "web1.p02.q05",
@@ -925,7 +934,8 @@
               "label": "h2#mission"
             }
           ],
-          "explanation": "#mission h2 selects h2 elements inside the element with id=\"mission\", which is exactly the \"Mission\" heading. .mission h2 needs a class, main h2 also matches the Products heading, and h2#mission would require the id on the h2 itself."
+          "explanation": "#mission h2 selects h2 elements inside the element with id=\"mission\", which is exactly the \"Mission\" heading. .mission h2 needs a class, main h2 also matches the Products heading, and h2#mission would require the id on the h2 itself.",
+          "promptDa": "Hvilken CSS-selektor vælger kun <h2>-elementet med teksten \"Mission\"?"
         },
         {
           "id": "web1.p03.q01",
@@ -966,7 +976,8 @@
               "label": "1"
             }
           ],
-          "explanation": "At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column."
+          "explanation": "At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column.",
+          "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor."
         },
         {
           "id": "web1.p04.q01",
@@ -1097,7 +1108,8 @@
               ]
             }
           ],
-          "explanation": "Item A spans grid-column 1 / 3, filling the whole first row across the two columns. Auto-placement then puts B and C in the second row and D in the third row, leaving the second cell of the third row empty."
+          "explanation": "Item A spans grid-column 1 / 3, filling the whole first row across the two columns. Auto-placement then puts B and C in the second row and D in the third row, leaving the second cell of the third row empty.",
+          "promptDa": "Hvordan placeres elementerne i gitteret?"
         },
         {
           "id": "web1.p04.q02",
@@ -1138,7 +1150,8 @@
               "label": "Moves item to row 3"
             }
           ],
-          "explanation": "grid-column: 1 / 3 makes the item start in column line 1 and end at column line 3, so it spans both columns of the two-column grid."
+          "explanation": "grid-column: 1 / 3 makes the item start in column line 1 and end at column line 3, so it spans both columns of the two-column grid.",
+          "promptDa": "Hvad gør CSS-reglen \".a { grid-column: 1 / 3; }\"?"
         },
         {
           "id": "web1.p04.q03",
@@ -1299,7 +1312,8 @@
               ]
             }
           ],
-          "explanation": "Without the .a rule every item is one cell wide, so auto-placement simply fills the two columns in order: A and B in the first row and C and D in the second row."
+          "explanation": "Without the .a rule every item is one cell wide, so auto-placement simply fills the two columns in order: A and B in the first row and C and D in the second row.",
+          "promptDa": "Hvordan ser layoutet ud, hvis reglen for .a fjernes?"
         },
         {
           "id": "web1.p04.q04",
@@ -1336,7 +1350,8 @@
               "label": "Positions items differently"
             }
           ],
-          "explanation": "gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position."
+          "explanation": "gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position.",
+          "promptDa": "Hvilken virkning har \"gap: 10px\" i dette layout?"
         },
         {
           "id": "web1.p04.q05",
@@ -1378,7 +1393,8 @@
               "label": "It fills the empty cell in the existing third row (added for practice)"
             }
           ],
-          "explanation": "With A spanning the first row, B and C fill the second row and D takes the first cell of the third row. A fifth item therefore fills the remaining empty cell of that existing third row."
+          "explanation": "With A spanning the first row, B and C fill the second row and D takes the first cell of the third row. A fifth item therefore fills the remaining empty cell of that existing third row.",
+          "promptDa": "Hvad sker der, hvis der tilføjes et femte element?"
         },
         {
           "id": "web1.p05.q01",
@@ -1426,7 +1442,8 @@
             "true",
             "false"
           ],
-          "explanation": "The email input has type=\"email\", so the browser checks the format. The age input has max=\"65\", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false."
+          "explanation": "The email input has type=\"email\", so the browser checks the format. The age input has max=\"65\", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false.",
+          "promptDa": "Angiv ud fra koden, om hvert udsagn er sandt eller falsk."
         },
         {
           "id": "web1.p05.q02",
@@ -1473,7 +1490,8 @@
               "label": "The <fieldset> tag groups the fields, so they are sent as one combined value"
             }
           ],
-          "explanation": "Form fields are submitted as name/value pairs, the pair list is appended to the URL for a GET submission, and a form without a method attribute defaults to GET. The id attribute and fieldset grouping do not change what is sent."
+          "explanation": "Form fields are submitted as name/value pairs, the pair list is appended to the URL for a GET submission, and a form without a method attribute defaults to GET. The id attribute and fieldset grouping do not change what is sent.",
+          "promptDa": "Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar."
         },
         {
           "id": "web1.p05.q03",
@@ -1514,7 +1532,8 @@
               "label": "\"\" (empty text)"
             }
           ],
-          "explanation": "The textarea has minlength=\"10\" and is not required, so \"This is the WEB1 exam\" (20 characters) passes and the empty value is also accepted. \"Hello\" and \"Hi\" are too short."
+          "explanation": "The textarea has minlength=\"10\" and is not required, so \"This is the WEB1 exam\" (20 characters) passes and the empty value is also accepted. \"Hello\" and \"Hi\" are too short.",
+          "promptDa": "Hvilke af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor? Vælg alle relevante svar."
         },
         {
           "id": "web1.p05.q04",
@@ -1555,7 +1574,8 @@
               "label": "12345678"
             }
           ],
-          "explanation": "The pattern [0-9]{3}-[0-9]{2}-[0-9]{3} requires exactly three digits, two digits, and three digits separated by hyphens, which only \"123-45-678\" satisfies."
+          "explanation": "The pattern [0-9]{3}-[0-9]{2}-[0-9]{3} requires exactly three digits, two digits, and three digits separated by hyphens, which only \"123-45-678\" satisfies.",
+          "promptDa": "Hvilket af de viste telefonnummerformater accepteres ifølge koden ovenfor?"
         },
         {
           "id": "web1.p05.q05",
@@ -1639,7 +1659,8 @@
             "green-border",
             "red-border"
           ],
-          "explanation": ":invalid fields get the red border and :valid fields the green border. Age 16 is under min=\"18\" and age 64 and 18 are within 18-65. \"@via.dk\" and \"student.via.dk\" are not valid email addresses. Phones must match the 3-2-3 digit pattern, so 33344555 is invalid while 333-44-555 and 777-88-999 are valid."
+          "explanation": ":invalid fields get the red border and :valid fields the green border. Age 16 is under min=\"18\" and age 64 and 18 are within 18-65. \"@via.dk\" and \"student.via.dk\" are not valid email addresses. Phones must match the 3-2-3 digit pattern, so 33344555 is invalid while 333-44-555 and 777-88-999 are valid.",
+          "promptDa": "CSS-koden nedenfor tilføjes til HTML-formularen. Inddel feltværdierne efter, om de får en grøn kant (:valid) eller en rød kant (:invalid)."
         },
         {
           "id": "web1.p06.q01",
@@ -1676,7 +1697,8 @@
               "label": "Jump directly to important content"
             }
           ],
-          "explanation": "A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content."
+          "explanation": "A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content.",
+          "promptDa": "Hvad er det primære formål med et springlink (skip link)?"
         },
         {
           "id": "web1.p06.q02",
@@ -1723,7 +1745,8 @@
             "true",
             "false"
           ],
-          "explanation": "Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense."
+          "explanation": "Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense.",
+          "promptDa": "Angiv, om hvert udsagn er sandt eller falsk."
         },
         {
           "id": "web1.p06.q03",
@@ -1773,7 +1796,8 @@
               "label": "Missing alt text"
             }
           ],
-          "explanation": "The light grey #cccccc paragraph text on a white background fails contrast, \"Click here\" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute."
+          "explanation": "The light grey #cccccc paragraph text on a white background fails contrast, \"Click here\" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute.",
+          "promptDa": "Hvilke problemer vil Lighthouse sandsynligvis rapportere under Accessibility ud fra koden ovenfor? Flere svar kan være korrekte."
         },
         {
           "id": "web1.p07.q01",
@@ -1810,7 +1834,8 @@
               "label": "Hi"
             }
           ],
-          "explanation": "greet() declares its own local message, so the first console.log inside the function prints \"Hi\" while the outer message still holds \"Hello\"."
+          "explanation": "greet() declares its own local message, so the first console.log inside the function prints \"Hi\" while the outer message still holds \"Hello\".",
+          "promptDa": "Hvad bliver udskrevet først?"
         },
         {
           "id": "web1.p07.q02",
@@ -1851,7 +1876,8 @@
             "true",
             "false"
           ],
-          "explanation": "The function only assigns to its own local message, so the global variable is unchanged (false). The variable inside greet() has local scope (true), and two different variables named message exist (true)."
+          "explanation": "The function only assigns to its own local message, so the global variable is unchanged (false). The variable inside greet() has local scope (true), and two different variables named message exist (true).",
+          "promptDa": "Angiv, om hvert udsagn er sandt eller falsk."
         },
         {
           "id": "web1.p08.q01",
@@ -1904,7 +1930,8 @@
             }
           ],
           "allowReuse": true,
-          "explanation": "const cannot be reassigned after initialization, var has function scope rather than block scope, and let can be reassigned while staying block-scoped."
+          "explanation": "const cannot be reassigned after initialization, var has function scope rather than block scope, and let can be reassigned while staying block-scoped.",
+          "promptDa": "Inddel udsagnene efter, om de gælder for const, let eller var. Svarmulighederne kan genbruges."
         },
         {
           "id": "web1.p08.q02",
@@ -1948,7 +1975,8 @@
               "label": "undefined"
             }
           ],
-          "explanation": "Assigning to a const variable throws a TypeError at runtime, so the console.log line never runs and the program stops with an error."
+          "explanation": "Assigning to a const variable throws a TypeError at runtime, so the console.log line never runs and the program stops with an error.",
+          "promptDa": "Hvad udskriver denne kode?"
         },
         {
           "id": "web1.p09.q01",
@@ -1985,7 +2013,8 @@
               "label": "10"
             }
           ],
-          "explanation": "calculate(5) returns 10, display(10) returns \"Result: 10\", and that string is what the first console.log prints."
+          "explanation": "calculate(5) returns 10, display(10) returns \"Result: 10\", and that string is what the first console.log prints.",
+          "promptDa": "Hvad udskriver det første kald til console.log()?"
         },
         {
           "id": "web1.p09.q02",
@@ -2022,7 +2051,8 @@
               "label": "20"
             }
           ],
-          "explanation": "calculate only assigns to its own local x, so the global x keeps its original value 10 at the second console.log."
+          "explanation": "calculate only assigns to its own local x, so the global x keeps its original value 10 at the second console.log.",
+          "promptDa": "Hvad udskriver det andet kald til console.log()?"
         },
         {
           "id": "web1.p09.q03",
@@ -2093,7 +2123,8 @@
             }
           ],
           "oneToOne": true,
-          "explanation": "calculate is the function name, return x; is the return statement, value is the parameter, calculate(5) inside display(...) is the function call, and the 5 passed in is the argument."
+          "explanation": "calculate is the function name, return x; is the return statement, value is the parameter, calculate(5) inside display(...) is the function call, and the 5 passed in is the argument.",
+          "promptDa": "Match hvert kodestykke med dets rolle."
         },
         {
           "id": "web1.p10.q01",
@@ -2188,7 +2219,8 @@
               "label": "Paragraph"
             }
           ],
-          "explanation": "The script sets the heading text to \"WEB1 Exam\" without touching its colour, so the heading shows \"WEB1 Exam\" in black at heading size. It sets the paragraph text to \"Ready\" and its colour to red, so the paragraph shows \"Ready\" in red at paragraph size."
+          "explanation": "The script sets the heading text to \"WEB1 Exam\" without touching its colour, so the heading shows \"WEB1 Exam\" in black at heading size. It sets the paragraph text to \"Ready\" and its colour to red, so the paragraph shows \"Ready\" in red at paragraph size.",
+          "promptDa": "Hvad vises i browservinduet, når JavaScript-koden er kørt?"
         },
         {
           "id": "web1.p11.q01",
@@ -2225,7 +2257,8 @@
               "label": "Nothing (the <p> element is empty)"
             }
           ],
-          "explanation": "The click handler runs once: text is \"Ready\", so it becomes \"Running\", and the handler writes \"Running\" into the paragraph."
+          "explanation": "The click handler runs once: text is \"Ready\", so it becomes \"Running\", and the handler writes \"Running\" into the paragraph.",
+          "promptDa": "Hvad vises efter det første klik?"
         },
         {
           "id": "web1.p11.q02",
@@ -2262,7 +2295,8 @@
               "label": "Nothing (the <p> element is empty)"
             }
           ],
-          "explanation": "The handler toggles the text on every click: Running, Ready, Running, Ready. After the fourth click the paragraph shows \"Ready\" again."
+          "explanation": "The handler toggles the text on every click: Running, Ready, Running, Ready. After the fourth click the paragraph shows \"Ready\" again.",
+          "promptDa": "Hvad vises efter det fjerde klik?"
         },
         {
           "id": "web1.p11.q03",
@@ -2323,7 +2357,8 @@
             }
           ],
           "oneToOne": true,
-          "explanation": "function () {} is the event handler, addEventListener() registers the event listener, \"click\" is the event type, and updating .textContent changes the content on the page."
+          "explanation": "function () {} is the event handler, addEventListener() registers the event listener, \"click\" is the event type, and updating .textContent changes the content on the page.",
+          "promptDa": "Match hvert kodestykke med dets rolle."
         },
         {
           "id": "web1.p12.q01",
@@ -2360,7 +2395,8 @@
               "label": "4"
             }
           ],
-          "explanation": "The JSON array holds two objects, one for the keyboard and one for the mouse."
+          "explanation": "The JSON array holds two objects, one for the keyboard and one for the mouse.",
+          "promptDa": "Hvor mange objekter er der i JSON-arrayet?"
         },
         {
           "id": "web1.p12.q02",
@@ -2401,7 +2437,8 @@
               "label": "undefined"
             }
           ],
-          "explanation": "Array indexes start at 0, so data[1] is the second object, the mouse, and .name reads its \"name\" property, \"Mouse\"."
+          "explanation": "Array indexes start at 0, so data[1] is the second object, the mouse, and .name reads its \"name\" property, \"Mouse\".",
+          "promptDa": "Hvilken værdi giver data[1].name?"
         },
         {
           "id": "web1.p12.q03",
@@ -2446,7 +2483,8 @@
               "label": "Keyboard Mouse"
             }
           ],
-          "explanation": "JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them."
+          "explanation": "JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them.",
+          "promptDa": "Hvad udskriver denne kode?"
         },
         {
           "id": "web1.p12.q04",
@@ -2508,7 +2546,8 @@
             }
           ],
           "oneToOne": true,
-          "explanation": "fetch(\"products.json\") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name."
+          "explanation": "fetch(\"products.json\") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name.",
+          "promptDa": "Match hvert kodestykke fra JavaScript-koden med dets formål."
         },
         {
           "id": "web1.p12.q05",
@@ -2546,7 +2585,8 @@
               "label": ".catch(error => {\n    console.log(\"Error loading data\");\n})"
             }
           ],
-          "explanation": "A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler."
+          "explanation": "A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler.",
+          "promptDa": "Du vil udskrive \"Error loading data\" i konsollen, hvis products.json ikke kan indlæses. Hvilken kode skal tilføjes?"
         }
       ]
     },
@@ -2614,7 +2654,8 @@
               "label": "Navigates to another page on the same website"
             }
           ],
-          "oneToOne": true
+          "oneToOne": true,
+          "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket."
         },
         {
           "id": "web1.archive.p01.q05",
@@ -2723,7 +2764,8 @@
               "label": "<th>"
             }
           ],
-          "allowTokenReuse": true
+          "allowTokenReuse": true,
+          "promptDa": "Tilføj en tabel til webstedet med oplysninger om programmet. Træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret."
         },
         {
           "id": "web1.archive.p03.q01",
@@ -2759,7 +2801,8 @@
               "id": "opt-2-columns",
               "label": "2"
             }
-          ]
+          ],
+          "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor."
         },
         {
           "id": "web1.archive.p04.q01",
@@ -2852,7 +2895,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "promptDa": "Hvordan placeres elementerne i gitteret?"
         },
         {
           "id": "web1.archive.p04.q03",
@@ -2945,7 +2989,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "promptDa": "Hvordan ser layoutet ud, hvis reglen for .a fjernes?"
         },
         {
           "id": "web1.archive.p04.q05",
@@ -2982,7 +3027,8 @@
               "id": "opt-new-row",
               "label": "It creates a new row automatically"
             }
-          ]
+          ],
+          "promptDa": "Hvad sker der, hvis der tilføjes et femte element?"
         },
         {
           "id": "web1.archive.p05.q03",
@@ -3020,7 +3066,8 @@
               "id": "opt-empty",
               "label": "\"\" (empty text)"
             }
-          ]
+          ],
+          "promptDa": "Hvilken af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor?"
         },
         {
           "id": "web1.archive.p10.q01",
@@ -3114,7 +3161,8 @@
               "column": 0,
               "label": "Paragraph"
             }
-          ]
+          ],
+          "promptDa": "Hvad vises i browservinduet, når JavaScript-koden er kørt?"
         }
       ]
     },
@@ -3182,6 +3230,7 @@
               "label": "Non-semantic"
             }
           ],
+          "promptDa": "Inddel følgende HTML-elementer i semantiske og ikke-semantiske elementer.",
           "learningObjective": "Classify HTML elements as semantic or non-semantic by the meaning they convey.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.semantic-elements"
         },
@@ -3248,6 +3297,7 @@
             }
           ],
           "oneToOne": true,
+          "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket.",
           "learningObjective": "Predict what happens when different href forms and target attributes are clicked.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.link-behaviour"
         },
@@ -3391,6 +3441,7 @@
               "label": "<em>"
             }
           ],
+          "promptDa": "Placér HTML-tags, så de er korrekt indlejret. Teksten \"The workshop starts on Friday.\" skal vises sådan: med kursiv, markeret som særlig vigtig, betonet.",
           "learningObjective": "Nest inline HTML elements correctly, closing tags in the reverse opening order.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.nesting"
         },
@@ -3434,6 +3485,7 @@
               "label": "<td scope=\"col\">Price</td>"
             }
           ],
+          "promptDa": "Hvilken HTML-kode gør en celle til kolonneoverskrift for datacellerne under den?",
           "learningObjective": "A th cell is a header. scope=\"col\" identifies the cells in its column.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q04"
         },
@@ -3477,6 +3529,7 @@
               "label": "courses/assets/guide.pdf"
             }
           ],
+          "promptDa": "Hvilken href fører fra /courses/web1/index.html til /courses/assets/guide.pdf uden at starte ved webstedets rod?",
           "learningObjective": "The first .. moves from /courses/web1/ to /courses/. The remaining segments select the PDF.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q05"
         },
@@ -3519,6 +3572,7 @@
               "label": "110px"
             }
           ],
+          "promptDa": "Hvor brede er <div>-elementerne i alt?",
           "learningObjective": "Compute the total rendered width of a content-box element from its width, padding, and border.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.box-model-width"
         },
@@ -3561,6 +3615,7 @@
               "label": "border"
             }
           ],
+          "promptDa": "Stilarket formaterer afsnittene, men angiver ingen bredde på dem. Hvilken egenskab på et forældreelement arves af børn uden en egen regel for egenskaben?",
           "learningObjective": "Distinguish inherited CSS properties such as color from non-inherited layout properties such as width, padding, and border.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.inheritance"
         },
@@ -3627,6 +3682,7 @@
             }
           ],
           "oneToOne": true,
+          "promptDa": "Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau.",
           "learningObjective": "Order element, class, id, and inline selectors by CSS specificity.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.specificity"
         },
@@ -3670,6 +3726,7 @@
               "label": "172px"
             }
           ],
+          "promptDa": "En boks har width: 200px, padding: 12px, border: 2px solid og box-sizing: border-box. Hvor bredt er indholdsområdet?",
           "learningObjective": "Both horizontal paddings and both borders are included in the declared 200px. The content has 200 − 24 − 4 = 172px.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q04"
         },
@@ -3713,6 +3770,7 @@
               "label": "[data-open] .active"
             }
           ],
+          "promptDa": "Alle selektorerne matcher det samme element. Hvilken selektor har størst specificitet, når oprindelse, vigtighed og kaskadelag er ens?",
           "learningObjective": "An ID beats any number of classes, attributes, and type selectors when comparing specificity.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q05"
         },
@@ -3751,6 +3809,7 @@
               "label": "3"
             }
           ],
+          "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 807px? Brug koden nedenfor.",
           "learningObjective": "Apply media-query precedence to decide how many columns render at a given width.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p03.media-query-columns"
         },
@@ -3800,6 +3859,7 @@
               "label": "The items shrink until they disappear"
             }
           ],
+          "promptDa": "Et billedgalleri bruger CSS-koden nedenfor. Hvad sker der, når elementerne ikke længere kan være på én linje?",
           "learningObjective": "Explain how flex-wrap moves overflowing items onto new lines in a flex container.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p03.flexbox-wrap"
         },
@@ -3935,6 +3995,7 @@
               ]
             }
           ],
+          "promptDa": "Hvordan placeres elementerne i gitteret?",
           "learningObjective": "Predict how auto-placement arranges items when one item spans every column.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.grid-layout-choice"
         },
@@ -3977,6 +4038,7 @@
               "label": "It creates a new column"
             }
           ],
+          "promptDa": "Hvad sker der, hvis der tilføjes et femte element?",
           "learningObjective": "Trace where auto-placement puts a fifth item after a full-width first row.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.fifth-item"
         },
@@ -4020,6 +4082,7 @@
               "label": "grid-column: 1 / 3"
             }
           ],
+          "promptDa": "Et CSS-grid har tre eksplicitte kolonner. Hvilken deklaration får et element til at spænde over kolonne to og tre?",
           "learningObjective": "The three columns are bounded by lines 1 through 4. Lines 2 and 4 enclose columns 2 and 3.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q03"
         },
@@ -4063,6 +4126,7 @@
               "label": "12px between adjacent rows"
             }
           ],
+          "promptDa": "Hvad tilføjer row-gap: 12px i et CSS-grid?",
           "learningObjective": "A row gap is a gutter between rows. The grid container’s outer spacing is controlled separately.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q04"
         },
@@ -4105,6 +4169,7 @@
               "label": "A13-239-1100"
             }
           ],
+          "promptDa": "Hvilket af de viste telefonnummerformater accepteres ifølge koden ovenfor?",
           "learningObjective": "Check candidate phone numbers against a digit-group pattern attribute.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.phone-pattern"
         },
@@ -4156,6 +4221,7 @@
             "valid",
             "invalid"
           ],
+          "promptDa": "Inddel de mulige aldersværdier efter, om de accepteres af feltets validering.",
           "learningObjective": "Classify age values against the min and max attributes of a number input.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.age-validity-matrix"
         },
@@ -4199,6 +4265,7 @@
               "label": "Omit both names and use distinct values"
             }
           ],
+          "promptDa": "To radioknapper i samme formular skal indsende ét leveringsvalg med navnet delivery. Hvordan skal deres name- og value-attributter sættes?",
           "learningObjective": "Radio buttons sharing a name in the same form are a group. The selected radio contributes its value under that name.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q03"
         },
@@ -4242,6 +4309,7 @@
               "label": "An entry with the value disabled"
             }
           ],
+          "promptDa": "En formular indeholder et deaktiveret inputfelt med name sat og værdien Ada. Hvad sender browserens almindelige formularindsendelse for dette felt?",
           "learningObjective": "Disabled controls are excluded when the browser constructs the form data.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q04"
         },
@@ -4284,6 +4352,7 @@
               "label": "<img src=\"pottery.jpg\" alt=\"A potter shaping a clay bowl\">"
             }
           ],
+          "promptDa": "Siden viser pottery.jpg, et billede med motivet \"En keramiker former en lerskål\". Hvilket billedelement er det mest tilgængelige valg?",
           "learningObjective": "Choose meaningful alt text for an informative image and reject generic or missing alt values.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.alt-text"
         },
@@ -4326,6 +4395,7 @@
               "label": "<span>"
             }
           ],
+          "promptDa": "Hvilket element kan som standard få fokus og aktiveres med tastaturet uden ekstra attributter eller scripts?",
           "learningObjective": "Identify elements that receive keyboard focus by default, without extra attributes or scripts.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.keyboard-focus"
         },
@@ -4369,6 +4439,7 @@
               "label": "aria-hidden=\"true\" on the button"
             }
           ],
+          "promptDa": "En knap med kun et ikon åbner indkøbskurven. Hvordan får knappen et brugbart tilgængeligt navn?",
           "learningObjective": "An aria-label gives the button a name assistive technology can announce. Focusability and CSS classes do not supply that name.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.q03"
         },
@@ -4411,6 +4482,7 @@
               "label": "Start"
             }
           ],
+          "promptDa": "Hvad bliver udskrevet først?",
           "learningObjective": "Trace a shadowed local variable to predict the first console output.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.shadowed-output"
         },
@@ -4454,6 +4526,7 @@
               "label": "A ReferenceError occurs"
             }
           ],
+          "promptDa": "I en funktion deklareres var total = 2 i en if-blok, som bliver udført. Hvad kan koden efter blokken i samme funktion læse fra total?",
           "learningObjective": "A var declaration is scoped to the function. Once its assignment executes, the value is also readable after the block.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.q02"
         },
@@ -4511,6 +4584,7 @@
             }
           ],
           "allowReuse": true,
+          "promptDa": "Inddel udsagnene efter, om de gælder for const, let eller var. Svarmulighederne kan genbruges.",
           "learningObjective": "Map declaration statements to the const, let, or var keyword they describe.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.declaration-matching"
         },
@@ -4554,6 +4628,7 @@
               "label": "const cart = { count: 2 };"
             }
           ],
+          "promptDa": "Efter const cart = { count: 1 }: Hvilken linje er gyldig og ændrer count til 2?",
           "learningObjective": "const prevents reassignment of the variable. The ordinary object it refers to still permits changes to its properties.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.q02"
         },
@@ -4596,6 +4671,7 @@
               "label": "7"
             }
           ],
+          "promptDa": "Hvad udskriver kaldet til console.log()?",
           "learningObjective": "Evaluate a nested function call and predict the formatted console output.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.nested-call-output"
         },
@@ -4646,6 +4722,7 @@
               "label": "7"
             }
           ],
+          "promptDa": "Hvad returnerer det tredje kald til next()?",
           "learningObjective": "Trace a counter closure to predict the value returned by the third call.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.closure-counter"
         },
@@ -4689,6 +4766,7 @@
               "label": "null"
             }
           ],
+          "promptDa": "Hvilken værdi giver et JavaScript-funktionskald, når funktionen når slutningen uden en return-sætning?",
           "learningObjective": "JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.q03"
         },
@@ -4788,6 +4866,7 @@
               "label": "Paragraph"
             }
           ],
+          "promptDa": "Hvad vises i browservinduet, når JavaScript-koden er kørt?",
           "learningObjective": "Predict the browser window after textContent and style.color updates run.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p10.browser-output"
         },
@@ -4830,6 +4909,7 @@
               "label": "innerHTML"
             }
           ],
+          "promptDa": "Et script indsætter brugerens tekst i et afsnit. Hvilken egenskab på elementet viser indholdet som almindelig tekst uden at fortolke eventuelle HTML-tags?",
           "learningObjective": "Choose textContent over innerHTML when learner-supplied text must never be parsed as HTML.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p10.textcontent-vs-innerhtml"
         },
@@ -4872,6 +4952,7 @@
               "label": "Nothing (the <p> element is empty)"
             }
           ],
+          "promptDa": "Hvad vises efter det 4. klik?",
           "learningObjective": "Simulate repeated click handling to predict the toggled message text.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.toggle-clicks"
         },
@@ -4914,6 +4995,7 @@
               "label": "unbind()"
             }
           ],
+          "promptDa": "Klikhåndteringen skal stoppe, når brugeren forlader afsnittet. Hvilken metode fjerner en hændelseshåndtering oprettet med addEventListener()?",
           "learningObjective": "Name the method that removes a handler registered with addEventListener.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.remove-event-listener"
         },
@@ -4957,6 +5039,7 @@
               "label": "event.preventDefault()"
             }
           ],
+          "promptDa": "Hvad forhindrer browserens almindelige formularindsendelse i en submit-hændelseshåndtering uden at forhindre andre lyttere i at køre?",
           "learningObjective": "Preventing the default action and stopping event propagation are separate operations.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.q03"
         },
@@ -4999,6 +5082,7 @@
               "label": "849"
             }
           ],
+          "promptDa": "Hvad udskriver console.log()?",
           "learningObjective": "Read a JSON array by index and access a property of the selected record.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.json-indexing"
         },
@@ -5041,6 +5125,7 @@
               "label": "response.rejected"
             }
           ],
+          "promptDa": "fetch-kaldet afsluttes med HTTP 404 Not Found, uden at dets promise afvises. Hvad skal koden kontrollere for at opdage det?",
           "learningObjective": "Distinguish rejected fetch promises from resolved HTTP errors and check response.ok for the latter.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.fetch-status-check"
         },
@@ -5084,6 +5169,7 @@
               "label": "const data = await fetch(\"products.json\");"
             }
           ],
+          "promptDa": "Hvilken omskrivning af .then(response => response.json()) opfører sig på samme måde i en async-funktion?",
           "learningObjective": "Rewrite a .then fetch chain as an equivalent async/await sequence.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.async-await"
         },
@@ -5127,6 +5213,7 @@
               "label": "{active:true}"
             }
           ],
+          "promptDa": "Hvilken streng er gyldig JSON for et objekt med en boolesk egenskab ved navn active?",
           "learningObjective": "JSON object keys use double quotes, and the boolean literals are lowercase true and false.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q04"
         },
@@ -5170,6 +5257,7 @@
               "label": "await JSON.stringify(response)"
             }
           ],
+          "promptDa": "Hvilket udtryk læser og fortolker JSON-indholdet fra response, når response er et Fetch Response-objekt?",
           "learningObjective": "Response.json() consumes the body asynchronously and parses its JSON text into a JavaScript value.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q05"
         }

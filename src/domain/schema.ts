@@ -128,6 +128,7 @@ const questionBaseSchema = z
     id: nonEmptyId,
     courseId: nonEmptyId,
     prompt: z.string(),
+    promptDa: z.string().trim().min(1).optional(),
     topics: z.array(nonEmptyId),
     provenance: provenanceSchema,
     material: materialSchema.optional(),

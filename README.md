@@ -4,8 +4,11 @@ School Exam Simulator is a local-first React and TypeScript application for prac
 
 - **WEB1 Web Development** offers a 40-question reconstruction and a 40-question generated mock.
 - **PRO1 Programming 1 (Java)** offers a 40-question mock and untimed topic drills with notes-based refreshers. Streams and lambda expressions appear only in optional drills.
+- **Mundtlig PRO1** offers three Danish-first oral practice cases with English prompts, UML diagrams, Java starters to use in your IDE, and example solutions for self-review. An optional 25-minute timer is a practice target, not a time limit.
 
-The full-length exams use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are displayed as text, and attempts are stored in the browser.
+Every question has an English and a Danish prompt. Answer choices and code in the original written exams stay as authored. The written mocks use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are not executed in the browser, and written attempts are stored locally.
+
+For oral practice, download `OralPractice.java`, open it in your IDE, and work through the prompts before revealing examples. The complete reference solution includes Java assertions; run `javac OralPractice.java` followed by `java -ea OralPractice` using Java 17 or newer. Oral practice is not added to written attempt history.
 
 ## Prerequisites
 

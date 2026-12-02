@@ -19,6 +19,7 @@ import type {
   VisualChoiceQuestion,
   VisualCompletionQuestion,
 } from '../../domain/types';
+import { reconstructedPromptDa } from './prompts-da';
 
 /**
  * Small typed authoring helpers for WEB1 content. They add no behaviour: they
@@ -230,7 +231,10 @@ export const web1Bank = (id: string, questions: Question[]): QuestionBank => ({
   id,
   courseId: WEB1_COURSE_ID,
   version: 1,
-  questions,
+  questions: questions.map((question) => ({
+    ...question,
+    promptDa: question.promptDa ?? reconstructedPromptDa(question.id),
+  })),
 });
 
 export const web1Page = (id: string, title: string, questionIds: string[], materials?: Material[]): ExamPage => ({

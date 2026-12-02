@@ -29,6 +29,7 @@
           "courseId": "synthetic-text",
           "type": "matrix",
           "prompt": "Classify each statement about the passage.",
+          "promptDa": "Klassificér hvert udsagn om teksten.",
           "topics": ["synthetic-text.claims"],
           "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
           "material": {

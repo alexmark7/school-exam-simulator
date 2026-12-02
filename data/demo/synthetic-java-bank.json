@@ -34,6 +34,7 @@
           "courseId": "synthetic-java",
           "type": "single-select",
           "prompt": "Which type stores a whole-number value in this example?",
+          "promptDa": "Hvilken type gemmer et heltal i dette eksempel?",
           "topics": ["synthetic-java.variables"],
           "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
           "material": {
@@ -55,6 +56,7 @@
           "courseId": "synthetic-java",
           "type": "matrix",
           "prompt": "Classify each statement about the loop.",
+          "promptDa": "Angiv, om hvert udsagn om løkken er sandt eller falsk.",
           "topics": ["synthetic-java.control-flow"],
           "provenance": { "source": "generated", "note": "Synthetic demonstration question." },
           "material": {
