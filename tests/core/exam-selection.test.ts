@@ -10,6 +10,12 @@ import { web1ReconstructedBank } from '../../src/data/web1/reconstructed-exam';
 import { gradeExam } from '../../src/core/grading/grader';
 import { buildCorrectAnswer } from '../data/helpers/reference-grader';
 import type { AnswerValue, Exam, Question } from '../../src/domain/types';
+import {
+  applyOrder,
+  buildGenerated,
+  typeKeyOf,
+  type QuestionGenerator,
+} from '../../src/core/exams/generators';
 
 const reconstructedExam = (): Exam => {
   const exam = web1CourseBundle.exams.find((entry) => entry.id === 'web1.reconstructed.exam');
@@ -175,5 +181,96 @@ describe('exam selection: topic practice', () => {
     // Answers to filtered-out questions are ignored, never graded.
     expect(result.ignoredAnswerIds).toHaveLength(30);
     expect(result.topicTotals.map((total) => total.topicId).sort()).toEqual([...TOPICS].sort());
+  });
+});
+
+const singleSelect: Question = {
+  id: 'demo.q1',
+  courseId: 'demo',
+  type: 'single-select',
+  prompt: 'Pick one',
+  topics: ['demo.t1'],
+  provenance: { source: 'generated' },
+  grading: { mode: 'exact', expected: 'a', maxPoints: 1 },
+  options: [
+    { id: 'a', label: 'A' },
+    { id: 'b', label: 'B' },
+    { id: 'c', label: 'C' },
+  ],
+};
+
+const stubGenerator: QuestionGenerator = {
+  id: 'g@1',
+  topics: ['demo.t1'],
+  typeKey: 'single-select',
+  build: (seed, instanceId) => ({
+    questions: [{ ...singleSelect, id: instanceId, prompt: `Seeded ${seed}` }],
+  }),
+};
+
+const drawnExam = (overrides: Partial<Exam> = {}): Exam => ({
+  id: 'demo.exam',
+  courseId: 'demo',
+  blueprintId: 'demo.bp',
+  title: 'Demo',
+  version: 1,
+  pages: [{ id: 'p1', title: 'Page 1', questionIds: ['demo.q1'] }],
+  ...overrides,
+});
+
+describe('exam selection: shuffled and generated questions', () => {
+  it('reorders options by the exam order map', () => {
+    const ordered = applyOrder(singleSelect, { options: ['c', 'a', 'b'] });
+    if (ordered.type !== 'single-select') throw new Error('expected single-select');
+    expect(ordered.options.map((option) => option.id)).toEqual(['c', 'a', 'b']);
+    expect(singleSelect.type === 'single-select' && singleSelect.options[0].id).toBe('a');
+  });
+
+  it('keeps the original order for fixed-order questions', () => {
+    const fixed = { ...singleSelect, fixedOrder: true };
+    expect(applyOrder(fixed, { options: ['c', 'a', 'b'] })).toBe(fixed);
+  });
+
+  it('ignores an order that is not a permutation', () => {
+    expect(applyOrder(singleSelect, { options: ['c', 'a'] })).toBe(singleSelect);
+  });
+
+  it('applies the order map while resolving an exam', () => {
+    const exam = drawnExam({ order: { 'demo.q1': { options: ['b', 'c', 'a'] } } });
+    const [question] = resolveExamQuestions(exam, [singleSelect]);
+    if (question.type !== 'single-select') throw new Error('expected single-select');
+    expect(question.options.map((option) => option.id)).toEqual(['b', 'c', 'a']);
+  });
+
+  it('rebuilds generated instances from their generator and seed', () => {
+    const exam = drawnExam({
+      pages: [{ id: 'p1', title: 'Page 1', questionIds: ['demo.q1', 'g@1~s'] }],
+      generated: [{ generatorId: 'g@1', seed: 's' }],
+    });
+    const generators = new Map([[stubGenerator.id, stubGenerator]]);
+    const questions = resolveExamQuestions(exam, [singleSelect], generators);
+    expect(questions.map((question) => question.id)).toEqual(['demo.q1', 'g@1~s']);
+    expect(questions[1].prompt).toBe('Seeded s');
+  });
+
+  it('throws on an unknown generator', () => {
+    expect(() =>
+      buildGenerated({ generatorId: 'g@2', seed: 's' }, new Map([[stubGenerator.id, stubGenerator]])),
+    ).toThrow(/unknown generator g@2/);
+  });
+
+  it('throws when a generator returns IDs outside its instance', () => {
+    const rogue: QuestionGenerator = { ...stubGenerator, build: () => ({ questions: [singleSelect] }) };
+    expect(() => buildGenerated({ generatorId: 'g@1', seed: 's' }, new Map([['g@1', rogue]]))).toThrow(
+      /g@1~s/,
+    );
+  });
+
+  it('classifies typed code completion separately from token code completion', () => {
+    const typed = { ...singleSelect, type: 'code-completion', code: '{{s}}', slots: [{ id: 's' }], inputMode: 'typed' } as unknown as Question;
+    const tokens = { ...typed, inputMode: undefined } as unknown as Question;
+    expect(typeKeyOf(typed)).toBe('typed');
+    expect(typeKeyOf(tokens)).toBe('code-completion');
+    expect(typeKeyOf(singleSelect)).toBe('single-select');
   });
 });

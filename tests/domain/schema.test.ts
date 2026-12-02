@@ -215,4 +215,56 @@ describe('domain import schema', () => {
     expect(parsedVisual.choices[0].layout?.[0]).toMatchObject({ columnSpan: 2, label: 'A' });
     expect(parsedVisual.grading.expected).toBe('choice-a');
   });
+
+  it('keeps Danish answer text, note tags, and fixed option order', () => {
+    const bundle = structuredClone(syntheticJavaBundle) as unknown as TestBundle;
+    const single = bundle.questionBanks[0].questions[0] as unknown as Record<string, unknown> & {
+      options: Array<Record<string, unknown>>;
+    };
+    single.options[0].labelDa = 'heltal';
+    single.explanationDa = 'Forklaring på dansk.';
+    single.noteId = 'java.04-variables';
+    single.noteSection = 'Primitive types';
+    single.fixedOrder = true;
+    bundle.questionBanks[0].questions[1].columnsDa = ['Sand', 'Falsk'];
+    (bundle.course.topics[0] as Record<string, unknown>).drillOnly = true;
+
+    const result = importBundleSchema.parse(bundle);
+    const parsed = result.questionBanks[0].questions[0];
+    if (parsed.type !== 'single-select') throw new Error('expected single-select');
+    expect(parsed.options[0].labelDa).toBe('heltal');
+    expect(parsed).toMatchObject({
+      explanationDa: 'Forklaring på dansk.',
+      noteId: 'java.04-variables',
+      noteSection: 'Primitive types',
+      fixedOrder: true,
+    });
+    const matrix = result.questionBanks[0].questions[1];
+    if (matrix.type !== 'matrix') throw new Error('expected matrix');
+    expect(matrix.columnsDa).toEqual(['Sand', 'Falsk']);
+    expect(result.course.topics[0].drillOnly).toBe(true);
+  });
+
+  it('keeps draw, seed, order, and generated references on exams', () => {
+    const bundle = structuredClone(syntheticJavaBundle) as unknown as TestBundle;
+    const exam = bundle.exams[0] as unknown as Record<string, unknown>;
+    exam.draw = { kind: 'drill', topicIds: ['synthetic-java.variables'], size: 10 };
+    exam.seed = 'abc123def456';
+    exam.order = { 'synthetic-java.q1': { options: ['decimal', 'integer', 'text'] } };
+    exam.generated = [{ generatorId: 'synthetic-java.gen.sum@1', seed: 'abc123def456:p1' }];
+
+    const result = importBundleSchema.parse(bundle);
+    expect(result.exams[0]).toMatchObject({
+      draw: { kind: 'drill', topicIds: ['synthetic-java.variables'], size: 10 },
+      seed: 'abc123def456',
+      order: { 'synthetic-java.q1': { options: ['decimal', 'integer', 'text'] } },
+      generated: [{ generatorId: 'synthetic-java.gen.sum@1', seed: 'abc123def456:p1' }],
+    });
+  });
+
+  it('rejects a malformed draw description', () => {
+    const bundle = structuredClone(syntheticJavaBundle) as unknown as TestBundle;
+    (bundle.exams[0] as unknown as Record<string, unknown>).draw = { kind: 'drill', topicIds: [], size: 0 };
+    expect(importBundleSchema.safeParse(bundle).success).toBe(false);
+  });
 });

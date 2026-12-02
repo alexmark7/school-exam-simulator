@@ -20,6 +20,15 @@ export function topicPracticeExamId(examId: string, topicIds: readonly string[])
   return `${examId}:practice:${[...topicIds].sort().join('+')}`;
 }
 
+/** The topics of an old `…:practice:a+b` exam ID, or undefined for any other ID. */
+export function parseLegacyPracticeTopics(examId: string): string[] | undefined {
+  const marker = ':practice:';
+  const at = examId.indexOf(marker);
+  if (at < 0) return undefined;
+  const topics = examId.slice(at + marker.length).split('+').filter((id) => id.length > 0);
+  return topics.length > 0 ? topics : undefined;
+}
+
 /**
  * Builds the topic practice exam. Throws when no topic is requested, when the
  * exam references questions missing from `questions`, or when the requested
@@ -91,28 +100,4 @@ export function selectTopicPractice(
     pages,
     ...(groups.size > 0 ? { practiceSelection: { sourceExamId: exam.id, topicIds: requested.sort() } } : {}),
   };
-}
-
-/** Rebuilds only opt-in topic drills; a retry of a full exam keeps its snapshot. */
-export function nextTopicPractice(
-  previous: Exam,
-  sources: readonly Exam[],
-  topicIds: readonly string[],
-  questions: QuestionSourceLike,
-): Exam | undefined {
-  // Existing practice snapshots predate explicit selection metadata.
-  const source = sources.find((exam) =>
-    exam.practiceOnly &&
-    (previous.practiceSelection
-      ? exam.id === previous.practiceSelection.sourceExamId
-      : previous.id.startsWith(`${exam.id}:practice:`)) &&
-    exam.pages.some((page) => page.practiceGroup !== undefined),
-  );
-  if (!source) return undefined;
-  const selected = previous.practiceSelection?.topicIds ??
-    previous.id.slice(`${source.id}:practice:`.length).split('+');
-  if (selected.some((id) => !topicIds.includes(id)) ||
-      topicPracticeExamId(source.id, selected) !== previous.id) return undefined;
-  const next = selectTopicPractice(source, selected, questions, previous);
-  return next.practiceSelection ? next : undefined;
 }

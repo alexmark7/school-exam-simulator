@@ -276,6 +276,7 @@ export function CodeAnnotationQuestion({
                 <TileButton
                   tileId={annotation.id}
                   label={annotation.label}
+                  labelDa={annotation.labelDa}
                   selected={selection.selectedItemId === annotation.id}
                   usedSomewhere={used}
                   onSelect={() => selection.select(annotation.id, annotation.label)}

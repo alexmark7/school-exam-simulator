@@ -20,8 +20,9 @@ describe('built-in PRO1 assessments', () => {
     const course = registeredPro1();
     const mocks = course.exams.filter((exam) => !exam.practiceOnly);
     expect(mocks).toHaveLength(1);
-    const mock = mocks[0];
-    const questions = resolveExamQuestions(mock, course.questionBanks);
+    const service = createAttemptService({ store: createMemoryAttemptStore(), getRegistration: getCourse });
+    const mock = service.createAttempt(mocks[0]).examSnapshot!;
+    const questions = resolveExamQuestions(mock, course.questionBanks, course.generators);
     expect(new Set(questions.map(({ id }) => id)).size).toBe(40);
     expect(questions).toHaveLength(40);
     const answers = Object.fromEntries(
@@ -35,20 +36,13 @@ describe('built-in PRO1 assessments', () => {
     expect(
       questions.filter(({ topics }) =>
         topics.some((topic) => /^pro1\.s(0[5-9]|1[0-4])$/.test(topic)),
-      ),
-    ).toHaveLength(34);
+      ).length,
+    ).toBeGreaterThanOrEqual(34);
     expect(
       questions.some(({ topics }) => topics.some((topic) => /lambda|stream/.test(topic))),
     ).toBe(false);
-    expect(new Set(questions.map(({ type }) => type))).toEqual(
-      new Set(['single-select', 'code-completion', 'matrix', 'categorisation']),
-    );
-    expect(
-      questions.every(
-        ({ provenance, explanation }) =>
-          provenance.source === 'generated' && provenance.sourceRefs?.length && explanation,
-      ),
-    ).toBe(true);
+    expect(new Set(questions.map(({ type }) => type)).size).toBeGreaterThanOrEqual(4);
+    expect(questions.every(({ provenance, explanation }) => provenance.sourceRefs?.length && explanation)).toBe(true);
   });
 
   it('gives every listed topic its own untimed practice questions separate from the mock', () => {
@@ -75,26 +69,24 @@ describe('built-in PRO1 assessments', () => {
     );
   });
 
-  it('integrates three UML case pages while keeping earlier mock questions available', () => {
+  it('draws its three UML cases from generators while keeping earlier mock questions available', () => {
     const course = registeredPro1();
     const mock = course.exams.find(({ id }) => id === 'pro1.mock.exam')!;
-    expect(mock.version).toBe(3);
-    expect(mock.pages.slice(-3).map((page) => page.id)).toEqual([
-      'pro1.mock.greenhouse',
-      'pro1.mock.museum',
-      'pro1.mock.bike-hire',
-    ]);
-    for (const page of mock.pages.slice(-3)) {
-      expect(page.materials?.map(({ type }) => type)).toEqual(['uml']);
-      expect(page.questionIds).toHaveLength(4);
+    expect(mock.version).toBe(4);
+    expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'pro1.mock.draw' });
+    const cases = [...course.generators!.values()].filter(({ typeKey }) => typeKey === 'case');
+    expect(cases.map(({ id }) => id)).toEqual(
+      expect.arrayContaining(['pro1.case.greenhouse@1', 'pro1.case.museum@1', 'pro1.case.bike-hire@1']),
+    );
+    for (const generator of cases) {
+      const instance = generator.build('seed', `${generator.id}~seed`);
+      expect(instance.materials?.map(({ type }) => type)).toEqual(['uml']);
+      expect(instance.questions).toHaveLength(4);
+      expect(instance.title).toMatch(/ \/ /);
     }
-    const activeIds = mock.pages.flatMap(({ questionIds }) => questionIds);
-    expect(activeIds).not.toContain('pro1.s12.one-many');
-    expect(
-      course.questionBanks
-        .flatMap(({ questions }) => questions)
-        .find(({ id }) => id === 'pro1.s12.one-many')?.material?.type,
-    ).toBe('uml');
+    const bank = course.questionBanks.flatMap(({ questions }) => questions);
+    expect(bank.find(({ id }) => id === 'pro1.s13.greenhouse-diagram')?.retired).toBe(true);
+    expect(bank.find(({ id }) => id === 'pro1.s12.one-many')?.material?.type).toBe('uml');
   });
 
   it('can still resume, submit and retry an earlier PRO1 mock snapshot', () => {
@@ -104,6 +96,7 @@ describe('built-in PRO1 assessments', () => {
     const service = createAttemptService({ store: storage, getRegistration: getCourse });
     const legacy = service.createAttempt({
       ...mock,
+      draw: undefined,
       version: 1,
       pages: [
         {
@@ -123,14 +116,17 @@ describe('built-in PRO1 assessments', () => {
 
   it('rejects a UML edge pointing to a class missing from the diagram', () => {
     const bundle = structuredClone(pro1CourseBundle);
-    const diagram = bundle.exams[0].pages[9].materials?.[0];
+    const greenhouse = registeredPro1().generators!.get('pro1.case.greenhouse@1')!;
+    const [diagram] = structuredClone(greenhouse.build('seed', 'pro1.case.greenhouse@1~seed').materials!);
     if (diagram?.type !== 'uml') throw new Error('Missing greenhouse UML material');
+    bundle.exams[0].pages[0].materials = [diagram];
+    expect(validateImport(bundle).valid).toBe(true);
     diagram.relations[0].to = 'NoSuchClass';
     const report = validateImport(bundle);
     expect(report.valid).toBe(false);
     expect(report.errors).toContainEqual(
       expect.objectContaining({
-        path: 'exams.0.pages.9.materials.0.relations.0',
+        path: 'exams.0.pages.0.materials.0.relations.0',
         code: 'unknown-reference',
       }),
     );

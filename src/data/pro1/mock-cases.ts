@@ -1,7 +1,7 @@
 import type { ExamPage, Question, UmlMaterial } from '../../domain/types';
 import { questionsFor } from './questions';
 
-type Case = {
+export type Case = {
   id: string;
   title: string;
   owner: string;
@@ -18,7 +18,7 @@ type Case = {
   operation: 'filter' | 'count' | 'find';
 };
 
-const specs: Case[] = [
+export const caseSpecs: Case[] = [
   {
     id: 'greenhouse',
     title: 'Drivhuset / The greenhouse',
@@ -69,7 +69,7 @@ const specs: Case[] = [
   },
 ];
 
-function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
+export function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
   const {
     id,
     title,
@@ -358,4 +358,4 @@ ${initialise}    for (${base} item : {{source}}) {
   };
 }
 
-export const pro1MockCases = specs.map(buildCase);
+export const pro1MockCases = caseSpecs.map(buildCase);

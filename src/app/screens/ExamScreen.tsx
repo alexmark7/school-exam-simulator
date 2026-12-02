@@ -6,7 +6,7 @@ import { SubmissionDialog, type SubmissionEntry } from '../components/Submission
 import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
-import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import { resolveExamPages, resolveExamQuestions } from '../../core/exams/exam-selection';
 import type { AnswerValue, CourseRegistration, Question } from '../../domain/types';
 import type { AppStore, AppState, CourseSession, ExamUiState } from '../state/app-store';
 import { answerProgress, emptyAnswerFor, type AnswerProgress } from '../state/answer-status';
@@ -90,11 +90,20 @@ export function ExamScreen({
   const questions = useMemo(() => {
     if (!snapshot) return null;
     try {
-      return resolveExamQuestions(snapshot, course.questionBanks);
+      return resolveExamQuestions(snapshot, course.questionBanks, course.generators);
     } catch {
       return null;
     }
-  }, [snapshot, course.questionBanks]);
+  }, [snapshot, course.questionBanks, course.generators]);
+
+  const pages = useMemo(() => {
+    if (!snapshot) return null;
+    try {
+      return resolveExamPages(snapshot, course.generators);
+    } catch {
+      return null;
+    }
+  }, [snapshot, course.generators]);
 
   useEffect(() => {
     if (attemptId === undefined) return;
@@ -178,7 +187,7 @@ export function ExamScreen({
   }
 
   const examUi = state.examUi[courseId] ?? freshExamUi();
-  const page = snapshot.pages[pageIndex];
+  const page = (pages ?? snapshot.pages)[pageIndex];
   const hasSharedUml = page.materials?.some(({ type }) => type === 'uml') ?? false;
 
   const byId = new Map(questions.map((question) => [question.id, question]));

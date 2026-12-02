@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import committedBundle from '../../data/web1/web1-course-bundle.json';
+import { courseExtensions } from '../../src/data/registrations';
 import {
   checkWeb1MigrationFidelity,
   legacyWeb1Pages,
@@ -88,11 +89,16 @@ describe('WEB1 course bundle structure', () => {
     expect(report.valid).toBe(true);
   });
 
-  it('registers as a course with 12 topics and its two learner exams', () => {
-    registerCourse(web1CourseBundle, { replaceExisting: true });
+  it('registers as a course with 12 exam topics, 3 drill-only topics and its two learner exams', () => {
+    registerCourse(web1CourseBundle, { replaceExisting: true, extensions: courseExtensions.web1 });
     const course = getCourse('web1');
 
-    expect(course?.topics.map((topic) => topic.id)).toEqual([...WEB1_TOPIC_IDS]);
+    expect(course?.topics.map((topic) => topic.id)).toEqual([
+      ...WEB1_TOPIC_IDS,
+      'web1.web-foundations',
+      'web1.web-design-ux',
+      'web1.js-dates-regex-timers',
+    ]);
     expect(course?.topics.every((topic) => topic.courseId === 'web1')).toBe(true);
     expect(course?.blueprintIds).toEqual(['web1.reconstructed.blueprint', 'web1.generated.blueprint.v2', 'web1.generated.blueprint']);
     expect(course?.examIds).toEqual(['web1.reconstructed.exam', 'web1.generated.mock.exam']);
@@ -335,9 +341,8 @@ function collectExpectedIds(question: Question): string[] {
 }
 
 describe('WEB1 generated mock bank', () => {
-  it('fills the same 12-page structure with generated-only questions', () => {
-    expect(GENERATED_EXAM?.pages).toHaveLength(12);
-    expect(GENERATED_EXAM?.pages.flatMap((page) => page.questionIds)).toHaveLength(40);
+  it('draws the mock per attempt and keeps the 40 generated-only bank questions', () => {
+    expect(GENERATED_EXAM?.draw).toEqual({ kind: 'blueprint', blueprintId: 'web1.generated.draw' });
     expect(GENERATED_BANK?.questions).toHaveLength(40);
     (GENERATED_BANK?.questions ?? []).forEach((question) => {
       expect(question.provenance.source).toBe('generated');

@@ -1,0 +1,279 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { createDrill, drawExam, drawPagesFor } from '../../src/core/exams/draw';
+import { resolveExamPages, resolveExamQuestions } from '../../src/core/exams/exam-selection';
+import { gradeQuestion } from '../../src/core/grading/grader';
+import { generateWeb1Mock } from '../../src/data/generate-web1-mock';
+import { notesManifest } from '../../src/data/pools/notes-manifest';
+import { courseExtensions } from '../../src/data/registrations';
+import { web1CourseBundle } from '../../src/data/web1/course';
+import { getCourse, registerCourse } from '../../src/domain/course-registry';
+import type { CourseRegistration, Exam, Question } from '../../src/domain/types';
+import { validateImport } from '../../src/domain/validate-import';
+import { buildCorrectAnswer } from './helpers/reference-grader';
+
+const SEEDS = Array.from({ length: 50 }, (_, index) => `drawn-exams-${index}`);
+const PRO1_COUNTS = [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4];
+const WEB1_COUNTS = [5, 5, 2, 4, 4, 3, 2, 2, 3, 2, 3, 5];
+const OPTIONAL_JAVA = ['pro1.lambdas', 'pro1.streams', 'pro1.javadoc'];
+
+const pro1 = () => getCourse('pro1') as CourseRegistration;
+const web1 = () => getCourse('web1') as CourseRegistration;
+const examOf = (course: CourseRegistration, id: string) =>
+  course.exams.find((exam) => exam.id === id) as Exam;
+
+function draw(course: CourseRegistration, examId: string, seed: string) {
+  const exam = drawExam({
+    exam: examOf(course, examId),
+    pages: drawPagesFor(course, examOf(course, examId)),
+    questions: course.questionBanks.flatMap((bank) => bank.questions),
+    generators: course.generators ?? new Map(),
+    seed,
+    recentIds: new Set(),
+  });
+  return { exam, questions: resolveExamQuestions(exam, course.questionBanks, course.generators) };
+}
+
+function expectFullMarks(question: Question) {
+  const result = gradeQuestion(question, buildCorrectAnswer(question));
+  expect(result.points, question.id).toBe(question.grading.maxPoints);
+}
+
+const liveQuestions = (course: CourseRegistration) =>
+  course.questionBanks.flatMap((bank) => bank.questions).filter((question) => !question.retired);
+
+describe('drawn PRO1 mock', () => {
+  it('is a version 4 definition drawn from its blueprint', () => {
+    const mock = examOf(pro1(), 'pro1.mock.exam');
+    expect(mock.version).toBe(4);
+    expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'pro1.mock.draw' });
+    expect(pro1().generators?.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it('draws 40 questions on 12 pages, never optional topics, and three different UML cases', () => {
+    const variants = new Set<string>();
+    for (const seed of SEEDS) {
+      const { exam, questions } = draw(pro1(), 'pro1.mock.exam', seed);
+      expect(
+        exam.pages.map((page) => page.questionIds.length),
+        seed,
+      ).toEqual(PRO1_COUNTS);
+      expect(questions).toHaveLength(40);
+      expect(
+        questions.filter((question) =>
+          question.topics.some((topic) => OPTIONAL_JAVA.includes(topic)),
+        ),
+      ).toEqual([]);
+      const cases = exam.generated?.filter((ref) => ref.generatorId.startsWith('pro1.case.')) ?? [];
+      expect(cases).toHaveLength(3);
+      expect(new Set(cases.map((ref) => ref.generatorId)).size, seed).toBe(3);
+      resolveExamPages(exam, pro1().generators).slice(-3).forEach((page) => {
+        expect(
+          page.materials?.map((material) => material.type),
+          seed,
+        ).toEqual(['uml']);
+      });
+      expect(
+        exam.pages
+          .slice(-3)
+          .map((page) => page.title)
+          .every((title) => / \/ /.test(title)),
+      ).toBe(true);
+      questions.forEach(expectFullMarks);
+      variants.add(
+        questions
+          .slice(0, 28)
+          .map((question) => question.id)
+          .join(),
+      );
+    }
+    expect(variants.size).toBeGreaterThan(40);
+  });
+
+  it('draws a case page with the typed loop and the diagram as a valid import', () => {
+    const { exam } = draw(pro1(), 'pro1.mock.exam', 'valid');
+    const questions = resolveExamQuestions(exam, pro1().questionBanks, pro1().generators);
+    expect(
+      questions
+        .slice(-12)
+        .filter(
+          (question) => question.type === 'code-completion' && question.inputMode === 'typed',
+        ),
+    ).toHaveLength(3);
+    const bundle = {
+      schemaVersion: 1 as const,
+      course: {
+        id: 'pro1',
+        title: 'PRO1',
+        topics: pro1().topics,
+        blueprintIds: pro1().blueprintIds,
+        examIds: [exam.id],
+      },
+      blueprints: pro1().blueprints,
+      questionBanks: pro1().questionBanks,
+      exams: [exam],
+    };
+    expect(validateImport(bundle).errors).toEqual([]);
+  });
+});
+
+describe('drawn WEB1 mock', () => {
+  it('is a version 3 definition drawn from its blueprint', () => {
+    const mock = examOf(web1(), 'web1.generated.mock.exam');
+    expect(mock.version).toBe(3);
+    expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'web1.generated.draw' });
+  });
+
+  it('keeps the 12 page titles and counts, with fresh scenario items on every page', () => {
+    const titles = generateWeb1Mock('titles').exam.pages.map((page) => page.title);
+    const scenarioPrompts = new Set<string>();
+    for (const seed of SEEDS) {
+      const { exam, questions } = draw(web1(), 'web1.generated.mock.exam', seed);
+      expect(exam.pages.map((page) => page.title)).toEqual(titles);
+      expect(
+        exam.pages.map((page) => page.questionIds.length),
+        seed,
+      ).toEqual(WEB1_COUNTS);
+      expect(questions).toHaveLength(40);
+      expect(exam.generated?.map((ref) => ref.generatorId)).toEqual(
+        WEB1_COUNTS.map((_, index) => `web1.scenario.page-${String(index + 1).padStart(2, '0')}@1`),
+      );
+      questions.forEach(expectFullMarks);
+      questions
+        .filter((question) => question.id.startsWith('web1.scenario.'))
+        .forEach((question) => scenarioPrompts.add(JSON.stringify(question)));
+    }
+    expect(scenarioPrompts.size).toBeGreaterThan(18 * 10);
+  });
+
+  it('splits each generated page into seed-dependent scenario items and stable pool items', () => {
+    const generated = generateWeb1Mock('split');
+    const live = new Set(liveQuestions(web1()).map((question) => question.id));
+    generated.exam.pages.forEach((page, index) => {
+      const nn = String(index + 1).padStart(2, '0');
+      const generator = web1().generators?.get(`web1.scenario.page-${nn}@1`);
+      const instance = generator!.build('split', 'x');
+      const fromScenario = instance.questions.map((question) =>
+        question.id.replace(/^x\./, `web1.gen.p${nn}.`),
+      );
+      const fromPool = page.questionIds.filter((id) => live.has(id));
+      expect([...fromScenario, ...fromPool].sort(), page.id).toEqual([...page.questionIds].sort());
+      expect(
+        instance.materials?.map((material) => material.id.replace(/^x\./, `web1.gen.p${nn}.`)) ??
+          [],
+      ).toEqual((page.materials ?? []).map((material) => material.id));
+    });
+  });
+});
+
+describe('course registration extensions', () => {
+  it('registers every vault note of each course and the drill-only WEB1 topics', () => {
+    for (const course of [pro1(), web1()]) {
+      expect(course.notes?.map((note) => note.id)).toEqual(
+        notesManifest.filter((note) => note.courseId === course.id).map((note) => note.id),
+      );
+    }
+    const drillOnly = web1()
+      .topics.filter((topic) => topic.drillOnly)
+      .map((topic) => topic.id);
+    expect(drillOnly).toEqual([
+      'web1.web-foundations',
+      'web1.web-design-ux',
+      'web1.js-dates-regex-timers',
+    ]);
+  });
+
+  it('tags every drawable question with a note that covers one of its topics', () => {
+    for (const course of [pro1(), web1()]) {
+      const notes = new Map(course.notes?.map((note) => [note.id, note]));
+      liveQuestions(course).forEach((question) => {
+        const note = question.noteId ? notes.get(question.noteId) : undefined;
+        expect(note, question.id).toBeDefined();
+        expect(
+          note!.topicIds.some((topic) => question.topics.includes(topic)),
+          question.id,
+        ).toBe(true);
+      });
+    }
+  });
+
+  it('never draws a question that needs the diagram or code of a fixed page', () => {
+    for (const course of [pro1(), web1()]) {
+      const live = new Set(liveQuestions(course).map((question) => question.id));
+      const bound = course.exams.flatMap((exam) =>
+        exam.pages
+          .filter((page) => page.materials?.some((material) => material.type !== 'text'))
+          .flatMap((page) => page.questionIds),
+      );
+      expect(bound.filter((id) => live.has(id))).toEqual([]);
+    }
+  });
+
+  it('rejects draw blueprints and generators that name unknown topics, notes or generators', () => {
+    const extensions = courseExtensions.web1;
+    const broken = (pages: NonNullable<typeof extensions.drawBlueprints>[number]['pages']) => () =>
+      registerCourse(web1CourseBundle, {
+        replaceExisting: true,
+        extensions: { ...extensions, drawBlueprints: [{ id: 'web1.generated.draw', pages }] },
+      });
+    expect(broken([{ id: 'p', title: 'P', count: 1, topicIds: ['web1.nope'] }])).toThrow(
+      /web1\.nope/,
+    );
+    expect(broken([{ id: 'p', title: 'P', count: 1, noteIds: ['web.nope'] }])).toThrow(/web\.nope/);
+    expect(
+      broken([{ id: 'p', title: 'P', count: 1, scenario: { generatorIds: ['web1.gone@1'] } }]),
+    ).toThrow(/web1\.gone@1/);
+    registerCourse(web1CourseBundle, { replaceExisting: true, extensions });
+  });
+
+  it('rejects a single-question generator that builds several questions', () => {
+    const extensions = courseExtensions.web1;
+    const [scenario] = [...extensions.generators.values()];
+    const multi = { ...scenario, id: 'web1.multi@1', typeKey: 'single-select' as const };
+    expect(() =>
+      registerCourse(web1CourseBundle, {
+        replaceExisting: true,
+        extensions: { ...extensions, generators: new Map([...extensions.generators, [multi.id, multi]]) },
+      }),
+    ).toThrow(/web1\.multi@1 builds \d+ questions/);
+    registerCourse(web1CourseBundle, { replaceExisting: true, extensions });
+  });
+});
+
+describe('drills on topics without questions', () => {
+  it('refuses to start a drill on a topic with no questions yet', () => {
+    const course = web1();
+    const exam = createDrill(course, ['web1.web-foundations'], undefined, 10);
+    expect(() => drawExam({
+      exam,
+      pages: drawPagesFor(course, exam),
+      questions: course.questionBanks.flatMap((bank) => bank.questions),
+      generators: course.generators ?? new Map(),
+      seed: 'empty',
+      recentIds: new Set(),
+    })).toThrow(/No questions are available/);
+  });
+});
+
+describe('reconstructed WEB1 exam', () => {
+  it('is unchanged from its committed fixture', () => {
+    const fixture = JSON.parse(
+      readFileSync('tests/data/fixtures/web1-reconstructed-exam.json', 'utf8'),
+    );
+    const exam = examOf(web1(), 'web1.reconstructed.exam');
+    const strip = (question: Question) => {
+      const copy = { ...question };
+      delete copy.retired;
+      return copy;
+    };
+    expect(
+      JSON.parse(
+        JSON.stringify({
+          exam,
+          blueprint: web1().blueprints.find((blueprint) => blueprint.id === exam.blueprintId),
+          questions: resolveExamQuestions(exam, web1().questionBanks).map(strip),
+        }),
+      ),
+    ).toEqual(fixture);
+  });
+});

@@ -1,5 +1,6 @@
 import type { AnswerValue, JsonValue, Question } from '../../domain/types';
 import type { KeyedAssignmentGrade, MatrixRowGrade } from './result-types';
+import { sameCode } from './code-tokens';
 
 /**
  * Pure, ID-based graders for every grading mode in the domain union.
@@ -665,11 +666,6 @@ function gradePerRowMode(question: Question, answer: AnswerValue): ModeGrade {
 
 // Compare the common tokens used by short Java slots, not whole-program equivalence.
 // Keep literals, identifiers and multi-character operators intact when ignoring spacing.
-function javaSlotTokens(code: string): string {
-  const tokens = /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\p{L}_$][\p{L}\p{N}_$]*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[fFdDlL]?|>>>=|>>>|>>=|<<=|==|!=|<=|>=|&&|\|\||\+\+|--|->|::|\.\.\.|<<|>>|[+\-*/%&|^]=|\/\/|\/\*|\*\/|\S/gu;
-  return JSON.stringify(code.match(tokens) ?? []);
-}
-
 /** Shared grader for the keyed record modes. */
 function gradeKeyedMode(question: Question, answer: AnswerValue): ModeGrade {
   const rule = question.grading;
@@ -701,9 +697,7 @@ function gradeKeyedMode(question: Question, answer: AnswerValue): ModeGrade {
   }
 
   const compareTypedCode = question.type === 'code-completion' && question.inputMode === 'typed'
-    ? (expected: string, value: string) => question.language === 'java'
-      ? javaSlotTokens(expected) === javaSlotTokens(value)
-      : expected.trim() === value.trim()
+    ? (expected: string, value: string) => sameCode(question.language, expected, value)
     : undefined;
   const outcome = scoreRecordKeys(primary, alternatives, answer, slotAlternatives, compareTypedCode);
   if (outcome.status !== 'ok') {

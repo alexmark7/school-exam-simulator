@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AppLink } from '../components/AppLink';
-import { selectTopicPractice, topicPracticeExamId } from '../../core/exams/topic-practice';
+import { createDrill, drawableCounts } from '../../core/exams/draw';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type {
   Attempt,
@@ -42,6 +42,22 @@ function orderedExams(course: CourseRegistration): Exam[] {
   return [...ordered, ...byId.values()];
 }
 
+const DRILL_SIZES = [5, 10, 20] as const;
+
+/** Question and page counts for an exam card; drawn exams count their blueprint. */
+function examShape(course: CourseRegistration, exam: Exam): { questions: number; pages: number; drawn: boolean } {
+  if (exam.draw?.kind === 'blueprint') {
+    const draw = exam.draw;
+    const pages = course.drawBlueprints?.find((entry) => entry.id === draw.blueprintId)?.pages ?? [];
+    return { questions: pages.reduce((total, page) => total + page.count, 0), pages: pages.length, drawn: true };
+  }
+  return {
+    questions: exam.pages.reduce((total, page) => total + page.questionIds.length, 0),
+    pages: exam.pages.length,
+    drawn: false,
+  };
+}
+
 function attemptBannerTitle(attempt: Attempt): string {
   return attempt.examSnapshot?.title ?? attempt.examId;
 }
@@ -66,13 +82,13 @@ export function CourseDashboard({
   const summaries = store.courseSummaries(courseId);
   const assessments = orderedExams(course);
   const exams = assessments.filter((exam) => !exam.practiceOnly);
-  const drills = assessments.filter((exam) => exam.practiceOnly);
-  const practiceSources = drills.length > 0 ? drills : exams;
+  const notes = course.notes ?? [];
 
   const [conflict, setConflict] = useState<string | null>(null);
   const [practiceError, setPracticeError] = useState<string | null>(null);
-  const [practiceExamId, setPracticeExamId] = useState<string>(practiceSources[0]?.id ?? '');
   const [practiceTopics, setPracticeTopics] = useState<string[]>([]);
+  const [practiceNotes, setPracticeNotes] = useState<string[]>([]);
+  const [drillSize, setDrillSize] = useState<number>(10);
 
   const startExam = (exam: Exam): void => {
     const result = store.startExam(courseId, exam);
@@ -80,33 +96,51 @@ export function CourseDashboard({
     setConflict(result.message);
   };
 
+  // Only topics and notes with questions are offered, so a drill never starts empty.
+  const counts = drawableCounts(
+    course.questionBanks.flatMap((bank) => bank.questions),
+    course.generators ?? new Map(),
+  );
+  const practiceTopicList = course.topics.filter((topic) => counts.topics.has(topic.id));
+  const notesOf = (topicId: string) =>
+    notes.filter((note) => note.topicIds.includes(topicId) && counts.notes.has(note.id));
+  const countLabel = (count = 0) => `${count} ${count === 1 ? 'question' : 'questions'}`;
+
   const togglePracticeTopic = (topicId: string): void => {
-    setPracticeTopics((current) =>
-      current.includes(topicId)
-        ? current.filter((topic) => topic !== topicId)
-        : [...current, topicId],
-    );
+    if (practiceTopics.includes(topicId)) {
+      const dropped = new Set(notesOf(topicId).map((note) => note.id));
+      setPracticeNotes((current) => current.filter((noteId) => !dropped.has(noteId)));
+      setPracticeTopics((current) => current.filter((topic) => topic !== topicId));
+    } else {
+      setPracticeTopics((current) => [...current, topicId]);
+    }
+  };
+
+  /** Choosing a note also chooses its topic, so the drill title and ID name it. */
+  const togglePracticeNote = (topicId: string, noteId: string): void => {
+    if (practiceNotes.includes(noteId)) {
+      setPracticeNotes((current) => current.filter((note) => note !== noteId));
+      return;
+    }
+    setPracticeNotes((current) => [...current, noteId]);
+    setPracticeTopics((current) => (current.includes(topicId) ? current : [...current, topicId]));
   };
 
   const startTopicPractice = (): void => {
-    const sourceExam = practiceSources.find((exam) => exam.id === practiceExamId) ?? practiceSources[0];
-    if (!sourceExam) {
-      setPracticeError('Topic practice needs a registered exam for this course.');
-      return;
-    }
     if (practiceTopics.length === 0) {
       setPracticeError('Select at least one topic to practise.');
       return;
     }
+    // A topic with no chosen notes contributes all its notes once any note is chosen.
+    const noteIds = practiceNotes.length === 0
+      ? undefined
+      : practiceTopics.flatMap((topicId) => {
+          const own = notesOf(topicId).map((note) => note.id);
+          const chosen = own.filter((noteId) => practiceNotes.includes(noteId));
+          return chosen.length > 0 ? chosen : own;
+        });
     try {
-      const previousId = summaries.find(({ examId }) =>
-        examId === topicPracticeExamId(sourceExam.id, practiceTopics),
-      )?.attemptId;
-      const previous = previousId ? store.submittedAttempt(courseId, previousId)?.examSnapshot : undefined;
-      const practiceExam = selectTopicPractice(sourceExam, practiceTopics, course.questionBanks, previous);
-      const result = store.startExam(courseId, practiceExam);
-      if (result.status === 'started') return;
-      setConflict(result.message);
+      startExam(createDrill(course, practiceTopics, noteIds && [...new Set(noteIds)], drillSize));
     } catch (error) {
       setPracticeError(messageOf(error));
     }
@@ -175,9 +209,10 @@ export function CourseDashboard({
           <div className="exam-grid">
             {exams.map((exam) => {
               const provenanceLabel = (() => {
+                if (exam.draw) return provenanceSummary(['generated']);
                 try {
                   return provenanceSummary(
-                    resolveExamQuestions(exam, course.questionBanks).map(
+                    resolveExamQuestions(exam, course.questionBanks, course.generators).map(
                       (question) => question.provenance.source,
                     ),
                   );
@@ -185,15 +220,13 @@ export function CourseDashboard({
                   return 'Registered content';
                 }
               })();
-              const questionCount = exam.pages.reduce(
-                (total, page) => total + page.questionIds.length,
-                0,
-              );
+              const shape = examShape(course, exam);
               const blueprint = course.blueprints.find((entry) => entry.id === exam.blueprintId);
               const metaParts = [
-                `${questionCount} questions`,
-                `${exam.pages.length} ${exam.pages.length === 1 ? 'page' : 'pages'}`,
+                `${shape.questions} questions`,
+                `${shape.pages} ${shape.pages === 1 ? 'page' : 'pages'}`,
               ];
+              if (shape.drawn) metaParts.push('new questions each attempt');
               if (blueprint?.durationMinutes !== undefined) {
                 metaParts.push(`${blueprint.durationMinutes}-minute practice target`);
               }
@@ -219,51 +252,64 @@ export function CourseDashboard({
 
       <section className="dashboard-section" aria-labelledby="practice-title">
         <h3 id="practice-title">Topic practice</h3>
-        {course.topics.length === 0 && practiceSources.length === 0 ? (
-          <>
-            <p className="empty-note">No topics are registered for this course yet.</p>
-            <p className="empty-note">Topic practice also needs a registered exam for this course.</p>
-          </>
-        ) : course.topics.length === 0 ? (
+        {course.topics.length === 0 ? (
           <p className="empty-note">No topics are registered for this course yet.</p>
-        ) : practiceSources.length === 0 ? (
-          <p className="empty-note">Topic practice needs a registered exam for this course.</p>
+        ) : practiceTopicList.length === 0 ? (
+          <p className="empty-note">No practice questions are available for this course yet.</p>
         ) : (
           <form className="practice-form" onSubmit={(event) => event.preventDefault()}>
-            {practiceSources.some((exam) => exam.pages.some((page) => page.practiceGroup)) ? (
-              <p className="muted">Supported topics rotate to another question set after you submit.</p>
-            ) : null}
-            {practiceSources.length > 1 ? (
-              <label className="practice-source">
-                Practice source exam
-                <select
-                  value={practiceExamId}
-                  onChange={(event) => setPracticeExamId(event.target.value)}
-                >
-                  {practiceSources.map((exam) => (
-                    <option key={exam.id} value={exam.id}>
-                      {exam.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
+            <p className="muted">Each start draws new questions from the chosen topics.</p>
             <fieldset className="topic-fieldset">
               <legend>Select topics</legend>
               <div className="topic-options">
-                {course.topics.map((topic) => (
-                  <label key={topic.id} className="topic-option">
-                    <input
-                      type="checkbox"
-                      aria-label={`Select topic: ${topic.title}`}
-                      checked={practiceTopics.includes(topic.id)}
-                      onChange={() => togglePracticeTopic(topic.id)}
-                    />
-                    <span>{topic.title}</span>
-                  </label>
-                ))}
+                {practiceTopicList.map((topic) => {
+                  const topicNotes = notesOf(topic.id);
+                  return (
+                    <div key={topic.id} className="topic-entry">
+                      <label className="topic-option">
+                        <input
+                          type="checkbox"
+                          aria-label={`Select topic: ${topic.title}`}
+                          checked={practiceTopics.includes(topic.id)}
+                          onChange={() => togglePracticeTopic(topic.id)}
+                        />
+                        <span>{topic.title}</span>
+                        <span className="topic-count">{countLabel(counts.topics.get(topic.id))}</span>
+                      </label>
+                      {topicNotes.length > 0 ? (
+                        <details className="topic-notes">
+                          <summary>Choose notes</summary>
+                          <div className="topic-note-options">
+                            {topicNotes.map((note) => (
+                              <label key={note.id} className="topic-option is-note">
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Select note: ${note.title}`}
+                                  checked={practiceNotes.includes(note.id)}
+                                  onChange={() => togglePracticeNote(topic.id, note.id)}
+                                />
+                                <span>{note.title}</span>
+                                <span className="topic-count">{countLabel(counts.notes.get(note.id))}</span>
+                              </label>
+                            ))}
+                          </div>
+                        </details>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             </fieldset>
+            <label className="practice-size">
+              Questions per drill
+              <select value={String(drillSize)} onChange={(event) => setDrillSize(Number(event.target.value))}>
+                {DRILL_SIZES.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </label>
             {practiceError ? (
               <div role="alert" className="notice notice-warning">
                 <p>{practiceError}</p>

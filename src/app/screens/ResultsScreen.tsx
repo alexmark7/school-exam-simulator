@@ -3,7 +3,9 @@ import { ProgressSummary } from '../components/ProgressSummary';
 import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
-import { resolveExamQuestions } from '../../core/exams/exam-selection';
+import { resolveExamPages, resolveExamQuestions } from '../../core/exams/exam-selection';
+import { parseLegacyPracticeTopics } from '../../core/exams/topic-practice';
+import { gradeQuestion } from '../../core/grading/grader';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
 import type {
   QuestionGradeResult,
@@ -71,8 +73,10 @@ function readExamResult(result: JsonValue | undefined): ExamResultView {
  * The stored result screen.
  *
  * Review mode is reachable only here, from a stored submitted attempt: the
- * score, topic breakdown, and per-question feedback all come from the
- * attempt's stored result, never a fresh re-grade. Retry is offered through
+ * score, topic breakdown, and per-question scores come from the attempt's
+ * stored result. Newer results store scores only; their review detail is
+ * rebuilt by regrading the frozen question against the stored answer, with
+ * the stored score kept. Retry is offered through
  * the one-current-attempt policy; an unknown reference is refused honestly.
  */
 export function ResultsScreen({
@@ -94,7 +98,7 @@ export function ResultsScreen({
   const questions = (() => {
     if (!submittedSnapshot) return null;
     try {
-      return resolveExamQuestions(submittedSnapshot, course.questionBanks);
+      return resolveExamQuestions(submittedSnapshot, course.questionBanks, course.generators);
     } catch {
       return null;
     }
@@ -124,9 +128,25 @@ export function ResultsScreen({
 
   const result = readExamResult(submitted.result);
   const byId = new Map((questions ?? []).map((question: Question) => [question.id, question]));
-  const pagesByFirstQuestion = new Map(submittedSnapshot?.pages.map((page) => [page.questionIds[0], page]));
+  const resolvedPages = (() => {
+    if (!submittedSnapshot) return [];
+    try {
+      return resolveExamPages(submittedSnapshot, course.generators);
+    } catch {
+      return submittedSnapshot.pages;
+    }
+  })();
+  const pagesByFirstQuestion = new Map(resolvedPages.map((page) => [page.questionIds[0], page]));
   const examTitle = submittedSnapshot?.title ?? 'Submitted exam';
-  const canRotate = submittedSnapshot?.practiceSelection !== undefined;
+  // Drawn exams and old topic practices can be redrawn; fixed exams only repeat.
+  const canDrawFresh =
+    submittedSnapshot !== undefined &&
+    (submittedSnapshot.draw !== undefined || parseLegacyPracticeTopics(submittedSnapshot.id) !== undefined);
+  const retry = (fresh: boolean): void => {
+    const result = store.retrySubmitted(courseId, attemptId, fresh);
+    if (result.status === 'started') return;
+    setConflict(result.message);
+  };
 
   return (
     <div className="results-screen">
@@ -205,8 +225,12 @@ export function ResultsScreen({
         {result.questionResults.length === 0 ? (
           <p className="empty-note">No question results are recorded for this attempt.</p>
         ) : (
-          result.questionResults.map((feedback, index) => {
-            const question = byId.get(feedback.questionId);
+          result.questionResults.map((stored, index) => {
+            const question = byId.get(stored.questionId);
+            const feedback: QuestionGradeResult =
+              question && stored.mode === undefined
+                ? { ...gradeQuestion(question, submitted.answers[stored.questionId] ?? null), ...stored }
+                : stored;
             const answer =
               question !== undefined
                 ? submitted.answers[feedback.questionId] ?? emptyAnswerFor(question)
@@ -242,18 +266,35 @@ export function ResultsScreen({
       </section>
 
       <div className="results-actions">
-        <button
-          type="button"
-          className="app-button"
-          aria-label={`${canRotate ? 'Try another set' : 'Retry exam'}: ${examTitle}`}
-          onClick={() => {
-            const retry = store.retrySubmitted(courseId, attemptId);
-            if (retry.status === 'started') return;
-            setConflict(retry.message);
-          }}
-        >
-          {canRotate ? 'Try another set' : 'Retry this exam'}
-        </button>
+        {canDrawFresh ? (
+          <>
+            <button
+              type="button"
+              className="app-button"
+              aria-label={`New questions: ${examTitle}`}
+              onClick={() => retry(true)}
+            >
+              New questions
+            </button>
+            <button
+              type="button"
+              className="app-button is-quiet"
+              aria-label={`Repeat these questions: ${examTitle}`}
+              onClick={() => retry(false)}
+            >
+              Repeat these questions
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="app-button"
+            aria-label={`Retry exam: ${examTitle}`}
+            onClick={() => retry(false)}
+          >
+            Retry this exam
+          </button>
+        )}
         <AppLink
           to={{ name: 'history', courseId }}
           store={store}

@@ -194,6 +194,7 @@ export function CodeCompletionQuestion({
                   <TileButton
                     tileId={token.id}
                     label={token.label}
+                    labelDa={token.labelDa}
                     selected={selection.selectedItemId === token.id}
                     usedSomewhere={used}
                     onSelect={() => selection.select(token.id, token.label)}

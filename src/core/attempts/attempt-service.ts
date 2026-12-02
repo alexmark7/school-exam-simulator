@@ -1,7 +1,9 @@
 import type { Attempt, CourseRegistration, Exam, JsonValue } from '../../domain/types';
-import { gradeExam } from '../grading/grader';
+import { compactExamResult, gradeExam } from '../grading/grader';
 import { resolveExamQuestions } from '../exams/exam-selection';
-import { nextTopicPractice } from '../exams/topic-practice';
+import { createDrill, drawExam, drawPagesFor } from '../exams/draw';
+import { parseLegacyPracticeTopics } from '../exams/topic-practice';
+import { newSeed as defaultNewSeed } from '../random';
 import { createExamSnapshot, deepFreeze } from './attempt-snapshot';
 import {
   createAttemptRepository,
@@ -19,9 +21,11 @@ import { createBrowserAttemptStore, type AttemptStore } from './storage';
  * `submitAttempt` grades once against the snapshot, stores the result on the
  * attempt, moves it to the submitted history, and throws on any second
  * submission of the same attempt ID; `retryAttempt` starts a clean retry with
- * empty answers, no flags, and zero elapsed time. Topic drills with variants
- * switch sets; other retries retain the original snapshot. Old
- * submissions are always retained. All storage is per-course and versioned;
+ * empty answers, no flags, and zero elapsed time: by default over the same
+ * snapshot, or with `fresh` over a newly drawn one. Drawn definitions
+ * (`exam.draw` without a seed) are drawn when an attempt starts, avoiding the
+ * questions of the course's two newest submissions. Old submissions are
+ * always retained. All storage is per-course and versioned;
  * malformed stored state is discarded with a recoverable warning surfaced
  * through `restoreAttempt`; callers should restore before listing history.
  *
@@ -75,8 +79,13 @@ export interface AttemptService {
   restoreAttempt(courseId: string): RestoredAttempt;
   /** Grades the attempt against its snapshot, stores the result, and moves it to the submitted history. */
   submitAttempt(attempt: Attempt): SubmittedAttempt;
-  /** Starts a clean attempt, rotating the question set when the practice source offers variants. */
-  retryAttempt(attempt: Attempt): Attempt;
+  /**
+   * Starts a clean attempt over the same snapshot, or with `fresh` over newly
+   * drawn questions when the snapshot is drawn or an old topic practice.
+   */
+  retryAttempt(attempt: Attempt, options?: { fresh?: boolean }): Attempt;
+  /** Question and generator IDs from the course's two newest submitted attempts. */
+  recentQuestionIds(courseId: string): Set<string>;
   /** Lists the course's submitted attempts, newest first. */
   listAttemptSummaries(courseId: string): AttemptSummary[];
   /** Reads one submitted attempt for a course, preserving its stored result. */
@@ -91,7 +100,11 @@ export interface AttemptServiceOptions {
   store?: AttemptStore;
   now?: () => number;
   newAttemptId?: () => string;
+  /** Seeds for drawing exams. */
+  newSeed?: () => string;
 }
+
+const RECENT_ATTEMPTS = 2;
 
 const defaultNow = (): number => Date.now();
 const defaultNewAttemptId = (): string =>
@@ -139,6 +152,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
     options.repository ?? createAttemptRepository(options.store ?? createBrowserAttemptStore());
   const now = options.now ?? defaultNow;
   const newAttemptId = options.newAttemptId ?? defaultNewAttemptId;
+  const newSeed = options.newSeed ?? defaultNewSeed;
 
   const requireRegistration = (courseId: string, operation: string): CourseRegistration => {
     const registration = getRegistration(courseId);
@@ -150,15 +164,58 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
 
   const loadState = (courseId: string): LoadedCourseAttempts => repository.load(courseId);
 
+  const recentQuestionIds = (courseId: string): Set<string> => {
+    const submitted = loadState(courseId).submitted
+      .map((attempt, index) => ({ attempt, index, at: readSubmittedAt(attempt) ?? -Infinity }))
+      .sort((a, b) => b.at - a.at || b.index - a.index)
+      .slice(0, RECENT_ATTEMPTS);
+    const ids = new Set<string>();
+    submitted.forEach(({ attempt }) => {
+      const snapshot = attempt.examSnapshot;
+      if (!snapshot) return;
+      examQuestionIds(snapshot).forEach((id) => ids.add(id));
+      snapshot.generated?.forEach((ref) => ids.add(ref.generatorId));
+    });
+    return ids;
+  };
+
+  /** Draws `exam` when it is a drawn definition without a seed; otherwise returns it unchanged. */
+  const materialise = (course: CourseRegistration, exam: Exam): Exam => {
+    if (!exam.draw || exam.seed !== undefined) return exam;
+    return drawExam({
+      exam,
+      pages: drawPagesFor(course, exam),
+      questions: course.questionBanks.flatMap((bank) => bank.questions),
+      generators: course.generators ?? new Map(),
+      seed: newSeed(),
+      recentIds: recentQuestionIds(course.id),
+    });
+  };
+
+  /** The definition a fresh retry draws from, or undefined when the snapshot cannot be redrawn. */
+  const freshDefinition = (course: CourseRegistration, snapshot: Exam): Exam | undefined => {
+    if (snapshot.draw) {
+      const registered = course.exams.find((exam) => exam.id === snapshot.id && exam.draw);
+      if (registered) return registered;
+      const definition: Exam = { ...snapshot };
+      delete definition.seed;
+      return definition;
+    }
+    const topics = parseLegacyPracticeTopics(snapshot.id);
+    const known = topics?.filter((id) => course.topics.some((topic) => topic.id === id));
+    return known?.length ? createDrill(course, known, undefined, 10) : undefined;
+  };
+
   return {
     createAttempt(exam: Exam): Attempt {
-      requireRegistration(exam.courseId, 'create an attempt');
+      const course = requireRegistration(exam.courseId, 'create an attempt');
+      const drawn = materialise(course, exam);
       return {
         id: newAttemptId(),
-        courseId: exam.courseId,
-        examId: exam.id,
-        examVersion: exam.version,
-        examSnapshot: createExamSnapshot(exam),
+        courseId: drawn.courseId,
+        examId: drawn.id,
+        examVersion: drawn.version,
+        examSnapshot: createExamSnapshot(drawn),
         answers: {},
         flaggedQuestionIds: [],
         elapsedSeconds: 0,
@@ -231,8 +288,8 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       }
       const registration = requireRegistration(attempt.courseId, 'submit an attempt');
       const snapshot = snapshotOf(attempt, 'submit');
-      const questions = resolveExamQuestions(snapshot, registration.questionBanks);
-      const result = gradeExam(snapshot, attempt.answers, questions);
+      const questions = resolveExamQuestions(snapshot, registration.questionBanks, registration.generators);
+      const result = compactExamResult(gradeExam(snapshot, attempt.answers, questions));
 
       const state = loadState(attempt.courseId);
       if (state.submitted.some((submitted) => submitted.id === attempt.id)) {
@@ -257,16 +314,15 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       return submittedAttempt;
     },
 
-    retryAttempt(attempt: Attempt): Attempt {
+    retryAttempt(attempt: Attempt, retryOptions: { fresh?: boolean } = {}): Attempt {
       const snapshot = snapshotOf(attempt, 'retry');
-      const course = getRegistration(attempt.courseId);
-      const next = course && nextTopicPractice(
-        snapshot, course.exams, course.topics.map(({ id }) => id), course.questionBanks,
-      );
+      const course = retryOptions.fresh ? getRegistration(attempt.courseId) : undefined;
+      const definition = course && freshDefinition(course, snapshot);
+      const next = course && definition ? materialise(course, definition) : undefined;
       return {
         id: newAttemptId(),
         courseId: attempt.courseId,
-        examId: attempt.examId,
+        examId: next?.id ?? attempt.examId,
         examVersion: next?.version ?? attempt.examVersion ?? snapshot.version,
         examSnapshot: next ? createExamSnapshot(next) : snapshot,
         answers: {},
@@ -275,6 +331,8 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
         status: 'in-progress',
       };
     },
+
+    recentQuestionIds,
 
     listAttemptSummaries(courseId: string): AttemptSummary[] {
       const state = loadState(courseId);

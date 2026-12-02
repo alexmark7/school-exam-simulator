@@ -4,7 +4,12 @@ import {
   describeAcceptedAnswers,
   describeSubmittedAnswer,
 } from './built-in-graders';
-import type { ExamGradeResult, QuestionGradeResult, TopicTotal } from './result-types';
+import type {
+  ExamGradeResult,
+  QuestionGradeResult,
+  StoredExamResult,
+  TopicTotal,
+} from './result-types';
 
 /**
  * The production grading engine.
@@ -146,5 +151,19 @@ export function gradeExam(
     questionResults,
     topicTotals: buildTopicTotals(questionResults),
     ignoredAnswerIds,
+  };
+}
+
+/** Drops the review detail that regrading rebuilds, keeping every score. */
+export function compactExamResult(result: ExamGradeResult): StoredExamResult {
+  return {
+    ...result,
+    questionResults: result.questionResults.map(({ questionId, answered, correct, points, maxPoints }) => ({
+      questionId,
+      answered,
+      correct,
+      points,
+      maxPoints,
+    })),
   };
 }

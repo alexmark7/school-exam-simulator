@@ -18,6 +18,8 @@ export interface Topic {
   title: string;
   description?: string;
   courseId?: string;
+  /** Offered as a topic drill but never drawn into a full mock. */
+  drillOnly?: boolean;
 }
 
 export interface Course {
@@ -135,12 +137,14 @@ export type Material =
 export interface Option {
   id: string;
   label: string;
+  labelDa?: string;
   description?: string;
 }
 
 export interface MatrixRow {
   id: string;
   label: string;
+  labelDa?: string;
   graded?: boolean;
   sourceNote?: string;
 }
@@ -148,12 +152,14 @@ export interface MatrixRow {
 export interface MatchingTile {
   id: string;
   label: string;
+  labelDa?: string;
   [key: string]: JsonValue | undefined;
 }
 
 export interface Category {
   id: string;
   label: string;
+  labelDa?: string;
   [key: string]: JsonValue | undefined;
 }
 
@@ -216,6 +222,15 @@ export interface QuestionBase {
   difficulty?: 'introductory' | 'intermediate' | 'advanced' | string;
   grading: GradingRule;
   explanation?: string;
+  explanationDa?: string;
+  /** The vault note this question tests, e.g. `java.26-exceptions`. */
+  noteId?: string;
+  /** The H2 section of that note the question covers. */
+  noteSection?: string;
+  /** Option order carries meaning, so drawn exams never shuffle it. */
+  fixedOrder?: boolean;
+  /** Kept only so old attempts resolve; never drawn into new exams. */
+  retired?: boolean;
   /** Generated practice: the learning objective, stored separately from the learner-visible prompt. */
   learningObjective?: string;
   /** Generated practice: the reproducible seed used to derive this item. */
@@ -236,6 +251,7 @@ export interface MatrixQuestion extends QuestionBase {
   type: 'matrix';
   rows: MatrixRow[];
   columns: string[];
+  columnsDa?: string[];
 }
 
 export interface MatchingQuestion extends QuestionBase {
@@ -264,6 +280,11 @@ export interface CodeCompletionQuestion extends QuestionBase {
   tokens?: MatchingTile[];
   /** Whether one token may fill more than one slot. */
   allowTokenReuse?: boolean;
+  /**
+   * Offline check for typed answers. `harness` contains `{{answer}}` (or
+   * `{{answer:<slotId>}}`) and must exit non-zero on wrong behaviour. Never rendered.
+   */
+  codeCheck?: { language: 'java' | 'javascript'; harness: string };
 }
 
 export interface CodeAnnotationQuestion extends QuestionBase {
@@ -278,6 +299,7 @@ export interface CodeAnnotationQuestion extends QuestionBase {
 export interface VisualChoiceOption {
   id: string;
   label: string;
+  labelDa?: string;
   /** Per-choice visual layout geometry for sketch-style answer options. */
   layout?: LayoutCell[];
   [key: string]: JsonValue | LayoutCell[] | undefined;
@@ -328,6 +350,30 @@ export interface ExamPage {
   practiceGroup?: string;
 }
 
+/** Shuffled ID order per collection of one question; `columns` is an index permutation. */
+export interface QuestionOrder {
+  options?: string[];
+  rows?: string[];
+  columns?: number[];
+  fragments?: string[];
+  targets?: string[];
+  tiles?: string[];
+  categories?: string[];
+  choices?: string[];
+  tokens?: string[];
+  annotations?: string[];
+}
+
+/** A generated instance, rebuilt from its versioned generator and seed. */
+export interface GeneratedRef {
+  generatorId: string;
+  seed: string;
+}
+
+export type ExamDraw =
+  | { kind: 'blueprint'; blueprintId: string }
+  | { kind: 'drill'; topicIds: string[]; noteIds?: string[]; size: number };
+
 export interface Exam {
   id: string;
   courseId: string;
@@ -337,6 +383,12 @@ export interface Exam {
   practiceOnly?: boolean;
   practiceSelection?: { sourceExamId: string; topicIds: string[] };
   pages: ExamPage[];
+  /** Set on definitions that are drawn fresh for every attempt. */
+  draw?: ExamDraw;
+  /** Set once drawn; a drawn exam with a seed is never drawn again. */
+  seed?: string;
+  order?: Record<string, QuestionOrder>;
+  generated?: GeneratedRef[];
 }
 
 export interface Attempt {
@@ -362,12 +414,73 @@ export interface ImportBundle {
   attempts?: Attempt[];
 }
 
+/** Question types plus `typed`, which is code completion answered by typing. */
+export type TypeKey = Question['type'] | 'typed';
+
+export interface GeneratedInstance {
+  questions: Question[];
+  materials?: Material[];
+  /** A scenario's own page title, e.g. the case name. */
+  title?: string;
+}
+
+/**
+ * A versioned source of seeded questions. The ID carries the version
+ * (`…@1`); once a version has shipped its output is frozen by the
+ * fingerprint test, and a fix ships as a new version.
+ */
+export interface QuestionGenerator {
+  id: string;
+  topics: string[];
+  noteId?: string;
+  /** `case` generators fill a whole scenario page; the rest yield one question. */
+  typeKey: TypeKey | 'case';
+  build(seed: string, instanceId: string): GeneratedInstance;
+}
+
+export type GeneratorMap = ReadonlyMap<string, QuestionGenerator>;
+
+/** A vault note a question pool is written against. */
+export interface NoteInfo {
+  id: string;
+  title: string;
+  topicIds: string[];
+}
+
+/** One page of a drawn exam: where its questions come from and how many. */
+export interface DrawPage {
+  id: string;
+  title: string;
+  count: number;
+  topicIds?: string[];
+  noteIds?: string[];
+  excludeTopicIds?: string[];
+  minTypes?: Partial<Record<TypeKey, number>>;
+  maxTypes?: Partial<Record<TypeKey, number>>;
+  /** Fill the page from one case generator, picked at random. */
+  scenario?: { generatorIds: string[] };
+  /** Shown on the drawn page before any scenario materials, e.g. a refresher. */
+  materials?: Material[];
+}
+
+export interface DrawBlueprint {
+  id: string;
+  pages: DrawPage[];
+}
+
 export interface CourseRegistration extends Course {
   blueprints: ExamBlueprint[];
   questionBanks: QuestionBank[];
   exams: Exam[];
   attempts?: Attempt[];
+  /** Code-only extensions; never part of an import bundle. */
+  generators?: GeneratorMap;
+  drawBlueprints?: DrawBlueprint[];
+  notes?: NoteInfo[];
 }
+
+/** The code-only parts of a registration, attached by `registerCourse`. */
+export type CourseExtensions = Required<Pick<CourseRegistration, 'generators' | 'drawBlueprints' | 'notes'>>;
 
 export interface RendererContext {
   mode: 'exam' | 'review';

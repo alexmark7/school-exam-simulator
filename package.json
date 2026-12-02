@@ -15,7 +15,10 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "coverage:report": "tsx scripts/generate-coverage-report.ts",
     "export:web1": "tsx scripts/export-web1-bundle.ts",
-    "typecheck": "tsc -b"
+    "fingerprints": "tsx scripts/fingerprint-content.ts",
+    "typecheck": "tsc -b",
+    "notes:manifest": "tsx scripts/build-notes-manifest.ts",
+    "check:code": "tsx scripts/check-code-answers.ts"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

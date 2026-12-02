@@ -13,23 +13,21 @@ const shapes = (exam: NonNullable<ReturnType<typeof selectTopicPractice>>) =>
   resolveExamQuestions(exam, course.questionBanks).map((question) => question.type);
 
 describe('PRO1 practice variation', () => {
-  it('switches question sets and interaction types on retry, preserving submitted review', () => {
+  it('draws fresh exception questions on New questions and keeps the submitted review', () => {
     const service = createAttemptService({
       getRegistration: getCourse,
       store: createMemoryAttemptStore(),
     });
     const initial = selectTopicPractice(drills, exceptionTopic, course.questionBanks);
     const original = service.submitAttempt(service.createAttempt(initial));
-    const retry = service.retryAttempt(original);
-    expect(initial.pages[0].questionIds).toHaveLength(3);
     expect(shapes(initial)).toEqual(['code-completion', 'matching', 'single-select']);
-    expect(shapes(retry.examSnapshot!)).toEqual(['code-completion', 'matrix', 'categorisation']);
-    expect(retry.examSnapshot?.pages[0].questionIds).not.toEqual(initial.pages[0].questionIds);
+    expect(service.retryAttempt(original).examSnapshot).toEqual(initial);
+    const fresh = service.retryAttempt(original, { fresh: true });
+    expect(fresh.examSnapshot?.draw).toEqual({ kind: 'drill', topicIds: exceptionTopic, size: 10 });
+    const drawn = resolveExamQuestions(fresh.examSnapshot!, course.questionBanks, course.generators);
+    expect(new Set(drawn.map((question) => question.type)).size).toBeGreaterThan(3);
+    drawn.forEach((question) => expect(question.topics).toContain('pro1.s09'));
     expect(service.getSubmittedAttempt(course.id, original.id)?.examSnapshot).toEqual(initial);
-    const third = service.retryAttempt(service.submitAttempt(retry));
-    expect(shapes(third.examSnapshot!)).toEqual(['code-completion', 'matching', 'matrix']);
-    const fourth = service.retryAttempt(service.submitAttempt(third));
-    expect(fourth.examSnapshot?.pages[0].questionIds).toEqual(initial.pages[0].questionIds);
   });
 
   it('rotates exceptions in a combined drill without removing the other topic', () => {
@@ -57,7 +55,11 @@ describe('PRO1 practice variation', () => {
       }],
     });
     const submitted = service.submitAttempt(legacy);
-    expect(service.retryAttempt(submitted).examSnapshot?.pages[0].id).toBe('pro1.practice.s09.validation');
+    expect(service.retryAttempt(submitted).examSnapshot).toEqual(legacy.examSnapshot);
+    expect(service.retryAttempt(submitted, { fresh: true }).examSnapshot?.draw).toMatchObject({
+      kind: 'drill',
+      topicIds: ['pro1.s09'],
+    });
     expect(service.getSubmittedAttempt(course.id, submitted.id)?.examSnapshot).toEqual(legacy.examSnapshot);
   });
 
@@ -73,10 +75,10 @@ describe('PRO1 practice variation', () => {
   });
 
   it('includes a typed enhanced-for exercise in each UML case of the 40-question mock', () => {
-    const mock = course.exams.find((exam) => !exam.practiceOnly)!;
-    expect(mock.pages.flatMap(({ questionIds }) => questionIds)).toHaveLength(40);
-    for (const page of mock.pages.slice(-3)) {
-      const questions = resolveExamQuestions({ ...mock, pages: [page] }, course.questionBanks);
+    const cases = [...course.generators!.values()].filter(({ typeKey }) => typeKey === 'case');
+    expect(cases.length).toBeGreaterThanOrEqual(3);
+    for (const generator of cases) {
+      const questions = generator.build('seed', `${generator.id}~seed`).questions;
       expect(questions[3]).toMatchObject({ type: 'code-completion', inputMode: 'typed' });
     }
     expect(course.questionBanks.flatMap(({ questions }) => questions).some(

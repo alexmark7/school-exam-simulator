@@ -10,7 +10,7 @@ import {
   useDragSelection,
   writeAnswerRecord,
 } from './drag-state';
-import { Announcer, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 
 /**
  * Categorisation renderer: categories as drop zones that list their placed
@@ -89,7 +89,9 @@ export function CategorisationQuestion({
           const placed = placedIn(category.id);
           return (
             <li key={category.id} className="category-zone" data-category-id={category.id}>
-              <h4 className="category-title">{category.label}</h4>
+              <h4 className="category-title">
+                <Bilingual en={category.label} da={category.labelDa} />
+              </h4>
               <ZoneButton
                 zoneId={category.id}
                 name={`Category ${category.label}`}
@@ -127,7 +129,7 @@ export function CategorisationQuestion({
                                 : undefined
                         }
                       >
-                        <span className="placed-tile-label">{tile.label}</span>
+                        <Bilingual className="placed-tile-label" en={tile.label} da={tile.labelDa} />
                         <RemoveButton
                           name={`Return ${tile.label} to the tile bank`}
                           onRemove={() => returnToBank(tile.id)}
@@ -163,6 +165,7 @@ export function CategorisationQuestion({
                 <TileButton
                   tileId={tile.id}
                   label={tile.label}
+                  labelDa={tile.labelDa}
                   selected={selection.selectedItemId === tile.id}
                   usedSomewhere={used}
                   onSelect={() => selection.select(tile.id, tile.label)}

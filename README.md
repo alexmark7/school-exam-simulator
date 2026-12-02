@@ -2,14 +2,14 @@
 
 School Exam Simulator is a local-first React and TypeScript application for practising exams across multiple courses.
 
-- **WEB1 Web Development** offers a 40-question reconstruction and a 40-question generated mock.
-- **PRO1 Programming 1 (Java)** offers a 40-question mock, including three UML and Java coding cases based on the oral mock, and untimed topic drills. Streams and lambda expressions appear only in optional drills.
+- **WEB1 Web Development** offers the fixed 40-question reconstruction of the real exam and a 40-question generated mock that draws new questions each attempt.
+- **PRO1 Programming 1 (Java)** offers a 40-question mock that draws new questions each attempt, including three UML and Java coding cases based on the oral mock, and untimed topic drills. Streams and lambda expressions appear only in drills.
 
-Every question has an English and a Danish prompt. Answer choices and code in the original written exams stay as authored. The written mocks use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are not executed in the browser, and written attempts are stored locally.
+Every question has an English and a Danish prompt, and answers gain Danish translations as the question pools are filled. The written mocks use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are not executed in the browser, and written attempts are stored locally.
 
-Use the last three pages of the PRO1 mock to practise explaining UML aloud, then complete the Java snippets and write the for-each loop for each scenario. The mock grades answers and code slots, not the spoken explanation.
+Use the three UML case pages at the end of the PRO1 mock to practise explaining UML aloud, then complete the Java snippets and write the for-each loop for each scenario. Each attempt draws three different cases. The mock grades answers and code slots, not the spoken explanation.
 
-PRO1 topic practice rotates between authored sets for sessions 5–14. Choose **Try another set** after submitting. Exceptions has three sets; the other supported topics have two. Some questions ask you to type a missing Java snippet. Those slots check accepted answers (ignoring Java token spacing), rather than running or compiling your submission. Full mock retries keep the original questions.
+Topic drills draw 5, 10 or 20 questions from the selected topics' pools. Drills and mocks avoid questions from your two most recent submitted attempts in that course. After submitting a drill or drawn mock, choose **New questions** for a fresh draw or **Repeat these questions** to retake the same questions. The reconstructed WEB1 exam offers **Retry this exam** only. Some questions ask you to type a missing code snippet. Those answers are checked against accepted snippets (ignoring token spacing), rather than run or compiled.
 
 ## Prerequisites
 

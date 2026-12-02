@@ -4,7 +4,11 @@ import {
   generateWeb1Mock,
   hashString,
 } from '../../src/data/generate-web1-mock';
-import { WEB1_GENERATED_MOCK_SEED, web1GeneratedMockBank } from '../../src/data/web1/generated-mock-exam';
+import {
+  WEB1_GENERATED_MOCK_SEED,
+  web1GeneratedMockBank,
+  web1GeneratedMockExam,
+} from '../../src/data/web1/generated-mock-exam';
 import { web1CourseBundle } from '../../src/data/web1/course';
 import { web1ReconstructedBank } from '../../src/data/web1/reconstructed-exam';
 import { web1ReconstructionArchiveBank } from '../../src/data/web1/repaired-exam';
@@ -56,9 +60,7 @@ describe('WEB1 seeded generation reproducibility', () => {
 
     expect(JSON.stringify(second)).toBe(JSON.stringify(first));
     expect(JSON.stringify(bankOf(first))).toBe(JSON.stringify(web1GeneratedMockBank.questions));
-    expect(JSON.stringify(first.exam)).toBe(
-      JSON.stringify(web1CourseBundle.exams.find((exam) => exam.id === 'web1.generated.mock.exam')),
-    );
+    expect(JSON.stringify(first.exam)).toBe(JSON.stringify(web1GeneratedMockExam));
   });
 
   it('derives stable per-question seeds from the attempt seed', () => {

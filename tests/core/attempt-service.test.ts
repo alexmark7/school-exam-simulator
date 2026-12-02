@@ -4,6 +4,7 @@ import type {
   AnswerValue,
   CourseRegistration,
   ImportBundle,
+  Question,
 } from '../../src/domain/types';
 import { validateImport } from '../../src/domain/validate-import';
 import { getCourse } from '../../src/domain/course-registry';
@@ -224,6 +225,16 @@ describe('attempt service: submitAttempt', () => {
     expect(result.correctCount).toBe(2);
     expect(result.unansweredCount).toBe(0);
     expect(Object.keys(result)).not.toContain('courseId');
+  });
+
+  it('stores only per-question scores; review detail is rebuilt by regrading', () => {
+    const { service } = createHarness();
+    const submitted = service.submitAttempt({ ...service.createAttempt(javaExam()), answers: javaAnswers() });
+    const result = submitted.result as { questionResults: Array<Record<string, unknown>> };
+    expect(result.questionResults).toEqual([
+      { questionId: 'synthetic-java.q1', answered: true, correct: true, points: 1, maxPoints: 1 },
+      { questionId: 'synthetic-java.q2', answered: true, correct: true, points: 2, maxPoints: 2 },
+    ]);
   });
 
   it('stores a result that survives a JSON round trip unchanged', () => {
@@ -571,7 +582,15 @@ describe('attempt service: seeded generated exams', () => {
       (bank) => bank.id === 'web1-generated-mock-v1',
     );
     expect(registered).toBeDefined();
-    expect(registered?.questions).toEqual(first.bank.questions);
+    // The registered bank adds only draw metadata: retired scenario items and note tags.
+    const withoutDrawMetadata = (questions: Question[] = []) =>
+      questions.map((question) => {
+        const copy = { ...question };
+        delete copy.retired;
+        delete copy.noteId;
+        return copy;
+      });
+    expect(withoutDrawMetadata(registered?.questions)).toEqual(first.bank.questions);
   });
 
   it('produces a changed but valid variation for a different seed', () => {
