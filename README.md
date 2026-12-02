@@ -8,7 +8,7 @@ School Exam Simulator is a local-first React and TypeScript application for prac
 
 Every question has an English and a Danish prompt. Answer choices and code in the original written exams stay as authored. The written mocks use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are not executed in the browser, and written attempts are stored locally.
 
-For oral practice, download `OralPractice.java`, open it in your IDE, and work through the prompts before revealing examples. The complete reference solution includes Java assertions; run `javac OralPractice.java` followed by `java -ea OralPractice` using Java 17 or newer. Oral practice is not added to written attempt history.
+For oral practice, download the Java starter for your case and open it in your IDE. Work through the prompts before revealing examples. Each download keeps the model classes together in one file. The reference solutions include Java assertions. For example, run `javac GreenhouseSolution.java` followed by `java -ea GreenhouseSolution` using Java 17 or newer. Oral practice is not added to written attempt history.
 
 ## Prerequisites
 

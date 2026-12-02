@@ -4352,7 +4352,7 @@
               "label": "<img src=\"pottery.jpg\" alt=\"A potter shaping a clay bowl\">"
             }
           ],
-          "promptDa": "Siden viser pottery.jpg, et billede med motivet \"En keramiker former en lerskål\". Hvilket billedelement er det mest tilgængelige valg?",
+          "promptDa": "Siden viser pottery.jpg, et billede der formidler information og har motivet \"En keramiker former en lerskål\". Hvilket billedelement er det mest tilgængelige valg?",
           "learningObjective": "Choose meaningful alt text for an informative image and reject generic or missing alt values.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.alt-text"
         },

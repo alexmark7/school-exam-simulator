@@ -168,14 +168,14 @@ export default function OralPracticeScreen({ store }: { store: AppStore }) {
                 <>
                   <a
                     className="app-link"
-                    href={javaDownload(practise.solution)}
-                    download="OralPractice.java"
+                    href={javaDownload(practise.solution.source)}
+                    download={practise.solution.filename}
                   >
                     Hent fuld løsning / Download full solution
                   </a>
                   <details>
                     <summary>Vis fuld løsning / View full solution</summary>
-                    <CodeBlock code={practise.solution} language="Java" />
+                    <CodeBlock code={practise.solution.source} language="Java" />
                   </details>
                 </>
               ) : null}
@@ -191,14 +191,14 @@ export default function OralPracticeScreen({ store }: { store: AppStore }) {
           <CodeBlock code={practise.diagram} language="UML" title="Klassediagram / Class diagram" />
           <a
             className="app-link"
-            href={javaDownload(practise.starter)}
-            download="OralPractice.java"
+            href={javaDownload(practise.starter.source)}
+            download={practise.starter.filename}
           >
             Hent Java-skelet / Download Java starter
           </a>
           <details>
             <summary>Vis Java-skelet / View Java starter</summary>
-            <CodeBlock code={practise.starter} language="Java" />
+            <CodeBlock code={practise.starter.source} language="Java" />
           </details>
         </div>
       </section>

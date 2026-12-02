@@ -899,7 +899,7 @@ function page06(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
     questions: [
       {
         id: 'web1.gen.p06.q01',
-        promptDa: `Siden viser ${photo}, et billede med motivet "${descriptionDa}". Hvilket billedelement er det mest tilgængelige valg?`,
+        promptDa: `Siden viser ${photo}, et billede der formidler information og har motivet "${descriptionDa}". Hvilket billedelement er det mest tilgængelige valg?`,
         baseId: 'web1.gen.p06.alt-text',
         topics: ['web1.web-accessibility'],
         sourceRefs: [

@@ -66,7 +66,7 @@ function defineCase(spec: CaseSpec) {
   ].join('\n\n')}
 
 ${owner}  1 ◆──────── 0..*  ${group}
-${group}  1 ◇──────── 0..*  ${base}
+${group}  0..* ◇──────── 0..*  ${base}
 ${base} ─────────→ 1  ${checker}
 ${subtype} ─────────▷ ${base}
 ${otherSubtype} ─────────▷ ${base}`;
@@ -165,8 +165,8 @@ ${initialise}    for (${base} item : items) {
         `Explain the diagram aloud. Use one field and one method as examples and explain −, + and encapsulation. Which class is abstract? Explain the triangle, both diamonds and the plain arrow. Read 0..* and 1 from the correct end.`,
       ),
       check: text(
-        `En boks viser klasse, felter og operationer; − er private, + er public. Private felter lader klassen kontrollere adgang og ændringer. Den hule trekant peger mod den abstrakte superklasse ${base}, som ikke kan instantieres direkte. Den udfyldte diamant sidder ved helheden ${owner} (komposition); den hule ved ${group} (aggregation, hvor delene kan eksistere uafhængigt). Ét ${group}-objekt kan have nul eller flere ${base}-objekter. Den almindelige pil viser en navigerbar association: ét ${base}-objekts reference går til én ${checker}.`,
-        `A box shows the class, fields and operations; − is private, + is public. Private fields let the class control access and updates. The hollow triangle points to the abstract superclass ${base}, which cannot be instantiated directly. The filled diamond sits at the composite whole ${owner}; the hollow one sits at the aggregate ${group}, whose parts can exist independently. One ${group} can have zero or more ${base} objects. The plain arrow shows a navigable association: a ${base} refers to one ${checker}.`,
+        `En boks viser klasse, felter og operationer; − er private, + er public. Private felter lader klassen kontrollere adgang og ændringer. Den hule trekant peger mod den abstrakte superklasse ${base}, som ikke kan instantieres direkte. Den udfyldte diamant viser komposition: Én ${owner} kan eje nul eller flere ${group}-objekter, og hvert ${group}-objekt har præcis én ejer. Den hule diamant viser aggregation: Ét ${group}-objekt kan have nul eller flere ${base}-objekter, og et ${base}-objekt kan være tilknyttet nul eller flere ${group}-objekter. Den almindelige pil viser en navigerbar association fra ét ${base}-objekt til én ${checker}.`,
+        `A box shows the class, fields and operations; − is private, + is public. Private fields let the class control access and updates. The hollow triangle points to the abstract superclass ${base}, which cannot be instantiated directly. The filled diamond shows composition: one ${owner} can own zero or more ${group} objects, and each ${group} has exactly one owner. The hollow diamond shows aggregation: one ${group} can have zero or more ${base} objects, and each ${base} can belong to zero or more ${group} objects. The plain arrow shows a navigable association from one ${base} to one ${checker}.`,
       ),
     },
     {
@@ -243,37 +243,30 @@ ${initialise}    for (${base} item : items) {
     },
   ];
 
-  const starter = `import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-
-public class OralPractice {
-    public static void main(String[] args) {
-        // Add your test calls here.
-    }
+  const starter = `public static void main(String[] args) {
+    // Add your test calls here.
 }
 
-class ${owner} {
+static class ${owner} {
     private String name;
 }
 
-class ${group} {
+static class ${group} {
     private String label;
 }
 
-abstract class ${base} {
+static abstract class ${base} {
     private String code;
     public abstract String description();
 }
 
-final class ${subtype} {
+static final class ${subtype} {
     private int ${numberField};
 }
 
-final class ${otherSubtype} {}
+static final class ${otherSubtype} {}
 
-final class ${checker} {
+static final class ${checker} {
     private final boolean active;
 
     ${checker}(boolean active) {
@@ -328,7 +321,7 @@ final class ${checker} {
             throw new AssertionError("Invalid construction was accepted");
         } catch (IllegalArgumentException expected) {
             // Correct: only valid instances are created.
-        }`,
+        }`.replace(/^ {4}/gm, ''),
     )
     .replace(
       `    private String label;\n}`,
@@ -395,14 +388,33 @@ ${indent(accessorCode)}
 }`,
     );
 
+  const classPrefix = spec.id
+    .split('-')
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join('');
+  const standalone = (suffix: 'Starter' | 'Solution', body: string) => {
+    const className = `${classPrefix}${suffix}`;
+    return {
+      filename: `${className}.java`,
+      source: `import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class ${className} {
+${indent(body.trimEnd())}
+}
+`,
+    };
+  };
   return {
     id: spec.id,
     title: spec.title,
     context: spec.context,
     diagram,
     steps,
-    starter,
-    solution,
+    starter: standalone('Starter', starter),
+    solution: standalone('Solution', solution),
   };
 }
 

@@ -16,6 +16,9 @@ describe('bilingual question descriptions', () => {
   it('preserves generated WEB1 scenario values in the Danish prompts', () => {
     for (const seed of ['translation-check', 'translation-check-2']) {
       const { questions } = generateWeb1Mock(seed).bank;
+      expect(questions.find(({ id }) => id === 'web1.gen.p06.q01')?.promptDa).toMatch(
+        /formidler information/,
+      );
       for (const [id, value] of [
         ['p01.q03', /"([^"]+)"/],
         ['p03.q01', /(\d+px)/],
