@@ -126,8 +126,9 @@ These would count as failure even if the code works:
 Embedding every question in full would take about 80–100 KB per mock. Browser storage (~5 MB, shared by both courses) would then fill after about 50 mocks. History is never trimmed, so snapshots stay compact:
 
 - **Hand-written questions** are stored by ID, plus an `order` map that records the shuffled order of options, tiles, rows and columns. They are resolved from the banks as today. Rule: once a question has shipped, changing its answer, options or meaning requires a new ID. The old ID stays registered, so old attempts never change. A test compares shipped question content with a committed fingerprint file and fails if a registered ID changes meaning.
-- **Template instances** are embedded in full in `Exam.questions?: Question[]`. They are about 2 KB each, and a mock has about 10, so about 20 KB per mock. Embedding them means a later template fix never rewrites old attempts.
-- Resolution prefers embedded questions, then the banks. Snapshots stored before this change keep working unchanged.
+- **Template and scenario instances** are stored by reference as `{ generatorId, seed }`. They are rebuilt when an attempt loads. Generator IDs carry a version (`…@1`). Once a version has shipped, it is frozen, and a fix ships as a new version while the old one stays registered. The fingerprint test also covers each generator's output for fixed seeds. Embedding instances in full was rejected: a mock would grow by about 30 KB, and storage would fill after about 100 mocks.
+- Page materials produced by a scenario, such as a UML diagram, are stored inline on the drawn page (1–3 KB).
+- Resolution builds generated instances, then reads the banks. Snapshots stored before this change keep working unchanged.
 - The snapshot records its `seed`.
 - A storage test checks that 300 drills plus 100 mocks per course fit within 4 MB.
 
