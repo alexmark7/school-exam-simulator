@@ -1,3 +1,4 @@
+import { createRng, hashString, type Rng } from '../core/random';
 import type { Exam, ExamBlueprint, Material, Question, QuestionBank } from '../domain/types';
 import { additionalMockQuestions } from './web1/additional-mock-questions';
 import { generatedPromptsDa } from './web1/prompts-da';
@@ -46,48 +47,12 @@ import {
  * Deterministic randomness
  * ------------------------------------------------------------------ */
 
-export interface Rng {
-  next(): number;
-  int(maxExclusive: number): number;
-  pick<T>(items: readonly T[]): T;
-  shuffle<T>(items: readonly T[]): T[];
-}
-
-/** FNV-1a 32-bit string hash; stable across runs and platforms. */
-export function hashString(value: string): number {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return hash >>> 0;
-}
+export { createRng, hashString };
+export type { Rng };
 
 /** Per-item deterministic seed, per the WEB1 migration map. */
 export function deriveQuestionSeed(attemptSeed: string, baseQuestionId: string): string {
   return `web1:v1:${attemptSeed}:${baseQuestionId}`;
-}
-
-function createRng(seedValue: number): Rng {
-  let state = seedValue >>> 0;
-  const next = () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const int = (maxExclusive: number) => Math.floor(next() * maxExclusive);
-  const pick = <T,>(items: readonly T[]): T => items[int(items.length)];
-  const shuffle = <T,>(items: readonly T[]): T[] => {
-    const copy = [...items];
-    for (let index = copy.length - 1; index > 0; index -= 1) {
-      const swap = int(index + 1);
-      [copy[index], copy[swap]] = [copy[swap], copy[index]];
-    }
-    return copy;
-  };
-  return { next, int, pick, shuffle };
 }
 
 const slug = (value: string): string =>

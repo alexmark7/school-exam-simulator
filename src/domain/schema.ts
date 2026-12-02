@@ -157,6 +157,10 @@ const questionBaseSchema = z
     difficulty: z.string().optional(),
     grading: gradingRuleSchema,
     explanation: z.string().optional(),
+    explanationDa: z.string().optional(),
+    noteId: nonEmptyId.optional(),
+    noteSection: z.string().optional(),
+    fixedOrder: z.boolean().optional(),
     learningObjective: z.string().optional(),
     generationSeed: z.string().optional(),
   })
@@ -169,6 +173,7 @@ const questionSchemas = [
     type: z.literal(QUESTION_TYPES[2]),
     rows: z.array(matrixRowSchema).min(1),
     columns: z.array(nonEmptyId).min(1),
+    columnsDa: z.array(z.string()).optional(),
   }),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[3]),
@@ -191,6 +196,10 @@ const questionSchemas = [
     inputMode: z.literal('typed').optional(),
     tokens: z.array(tileSchema).optional(),
     allowTokenReuse: z.boolean().optional(),
+    codeCheck: z
+      .object({ language: z.enum(['java', 'javascript']), harness: z.string().includes('{{answer') })
+      .strict()
+      .optional(),
   }),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[6]),
@@ -214,7 +223,13 @@ const questionSchemas = [
 export const questionSchema = z.discriminatedUnion('type', questionSchemas);
 
 export const topicSchema = z
-  .object({ id: nonEmptyId, title: z.string().min(1), description: z.string().optional(), courseId: nonEmptyId.optional() })
+  .object({
+    id: nonEmptyId,
+    title: z.string().min(1),
+    description: z.string().optional(),
+    courseId: nonEmptyId.optional(),
+    drillOnly: z.boolean().optional(),
+  })
   .strict();
 
 export const courseSchema = z
@@ -261,6 +276,37 @@ export const examPageSchema = z
   })
   .passthrough();
 
+const idList = z.array(nonEmptyId);
+
+const questionOrderSchema = z
+  .object({
+    options: idList.optional(),
+    rows: idList.optional(),
+    columns: z.array(z.number().int().nonnegative()).optional(),
+    fragments: idList.optional(),
+    targets: idList.optional(),
+    tiles: idList.optional(),
+    categories: idList.optional(),
+    choices: idList.optional(),
+    tokens: idList.optional(),
+    annotations: idList.optional(),
+  })
+  .strict();
+
+const examDrawSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('blueprint'), blueprintId: nonEmptyId }).strict(),
+  z
+    .object({
+      kind: z.literal('drill'),
+      topicIds: z.array(nonEmptyId).min(1),
+      noteIds: z.array(nonEmptyId).optional(),
+      size: z.number().int().positive(),
+    })
+    .strict(),
+]);
+
+const generatedRefSchema = z.object({ generatorId: nonEmptyId, seed: nonEmptyId }).strict();
+
 export const examSchema = z
   .object({
     id: nonEmptyId,
@@ -271,6 +317,10 @@ export const examSchema = z
     practiceOnly: z.boolean().optional(),
     practiceSelection: z.object({ sourceExamId: nonEmptyId, topicIds: z.array(nonEmptyId).min(1) }).optional(),
     pages: z.array(examPageSchema).min(1),
+    draw: examDrawSchema.optional(),
+    seed: nonEmptyId.optional(),
+    order: z.record(z.string(), questionOrderSchema).optional(),
+    generated: z.array(generatedRefSchema).optional(),
   })
   .passthrough();
 

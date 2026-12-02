@@ -1,6 +1,7 @@
 import type { Exam, GradingMode, ImportBundle, Material, Question, Topic } from './types';
 import type { QuestionType } from './question-types';
 import { importBundleSchema } from './schema';
+import { invalidOrderKeys, isGeneratedQuestionId } from './question-order';
 
 export interface ValidationIssue {
   path: string;
@@ -205,6 +206,7 @@ function addExamChecks(
   courseId: string,
   blueprintOwners: CourseOwners,
   questionOwners: CourseOwners,
+  questionsById: ReadonlyMap<string, Question>,
   errors: ValidationIssue[],
 ): void {
   if (exam.courseId !== courseId) {
@@ -226,15 +228,33 @@ function addExamChecks(
     }
     pageIds.add(page.id);
     addStringDuplicateChecks(page.questionIds, `${pagePath}.questionIds`, errors);
-    addQuestionReferencesChecks(
-      page.questionIds,
-      `${pagePath}.questionIds`,
-      courseId,
-      questionOwners,
-      errors,
-    );
+    page.questionIds.forEach((questionId, index) => {
+      if (isGeneratedQuestionId(exam, questionId)) return;
+      addQuestionReferenceCheck(
+        questionId,
+        `${pagePath}.questionIds.${index}`,
+        courseId,
+        questionOwners,
+        errors,
+      );
+    });
     addMaterialCollectionChecks(page.materials, `${pagePath}.materials`, errors);
     addStringDuplicateChecks(page.materialIds, `${pagePath}.materialIds`, errors);
+  });
+
+  Object.entries(exam.order ?? {}).forEach(([questionId, order]) => {
+    if (isGeneratedQuestionId(exam, questionId)) return;
+    const question = questionsById.get(questionId);
+    if (!question) return;
+    invalidOrderKeys(question, order).forEach((key) => {
+      errors.push(
+        issue(
+          `${examPath}.order.${questionId}.${key}`,
+          `Order for ${questionId} is not a permutation of its ${key}`,
+          'invalid-order',
+        ),
+      );
+    });
   });
 }
 
@@ -373,6 +393,7 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
 
   addDuplicateChecks(bundle.questionBanks, 'questionBanks', errors);
   const questionIds = new Set<string>();
+  const questionsById = new Map<string, Question>();
   const questionOwners: CourseOwners = new Map();
   bundle.questionBanks.forEach((bank, bankIndex) => {
     if (bank.courseId !== courseId) {
@@ -390,6 +411,7 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
         errors.push(issue(`${questionPath}.id`, `Duplicate ID ${question.id}`, 'duplicate-id'));
       }
       questionIds.add(question.id);
+      questionsById.set(question.id, question);
       addCourseOwner(questionOwners, question.id, question.courseId);
       addQuestionChecks(question, questionPath, courseId, topicIds, errors);
     });
@@ -442,6 +464,7 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
       courseId,
       blueprintOwners,
       questionOwners,
+      questionsById,
       errors,
     );
   });
@@ -466,7 +489,9 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
         examOwners,
         errors,
       );
+      const snapshot = attempt.examSnapshot ?? {};
       Object.keys(attempt.answers).forEach((questionId) => {
+        if (isGeneratedQuestionId(snapshot, questionId)) return;
         addQuestionReferenceCheck(
           questionId,
           `${attemptPath}.answers.${questionId}`,
@@ -476,6 +501,7 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
         );
       });
       attempt.flaggedQuestionIds?.forEach((questionId, questionIndex) => {
+        if (isGeneratedQuestionId(snapshot, questionId)) return;
         addQuestionReferenceCheck(
           questionId,
           `${attemptPath}.flaggedQuestionIds.${questionIndex}`,
@@ -491,6 +517,7 @@ function validateSemanticRules(bundle: ImportBundle): ValidationIssue[] {
           courseId,
           blueprintOwners,
           questionOwners,
+          questionsById,
           errors,
         );
       }

@@ -18,6 +18,8 @@ export interface Topic {
   title: string;
   description?: string;
   courseId?: string;
+  /** Offered as a topic drill but never drawn into a full mock. */
+  drillOnly?: boolean;
 }
 
 export interface Course {
@@ -135,12 +137,14 @@ export type Material =
 export interface Option {
   id: string;
   label: string;
+  labelDa?: string;
   description?: string;
 }
 
 export interface MatrixRow {
   id: string;
   label: string;
+  labelDa?: string;
   graded?: boolean;
   sourceNote?: string;
 }
@@ -148,12 +152,14 @@ export interface MatrixRow {
 export interface MatchingTile {
   id: string;
   label: string;
+  labelDa?: string;
   [key: string]: JsonValue | undefined;
 }
 
 export interface Category {
   id: string;
   label: string;
+  labelDa?: string;
   [key: string]: JsonValue | undefined;
 }
 
@@ -216,6 +222,13 @@ export interface QuestionBase {
   difficulty?: 'introductory' | 'intermediate' | 'advanced' | string;
   grading: GradingRule;
   explanation?: string;
+  explanationDa?: string;
+  /** The vault note this question tests, e.g. `java.26-exceptions`. */
+  noteId?: string;
+  /** The H2 section of that note the question covers. */
+  noteSection?: string;
+  /** Option order carries meaning, so drawn exams never shuffle it. */
+  fixedOrder?: boolean;
   /** Generated practice: the learning objective, stored separately from the learner-visible prompt. */
   learningObjective?: string;
   /** Generated practice: the reproducible seed used to derive this item. */
@@ -236,6 +249,7 @@ export interface MatrixQuestion extends QuestionBase {
   type: 'matrix';
   rows: MatrixRow[];
   columns: string[];
+  columnsDa?: string[];
 }
 
 export interface MatchingQuestion extends QuestionBase {
@@ -264,6 +278,11 @@ export interface CodeCompletionQuestion extends QuestionBase {
   tokens?: MatchingTile[];
   /** Whether one token may fill more than one slot. */
   allowTokenReuse?: boolean;
+  /**
+   * Offline check for typed answers. `harness` contains `{{answer}}` (or
+   * `{{answer:<slotId>}}`) and must exit non-zero on wrong behaviour. Never rendered.
+   */
+  codeCheck?: { language: 'java' | 'javascript'; harness: string };
 }
 
 export interface CodeAnnotationQuestion extends QuestionBase {
@@ -278,6 +297,7 @@ export interface CodeAnnotationQuestion extends QuestionBase {
 export interface VisualChoiceOption {
   id: string;
   label: string;
+  labelDa?: string;
   /** Per-choice visual layout geometry for sketch-style answer options. */
   layout?: LayoutCell[];
   [key: string]: JsonValue | LayoutCell[] | undefined;
@@ -328,6 +348,30 @@ export interface ExamPage {
   practiceGroup?: string;
 }
 
+/** Shuffled ID order per collection of one question; `columns` is an index permutation. */
+export interface QuestionOrder {
+  options?: string[];
+  rows?: string[];
+  columns?: number[];
+  fragments?: string[];
+  targets?: string[];
+  tiles?: string[];
+  categories?: string[];
+  choices?: string[];
+  tokens?: string[];
+  annotations?: string[];
+}
+
+/** A generated instance, rebuilt from its versioned generator and seed. */
+export interface GeneratedRef {
+  generatorId: string;
+  seed: string;
+}
+
+export type ExamDraw =
+  | { kind: 'blueprint'; blueprintId: string }
+  | { kind: 'drill'; topicIds: string[]; noteIds?: string[]; size: number };
+
 export interface Exam {
   id: string;
   courseId: string;
@@ -337,6 +381,12 @@ export interface Exam {
   practiceOnly?: boolean;
   practiceSelection?: { sourceExamId: string; topicIds: string[] };
   pages: ExamPage[];
+  /** Set on definitions that are drawn fresh for every attempt. */
+  draw?: ExamDraw;
+  /** Set once drawn; a drawn exam with a seed is never drawn again. */
+  seed?: string;
+  order?: Record<string, QuestionOrder>;
+  generated?: GeneratedRef[];
 }
 
 export interface Attempt {

@@ -400,4 +400,36 @@ describe('validateImport', () => {
       ),
     ).toBe(true);
   });
+  it('accepts an order map that permutes a question\'s options', () => {
+    const bundle = cloneJava();
+    (bundle.exams[0] as Record<string, unknown>).order = {
+      'synthetic-java.q1': { options: ['text', 'decimal', 'integer'] },
+    };
+    expect(validateImport(bundle).valid).toBe(true);
+  });
+
+  it('rejects an order map that is not a permutation of the question\'s options', () => {
+    const bundle = cloneJava();
+    (bundle.exams[0] as Record<string, unknown>).order = {
+      'synthetic-java.q1': { options: ['text', 'decimal', 'missing'] },
+    };
+    const report = validateImport(bundle);
+    expect(report.valid).toBe(false);
+    expect(report.errors.some((error) => error.path === 'exams.0.order.synthetic-java.q1.options')).toBe(true);
+  });
+
+  it('skips generated instance IDs when checking page references and order maps', () => {
+    const bundle = cloneJava();
+    const exam = bundle.exams[0] as (typeof bundle.exams)[0] & Record<string, unknown>;
+    exam.generated = [{ generatorId: 'synthetic-java.gen.sum@1', seed: 's1' }];
+    exam.pages[0].questionIds.push('synthetic-java.gen.sum@1~s1.q1');
+    exam.order = { 'synthetic-java.gen.sum@1~s1.q1': { options: ['x'] } };
+    expect(validateImport(bundle).valid).toBe(true);
+  });
+
+  it('still rejects an unknown ID that is not from a generated instance', () => {
+    const bundle = cloneJava();
+    bundle.exams[0].pages[0].questionIds.push('synthetic-java.gen.sum@1~s1.q1');
+    expect(validateImport(bundle).valid).toBe(false);
+  });
 });
