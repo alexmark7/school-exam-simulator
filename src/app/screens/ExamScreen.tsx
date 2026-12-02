@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ExamHeader } from '../components/ExamHeader';
 import { PageNavigator } from '../components/PageNavigator';
 import { QuestionStatus } from '../components/QuestionStatus';
@@ -13,10 +13,19 @@ import { answerProgress, emptyAnswerFor, type AnswerProgress } from '../state/an
 import { ExamOverview, type OverviewPage } from './ExamOverview';
 
 const freshExamUi = (): ExamUiState => ({
-  pageIndex: 0,
   overviewOpen: false,
   submissionOpen: false,
 });
+
+const questionElementId = (questionId: string): string => `exam-question-${questionId}`;
+
+function showQuestion(questionId: string): boolean {
+  const question = document.getElementById(questionElementId(questionId));
+  if (!question) return false;
+  question.focus({ preventScroll: true });
+  question.scrollIntoView?.({ block: 'start' });
+  return true;
+}
 
 interface PageQuestionView {
   question: Question;
@@ -71,6 +80,11 @@ export function ExamScreen({
   const attempt = session.attempt;
   const snapshot = attempt?.examSnapshot;
   const attemptId = attempt?.id;
+  const pageCount = snapshot?.pages.length ?? 0;
+  const savedPageIndex = attempt?.resumePosition?.pageIndex ?? 0;
+  const pageIndex = savedPageIndex < pageCount ? savedPageIndex : 0;
+  const questionId = attempt?.resumePosition?.questionId;
+  const examRef = useRef<HTMLDivElement>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const questions = useMemo(() => {
@@ -87,6 +101,30 @@ export function ExamScreen({
     const timer = window.setInterval(() => store.addElapsed(courseId, 1), 1000);
     return () => window.clearInterval(timer);
   }, [store, courseId, attemptId]);
+
+  useLayoutEffect(() => {
+    if (!questionId || !showQuestion(questionId)) {
+      examRef.current?.scrollIntoView?.({ block: 'start' });
+    }
+  }, [attemptId, pageIndex, questionId]);
+
+  useEffect(() => {
+    const rememberVisibleQuestion = (): void => {
+      if (!examRef.current) return;
+      // Capture the reading position on refresh without writing on every scroll.
+      const readingLine = Math.min(96, window.innerHeight / 4);
+      const visibleQuestion = Array.from(
+        examRef.current.querySelectorAll<HTMLElement>('[data-question-id]'),
+      ).find((element) => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.top <= readingLine && bounds.bottom > readingLine;
+      });
+      const visibleId = visibleQuestion?.dataset.questionId;
+      if (visibleId !== questionId) store.goToPage(courseId, pageIndex, visibleId);
+    };
+    window.addEventListener('pagehide', rememberVisibleQuestion);
+    return () => window.removeEventListener('pagehide', rememberVisibleQuestion);
+  }, [store, courseId, pageIndex, questionId]);
 
   if (!attempt || !snapshot) {
     return (
@@ -140,8 +178,6 @@ export function ExamScreen({
   }
 
   const examUi = state.examUi[courseId] ?? freshExamUi();
-  const pageCount = snapshot.pages.length;
-  const pageIndex = Math.min(Math.max(0, examUi.pageIndex), pageCount - 1);
   const page = snapshot.pages[pageIndex];
 
   const byId = new Map(questions.map((question) => [question.id, question]));
@@ -197,7 +233,7 @@ export function ExamScreen({
   };
 
   return (
-    <div className="exam-screen">
+    <div className="exam-screen" ref={examRef}>
       <ExamHeader
         store={store}
         courseId={courseId}
@@ -247,7 +283,14 @@ export function ExamScreen({
         ) : null}
         {page.title ? <p className="page-title">{page.title}</p> : null}
         {pageQuestionViews.map((view) => (
-          <section className="exam-question" key={view.question.id} aria-label={`Question ${view.localNumber}`}>
+          <section
+            className="exam-question"
+            key={view.question.id}
+            id={questionElementId(view.question.id)}
+            data-question-id={view.question.id}
+            aria-label={`Question ${view.localNumber}`}
+            tabIndex={-1}
+          >
             <div className="exam-question-meta">
               <p className="question-number">Question {view.localNumber}</p>
               <QuestionStatus progress={view.progress} flagged={view.flagged} />
@@ -286,9 +329,10 @@ export function ExamScreen({
       {examUi.overviewOpen ? (
         <ExamOverview
           pages={overviewPages}
-          onJumpTo={(targetPage) => {
-            store.setOverviewOpen(courseId, false);
-            store.goToPage(courseId, targetPage);
+          onJumpTo={(targetPage, localNumber) => {
+            const targetId = snapshot.pages[targetPage].questionIds[localNumber - 1];
+            store.goToPage(courseId, targetPage, targetId);
+            if (targetId && targetId === questionId) showQuestion(targetId);
           }}
           onClose={() => store.setOverviewOpen(courseId, false)}
         />

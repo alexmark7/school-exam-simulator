@@ -257,6 +257,10 @@ export const attemptSchema = z
     examVersion: z.number().int().positive().optional(),
     examSnapshot: examSchema.optional(),
     answers: z.record(z.string(), answerValueSchema),
+    resumePosition: z
+      .object({ pageIndex: z.number().int().nonnegative(), questionId: nonEmptyId.optional() })
+      .optional()
+      .catch(undefined),
     elapsedSeconds: z.number().finite().nonnegative().optional(),
     flaggedQuestionIds: z.array(nonEmptyId).optional(),
     status: z.enum(['in-progress', 'submitted']),

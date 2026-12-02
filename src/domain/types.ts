@@ -315,6 +315,7 @@ export interface Attempt {
   examVersion?: number;
   examSnapshot?: Exam;
   answers: Record<string, AnswerValue>;
+  resumePosition?: { pageIndex: number; questionId?: string };
   elapsedSeconds?: number;
   flaggedQuestionIds?: string[];
   status: 'in-progress' | 'submitted';

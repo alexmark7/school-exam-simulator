@@ -27,7 +27,7 @@ export function ExamOverview({
   onClose,
 }: {
   pages: OverviewPage[];
-  onJumpTo: (pageIndex: number) => void;
+  onJumpTo: (pageIndex: number, localNumber: number) => void;
   onClose: () => void;
 }) {
   const dialogRef = useDialogBehaviour(onClose);
@@ -57,7 +57,7 @@ export function ExamOverview({
                       type="button"
                       className="overview-jump"
                       aria-label={`Go to page ${page.pageIndex + 1}, question ${question.localNumber}`}
-                      onClick={() => onJumpTo(page.pageIndex)}
+                      onClick={() => onJumpTo(page.pageIndex, question.localNumber)}
                     >
                       <span>Question {question.localNumber}</span>
                       <QuestionStatus progress={question.progress} flagged={question.flagged} />

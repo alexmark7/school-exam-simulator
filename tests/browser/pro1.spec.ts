@@ -49,6 +49,28 @@ test('opens a separate untimed topic drill with its refresher', async ({ page })
   await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(2);
 });
 
+test('returns to the question in view after refreshing a Java mock', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 600 });
+  await page.goto('/#/course/pro1');
+  await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
+  await page.getByRole('button', { name: 'Exam overview' }).click();
+  await page.getByRole('button', { name: 'Go to page 3, question 2', exact: true }).click();
+
+  const second = page.getByRole('region', { name: 'Question 2', exact: true });
+  await expect(second.getByText('Question 2', { exact: true })).toBeInViewport();
+  await second.getByRole('radio', { name: '6', exact: true }).check();
+
+  const third = page.getByRole('region', { name: 'Question 3', exact: true });
+  await third.evaluate((question) => question.scrollIntoView({ block: 'start' }));
+  await expect(third.getByText('Question 3', { exact: true })).toBeInViewport();
+  await page.reload();
+
+  await expect(page.locator('header').getByText('Page 3 of 12')).toBeVisible();
+  await expect(third.getByText('Question 3', { exact: true })).toBeInViewport();
+  await expect(second.getByText('Question 2', { exact: true })).not.toBeInViewport();
+  await expect(second.getByRole('radio', { name: '6', exact: true })).toBeChecked();
+});
+
 test('contains wide Java code within the mobile exam page', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 850 });
   await page.goto('/#/course/pro1');

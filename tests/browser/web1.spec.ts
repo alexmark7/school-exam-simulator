@@ -21,7 +21,7 @@ test('runs the WEB1 reconstructed exam through reload, submission, results, and 
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'WEB1 reconstructed test exam' })).toBeVisible();
-  await expect(page.locator('header').getByText('Page 1 of 12')).toBeVisible();
+  await expect(page.locator('header').getByText('Page 12 of 12')).toBeVisible();
 
   await page.getByRole('button', { name: 'Submit exam' }).click();
   await expect(page.getByRole('dialog', { name: 'Submit this exam' })).toBeVisible();
@@ -30,6 +30,9 @@ test('runs the WEB1 reconstructed exam through reload, submission, results, and 
 
   await expect(page.getByRole('heading', { name: 'WEB1 reconstructed test exam' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+  await page.getByRole('button', { name: 'Retry exam: WEB1 reconstructed test exam' }).click();
+  await expect(page.locator('header').getByText('Page 1 of 12')).toBeVisible();
+  await page.getByRole('link', { name: 'Course dashboard' }).click();
   await expect(page.getByRole('link', { name: 'View attempt history' })).toBeVisible();
   await page.getByRole('link', { name: 'View attempt history' }).click();
   await expect(page.getByRole('heading', { name: 'Attempt history' })).toBeVisible();

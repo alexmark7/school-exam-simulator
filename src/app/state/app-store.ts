@@ -116,7 +116,6 @@ export interface CourseSession {
 
 /** Per-course exam view state (never shared across courses). */
 export interface ExamUiState {
-  pageIndex: number;
   overviewOpen: boolean;
   submissionOpen: boolean;
 }
@@ -169,7 +168,7 @@ export interface AppStore {
   startExam(courseId: string, exam: Exam): StartExamResult;
   setAnswer(courseId: string, questionId: string, answer: AnswerValue): void;
   toggleFlag(courseId: string, questionId: string): void;
-  goToPage(courseId: string, pageIndex: number): void;
+  goToPage(courseId: string, pageIndex: number, questionId?: string): void;
   setOverviewOpen(courseId: string, open: boolean): void;
   setSubmissionOpen(courseId: string, open: boolean): void;
   addElapsed(courseId: string, seconds: number): void;
@@ -196,7 +195,7 @@ const emptySession: CourseSession = {
   restored: false,
 };
 
-const freshExamUi = (): ExamUiState => ({ pageIndex: 0, overviewOpen: false, submissionOpen: false });
+const freshExamUi = (): ExamUiState => ({ overviewOpen: false, submissionOpen: false });
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -381,15 +380,21 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       });
     },
 
-    goToPage(courseId: string, pageIndex: number): void {
+    goToPage(courseId: string, pageIndex: number, questionId?: string): void {
       commit((draft) => {
         const attempt = sessionOf(draft, courseId).attempt;
-        const pageCount = attempt?.examSnapshot?.pages.length ?? 0;
-        if (pageCount === 0) return;
-        const next = Math.min(Math.max(0, pageIndex), pageCount - 1);
+        const pages = attempt?.examSnapshot?.pages;
+        if (!attempt || !pages?.length) return;
+        const next = Math.min(Math.max(0, pageIndex), pages.length - 1);
         const current = draft.examUi[courseId] ?? freshExamUi();
-        draft.examUi[courseId] = { ...current, pageIndex: next, overviewOpen: false };
-        if (attempt) saveAttempt(draft, courseId, attempt);
+        draft.examUi[courseId] = { ...current, overviewOpen: false };
+        saveAttempt(draft, courseId, {
+          ...attempt,
+          resumePosition: {
+            pageIndex: next,
+            ...(questionId && pages[next]?.questionIds.includes(questionId) ? { questionId } : {}),
+          },
+        });
       });
     },
 
