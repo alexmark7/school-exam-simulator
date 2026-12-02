@@ -1108,51 +1108,6 @@ h2 {
   color: #61706a;
 }
 
-.landing-actions {
-  margin: 2rem 0 0;
-}
-
-.import-panel,
-.import-review {
-  display: grid;
-  gap: 1rem;
-}
-
-.file-field {
-  display: grid;
-  gap: 0.5rem;
-  font-weight: 700;
-}
-
-.file-field input[type='file'] {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px dashed #b8c8ba;
-  border-radius: 0.7rem;
-  background: #f7faf7;
-  color: inherit;
-}
-
-.import-preview,
-.import-issues {
-  padding: 1rem;
-  border: 1px solid #d8e0d8;
-  border-radius: 0.8rem;
-  background: #f7faf7;
-}
-
-.import-preview p,
-.import-issues h4 {
-  margin: 0;
-}
-
-.import-issues ul {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
-  padding-left: 1.25rem;
-}
-
 .course-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));

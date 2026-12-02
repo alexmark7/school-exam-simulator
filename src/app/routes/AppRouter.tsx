@@ -6,7 +6,6 @@ import { CourseDashboard } from '../screens/CourseDashboard';
 import { ExamScreen } from '../screens/ExamScreen';
 import { ResultsScreen } from '../screens/ResultsScreen';
 import { AttemptHistoryScreen } from '../screens/AttemptHistoryScreen';
-import { ImportScreen } from '../screens/ImportScreen';
 
 /**
  * The hash router.
@@ -38,13 +37,6 @@ export function AppRouter({ store }: { store: AppStore }) {
     return (
       <main className="app-shell">
         <LandingScreen store={store} state={state} />
-      </main>
-    );
-  }
-  if (route.name === 'import') {
-    return (
-      <main className="app-shell">
-        <ImportScreen store={store} state={state} />
       </main>
     );
   }

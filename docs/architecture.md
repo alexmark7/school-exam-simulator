@@ -34,7 +34,7 @@ Every topic, blueprint, bank, exam, question, and attempt reference includes a c
 - An `ExamBlueprint` describes duration, page grouping, language, and scoring defaults. An `Exam` is an assembled immutable snapshot with `ExamPage` records and shared materials.
 - An `Attempt` stores the selected course and exam snapshot, answers, flags, elapsed time, status, and a submitted result snapshot.
 - The renderer registry maps each question type to a React renderer. The grader registry maps the same type ID to a pure scoring function.
-- Import validation checks the complete bundle before registration. Scoring is unofficial practice feedback. The browser import path reads local files and keeps registered imports in the current session.
+- Course bundle validation checks the complete bundle before startup registration. Scoring is unofficial practice feedback.
 
 The synthetic Java fixture follows the same data-only path as WEB1 with Java-labelled code and a short matrix exam. It demonstrates the engine's course independence and does not contain authentic PRO1 material. PRO1 content is intentionally excluded because no approved source bundle is present.
 

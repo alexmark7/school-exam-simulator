@@ -1,4 +1,5 @@
 import type { Exam, ExamBlueprint, Material, Question, QuestionBank } from '../domain/types';
+import { additionalMockQuestions } from './web1/additional-mock-questions';
 import {
   option,
   tile,
@@ -1527,10 +1528,34 @@ export interface GeneratedWeb1Mock {
 
 /** Builds the complete generated WEB1 mock exam for one attempt seed. */
 export function generateWeb1Mock(seed: string): GeneratedWeb1Mock {
-  const pages = WEB1_MOCK_PAGE_SPECS.map((pageSpec) => {
+  const pages = WEB1_MOCK_PAGE_SPECS.map((pageSpec, pageIndex) => {
     const pageRng = createRng(hashString(deriveQuestionSeed(seed, pageSpec.baseId)));
     const built = pageSpec.build(pageRng);
-    const questions: Question[] = built.questions.map((spec) => {
+    const additions: GeneratedQuestionSpec[] = (additionalMockQuestions[pageIndex + 1] ?? []).map(
+      ([topic, prompt, expected, distractors, explanation], index) => {
+        const id = `${pageSpec.baseId.replace('.page-', '.p')}.q${String(built.questions.length + index + 1).padStart(2, '0')}`;
+        const isFrontend = pageIndex < 6;
+        const options = [expected, ...distractors].map((label) => option(`opt-${hashString(label)}`, label));
+        return {
+          id,
+          baseId: id,
+          topics: [`web1.${topic}`],
+          sourceRefs: isFrontend
+            ? [NOTE_ANALYSIS_HTML_CSS, NOTE_ARCHIVE_HTML_CSS]
+            : [NOTE_ANALYSIS_JS, NOTE_ARCHIVE_JS],
+          learningObjective: explanation,
+          create: (rng) => web1Single(id, {
+            prompt,
+            topics: [`web1.${topic}`],
+            provenance: PLACEHOLDER,
+            options: rng.shuffle(options),
+            grading: { mode: 'exact', maxPoints: 1, expected: options[0].id },
+            explanation,
+          }),
+        };
+      },
+    );
+    const questions: Question[] = [...built.questions, ...additions].map((spec) => {
       const questionSeed = deriveQuestionSeed(seed, spec.baseId);
       const questionRng = createRng(hashString(questionSeed));
       const draft = spec.create(questionRng);
@@ -1559,20 +1584,22 @@ export function generateWeb1Mock(seed: string): GeneratedWeb1Mock {
     'web1-generated-mock-v1',
     pages.flatMap((entry) => entry.questions),
   );
+  bank.version = 2;
 
   const blueprint = web1Blueprint(
-    'web1.generated.blueprint',
+    'web1.generated.blueprint.v2',
     'WEB1 generated mock exam',
-    45,
+    60,
     pages.map((entry) => entry.page.questionIds),
   );
 
   const exam = web1Exam(
     'web1.generated.mock.exam',
-    'web1.generated.blueprint',
+    blueprint.id,
     'WEB1 generated mock exam',
     pages.map((entry) => entry.page),
   );
+  exam.version = 2;
 
   return { bank, blueprint, exam };
 }

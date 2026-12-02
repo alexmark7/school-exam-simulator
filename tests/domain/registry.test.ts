@@ -31,7 +31,7 @@ describe('domain registries', () => {
   it('lists registered courses without exposing the mutable registry map', () => {
     const listed = listCourses();
 
-    expect(listed.map((course) => course.id)).toEqual(['synthetic-java', 'synthetic-text', 'web1']);
+    expect(listed.map((course) => course.id)).toEqual(['synthetic-java', 'synthetic-text', 'web1', 'pro1']);
     expect(listed).not.toBe(listCourses());
     expect(listed[0]).toBe(getCourse('synthetic-java'));
   });

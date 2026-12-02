@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test';
+
+test('the old course import URL is unavailable', async ({ page }) => {
+  await page.goto('/#/import');
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.locator('input[type=file]')).toHaveCount(0);
+});
+
+test('runs the PRO1 mock and keeps its progress within PRO1', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Open course: PRO1 Programming 1 (Java)' }).click();
+  await expect(page.getByText('40 questions · 12 pages · 60-minute practice target')).toBeVisible();
+  await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
+  await page.getByRole('button', { name: 'Exam overview' }).click();
+  await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(40);
+  await page.getByRole('button', { name: 'Go to page 3, question 1', exact: true }).click();
+  await page
+    .getByRole('region', { name: 'Question 1', exact: true })
+    .getByRole('radio', { name: '9', exact: true })
+    .check();
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  await page.getByRole('button', { name: 'Submit exam now' }).click();
+  await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+  await expect(page.getByText('1 of 40 points')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('1 of 40 points')).toBeVisible();
+  await page.getByRole('link', { name: 'Course dashboard' }).click();
+  await page.getByRole('link', { name: 'Back to course selection' }).click();
+  await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).click();
+
+  await expect(page.getByRole('heading', { name: 'WEB1 Web Development' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'WEB1 reconstructed test exam' })).toBeVisible();
+  await expect(page.getByText('No submitted attempts yet.')).toBeVisible();
+});
+
+test('opens a separate untimed topic drill with its refresher', async ({ page }) => {
+  await page.goto('/#/course/pro1');
+  await page.getByRole('checkbox', { name: 'Select topic: Streams (optional)' }).check();
+  await page.getByRole('button', { name: 'Start topic practice' }).click();
+
+  await expect(
+    page.getByRole('heading', { name: 'PRO1 Java practice (topic practice)' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/In a stream pipeline, filter keeps matching elements/),
+  ).toBeVisible();
+  await expect(page.getByText(/Time remaining/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Exam overview' }).click();
+  await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(2);
+});

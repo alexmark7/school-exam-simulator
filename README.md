@@ -1,8 +1,11 @@
 # School Exam Simulator
 
-School Exam Simulator is a local-first React and TypeScript application for practising exams across multiple courses. WEB1 is the first complete course planned for the shared assessment engine. Synthetic Java and text/matrix fixtures provide small examples for testing course-independent data contracts.
+School Exam Simulator is a local-first React and TypeScript application for practising exams across multiple courses.
 
-Imported question banks are treated as data. The application does not execute imported code, upload files, or require a backend for ordinary practice. Scoring is configurable and unofficial.
+- **WEB1 Web Development** offers a 40-question reconstruction and a 40-question generated mock.
+- **PRO1 Programming 1 (Java)** offers a 40-question mock and untimed topic drills with notes-based refreshers. Streams and lambda expressions appear only in optional drills.
+
+The full-length exams use a 60-minute practice target. Scoring and timing are unofficial practice settings. Code examples are displayed as text, and attempts are stored in the browser.
 
 ## Prerequisites
 
@@ -74,7 +77,7 @@ Regenerate the tracked source coverage manifest.
 npm run coverage:report
 ```
 
-The data validation command and browser import flow are built on the versioned import contract described in [docs/import-format.md](docs/import-format.md).
+The data validation command uses the versioned course bundle contract. [Bundle format](docs/import-format.md)
 
 ## VS Code
 
@@ -100,10 +103,6 @@ The workspace includes tasks for the development server, tests, and validation. 
 
 The architecture boundaries are documented in [docs/architecture.md](docs/architecture.md). Source uncertainties and reconstruction limits are recorded in [docs/source-gaps-and-assumptions.md](docs/source-gaps-and-assumptions.md).
 
-## Importing and adding a course
+## Adding a built-in course
 
-Course imports contain a course manifest, topics, one or more blueprints, question banks, and exams. Stable IDs scope every reference to its course. The application validates the complete bundle before registering it, and imported content remains in the current browser session unless explicitly exported by a future workflow.
-
-Open **Import a course**, choose a JSON bundle, inspect the validation report, and select **Register imported course** after a clean result. The browser reads the file locally. No upload or backend request is involved.
-
-For the import shape and a synthetic Java walkthrough, see [docs/import-format.md](docs/import-format.md). The synthetic fixture is demonstration content and does not represent an authentic PRO1 exam.
+Define the topics, blueprints, question banks, and exams under `src/data`, and register the bundle at startup. The registry validates the complete bundle. The demo data provides small Java and text/matrix examples. [Bundle format](docs/import-format.md)

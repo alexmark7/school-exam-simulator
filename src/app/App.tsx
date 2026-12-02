@@ -1,6 +1,6 @@
 import { createAppStore } from './state/app-store';
 import { AppRouter } from './routes/AppRouter';
-import { getCourse, listCourses, registerCourse } from '../domain/course-registry';
+import { getCourse, listCourses } from '../domain/course-registry';
 import { createAttemptService } from '../core/attempts/attempt-service';
 
 /**
@@ -17,7 +17,6 @@ const store = createAppStore({
   service: createAttemptService({ getRegistration: getCourse }),
   listCourses,
   getCourse,
-  registerCourse,
   initialHash: typeof window === 'undefined' ? '#/' : window.location.hash,
 });
 

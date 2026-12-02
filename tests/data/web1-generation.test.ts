@@ -42,7 +42,9 @@ function assembleBundle(mock: ReturnType<typeof generateWeb1Mock>): ImportBundle
   return {
     ...web1CourseBundle,
     questionBanks: [web1ReconstructedBank, web1ReconstructionArchiveBank, mock.bank],
-    blueprints: [web1CourseBundle.blueprints[0], mock.blueprint],
+    blueprints: web1CourseBundle.blueprints.map((blueprint) =>
+      blueprint.id === mock.blueprint.id ? mock.blueprint : blueprint,
+    ),
     exams: [web1CourseBundle.exams[0], mock.exam],
   };
 }

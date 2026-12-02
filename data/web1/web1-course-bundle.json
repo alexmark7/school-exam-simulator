@@ -81,6 +81,7 @@
     ],
     "blueprintIds": [
       "web1.reconstructed.blueprint",
+      "web1.generated.blueprint.v2",
       "web1.generated.blueprint"
     ],
     "examIds": [
@@ -167,21 +168,25 @@
       }
     },
     {
-      "id": "web1.generated.blueprint",
+      "id": "web1.generated.blueprint.v2",
       "courseId": "web1",
       "title": "WEB1 generated mock exam",
-      "durationMinutes": 45,
+      "durationMinutes": 60,
       "language": "en",
       "pageQuestionIds": [
         [
           "web1.gen.p01.q01",
           "web1.gen.p01.q02",
-          "web1.gen.p01.q03"
+          "web1.gen.p01.q03",
+          "web1.gen.p01.q04",
+          "web1.gen.p01.q05"
         ],
         [
           "web1.gen.p02.q01",
           "web1.gen.p02.q02",
-          "web1.gen.p02.q03"
+          "web1.gen.p02.q03",
+          "web1.gen.p02.q04",
+          "web1.gen.p02.q05"
         ],
         [
           "web1.gen.p03.q01",
@@ -189,25 +194,33 @@
         ],
         [
           "web1.gen.p04.q01",
-          "web1.gen.p04.q02"
+          "web1.gen.p04.q02",
+          "web1.gen.p04.q03",
+          "web1.gen.p04.q04"
         ],
         [
           "web1.gen.p05.q01",
-          "web1.gen.p05.q02"
+          "web1.gen.p05.q02",
+          "web1.gen.p05.q03",
+          "web1.gen.p05.q04"
         ],
         [
           "web1.gen.p06.q01",
-          "web1.gen.p06.q02"
+          "web1.gen.p06.q02",
+          "web1.gen.p06.q03"
         ],
         [
-          "web1.gen.p07.q01"
+          "web1.gen.p07.q01",
+          "web1.gen.p07.q02"
         ],
         [
-          "web1.gen.p08.q01"
+          "web1.gen.p08.q01",
+          "web1.gen.p08.q02"
         ],
         [
           "web1.gen.p09.q01",
-          "web1.gen.p09.q02"
+          "web1.gen.p09.q02",
+          "web1.gen.p09.q03"
         ],
         [
           "web1.gen.p10.q01",
@@ -215,14 +228,28 @@
         ],
         [
           "web1.gen.p11.q01",
-          "web1.gen.p11.q02"
+          "web1.gen.p11.q02",
+          "web1.gen.p11.q03"
         ],
         [
           "web1.gen.p12.q01",
           "web1.gen.p12.q02",
-          "web1.gen.p12.q03"
+          "web1.gen.p12.q03",
+          "web1.gen.p12.q04",
+          "web1.gen.p12.q05"
         ]
       ],
+      "scoring": {
+        "defaultPoints": 1,
+        "partialCredit": true
+      }
+    },
+    {
+      "id": "web1.generated.blueprint",
+      "courseId": "web1",
+      "title": "WEB1 generated mock exam",
+      "durationMinutes": 45,
+      "language": "en",
       "scoring": {
         "defaultPoints": 1,
         "partialCredit": true
@@ -3094,7 +3121,7 @@
     {
       "id": "web1-generated-mock-v1",
       "courseId": "web1",
-      "version": 1,
+      "version": 2,
       "questions": [
         {
           "id": "web1.gen.p01.q01",
@@ -3368,6 +3395,92 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.nesting"
         },
         {
+          "id": "web1.gen.p01.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which markup gives a column header to the data cells beneath it?",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p01.q04.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2826341620"
+          },
+          "explanation": "A th cell is a header. scope=\"col\" identifies the cells in its column.",
+          "options": [
+            {
+              "id": "opt-3634334373",
+              "label": "<label>Price</label>"
+            },
+            {
+              "id": "opt-2843359334",
+              "label": "<th scope=\"row\">Price</th>"
+            },
+            {
+              "id": "opt-2826341620",
+              "label": "<th scope=\"col\">Price</th>"
+            },
+            {
+              "id": "opt-612245748",
+              "label": "<td scope=\"col\">Price</td>"
+            }
+          ],
+          "learningObjective": "A th cell is a header. scope=\"col\" identifies the cells in its column.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q04"
+        },
+        {
+          "id": "web1.gen.p01.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "From /courses/web1/index.html, which href links to /courses/assets/guide.pdf without starting at the site root?",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p01.q05.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-3166950260"
+          },
+          "explanation": "The first .. moves from /courses/web1/ to /courses/. The remaining segments select the PDF.",
+          "options": [
+            {
+              "id": "opt-1413469565",
+              "label": "../../assets/guide.pdf"
+            },
+            {
+              "id": "opt-1348318008",
+              "label": "./assets/guide.pdf"
+            },
+            {
+              "id": "opt-3166950260",
+              "label": "../assets/guide.pdf"
+            },
+            {
+              "id": "opt-1521957496",
+              "label": "courses/assets/guide.pdf"
+            }
+          ],
+          "learningObjective": "The first .. moves from /courses/web1/ to /courses/. The remaining segments select the PDF.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p01.q05"
+        },
+        {
           "id": "web1.gen.p02.q01",
           "courseId": "web1",
           "type": "single-select",
@@ -3516,6 +3629,92 @@
           "oneToOne": true,
           "learningObjective": "Order element, class, id, and inline selectors by CSS specificity.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.specificity"
+        },
+        {
+          "id": "web1.gen.p02.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "A box has width: 200px, padding: 12px, border: 2px solid, and box-sizing: border-box. How wide is its content area?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p02.q04.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2014417769"
+          },
+          "explanation": "Both horizontal paddings and both borders are included in the declared 200px. The content has 200 − 24 − 4 = 172px.",
+          "options": [
+            {
+              "id": "opt-3452433533",
+              "label": "200px"
+            },
+            {
+              "id": "opt-882577781",
+              "label": "176px"
+            },
+            {
+              "id": "opt-531330339",
+              "label": "224px"
+            },
+            {
+              "id": "opt-2014417769",
+              "label": "172px"
+            }
+          ],
+          "learningObjective": "Both horizontal paddings and both borders are included in the declared 200px. The content has 200 − 24 − 4 = 172px.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q04"
+        },
+        {
+          "id": "web1.gen.p02.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "These selectors all match the same element. With equal origin, importance and layer, which selector has the highest specificity?",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p02.q05.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2932005064"
+          },
+          "explanation": "An ID beats any number of classes, attributes, and type selectors when comparing specificity.",
+          "options": [
+            {
+              "id": "opt-259032690",
+              "label": "main article p"
+            },
+            {
+              "id": "opt-2932005064",
+              "label": "#cart p"
+            },
+            {
+              "id": "opt-3393972369",
+              "label": ".panel .active p"
+            },
+            {
+              "id": "opt-3084931048",
+              "label": "[data-open] .active"
+            }
+          ],
+          "learningObjective": "An ID beats any number of classes, attributes, and type selectors when comparing specificity.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p02.q05"
         },
         {
           "id": "web1.gen.p03.q01",
@@ -3782,6 +3981,92 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.fifth-item"
         },
         {
+          "id": "web1.gen.p04.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "A grid has three explicit columns. Which declaration places an item across the second and third columns?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p04.q03.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-1660124279"
+          },
+          "explanation": "The three columns are bounded by lines 1 through 4. Lines 2 and 4 enclose columns 2 and 3.",
+          "options": [
+            {
+              "id": "opt-1660124279",
+              "label": "grid-column: 2 / 4"
+            },
+            {
+              "id": "opt-2050566516",
+              "label": "grid-column: 3 / 4"
+            },
+            {
+              "id": "opt-1609791422",
+              "label": "grid-column: 2 / 3"
+            },
+            {
+              "id": "opt-516474939",
+              "label": "grid-column: 1 / 3"
+            }
+          ],
+          "learningObjective": "The three columns are bounded by lines 1 through 4. Lines 2 and 4 enclose columns 2 and 3.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q03"
+        },
+        {
+          "id": "web1.gen.p04.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does row-gap: 12px add to a CSS grid?",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p04.q04.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-1217730693"
+          },
+          "explanation": "A row gap is a gutter between rows. The grid container’s outer spacing is controlled separately.",
+          "options": [
+            {
+              "id": "opt-977284310",
+              "label": "12px of padding inside every grid item"
+            },
+            {
+              "id": "opt-2261684324",
+              "label": "12px before the first row and after the last"
+            },
+            {
+              "id": "opt-328475371",
+              "label": "12px between adjacent columns"
+            },
+            {
+              "id": "opt-1217730693",
+              "label": "12px between adjacent rows"
+            }
+          ],
+          "learningObjective": "A row gap is a gutter between rows. The grid container’s outer spacing is controlled separately.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p04.q04"
+        },
+        {
           "id": "web1.gen.p05.q01",
           "courseId": "web1",
           "type": "single-select",
@@ -3875,6 +4160,92 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.age-validity-matrix"
         },
         {
+          "id": "web1.gen.p05.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Two radio buttons in the same form should submit one delivery choice named delivery. How should their name and value attributes be set?",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p05.q03.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-1156142245"
+          },
+          "explanation": "Radio buttons sharing a name in the same form are a group. The selected radio contributes its value under that name.",
+          "options": [
+            {
+              "id": "opt-783196707",
+              "label": "Use the same id and distinct names"
+            },
+            {
+              "id": "opt-928354657",
+              "label": "Use distinct names and the same value"
+            },
+            {
+              "id": "opt-1156142245",
+              "label": "Use the same name and distinct values"
+            },
+            {
+              "id": "opt-2788972795",
+              "label": "Omit both names and use distinct values"
+            }
+          ],
+          "learningObjective": "Radio buttons sharing a name in the same form are a group. The selected radio contributes its value under that name.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q03"
+        },
+        {
+          "id": "web1.gen.p05.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "A form contains a named, disabled input whose current value is Ada. What does native form submission include for this input?",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p05.q04.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2659770390"
+          },
+          "explanation": "Disabled controls are excluded when the browser constructs the form data.",
+          "options": [
+            {
+              "id": "opt-2659770390",
+              "label": "No entry"
+            },
+            {
+              "id": "opt-4105460201",
+              "label": "The value Ada"
+            },
+            {
+              "id": "opt-3246578137",
+              "label": "An entry with an empty value"
+            },
+            {
+              "id": "opt-4274473860",
+              "label": "An entry with the value disabled"
+            }
+          ],
+          "learningObjective": "Disabled controls are excluded when the browser constructs the form data.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q04"
+        },
+        {
           "id": "web1.gen.p06.q01",
           "courseId": "web1",
           "type": "single-select",
@@ -3959,6 +4330,49 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.keyboard-focus"
         },
         {
+          "id": "web1.gen.p06.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "An icon-only button opens the shopping cart. What supplies a usable accessible name for the button?",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p06.q03.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#html-css-and-accessibility",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/HTML, CSS, and Web Design/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-3531695986"
+          },
+          "explanation": "An aria-label gives the button a name assistive technology can announce. Focusability and CSS classes do not supply that name.",
+          "options": [
+            {
+              "id": "opt-3531695986",
+              "label": "aria-label=\"Open cart\" on the button"
+            },
+            {
+              "id": "opt-2866811215",
+              "label": "class=\"open-cart\" on the button"
+            },
+            {
+              "id": "opt-800684831",
+              "label": "tabindex=\"0\" on the button"
+            },
+            {
+              "id": "opt-4090412320",
+              "label": "aria-hidden=\"true\" on the button"
+            }
+          ],
+          "learningObjective": "An aria-label gives the button a name assistive technology can announce. Focusability and CSS classes do not supply that name.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p06.q03"
+        },
+        {
           "id": "web1.gen.p07.q01",
           "courseId": "web1",
           "type": "single-select",
@@ -3999,6 +4413,49 @@
           ],
           "learningObjective": "Trace a shadowed local variable to predict the first console output.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.shadowed-output"
+        },
+        {
+          "id": "web1.gen.p07.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Inside a function, var total = 2 is declared inside an if block that runs. What can code after that block, inside the same function, read from total?",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p07.q02.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-923577301"
+          },
+          "explanation": "A var declaration is scoped to the function. Once its assignment executes, the value is also readable after the block.",
+          "options": [
+            {
+              "id": "opt-923577301",
+              "label": "2"
+            },
+            {
+              "id": "opt-2606869827",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-1193888557",
+              "label": "The outer global total is required"
+            },
+            {
+              "id": "opt-1584292854",
+              "label": "A ReferenceError occurs"
+            }
+          ],
+          "learningObjective": "A var declaration is scoped to the function. Once its assignment executes, the value is also readable after the block.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.q02"
         },
         {
           "id": "web1.gen.p08.q01",
@@ -4056,6 +4513,49 @@
           "allowReuse": true,
           "learningObjective": "Map declaration statements to the const, let, or var keyword they describe.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.declaration-matching"
+        },
+        {
+          "id": "web1.gen.p08.q02",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "After const cart = { count: 1 }, which line is valid and sets the stored count to 2?",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p08.q02.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-1340352008"
+          },
+          "explanation": "const prevents reassignment of the variable. The ordinary object it refers to still permits changes to its properties.",
+          "options": [
+            {
+              "id": "opt-1177336087",
+              "label": "cart = 2;"
+            },
+            {
+              "id": "opt-3947967850",
+              "label": "cart = { count: 2 };"
+            },
+            {
+              "id": "opt-1340352008",
+              "label": "cart.count = 2;"
+            },
+            {
+              "id": "opt-2044701143",
+              "label": "const cart = { count: 2 };"
+            }
+          ],
+          "learningObjective": "const prevents reassignment of the variable. The ordinary object it refers to still permits changes to its properties.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p08.q02"
         },
         {
           "id": "web1.gen.p09.q01",
@@ -4148,6 +4648,49 @@
           ],
           "learningObjective": "Trace a counter closure to predict the value returned by the third call.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.closure-counter"
+        },
+        {
+          "id": "web1.gen.p09.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "What does a JavaScript function call evaluate to when execution reaches the end without a return statement?",
+          "topics": [
+            "web1.js-functions"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p09.q03.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2606869827"
+          },
+          "explanation": "JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.",
+          "options": [
+            {
+              "id": "opt-2606869827",
+              "label": "undefined"
+            },
+            {
+              "id": "opt-184981848",
+              "label": "false"
+            },
+            {
+              "id": "opt-2035604755",
+              "label": "The value of the last expression"
+            },
+            {
+              "id": "opt-1996966820",
+              "label": "null"
+            }
+          ],
+          "learningObjective": "JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.q03"
         },
         {
           "id": "web1.gen.p10.q01",
@@ -4375,6 +4918,49 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.remove-event-listener"
         },
         {
+          "id": "web1.gen.p11.q03",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Inside a submit event listener on a form, what prevents the browser’s default form submission while allowing other listeners to run?",
+          "topics": [
+            "web1.js-events"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p11.q03.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-609496767"
+          },
+          "explanation": "Preventing the default action and stopping event propagation are separate operations.",
+          "options": [
+            {
+              "id": "opt-146765798",
+              "label": "event.target.blur()"
+            },
+            {
+              "id": "opt-2449750061",
+              "label": "event.stopImmediatePropagation()"
+            },
+            {
+              "id": "opt-2090101004",
+              "label": "event.stopPropagation()"
+            },
+            {
+              "id": "opt-609496767",
+              "label": "event.preventDefault()"
+            }
+          ],
+          "learningObjective": "Preventing the default action and stopping event propagation are separate operations.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.q03"
+        },
+        {
           "id": "web1.gen.p12.q01",
           "courseId": "web1",
           "type": "single-select",
@@ -4500,6 +5086,92 @@
           ],
           "learningObjective": "Rewrite a .then fetch chain as an equivalent async/await sequence.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.async-await"
+        },
+        {
+          "id": "web1.gen.p12.q04",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which string is valid JSON for an object with a boolean property named active?",
+          "topics": [
+            "web1.json"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p12.q04.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-237168237"
+          },
+          "explanation": "JSON object keys use double quotes, and the boolean literals are lowercase true and false.",
+          "options": [
+            {
+              "id": "opt-2947264319",
+              "label": "{'active':true}"
+            },
+            {
+              "id": "opt-3017693197",
+              "label": "{\"active\":True}"
+            },
+            {
+              "id": "opt-237168237",
+              "label": "{\"active\":true}"
+            },
+            {
+              "id": "opt-444489097",
+              "label": "{active:true}"
+            }
+          ],
+          "learningObjective": "JSON object keys use double quotes, and the boolean literals are lowercase true and false.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q04"
+        },
+        {
+          "id": "web1.gen.p12.q05",
+          "courseId": "web1",
+          "type": "single-select",
+          "prompt": "Which expression reads and parses the JSON response body when response is a Fetch Response?",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "provenance": {
+            "source": "generated",
+            "note": "Generated practice item from base web1.gen.p12.q05.",
+            "sourceRefs": [
+              "reports/web1-note-analysis.md#javascript",
+              "/home/alex/Documents/Web Notes Research Archive/2026-11-09-before-simplification/JavaScript/"
+            ]
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "opt-2647964299"
+          },
+          "explanation": "Response.json() consumes the body asynchronously and parses its JSON text into a JavaScript value.",
+          "options": [
+            {
+              "id": "opt-927188338",
+              "label": "await JSON.parse(response)"
+            },
+            {
+              "id": "opt-3266972219",
+              "label": "await response.headers.json()"
+            },
+            {
+              "id": "opt-2647964299",
+              "label": "await response.json()"
+            },
+            {
+              "id": "opt-1889829884",
+              "label": "await JSON.stringify(response)"
+            }
+          ],
+          "learningObjective": "Response.json() consumes the body asynchronously and parses its JSON text into a JavaScript value.",
+          "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q05"
         }
       ]
     }
@@ -4781,9 +5453,9 @@
     {
       "id": "web1.generated.mock.exam",
       "courseId": "web1",
-      "blueprintId": "web1.generated.blueprint",
+      "blueprintId": "web1.generated.blueprint.v2",
       "title": "WEB1 generated mock exam",
-      "version": 1,
+      "version": 2,
       "pages": [
         {
           "id": "web1.generated.page-01",
@@ -4791,7 +5463,9 @@
           "questionIds": [
             "web1.gen.p01.q01",
             "web1.gen.p01.q02",
-            "web1.gen.p01.q03"
+            "web1.gen.p01.q03",
+            "web1.gen.p01.q04",
+            "web1.gen.p01.q05"
           ]
         },
         {
@@ -4800,7 +5474,9 @@
           "questionIds": [
             "web1.gen.p02.q01",
             "web1.gen.p02.q02",
-            "web1.gen.p02.q03"
+            "web1.gen.p02.q03",
+            "web1.gen.p02.q04",
+            "web1.gen.p02.q05"
           ],
           "materials": [
             {
@@ -4841,7 +5517,9 @@
           "title": "CSS Grid",
           "questionIds": [
             "web1.gen.p04.q01",
-            "web1.gen.p04.q02"
+            "web1.gen.p04.q02",
+            "web1.gen.p04.q03",
+            "web1.gen.p04.q04"
           ],
           "materials": [
             {
@@ -4858,7 +5536,9 @@
           "title": "HTML Forms and Validation",
           "questionIds": [
             "web1.gen.p05.q01",
-            "web1.gen.p05.q02"
+            "web1.gen.p05.q02",
+            "web1.gen.p05.q03",
+            "web1.gen.p05.q04"
           ],
           "materials": [
             {
@@ -4875,14 +5555,16 @@
           "title": "Web Accessibility",
           "questionIds": [
             "web1.gen.p06.q01",
-            "web1.gen.p06.q02"
+            "web1.gen.p06.q02",
+            "web1.gen.p06.q03"
           ]
         },
         {
           "id": "web1.generated.page-07",
           "title": "JavaScript Variable Scope",
           "questionIds": [
-            "web1.gen.p07.q01"
+            "web1.gen.p07.q01",
+            "web1.gen.p07.q02"
           ],
           "materials": [
             {
@@ -4898,7 +5580,8 @@
           "id": "web1.generated.page-08",
           "title": "JavaScript Variable Declarations",
           "questionIds": [
-            "web1.gen.p08.q01"
+            "web1.gen.p08.q01",
+            "web1.gen.p08.q02"
           ]
         },
         {
@@ -4906,7 +5589,8 @@
           "title": "JavaScript Functions",
           "questionIds": [
             "web1.gen.p09.q01",
-            "web1.gen.p09.q02"
+            "web1.gen.p09.q02",
+            "web1.gen.p09.q03"
           ],
           "materials": [
             {
@@ -4970,7 +5654,8 @@
           "title": "JavaScript Event Handling",
           "questionIds": [
             "web1.gen.p11.q01",
-            "web1.gen.p11.q02"
+            "web1.gen.p11.q02",
+            "web1.gen.p11.q03"
           ],
           "materials": [
             {
@@ -5015,7 +5700,9 @@
           "questionIds": [
             "web1.gen.p12.q01",
             "web1.gen.p12.q02",
-            "web1.gen.p12.q03"
+            "web1.gen.p12.q03",
+            "web1.gen.p12.q04",
+            "web1.gen.p12.q05"
           ],
           "materials": [
             {

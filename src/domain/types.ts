@@ -42,7 +42,7 @@ export interface ExamBlueprint {
   id: string;
   courseId: string;
   title: string;
-  durationMinutes: number;
+  durationMinutes?: number;
   language?: string;
   questionIds?: string[];
   pageQuestionIds?: string[][];
@@ -304,6 +304,7 @@ export interface Exam {
   blueprintId: string;
   title: string;
   version: number;
+  practiceOnly?: boolean;
   pages: ExamPage[];
 }
 

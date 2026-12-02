@@ -1,6 +1,5 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
 import type { CourseRegistration } from '../../src/domain/types';
 import { createAppHarness, renderApp } from './test-harness';
@@ -89,9 +88,8 @@ describe('navigation: per-course blueprints and content', () => {
     renderApp(store);
 
     expect(screen.getByText('Reconstructed with repairs')).toBeInTheDocument();
-    expect(screen.getByText('40 questions · 12 pages · 60 minutes')).toBeInTheDocument();
+    expect(screen.getAllByText('40 questions · 12 pages · 60-minute practice target')).toHaveLength(2);
     expect(screen.getByText('Generated practice content')).toBeInTheDocument();
-    expect(screen.getByText('25 questions · 12 pages · 45 minutes')).toBeInTheDocument();
     // The synthetic Java exam never leaks into WEB1.
     expect(screen.queryByText('15 minutes')).not.toBeInTheDocument();
     expect(screen.queryByText(/Java quick check/)).not.toBeInTheDocument();
@@ -102,7 +100,7 @@ describe('navigation: per-course blueprints and content', () => {
     renderApp(store);
 
     expect(screen.getByRole('button', { name: 'Start exam: Java quick check' })).toBeInTheDocument();
-    expect(screen.getByText('2 questions · 1 page · 15 minutes')).toBeInTheDocument();
+    expect(screen.getByText('2 questions · 1 page · 15-minute practice target')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Start exam: WEB1/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/45 minutes|60 minutes/)).not.toBeInTheDocument();
   });
@@ -156,42 +154,21 @@ describe('navigation: deep links and unknown references', () => {
     expect(screen.getByRole('link', { name: 'Back to course selection' })).toBeInTheDocument();
   });
 
-  it('keeps the import entry point reachable with an honest placeholder', async () => {
+  it('has no import link on the landing screen or course dashboards', async () => {
     const { store } = createAppHarness();
     const user = userEvent.setup();
     renderApp(store);
 
-    await user.click(screen.getByRole('link', { name: 'Import a course' }));
-
-    expect(screen.getByRole('heading', { name: 'Import a course' })).toBeInTheDocument();
-    expect(
-      screen.getByText(/Choose a JSON course bundle/),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to course selection' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /import a course/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Open course: WEB1 Web Development' }));
+    expect(screen.queryByRole('link', { name: /import a course/i })).not.toBeInTheDocument();
   });
 
-  it('previews a valid local bundle and registers it only after confirmation', async () => {
-    const { store } = createAppHarness();
-    const user = userEvent.setup();
+  it('no longer opens the old import URL', () => {
+    const { store } = createAppHarness({ hash: '#/import' });
     renderApp(store);
-
-    await user.click(screen.getByRole('link', { name: 'Import a course' }));
-    const input = screen.getByLabelText('Course bundle JSON file');
-    const bundle = (await readFile('data/demo/synthetic-java-bank.json', 'utf8')).replaceAll(
-      'synthetic-java',
-      'imported-synthetic-java',
-    );
-    const file = new File([bundle], 'synthetic-java-copy.json', {
-      type: 'application/json',
-    });
-    await user.upload(input, file);
-
-    expect(await screen.findByRole('status')).toHaveTextContent('Validation passed');
-    expect(screen.getByText('Synthetic Java Fundamentals')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Register imported course' })).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Register imported course' }));
-    expect(await screen.findByRole('heading', { name: 'Synthetic Java Fundamentals' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    expect(screen.queryByLabelText('Course bundle JSON file')).not.toBeInTheDocument();
   });
 
   it('links the attempt history from the course dashboard', async () => {

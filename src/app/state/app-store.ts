@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { AnswerValue, Attempt, CourseRegistration, Exam, ImportBundle } from '../../domain/types';
+import type { AnswerValue, Attempt, CourseRegistration, Exam } from '../../domain/types';
 import type {
   AttemptService,
   AttemptSummary,
@@ -35,7 +35,6 @@ import type {
 
 export type AppRoute =
   | { name: 'landing' }
-  | { name: 'import' }
   | { name: 'course'; courseId: string }
   | { name: 'exam'; courseId: string }
   | { name: 'history'; courseId: string }
@@ -56,7 +55,6 @@ export function parseHash(raw: string): AppRoute {
   }
 
   if (segments.length === 0) return { name: 'landing' };
-  if (segments.length === 1 && segments[0] === 'import') return { name: 'import' };
 
   if (segments[0] === 'course' && segments.length >= 2) {
     const courseId = segments[1];
@@ -76,8 +74,6 @@ export function hashFor(route: AppRoute): string {
   switch (route.name) {
     case 'landing':
       return '#/';
-    case 'import':
-      return '#/import';
     case 'course':
       return `#/course/${encodeURIComponent(route.courseId)}`;
     case 'exam':
@@ -148,17 +144,10 @@ export type RetryResult =
   | { status: 'missing'; message: string }
   | { status: 'error'; message: string };
 
-export type ImportResult =
-  | { status: 'registered'; course: CourseRegistration }
-  | { status: 'unavailable'; message: string }
-  | { status: 'error'; message: string };
-
 export interface AppStoreDeps {
   service: AttemptService;
   listCourses: () => CourseRegistration[];
   getCourse: (courseId: string) => CourseRegistration | undefined;
-  /** Registers a validated bundle in the current browser session. */
-  registerCourse?: (bundle: ImportBundle) => CourseRegistration;
   /** Fragment writer; the default uses `window.location.hash`. */
   setHash?: (hash: string) => void;
   /** The fragment the app boots from; the default is the landing route. */
@@ -192,7 +181,6 @@ export interface AppStore {
   retrySubmitted(courseId: string, attemptId: string): RetryResult;
   dismissWarning(courseId: string): void;
   clearError(courseId: string): void;
-  registerImportedCourse(bundle: ImportBundle): ImportResult;
 }
 
 const defaultSetHash = (hash: string): void => {
@@ -504,25 +492,6 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       });
     },
 
-    registerImportedCourse(bundle: ImportBundle): ImportResult {
-      if (!deps.registerCourse) {
-        return { status: 'unavailable', message: 'Course imports are unavailable in this app instance.' };
-      }
-      try {
-        const course = deps.registerCourse(bundle);
-        commit((draft) => {
-          if (!draft.courses.some((candidate) => candidate.id === course.id)) {
-            draft.courses = [...draft.courses, course];
-          }
-          ensureRestored(draft, course.id);
-          draft.route = { name: 'course', courseId: course.id };
-        });
-        syncHashToRoute();
-        return { status: 'registered', course };
-      } catch (error) {
-        return { status: 'error', message: `The course could not be registered: ${messageOf(error)}` };
-      }
-    },
   };
 }
 

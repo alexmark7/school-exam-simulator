@@ -1,5 +1,6 @@
 import { registerCourse } from '../domain/course-registry';
 import { demoCourses } from './demo-courses';
+import { pro1CourseBundle } from './pro1/course';
 import { web1CourseBundle } from './web1/course';
 
 export function loadDemoCourses() {
@@ -14,5 +15,6 @@ export function loadWeb1Course() {
 }
 
 export function loadBuiltInCourses() {
-  return [...loadDemoCourses(), loadWeb1Course()];
+  registerCourse(pro1CourseBundle, { replaceExisting: true });
+  return [...loadDemoCourses(), loadWeb1Course(), pro1CourseBundle];
 }

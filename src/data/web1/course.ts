@@ -1,4 +1,4 @@
-import type { ImportBundle } from '../../domain/types';
+import type { ExamBlueprint, ImportBundle } from '../../domain/types';
 import { WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS, web1ReconstructedBank, web1ReconstructedExam } from './reconstructed-exam';
 import { web1ReconstructionArchiveBank } from './repaired-exam';
 import {
@@ -26,14 +26,26 @@ export const web1ReconstructedBlueprint = web1Blueprint(
   WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS,
 );
 
+// Saved 25-question attempts carry their page layout and reference this blueprint for timing.
+const earlierMockBlueprint: ExamBlueprint = {
+  id: 'web1.generated.blueprint',
+  courseId: 'web1',
+  title: web1GeneratedMockBlueprint.title,
+  durationMinutes: 45,
+  language: 'en',
+  scoring: { defaultPoints: 1, partialCredit: true },
+};
+
+const blueprints = [web1ReconstructedBlueprint, web1GeneratedMockBlueprint, earlierMockBlueprint];
+
 export const web1CourseBundle: ImportBundle = {
   schemaVersion: 1,
   course: web1CourseBase(
-    ['web1.reconstructed.blueprint', 'web1.generated.blueprint'],
+    blueprints.map(({ id }) => id),
     ['web1.reconstructed.exam', 'web1.generated.mock.exam'],
     web1Topics,
   ),
-  blueprints: [web1ReconstructedBlueprint, web1GeneratedMockBlueprint],
+  blueprints,
   questionBanks: [web1ReconstructedBank, web1ReconstructionArchiveBank, web1GeneratedMockBank],
   exams: [web1ReconstructedExam, web1GeneratedMockExam],
 };

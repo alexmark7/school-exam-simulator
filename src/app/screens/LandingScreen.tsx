@@ -1,5 +1,4 @@
 import { CourseSelector } from '../components/CourseSelector';
-import { AppLink } from '../components/AppLink';
 import type { AppStore, AppState } from '../state/app-store';
 
 /**
@@ -19,8 +18,7 @@ export function LandingScreen({ store, state }: { store: AppStore; state: AppSta
         <p className="eyebrow">Local-first practice</p>
         <h1>School Exam Simulator</h1>
         <p className="intro">
-          Practise course exams, review your progress, and import validated course material in your
-          browser.
+          Practise course exams and review your progress in your browser.
         </p>
       </header>
 
@@ -29,9 +27,6 @@ export function LandingScreen({ store, state }: { store: AppStore; state: AppSta
           <div>
             <p className="eyebrow">Course registry</p>
             <h2 id="empty-registry-title">No courses are registered yet.</h2>
-            <p className="muted">
-              Add a course import to begin. Your imported material stays in this browser session.
-            </p>
           </div>
         </section>
       ) : (
@@ -49,12 +44,6 @@ export function LandingScreen({ store, state }: { store: AppStore; state: AppSta
           />
         </>
       )}
-
-      <p className="landing-actions">
-        <AppLink to={{ name: 'import' }} store={store} className="app-link is-button-link">
-          Import a course
-        </AppLink>
-      </p>
     </>
   );
 }

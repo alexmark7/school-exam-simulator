@@ -589,7 +589,9 @@ describe('attempt service: seeded generated exams', () => {
 
     const bundle: ImportBundle = {
       ...web1CourseBundle,
-      blueprints: [web1CourseBundle.blueprints[0], variation.blueprint],
+      blueprints: web1CourseBundle.blueprints.map((blueprint) =>
+        blueprint.id === variation.blueprint.id ? variation.blueprint : blueprint,
+      ),
       questionBanks: [
         web1CourseBundle.questionBanks[0],
         web1CourseBundle.questionBanks[1],

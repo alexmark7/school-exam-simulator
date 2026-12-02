@@ -184,7 +184,8 @@ export function ExamScreen({
     .map(entryOf);
 
   const blueprint = course.blueprints.find((entry) => entry.id === snapshot.blueprintId);
-  const plannedSeconds = blueprint ? blueprint.durationMinutes * 60 : null;
+  const durationMinutes = blueprint?.durationMinutes;
+  const plannedSeconds = durationMinutes === undefined ? null : durationMinutes * 60;
   const remainingSeconds =
     plannedSeconds === null ? null : Math.max(0, plannedSeconds - (attempt.elapsedSeconds ?? 0));
 

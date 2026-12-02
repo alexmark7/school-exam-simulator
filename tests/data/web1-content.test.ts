@@ -94,7 +94,7 @@ describe('WEB1 course bundle structure', () => {
 
     expect(course?.topics.map((topic) => topic.id)).toEqual([...WEB1_TOPIC_IDS]);
     expect(course?.topics.every((topic) => topic.courseId === 'web1')).toBe(true);
-    expect(course?.blueprintIds).toEqual(['web1.reconstructed.blueprint', 'web1.generated.blueprint']);
+    expect(course?.blueprintIds).toEqual(['web1.reconstructed.blueprint', 'web1.generated.blueprint.v2', 'web1.generated.blueprint']);
     expect(course?.examIds).toEqual(['web1.reconstructed.exam', 'web1.generated.mock.exam']);
     expect(course?.isSynthetic).toBeFalsy();
   });
@@ -337,10 +337,8 @@ function collectExpectedIds(question: Question): string[] {
 describe('WEB1 generated mock bank', () => {
   it('fills the same 12-page structure with generated-only questions', () => {
     expect(GENERATED_EXAM?.pages).toHaveLength(12);
-    expect(GENERATED_EXAM?.pages.map((page) => page.questionIds.length)).toEqual([
-      3, 3, 2, 2, 2, 2, 1, 1, 2, 2, 2, 3,
-    ]);
-    expect(GENERATED_BANK?.questions).toHaveLength(25);
+    expect(GENERATED_EXAM?.pages.flatMap((page) => page.questionIds)).toHaveLength(40);
+    expect(GENERATED_BANK?.questions).toHaveLength(40);
     (GENERATED_BANK?.questions ?? []).forEach((question) => {
       expect(question.provenance.source).toBe('generated');
       expect(question.id).toMatch(/^web1\.gen\.p\d{2}\.q\d{2}$/);

@@ -22,7 +22,7 @@ The initial bundle shape is:
 
 ## Stable identifiers
 
-IDs are strings and are unique within their collection and course. A bundle must also use a course ID that is not already registered in the current browser session. The registry rejects collisions without replacing the existing course. Answers reference option, row, tile, category, and slot IDs instead of array positions. This keeps grading stable when a renderer shuffles visible options.
+IDs are strings and are unique within their collection and course. A new bundle must use a unique course ID. Answers reference option, row, tile, category, and slot IDs instead of array positions. This keeps grading stable when a renderer shuffles visible options.
 
 Questions include a course ID, provenance value, topic IDs, difficulty, supported question type, learner-facing prompt, and a grading rule. Provenance uses `reconstructed`, `repaired`, or `generated`. A question with unresolved source constraints can use an `ungraded` rule and a source note so it does not reduce the score denominator.
 
@@ -38,16 +38,12 @@ Validate a file from the repository root with:
 npm run validate:data -- data/demo/synthetic-java-bank.json
 ```
 
-In the browser, choose the import action, select a JSON file, inspect validation errors and warnings, and confirm a clean import. Files remain local to the browser session. Do not place private notes, credentials, screenshots, or personal attempt exports in tracked paths.
-
-The browser import has two stages. File selection creates an in-memory validation report. The course registry changes only after **Register imported course** is selected for a valid bundle. A rejected or malformed file cannot change the current registry.
-
 ## Adding a course
 
 1. Create a unique course ID and define its topics.
-2. Add one or more blueprints with that course ID, its duration, page structure, language, and scoring configuration.
+2. Add one or more blueprints with that course ID, its page structure, language, and scoring configuration. A blueprint without a duration provides untimed practice.
 3. Add stable-ID questions and grading rules to a course-owned bank.
-4. Assemble exam pages from course-owned questions and shared materials.
+4. Assemble exam pages from course-owned questions and shared materials. Mark an exam `practiceOnly` to use its questions for topic practice on the course dashboard.
 5. Run schema validation before registering the bundle.
 6. Add course-specific content under `src/data` only when it is approved for tracking. Keep private imports under `data/local`.
 

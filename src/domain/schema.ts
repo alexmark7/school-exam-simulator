@@ -213,7 +213,7 @@ export const blueprintSchema = z
     id: nonEmptyId,
     courseId: nonEmptyId,
     title: z.string().min(1),
-    durationMinutes: z.number().int().positive(),
+    durationMinutes: z.number().int().positive().optional(),
     language: z.string().min(1).optional(),
     questionIds: z.array(nonEmptyId).optional(),
     pageQuestionIds: z.array(z.array(nonEmptyId)).optional(),
@@ -244,6 +244,7 @@ export const examSchema = z
     blueprintId: nonEmptyId,
     title: z.string().min(1),
     version: z.number().int().positive(),
+    practiceOnly: z.boolean().optional(),
     pages: z.array(examPageSchema).min(1),
   })
   .passthrough();

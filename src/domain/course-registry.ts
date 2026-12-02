@@ -1,4 +1,5 @@
 import { demoCourses } from '../data/demo-courses';
+import { pro1CourseBundle } from '../data/pro1/course';
 import { web1CourseBundle } from '../data/web1/course';
 import type { CourseRegistration, Exam, ImportBundle } from './types';
 import { validateImport } from './validate-import';
@@ -65,3 +66,4 @@ for (const bundle of demoCourses) {
 }
 
 registerCourse(web1CourseBundle);
+registerCourse(pro1CourseBundle);

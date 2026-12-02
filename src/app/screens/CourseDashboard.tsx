@@ -64,11 +64,14 @@ export function CourseDashboard({
 }) {
   const courseId = course.id;
   const summaries = store.courseSummaries(courseId);
-  const exams = orderedExams(course);
+  const assessments = orderedExams(course);
+  const exams = assessments.filter((exam) => !exam.practiceOnly);
+  const drills = assessments.filter((exam) => exam.practiceOnly);
+  const practiceSources = drills.length > 0 ? drills : exams;
 
   const [conflict, setConflict] = useState<string | null>(null);
   const [practiceError, setPracticeError] = useState<string | null>(null);
-  const [practiceExamId, setPracticeExamId] = useState<string>(exams[0]?.id ?? '');
+  const [practiceExamId, setPracticeExamId] = useState<string>(practiceSources[0]?.id ?? '');
   const [practiceTopics, setPracticeTopics] = useState<string[]>([]);
 
   const startExam = (exam: Exam): void => {
@@ -86,7 +89,7 @@ export function CourseDashboard({
   };
 
   const startTopicPractice = (): void => {
-    const sourceExam = exams.find((exam) => exam.id === practiceExamId) ?? exams[0];
+    const sourceExam = practiceSources.find((exam) => exam.id === practiceExamId) ?? practiceSources[0];
     if (!sourceExam) {
       setPracticeError('Topic practice needs a registered exam for this course.');
       return;
@@ -187,7 +190,9 @@ export function CourseDashboard({
                 `${questionCount} questions`,
                 `${exam.pages.length} ${exam.pages.length === 1 ? 'page' : 'pages'}`,
               ];
-              if (blueprint) metaParts.push(`${blueprint.durationMinutes} minutes`);
+              if (blueprint?.durationMinutes !== undefined) {
+                metaParts.push(`${blueprint.durationMinutes}-minute practice target`);
+              }
               return (
                 <article key={exam.id} className="exam-card">
                   <h4>{exam.title}</h4>
@@ -210,25 +215,25 @@ export function CourseDashboard({
 
       <section className="dashboard-section" aria-labelledby="practice-title">
         <h3 id="practice-title">Topic practice</h3>
-        {course.topics.length === 0 && exams.length === 0 ? (
+        {course.topics.length === 0 && practiceSources.length === 0 ? (
           <>
             <p className="empty-note">No topics are registered for this course yet.</p>
             <p className="empty-note">Topic practice also needs a registered exam for this course.</p>
           </>
         ) : course.topics.length === 0 ? (
           <p className="empty-note">No topics are registered for this course yet.</p>
-        ) : exams.length === 0 ? (
+        ) : practiceSources.length === 0 ? (
           <p className="empty-note">Topic practice needs a registered exam for this course.</p>
         ) : (
           <form className="practice-form" onSubmit={(event) => event.preventDefault()}>
-            {exams.length > 1 ? (
+            {practiceSources.length > 1 ? (
               <label className="practice-source">
                 Practice source exam
                 <select
                   value={practiceExamId}
                   onChange={(event) => setPracticeExamId(event.target.value)}
                 >
-                  {exams.map((exam) => (
+                  {practiceSources.map((exam) => (
                     <option key={exam.id} value={exam.id}>
                       {exam.title}
                     </option>
@@ -318,12 +323,6 @@ export function CourseDashboard({
           View attempt history
         </AppLink>
       </section>
-
-      <p className="landing-actions">
-        <AppLink to={{ name: 'import' }} store={store} className="app-link is-button-link">
-          Import a course
-        </AppLink>
-      </p>
     </>
   );
 }
