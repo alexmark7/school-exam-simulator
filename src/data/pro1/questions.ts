@@ -2,6 +2,7 @@ import type {
   CategorisationQuestion,
   CodeCompletionQuestion,
   MatrixQuestion,
+  Material,
   Question,
   SingleSelectQuestion,
 } from '../../domain/types';
@@ -38,8 +39,7 @@ export function questionsFor(topic: string, ...notes: string[]) {
       labels: string[],
       answer: number,
       explanation: string,
-      snippet?: string,
-      language = 'java',
+      snippet?: string | Material,
     ): Question {
       const common = base(slug, prompt, explanation);
       const options = labels.map((label, index) => ({ id: `option-${index + 1}`, label }));
@@ -48,9 +48,11 @@ export function questionsFor(topic: string, ...notes: string[]) {
         type: 'single-select',
         options,
         grading: { mode: 'exact', maxPoints: 1, expected: options[answer - 1].id },
-        ...(snippet
-          ? { material: { id: `${common.id}.snippet`, type: 'code', language, content: snippet } }
-          : {}),
+        ...(snippet ? {
+          material: typeof snippet === 'string'
+            ? { id: `${common.id}.snippet`, type: 'code', language: 'java', content: snippet }
+            : snippet,
+        } : {}),
       };
       return question;
     },

@@ -28,6 +28,8 @@ Questions include a course ID, provenance value, topic IDs, difficulty, supporte
 
 Materials are serializable records such as text, code, table, diagram, image, math, or browser preview. Code records may declare any language, including `java`, `html`, `css`, `javascript`, and `json`. Imported code is rendered as data and is never executed.
 
+Use `type: "uml"` for a rendered class diagram. Provide a title, an equivalent text description, class names and positions (`x`, `y`), and relations whose `from` and `to` name existing classes. Diamonds are drawn at `from`; a generalization triangle is drawn at `to`. Either end of an association can carry a multiplicity.
+
 ## Synthetic Java example
 
 `data/demo/synthetic-java-bank.json` contains a clearly labelled synthetic Java course with its own topic IDs, a short exam blueprint, Java code material, and a matrix question. It is a data-only extension example and contains no authentic PRO1 content. The text/matrix fixture in `data/demo/text-matrix-fixture.json` proves that a non-programming course can use the same generic model.

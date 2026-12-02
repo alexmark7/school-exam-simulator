@@ -1,0 +1,336 @@
+import type { ExamPage, Question, UmlMaterial } from '../../domain/types';
+import { questionsFor } from './questions';
+
+type Case = {
+  id: string;
+  title: string;
+  owner: string;
+  group: string;
+  base: string;
+  subtype: string;
+  otherSubtype: string;
+  checker: string;
+  date: string;
+  count: string;
+  minimum: number;
+  predicate: string;
+  method: string;
+  operation: 'filter' | 'count' | 'find';
+};
+
+const specs: Case[] = [
+  {
+    id: 'greenhouse',
+    title: 'Drivhuset / The greenhouse',
+    owner: 'BotanicalGarden',
+    group: 'Greenhouse',
+    base: 'Plant',
+    subtype: 'Fern',
+    otherSubtype: 'Succulent',
+    checker: 'SoilSensor',
+    date: 'lastWatered',
+    count: 'frondCount',
+    minimum: 2,
+    predicate: 'needsMisting',
+    method: 'findPlantsNeedingMisting',
+    operation: 'filter',
+  },
+  {
+    id: 'museum',
+    title: 'Museets udstilling / The museum exhibition',
+    owner: 'Museum',
+    group: 'Gallery',
+    base: 'Exhibit',
+    subtype: 'Painting',
+    otherSubtype: 'Sculpture',
+    checker: 'ConditionCheck',
+    date: 'lastInspected',
+    count: 'frameWidthCm',
+    minimum: 1,
+    predicate: 'needsInspection',
+    method: 'countNeedingInspection',
+    operation: 'count',
+  },
+  {
+    id: 'bike-hire',
+    title: 'Cykeludlejningen / The bike hire station',
+    owner: 'BikeCompany',
+    group: 'HireStation',
+    base: 'Bike',
+    subtype: 'CargoBike',
+    otherSubtype: 'CityBike',
+    checker: 'HireStatus',
+    date: 'lastServiced',
+    count: 'maxLoadKg',
+    minimum: 1,
+    predicate: 'isAvailable',
+    method: 'findFirstAvailable',
+    operation: 'find',
+  },
+];
+
+function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
+  const {
+    id,
+    title,
+    owner,
+    group,
+    base,
+    subtype,
+    otherSubtype,
+    checker,
+    date,
+    count,
+    minimum,
+    predicate,
+    method,
+    operation,
+  } = spec;
+  const forUml = questionsFor('s13', '28 UML (Unified Modeling Language)', '29 Relationships');
+  const forInheritance = questionsFor('s14', '30 Inheritance', '31 Abstract Classes & Interfaces');
+  const forRelationships = questionsFor('s12', '29 Relationships', '25 ArrayLists');
+  const forLoops = questionsFor('s05', '19 For Loop', '25 ArrayLists');
+  const fromMock = (question: Question, promptDa: string): Question => ({
+    ...question,
+    promptDa,
+    provenance: {
+      ...question.provenance,
+      note: 'Original practice adapted from the UML and live-coding part of the PRO1 mock oral exam.',
+    },
+  });
+  const diagram: UmlMaterial = {
+    id: `pro1.${id}.uml`,
+    type: 'uml',
+    title,
+    description: `${owner}: minus name, String. ${group}: minus label, String. ${base} is italic, with minus code: String and italic plus description(): String. ${subtype}: minus ${count}, int. ${checker}: minus active, boolean, and plus isActive(): boolean. There is a filled diamond at ${owner}, with 1 at that end and 0..* at ${group}. There is an open diamond at ${group} on its line to ${base}, with 0..* at both ends. An open arrow at ${checker} points from ${base} to ${checker}, with 1 at the ${checker} end. Hollow triangles touch ${base} on the lines from ${subtype} and ${otherSubtype}.`,
+    classes: [
+      { name: owner, x: 306, y: 12, fields: ['- name: String'] },
+      { name: group, x: 12, y: 12, fields: ['- label: String'] },
+      {
+        name: base,
+        x: 12,
+        y: 152,
+        abstract: true,
+        fields: ['- code: String'],
+        methods: ['+ description(): String'],
+      },
+      {
+        name: checker,
+        x: 306,
+        y: 152,
+        fields: ['- active: boolean'],
+        methods: ['+ isActive(): boolean'],
+      },
+      { name: subtype, x: 12, y: 320, fields: [`- ${count}: int`] },
+      { name: otherSubtype, x: 306, y: 320 },
+    ],
+    relations: [
+      {
+        from: owner,
+        to: group,
+        kind: 'composition',
+        fromMultiplicity: '1',
+        toMultiplicity: '0..*',
+      },
+      {
+        from: group,
+        to: base,
+        kind: 'aggregation',
+        vertical: true,
+        fromMultiplicity: '0..*',
+        toMultiplicity: '0..*',
+      },
+      { from: base, to: checker, kind: 'association', navigable: true, toMultiplicity: '1' },
+      { from: subtype, to: base, kind: 'generalization', vertical: true },
+      { from: otherSubtype, to: base, kind: 'generalization', vertical: true },
+    ],
+  };
+  const taskEn = {
+    filter: 'returns a new list containing all matches in order',
+    count: 'returns the number of matches',
+    find: 'returns the first match in order, or null if nothing matches',
+  }[operation];
+  const taskDa = {
+    filter: 'returnerer en ny liste med alle match i listens rækkefølge',
+    count: 'returnerer antallet af match',
+    find: 'returnerer det første match i listens rækkefølge, eller null hvis ingen matcher',
+  }[operation];
+  const returnType = { filter: `List<${base}>`, count: 'int', find: base }[operation];
+  const initialise = {
+    filter: `    List<${base}> result = new ArrayList<>();\n`,
+    count: '    int result = 0;\n',
+    find: '',
+  }[operation];
+  const onMatch = { filter: 'result.add(item)', count: 'result++', find: 'return item' }[operation];
+  const result = operation === 'find' ? 'null' : 'result';
+  const wrongAction = {
+    filter: 'items.add(item)',
+    count: 'result--',
+    find: 'return null',
+  }[operation];
+  const getter = `get${count[0].toUpperCase()}${count.slice(1)}`;
+
+  const diagramQuestion =
+    operation === 'count'
+      ? fromMock(
+          forUml.categorise(
+            `${id}-diagram`,
+            'Read the UML diagram. Match each pair of classes with the relationship shown. Explain what 0..* means aloud.',
+            [
+              'Association / Association',
+              'Aggregation / Aggregation',
+              'Composition / Komposition',
+              'Inheritance / Nedarvning',
+            ],
+            [
+              [`${group} → ${base}`, 2],
+              [`${owner} → ${group}`, 3],
+              [`${base} → ${checker}`, 1],
+              [`${subtype} → ${base}`, 4],
+            ],
+            `The open diamond marks aggregation, and the 0..* labels allow multiple links in both directions. The filled diamond marks composition. The open arrow marks a navigable association. The hollow triangle points to the superclass.`,
+          ),
+          'Brug UML-diagrammet. Match hvert klassepar med den viste relation. Forklar højt, hvad 0..* betyder.',
+        )
+      : operation === 'find'
+        ? fromMock(
+            forUml.choice(
+              `${id}-diagram`,
+              `Read the UML diagram. What does the link from ${base} to ${checker} mean, and what does + next to isActive() mean? Explain your reasoning aloud.`,
+              [
+                `Each ${base} refers to one ${checker}, and isActive() is public.`,
+                `Each ${base} refers to zero or many ${checker} objects, and isActive() is private.`,
+                `${checker} extends ${base}, and isActive() is public.`,
+                `${base} extends ${checker}, and isActive() is private.`,
+              ],
+              1,
+              `The open arrow points to the class that can be navigated to. The 1 at the ${checker} end means one per ${base}. A + operation is public; a − field is private.`,
+            ),
+            `Brug UML-diagrammet. Hvad betyder forbindelsen fra ${base} til ${checker}, og hvad betyder + ved isActive()? Forklar dit valg højt.`,
+          )
+        : fromMock(
+            forUml.choice(
+              `${id}-diagram`,
+              `Read the UML diagram. Which statement correctly explains ${subtype}, ${base}, and the filled diamond? Explain your reasoning aloud before choosing.`,
+              [
+                `${base} extends ${subtype}; the filled diamond marks an ordinary association.`,
+                `${subtype} extends ${base}; the filled diamond marks composition with ${owner} as the whole.`,
+                `${subtype} implements the interface ${base}; the filled diamond marks aggregation.`,
+                `${subtype} owns ${base}; the filled diamond marks inheritance.`,
+              ],
+              2,
+              `A hollow triangle points to the superclass, so ${subtype} extends ${base}. An italic class name indicates an abstract class. The filled diamond marks composition at ${owner}; the hollow diamond marks aggregation at ${group}. A + operation is public and a − field is private.`,
+            ),
+            `Brug UML-diagrammet. Hvilket udsagn forklarer ${subtype}, ${base} og den udfyldte diamant korrekt? Forklar dit valg højt, før du svarer.`,
+          );
+
+  const questions = [
+    diagramQuestion,
+    fromMock(
+      forInheritance.complete(
+        `${id}-constructor`,
+        `Complete the field, constructor, and getter. ${date} stores a date without a time. Assume ${base}(String code) exists. Reject values below ${minimum} before assigning the private field.`,
+        `// In ${base}:
+private {{dateType}} ${date};
+
+// In the subtype:
+final class ${subtype} {{inheritance}} ${base} {
+    private int ${count};
+
+    ${subtype}(String code, int ${count}) {
+        {{baseCall}}(code);
+        if (${count} < ${minimum}) {
+            throw new {{exception}}("Invalid value");
+        }
+        {{field}} = ${count};
+    }
+
+    public {{getterType}} ${getter}() { return ${count}; }
+
+    @Override
+    public String description() { return "${subtype}"; }
+}`,
+        [
+          'super',
+          'implements',
+          'LocalDate',
+          'extends',
+          count,
+          'IllegalArgumentException',
+          `this.${count}`,
+          'LocalDateTime',
+          'this',
+          'int',
+          'void',
+        ],
+        { dateType: 3, inheritance: 4, baseCall: 1, exception: 6, field: 7, getterType: 10 },
+        `LocalDate stores a date without the time. extends declares inheritance and super(code) initializes the base state. Reject bad arguments before assignment; this.${count} refers to the instance field rather than the parameter that shadows it. The getter returns the int without exposing the field for direct writes.`,
+      ),
+      `Udfyld feltet, konstruktøren og getteren. ${date} gemmer en dato uden klokkeslæt. Antag, at ${base}(String code) findes. Afvis værdier under ${minimum}, før det private felt får en værdi.`,
+    ),
+    fromMock(
+      forRelationships.complete(
+        `${id}-relationships`,
+        `Use the UML multiplicities to complete the declarations. Each ${base} gets one required ${checker} in its constructor. Each ${group} can hold both subtypes. Use the existing List and ArrayList imports.`,
+        `// In ${base} (assigned by the constructor):
+private final {{reference}} checker;
+
+public boolean ${predicate}() {
+    return checker.{{check}}();
+}
+
+// In ${group}:
+private final {{elementType}} items = {{create}};
+`,
+        [
+          checker,
+          `List<${subtype}>`,
+          'new List<>()',
+          'isActive',
+          `List<${base}>`,
+          'new ArrayList<>()',
+          `${checker}[]`,
+        ],
+        { reference: 1, check: 4, elementType: 5, create: 6 },
+        `One required association is a single reference. ${predicate}() delegates to ${checker}. The aggregation is 0..* on both ends; a group can store a growing List<${base}> containing instances of either subtype. ArrayList is the concrete implementation.`,
+      ),
+      `Brug multipliciteterne i UML-diagrammet til at udfylde deklarationerne. Hvert ${base}-objekt får præcis én ${checker} i konstruktøren. Hvert ${group}-objekt kan indeholde begge subtyper. Brug de eksisterende importer af List og ArrayList.`,
+    ),
+    fromMock(
+      forLoops.complete(
+        `${id}-loop`,
+        `Complete ${method}() in ${group}. It ${taskEn}. An item matches when ${predicate}() returns true. Use this for-each loop without modifying items.`,
+        `public ${returnType} ${method}() {
+${initialise}    for (${base} item : {{source}}) {
+        if ({{predicate}}) {
+            {{match}};
+        }
+    }
+    return {{end}};
+}`,
+        [wrongAction, 'items', result, `item.${predicate}()`, onMatch],
+        { source: 2, predicate: 4, match: 5, end: 3 },
+        `Visit each object in list order and use its boolean method as the condition. ${
+          operation === 'find'
+            ? 'Return immediately at the first match and return null only after the loop if there was no match.'
+            : operation === 'count'
+              ? 'Increment only for matches; 0 is the result if none match.'
+              : 'Add matches to the new result list, not the original. With no matches the new list is empty.'
+        }`,
+      ),
+      `Udfyld ${method}() i ${group}. Metoden ${taskDa}. Et objekt matcher, når ${predicate}() returnerer true. Brug den viste for-each-løkke uden at ændre items.`,
+    ),
+  ];
+
+  return {
+    page: {
+      id: `pro1.mock.${id}`,
+      title,
+      questionIds: questions.map((question) => question.id),
+      materials: [diagram],
+    },
+    questions,
+  };
+}
+
+export const pro1MockCases = specs.map(buildCase);

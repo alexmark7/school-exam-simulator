@@ -179,6 +179,7 @@ export function ExamScreen({
 
   const examUi = state.examUi[courseId] ?? freshExamUi();
   const page = snapshot.pages[pageIndex];
+  const hasSharedUml = page.materials?.some(({ type }) => type === 'uml') ?? false;
 
   const byId = new Map(questions.map((question) => [question.id, question]));
   const answers = attempt.answers;
@@ -308,6 +309,19 @@ export function ExamScreen({
                 {view.flagged ? 'Unflag' : 'Flag'}
               </button>
             </div>
+            {hasSharedUml ? (
+              <button
+                type="button"
+                className="app-button is-quiet uml-reference-button"
+                onClick={() => {
+                  const diagram = examRef.current?.querySelector<HTMLElement>('.page-materials .uml-scroll');
+                  diagram?.focus({ preventScroll: true });
+                  diagram?.scrollIntoView?.({ block: 'start' });
+                }}
+              >
+                <span lang="da">Vis UML-diagram</span> / View UML diagram
+              </button>
+            ) : null}
             <QuestionRenderer
               question={view.question}
               answer={view.answer}

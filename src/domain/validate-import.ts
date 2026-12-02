@@ -110,6 +110,17 @@ function addMaterialChecks(
   } else if (material.type === 'diagram') {
     addRecordIdChecks(material.nodes, `${materialPath}.nodes`, errors);
     addRecordIdChecks(material.edges, `${materialPath}.edges`, errors);
+  } else if (material.type === 'uml') {
+    const classes = addDuplicateChecks(
+      material.classes.map(({ name }) => ({ id: name })),
+      `${materialPath}.classes`,
+      errors,
+    );
+    material.relations.forEach(({ from, to }, index) => {
+      if (!classes.has(from) || !classes.has(to) || from === to) {
+        errors.push(issue(`${materialPath}.relations.${index}`, 'A UML link needs two distinct classes from the diagram', 'unknown-reference'));
+      }
+    });
   } else if (material.type === 'browser-preview') {
     addRecordIdChecks(material.tiles, `${materialPath}.tiles`, errors);
   }

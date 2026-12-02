@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useAppStore, type AppStore } from '../state/app-store';
 import { AppLink } from '../components/AppLink';
 import { LandingScreen } from '../screens/LandingScreen';
@@ -6,8 +6,6 @@ import { CourseDashboard } from '../screens/CourseDashboard';
 import { ExamScreen } from '../screens/ExamScreen';
 import { ResultsScreen } from '../screens/ResultsScreen';
 import { AttemptHistoryScreen } from '../screens/AttemptHistoryScreen';
-
-const OralPracticeScreen = lazy(() => import('../screens/OralPracticeScreen'));
 
 /**
  * The hash router.
@@ -90,15 +88,6 @@ export function AppRouter({ store }: { store: AppStore }) {
           course={course}
           session={session}
         />
-      </main>
-    );
-  }
-  if (route.name === 'oral') {
-    return (
-      <main className="app-shell">
-        <Suspense fallback={<p role="status">Indlæser / Loading…</p>}>
-          <OralPracticeScreen store={store} />
-        </Suspense>
       </main>
     );
   }

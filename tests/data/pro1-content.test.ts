@@ -3,6 +3,10 @@ import { resolveExamQuestions } from '../../src/core/exams/exam-selection';
 import { selectTopicPractice } from '../../src/core/exams/topic-practice';
 import { gradeExam } from '../../src/core/grading/grader';
 import { getCourse } from '../../src/domain/course-registry';
+import { validateImport } from '../../src/domain/validate-import';
+import { pro1CourseBundle } from '../../src/data/pro1/course';
+import { createAttemptService } from '../../src/core/attempts/attempt-service';
+import { createMemoryAttemptStore } from '../../src/core/attempts/storage';
 import { buildCorrectAnswer } from './helpers/reference-grader';
 
 function registeredPro1() {
@@ -68,6 +72,67 @@ describe('built-in PRO1 assessments', () => {
     }
     expect(course.topics.map(({ id }) => id)).toEqual(
       expect.arrayContaining(['pro1.streams', 'pro1.lambdas']),
+    );
+  });
+
+  it('integrates three UML case pages while keeping earlier mock questions available', () => {
+    const course = registeredPro1();
+    const mock = course.exams.find(({ id }) => id === 'pro1.mock.exam')!;
+    expect(mock.version).toBe(2);
+    expect(mock.pages.slice(-3).map((page) => page.id)).toEqual([
+      'pro1.mock.greenhouse',
+      'pro1.mock.museum',
+      'pro1.mock.bike-hire',
+    ]);
+    for (const page of mock.pages.slice(-3)) {
+      expect(page.materials?.map(({ type }) => type)).toEqual(['uml']);
+      expect(page.questionIds).toHaveLength(4);
+    }
+    const activeIds = mock.pages.flatMap(({ questionIds }) => questionIds);
+    expect(activeIds).not.toContain('pro1.s12.one-many');
+    expect(
+      course.questionBanks
+        .flatMap(({ questions }) => questions)
+        .find(({ id }) => id === 'pro1.s12.one-many')?.material?.type,
+    ).toBe('uml');
+  });
+
+  it('can still resume, submit and retry an earlier PRO1 mock snapshot', () => {
+    const course = registeredPro1();
+    const mock = course.exams.find(({ id }) => id === 'pro1.mock.exam')!;
+    const storage = createMemoryAttemptStore();
+    const service = createAttemptService({ store: storage, getRegistration: getCourse });
+    const legacy = service.createAttempt({
+      ...mock,
+      version: 1,
+      pages: [
+        {
+          id: 'pro1.mock.s12',
+          title: '12 · Relationships and multiplicity',
+          questionIds: ['pro1.s12.one-many', 'pro1.s12.multiple', 'pro1.s12.optional'],
+        },
+      ],
+    });
+    service.saveAttempt({ ...legacy, answers: { 'pro1.s12.one-many': 'option-1' } });
+    const reloaded = createAttemptService({ store: storage, getRegistration: getCourse });
+    const restored = reloaded.restoreAttempt(course.id).attempt!;
+    const submitted = reloaded.submitAttempt(restored);
+    expect(submitted.result).toMatchObject({ points: 1, maxPoints: 3 });
+    expect(reloaded.retryAttempt(submitted).examSnapshot).toEqual(legacy.examSnapshot);
+  });
+
+  it('rejects a UML edge pointing to a class missing from the diagram', () => {
+    const bundle = structuredClone(pro1CourseBundle);
+    const diagram = bundle.exams[0].pages[9].materials?.[0];
+    if (diagram?.type !== 'uml') throw new Error('Missing greenhouse UML material');
+    diagram.relations[0].to = 'NoSuchClass';
+    const report = validateImport(bundle);
+    expect(report.valid).toBe(false);
+    expect(report.errors).toContainEqual(
+      expect.objectContaining({
+        path: 'exams.0.pages.9.materials.0.relations.0',
+        code: 'unknown-reference',
+      }),
     );
   });
 });

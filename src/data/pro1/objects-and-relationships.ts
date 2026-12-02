@@ -1,4 +1,5 @@
 import { questionsFor, type TopicContent } from './questions';
+import { umlExamples } from './uml-examples';
 
 const objects = questionsFor('s10', '27 Objects', '28 UML (Unified Modeling Language)');
 const moreObjects = questionsFor('s11', '27 Objects');
@@ -44,8 +45,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         3,
         'A plus sign marks public visibility. freeSeats takes no parameters and its return type is int.',
-        '+--------------------+\n|       Room         |\n+--------------------+\n| - seats: int       |\n+--------------------+\n| + freeSeats(): int |\n+--------------------+',
-        'uml',
+        umlExamples.room,
       ),
     ],
     practice: [
@@ -164,8 +164,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         1,
         'The 1 at the Library end says each Book is linked to exactly one Library. The 0..* at the Book end is read from a Library.',
-        'Library   1 ───────── 0..*   Book',
-        'uml',
+        umlExamples.library,
       ),
       relationships.complete(
         'multiple',
@@ -186,8 +185,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         1,
         'The 0..1 next to Locker is the number of lockers one member may have.',
-        'Member   1 ───────── 0..1   Locker',
-        'uml',
+        umlExamples.locker,
       ),
     ],
     practice: [
@@ -197,8 +195,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ['Exactly one', 'At most one', 'Any number, including zero', 'Two or more'],
         3,
         'The multiplicity at Workshop is 0..*. Both directions allow multiple links in this diagram.',
-        'Participant   0..* ───────── 0..*   Workshop',
-        'uml',
+        umlExamples.workshop,
       ),
       relationships.choice(
         'maintain-link',
@@ -262,8 +259,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         2,
         'A filled diamond identifies composition and sits against the whole, which is Notebook here.',
-        'Notebook  ◆────────   Page  (◆ = filled diamond)',
-        'uml',
+        umlExamples.notebook,
       ),
       relationshipTypes.choice(
         'defensive-copy',
@@ -290,8 +286,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         4,
         'A hollow diamond marks shared aggregation at the whole end. The speakers in this model can exist independently of the event.',
-        'Event  ◇────────   Speaker  (◇ = hollow diamond)',
-        'uml',
+        umlExamples.event,
       ),
       relationshipTypes.choice(
         'temporary-use',
@@ -371,8 +366,7 @@ export const objectsAndRelationships: TopicContent[] = [
         ],
         3,
         'The hollow triangle for generalisation points to the more general class, which is Shape.',
-        'Circle ─────────▷ Shape',
-        'uml',
+        umlExamples.shape,
       ),
       inheritance.choice(
         'super-call',

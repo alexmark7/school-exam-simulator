@@ -145,77 +145,61 @@ h2 {
   line-height: 1.45;
 }
 
-.oral-practice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-}
-
-.oral-controls,
-.oral-step-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.6rem;
-}
-
-.oral-controls label {
-  display: grid;
-  gap: 0.3rem;
+.uml-figure {
   min-width: 0;
-  max-width: 100%;
+  margin: 0.75rem 0 1.1rem;
+  color: #263d31;
 }
 
-.oral-controls select {
-  max-width: 100%;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid #aebeb2;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: inherit;
+.uml-figure figcaption {
+  margin-bottom: 0.35rem;
+  font-weight: 650;
 }
 
-.oral-clock {
-  padding: 0.45rem 0.55rem;
-  color: #355342;
-  font-variant-numeric: tabular-nums;
+.uml-scroll {
+  overflow: auto;
+  border: 1px solid #c9d7cd;
+  border-radius: 0.65rem;
+  background: #f8faf8;
 }
 
-.oral-workbench {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 1rem;
+.uml-scroll svg {
+  display: block;
+  margin-inline: auto;
+  font-size: 13px;
+  fill: #263d31;
 }
 
-.oral-reference,
-.oral-task {
-  min-width: 0;
-  padding: clamp(0.85rem, 3vw, 1.5rem);
-  border: 1px solid #d8e0d8;
-  border-radius: 1rem;
-  background: #fff;
-  overflow-wrap: anywhere;
+.uml-box {
+  fill: #fff;
+  stroke: #466453;
 }
 
-.oral-step-actions,
-.oral-practice summary {
-  margin: 0.75rem 0;
+.uml-box-nameplate {
+  fill: #e6efe7;
 }
 
-.oral-practice summary {
-  cursor: pointer;
-  color: #355342;
+.uml-name {
+  font-weight: 700;
 }
 
-.oral-practice .code-pre {
-  overflow-wrap: normal;
+.uml-compartment {
+  stroke: #a4b7a9;
 }
 
-@media (max-width: 50rem) {
-  .oral-workbench {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.uml-line,
+.uml-hollow,
+.uml-filled {
+  stroke: #263d31;
+  stroke-width: 1.5;
+}
+
+.uml-line { fill: none; }
+.uml-hollow { fill: #f8faf8; }
+.uml-filled { fill: #263d31; }
+
+.uml-reference-button {
+  margin-bottom: 0.6rem;
 }
 
 .unsupported-question,

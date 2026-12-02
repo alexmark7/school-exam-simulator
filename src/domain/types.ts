@@ -79,6 +79,32 @@ export interface DiagramMaterial extends MaterialBase {
   edges?: Array<Record<string, JsonValue>>;
 }
 
+export interface UmlClass {
+  name: string;
+  x: number;
+  y: number;
+  abstract?: boolean;
+  fields?: string[];
+  methods?: string[];
+}
+
+export interface UmlRelation {
+  from: string;
+  to: string;
+  kind: 'association' | 'aggregation' | 'composition' | 'generalization';
+  fromMultiplicity?: string;
+  toMultiplicity?: string;
+  navigable?: boolean;
+  vertical?: boolean;
+}
+
+export interface UmlMaterial extends MaterialBase {
+  type: 'uml';
+  title: string;
+  classes: UmlClass[];
+  relations: UmlRelation[];
+}
+
 export interface ImageMaterial extends MaterialBase {
   type: 'image';
   src: string;
@@ -101,6 +127,7 @@ export type Material =
   | CodeMaterial
   | TableMaterial
   | DiagramMaterial
+  | UmlMaterial
   | ImageMaterial
   | MathMaterial
   | BrowserPreviewMaterial;

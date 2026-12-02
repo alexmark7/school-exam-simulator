@@ -79,7 +79,7 @@ test('contains wide Java code within the mobile exam page', async ({ page }) => 
   await page.goto('/#/course/pro1');
   await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
   await page.getByRole('button', { name: 'Exam overview' }).click();
-  await page.getByRole('button', { name: 'Go to page 10, question 1', exact: true }).click();
-  await expect(page.getByText('Library   1 ───────── 0..*   Book')).toBeVisible();
+  await page.getByRole('button', { name: 'Go to page 10, question 2', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Code slot inheritance' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(412);
 });

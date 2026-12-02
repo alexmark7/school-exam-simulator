@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ProgressSummary } from '../components/ProgressSummary';
 import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
+import { MaterialView } from '../../components/questions/CodeBlock';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
 import type {
@@ -123,6 +124,7 @@ export function ResultsScreen({
 
   const result = readExamResult(submitted.result);
   const byId = new Map((questions ?? []).map((question: Question) => [question.id, question]));
+  const pagesByFirstQuestion = new Map(submittedSnapshot?.pages.map((page) => [page.questionIds[0], page]));
   const examTitle = submittedSnapshot?.title ?? 'Submitted exam';
 
   return (
@@ -210,6 +212,11 @@ export function ResultsScreen({
                 : null;
             return (
               <section className="review-question" key={feedback.questionId}>
+                {pagesByFirstQuestion.get(feedback.questionId)?.materials?.filter(
+                  ({ type }) => type === 'uml',
+                ).map((material) => (
+                  <MaterialView key={material.id} material={material} idPrefix={`review-${material.id}`} />
+                ))}
                 <div className="exam-question-meta">
                   <p className="question-number">Question {index + 1}</p>
                 </div>

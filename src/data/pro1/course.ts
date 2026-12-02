@@ -11,12 +11,14 @@ import { foundations } from './foundations';
 import { objectsAndRelationships } from './objects-and-relationships';
 import { optionalPractice } from './optional-practice';
 import { pro1PromptsDa } from './prompts-da';
+import { pro1MockCases } from './mock-cases';
 
 const courseId = 'pro1';
 const mockTitle = 'PRO1 Java mock exam';
 const practiceTitle = 'PRO1 Java practice';
 const coreTopics = [...controlAndData, ...objectsAndRelationships];
 const topics = [...foundations, ...coreTopics, ...optionalPractice];
+const replacedByCaseQuestions = new Set(['pro1.s07.call', 'pro1.s11.constructor-chaining']);
 
 function page(id: string, title: string, questions: Question[]): ExamPage {
   return { id: `${courseId}.${id}`, title, questionIds: questions.map((question) => question.id) };
@@ -33,7 +35,12 @@ const mockPages = [
     'Conditions, switch and enums',
     foundations.slice(2).flatMap((topic) => topic.mock),
   ),
-  ...coreTopics.map((topic) => page(`mock.${topic.id}`, topic.title, topic.mock)),
+  ...coreTopics.slice(0, -3).map((topic) => page(
+    `mock.${topic.id}`,
+    topic.title,
+    topic.mock.filter(({ id }) => !replacedByCaseQuestions.has(id)),
+  )),
+  ...pro1MockCases.map(({ page }) => page),
 ];
 
 const practicePages = topics.map((topic) => ({
@@ -68,18 +75,22 @@ function assessment(
     courseId,
     blueprintId: blueprint.id,
     title,
-    version: 1,
+    version: kind === 'mock' ? 2 : 1,
     pages,
     ...(kind === 'practice' ? { practiceOnly: true } : {}),
   };
   const bank: QuestionBank = {
     id: `${courseId}.${kind}.bank`,
     courseId,
-    version: 1,
-    questions: topics.flatMap((topic) => topic[kind]).map((question) => ({
-      ...question,
-      promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
-    })),
+    version: kind === 'mock' ? 2 : 1,
+    // Keep retired question IDs available for earlier saved exam snapshots.
+    questions: [
+      ...topics.flatMap((topic) => topic[kind]).map((question) => ({
+        ...question,
+        promptDa: pro1PromptsDa[question.id.slice('pro1.'.length)],
+      })),
+      ...(kind === 'mock' ? pro1MockCases.flatMap(({ questions }) => questions) : []),
+    ],
   };
   return { blueprint, exam, bank };
 }
@@ -93,7 +104,7 @@ export const pro1CourseBundle: ImportBundle = {
     id: courseId,
     title: 'PRO1 Programming 1 (Java)',
     description:
-      'Study the semester Java topics with untimed drills or try an original mock focused on loops through inheritance. Streams and lambdas are optional topic drills.',
+      'Practise with untimed topic drills or take the 40-question Java mock with three UML and live-coding cases. Streams and lambdas are optional topic drills.',
     defaultLanguage: 'en',
     topics: topics.map((topic) => ({
       id: `${courseId}.${topic.id}`,

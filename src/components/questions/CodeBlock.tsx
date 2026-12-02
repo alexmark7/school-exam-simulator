@@ -1,5 +1,6 @@
 import type { BrowserPreviewMaterial, Material } from '../../domain/types';
 import { browserTileStyle } from './drag-state';
+import { UmlDiagram } from './UmlDiagram';
 
 /**
  * Code and material rendering.
@@ -90,6 +91,8 @@ export function BrowserPreview({
 /** Renders one material of any type; unknown material types degrade honestly. */
 export function MaterialView({ material, idPrefix }: { material: Material; idPrefix?: string }) {
   switch (material.type) {
+    case 'uml':
+      return <UmlDiagram material={material} />;
     case 'code':
       return <CodeBlock code={material.content} language={material.language} title={material.title} idPrefix={idPrefix} />;
     case 'browser-preview':

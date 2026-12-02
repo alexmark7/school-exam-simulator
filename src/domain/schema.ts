@@ -54,6 +54,27 @@ const materialSchemas = [
     nodes: z.array(z.record(z.string(), jsonValueSchema)),
     edges: z.array(z.record(z.string(), jsonValueSchema)).optional(),
   }),
+  materialBaseSchema.extend({
+    type: z.literal('uml'),
+    title: nonEmptyId,
+    classes: z.array(z.object({
+      name: nonEmptyId,
+      x: z.number().int().nonnegative(),
+      y: z.number().int().nonnegative(),
+      abstract: z.boolean().optional(),
+      fields: z.array(z.string()).optional(),
+      methods: z.array(z.string()).optional(),
+    })).min(1),
+    relations: z.array(z.object({
+      from: nonEmptyId,
+      to: nonEmptyId,
+      kind: z.enum(['association', 'aggregation', 'composition', 'generalization']),
+      fromMultiplicity: z.string().optional(),
+      toMultiplicity: z.string().optional(),
+      navigable: z.boolean().optional(),
+      vertical: z.boolean().optional(),
+    })),
+  }),
   materialBaseSchema.extend({ type: z.literal('image'), src: z.string().min(1), alt: z.string() }),
   materialBaseSchema.extend({ type: z.literal('math'), content: z.string() }),
   materialBaseSchema.extend({
