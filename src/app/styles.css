@@ -344,6 +344,8 @@ div.bi {
   flex: 1 1 0;
   min-width: 0;
   color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .option-description {
@@ -1050,6 +1052,8 @@ div.bi {
 .review-fact dd {
   margin: 0;
   line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .accepted-list {

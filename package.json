@@ -19,6 +19,7 @@
     "typecheck": "tsc -b",
     "notes:manifest": "tsx scripts/build-notes-manifest.ts",
     "check:code": "tsx scripts/check-code-answers.ts",
+    "check:generators": "tsx scripts/check-generators.ts",
     "check:pool": "sh -c 'tsc --ignoreConfig --noEmit --skipLibCheck --strict --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule --types node \"$0\" && eslint \"$0\" && tsx scripts/check-pool.ts \"$0\"'"
   },
   "dependencies": {

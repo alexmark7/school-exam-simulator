@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { buildGenerated } from '../../src/core/exams/generators';
+import { gradeQuestion } from '../../src/core/grading/grader';
+import { getCourse } from '../../src/domain/course-registry';
+import { instanceIdOf } from '../../src/domain/question-order';
+import { questionSchema } from '../../src/domain/schema';
+import { missingDanish } from '../../src/data/pools/danish';
+import { allPools } from '../../src/data/pools';
+import { notesManifest } from '../../src/data/pools/notes-manifest';
+
+const families = {
+  pro1: [
+    'int-arith', 'casting', 'inc-dec', 'string-methods', 'string-equality', 'ternary-boolean',
+    'switch-fallthrough', 'loop-trace', 'nested-count', 'array-index', 'arraylist-ops',
+    'exception-flow', 'dispatch',
+  ],
+  web1: [
+    'specificity', 'units', 'box-size', 'grid-span', 'media-match', 'flex-grow', 'js-equality',
+    'typeof', 'array-methods', 'scope-hoist', 'js-strings', 'math-round', 'json-roundtrip',
+    'bubbling', 'event-loop', 'regex-match',
+  ],
+};
+
+describe.each(Object.entries(families))('%s seeded template families', (courseId, names) => {
+  it.each(names)('%s is drawable and produces varied, bilingual, gradable questions', (name) => {
+    const course = getCourse(courseId)!;
+    const generatorId = `${courseId}.gen.${name}@1`;
+    const generators = course.generators!;
+    const family = generators.get(generatorId);
+    expect(family, generatorId).toBeDefined();
+    const note = notesManifest.find(({ id }) => id === family!.noteId);
+    expect(note?.courseId).toBe(courseId);
+    expect(allPools.find(({ noteId }) => noteId === note!.id)?.generatorIds).toContain(generatorId);
+
+    const variants = new Set<string>();
+    const answerPositions = new Set<number>();
+    for (let index = 0; index < 200; index += 1) {
+      const seed = `template-test-${index}`;
+      const instance = buildGenerated({ generatorId, seed }, generators);
+      expect(instance.questions).toHaveLength(1);
+      const [question] = instance.questions;
+      if (question.type !== 'single-select') throw new Error(`${question.id} should be single-select`);
+      expect(question.id).toBe(instanceIdOf({ generatorId, seed }));
+      expect(question.noteId).toBe(family!.noteId);
+      expect(note!.sections).toContain(question.noteSection);
+      expect(questionSchema.safeParse(question).success, question.id).toBe(true);
+      expect(missingDanish(question), question.id).toEqual([]);
+      expect(question.options.length).toBeGreaterThanOrEqual(3);
+      expect(new Set(question.options.map(({ label }) => label)).size).toBe(question.options.length);
+      expect(new Set(question.options.map(({ labelDa }) => labelDa)).size).toBe(question.options.length);
+      const answer = question.options.findIndex(({ id }) => id === question.grading.expected);
+      expect(answer, question.id).toBeGreaterThanOrEqual(0);
+      expect(gradeQuestion(question, question.options[answer].id).points).toBe(question.grading.maxPoints);
+      expect(instance.verify?.expectedOutput).toBe(question.options[answer].label);
+      answerPositions.add(answer);
+      variants.add(JSON.stringify([question.prompt, question.material?.type === 'code' ? question.material.content : null]));
+    }
+    expect(variants.size).toBeGreaterThanOrEqual(3);
+    expect(answerPositions.size).toBeGreaterThan(1);
+  });
+});
+
+it.each([
+  ['int-arith', [/double a =/, /int a =/]],
+  ['casting', [/double widened =/, /\(int\) /]],
+  ['loop-trace', [/while \(/, /for \(/]],
+] as const)('covers both forms of the PRO1 %s lesson', (family, forms) => {
+  const generators = getCourse('pro1')!.generators!;
+  const generatorId = `pro1.gen.${family}@1`;
+  const snippets = Array.from({ length: 200 }, (_, index) =>
+    buildGenerated({ generatorId, seed: `template-test-${index}` }, generators).verify!.code,
+  );
+  for (const form of forms) {
+    expect(snippets.some((snippet) => form.test(snippet)), `${family}: missing ${form}`).toBe(true);
+  }
+});

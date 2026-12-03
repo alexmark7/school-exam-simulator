@@ -582,15 +582,11 @@ describe('attempt service: seeded generated exams', () => {
       (bank) => bank.id === 'web1-generated-mock-v1',
     );
     expect(registered).toBeDefined();
-    // The registered bank adds only draw metadata: retired scenario items and note tags.
-    const withoutDrawMetadata = (questions: Question[] = []) =>
-      questions.map((question) => {
-        const copy = { ...question };
-        delete copy.retired;
-        delete copy.noteId;
-        return copy;
-      });
-    expect(withoutDrawMetadata(registered?.questions)).toEqual(first.bank.questions);
+    // Registration adds draw metadata and display-only Danish to the seeded bank.
+    const withoutDisplayMetadata = (questions: Question[] = []) => JSON.parse(JSON.stringify(questions),
+      (key, value: unknown) => /Da$/.test(key) || ['retired', 'noteId', 'noteSection'].includes(key) ? undefined : value,
+    );
+    expect(withoutDisplayMetadata(registered?.questions)).toEqual(withoutDisplayMetadata(first.bank.questions));
   });
 
   it('produces a changed but valid variation for a different seed', () => {

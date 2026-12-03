@@ -23,8 +23,6 @@ const mockTitle = 'PRO1 Java mock exam';
 const practiceTitle = 'PRO1 Java practice';
 const coreTopics = [...controlAndData, ...objectsAndRelationships];
 const topics = [...foundations, ...coreTopics, ...optionalPractice];
-/** Topics whose notes all have a complete pool: their older practice questions are no longer drawn. */
-const supersededByPools = new Set(['pro1.s09']);
 
 function page(id: string, title: string, questions: Question[]): ExamPage {
   return { id: `${courseId}.${id}`, title, questionIds: questions.map((question) => question.id) };
@@ -97,7 +95,7 @@ function assessment(
         ...(kind === 'mock'
           ? pro1MockCases.flatMap(({ questions }) => questions.map((question) => ({ ...question, retired: true })))
           : pro1PracticeVariants.flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))),
-      ].map((question) => (kind === 'practice' && question.topics.some((topic) => supersededByPools.has(topic))
+      ].map((question) => (kind === 'practice' || question.id === 'pro1.s07.call'
         ? { ...question, retired: true }
         : withNoteTag(question))).map((question) => withDanish(question, pro1AnswersDa)),
       ...(kind === 'practice' ? poolQuestionsFor(courseId) : []),

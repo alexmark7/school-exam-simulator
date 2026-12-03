@@ -6,6 +6,7 @@ import type {
   QuestionGenerator,
 } from '../domain/types';
 import { notesManifest } from './pools/notes-manifest';
+import { pro1Templates, web1Templates } from './generators';
 import { pro1CaseGenerators } from './pro1/case-generators';
 import { controlAndData } from './pro1/control-and-data';
 import { objectsAndRelationships } from './pro1/objects-and-relationships';
@@ -155,10 +156,75 @@ Object.entries(NOTE_GROUPS).forEach(([noteId, questionIds]) =>
   }),
 );
 
+/** Section tags for the original questions that still participate in draws. */
+const NOTE_SECTIONS: Record<string, string> = {
+  'pro1.s01.scope': 'Scope and lifetime',
+  'pro1.s01.declaration': 'Declaration and assignment',
+  'pro1.s02.division': 'Integer Division',
+  'pro1.s02.string': '`substring()`',
+  'pro1.s03.first-branch': '`else if`',
+  'pro1.s04.arrow': 'Switch Expressions',
+  'pro1.s05.sum': 'Using Different Steps',
+  'pro1.s05.nested': 'Nested `for` Loops',
+  'pro1.s05.skip-stop': 'Loops',
+  'pro1.s05.loop-kinds': 'Loops',
+  'pro1.s06.index': 'Array Indexes',
+  'pro1.s06.reverse': 'Array Indexes',
+  'pro1.s06.jagged': 'Multi-Dimensional Arrays',
+  'pro1.s06.foreach': 'Enhanced For-Loop / For-Each',
+  'pro1.s07.accessor': 'Reading Values',
+  'pro1.s07.method': 'Another Example',
+  'pro1.s07.equality': 'Comparing Records',
+  'pro1.s08.mutate': 'Removing Elements — `remove()`',
+  'pro1.s08.remove-int': 'Removing Elements — `remove()`',
+  'pro1.s08.list-read': 'Looping Through an ArrayList',
+  'pro1.s09.catch-order': 'Multiple Catch Blocks',
+  'pro1.s09.throw': '`throw` vs `throws`',
+  'pro1.s09.checked': 'Checked vs Unchecked Exceptions',
+  'pro1.s10.constructor': 'Constructors',
+  'pro1.s10.alias': 'Object References',
+  'pro1.s10.class-diagram': 'Methods (Instance Methods)',
+  'pro1.s11.static-counter': 'Static Fields (Class Variables)',
+  'pro1.s11.constructor-chaining': 'Constructor Chaining — `this()`',
+  'pro1.s11.value-methods': 'Inheritance from `Object`',
+  'pro1.s12.one-many': 'Multiplicity in UML',
+  'pro1.s12.multiple': 'One-to-One and One-to-Many',
+  'pro1.s12.optional': 'Multiplicity in UML',
+  'pro1.s13.classify': 'The Four Relationship Types',
+  'pro1.s13.diamond': 'Class Relationships',
+  'pro1.s13.defensive-copy': 'Shallow vs Deep Copy',
+  'pro1.s14.dispatch': 'Polymorphism',
+  'pro1.s14.base-constructor': 'The `super` Keyword',
+  'pro1.s14.safe-downcast': 'Casting and `instanceof`',
+  'pro1.s14.abstract-interface': 'Choosing between an abstract class and an interface',
+  'web1.gen.p01.q04': 'Caption and headers',
+  'web1.gen.p01.q05': 'Relative and absolute URLs',
+  'web1.gen.p02.q02': 'Inheritance and the cascade',
+  'web1.gen.p02.q04': '`box-sizing`',
+  'web1.gen.p02.q05': 'Specificity',
+  'web1.gen.p03.q02': 'Wrapping and gaps',
+  'web1.gen.p04.q03': 'Placing items',
+  'web1.gen.p04.q04': 'Defining tracks',
+  'web1.gen.p05.q03': 'Checkboxes and radio buttons',
+  'web1.gen.p05.q04': 'Submitted entries',
+  'web1.gen.p06.q02': 'Keyboard Behaviour',
+  'web1.gen.p06.q03': 'Accessible Names',
+  'web1.gen.p07.q02': 'Global, module, function, and block scope',
+  'web1.gen.p08.q02': '`const` and mutable values',
+  'web1.gen.p09.q03': 'Return values',
+  'web1.gen.p10.q02': 'Text and HTML',
+  'web1.gen.p11.q02': 'Removing listeners and options',
+  'web1.gen.p11.q03': 'Default actions and forms',
+  'web1.gen.p12.q02': 'HTTP errors and rejected requests',
+  'web1.gen.p12.q03': 'Fetching data',
+  'web1.gen.p12.q04': 'JSON values and syntax',
+  'web1.gen.p12.q05': 'The `Response` object',
+};
+
 /** The question with its vault note, when the mapping table names one. */
 export function withNoteTag<T extends Question>(question: T): T {
   const noteId = NOTE_TAGS.get(question.id);
-  return noteId && !question.noteId ? { ...question, noteId } : question;
+  return noteId && !question.noteId ? { ...question, noteId, noteSection: NOTE_SECTIONS[question.id] } : question;
 }
 
 const notesOf = (courseId: string): NoteInfo[] =>
@@ -220,12 +286,12 @@ const web1MockPages: DrawPage[] = web1ScenarioGenerators.map((generator, index) 
 
 export const courseExtensions: Record<'pro1' | 'web1', CourseExtensions> = {
   pro1: {
-    generators: generatorMap(pro1CaseGenerators),
+    generators: generatorMap([...pro1CaseGenerators, ...pro1Templates]),
     drawBlueprints: [{ id: 'pro1.mock.draw', pages: pro1MockPages }],
     notes: notesOf('pro1'),
   },
   web1: {
-    generators: generatorMap(web1ScenarioGenerators),
+    generators: generatorMap([...web1ScenarioGenerators, ...web1Templates]),
     drawBlueprints: [{ id: 'web1.generated.draw', pages: web1MockPages }],
     notes: notesOf('web1'),
   },

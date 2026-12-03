@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 const TITLE = '09 · Exceptions · practice';
 
 type StoredCurrent = {
-  examSnapshot: { pages: { questionIds: string[] }[] };
+  examSnapshot: { pages: { questionIds: string[] }[]; order?: unknown; generated?: unknown };
   answers: Record<string, unknown>;
 } | null;
 
@@ -32,6 +32,28 @@ async function submit(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
 }
+
+test('preserves line breaks in an output prediction answer', async ({ page }) => {
+  await page.goto('/#/course/web1');
+  await page.getByRole('checkbox', { name: 'Select topic: JavaScript Variables and Scope' }).check();
+  await page.getByRole('button', { name: 'Start topic practice' }).click();
+  await page.waitForURL('**/exam');
+  const attempt = (await current(page, 'web1'))!;
+  await page.evaluate((snapshot) => {
+    const key = 'ses:attempts:v1:web1';
+    const record = JSON.parse(localStorage.getItem(key)!);
+    snapshot.pages[0].questionIds = ['web1.web.js.13-null-and-undefined.nullish-fallbacks'];
+    delete snapshot.order;
+    delete snapshot.generated;
+    record.current.examSnapshot = snapshot;
+    localStorage.setItem(key, JSON.stringify(record));
+  }, attempt.examSnapshot);
+  await page.reload();
+
+  const output = page.locator('.option-label .bi-en').first();
+  await expect(output).toBeVisible();
+  expect(await output.innerText()).toBe('\n0\nGuest');
+});
 
 test('draws a drill, keeps it across reload, and repeats or redraws it from the results', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -188,5 +210,35 @@ for (const viewport of VIEWPORTS) {
       expect(await currentQuestionIds(page, 'web1')).toEqual(first);
       await expectNoHorizontalOverflow(page);
     });
+  });
+}
+
+for (const drill of [
+  { course: 'pro1', topic: /Select topic: 05 · Loops/, title: '05 · Loops · practice' },
+  { course: 'pro1', topic: /Select topic: 08 · Lists/, title: '08 · Lists · practice' },
+  { course: 'web1', topic: /Select topic: HTML Forms/, title: 'HTML Forms and Validation · practice' },
+  { course: 'web1', topic: /Select topic: Responsive Design/, title: 'Responsive Design · practice' },
+  { course: 'web1', topic: /Select topic: Web foundations/, title: 'Web foundations and tools · practice' },
+]) {
+  test(`avoids repeating questions when retrying ${drill.title}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await page.goto(`/#/course/${drill.course}`);
+    await page.getByRole('checkbox', { name: drill.topic }).check();
+    await page.getByRole('combobox', { name: 'Questions per drill' }).selectOption('5');
+    await page.getByRole('button', { name: 'Start topic practice' }).click();
+    await expect(page.getByRole('heading', { name: drill.title })).toBeVisible();
+    const first = await currentQuestionIds(page, drill.course);
+    expect(first).toHaveLength(5);
+    await submit(page);
+    await page.getByRole('button', { name: `New questions: ${drill.title}` }).click();
+    await expect(page.getByRole('heading', { name: drill.title })).toBeVisible();
+    const second = await currentQuestionIds(page, drill.course);
+    expect(second).toHaveLength(5);
+    expect(second.filter((id) => first.includes(id))).toEqual([]);
+    expect(errors).toEqual([]);
   });
 }

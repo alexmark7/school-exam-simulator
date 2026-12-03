@@ -105,7 +105,9 @@ describe('WEB1 scenario labels', () => {
   it('never shows an English sentence as its Danish', () => {
     const english = /\b(the|a|an|is|it|to|of|and|on|opens|creates|cannot|must|has|nothing|specificity)\b/i;
     const leftovers = new Set<string>();
-    [...getCourse('web1')!.generators!.values()].forEach((generator) =>
+    const scenarios = [...getCourse('web1')!.generators!.values()]
+      .filter(({ id }) => id.startsWith('web1.scenario.'));
+    scenarios.forEach((generator) =>
       Array.from({ length: 40 }, (_, index) => `label-${index}`).forEach((seed) =>
         generator.build(seed, 'I').questions.forEach((question) => {
           const labels = 'options' in question ? question.options

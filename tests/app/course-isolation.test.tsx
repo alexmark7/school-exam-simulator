@@ -136,7 +136,7 @@ describe('course isolation: topics and practice', () => {
     const { store } = createAppHarness({ hash: '#/course/web1' });
     renderApp(store);
 
-    expect(screen.queryByRole('checkbox', { name: 'Select topic: Web foundations and tools' })).not.toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Select topic: Web foundations and tools' })).toBeInTheDocument();
     const offered = screen.getAllByRole('checkbox', { name: /^Select (topic|note): / });
     expect(offered.length).toBeGreaterThan(0);
     offered.forEach((checkbox) =>

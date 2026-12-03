@@ -47,7 +47,7 @@ describe('drawn PRO1 mock', () => {
     const mock = examOf(pro1(), 'pro1.mock.exam');
     expect(mock.version).toBe(4);
     expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'pro1.mock.draw' });
-    expect(pro1().generators?.size).toBeGreaterThanOrEqual(3);
+    expect([...pro1().generators!.values()].filter((generator) => generator.typeKey === 'case')).toHaveLength(12);
   });
 
   it('draws 40 questions on 12 pages, never optional topics, and three different UML cases', () => {
@@ -135,7 +135,7 @@ describe('drawn WEB1 mock', () => {
         seed,
       ).toEqual(WEB1_COUNTS);
       expect(questions).toHaveLength(40);
-      expect(exam.generated?.map((ref) => ref.generatorId)).toEqual(
+      expect(exam.generated?.filter(({ generatorId }) => generatorId.startsWith('web1.scenario.')).map((ref) => ref.generatorId)).toEqual(
         WEB1_COUNTS.map((_, index) => `web1.scenario.page-${String(index + 1).padStart(2, '0')}@1`),
       );
       questions.forEach(expectFullMarks);
@@ -193,6 +193,7 @@ describe('course registration extensions', () => {
           note!.topicIds.some((topic) => question.topics.includes(topic)),
           question.id,
         ).toBe(true);
+        expect(notesManifest.find(({ id }) => id === note!.id)?.sections, question.id).toContain(question.noteSection);
       });
     }
   });
@@ -240,18 +241,77 @@ describe('course registration extensions', () => {
   });
 });
 
-describe('drills on topics without questions', () => {
-  it('refuses to start a drill on a topic with no questions yet', () => {
-    const course = web1();
-    const exam = createDrill(course, ['web1.web-foundations'], undefined, 10);
-    expect(() => drawExam({
-      exam,
-      pages: drawPagesFor(course, exam),
-      questions: course.questionBanks.flatMap((bank) => bank.questions),
-      generators: course.generators ?? new Map(),
-      seed: 'empty',
-      recentIds: new Set(),
-    })).toThrow(/No questions are available/);
+describe('mock pool capacity', () => {
+  it.each([
+    ['pro1', 'pro1.mock.exam'],
+    ['web1', 'web1.generated.mock.exam'],
+  ])('%s has at least three draws worth of questions for each page', (courseId, examId) => {
+    const course = getCourse(courseId)!;
+    const generators = course.generators!;
+    const matches = (page: ReturnType<typeof drawPagesFor>[number], topics: string[], noteId?: string) =>
+      !page.excludeTopicIds?.some((topic) => topics.includes(topic)) && (page.noteIds?.length
+        ? noteId !== undefined && page.noteIds.includes(noteId)
+        : page.topicIds?.some((topic) => topics.includes(topic)) === true);
+    for (const page of drawPagesFor(course, examOf(course, examId))) {
+      const fromPools = liveQuestions(course).filter(({ topics, noteId }) => matches(page, topics, noteId)).length;
+      const fromTemplates = [...generators.values()].filter(({ typeKey, topics, noteId }) =>
+        typeKey !== 'case' && matches(page, topics, noteId),
+      ).length;
+      const fromCases = (page.scenario?.generatorIds ?? [])
+        .filter((id) => !id.startsWith('web1.scenario.'))
+        .reduce((total, id) => total + generators.get(id)!.build('capacity', 'capacity').questions.length, 0);
+      expect(fromPools + fromTemplates + fromCases, page.id).toBeGreaterThanOrEqual(3 * page.count);
+    }
+  });
+
+  it.each([
+    ['pro1', 'pro1.mock.exam'],
+    ['web1', 'web1.generated.mock.exam'],
+  ])('%s can fill three full attempts before reusing a pool question', (courseId, examId) => {
+    const course = getCourse(courseId)!;
+    const exam = examOf(course, examId);
+    const pages = drawPagesFor(course, exam);
+    const questions = liveQuestions(course);
+    const generators = course.generators!;
+    const recentIds = new Set<string>();
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const drawn = drawExam({ exam, pages, questions, generators, seed: `mock-capacity-${attempt}`, recentIds });
+      drawn.pages.forEach((page, index) => {
+        expect(page.questionIds, page.id).toHaveLength(pages[index].count);
+        page.questionIds.forEach((id) => {
+          expect(recentIds.has(id), `${page.id}: repeated ${id}`).toBe(false);
+          recentIds.add(id);
+        });
+      });
+      for (const { generatorId } of drawn.generated ?? []) {
+        // WEB1 always uses the same page templates, whose content varies with the seed.
+        if (generatorId.startsWith('web1.scenario.')) continue;
+        expect(recentIds.has(generatorId), `repeated ${generatorId}`).toBe(false);
+        recentIds.add(generatorId);
+      }
+    }
+  });
+});
+
+describe('note drills', () => {
+  it.each(['pro1', 'web1'])('can draw practice from each %s note individually', (courseId) => {
+    const course = getCourse(courseId)!;
+    const generators = course.generators ?? new Map();
+    const questions = liveQuestions(course);
+    for (const note of course.notes!) {
+      const exam = createDrill(course, note.topicIds, [note.id], 5);
+      const drawn = drawExam({
+        exam,
+        pages: drawPagesFor(course, exam),
+        questions,
+        generators,
+        seed: 'note-drill',
+        recentIds: new Set(),
+      });
+      const resolved = resolveExamQuestions(drawn, course.questionBanks, generators);
+      expect(resolved, note.id).toHaveLength(5);
+      expect(resolved.every(({ noteId }) => noteId === note.id), note.id).toBe(true);
+    }
   });
 });
 
@@ -266,6 +326,8 @@ describe('reconstructed WEB1 exam', () => {
       delete copy.retired;
       return copy;
     };
+    // Danish is display-only, so the frozen exam ignores it.
+    const withoutDanish = (key: string, value: unknown) => (/Da$/.test(key) ? undefined : value);
     expect(
       JSON.parse(
         JSON.stringify({
@@ -273,7 +335,8 @@ describe('reconstructed WEB1 exam', () => {
           blueprint: web1().blueprints.find((blueprint) => blueprint.id === exam.blueprintId),
           questions: resolveExamQuestions(exam, web1().questionBanks).map(strip),
         }),
+        withoutDanish,
       ),
-    ).toEqual(fixture);
+    ).toEqual(JSON.parse(JSON.stringify(fixture), withoutDanish));
   });
 });

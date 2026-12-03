@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getCourse } from '../../src/domain/course-registry';
 import type { Question } from '../../src/domain/types';
 import { notesManifest } from '../../src/data/pools/notes-manifest';
-import { allPools, POOL_ALLOWLIST } from '../../src/data/pools';
+import { allPools } from '../../src/data/pools';
 
 const typeKey = (question: Question) =>
   question.type === 'code-completion' && question.inputMode === 'typed' ? 'typed' : question.type;
@@ -53,17 +53,11 @@ describe('notes manifest', () => {
 describe('note pools', () => {
   const manifestById = new Map(notesManifest.map((note) => [note.id, note]));
 
-  it('allowlists only real notes, and never a note whose pool is complete', () => {
-    POOL_ALLOWLIST.forEach((id) => expect(manifestById.has(id), id).toBe(true));
-    expect(POOL_ALLOWLIST.has('java.26-exceptions')).toBe(false);
-    allPools.forEach((pool) => expect(manifestById.has(pool.noteId), pool.noteId).toBe(true));
-    const pooled = new Set(allPools.map((pool) => pool.noteId));
-    notesManifest
-      .filter((note) => !POOL_ALLOWLIST.has(note.id))
-      .forEach((note) => expect(pooled.has(note.id), `${note.id} has no pool`).toBe(true));
+  it('registers exactly one pool for every note in the manifest', () => {
+    expect(allPools.map(({ noteId }) => noteId).sort()).toEqual(notesManifest.map(({ id }) => id).sort());
   });
 
-  describe.each(allPools.filter((pool) => !POOL_ALLOWLIST.has(pool.noteId)).map((pool) => [pool.noteId, pool] as const))(
+  describe.each(allPools.map((pool) => [pool.noteId, pool] as const))(
     '%s',
     (noteId, pool) => {
       const note = manifestById.get(noteId)!;
@@ -73,7 +67,7 @@ describe('note pools', () => {
       });
 
       it('mixes interaction types', () => {
-        if (note.minimum >= 12) expect(new Set(pool.questions.map(typeKey)).size).toBeGreaterThanOrEqual(4);
+        expect(new Set(pool.questions.map(typeKey)).size).toBeGreaterThanOrEqual(note.minimum >= 12 ? 4 : 3);
       });
 
       it('covers every section of the note', () => {

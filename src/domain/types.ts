@@ -422,6 +422,8 @@ export interface GeneratedInstance {
   materials?: Material[];
   /** A scenario's own page title, e.g. the case name. */
   title?: string;
+  /** Executable reference for the offline template checker. */
+  verify?: { language: 'java' | 'javascript' | 'browser'; code: string; expectedOutput: string };
 }
 
 /**

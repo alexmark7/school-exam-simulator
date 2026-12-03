@@ -4,7 +4,7 @@ import { expect, test, type Locator } from '@playwright/test';
 const nameOf = (diagram: Locator) =>
   diagram.evaluate((element) => document.getElementById(element.getAttribute('aria-labelledby') ?? '')?.textContent ?? '');
 
-const CASE_TITLES = /^(Drivhuset \/ The greenhouse|Museets udstilling \/ The museum exhibition|Cykeludlejningen \/ The bike hire station)$/;
+const CASE_TITLES = /.+ \/ .+/;
 
 test('solves bilingual UML cases inside the 40-question PRO1 mock, a different case on each case page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -35,7 +35,8 @@ test('solves bilingual UML cases inside the 40-question PRO1 mock, a different c
     await diagramScroller.evaluate((element) => element.scrollWidth > element.clientWidth),
   ).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await expect(page.getByText(/A hollow triangle points to the superclass/)).toHaveCount(0);
+  const diagramAnswer = /A hollow triangle points to the superclass|The hollow triangle points to the superclass|The open arrow points to the class/;
+  await expect(page.getByText(diagramAnswer)).toHaveCount(0);
 
   const constructor = page.getByRole('region', { name: 'Question 2', exact: true });
   await constructor.getByRole('button', { name: 'extends', exact: true }).click();
@@ -60,7 +61,7 @@ test('solves bilingual UML cases inside the 40-question PRO1 mock, a different c
   await page.getByRole('button', { name: 'Submit exam now' }).click();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
   await expect(diagram).toBeVisible();
-  await expect(page.getByText(/A hollow triangle points to the superclass/)).toBeVisible();
+  await expect(page.getByText(diagramAnswer).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 

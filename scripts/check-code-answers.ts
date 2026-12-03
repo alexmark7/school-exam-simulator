@@ -10,9 +10,8 @@
  */
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { cpus, tmpdir } from 'node:os';
+import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { listCourses } from '../src/domain/course-registry';
 import type { CodeCompletionQuestion } from '../src/domain/types';
 
 type Answer = Record<string, string>;
@@ -110,6 +109,7 @@ export function runsFor(question: CodeCompletionQuestion): Run[] {
 }
 
 async function main() {
+  const { listCourses } = await import('../src/domain/course-registry');
   const seen = new Set<string>();
   const questions = listCourses()
     .flatMap((course) => course.questionBanks.flatMap((bank) => bank.questions))
@@ -129,7 +129,8 @@ async function main() {
       }
     }
   };
-  await Promise.all(Array.from({ length: Math.max(1, cpus().length - 1) }, worker));
+  // Each javac process creates its own JVM threads; avoid saturating the host on large pools.
+  await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, worker));
 
   if (failures.length > 0) {
     console.error(failures.join('\n\n'));
