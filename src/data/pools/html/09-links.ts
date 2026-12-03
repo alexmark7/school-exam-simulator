@@ -246,8 +246,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Without href an anchor is not a hyperlink. For an action such as opening a dialog, use a button rather than href="#" or a javascript: URL.',
-        da: 'Uden href er et anker ikke et hyperlink. Til en handling som at åbne en dialog bruges en button i stedet for href="#" eller en javascript:-URL.',
+        en: 'Opening a dialog is an action, so use a button. A fragment link such as href="#dialog" navigates to a target on the page and does not open a closed dialog by itself.',
+        da: 'Brug en knap til handlingen. Et fragmentlink som href="#dialog" navigerer til et mål på siden og åbner ikke i sig selv en lukket dialog.',
       },
     }),
 
@@ -352,15 +352,15 @@ export const pool: NotePool = {
       slug: 'write-tel-href',
       section: 'Email and telephone links',
       prompt: {
-        en: 'Write the href value that opens the calling handler for +45 12 34 56 78.',
-        da: 'Skriv href-værdien, der åbner opkaldshåndteringen for +45 12 34 56 78.',
+        en: 'Write the href value for a phone link to +45 12 34 56 78. Keep the leading + and omit separators.',
+        da: 'Skriv href-værdien for et telefonlink til +45 12 34 56 78. Behold plusset først, og udelad skilletegn og mellemrum.',
       },
       code: '<a href="{{answer}}">Call +45 12 34 56 78</a>',
       expected: 'tel:+4512345678',
       language: 'html',
       explanation: {
-        en: 'tel: opens a supported calling handler; the number is written directly after the scheme.',
-        da: 'tel: åbner en understøttet opkaldshåndtering; nummeret skrives direkte efter skemaet.',
+        en: 'Write tel: followed by the international number. The link passes the number to a calling app if the device has one configured.',
+        da: 'Skriv tel: efterfulgt af det internationale nummer. Linket sender nummeret til en opkaldsapp, hvis enheden har en tilknyttet app.',
       },
     }),
     b.single({

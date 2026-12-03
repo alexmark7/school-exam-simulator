@@ -127,6 +127,14 @@ describe('WEB1 course bundle structure', () => {
     expect(blueprint?.pageQuestionIds).toEqual(EXPECTED_QUESTION_IDS_BY_PAGE);
   });
 
+  it('explains the reconstructed box width correctly in Danish without changing the key', () => {
+    const question = RECONSTRUCTED_BANK?.questions.find((entry) => entry.id === 'web1.p02.q04');
+
+    expect(question?.promptDa).toBe('Hvad er den samlede bredde af hvert <div>-element?');
+    expect(question?.explanationDa).toContain('100 + 20 + 10 = 130 px');
+    expect(question?.grading.expected).toBe('opt-130px');
+  });
+
   it('keeps page titles and page-local numbering in photographed order', () => {
     const titles = RECONSTRUCTED_EXAM?.pages.map((page) => page.title);
     expect(titles).toEqual(legacyWeb1Pages.map((page) => page.title));

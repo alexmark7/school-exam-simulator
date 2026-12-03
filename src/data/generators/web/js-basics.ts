@@ -1,7 +1,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { template } from '../template';
+import { revisedTemplate, template } from '../template';
 
 interface BuiltQuestion {
   prompt: T;
@@ -21,7 +21,7 @@ interface EqualityCase {
   reason: T;
 }
 
-const looseEqualityCases: Array<(rng: Rng) => EqualityCase> = [
+const looseEqualityCases: Array<(rng: Rng, revised: boolean) => EqualityCase> = [
   (rng) => {
     const n = 2 + rng.int(8);
     return {
@@ -125,12 +125,12 @@ const looseEqualityCases: Array<(rng: Rng) => EqualityCase> = [
       da: 'strengen "20" bliver konverteret til tallet 20',
     },
   }),
-  () => ({
+  (_rng, revised) => ({
     code: 'console.log(null == false);',
     result: false,
     reason: {
-      en: 'null is only loosely equal to undefined, not to false or 0',
-      da: 'null er kun løst lig med undefined, ikke med false eller 0',
+      en: revised ? 'null is not equal to false' : 'null is only loosely equal to undefined, not to false or 0',
+      da: revised ? 'null er ikke lig med false' : 'null er kun løst lig med undefined, ikke med false eller 0',
     },
   }),
   () => ({
@@ -153,11 +153,11 @@ console.log(first == second);`,
   }),
 ];
 
-function buildEquality(rng: Rng): BuiltQuestion {
+function buildEquality(rng: Rng, revised: boolean): BuiltQuestion {
   const cases = rng
     .shuffle(looseEqualityCases)
     .slice(0, 3)
-    .map((make) => make(rng));
+    .map((make) => make(rng, revised));
   const results = cases.map(({ result }) => String(result));
   const answer = results.join('\n');
   const distractors = results.map((_, index) => {
@@ -168,12 +168,12 @@ function buildEquality(rng: Rng): BuiltQuestion {
   const [first, second, third] = cases;
   return {
     prompt: {
-      en: 'What is logged? Each line uses loose equality (`==`).',
-      da: 'Hvad bliver logget? Hver linje bruger løs lighed (`==`).',
+      en: revised ? 'What is logged by each comparison using ==?' : 'What is logged? Each line uses loose equality (`==`).',
+      da: revised ? 'Hvad udskriver hver sammenligning med ==?' : 'Hvad bliver logget? Hver linje bruger løs lighed (`==`).',
     },
     explanation: {
-      en: `Loose equality converts the values before comparing them: ${first.reason.en}; ${second.reason.en}; and ${third.reason.en}.`,
-      da: `Løs lighed konverterer værdierne, før de sammenlignes: ${first.reason.da}; ${second.reason.da} og ${third.reason.da}.`,
+      en: `${revised ? 'The == operator converts values only in certain type combinations' : 'Loose equality converts the values before comparing them'}: ${first.reason.en}; ${second.reason.en}; and ${third.reason.en}.`,
+      da: `${revised ? 'Operatoren == konverterer kun værdier ved bestemte kombinationer af typer' : 'Løs lighed konverterer værdierne, før de sammenlignes'}: ${first.reason.da}; ${second.reason.da} og ${third.reason.da}.`,
     },
     answer,
     distractors,
@@ -329,7 +329,7 @@ const typeofCases: Array<(rng: Rng) => TypeofCase> = [
   }),
 ];
 
-function buildTypeof(rng: Rng): BuiltQuestion {
+function buildTypeof(rng: Rng, revised: boolean): BuiltQuestion {
   const cases = rng
     .shuffle(typeofCases)
     .slice(0, 3)
@@ -342,6 +342,7 @@ function buildTypeof(rng: Rng): BuiltQuestion {
     return changed.join('\n');
   });
   const [first, second, third] = cases;
+  const reasonDa = `${first.reason.da}; ${second.reason.da} og ${third.reason.da}`;
   return {
     prompt: {
       en: 'What is logged? Each line prints the result of a `typeof` check.',
@@ -349,7 +350,7 @@ function buildTypeof(rng: Rng): BuiltQuestion {
     },
     explanation: {
       en: `The three typeof checks behave as follows: ${first.reason.en}; ${second.reason.en}; and ${third.reason.en}.`,
-      da: `De tre typeof-tjek opfører sig sådan: ${first.reason.da}; ${second.reason.da} og ${third.reason.da}.`,
+      da: `De tre typeof-tjek opfører sig sådan: ${revised ? reasonDa.replaceAll('-literal', 'literal') : reasonDa}.`,
     },
     answer,
     distractors,
@@ -464,18 +465,22 @@ function twoNames(rng: Rng, names: readonly string[]): [string, string] {
   return [first, second];
 }
 
-function buildVarAndTdz(rng: Rng): BuiltQuestion {
+function buildVarAndTdz(rng: Rng, revised: boolean): BuiltQuestion {
   const [outer, inner] = twoNames(rng, ['count', 'total', 'score', 'amount', 'level', 'points']);
   const outerValue = 1 + rng.int(9);
   const innerValue = 10 + rng.int(90);
   return {
     prompt: {
       en: 'What is logged? One declaration is read before its assignment, and another is read inside its temporal dead zone.',
-      da: 'Hvad bliver logget? En erklæring læses før sin tildeling, og en anden læses i TDZ.',
+      da: revised
+        ? 'Hvad bliver logget? Den ene variabel læses før sin tildeling. Den anden læses, før dens let-binding er initialiseret.'
+        : 'Hvad bliver logget? En erklæring læses før sin tildeling, og en anden læses i TDZ.',
     },
     explanation: {
       en: `A var binding exists with the value undefined before its assignment runs, so the first line logs undefined. The let binding stays in the temporal dead zone until its declaration, so reading ${inner} throws a ReferenceError, and the catch logs the error name.`,
-      da: `En var-binding findes med værdien undefined, før dens tildeling kører, så den første linje logger undefined. let-bindingen ligger i TDZ, indtil dens erklæring nås, så læsningen af ${inner} kaster en ReferenceError, og catch logger fejlens navn.`,
+      da: revised
+        ? `var-bindingen er initialiseret til undefined, før tildelingen kører. let-bindingen ligger i sin midlertidige døde zone (TDZ), indtil deklarationen køres. Læsning af ${inner} kaster ReferenceError, og catch udskriver fejlens navn.`
+        : `En var-binding findes med værdien undefined, før dens tildeling kører, så den første linje logger undefined. let-bindingen ligger i TDZ, indtil dens erklæring nås, så læsningen af ${inner} kaster en ReferenceError, og catch logger fejlens navn.`,
     },
     answer: 'undefined\nReferenceError',
     distractors: [
@@ -494,7 +499,7 @@ try {
   };
 }
 
-function buildFunctionHoist(rng: Rng): BuiltQuestion {
+function buildFunctionHoist(rng: Rng, revised: boolean): BuiltQuestion {
   const fn = rng.pick(['double', 'triple', 'scale', 'multiply']);
   const n = 2 + rng.int(8);
   const factor = 3 + rng.int(3);
@@ -506,7 +511,9 @@ function buildFunctionHoist(rng: Rng): BuiltQuestion {
     },
     explanation: {
       en: `Function declarations are hoisted, so ${fn} can be called before its declaration. It returns ${n} * ${factor} = ${result}.`,
-      da: `Funktionserklæringer bliver løftet op, så ${fn} kan kaldes, før dens erklæring står i koden. Den returnerer ${n} * ${factor} = ${result}.`,
+      da: revised
+        ? `Funktionsbindingen initialiseres, før koden kører. Derfor kan ${fn} kaldes, før dens deklaration står i koden. Den returnerer ${n} * ${factor} = ${result}.`
+        : `Funktionserklæringer bliver løftet op, så ${fn} kan kaldes, før dens erklæring står i koden. Den returnerer ${n} * ${factor} = ${result}.`,
     },
     answer: String(result),
     distractors: [String(n + factor), String(result + factor), 'ReferenceError'],
@@ -518,7 +525,7 @@ function ${fn}(value) {
   };
 }
 
-function buildVarPlusFunction(rng: Rng): BuiltQuestion {
+function buildVarPlusFunction(rng: Rng, revised: boolean): BuiltQuestion {
   const fn = rng.pick(['compute', 'calculate', 'getTotal', 'makeValue']);
   const variable = rng.pick(['count', 'total', 'score', 'amount', 'level']);
   const n = 1 + rng.int(9);
@@ -529,7 +536,9 @@ function buildVarPlusFunction(rng: Rng): BuiltQuestion {
     },
     explanation: {
       en: `The function declaration is hoisted, so ${fn} runs before the var assignment. The var binding ${variable} also exists early, but its value is undefined, and undefined + ${n} is NaN.`,
-      da: `Funktionserklæringen bliver løftet op, så ${fn} kører før var-tildelingen. var-bindingen ${variable} findes også tidligt, men dens værdi er undefined, og undefined + ${n} er NaN.`,
+      da: revised
+        ? `Funktionsbindingen er initialiseret før kaldet til ${fn}. var-bindingen ${variable} er på det tidspunkt initialiseret til undefined, så undefined + ${n} giver NaN.`
+        : `Funktionserklæringen bliver løftet op, så ${fn} kører før var-tildelingen. var-bindingen ${variable} findes også tidligt, men dens værdi er undefined, og undefined + ${n} er NaN.`,
     },
     answer: 'NaN',
     distractors: [String(n * 2), 'ReferenceError', String(n)],
@@ -542,7 +551,7 @@ function ${fn}() {
   };
 }
 
-function buildTypeofTdz(rng: Rng): BuiltQuestion {
+function buildTypeofTdz(rng: Rng, revised: boolean): BuiltQuestion {
   const variable = rng.pick(['count', 'total', 'score', 'amount', 'level']);
   const n = 1 + rng.int(9);
   return {
@@ -552,7 +561,9 @@ function buildTypeofTdz(rng: Rng): BuiltQuestion {
     },
     explanation: {
       en: `The let binding is in the temporal dead zone before its declaration, so even typeof ${variable} throws a ReferenceError. The catch block logs the error's name.`,
-      da: `let-bindingen er i TDZ, indtil dens erklæring køres, så selv typeof ${variable} kaster en ReferenceError. catch-blokken logger fejlens navn.`,
+      da: revised
+        ? `let-bindingen er i sin midlertidige døde zone (TDZ), indtil deklarationen køres. Selv typeof ${variable} kaster derfor ReferenceError. catch-blokken udskriver fejlens navn.`
+        : `let-bindingen er i TDZ, indtil dens erklæring køres, så selv typeof ${variable} kaster en ReferenceError. catch-blokken logger fejlens navn.`,
     },
     answer: 'ReferenceError',
     distractors: ['undefined', 'number', 'TypeError'],
@@ -565,7 +576,7 @@ function buildTypeofTdz(rng: Rng): BuiltQuestion {
   };
 }
 
-const scopeBuilders: Array<(rng: Rng) => BuiltQuestion> = [
+const scopeBuilders: Array<(rng: Rng, revised: boolean) => BuiltQuestion> = [
   buildVarAndTdz,
   buildFunctionHoist,
   buildVarPlusFunction,
@@ -575,14 +586,14 @@ const scopeBuilders: Array<(rng: Rng) => BuiltQuestion> = [
 /* ------------------------------------------------------------------ */
 
 export const generators: QuestionGenerator[] = [
-  template(
+  ...revisedTemplate(
     'js-equality',
     'web.js.06-equality',
     'Loose equality: `==` and `!=`',
     'javascript',
     buildEquality,
   ),
-  template('typeof', 'web.js.05-data-types', '`typeof`', 'javascript', buildTypeof),
+  ...revisedTemplate('typeof', 'web.js.05-data-types', '`typeof`', 'javascript', buildTypeof),
   template(
     'array-methods',
     'web.js.09-arrays',
@@ -590,11 +601,11 @@ export const generators: QuestionGenerator[] = [
     'javascript',
     buildArrayMethods,
   ),
-  template(
+  ...revisedTemplate(
     'scope-hoist',
     'web.js.12-scope',
     'Hoisting and the temporal dead zone',
     'javascript',
-    (rng) => rng.pick(scopeBuilders)(rng),
+    (rng, revised) => rng.pick(scopeBuilders)(rng, revised),
   ),
 ];

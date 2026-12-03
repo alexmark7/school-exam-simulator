@@ -262,8 +262,8 @@ export const pool: NotePool = {
       code: 'IntBinaryOperator add = (a, b) -> {\n    int sum = a + b;\n    sum;\n};',
       line: 3,
       explanation: {
-        en: 'A value-returning block body must use return. The expression statement sum; produces no value, so the block can reach its closing brace without returning; write return sum;.',
-        da: 'En blok-krop, der skal returnere en værdi, skal bruge return. Udtrykssætningen sum; giver ingen værdi, så blokken kan nå sin afsluttende klamme uden at returnere; skriv return sum;.',
+        en: 'sum; is not a valid Java statement. Write return sum; to return the computed value from the lambda block.',
+        da: 'sum; er ikke en gyldig Java-sætning. Skriv return sum; for at returnere den beregnede værdi fra lambdablokken.',
       },
     }),
     b.single({
@@ -535,8 +535,8 @@ export const pool: NotePool = {
       slug: 'change-listener-arity',
       section: 'JavaFX event handlers',
       prompt: {
-        en: 'A text field listener should react to a changed value. How many parameters must the lambda passed to addListener have?',
-        da: 'En listener på et tekstfelt skal reagere på en ændret værdi. Hvor mange parametre skal lambdaen, der gives til addListener, have?',
+        en: 'A JavaFX ChangeListener needs both the old and new values of a text field. How many parameters does its lambda have?',
+        da: 'En ChangeListener i JavaFX skal modtage både den gamle og den nye værdi fra et tekstfelt. Hvor mange parametre har lambdaen?',
       },
       options: [
         { en: 'Three: observable, oldValue and newValue', da: 'Tre: observable, oldValue og newValue' },

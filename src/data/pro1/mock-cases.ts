@@ -75,7 +75,7 @@ export const caseSpecs: Case[] = [
   ...parkingFestivalRecycling,
 ];
 
-export function buildCase(spec: Case): { page: ExamPage; questions: Question[] } {
+export function buildCase(spec: Case, version: 1 | 2): { page: ExamPage; questions: Question[] } {
   const {
     id,
     title,
@@ -96,6 +96,7 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
   const forInheritance = questionsFor('s14', '30 Inheritance', '31 Abstract Classes & Interfaces');
   const forRelationships = questionsFor('s12', '29 Relationships', '25 ArrayLists');
   const forLoops = questionsFor('s05', '19 For Loop', '25 ArrayLists');
+  const updated = version === 2;
   /** Adds the Danish: prompt, explanation and, in order, the option or category labels. Code tiles read the same. */
   const fromMock = (question: Question, promptDa: string, explanationDa: string, labelsDa: string[] = []): Question => ({
     ...question,
@@ -221,10 +222,14 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
               [`${base} → ${checker}`, 1],
               [`${subtype} → ${base}`, 4],
             ],
-            `The open diamond marks aggregation, and the 0..* labels allow multiple links in both directions. The filled diamond marks composition. The open arrow marks a navigable association. The hollow triangle points to the superclass.`,
+            updated
+              ? 'The open diamond marks aggregation. At either end, 0..* means that one object at the opposite end can be linked to zero or more objects at this end. The filled diamond marks composition. The open arrow marks a navigable association. The hollow triangle points to the superclass.'
+              : 'The open diamond marks aggregation, and the 0..* labels allow multiple links in both directions. The filled diamond marks composition. The open arrow marks a navigable association. The hollow triangle points to the superclass.',
           ),
           'Brug UML-diagrammet. Match hvert klassepar med den viste relation. Forklar højt, hvad 0..* betyder.',
-          'Den åbne diamant markerer aggregering, og 0..* i begge ender tillader flere forbindelser begge veje. Den udfyldte diamant markerer komposition. Den åbne pil markerer en navigerbar association. Den hule trekant peger på superklassen.',
+          updated
+            ? 'Den hule diamant markerer aggregering. I hver ende betyder 0..*, at ét objekt i den modsatte ende kan være knyttet til nul eller flere objekter i denne ende. Den udfyldte diamant markerer komposition. Den åbne pil markerer en navigerbar association. Den hule trekant peger på superklassen.'
+            : 'Den åbne diamant markerer aggregering, og 0..* i begge ender tillader flere forbindelser begge veje. Den udfyldte diamant markerer komposition. Den åbne pil markerer en navigerbar association. Den hule trekant peger på superklassen.',
           ['Association', 'Aggregering', 'Komposition', 'Nedarvning'],
         )
       : operation === 'find'
@@ -234,7 +239,7 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
               `Read the UML diagram. What does the link from ${base} to ${checker} mean, and what does + next to isActive() mean? Explain your reasoning aloud.`,
               [
                 `Each ${base} refers to one ${checker}, and isActive() is public.`,
-                `Each ${base} refers to zero or many ${checker} objects, and isActive() is private.`,
+                `Each ${base} refers to ${updated ? 'zero or more' : 'zero or many'} ${checker} objects, and isActive() is private.`,
                 `${checker} extends ${base}, and isActive() is public.`,
                 `${base} extends ${checker}, and isActive() is private.`,
               ],
@@ -242,7 +247,7 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
               `The open arrow points to the class that can be navigated to. The 1 at the ${checker} end means one per ${base}. A + operation is public; a − field is private.`,
             ),
             `Brug UML-diagrammet. Hvad betyder forbindelsen fra ${base} til ${checker}, og hvad betyder + ved isActive()? Forklar dit valg højt.`,
-            `Den åbne pil peger på den klasse, man kan navigere til. 1 i ${checker}-enden betyder én pr. ${base}. En operation med + er public; et felt med − er private.`,
+            `Den åbne pil peger på den klasse, man kan navigere til. 1 i ${checker}-enden betyder én pr. ${base}. En operation med + er public; et felt med − er ${updated ? 'privat' : 'private'}.`,
             [
               `Hvert ${base}-objekt refererer til ét ${checker}-objekt, og isActive() er public.`,
               `Hvert ${base}-objekt refererer til nul eller flere ${checker}-objekter, og isActive() er private.`,
@@ -278,7 +283,9 @@ export function buildCase(spec: Case): { page: ExamPage; questions: Question[] }
     fromMock(
       forInheritance.complete(
         `${id}-constructor`,
-        `Complete the field, constructor, and getter. ${date} stores a date without a time. Assume ${base}(String code) exists. Reject values below ${minimum} before assigning the private field.`,
+        updated
+          ? `Complete the field, constructor, and getter in these snippets. Assume java.time.LocalDate is imported and ${base}(String code) exists for this question. Reject values below ${minimum} before assigning the private field. The ${date} field stores ${id === 'ward' ? 'the date the hospital registered the patient' : 'a date without a time'}.`
+          : `Complete the field, constructor, and getter. ${date} stores a date without a time. Assume ${base}(String code) exists. Reject values below ${minimum} before assigning the private field.`,
         `// In ${base}:
 private {{dateType}} ${date};
 
@@ -315,13 +322,17 @@ final class ${subtype} {{inheritance}} ${base} {
         { dateType: 3, inheritance: 4, baseCall: 1, exception: 6, field: 7, getterType: 10 },
         `LocalDate stores a date without the time. extends declares inheritance and super(code) initializes the base state. Reject bad arguments before assignment; this.${count} refers to the instance field rather than the parameter that shadows it. The getter returns the int without exposing the field for direct writes.`,
       ),
-      `Udfyld feltet, konstruktøren og getteren. ${date} gemmer en dato uden klokkeslæt. Antag, at ${base}(String code) findes. Afvis værdier under ${minimum}, før det private felt får en værdi.`,
+      updated
+        ? `Udfyld feltet, konstruktøren og getteren i kodeudsnittene. Antag i denne opgave, at java.time.LocalDate er importeret, og at ${base}(String code) findes. Afvis værdier under ${minimum}, før du tildeler det private felt en værdi. Feltet ${date} gemmer ${id === 'ward' ? 'datoen for hospitalets registrering af patienten' : 'en dato uden klokkeslæt'}.`
+        : `Udfyld feltet, konstruktøren og getteren. ${date} gemmer en dato uden klokkeslæt. Antag, at ${base}(String code) findes. Afvis værdier under ${minimum}, før det private felt får en værdi.`,
       `LocalDate gemmer en dato uden klokkeslæt. extends erklærer nedarvning, og super(code) initialiserer basisklassens tilstand. Afvis ugyldige argumenter før tildelingen; this.${count} henviser til instansfeltet og ikke til parameteren, der skygger for det. Getteren returnerer int-værdien uden at give direkte skriveadgang til feltet.`,
     ),
     fromMock(
       forRelationships.complete(
         `${id}-relationships`,
-        `Use the UML multiplicities to complete the declarations. Each ${base} gets one required ${checker} in its constructor. Each ${group} can hold both subtypes. Use the existing List and ArrayList imports.`,
+        updated
+          ? `Use the UML multiplicities to complete these declarations independently of the previous question. Assume the constructor receives and stores one required ${checker} for each ${base}. In this model, the checker's boolean result is the value of ${predicate}(). A ${group} can hold objects of both subtypes. Assume List and ArrayList are imported.`
+          : `Use the UML multiplicities to complete the declarations. Each ${base} gets one required ${checker} in its constructor. Each ${group} can hold both subtypes. Use the existing List and ArrayList imports.`,
         `// In ${base} (assigned by the constructor):
 private final {{reference}} checker;
 
@@ -342,10 +353,16 @@ private final {{elementType}} items = {{create}};
           `${checker}[]`,
         ],
         { reference: 1, check: 4, elementType: 5, create: 6 },
-        `One required association is a single reference. ${predicate}() delegates to ${checker}. The aggregation is 0..* on both ends; a group can store a growing List<${base}> containing instances of either subtype. ArrayList is the concrete implementation.`,
+        updated
+          ? `The required association uses one reference. ${predicate}() calls checker.isActive(). Both ends of the aggregation have multiplicity 0..*. A group can store objects of either subtype in a List<${base}> backed by an ArrayList.`
+          : `One required association is a single reference. ${predicate}() delegates to ${checker}. The aggregation is 0..* on both ends; a group can store a growing List<${base}> containing instances of either subtype. ArrayList is the concrete implementation.`,
       ),
-      `Brug multipliciteterne i UML-diagrammet til at udfylde deklarationerne. Hvert ${base}-objekt får præcis én ${checker} i konstruktøren. Hvert ${group}-objekt kan indeholde begge subtyper. Brug de eksisterende importer af List og ArrayList.`,
-      `En påkrævet association er én enkelt reference. ${predicate}() uddelegerer til ${checker}. Aggregeringen er 0..* i begge ender; en gruppe kan gemme en voksende List<${base}> med instanser af begge subtyper. ArrayList er den konkrete implementering.`,
+      updated
+        ? `Brug multipliciteterne i UML-diagrammet til at udfylde deklarationerne uafhængigt af den forrige opgave. Antag, at konstruktøren modtager og gemmer præcis ét ${checker}-objekt for hvert ${base}-objekt. I denne model bruger ${predicate}() kontrolobjektets booleske resultat. Et ${group}-objekt kan indeholde objekter af begge undertyper. Antag, at List og ArrayList er importeret.`
+        : `Brug multipliciteterne i UML-diagrammet til at udfylde deklarationerne. Hvert ${base}-objekt får præcis én ${checker} i konstruktøren. Hvert ${group}-objekt kan indeholde begge subtyper. Brug de eksisterende importer af List og ArrayList.`,
+      updated
+        ? `Den påkrævede association bruger én reference. ${predicate}() kalder checker.isActive(). Aggregeringen har multipliciteten 0..* i begge ender. En gruppe kan gemme objekter af begge undertyper i en List<${base}>, som er implementeret med en ArrayList.`
+        : `En påkrævet association er én enkelt reference. ${predicate}() uddelegerer til ${checker}. Aggregeringen er 0..* i begge ender; en gruppe kan gemme en voksende List<${base}> med instanser af begge subtyper. ArrayList er den konkrete implementering.`,
     ),
     fromMock(
       forLoops.complete(
@@ -401,26 +418,41 @@ ${initialise}    {{answer}}
     }
   }
 }`;
+  const loopAlternatives = [
+    `${loopHeader} { ${loopCondition} ${onMatch}; }`,
+    `${loopHeader} ${loopCondition} ${onMatch};`,
+    ...(operation === 'count' ? [
+      `${loopHeader} { ${loopCondition} { ++result; } }`,
+      `${loopHeader} { ${loopCondition} { result += 1; } }`,
+      `${loopHeader} { ${loopCondition} ++result; }`,
+      `${loopHeader} { ${loopCondition} result += 1; }`,
+    ] : []),
+  ];
+  // v2 accepts either brace style at each level, with or without extra parentheses around the predicate.
+  const acceptedLoops = updated
+    ? [loopCondition, `if ((item.${predicate}()))`].flatMap((condition) =>
+        (operation === 'count' ? [onMatch, '++result', 'result += 1'] : [onMatch]).flatMap((action) => {
+          const bare = `${condition} ${action};`;
+          const braced = `${condition} { ${action}; }`;
+          return [`${loopHeader} { ${bare} }`, `${loopHeader} { ${braced} }`, `${loopHeader} ${bare}`, `${loopHeader} ${braced}`];
+        }),
+      )
+    : loopAlternatives;
   const typedLoop = fromMock(
     { ...forLoops.typed(
       `${id}-write-loop`,
-      `Write the for-each loop in ${method}(). Use item as the loop variable. An item matches when ${predicate}() returns true. The method ${taskEn}; do not modify items. Write only the loop, not the last return statement.`,
+      updated
+        ? `Write only the for-each loop in ${method}(). Use ${base} item as the loop variable and iterate over items. Use one if that calls item.${predicate}() and runs a single statement on a match. The method ${taskEn}; do not modify items.`
+        : `Write the for-each loop in ${method}(). Use item as the loop variable. An item matches when ${predicate}() returns true. The method ${taskEn}; do not modify items. Write only the loop, not the last return statement.`,
       `public ${returnType} ${method}() {\n${initialise}{{loop}}\n    return ${result};\n}`,
       'loop',
       `${loopHeader} {\n    ${loopCondition} {\n        ${onMatch};\n    }\n}`,
       loopExplanation,
-      [
-        `${loopHeader} { ${loopCondition} ${onMatch}; }`,
-        `${loopHeader} ${loopCondition} ${onMatch};`,
-        ...(operation === 'count' ? [
-          `${loopHeader} { ${loopCondition} { ++result; } }`,
-          `${loopHeader} { ${loopCondition} { result += 1; } }`,
-          `${loopHeader} { ${loopCondition} ++result; }`,
-          `${loopHeader} { ${loopCondition} result += 1; }`,
-        ] : []),
-      ],
+      acceptedLoops,
     ), codeCheck: { language: 'java', harness: typedLoopHarness } },
-    `Skriv for-each-løkken i ${method}(). Brug item som løkkevariabel. Et objekt matcher, når ${predicate}() returnerer true. Metoden ${taskDa}; ændr ikke items. Skriv kun løkken, ikke den afsluttende return-sætning.`,
+    updated
+      ? `Skriv kun for-each-løkken i ${method}(). Brug ${base} item som løkkevariabel, og gennemløb items. Brug én if-sætning, der kalder item.${predicate}() og udfører én sætning ved et match. Metoden ${taskDa}; ændr ikke items.`
+      : `Skriv for-each-løkken i ${method}(). Brug item som løkkevariabel. Et objekt matcher, når ${predicate}() returnerer true. Metoden ${taskDa}; ændr ikke items. Skriv kun løkken, ikke den afsluttende return-sætning.`,
     loopExplanationDa,
   );
   const questionIds = [...questions.slice(0, -1), typedLoop].map((question) => question.id);
@@ -435,4 +467,4 @@ ${initialise}    {{answer}}
   };
 }
 
-export const pro1MockCases = caseSpecs.map(buildCase);
+export const pro1MockCases = caseSpecs.map((spec) => buildCase(spec, 1));

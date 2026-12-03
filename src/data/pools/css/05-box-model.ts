@@ -196,8 +196,8 @@ export const pool: NotePool = {
       slug: 'global-box-sizing-reset',
       section: '`box-sizing`',
       prompt: {
-        en: 'Many stylesheets apply the same sizing model to every element and generated box. Complete the reset.',
-        da: 'Mange stylesheets anvender samme boksmodel p\u00e5 hvert element og genereret boks. Udfyld nulstillingen.',
+        en: 'Complete the reset so declared widths and heights include the padding and borders of elements and their ::before and ::after pseudo-elements.',
+        da: 'Udfyld nulstillingen, så angiven bredde og højde omfatter padding og kanter på elementer og deres ::before- og ::after-pseudoelementer.',
       },
       code: '*,\n*::before,\n*::after {\n    box-sizing: {{sizing}};\n}',
       tokens: ['border-box', 'content-box', 'margin-box', 'fit-content'],

@@ -458,8 +458,8 @@ export const pool: NotePool = {
       slug: 'script-placement-works',
       section: 'Script timing',
       prompt: {
-        en: 'The script selects an element that appears later in the body. Does the approach let the script find it?',
-        da: 'Scriptet vælger et element, der optræder senere i body. Gør fremgangsmåden det muligt for scriptet at finde det?',
+        en: 'Compare these different page setups. Assume scripts are inserted by the HTML parser without async. Does the query run late enough to find the element?',
+        da: 'Sammenlign de forskellige sideopsætninger. Antag, at HTML-fortolkeren indsætter scripts uden async. Kører søgningen sent nok til at finde elementet?',
       },
       rows: [
         [{ en: 'An external script in <head> with defer', da: 'Et eksternt script i <head> med defer' }, 0],
@@ -500,8 +500,8 @@ export const pool: NotePool = {
       slug: 'add-defer',
       section: 'Script timing',
       prompt: {
-        en: 'Complete the opening script tag so an external script runs after the document has been parsed.',
-        da: 'Fuldfør script-tagget, så et eksternt script kører, efter dokumentet er parset.',
+        en: 'Enter the bare attribute name that makes this external classic script run after the browser finishes parsing the HTML.',
+        da: 'Skriv kun navnet på attributten, der får dette klassiske eksterne script til at køre, når browseren har fortolket hele HTML-dokumentet.',
       },
       code: '<script {{answer}} src="app.js"></script>',
       expected: 'defer',

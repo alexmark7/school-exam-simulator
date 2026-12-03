@@ -177,8 +177,8 @@ export const pool: NotePool = {
       slug: 'test-for-null',
       section: '`typeof`',
       prompt: {
-        en: 'You want to check that value is exactly null. Which line does that correctly?',
-        da: 'Du vil kontrollere, at value er præcis null. Hvilken linje gør det korrekt?',
+        en: 'Which expression is true only when value is null, even if you replace its initial value with any other JavaScript value?',
+        da: 'Hvilket udtryk er kun sandt, når value er null, selv hvis du erstatter startværdien med en hvilken som helst anden JavaScript-værdi?',
       },
       code: 'const value = null;',
       options: [
@@ -189,8 +189,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'typeof null is "object", never "null", so a typeof check cannot find null. Use value === null.',
-        da: 'typeof null er "object" og aldrig "null", så en typeof-kontrol kan ikke finde null. Brug value === null.',
+        en: 'typeof null is "object", but typeof also returns "object" for ordinary objects. The strict comparison value === null matches only null.',
+        da: 'typeof null giver "object", men typeof giver også "object" for almindelige objekter. Den strenge sammenligning value === null matcher kun null.',
       },
     }),
     b.single({

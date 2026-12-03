@@ -86,8 +86,8 @@ export const pool: NotePool = {
       slug: 'three-to-one-cases',
       section: 'Contrast Ratios',
       prompt: {
-        en: 'At WCAG AA, which of these are generally held to at least 3:1? Treat the control example as active, not inactive. Select all that apply.',
-        da: 'Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Betragt kontroleksemplet som aktivt, ikke inaktivt. Vælg alle, der passer.',
+        en: 'For which examples is 3:1 the applicable WCAG AA minimum contrast ratio? Assume the control is active. Select all that apply.',
+        da: 'For hvilke eksempler er 3:1 det gældende minimumskrav til kontrast ved WCAG AA? Antag, at kontrolelementet er aktivt. Vælg alle relevante svar.',
       },
       options: [
         { en: 'Large text (18pt regular or 14pt bold)', da: 'Stor tekst (18pt regular eller 14pt bold)' },
@@ -256,7 +256,7 @@ export const pool: NotePool = {
         da: 'Teksten måles mod det, der faktisk er bag den. Når en beskæring flytter lyse dele af billedet ind under teksten, skal forholdet dér stadig bestå.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'overlay-alpha-stop',
       section: 'Text over Images',
       prompt: {
@@ -277,6 +277,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'rgb(0 0 0 / 0.7) is black at 70% opacity; rgba(...) and the 70% form mean the same. The hex alternative is the nearest 8-bit approximation. A high alpha makes the photo dark and predictable behind the text.',
         da: 'rgb(0 0 0 / 0.7) er sort med 70 % opacitet; rgba(...) og 70 %-formen betyder det samme. Hex-alternativet er den nærmeste 8-bit-tilnærmelse. En høj alpha gør fotoet mørkt og forudsigeligt bag teksten.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'overlay-black-alpha-value',
+      section: 'Text over Images',
+      prompt: {
+        en: 'Fill in the first gradient stop’s alpha so both stops are black at exactly 70% opacity. Use a number from 0 to 1.',
+        da: 'Udfyld alfaværdien ved det første farvestop, så begge stop er sorte med præcis 70 % opacitet. Brug et tal fra 0 til 1.',
+      },
+      code: '.hero {\n    color: white;\n    background: linear-gradient(rgb(0 0 0 / {{answer}}), rgb(0 0 0 / 0.7)),\n        url("banner.jpg") center / cover;\n}',
+      expected: '0.7',
+      alternatives: ['.7', '0.70'],
+      language: 'css',
+      explanation: {
+        en: 'An alpha of 0.7 means 70% opacity. The two identical stops supply a uniform dark overlay behind the text.',
+        da: 'En alfaværdi på 0.7 betyder 70 % opacitet. De to ens farvestop giver et ensartet, mørkt lag bag teksten.',
       },
     }),
     b.bug({

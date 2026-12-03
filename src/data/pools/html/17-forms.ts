@@ -300,7 +300,7 @@ export const pool: NotePool = {
       line: 2,
       explanation: {
         en: 'The label’s for="email" points at an id the input does not have. The input needs id="email" so the label is connected and supplies its accessible name.',
-        da: 'Labelens for="email" peger på et id, som inputtet ikke har. Inputtet mangler id="email", så labelen bliver forbundet og giver feltet dets tilgængelige navn.',
+        da: 'Labelens for="email" matcher ikke noget id på feltet. Tilføj id="email" til feltet, så browseren knytter labelen til feltet og bruger dens tekst som tilgængeligt navn.',
       },
     }),
     b.multi({

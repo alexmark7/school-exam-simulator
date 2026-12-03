@@ -267,8 +267,8 @@ export const pool: NotePool = {
       options: ['[null,null]', '[undefined,null]', '["undefined","Infinity"]', '[]'],
       answer: 0,
       explanation: {
-        en: 'In an array the positions must be kept, so unsupported values become null. Object properties, by contrast, are omitted.',
-        da: 'I et array skal positionerne bevares, så værdier, der ikke understøttes, bliver null. Egenskaber i objekter udelades derimod.',
+        en: 'JSON.stringify writes null for both undefined and Infinity in an array. In an object, it omits properties with the value undefined but still writes null for Infinity.',
+        da: 'I et array skriver JSON.stringify null for både undefined og Infinity. I et objekt udelader den egenskaber med værdien undefined, men skriver stadig null for Infinity.',
       },
     }),
     b.single({
@@ -377,14 +377,14 @@ export const pool: NotePool = {
       slug: 'double-parse-response',
       section: 'JSON from storage or a response',
       prompt: {
-        en: 'The code should fetch an item and log its name. It throws a SyntaxError. Mark the line with the bug.',
-        da: 'Koden skal hente et element og logge dets navn. Den kaster en SyntaxError. Markér linjen med fejlen.',
+        en: 'The server returns the JSON object {"name":"Book"}. The code should log Book, but it throws a SyntaxError. Mark the line with the bug.',
+        da: 'Serveren returnerer JSON-objektet {"name":"Book"}. Koden skal udskrive Book, men den kaster en SyntaxError. Markér linjen med fejlen.',
       },
       code: 'const response = await fetch("/api/item");\nconst data = await response.json();\nconst item = JSON.parse(data);\nconsole.log(item.name);',
       line: 3,
       explanation: {
-        en: 'response.json() already returns the parsed value, so line 3 parses an object as if it were text. Use data directly.',
-        da: 'response.json() returnerer allerede den parsede værdi, så linje 3 parser et objekt, som om det var tekst. Brug data direkte.',
+        en: 'Awaiting response.json() gives you the object. JSON.parse converts that object to "[object Object]", which cannot be parsed as JSON. Read data.name directly.',
+        da: 'Når du afventer response.json(), får du objektet. JSON.parse gør det til strengen "[object Object]", som ikke er gyldig JSON. Læs data.name direkte.',
       },
     }),
     b.match({

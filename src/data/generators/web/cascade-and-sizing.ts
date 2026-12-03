@@ -1,7 +1,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { template } from '../template';
+import { revisedTemplate, template } from '../template';
 
 interface Variant {
   prompt: T;
@@ -114,7 +114,7 @@ const codeBlock = (markup: string, css: string) => `${markup}\n\n${css}`;
 /* Note 03: specificity                                                */
 /* ------------------------------------------------------------------ */
 
-function specificityBuilder(rng: Rng): Variant {
+function specificityBuilder(rng: Rng, revised: boolean): Variant {
   const variant = rng.int(14);
   const tag = rng.pick(['p', 'div', 'article']);
   const [first, second, third, fourth] = colors(rng, 4);
@@ -307,7 +307,10 @@ function specificityBuilder(rng: Rng): Variant {
         en: 'Which colour does the button get with these normal author rules?',
         da: 'Hvilken farve får knappen med disse almindelige forfatterregler?',
       },
-      explanation: {
+      explanation: revised ? {
+        en: `Normal declarations outside @layer outrank normal declarations inside named layers. The button rule outside the layers supplies ${third}, even though base contains a more specific ID selector.`,
+        da: `Almindelige deklarationer uden for @layer har forrang for almindelige deklarationer i navngivne lag. Knappens regel uden for lagene giver ${third}, selv om base har en ID-selektor med højere specificitet.`,
+      } : {
         en: `For normal author declarations an unlayered stylesheet outranks every layer. The plain button rule therefore supplies the colour, ahead of components and base, regardless of the ID used inside base.`,
         da: `For almindelige forfattererklæringer slår et ustylet stylesheet alle lag. Den almindelige knapregel giver derfor farven, foran components og base, uanset ID\u2019et inde i base.`,
       },
@@ -402,7 +405,10 @@ function specificityBuilder(rng: Rng): Variant {
     const markup = '<div class="outer"><div class="inner"><p>Message</p></div></div>';
     const css = `@scope (.outer) {\n    p { color: ${first}; }\n}\n\n@scope (.inner) {\n    p { color: ${second}; }\n}\n\ndiv { color: ${third}; }`;
     return {
-      prompt: {
+      prompt: revised ? {
+        en: 'The paragraph is a descendant of both scope roots and matches both scoped p rules. Which colour does it get?',
+        da: 'Afsnittet ligger under begge scope-rødder og matcher begge p-regler. Hvilken farve får det?',
+      } : {
         en: 'Both scope roots match the paragraph through its ancestors. Which colour does it get?',
         da: 'Begge scope-rødder matcher afsnittet gennem dets forfædre. Hvilken farve får det?',
       },
@@ -447,7 +453,7 @@ function specificityBuilder(rng: Rng): Variant {
 /* Note 04: units, focused on em                                       */
 /* ------------------------------------------------------------------ */
 
-function unitBuilder(rng: Rng): Variant {
+function unitBuilder(rng: Rng, revised: boolean): Variant {
   const variant = rng.int(16);
   const parentPx = rng.pick([16, 20, 24, 32]);
 
@@ -735,8 +741,8 @@ function unitBuilder(rng: Rng): Variant {
     ]);
     return {
       prompt: {
-        en: `The parent is ${containerWidth}px wide. What computed width does the container get?`,
-        da: `Forælderen er ${containerWidth}px bred. Hvilken beregnet bredde får containeren?`,
+        en: `The parent is ${containerWidth}px wide. ${revised ? 'What is the resulting width in pixels?' : 'What computed width does the container get?'}`,
+        da: `Forælderen er ${containerWidth}px bred. ${revised ? 'Hvor bred bliver containeren i pixels?' : 'Hvilken beregnet bredde får containeren?'}`,
       },
       explanation: {
         en: `min() picks the smaller of the two values. 100% − 2rem is ${containerWidth - 2 * ROOT_FONT}px, ${cap}rem is ${cap * ROOT_FONT}px, so the result is ${answer}px.`,
@@ -764,8 +770,8 @@ function unitBuilder(rng: Rng): Variant {
     ]);
     return {
       prompt: {
-        en: 'What computed line-height does the paragraph get?',
-        da: 'Hvilken beregnet line-height får afsnittet?',
+        en: revised ? 'What is the used line height of the paragraph in pixels?' : 'What computed line-height does the paragraph get?',
+        da: revised ? 'Hvilken linjehøjde bruger afsnittet, målt i pixels?' : 'Hvilken beregnet line-height får afsnittet?',
       },
       explanation: {
         en: `A unitless line-height inherits as a factor, not as a fixed length. The paragraph multiplies the inherited ${factor} by its own ${childSize}px font size, giving ${answer}px; the parent\u2019s ${parentSize}px does not carry over.`,
@@ -817,8 +823,8 @@ function unitBuilder(rng: Rng): Variant {
         da: 'Rodelementets fontstørrelse er 16px. Hvilken minimumshøjde får heroen?',
       },
       explanation: {
-        en: `calc() combines compatible lengths: 10rem is ${10 * ROOT_FONT}px, plus ${height}px gives ${answer}px. Spaces around the + are required in calc(), and the unit is only written once.`,
-        da: `calc() kombinerer kompatible længder: 10rem er ${10 * ROOT_FONT}px, og plus ${height}px giver ${answer}px. Der kræves mellemrum omkring + i calc(), og enheden skrives kun én gang.`,
+        en: `calc() combines compatible lengths: 10rem is ${10 * ROOT_FONT}px, plus ${height}px gives ${answer}px. Spaces around the + are required in calc()${revised ? '.' : ', and the unit is only written once.'}`,
+        da: `calc() kombinerer kompatible længder: 10rem er ${10 * ROOT_FONT}px, og plus ${height}px giver ${answer}px. Der kræves mellemrum omkring + i calc()${revised ? '.' : ', og enheden skrives kun én gang.'}`,
       },
       answer: options.answer,
       distractors: options.distractors,
@@ -1220,18 +1226,18 @@ function boxBuilder(rng: Rng): Variant {
 }
 
 export const generators: QuestionGenerator[] = [
-  template(
+  ...revisedTemplate(
     'specificity',
     'web.css.03-cascade-and-specificity',
     'Specificity',
     'browser',
-    (rng) => ({
-      ...specificityBuilder(rng),
+    (rng, revised) => ({
+      ...specificityBuilder(rng, revised),
       language: 'css',
     }),
   ),
-  template('units', 'web.css.04-units', '`em`', 'browser', (rng) => ({
-    ...unitBuilder(rng),
+  ...revisedTemplate('units', 'web.css.04-units', '`em`', 'browser', (rng, revised) => ({
+    ...unitBuilder(rng, revised),
     language: 'css',
   })),
   template('box-size', 'web.css.05-box-model', '`box-sizing`', 'browser', (rng) => ({

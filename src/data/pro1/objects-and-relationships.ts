@@ -168,7 +168,7 @@ export const objectsAndRelationships: TopicContent[] = [
       ),
       relationships.complete(
         'multiple',
-        'Complete the field types for one leader and zero or more members.',
+        'Complete the field types so a team can store at most one leader and zero or more members.',
         'class Team {\n    private {{leader}} leader;\n    private final {{members}} members = new ArrayList<>();\n}',
         ['ArrayList<Member>', 'Member', 'ArrayList<Team>', 'int'],
         { leader: 2, members: 1 },
@@ -333,7 +333,7 @@ export const objectsAndRelationships: TopicContent[] = [
       ),
       inheritance.choice(
         'safe-downcast',
-        'Which test guarantees item can be cast to Video and is non-null when the test is true?',
+        'Suppose item is declared as Asset and Video extends Asset. Which test guarantees that item is non-null and can be cast to Video when the test is true?',
         [
           'item.getClass() == Asset.class',
           'item instanceof Asset',

@@ -38,8 +38,8 @@ export const pool: NotePool = {
       code: 'function show() {\n    message.textContent = "Hello";\n}\n\nconst button = document.querySelector("#greet");\nbutton.addEventListener("click", show());',
       line: 6,
       explanation: {
-        en: 'show() is called immediately, so its return value (undefined) is registered as the listener; drop the parentheses to register the function.',
-        da: 'show() bliver kaldt med det samme, så dens returværdi (undefined) bliver registreret som lytter; udelad parenteserne for at registrere funktionen.',
+        en: 'show() runs immediately and returns undefined, so the call supplies no listener. Pass show without parentheses to register the function.',
+        da: 'show() kører med det samme og returnerer undefined, så kaldet tilføjer ingen lytter. Giv show uden parenteser som argument for at registrere funktionen.',
       },
     }),
     b.matrix({
@@ -423,8 +423,8 @@ export const pool: NotePool = {
       slug: 'bubbling-focus',
       section: 'Input, keyboard, and pointer events',
       prompt: {
-        en: 'You must react when focus moves to any field inside a large form, using one listener on the form. Which pair fits?',
-        da: 'Du skal reagere, når fokus flyttes til et vilkårligt felt i en stor formular, med én lytter på formularen. Hvilket par passer?',
+        en: 'You need one bubbling listener on a form to react when a field gains or loses focus. Which event names let you choose the direction?',
+        da: 'Du skal reagere med én lytter på formularen i boblefasen, når et felt får eller mister fokus. Hvilke hændelsesnavne kan du vælge imellem?',
       },
       options: [
         { en: 'Listen for focusin (or focusout) on the form', da: 'Lyt efter focusin (eller focusout) på formularen' },
@@ -434,8 +434,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'focus and blur do not bubble, so a form-level listener would never fire; focusin and focusout are the bubbling equivalents.',
-        da: 'focus og blur bobler ikke, så en lytter på formularen ville aldrig udløses; focusin og focusout er modstykkerne, der bobler.',
+        en: 'focusin bubbles when a field gains focus, and focusout bubbles when it loses focus. focus and blur do not bubble. A form listener could observe those events in the capture phase instead.',
+        da: 'focusin bobler, når et felt får fokus, og focusout bobler, når det mister fokus. focus og blur bobler ikke. En lytter på formularen kan i stedet opfange dem i opsamlingsfasen.',
       },
     }),
     b.single({

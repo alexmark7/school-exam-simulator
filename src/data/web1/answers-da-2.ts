@@ -36,7 +36,7 @@ export const web1AnswersDa2: DanishOverlay = {
   //   | }
   "web1.p03.q01": {
     // EN: At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column.
-    "explanationDa": 'Ved 400px matcher begge medieforespørgsler, og da de har samme specificitet, vinder den sidste regel, der matcher. Derfor gælder reglen for 500px, og containeren viser én enkelt kolonne.',
+    "explanationDa": 'Når visningsområdet er 400 px bredt, matcher begge medieforespørgsler. Begge regler har samme selektor, så den sidste gælder. Den viser én kolonne.',
     // EN: 3
     "options.opt-3-columns": '3',
     // EN: 2
@@ -90,7 +90,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: What is the effect of "gap: 10px" in this layout?
   "web1.p04.q04": {
     // EN: gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position.
-    "explanationDa": 'gap angiver størrelsen på mellemrummene mellem gitterets rækker og kolonner, så det tilføjer plads mellem elementerne uden at ændre deres størrelse eller placering.',
+    "explanationDa": 'gap tilføjer mellemrum mellem gitterets rækker og kolonner. Mellemrummet optager plads, så der er mindre bredde til de to 1fr-kolonner.',
     // EN: Adds space between items
     "options.opt-adds-space": 'Tilføjer plads mellem elementerne',
     // EN: Increases item size
@@ -114,17 +114,17 @@ export const web1AnswersDa2: DanishOverlay = {
     // EN: It creates a new row automatically
     "options.opt-new-row": 'Det opretter automatisk en ny række',
     // EN: It fills the empty cell in the existing third row (added for practice)
-    "options.opt-fills-third-row-cell": 'Det udfylder den tomme celle i den eksisterende tredje række (tilføjet som øvelse)',
+    "options.opt-fills-third-row-cell": 'Det udfylder den tomme celle i den eksisterende tredje række',
   },
   // ── web1.p05.q01 (matrix)
   // Prompt: Classify the statements below as true or false based on the following code.
   "web1.p05.q01": {
     // EN: The email input has type="email", so the browser checks the format. The age input has max="65", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false.
-    "explanationDa": 'E-mailfeltet har type="email", så browseren kontrollerer formatet. Alderfeltet har max="65", så det afviser værdier over 65. Et <textarea>-element kan indeholde flere linjer tekst, så udsagnet om kommentarfeltet er falsk.',
+    "explanationDa": 'E-mailfeltet har type="email", så browseren kontrollerer formatet. Værdier over 65 kan godt indtastes i aldersfeltet, men de består ikke valideringen med max="65". Et <textarea>-element kan indeholde flere linjer tekst.',
     // EN: The Email field checks whether the input looks like an email address
     "rows.row-email-format": 'E-mailfeltet kontrollerer, om inputtet ligner en e-mailadresse',
     // EN: The Age field accepts values above 65
-    "rows.row-age-above-65": 'Alderfeltet accepterer værdier over 65',
+    "rows.row-age-above-65": 'Værdier over 65 består aldersfeltets validering',
     // EN: The First Name field must contain at least 2 characters
     "rows.row-first-name": 'Fornavnsfeltet skal indeholde mindst 2 tegn',
     // EN: The Comment field accepts only one line of text
@@ -221,7 +221,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: What is the primary purpose of a skip link?
   "web1.p06.q01": {
     // EN: A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content.
-    "explanationDa": 'Et springlink er det første link på siden, der kan få fokus, og det fører tastatur- og skærmlæserbrugere direkte forbi den gentagne navigation til hovedindholdet.',
+    "explanationDa": 'Et springlink fører forbi gentagen navigation, f.eks. direkte til hovedindholdet. Placér det tidligt i fokusorden, så tastaturbrugere kan bruge det, før de når navigationen.',
     // EN: Validate forms
     "options.opt-validate-forms": 'Validere formularer',
     // EN: Change text size
@@ -235,7 +235,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Classify the following statement as true or false.
   "web1.p06.q02": {
     // EN: Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense.
-    "explanationDa": 'Tilgængelighed hjælper brugere med visuelle, motoriske, kognitive og hørelsesmæssige behov, ikke kun blinde brugere. Skærmlæsere følger HTML-kildens rækkefølge, god kontrast forbedrer læsbarheden, og at fjerne CSS er en hurtig måde at kontrollere, at indholdets rækkefølge og struktur stadig giver mening.',
+    "explanationDa": 'Tilgængelighed hjælper brugere med visuelle, motoriske, kognitive og hørelsesmæssige behov. Skærmlæsere bruger browserens tilgængelighedstræ, som normalt følger kilderækkefølgen. God kontrast gør teksten lettere at læse. Slå CSS fra for at se, om strukturen og rækkefølgen stadig giver mening.',
     // EN: Accessibility is only relevant for blind user
     "rows.row-only-blind": 'Tilgængelighed er kun relevant for blinde brugere',
     // EN: Screen readers read content based on the HTML source order
@@ -253,7 +253,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Based on th code snippet above, which issues would Lighthouse likely report under Accessibility? Multiple answers options may be correct.
   "web1.p06.q03": {
     // EN: The light grey #cccccc paragraph text on a white background fails contrast, "Click here" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute.
-    "explanationDa": 'Den lysegrå #cccccc-tekst i afsnittet på hvid baggrund opfylder ikke kontrastkravene, "Click here" er generisk linktekst, der ikke fortæller, hvor linket fører hen, og billedet paris.jpg har ingen alt-attribut.',
+    "explanationDa": 'Kontrasten er for lav, og paris.jpg mangler en alt-attribut. ”Click here” fortæller heller ikke, hvor linket fører hen. Det er et tilgængelighedsproblem, selv om Lighthouse i dag placerer testen af beskrivende linktekst under SEO. Den rekonstruerede opgave regner alle tre med.',
     // EN: Poor color contrast
     "options.opt-poor-contrast": 'Dårlig farvekontrast',
     // EN: Generic link text ("Click here")
@@ -484,7 +484,7 @@ export const web1AnswersDa2: DanishOverlay = {
     // EN: '[{"name":"Keyboard","price":299},{"name":"Mouse","price":149}]'
     "options.opt-json-string": '\'[{"name":"Keyboard","price":299},{"name":"Mouse","price":149}]\'',
     // EN: Keyboard: 299 Mouse: 149
-    "options.opt-key-value-lines": 'Keyboard: 299 Mouse: 149',
+    "options.opt-key-value-lines": 'Keyboard: 299\nMouse: 149',
     // EN: Keyboard Mouse
     "options.opt-names-only": 'Keyboard Mouse',
   },
@@ -492,7 +492,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Match each code fragment with its purpose (from the JavaScript code).
   "web1.p12.q04": {
     // EN: fetch("products.json") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name.
-    "explanationDa": 'fetch("products.json") anmoder om JSON-filen, response.json() konverterer svaret til JavaScript-objekter, data[1] tilgår det andet objekt i arrayet, og data[1].name tilgår produktets navn.',
+    "explanationDa": 'fetch("products.json") anmoder om JSON-filen. response.json() returnerer et promise, som opfyldes med den fortolkede JavaScript-værdi, her et array. I den næste .then-funktion er data[1] arrayets andet objekt, og data[1].name læser produktets navn.',
     // EN: fetch("products.json")
     "fragments.frag-fetch-call": 'fetch("products.json")',
     // EN: response.json()
@@ -504,7 +504,7 @@ export const web1AnswersDa2: DanishOverlay = {
     // EN: Accesses the product name
     "targets.target-access-name": 'Tilgår produktets navn',
     // EN: Converts the response to JavaScript object
-    "targets.target-convert-response": 'Konverterer svaret til JavaScript-objekter',
+    "targets.target-convert-response": 'Returnerer et promise med den fortolkede JavaScript-værdi',
     // EN: Requests the JSON file
     "targets.target-request-json": 'Anmoder om JSON-filen',
     // EN: Accesses the second object in the array
@@ -514,14 +514,14 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: You want to display "Error loading data" in the console log if products.json cannot be loaded. Which code should be added?
   "web1.p12.q05": {
     // EN: A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler.
-    "explanationDa": 'En .catch-håndtering kører, når fetch-løftet afvises, for eksempel når netværksanmodningen fejler. Bemærk, at en HTTP-fejlstatus som 404 ikke afviser løftet; fejl på HTTP-niveau kræver en eksplicit kontrol af response.ok i en .then-håndtering.',
+    "explanationDa": '.catch kører, hvis en tidligere del af promise-kæden afvises, f.eks. ved en netværksfejl eller ugyldig JSON. En HTTP-status som 404 afviser ikke i sig selv kæden. Kontrollér response.ok for at opdage HTTP-fejl.',
     // EN: .then(error => {     console.log("Error loading data"); })
-    "options.opt-then-error": '.then(error => {     console.log("Error loading data"); })',
+    "options.opt-then-error": '.then(error => {\n    console.log("Error loading data");\n})',
     // EN: .finally(error => {     console.log("Error loading data"); });
-    "options.opt-finally-error": '.finally(error => {     console.log("Error loading data"); });',
+    "options.opt-finally-error": '.finally(error => {\n    console.log("Error loading data");\n});',
     // EN: .error(error => {     console.log("Error loading data"); })
-    "options.opt-error-method": '.error(error => {     console.log("Error loading data"); })',
+    "options.opt-error-method": '.error(error => {\n    console.log("Error loading data");\n})',
     // EN: .catch(error => {     console.log("Error loading data"); })
-    "options.opt-catch-error": '.catch(error => {     console.log("Error loading data"); })',
+    "options.opt-catch-error": '.catch(error => {\n    console.log("Error loading data");\n})',
   },
 };

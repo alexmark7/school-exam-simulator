@@ -603,8 +603,8 @@ export const pool: NotePool = {
       slug: 'student-guarantees',
       section: 'Writing an accurate contract',
       prompt: {
-        en: 'A Student constructor rejects a null or blank name and an identifier below MIN_ID, then stores the name exactly as supplied. Which claims does the class actually guarantee?',
-        da: 'En Student-konstruktør afviser et null- eller blankt navn og et id under MIN_ID og gemmer derefter navnet præcis som angivet. Hvilke påstande garanterer klassen faktisk?',
+        en: 'A Student constructor rejects a null or blank name and an identifier below 1. It stores the name as supplied, and getName() returns that stored value unchanged. Which claims does the class guarantee?',
+        da: 'En Student-konstruktør afviser id’er under 1 og navne, der er null, tomme eller kun indeholder blanktegn. Den gemmer navnet som angivet, og getName() returnerer værdien uændret. Hvilke påstande garanterer klassen?',
       },
       columns: [
         { en: 'Guaranteed by the class', da: 'Garanteret af klassen' },

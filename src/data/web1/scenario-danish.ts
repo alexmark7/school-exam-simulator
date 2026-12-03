@@ -9,14 +9,17 @@ const PHRASES: Readonly<Record<string, string>> = {
   Semantic: 'Semantisk',
   'Non-semantic': 'Ikke-semantisk',
   'Opens a new browser tab': 'Åbner en ny fane i browseren',
+  'Opens in a new tab or window': 'Åbner i en ny fane eller et nyt vindue',
   'Navigates to a section on the same page': 'Navigerer til en sektion på samme side',
   'Opens the default email application': 'Åbner standardprogrammet til e-mail',
+  'Uses the configured mail handler': 'Bruger den konfigurerede mailhåndtering',
   'Navigates to another page on the same website': 'Navigerer til en anden side på samme websted',
   '100% of the browser window width.': '100 % af browservinduets bredde.',
   'Lowest specificity': 'Laveste specificitet',
   'Medium specificity': 'Middel specificitet',
   'High specificity': 'Høj specificitet',
   'Highest specificity': 'Højeste specificitet',
+  'Takes precedence over the stylesheet rules': 'Har forrang for reglerne i stilarket',
   'It creates a new column': 'Det opretter en ny kolonne',
   'It overlaps existing items': 'Det overlapper eksisterende elementer',
   valid: 'gyldig',
@@ -28,6 +31,14 @@ const PHRASES: Readonly<Record<string, string>> = {
   'Can be reassigned, but is block-scoped': 'Kan tildeles en ny værdi, men har blok-scope',
   'Throws a ReferenceError before its declaration inside the block':
     'Kaster en ReferenceError før sin erklæring inde i blokken',
+  'Has function scope rather than block scope when declared inside a function':
+    'Har funktionsscope frem for blokscope ved deklaration inde i en funktion',
+  'Requires an initializer in a standalone declaration':
+    'Kræver en startværdi i en selvstændig deklaration',
+  'Can be read as undefined before the declaration inside a function':
+    'Kan læses som undefined før deklarationen inde i en funktion',
+  'Can be reassigned, but reading it before its declaration within the same block throws ReferenceError':
+    'Kan tildeles en ny værdi, men udløser ReferenceError, hvis den læses før deklarationen i samme blok',
   'Nothing (the <p> element is empty)': 'Ingenting (<p>-elementet er tomt)',
 };
 

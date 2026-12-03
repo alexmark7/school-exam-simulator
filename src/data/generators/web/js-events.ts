@@ -1,7 +1,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { template } from '../template';
+import { revisedTemplate } from '../template';
 
 const ARROW = ' → ';
 const NEWLINE = '\n';
@@ -35,7 +35,7 @@ function elementRoles(rng: Rng): { outer: string; middle: string; target: string
 /* Note 23: capture, bubbling and listener registration                */
 /* ------------------------------------------------------------------ */
 
-const eventBuilders: Array<(rng: Rng) => Variant> = [
+const eventBuilders: Array<(rng: Rng, revised: boolean) => Variant> = [
   // Capture travels down, then the target runs, then bubble travels up.
   (rng) => {
     const { outer, middle, target } = elementRoles(rng);
@@ -107,14 +107,18 @@ button.click();`,
   }),
 
   // stopImmediatePropagation also skips later listeners on the same element.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'The first listener on the button calls stopImmediatePropagation(). What does the log contain after the click?',
       da: 'Den første lytter på knappen kalder stopImmediatePropagation(). Hvad står i loggen efter klikket?',
     },
     explanation: {
-      en: 'stopImmediatePropagation() stops the later listeners on the same element as well as the whole path to the ancestors. confirm, panel and page are therefore never called.',
-      da: 'stopImmediatePropagation() stopper både de senere lyttere på samme element og hele vejen op til forfædrene. confirm, panel og page bliver derfor aldrig kaldt.',
+      en: revised
+        ? 'stopImmediatePropagation() stops later listeners on the current element and further propagation. Neither confirm nor panel runs.'
+        : 'stopImmediatePropagation() stops the later listeners on the same element as well as the whole path to the ancestors. confirm, panel and page are therefore never called.',
+      da: revised
+        ? 'stopImmediatePropagation() stopper senere lyttere på samme element og forhindrer hændelsen i at fortsætte. Derfor kører hverken confirm eller panel.'
+        : 'stopImmediatePropagation() stopper både de senere lyttere på samme element og hele vejen op til forfædrene. confirm, panel og page bliver derfor aldrig kaldt.',
     },
     answer: 'save',
     distractors: [browserLog(['save', 'confirm']), browserLog(['save', 'panel']), browserLog(['panel', 'save'])],
@@ -134,14 +138,18 @@ button.click();`,
   }),
 
   // once removes only the listener it was set on.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'The button is clicked twice in a row. What is logged?',
       da: 'Der klikkes to gange på knappen efter hinanden. Hvad bliver logget?',
     },
     explanation: {
-      en: 'The once listener is removed after its first call, so once appears only once. always is an ordinary listener and runs on both clicks; within each click, listeners run in registration order.',
-      da: 'Lytteren med once fjernes efter sit første kald, så once optræder kun én gang. always er en almindelig lytter og kører ved begge klik; ved hvert klik kører lytterne i registreringsrækkefølge.',
+      en: revised
+        ? 'The browser removes the once listener just before invoking it the first time, so it only logs once. The always listener runs for both clicks and follows once on the first click.'
+        : 'The once listener is removed after its first call, so once appears only once. always is an ordinary listener and runs on both clicks; within each click, listeners run in registration order.',
+      da: revised
+        ? 'Browseren fjerner once-lytteren lige før dens første kald. Den udskriver derfor kun én gang. always-lytteren kører ved begge klik og kommer efter once ved det første klik.'
+        : 'Lytteren med once fjernes efter sit første kald, så once optræder kun én gang. always er en almindelig lytter og kører ved begge klik; ved hvert klik kører lytterne i registreringsrækkefølge.',
     },
     answer: browserLog(['once', 'always', 'always']),
     distractors: [
@@ -236,14 +244,18 @@ log.push('checked: ' + box.checked);`,
   }),
 
   // A plain Event has bubbles: false.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'The script dispatches a plain Event with dispatchEvent(). What is logged?',
       da: 'Scriptet sender en almindelig Event af sted med dispatchEvent(). Hvad bliver logget?',
     },
     explanation: {
-      en: 'An event created with new Event(\'click\') has bubbles: false by default, so only listeners on the button itself run. Calling click() or passing { bubbles: true } would also reach the panel.',
-      da: 'En hændelse oprettet med new Event(\'click\') har bubbles: false som standard, så kun lyttere på selve knappen kører. Et kald til click() eller { bubbles: true } ville også nå panel.',
+      en: revised
+        ? 'new Event(\'click\') does not bubble unless bubbles is true. The shown panel listener is not a capture listener, so it does not run. An ancestor capture listener could still run.'
+        : 'An event created with new Event(\'click\') has bubbles: false by default, so only listeners on the button itself run. Calling click() or passing { bubbles: true } would also reach the panel.',
+      da: revised
+        ? "new Event('click') bobler kun, hvis bubbles er true. Den viste lytter på panel bruger ikke opsamlingsfasen, så den kører ikke. En lytter i opsamlingsfasen på et overordnet element kunne stadig køre."
+        : 'En hændelse oprettet med new Event(\'click\') har bubbles: false som standard, så kun lyttere på selve knappen kører. Et kald til click() eller { bubbles: true } ville også nå panel.',
     },
     answer: 'button',
     distractors: [browserLog(['button', 'panel']), browserLog(['panel', 'button']), 'panel'],
@@ -356,14 +368,18 @@ link.click();`,
   }),
 
   // At the target, capture listeners run before normal listeners.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'The button has one ordinary listener and one capture listener. What is logged after the click?',
       da: 'Knappen har en almindelig lytter og en capture-lytter. Hvad bliver logget efter klikket?',
     },
     explanation: {
-      en: 'At the target, capture listeners run before ordinary listeners, even when the ordinary listener was registered first. The order follows the event phases, not registration order.',
-      da: 'På målet kører capture-lyttere før almindelige lyttere, selv når den almindelige lytter blev registreret først. Rækkefølgen følger hændelsens faser, ikke registreringsrækkefølgen.',
+      en: revised
+        ? 'At the button, both listeners observe the AT_TARGET phase. The browser invokes capture listeners before ordinary listeners, even when the ordinary listener was registered first.'
+        : 'At the target, capture listeners run before ordinary listeners, even when the ordinary listener was registered first. The order follows the event phases, not registration order.',
+      da: revised
+        ? 'På knappen ser begge lyttere fasen AT_TARGET. Browseren kalder capture-lyttere før almindelige lyttere, selv om den almindelige lytter blev registreret først.'
+        : 'På målet kører capture-lyttere før almindelige lyttere, selv når den almindelige lytter blev registreret først. Rækkefølgen følger hændelsens faser, ikke registreringsrækkefølgen.',
     },
     answer: browserLog(['capture', 'bubble']),
     distractors: ['bubble', browserLog(['bubble', 'capture']), 'capture'],
@@ -381,7 +397,7 @@ button.click();`,
 /* Note 26: promises and the event loop                                */
 /* ------------------------------------------------------------------ */
 
-const loopBuilders: Array<(rng: Rng) => Variant> = [
+const loopBuilders: Array<(rng: Rng, revised: boolean) => Variant> = [
   // Synchronous code first, then microtasks, then timers.
   () => ({
     prompt: {
@@ -553,14 +569,16 @@ console.log('start');`,
   }),
 
   // allSettled fulfills after every input settles.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'What does this module print?',
       da: 'Hvad udskriver dette modul?',
     },
     explanation: {
       en: 'allSettled waits for every promise and fulfills with a status for each, so the rejection does not reject the combined promise. Its then callback is a microtask and runs after the synchronous log.',
-      da: 'allSettled venter på alle promise og opfyldes med en status for hver, så en afvisning afviser ikke det samlede promise. Dets then-callback er en microtask og kører efter det synkrone log.',
+      da: revised
+        ? 'allSettled afventer alle løfter og opfyldes med en status for hvert løfte. En afvisning afviser ikke det samlede løfte. Kaldet i then kører som en microtask efter den synkrone loglinje.'
+        : 'allSettled venter på alle promise og opfyldes med en status for hver, så en afvisning afviser ikke det samlede promise. Dets then-callback er en microtask og kører efter det synkrone log.',
     },
     answer: printed(['sync', 'fulfilled+rejected']),
     distractors: [
@@ -627,14 +645,18 @@ console.log('E');`,
   }),
 
   // Returning a promise adds an extra microtask step.
-  () => ({
+  (_rng, revised) => ({
     prompt: {
       en: 'What does this module print?',
       da: 'Hvad udskriver dette modul?',
     },
     explanation: {
-      en: 'The returned Promise.resolve(\'X\') is adopted by the chain, so X is delayed by an extra microtask. The separate promise logs Y first, after the synchronous Z.',
-      da: 'Det returnerede Promise.resolve(\'X\') overtages af kæden, så X udskydes med en ekstra microtask. Det separate promise udskriver Y først, efter det synkrone Z.',
+      en: revised
+        ? 'Z logs synchronously. The reaction that logs Y is already queued before the chain can queue its second then. Returning a promise delays X further, but returning the string "X" would still log Y before X.'
+        : 'The returned Promise.resolve(\'X\') is adopted by the chain, so X is delayed by an extra microtask. The separate promise logs Y first, after the synchronous Z.',
+      da: revised
+        ? 'Z udskrives synkront. Funktionen, der udskriver Y, står allerede i køen, før kæden kan sætte sit andet then-kald i kø. Det returnerede løfte forsinker X yderligere, men kæden ville stadig udskrive Y før X, hvis det første kald returnerede strengen "X".'
+        : 'Det returnerede Promise.resolve(\'X\') overtages af kæden, så X udskydes med en ekstra microtask. Det separate promise udskriver Y først, efter det synkrone Z.',
     },
     answer: printed(['Z', 'Y', 'X']),
     distractors: [printed(['Z', 'X', 'Y']), printed(['X', 'Y', 'Z']), printed(['Y', 'Z', 'X'])],
@@ -670,8 +692,8 @@ console.log('D');`,
 ];
 
 export const generators: QuestionGenerator[] = [
-  template('bubbling', 'web.js.23-events', 'Capture and bubbling', 'browser', (rng) => {
-    const variant = rng.pick(eventBuilders)(rng);
+  ...revisedTemplate('bubbling', 'web.js.23-events', 'Capture and bubbling', 'browser', (rng, revised) => {
+    const variant = rng.pick(eventBuilders)(rng, revised);
     return {
       prompt: variant.prompt,
       explanation: variant.explanation,
@@ -681,8 +703,8 @@ export const generators: QuestionGenerator[] = [
       verifyCode: `${variant.code}\nreturn log.join(' → ');`,
     };
   }),
-  template('event-loop', 'web.js.26-promises', 'Promises and the event loop', 'javascript', (rng) => {
-    const variant = rng.pick(loopBuilders)(rng);
+  ...revisedTemplate('event-loop', 'web.js.26-promises', 'Promises and the event loop', 'javascript', (rng, revised) => {
+    const variant = rng.pick(loopBuilders)(rng, revised);
     return variant;
   }),
 ];

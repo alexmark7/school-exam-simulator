@@ -111,7 +111,7 @@ export function drawExam(input: DrawInput): Exam {
       });
     });
     generators.forEach((generator) => {
-      if (generator.typeKey === 'case' || usedGenerators.has(generator.id)) return;
+      if (generator.retired || generator.typeKey === 'case' || usedGenerators.has(generator.id)) return;
       if (!matchesPage(page, generator.topics, generator.noteId)) return;
       candidates.push({
         group: groupOf(generator.noteId, generator.topics),
@@ -228,7 +228,7 @@ export function drawableCounts(
     if (!question.retired) add(question.topics, question.noteId);
   });
   generators.forEach((generator) => {
-    if (generator.typeKey !== 'case') add(generator.topics, generator.noteId);
+    if (!generator.retired && generator.typeKey !== 'case') add(generator.topics, generator.noteId);
   });
   return { topics, notes };
 }
@@ -239,7 +239,9 @@ export function drillCapacity(course: CourseRegistration, topicIds: string[], no
   const questions = course.questionBanks.flatMap((bank) => bank.questions);
   const generators = [...(course.generators?.values() ?? [])];
   return questions.filter((question) => !question.retired && matchesPage(page, question.topics, question.noteId)).length
-    + generators.filter((generator) => generator.typeKey !== 'case' && matchesPage(page, generator.topics, generator.noteId)).length;
+    + generators.filter((generator) =>
+      !generator.retired && generator.typeKey !== 'case' && matchesPage(page, generator.topics, generator.noteId),
+    ).length;
 }
 
 /** The single page of a topic drill. Drills of 10 or more include a typed-code question when the pool has one. */

@@ -43,8 +43,8 @@ export const pool: NotePool = {
       slug: 'count-to-ten-condition',
       section: 'While with User Input',
       prompt: {
-        en: 'Complete the condition so the loop prints the numbers 1 through 10 and then stops.',
-        da: 'Fuldfør betingelsen, så løkken udskriver tallene 1 til og med 10 og derefter stopper.',
+        en: 'Complete the condition with an ordering comparison using <, <= or >= so the loop prints 1 through 10 and stops.',
+        da: 'Brug <, <= eller >= i betingelsen, så løkken udskriver tallene 1 til og med 10 og stopper.',
       },
       code: 'int i = 1;\nwhile ({{answer}}) {\n    System.out.println(i);\n    i++;\n}',
       expected: 'i <= 10',
@@ -60,14 +60,14 @@ export const pool: NotePool = {
       slug: 'decrement-never-ends',
       section: 'While with User Input',
       prompt: {
-        en: 'The loop should print 1, 2, 3, 4, 5 and then stop, but it never ends. Mark the line with the bug.',
-        da: 'Løkken skal udskrive 1, 2, 3, 4, 5 og derefter stoppe, men den slutter aldrig. Markér linjen med fejlen.',
+        en: 'The loop should print 1, 2, 3, 4, 5 and then stop. Instead, it counts down from 1. Mark the line with the bug.',
+        da: 'Løkken skal udskrive 1, 2, 3, 4, 5 og derefter stoppe. I stedet tæller den ned fra 1. Markér linjen med fejlen.',
       },
       code: 'int i = 1;\nwhile (i <= 5) {\n    System.out.println(i);\n    i--;\n}',
       line: 4,
       explanation: {
-        en: 'i-- moves i away from the limit, so i <= 5 stays true forever. The update must move towards the end of the loop: i++ or i += 1.',
-        da: 'i-- flytter i væk fra grænsen, så i <= 5 bliver ved med at være sand. Opdateringen skal bevæge sig mod løkkens afslutning: i++ eller i += 1.',
+        en: 'i-- counts down. The condition stays true until i falls below Integer.MIN_VALUE and wraps around. Use i++ to count up, so the loop stops when i reaches 6.',
+        da: 'i-- tæller ned. Betingelsen bliver først falsk, når i når Integer.MIN_VALUE og næste nedtælling får værdien til at springe til Integer.MAX_VALUE. Brug i++ for at tælle op, så løkken stopper, når i bliver 6.',
       },
     }),
     b.single({

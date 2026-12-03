@@ -1,6 +1,6 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
-import { template } from '../template';
+import { revisedTemplate, template } from '../template';
 
 /**
  * Java families for arithmetic and small decisions:
@@ -165,7 +165,7 @@ System.out.println(a ${operator} b);`;
   };
 }
 
-function casting(rng: Rng) {
+function casting(rng: Rng, revised: boolean) {
   const shape = rng.int(4);
   if (shape === 3) {
     const count = 5 + 2 * rng.int(16);
@@ -208,7 +208,10 @@ System.out.println(whole);`,
     const answer = String(whole);
     return {
       prompt: WHAT_IS_PRINTED,
-      explanation: {
+      explanation: revised ? {
+        en: `The (int) cast drops the fractional part, so ${value} becomes ${whole}. Math.floor(${value}) instead moves down to ${whole - 1}.`,
+        da: `Typekonverteringen med (int) fjerner decimaldelen, så ${value} bliver til ${whole}. Math.floor(${value}) runder i stedet ned til ${whole - 1}.`,
+      } : {
         en: `The cast (int) truncates toward zero: ${value} becomes ${whole}, not ${whole - 1}. Rounding would give ${whole - 1}, but the cast only drops the decimal part.`,
         da: `Casten (int) trunkerer mod nul: ${value} bliver til ${whole} og ikke ${whole - 1}. Afrunding ville give ${whole - 1}, men casten dropper kun decimaldelen.`,
       },
@@ -240,14 +243,17 @@ System.out.println(whole);`,
   };
 }
 
-function incDec(rng: Rng) {
+function incDec(rng: Rng, revised: boolean) {
   const shape = rng.int(6);
   const n = shape === 4 ? 3 + rng.int(10) : shape === 5 ? 2 + rng.int(9) : 2 + rng.int(11);
 
   if (shape === 0) {
     return {
       prompt: WHAT_IS_PRINTED,
-      explanation: {
+      explanation: revised ? {
+        en: `a++ increases a to ${n + 1} but yields the old value ${n} as the argument to println. The second call reads the updated value.`,
+        da: `a++ øger a til ${n + 1}, men giver den gamle værdi ${n} som argument til println. Det andet kald læser den opdaterede værdi.`,
+      } : {
         en: `a++ is postfix: the old value ${n} is printed first, and afterwards a holds ${n + 1}. The second println therefore prints ${n + 1}.`,
         da: `a++ er postfix: den gamle værdi ${n} udskrives først, og derefter indeholder a ${n + 1}. Den anden udskrivning viser derfor ${n + 1}.`,
       },
@@ -303,7 +309,10 @@ System.out.println(b + " " + a);`,
   if (shape === 4) {
     return {
       prompt: WHAT_IS_PRINTED,
-      explanation: {
+      explanation: revised ? {
+        en: `a-- decreases a to ${n - 1} but yields ${n} for the first println. Then --a decreases a to ${n - 2} and yields that updated value for the second println.`,
+        da: `a-- sænker a til ${n - 1}, men giver ${n} til det første println-kald. Derefter sænker --a a til ${n - 2} og giver den nye værdi til det andet kald.`,
+      } : {
         en: `a-- prints the old value ${n} and lowers a to ${n - 1}. Then --a lowers a to ${n - 2} before printing it, so the output is ${n} and ${n - 2}.`,
         da: `a-- udskriver den gamle værdi ${n} og sænker a til ${n - 1}. Derefter sænker --a a til ${n - 2}, før den udskrives, så der udskrives ${n} og ${n - 2}.`,
       },
@@ -316,7 +325,10 @@ System.out.println(--a);`,
   }
   return {
     prompt: WHAT_IS_PRINTED,
-    explanation: {
+    explanation: revised ? {
+      en: `The two separate increments make count ${n + 2}. Evaluating count++ for println raises it to ${n + 3} and passes the old value ${n + 2} to println.`,
+      da: `De to separate inkrementer øger count til ${n + 2}. Når Java beregner count++ som argument til println, stiger count til ${n + 3}, og println modtager den gamle værdi ${n + 2}.`,
+    } : {
       en: `The first two statements raise count to ${n + 2}. println(count++) prints the old value ${n + 2} and raises count to ${n + 3} afterwards.`,
       da: `De to første sætninger øger count til ${n + 2}. println(count++) udskriver den gamle værdi ${n + 2} og øger derefter count til ${n + 3}.`,
     },
@@ -460,7 +472,7 @@ System.out.println(discount + " " + total);`,
 
 export const generators: QuestionGenerator[] = [
   template('int-arith', 'java.06-numbers', 'Arithmetic Operators', JAVA, intArith),
-  template('casting', 'java.07-casting', 'Narrowing primitive conversions', JAVA, casting),
-  template('inc-dec', 'java.22-incrementing-and-decrementing', 'Prefix vs Postfix', JAVA, incDec),
+  ...revisedTemplate('casting', 'java.07-casting', 'Narrowing primitive conversions', JAVA, casting),
+  ...revisedTemplate('inc-dec', 'java.22-incrementing-and-decrementing', 'Prefix vs Postfix', JAVA, incDec),
   template('ternary-boolean', 'java.15-ternary-operator', 'When to Use It', JAVA, ternaryBoolean),
 ];

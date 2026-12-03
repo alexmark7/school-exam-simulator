@@ -433,8 +433,8 @@ export const pool: NotePool = {
       slug: 'body-parse-separate',
       section: 'Fetching data',
       prompt: {
-        en: 'Fetching the response and reading its body are two separate asynchronous steps. Which line reads the JSON body?',
-        da: 'At hente svaret og læse dets indhold er to adskilte asynkrone trin. Hvilken linje læser JSON-indholdet?',
+        en: 'You have a Fetch Response named response. Which line waits for the JSON body to be parsed and assigns the parsed value to data?',
+        da: 'Du har et Response-objekt ved navn response. Hvilken linje afventer fortolkningen af JSON-indholdet og tildeler den fortolkede værdi til data?',
       },
       options: [
         { en: 'const data = await response.json();', da: 'const data = await response.json();' },
@@ -518,6 +518,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'top-level-await-module',
       section: 'Top-level await',
+      prompt: {
+        en: 'Assume this code runs as an ES module.',
+        da: 'Antag, at koden køres som et ES-modul.',
+      },
       code: 'const value = await Promise.resolve("Ready");\nconsole.log(value);',
       options: ['Ready', 'undefined', '[object Promise]', 'SyntaxError: await is only valid inside async functions'],
       answer: 0,

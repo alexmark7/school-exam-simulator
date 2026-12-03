@@ -435,6 +435,8 @@ export interface QuestionGenerator {
   id: string;
   topics: string[];
   noteId?: string;
+  /** Available to rebuild saved attempts, but excluded from new pool draws. */
+  retired?: boolean;
   /** `case` generators fill a whole scenario page; the rest yield one question. */
   typeKey: TypeKey | 'case';
   build(seed: string, instanceId: string): GeneratedInstance;

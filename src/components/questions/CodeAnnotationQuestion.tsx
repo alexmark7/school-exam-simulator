@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import type { DragEvent } from 'react';
 import type { AnnotationTarget, CodeAnnotationQuestion as CodeAnnotationModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
@@ -13,7 +13,7 @@ import {
   useDragSelection,
   writeAnswerRecord,
 } from './drag-state';
-import { Announcer, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 
 /**
  * Code annotation renderer: annotation targets anchored into the code and a
@@ -113,6 +113,7 @@ export function CodeAnnotationQuestion({
   feedback,
 }: QuestionRendererProps<CodeAnnotationModel>) {
   const record = readAnswerRecord(answer);
+  const descriptionPrefix = useId();
   const selection = useDragSelection();
   const review = mode === 'review' ? feedback : undefined;
 
@@ -165,11 +166,16 @@ export function CodeAnnotationQuestion({
     return assignment.correct ? 'correct' : assignment.answered ? 'incorrect' : 'unanswered';
   };
 
-  const placedContent = (targetId: string, placeholder: string) => {
-    const placedId = record[targetId];
+  const placedContent = (placedId: string | undefined, descriptionId: string, placeholder: string) => {
     if (placedId === undefined) return placeholder;
     const annotation = annotationById.get(placedId);
-    return annotation !== undefined ? annotation.label : 'Previously placed annotation';
+    return (
+      <span id={descriptionId}>
+        {annotation === undefined ? 'Previously placed annotation' : (
+          <Bilingual en={annotation.label} da={annotation.labelDa} />
+        )}
+      </span>
+    );
   };
 
   return (
@@ -183,6 +189,7 @@ export function CodeAnnotationQuestion({
                 return <Fragment key={index}>{segment.text}</Fragment>;
               }
               const placedId = record[segment.entry.target.id];
+              const descriptionId = `${descriptionPrefix}-placed-${segment.entry.marker}`;
               return (
                 <mark
                   key={index}
@@ -199,6 +206,7 @@ export function CodeAnnotationQuestion({
                   <ZoneButton
                     zoneId={segment.entry.target.id}
                     name={`Annotation target ${segment.entry.marker}: ${targetLabel(segment.entry.target)}`}
+                    describedBy={placedId === undefined ? undefined : descriptionId}
                     occupied={placedId !== undefined}
                     hasSelection={selection.selectedItemId !== null}
                     onPlace={() => {
@@ -214,7 +222,7 @@ export function CodeAnnotationQuestion({
                     reviewState={reviewStateFor(segment.entry.target.id)}
                     className="annotation-anchor"
                   >
-                    {placedContent(segment.entry.target.id, segment.text)}
+                    {placedContent(placedId, descriptionId, segment.text)}
                   </ZoneButton>
                   <sup className="target-marker" aria-hidden="true">
                     {segment.entry.marker}
@@ -229,6 +237,7 @@ export function CodeAnnotationQuestion({
         <ul className="annotation-fallback">
           {fallback.map((entry) => {
             const placedId = record[entry.target.id];
+            const descriptionId = `${descriptionPrefix}-placed-${entry.marker}`;
             return (
               <li key={entry.target.id} className="fallback-target" data-target-id={entry.target.id}>
                 <span className="zone-label">
@@ -237,6 +246,7 @@ export function CodeAnnotationQuestion({
                 <ZoneButton
                   zoneId={entry.target.id}
                   name={`Annotation target ${entry.marker}: ${targetLabel(entry.target)}`}
+                  describedBy={placedId === undefined ? undefined : descriptionId}
                   occupied={placedId !== undefined}
                   hasSelection={selection.selectedItemId !== null}
                   onPlace={() => {
@@ -251,11 +261,11 @@ export function CodeAnnotationQuestion({
                   onEmptyClick={() => selection.announce('Select an annotation first.')}
                   reviewState={reviewStateFor(entry.target.id)}
                 >
-                  {placedContent(entry.target.id, 'Drop or place an annotation here')}
+                  {placedContent(placedId, descriptionId, 'Drop or place an annotation here')}
                 </ZoneButton>
                 {placedId !== undefined ? (
                   <RemoveButton
-                    name={`Remove ${placedContent(entry.target.id, '')} from target ${entry.marker}`}
+                    name={`Remove ${annotationById.get(placedId)?.label ?? 'previously placed annotation'} from target ${entry.marker}`}
                     onRemove={() => remove(entry.target.id)}
                   >
                     Remove

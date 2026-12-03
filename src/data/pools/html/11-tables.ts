@@ -186,7 +186,7 @@ export const pool: NotePool = {
       slug: 'colspan-meaning',
       section: '`colspan` and `rowspan`',
       prompt: {
-        en: 'What does the markup do to the Closed cell?',
+        en: 'How does the HTML place the cell containing Closed?',
         da: 'Hvordan placerer HTML-koden cellen med teksten Closed?',
       },
       code: '<table>\n    <tr><th scope="col">Day</th><th scope="col">Room A</th><th scope="col">Room B</th></tr>\n    <tr><th scope="row">Monday</th><td colspan="2">Closed</td></tr>\n</table>',
@@ -276,8 +276,8 @@ export const pool: NotePool = {
       slug: 'shared-header-scope',
       section: '`colspan` and `rowspan`',
       prompt: {
-        en: 'In a two-row group, Tuesday\'s header spans both rows as their shared header. Which scope value fits?',
-        da: 'I en gruppe på to rækker spænder Tuesdays header over begge rækker som deres fælles header. Hvilken scope-værdi passer?',
+        en: 'A <tbody> has two rows for Tuesday. A single <th> labelled Tuesday spans both rows and serves as their shared header. Which scope value fits?',
+        da: 'Et <tbody>-element indeholder to rækker for tirsdag. Én <th>-celle med teksten Tuesday dækker begge rækker og fungerer som fælles overskrift. Hvilken scope-værdi passer?',
       },
       options: [
         { en: 'scope="rowgroup"', da: 'scope="rowgroup"' },
@@ -287,8 +287,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The two rows form one row group, so their shared header uses scope="rowgroup"; rowgroup and colgroup scopes apply to groups.',
-        da: 'De to rækker udgør én rækkegruppe, så deres fælles header bruger scope="rowgroup"; værdierne rowgroup og colgroup gælder for grupper.',
+        en: 'The <tbody> defines the row group. The rowspan sets how far the header cell extends, and scope="rowgroup" associates the header with the group’s cells.',
+        da: '<tbody> afgrænser rækkegruppen. rowspan angiver, hvor mange rækker overskriftscellen dækker, og scope="rowgroup" knytter overskriften til cellerne i gruppen.',
       },
     }),
 

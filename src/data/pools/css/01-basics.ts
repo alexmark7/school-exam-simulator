@@ -466,8 +466,8 @@ export const pool: NotePool = {
       slug: 'min-container',
       section: 'Comments, functions, and at-rules',
       prompt: {
-        en: 'The screen is much wider than 70rem. Which width does the container get, and why?',
-        da: 'Skærmen er meget bredere end 70rem. Hvilken bredde får containeren, og hvorfor?',
+        en: 'The containing block is 90rem wide. Which width does the container get, and why?',
+        da: 'Containerens containing block er 90rem bred. Hvilken bredde får containeren, og hvorfor?',
       },
       code: '.container {\n    width: min(100% - 2rem, 70rem);\n    margin-inline: auto;\n}',
       language: 'css',
@@ -510,8 +510,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'calc() is needed to mix a percentage with a length, and + and - need spaces on both sides inside calc(). A bare expression outside calc() is not a width value.',
-        da: 'calc() skal bruges for at blande en procentdel med en længde, og + og - skal have mellemrum på begge sider inde i calc(). Et bart udtryk uden for calc() er ikke en breddeværdi.',
+        en: 'calc(100% - 2rem) is the valid choice. Put the expression inside a CSS math function and leave spaces on both sides of the subtraction sign.',
+        da: 'calc(100% - 2rem) er det gyldige valg. Skriv regneudtrykket i en CSS-regnefunktion, og sæt mellemrum på begge sider af minustegnet.',
       },
     }),
   ],

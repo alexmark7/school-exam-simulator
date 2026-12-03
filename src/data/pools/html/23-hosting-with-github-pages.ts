@@ -300,7 +300,7 @@ export const pool: NotePool = {
       section: 'Static Hosting Alternatives',
       prompt: {
         en: 'What do other static hosts have in common with GitHub Pages for the class site?',
-        da: 'Hvad har andre statiske hosts til fælles med GitHub Pages for klasens site?',
+        da: 'Hvad har andre tjenester til hosting af statiske websteder til fælles med GitHub Pages, når klassen udgiver sit websted?',
       },
       options: [
         { en: 'They can serve the same static files.', da: 'De kan servere de samme statiske filer.' },

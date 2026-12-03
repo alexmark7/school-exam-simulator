@@ -396,7 +396,7 @@ export const pool: NotePool = {
         da: ':is() giver alternativer, :where() gør det samme med nul specificitet, :not() trækker matches fra, og :has() ser på relaterede elementer ud fra ankeret, også søskende, som i h2:has(+ p).',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'zero-specificity-heading-list',
       section: '`:is()`, `:where()`, `:not()`, and `:has()`',
       prompt: {
@@ -410,6 +410,25 @@ export const pool: NotePool = {
       explanation: {
         en: ':where() matches its argument list like :is(), but its specificity is always zero, so it never makes later overrides harder.',
         da: ':where() matcher sin argumentliste som :is(), men specificiteten er altid nul, så den gør aldrig senere tilsidesættelser sværere.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'choose-zero-specificity-headings',
+      section: '`:is()`, `:where()`, `:not()`, and `:has()`',
+      prompt: {
+        en: 'Which valid selector matches the h1, h2 and h3 elements with zero specificity?',
+        da: 'Hvilken gyldig selektor matcher h1-, h2- og h3-elementer med nul specificitet?',
+      },
+      options: [
+        { en: ':where(h1, h2, h3)', da: ':where(h1, h2, h3)' },
+        { en: ':is(h1, h2, h3)', da: ':is(h1, h2, h3)' },
+        { en: ': where(h1, h2, h3)', da: ': where(h1, h2, h3)' },
+        { en: ':where(h1 h2 h3)', da: ':where(h1 h2 h3)' },
+      ],
+      answer: 0,
+      explanation: {
+        en: ':where() has zero specificity, and commas match any of the three element names. Spaces between names express ancestry, and a space after the colon makes the selector invalid.',
+        da: ':where() har nul specificitet, og kommaerne gør, at hvert af de tre elementnavne kan matche. Mellemrum mellem navnene angiver forfædre, og mellemrum efter kolon gør selektoren ugyldig.',
       },
     }),
 

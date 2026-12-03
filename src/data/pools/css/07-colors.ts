@@ -126,8 +126,8 @@ export const pool: NotePool = {
       slug: 'hex-expand-typed',
       section: 'Hexadecimal colours',
       prompt: {
-        en: 'Type the six-digit hex value that equals #f3a.',
-        da: 'Skriv den sekscifrede hex-v\u00e6rdi, som #f3a svarer til.',
+        en: 'Expand #f3a into a six-digit hex colour. Use lowercase letters.',
+        da: 'Udvid #f3a til en sekscifret hex-farve. Brug små bogstaver.',
       },
       code: '.tag {\n    color: {{answer}};\n}',
       expected: '#ff33aa',
@@ -256,11 +256,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The comma form keeps commas between all channels and uses rgba() for alpha: rgba(0, 0, 0, 0.5). A slash belongs to the space syntax, and alpha is 0\u20131, not 0\u2013255.',
-        da: 'Kommaformen bruger kommaer mellem alle kanaler og rgba() til alfa: rgba(0, 0, 0, 0.5). En skr\u00e5streg h\u00f8rer til syntaksen med mellemrum, og alfa g\u00e5r fra 0 til 1, ikke 0 til 255.',
+        en: 'The legacy form separates the channels and alpha with commas. rgb() and rgba() are aliases. An alpha of 0.5 gives half opacity; the space-separated form uses a slash before alpha.',
+        da: 'Den ældre syntaks bruger kommaer mellem kanalerne og før alfa. rgb() og rgba() er synonymer. Alfa på 0.5 giver halv opacitet. Syntaksen med mellemrum bruger en skråstreg før alfa.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'rgb-alpha-typed',
       section: 'RGB',
       prompt: {
@@ -274,6 +274,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'The slash introduces alpha: 0.5 (or 50%) means half transparent, half opaque.',
         da: 'Skr\u00e5stregen indf\u00f8rer alfa: 0.5 (eller 50%) betyder halv gennemsigtig, halv d\u00e6kkende.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'rgb-red-half-opacity',
+      section: 'RGB',
+      prompt: {
+        en: 'Fill in the alpha value for pure red at 50% opacity. Use a number from 0 to 1 or a percentage.',
+        da: 'Udfyld alfaværdien for ren rød med 50 % opacitet. Brug et tal fra 0 til 1 eller en procent.',
+      },
+      code: '.flash {\n    background-color: rgb(255 0 0 / {{answer}});\n}',
+      expected: '0.5',
+      alternatives: ['50%', '.5', '0.50'],
+      language: 'css',
+      explanation: {
+        en: 'In the modern RGB syntax, the slash separates the RGB channels from alpha. 0.5 and 50% both make the colour half opaque.',
+        da: 'I den moderne RGB-syntaks adskiller skråstregen RGB-kanalerne fra alfa. Både 0.5 og 50% giver farven halv opacitet.',
       },
     }),
 

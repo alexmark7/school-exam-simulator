@@ -43,8 +43,8 @@ export const pool: NotePool = {
       slug: 'declare-tax-rate',
       section: 'Declaration and assignment',
       prompt: {
-        en: 'Declare a constant binding named taxRate with the value 0.25.',
-        da: 'Deklarér en konstant binding med navnet taxRate og værdien 0.25.',
+        en: 'Declare a constant binding named taxRate. Use 0.25 or 1 / 4 as the initializer.',
+        da: 'Deklarér en konstant binding ved navn taxRate. Brug 0.25 eller 1 / 4 som startværdi.',
       },
       code: '{{answer}}\nconsole.log(taxRate);',
       expected: 'const taxRate = 0.25;',

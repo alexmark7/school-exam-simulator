@@ -21,14 +21,27 @@ const families = {
   ],
 };
 
+it('uses the corrected casting feedback in new draws and keeps the shipped version resolvable', () => {
+  const course = getCourse('pro1')!;
+  const pool = allPools.find(({ noteId }) => noteId === 'java.07-casting');
+  expect(pool?.generatorIds).toEqual(['pro1.gen.casting@2']);
+  const previous = buildGenerated({ generatorId: 'pro1.gen.casting@1', seed: 'audit-37' }, course.generators!);
+  const current = buildGenerated({ generatorId: 'pro1.gen.casting@2', seed: 'audit-37' }, course.generators!);
+  expect(current.verify).toEqual(previous.verify);
+  expect(current.questions[0].grading).toEqual(previous.questions[0].grading);
+  expect(current.questions[0].explanation).toContain('Math.floor(-3.5)');
+  expect(previous.questions[0].explanation).toContain('Rounding would give -4');
+});
+
 describe.each(Object.entries(families))('%s seeded template families', (courseId, names) => {
   it.each(names)('%s is drawable and produces varied, bilingual, gradable questions', (name) => {
     const course = getCourse(courseId)!;
-    const generatorId = `${courseId}.gen.${name}@1`;
     const generators = course.generators!;
-    const family = generators.get(generatorId);
-    expect(family, generatorId).toBeDefined();
-    const note = notesManifest.find(({ id }) => id === family!.noteId);
+    const active = [...generators.values()].filter(({ id, retired }) => !retired && id.startsWith(`${courseId}.gen.${name}@`));
+    expect(active).toHaveLength(1);
+    const [family] = active;
+    const generatorId = family.id;
+    const note = notesManifest.find(({ id }) => id === family.noteId);
     expect(note?.courseId).toBe(courseId);
     expect(allPools.find(({ noteId }) => noteId === note!.id)?.generatorIds).toContain(generatorId);
 
@@ -41,7 +54,7 @@ describe.each(Object.entries(families))('%s seeded template families', (courseId
       const [question] = instance.questions;
       if (question.type !== 'single-select') throw new Error(`${question.id} should be single-select`);
       expect(question.id).toBe(instanceIdOf({ generatorId, seed }));
-      expect(question.noteId).toBe(family!.noteId);
+      expect(question.noteId).toBe(family.noteId);
       expect(note!.sections).toContain(question.noteSection);
       expect(questionSchema.safeParse(question).success, question.id).toBe(true);
       expect(missingDanish(question), question.id).toEqual([]);

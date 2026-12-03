@@ -118,15 +118,15 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Two radio buttons in the same form should submit one delivery choice named delivery. How should their name and value attributes be set?
   "web1.gen.p05.q03": {
     // EN: Radio buttons sharing a name in the same form are a group. The selected radio contributes its value under that name.
-    "explanationDa": 'Radioknapper, der deler det samme name i samme formular, udgør en gruppe. Den valgte radioknap sender sin værdi med under dette name.',
+    "explanationDa": 'Radioknapper med samme name-værdi i samme formular udgør en gruppe. Formularen sender værdien for den valgte radioknap under gruppens navn.',
     // EN: Use the same id and distinct names
-    "options.opt-783196707": 'Brug det samme id og forskellige names',
+    "options.opt-783196707": 'Brug det samme id og forskellige name-værdier',
     // EN: Use distinct names and the same value
-    "options.opt-928354657": 'Brug forskellige names og samme værdi',
+    "options.opt-928354657": 'Brug forskellige name-værdier og samme værdi',
     // EN: Use the same name and distinct values
     "options.opt-1156142245": 'Brug samme name og forskellige værdier',
     // EN: Omit both names and use distinct values
-    "options.opt-2788972795": 'Udelad begge names og brug forskellige værdier',
+    "options.opt-2788972795": 'Udelad begge name-attributter og brug forskellige værdier',
   },
   // ── web1.gen.p05.q04 (single-select)
   // Prompt: A form contains a named, disabled input whose current value is Ada. What does native form submission include for this input?
@@ -172,7 +172,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Inside a function, var total = 2 is declared inside an if block that runs. What can code after that block, inside the same function, read from total?
   "web1.gen.p07.q02": {
     // EN: A var declaration is scoped to the function. Once its assignment executes, the value is also readable after the block.
-    "explanationDa": 'En var-erklæring har funktionsomfang. Så snart dens tildeling udføres, kan værdien også læses efter blokken.',
+    "explanationDa": 'En var-deklaration i en funktion har funktionsscope. Når tildelingen udføres, kan værdien også læses efter blokken.',
     // EN: 2
     "options.opt-923577301": '2',
     // EN: undefined
@@ -264,7 +264,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Which rewrite of the .then(response => response.json()) chain behaves the same way inside an async function?
   "web1.gen.p12.q03": {
     // EN: const response = await fetch("products.json"); const data = await response.json();
-    "options.opt-await-both": 'const response = await fetch("products.json"); const data = await response.json();',
+    "options.opt-await-both": 'const response = await fetch("products.json");\nconst data = await response.json();',
     // EN: const data = await response.json();
     "options.opt-await-json-only": 'const data = await response.json();',
     // EN: const data = response.json();
@@ -290,7 +290,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Which expression reads and parses the JSON response body when response is a Fetch Response?
   "web1.gen.p12.q05": {
     // EN: Response.json() consumes the body asynchronously and parses its JSON text into a JavaScript value.
-    "explanationDa": 'Response.json() forbruger svarets body asynkront og parser JSON-teksten til en JavaScript-værdi.',
+    "explanationDa": 'Response.json() læser svarindholdet asynkront og fortolker JSON-teksten som en JavaScript-værdi.',
     // EN: await JSON.parse(response)
     "options.opt-927188338": 'await JSON.parse(response)',
     // EN: await response.headers.json()
@@ -326,7 +326,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Match each HTML <a> element with what happens when it is clicked.
   "web1.p01.q02": {
     // EN: schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href="#registration" jumps to the element with that id on the same page. An absolute https: URL with target="_blank" opens a new browser tab.
-    "explanationDa": 'schedule.html er en relativ URL til en anden side på det samme websted. Et mailto:-link åbner standard-e-mailprogrammet. href="#registration" springer til elementet med det id på samme side. En absolut https:-URL med target="_blank" åbner en ny fane i browseren.',
+    "explanationDa": 'Med sidens URL som base fører schedule.html til en anden side på samme websted, og href="#registration" fører til elementet med det id. Et mailto:-link bruger den konfigurerede mailhåndtering. target="_blank" beder browseren om at åbne linket i en ny fane eller et nyt vindue.',
     // EN: href="schedule.html"
     "fragments.frag-schedule": 'href="schedule.html"',
     // EN: href="mailto:info@webdevsummit.com"
@@ -336,11 +336,11 @@ export const web1AnswersDa1: DanishOverlay = {
     // EN: href="https://www.webdevsummit.com" target="_blank"
     "fragments.frag-external": 'href="https://www.webdevsummit.com" target="_blank"',
     // EN: Opens a new browser tab
-    "targets.target-new-tab": 'Åbner en ny fane i browseren',
+    "targets.target-new-tab": 'Åbner en ny fane eller et nyt vindue',
     // EN: Navigates to a section on the same page
     "targets.target-section": 'Navigerer til en sektion på samme side',
     // EN: Opens the default email application
-    "targets.target-email": 'Åbner standard-e-mailprogrammet',
+    "targets.target-email": 'Bruger den konfigurerede mailhåndtering',
     // EN: Navigates to another page on the same website
     "targets.target-page": 'Navigerer til en anden side på det samme websted',
   },
@@ -348,7 +348,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Classify the following statement as true or false.
   "web1.p01.q03": {
     // EN: "schedule.html" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true.
-    "explanationDa": '"schedule.html" er relativ i forhold til den aktuelle side, så A og D er sande. En relativ URL behøver aldrig den fulde sti på serveren, så B er falsk. En absolut URL indeholder altid protokollen og den fulde adresse, så C er sand.',
+    "explanationDa": 'schedule.html er en relativ URL og behøver ikke begynde ved serverens rod. Browseren fortolker relative URL’er ud fra dokumentets base-URL, normalt sidens egen URL. En absolut web-URL indeholder selv et skema som https:.',
     // EN: The URL "schedule.html" is an example of a relative URL.
     "rows.row-a": 'URL\'en "schedule.html" er et eksempel på en relativ URL.',
     // EN: A relative URL must always include the full file path from the server root.
@@ -356,7 +356,7 @@ export const web1AnswersDa1: DanishOverlay = {
     // EN: An absolute URL includes the full web address including protocol.
     "rows.row-c": 'En absolut URL indeholder den fulde webadresse inklusive protokol.',
     // EN: A relative URL depends on the current page’s location.
-    "rows.row-d": 'En relativ URL afhænger af den aktuelle sides placering.',
+    "rows.row-d": 'En relativ URL afhænger af dokumentets base-URL, som normalt er sidens egen URL.',
     // EN: true
     "columns.true": 'Sandt',
     // EN: false
@@ -405,7 +405,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: The website uses different CSS selectors. Match the selector with its specificity level.
   "web1.p02.q02": {
     // EN: Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=""), so the four selectors map to lowest, medium, high, and highest specificity.
-    "explanationDa": 'Specificiteten stiger fra elementselektorer (div) over klasse-selektorer (.content) og id-selektorer (#awesomeProducts) til inline-styles (style=""), så de fire selektorer svarer til lavest, middel, høj og højest specificitet.',
+    "explanationDa": 'Blandt selektorerne stiger specificiteten fra div over .content til #awesomeProducts. style="" er en tom liste af inline-deklarationer, ikke en selektor. En deklaration i style-attributten har forrang for en deklaration med samme vigtighed i webstedets stilark.',
     // EN: div
     "fragments.frag-element": 'div',
     // EN: style=""
@@ -443,7 +443,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: What is the total width of the <div> elements?
   "web1.p02.q04": {
     // EN: With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px.
-    "explanationDa": 'Med box-sizing: content-box gengives div-elementet med 100px indholdsbredde plus 10px padding på hver side og 5px border på hver side: 100 + 20 + 20 = 130px.',
+    "explanationDa": 'Med box-sizing: content-box er indholdet 100 px bredt. Læg 10 px padding og 5 px kant til på hver side: 100 + 20 + 10 = 130 px.',
     // EN: 100px
     "options.opt-100px": '100px',
     // EN: 120px

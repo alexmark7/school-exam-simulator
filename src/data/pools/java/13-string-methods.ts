@@ -65,8 +65,8 @@ export const pool: NotePool = {
       slug: 'uppercase-assign',
       section: '`toUpperCase()`',
       prompt: {
-        en: 'Which statement makes name hold "ALICE"?',
-        da: 'Hvilken sætning gør, at name indeholder "ALICE"?',
+        en: 'Assume the default locale is English. Which statement makes name hold "ALICE"?',
+        da: 'Antag, at standardsproget er engelsk. Hvilken sætning får name til at indeholde "ALICE"?',
       },
       code: 'String name = "alice";',
       options: [
@@ -77,8 +77,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'toUpperCase() is a method on the String object and returns the converted String, which must be assigned back to name to be kept. Calling it as a free function with name as an argument is not Java.',
-        da: 'toUpperCase() er en metode på String-objektet og returnerer den konverterede streng, som skal tildeles name igen for at blive gemt. At kalde den som en selvstændig funktion med name som argument findes ikke i Java.',
+        en: 'With an English default locale, name.toUpperCase() returns "ALICE". Assign the result back to name to keep it. There is no separate toUpperCase(name) method in this example.',
+        da: 'Med engelsk som standardsprog returnerer name.toUpperCase() "ALICE". Tildel resultatet til name for at gemme det. Der findes ingen separat toUpperCase(name)-metode i eksemplet.',
       },
     }),
 

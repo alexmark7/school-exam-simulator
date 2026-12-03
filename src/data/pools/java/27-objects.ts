@@ -303,7 +303,7 @@ public class Main {
         da: 'En kopi-konstruktør tager et objekt af samme klasse og initialiserer det nye objekt ud fra dets felter. other beholder sine værdier; resultatet er et andet, uafhængigt objekt.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'final-facts',
       section: '`final` Fields and Immutability',
       topics: S11,
@@ -321,6 +321,25 @@ public class Main {
       explanation: {
         en: 'final means the variable is assigned exactly once and never reassigned — it does not make the object immutable. A final ArrayList still accepts add(), while a true immutable class offers no mutating methods at all.',
         da: 'final betyder, at variablen tildeles præcis én gang og aldrig får en ny værdi — det gør ikke objektet uforanderligt. En final-ArrayList accepterer stadig add(), mens en ægte uforanderlig klasse slet ikke tilbyder muterende metoder.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'final-field-initialization-facts',
+      section: '`final` Fields and Immutability',
+      topics: S11,
+      prompt: {
+        en: 'Is each statement about final fields true or false?',
+        da: 'Er hvert udsagn om final-felter sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'An instance final field can receive its value in an instance initializer block.', da: 'Et final-instansfelt kan få sin værdi i en instansinitialiseringsblok.' }, 0],
+        [{ en: 'Writing final on a field makes the whole object immutable.', da: 'At skrive final på et felt gør hele objektet uforanderligt.' }, 1],
+        [{ en: 'You can add elements to a mutable ArrayList through a final reference.', da: 'Du kan tilføje elementer til en foranderlig ArrayList gennem en final-reference.' }, 0],
+        [{ en: 'A final field may be assigned during construction and updated later by a setter.', da: 'Et final-felt kan få en værdi under oprettelsen og senere få en ny værdi via en setter.' }, 1],
+      ],
+      explanation: {
+        en: 'An instance final field is assigned once during initialization or construction. A final reference cannot be assigned a new object, but the object it refers to may still be mutable.',
+        da: 'Et final-instansfelt får sin værdi én gang under initialisering eller oprettelse. En final-reference kan ikke tildeles et nyt objekt, men det objekt, den refererer til, kan stadig ændres.',
       },
     }),
 
@@ -1316,8 +1335,8 @@ public class Main {
       section: 'Encapsulation',
       topics: S10,
       prompt: {
-        en: 'age is private. Another class runs the lines shown below the class. What happens?',
-        da: 'age er privat. En anden klasse kører linjerne under klassen. Hvad sker der?',
+        en: 'Assume the lines below Person are in a separate top-level class. What happens?',
+        da: 'Antag, at linjerne under Person står i en separat klasse på øverste niveau. Hvad sker der?',
       },
       code: `public class Person {
     private int age;
@@ -1334,8 +1353,8 @@ person.age = -5;`,
       ],
       answer: 0,
       explanation: {
-        en: 'private means the field is accessible only within the Person class. Outside code must go through public methods, which can validate the value before it is stored.',
-        da: 'private betyder, at feltet kun kan tilgås i Person-klassen. Kode udefra skal gå gennem offentlige metoder, som kan validere værdien, før den gemmes.',
+        en: 'A separate top-level class cannot write Person.age directly. Person could expose a method that validates the value before writing the field.',
+        da: 'En separat klasse på øverste niveau kan ikke skrive direkte til Person.age. Person kan tilbyde en metode, der kontrollerer værdien, før den gemmes.',
       },
     }),
     b.multi({

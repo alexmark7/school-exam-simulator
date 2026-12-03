@@ -168,7 +168,7 @@ export const pool: NotePool = {
         da: 'Med `overflow: hidden` klippes den længere oversatte tekst af den faste højde. Prosa og formularer bør have en indholdsstyret højde, så de kan vokse.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-container-width',
       section: 'Flexible widths and constraints',
       prompt: {
@@ -187,6 +187,21 @@ export const pool: NotePool = {
       explanation: {
         en: '`min()` picks the smaller of the available width minus the side space and the 75rem cap. On narrow screens the percentage wins; on wide screens the cap does.',
         da: '`min()` vælger den mindste af den tilgængelige bredde minus sidepladsen og loftet på 75rem. På smalle skærme vinder procenten; på brede skærme vinder loftet.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'centered-container-width-bound',
+      section: 'Flexible widths and constraints',
+      prompt: {
+        en: 'Complete the second argument to min(). The centered container should be at most 75rem wide and leave at least 2rem of total side space when its containing block is at least 2rem wide.',
+        da: 'Udfyld det andet argument til min(). Den centrerede container skal højst være 75rem bred og efterlade mindst 2rem i alt ved siderne, når dens containing block er mindst 2rem bred.',
+      },
+      code: '.container {\n    width: min(100% - 2rem, {{answer}});\n    margin-inline: auto;\n}',
+      expected: '75rem',
+      language: 'css',
+      explanation: {
+        en: 'The first argument reserves the side space. The second caps the width at 75rem. min() chooses the smaller value.',
+        da: 'Det første argument reserverer plads ved siderne. Det andet sætter den øvre grænse til 75rem. min() vælger den mindste værdi.',
       },
     }),
 
@@ -485,8 +500,8 @@ export const pool: NotePool = {
       slug: 'min-width-zero-reflow',
       section: 'Overflow and reflow',
       prompt: {
-        en: 'A flex or grid item with long unbroken content refuses to shrink and pushes the page wider. Which declaration allows it to shrink?',
-        da: 'Et flex- eller grid-element med langt, ubrydeligt indhold nægter at krympe og gør siden bredere. Hvilken deklaration lader det krympe?',
+        en: 'A flex or grid item with long unbroken content refuses to shrink. Which declaration sets its minimum width to zero without changing how its text wraps?',
+        da: 'Et flex- eller grid-element med langt, ubrudt indhold bliver ikke smallere. Hvilken deklaration sætter dets minimumsbredde til nul uden at ændre tekstens ombrydning?',
       },
       options: [
         { en: '`min-width: 0` on the item', da: '`min-width: 0` på elementet' },
@@ -537,7 +552,7 @@ export const pool: NotePool = {
         da: '`width: 100%` tvinger selv et lille billede til at fylde kolonnen. `max-width: 100%` lader et stort billede krympe uden at forstørre en lille kilde.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-overflow-wrap',
       section: 'Overflow and reflow',
       prompt: {
@@ -551,6 +566,21 @@ export const pool: NotePool = {
       explanation: {
         en: '`overflow-wrap: anywhere` allows a long unbroken string to break and wrap instead of forcing the prose column wider.',
         da: '`overflow-wrap: anywhere` lader en lang, ubrydelig streng bryde og ombryde i stedet for at tvinge prosa-kolonnen bredere.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'overflow-wrap-min-content',
+      section: 'Overflow and reflow',
+      prompt: {
+        en: 'Fill in the overflow-wrap value that lets an unbroken word wrap as needed and counts those break points toward min-content size.',
+        da: 'Udfyld overflow-wrap med den værdi, der tillader ombrydning af et ubrudt ord ved behov og medregner de nye brudmuligheder i min-content-størrelsen.',
+      },
+      code: '.prose {\n    overflow-wrap: {{answer}};\n}',
+      expected: 'anywhere',
+      language: 'css',
+      explanation: {
+        en: 'anywhere introduces break opportunities that count when calculating min-content size. break-word wraps as needed too, but its extra break opportunities do not count for that size.',
+        da: 'anywhere tilføjer brudmuligheder, som medregnes i min-content-størrelsen. break-word tillader også ombrydning ved behov, men de ekstra brudmuligheder medregnes ikke.',
       },
     }),
   ],

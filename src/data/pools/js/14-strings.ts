@@ -126,8 +126,8 @@ export const pool: NotePool = {
       slug: 'last-character',
       section: '`length` and indexing',
       prompt: {
-        en: 'Write the expression that gives the last character of text, using a negative index.',
-        da: 'Skriv udtrykket, der giver det sidste tegn i text, ved hjælp af et negativt indeks.',
+        en: 'Assume text is nonempty and contains only ASCII characters. Get its last character with at(-1), slice(-1), or an index based on text.length.',
+        da: 'Antag, at text ikke er tom og kun indeholder ASCII-tegn. Hent det sidste tegn med at(-1), slice(-1) eller et indeks beregnet ud fra text.length.',
       },
       code: 'const last = {{answer}};',
       expected: 'text.at(-1)',
@@ -175,8 +175,8 @@ export const pool: NotePool = {
       slug: 'search-methods',
       section: 'Searching',
       prompt: {
-        en: 'Which methods answer "does this text contain that?" with a boolean? Select all that apply.',
-        da: 'Hvilke metoder svarer på "indeholder denne tekst det?" med en boolean? Vælg alle, der passer.',
+        en: 'Which methods return a boolean that says whether a string contains, starts with, or ends with the given text? Select all that apply.',
+        da: 'Hvilke metoder returnerer en boolesk værdi, der angiver, om en streng indeholder, begynder med eller slutter med den angivne tekst? Vælg alle relevante svar.',
       },
       options: [
         { en: 'includes()', da: 'includes()' },

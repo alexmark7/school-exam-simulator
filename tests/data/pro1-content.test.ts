@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveExamQuestions } from '../../src/core/exams/exam-selection';
 import { selectTopicPractice } from '../../src/core/exams/topic-practice';
-import { gradeExam } from '../../src/core/grading/grader';
+import { gradeExam, gradeQuestion } from '../../src/core/grading/grader';
 import { getCourse } from '../../src/domain/course-registry';
 import { validateImport } from '../../src/domain/validate-import';
 import { pro1CourseBundle } from '../../src/data/pro1/course';
@@ -127,6 +127,25 @@ describe('built-in PRO1 assessments', () => {
     const submitted = reloaded.submitAttempt(restored);
     expect(submitted.result).toMatchObject({ points: 1, maxPoints: 3 });
     expect(reloaded.retryAttempt(submitted).examSnapshot).toEqual(legacy.examSnapshot);
+  });
+
+  it('accepts a parenthesized predicate and prefix increment in new case loops only', () => {
+    const course = registeredPro1();
+    const loop = 'for (Exhibit item : items) { if ((item.needsInspection())) ++result; }';
+    const current = course.generators?.get('pro1.case.museum@2');
+    const shipped = course.generators?.get('pro1.case.museum@1');
+    expect(current).toBeDefined();
+    expect(shipped).toBeDefined();
+    expect(gradeQuestion(current!.build('seed', 'current').questions[3], { loop }).correct).toBe(true);
+    expect(gradeQuestion(shipped!.build('seed', 'shipped').questions[3], { loop }).correct).toBe(false);
+
+    const mock = course.exams.find(({ id }) => id === 'pro1.mock.exam')!;
+    const service = createAttemptService({ store: createMemoryAttemptStore(), getRegistration: getCourse });
+    const refs = service.createAttempt(mock).examSnapshot!.generated!.filter(({ generatorId }) =>
+      generatorId.startsWith('pro1.case.'),
+    );
+    expect(refs).toHaveLength(3);
+    expect(refs.every(({ generatorId }) => generatorId.endsWith('@2'))).toBe(true);
   });
 
   it('rejects a UML edge pointing to a class missing from the diagram', () => {

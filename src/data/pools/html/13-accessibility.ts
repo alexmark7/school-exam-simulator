@@ -372,7 +372,7 @@ export const pool: NotePool = {
         [
           {
             en: 'Content should remain readable and operable when enlarged.',
-            da: 'Indholdet skal forblive læseligt og betjeneligt, når det forstørres.',
+            da: 'Indholdet skal stadig kunne læses og bruges, når det forstørres.',
           },
           0,
         ],
@@ -400,7 +400,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'Enlarged content must stay readable and operable; flexible, wrapping layouts support that. Reduced motion is a user preference, and removing an effect must not remove the information.',
-        da: 'Forstørret indhold skal forblive læseligt og betjeneligt; fleksible, ombrydende layouts understøtter det. Reduceret bevægelse er en brugerpræference, og at fjerne en effekt må ikke fjerne informationen.',
+        da: 'Indholdet skal stadig kunne læses og bruges, når det forstørres. Det hjælper, hvis layoutet er fleksibelt og kan ombrydes. Brugeren kan foretrække mindre bevægelse, men oplysningerne skal stadig være tilgængelige, når en effekt fjernes.',
       },
     }),
 

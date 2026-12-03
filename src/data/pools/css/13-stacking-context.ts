@@ -107,8 +107,8 @@ export const pool: NotePool = {
       slug: 'beat-sibling-level',
       section: '`z-index`',
       prompt: {
-        en: 'Pick the smallest z-index value that puts .front above the entire .back group, popup included.',
-        da: 'Vælg den mindste z-index-værdi, der placerer .front over hele .back-gruppen, popup inkluderet.',
+        en: 'Both elements are in the same parent stacking context. Pick the smallest available z-index value that guarantees .front paints above all of .back, regardless of source order.',
+        da: 'Begge elementer er i samme overordnede stacking context. Vælg den mindste viste z-index-værdi, der placerer .front over hele .back uanset kilderækkefølgen.',
       },
       code: '.back {\n    position: relative;\n    z-index: 1;\n}\n.front {\n    position: relative;\n    z-index: {{level}};\n}',
       tokens: ['2', '999', '0', 'auto'],

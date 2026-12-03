@@ -42,7 +42,7 @@ export const pool: NotePool = {
       section: '`if`, `else if`, and `else`',
       prompt: {
         en: 'Complete the missing keyword so the middle branch runs only when the first branch did not match and score is 80 or higher.',
-        da: 'Udfyld det manglende søgeord, så den midterste gren kun kører, når den første gren ikke matchede, og score er 80 eller derover.',
+        da: 'Udfyld det manglende nøgleord, så den midterste gren kun kører, når den første betingelse er falsk, og score er 80 eller derover.',
       },
       code: 'const score = 85;\n\nif (score >= 90) {\n    console.log("A");\n} {{answer}} (score >= 80) {\n    console.log("B");\n} else {\n    console.log("C");\n}',
       expected: 'else if',
@@ -74,7 +74,7 @@ export const pool: NotePool = {
         da: 'En else er valgfri. Når betingelsen er falsk, og der ikke er en else, gør if\'en intet, og programmet fortsætter med Done.',
       },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'branch-order-bug',
       section: '`if`, `else if`, and `else`',
       prompt: {
@@ -86,6 +86,20 @@ export const pool: NotePool = {
       explanation: {
         en: 'Only the first matching branch runs, so the broad score >= 60 catches 95 first. Check the highest threshold first: score >= 90 before score >= 60.',
         da: 'Kun den første gren, der passer, kører, så den brede score >= 60 fanger 95 først. Kontrollér den højeste grænse først: score >= 90 før score >= 60.',
+      },
+    }), retired: true },
+    b.bug({
+      slug: 'branch-order-excellent-threshold',
+      section: '`if`, `else if`, and `else`',
+      prompt: {
+        en: 'Scores of at least 90 should log Excellent. Other scores of at least 60 should log Passed. This code logs Passed for 95. Mark the line that needs to change.',
+        da: 'En score på mindst 90 skal udskrive Excellent. Andre scorer på mindst 60 skal udskrive Passed. Koden udskriver Passed for 95. Markér den linje, der skal ændres.',
+      },
+      code: 'const score = 95;\n\nif (score >= 100) {\n    console.log("Excellent");\n} else if (score >= 60) {\n    console.log("Passed");\n} else {\n    console.log("Not passed");\n}',
+      line: 3,
+      explanation: {
+        en: 'Use score >= 90 in the first condition. It matches 95, so the Excellent branch runs and the later branches are skipped.',
+        da: 'Brug score >= 90 i den første betingelse. Den er sand for 95, så Excellent-grenen kører, og resten af kæden springes over.',
       },
     }),
 
@@ -301,7 +315,7 @@ export const pool: NotePool = {
         'function colour(f) {\n  const fruit = f;\n  let out = "";\n  const realLog = console.log;\n  console.log = (message) => { out = message; };\n  switch (fruit) {\n    {{answer}}:\n      console.log("Yellow");\n      break;\n    default:\n      console.log("Other");\n  }\n  console.log = realLog;\n  return out;\n}\nif (colour("banana") !== "Yellow") throw new Error("banana should give Yellow");\nif (colour("apple") !== "Other") throw new Error("apple should give Other");',
       explanation: {
         en: 'A case label starts with the keyword case followed by the value to compare with, here the string "banana".',
-        da: 'Et case-mærke starter med søgeordet case efterfulgt af værdien, der skal sammenlignes med, her strengen "banana".',
+        da: 'Et case-mærke starter med nøgleordet case efterfulgt af værdien, der skal sammenlignes med, her strengen "banana".',
       },
     }),
 

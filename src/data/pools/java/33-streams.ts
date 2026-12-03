@@ -150,8 +150,8 @@ export const pool: NotePool = {
         [{ en: 'Each stage processes every element completely before the next stage starts.', da: 'Hvert trin behandler alle elementer færdigt, før næste trin starter.' }, 1],
       ],
       explanation: {
-        en: 'A pipeline is a source, zero or more intermediate operations and one terminal operation. Intermediate operations are lazy, and elements flow through the stages one at a time rather than one full pass per stage. forEach is terminal and returns void, so nothing can follow it.',
-        da: 'En pipeline består af en kilde, nul eller flere mellemoperationer og én terminaloperation. Mellemoperationer er dovne, og elementerne strømmer gennem trinene ét ad gangen i stedet for ét helt gennemløb pr. trin. forEach er terminal og returnerer void, så der kan ikke komme noget bagefter.',
+        en: 'A terminal operation triggers evaluation of the pipeline. Stateless stages can process elements one at a time, but sorted() may need to buffer the whole input, and short-circuiting may skip elements. forEach is terminal and returns void.',
+        da: 'En terminaloperation starter evalueringen af pipelinen. Trin uden tilstand kan behandle elementerne enkeltvis, men sorted() kan have brug for at gemme hele inputtet, og operationer som findFirst() kan stoppe tidligt. forEach er en terminaloperation og returnerer void.',
       },
     }),
 
@@ -349,8 +349,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Chaining two filters keeps the elements that survive both conditions — the same as combining the two conditions with && inside one predicate. || would keep nearly every element, and map transforms elements instead of filtering them.',
-        da: 'To kædede filtre beholder de elementer, der overlever begge betingelser — ligesom at kombinere de to betingelser med && i ét prædikat. || ville beholde næsten alle elementer, og map omdanner elementer i stedet for at filtrere dem.',
+        en: 'Both filters must pass, like two conditions joined by &&. With ||, every non-null string passes because every length meets at least one of the conditions. map would replace each name with a boolean.',
+        da: 'Begge filtre skal være sande, ligesom to betingelser forbundet med &&. Med || består alle strenge, der ikke er null, fordi alle længder opfylder mindst én betingelse. map ville erstatte hvert navn med en boolesk værdi.',
       },
     }),
 
@@ -546,8 +546,8 @@ export const pool: NotePool = {
       slug: 'distinct-equals',
       section: 'Sorting and removing duplicates',
       prompt: {
-        en: 'Point is a class without its own equals and hashCode. Two separately created Point objects hold the same x and y. What does distinct() do with them in a stream?',
-        da: 'Point er en klasse uden egen equals og hashCode. To separat oprettede Point-objekter har samme x og y. Hvad gør distinct() med dem i en stream?',
+        en: 'Point inherits equals() and hashCode() from Object. Two separately created Point objects hold the same x and y. What does distinct() do with them in a stream?',
+        da: 'Point arver equals() og hashCode() fra Object. To separat oprettede Point-objekter har samme x og y. Hvad gør distinct() med dem i en stream?',
       },
       options: [
         { en: 'It keeps both, because equality depends on the equals implementation', da: 'Den beholder begge, fordi lighed afhænger af equals-implementeringen' },
@@ -557,8 +557,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'distinct() removes equal elements, and for objects equality comes from their equals and hashCode implementations. Without one, two separately created objects are not equal, even with identical fields.',
-        da: 'distinct() fjerner ens elementer, og for objekter kommer ligheden fra deres equals- og hashCode-implementeringer. Uden en er to separat oprettede objekter ikke ens, heller ikke med identiske felter.',
+        en: 'distinct() removes duplicates according to equals(). The inherited Object.equals() checks whether the two references point to the same object. Matching field values do not make the points equal.',
+        da: 'distinct() fjerner dubletter ud fra equals(). Den nedarvede Object.equals() undersøger, om referencerne peger på samme objekt. Ens feltværdier gør ikke de to punkter ens.',
       },
     }),
     b.single({

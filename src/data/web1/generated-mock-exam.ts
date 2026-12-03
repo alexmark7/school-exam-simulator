@@ -1,12 +1,9 @@
 import { generateWeb1Mock } from '../generate-web1-mock';
 
 /**
- * The default generated WEB1 mock exam.
- *
- * Built from a fixed, recorded seed so the shipped bank and exam are
- * reproducible: the same seed always regenerates the same item IDs, prompts,
- * and answers. Practice attempts that want a different variation generate
- * with their own attempt seed through `generateWeb1Mock(seed)`.
+ * A reproducible WEB1 bank and page layout from a recorded seed.
+ * The live mock is assembled by drawExam using versioned page scenarios
+ * and questions from the topic pools.
  */
 export const WEB1_GENERATED_MOCK_SEED = 'web1-generated-mock-v1';
 

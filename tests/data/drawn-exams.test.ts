@@ -47,7 +47,13 @@ describe('drawn PRO1 mock', () => {
     const mock = examOf(pro1(), 'pro1.mock.exam');
     expect(mock.version).toBe(4);
     expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'pro1.mock.draw' });
-    expect([...pro1().generators!.values()].filter((generator) => generator.typeKey === 'case')).toHaveLength(12);
+    const blueprint = pro1().drawBlueprints?.find(({ id }) => id === 'pro1.mock.draw');
+    const caseIds = blueprint?.pages.find(({ scenario }) => scenario)?.scenario?.generatorIds ?? [];
+    expect(new Set(caseIds).size).toBe(12);
+    for (const id of caseIds) {
+      expect(pro1().generators?.get(id)?.typeKey).toBe('case');
+      expect(pro1().generators?.get(id.replace(/@2$/, '@1'))?.typeKey).toBe('case');
+    }
   });
 
   it('draws 40 questions on 12 pages, never optional topics, and three different UML cases', () => {
@@ -136,7 +142,11 @@ describe('drawn WEB1 mock', () => {
       ).toEqual(WEB1_COUNTS);
       expect(questions).toHaveLength(40);
       expect(exam.generated?.filter(({ generatorId }) => generatorId.startsWith('web1.scenario.')).map((ref) => ref.generatorId)).toEqual(
-        WEB1_COUNTS.map((_, index) => `web1.scenario.page-${String(index + 1).padStart(2, '0')}@1`),
+        WEB1_COUNTS.map((_, index) => {
+          const nn = String(index + 1).padStart(2, '0');
+          const version = ['01', '02', '03', '04', '06', '08'].includes(nn) ? 2 : 1;
+          return `web1.scenario.page-${nn}@${version}`;
+        }),
       );
       questions.forEach(expectFullMarks);
       questions
@@ -144,6 +154,35 @@ describe('drawn WEB1 mock', () => {
         .forEach((question) => scenarioPrompts.add(JSON.stringify(question)));
     }
     expect(scenarioPrompts.size).toBeGreaterThan(18 * 10);
+  });
+
+  it('distinguishes let from const in the new declaration scenario without changing old snapshots', () => {
+    const seed = 'audit-0:web1.generated.page-08';
+    const old = web1().generators!.get('web1.scenario.page-08@1')!.build(seed, 'old').questions[0];
+    const current = web1().generators!.get('web1.scenario.page-08@2')?.build(seed, 'new').questions[0];
+    expect(old.type).toBe('matching');
+    expect(current?.type).toBe('matching');
+    if (old.type !== 'matching' || current?.type !== 'matching') throw new Error('Expected declaration matching');
+    expect(old.targets.map(({ id }) => id)).toContain('target-const');
+    expect(old.fragments.find(({ id }) => id === 'stmt-tdz')?.label).toBe(
+      'Throws a ReferenceError before its declaration inside the block',
+    );
+    expect(current.fragments.find(({ id }) => id === 'stmt-tdz')).toMatchObject({
+      label: expect.stringContaining('Can be reassigned'),
+      labelDa: expect.stringContaining('tildeles en ny værdi'),
+    });
+    expect(current.grading).toEqual(old.grading);
+  });
+
+  it('does not give the correct generated grid option a fixed display label', () => {
+    const grid = web1().generators!.get('web1.scenario.page-04@2');
+    expect(grid).toBeDefined();
+    const labels = SEEDS.map((seed) => {
+      const question = grid!.build(seed, 'grid').questions[0];
+      if (question.type !== 'visual-choice') throw new Error('Expected grid choices');
+      return question.choices.find(({ id }) => id === 'choice-spanning')?.label;
+    });
+    expect(new Set(labels)).toEqual(new Set(['Layout 1', 'Layout 2', 'Layout 3']));
   });
 
   it('splits each generated page into seed-dependent scenario items and stable pool items', () => {

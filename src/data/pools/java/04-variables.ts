@@ -106,7 +106,7 @@ export const pool: NotePool = {
         da: 'En int gemmer kun heltal, så kommatallet 3.14 kan ikke tildeles den. Linje 2 skal deklarere variablen som double price = 3.14;.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'sort-types-by-value',
       section: 'Common types',
       prompt: {
@@ -132,8 +132,35 @@ export const pool: NotePool = {
         en: 'int, long, short and byte are whole-number types; double and float are decimal types. char stores a character and boolean stores true or false, so neither is a number.',
         da: 'int, long, short og byte er heltalstyper; double og float er kommatalstyper. char gemmer et tegn, og boolean gemmer true eller false, så ingen af dem er tal.',
       },
+    }), retired: true },
+    b.categorise({
+      slug: 'sort-primitive-types',
+      section: 'Common types',
+      prompt: {
+        en: 'Sort each primitive type by its classification in Java.',
+        da: 'Inddel de primitive typer efter, hvordan Java klassificerer dem.',
+      },
+      categories: [
+        { en: 'Integral type', da: 'Heltalstype' },
+        { en: 'Floating-point type', da: 'Flydende kommatalstype' },
+        { en: 'Boolean type', da: 'Boolesk type' },
+      ],
+      items: [
+        [{ en: 'int', da: 'int' }, 0],
+        [{ en: 'long', da: 'long' }, 0],
+        [{ en: 'short', da: 'short' }, 0],
+        [{ en: 'byte', da: 'byte' }, 0],
+        [{ en: 'double', da: 'double' }, 1],
+        [{ en: 'float', da: 'float' }, 1],
+        [{ en: 'char', da: 'char' }, 0],
+        [{ en: 'boolean', da: 'boolean' }, 2],
+      ],
+      explanation: {
+        en: 'Java classifies char as an integral type. It stores one UTF-16 code unit as an unsigned 16-bit value. float and double are floating-point types, and boolean holds true or false.',
+        da: 'Java klassificerer char som en heltalstype. Den gemmer én UTF-16-kodeenhed som en 16-bit-værdi uden fortegn. float og double er flydende kommatalstyper, og boolean gemmer true eller false.',
+      },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'type-facts',
       section: 'Common types',
       prompt: {
@@ -151,20 +178,39 @@ export const pool: NotePool = {
         en: 'long is 64-bit, short is 16-bit and byte is 8-bit. char holds one character, while true and false belong to boolean, never to double.',
         da: 'long er 64-bit, short er 16-bit og byte er 8-bit. char gemmer ét tegn, mens true og false hører til boolean og aldrig til double.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'primitive-type-facts',
+      section: 'Common types',
+      prompt: {
+        en: 'Is each statement about Java primitive types true or false?',
+        da: 'Er hvert udsagn om Javas primitive typer sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'long is a 64-bit integer.', da: 'long er et 64-bit heltal.' }, 0],
+        [{ en: 'short is an 8-bit integer.', da: 'short er et 8-bit heltal.' }, 1],
+        [{ en: 'byte is an 8-bit integer.', da: 'byte er et 8-bit heltal.' }, 0],
+        [{ en: 'A char holds one UTF-16 code unit.', da: 'En char gemmer én UTF-16-kodeenhed.' }, 0],
+        [{ en: 'A double can hold true or false.', da: 'En double kan gemme true eller false.' }, 1],
+      ],
+      explanation: {
+        en: 'long is 64-bit, short is 16-bit and byte is 8-bit. One char holds a single UTF-16 code unit. Some Unicode characters need two. Only boolean holds true or false.',
+        da: 'long er 64 bit, short er 16 bit, og byte er 8 bit. En char gemmer én UTF-16-kodeenhed. Nogle Unicode-tegn kræver to. Kun boolean gemmer true eller false.',
+      },
     }),
     b.typed({
       slug: 'declare-boolean-passed',
       section: 'Common types',
       prompt: {
-        en: 'Declare a boolean variable named passed and give it the value true. Write one statement.',
-        da: 'Deklarér en boolean-variabel med navnet passed, og giv den værdien true. Skriv én sætning.',
+        en: 'Declare a variable called passed with the explicit type boolean and initialize it to true. It must be possible to reassign it later.',
+        da: 'Deklarér variablen passed med den eksplicitte type boolean og startværdien true. Den skal kunne tildeles en ny værdi senere.',
       },
       code: 'static void showResult() {\n{{answer}}\n    System.out.println(passed);\n}',
       expected: 'boolean passed = true;',
       codeCheck:
         'public class Main {\n    static void showResult() {\n        {{answer}}\n        if (passed != true) throw new AssertionError("not true");\n        passed = false;\n        if (passed) throw new AssertionError("not a variable");\n    }\n\n    public static void main(String[] args) {\n        showResult();\n    }\n}',
       explanation: {
-        en: 'The type boolean is followed by the name passed and the value true. Javas boolean literals are lowercase true and false.',
+        en: 'Write the type boolean, then the name passed and the initializer true. Java’s boolean literals are lowercase true and false.',
         da: 'Typen boolean efterfølges af navnet passed og værdien true. Javas boolean-literaler skrives med små bogstaver: true og false.',
       },
     }),

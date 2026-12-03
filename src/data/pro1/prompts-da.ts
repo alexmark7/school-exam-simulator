@@ -76,7 +76,7 @@ export const pro1PromptsDa: Readonly<Record<string, string>> = {
   's11.printing':
     'Hvad udskriver System.out.println(badge), hvis badge.toString() returnerer "VIP"?',
   's12.one-many': 'Hvad er den præcise multiplicitet i Library-enden set fra én Book i diagrammet?',
-  's12.multiple': 'Udfyld felttyperne for én leder og nul eller flere medlemmer.',
+  's12.multiple': 'Udfyld felttyperne, så et hold kan gemme højst én leder og nul eller flere medlemmer.',
   's12.optional': 'Hvilket udsagn følger af diagrammet?',
   's12.many-both': 'Hvor mange workshops må én deltager være med i?',
   's12.maintain-link':
@@ -95,7 +95,7 @@ export const pro1PromptsDa: Readonly<Record<string, string>> = {
   's14.base-constructor':
     'Send name videre til superklassens konstruktør. Antag, at Asset kun har konstruktøren Asset(String name).',
   's14.safe-downcast':
-    'Hvilken test garanterer, at item ikke er null og kan typekonverteres til Video, når testen er sand?',
+    'Antag, at item er deklareret som Asset, og at Video arver fra Asset. Hvilken test garanterer, at item ikke er null og kan typekonverteres til Video, når testen er sand?',
   's14.abstract-interface':
     'Angiv, om hvert udsagn om abstrakte klasser og interfaces er sandt eller falsk.',
   's14.arrow': 'Den hule trekant sidder ved Shape. Hvad viser generaliseringslinjen i UML?',

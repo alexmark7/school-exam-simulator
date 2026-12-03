@@ -228,8 +228,8 @@ export const pool: NotePool = {
       slug: 'filter-greater-than',
       section: 'Iterating and transforming',
       prompt: {
-        en: 'Complete the filter so big contains only the numbers greater than 10. Name the parameter number.',
-        da: 'Udfyld filteret, så big kun indeholder tallene større end 10. Kald parameteren number.',
+        en: 'Use an arrow function with an expression body so big contains only numbers greater than 10. Name the parameter number.',
+        da: 'Brug en arrow-funktion med et udtryk som funktionskrop, så big kun indeholder tal større end 10. Kald parameteren number.',
       },
       code: 'const numbers = [5, 12, 30, 8];\nconst big = numbers.filter({{answer}});',
       expected: 'number => number > 10',
@@ -237,7 +237,7 @@ export const pool: NotePool = {
       codeCheck:
         'const numbers = [5, 12, 30, 8];\nconst big = numbers.filter({{answer}});\nif (big.join(",") !== "12,30") throw new Error("big must be 12 and 30, got " + big);\nif (numbers.length !== 4) throw new Error("filter must not change numbers");',
       explanation: {
-        en: 'filter() keeps the elements for which the callback returns true. number > 10 is only true for 12 and 30, and the original array is unchanged.',
+        en: 'filter() keeps elements whose callback result is truthy. Here the callback returns true for 12 and 30. The original array is unchanged.',
         da: 'filter() beholder de elementer, hvor tilbagekaldsfunktionen returnerer true. number > 10 er kun sandt for 12 og 30, og det oprindelige array er uændret.',
       },
     }),
@@ -331,8 +331,8 @@ export const pool: NotePool = {
       slug: 'numeric-comparator',
       section: 'Sorting and reversing',
       prompt: {
-        en: 'Complete the comparator so sorted goes from the lowest to the highest score.',
-        da: 'Udfyld sammenligningsfunktionen, så sorted går fra det laveste til det højeste tal.',
+        en: 'Sort the scores in ascending order with an arrow function that returns a subtraction. Use a and b or x and y as the parameter names.',
+        da: 'Sortér resultaterne i stigende rækkefølge med en arrow-funktion, der returnerer en subtraktion. Brug a og b eller x og y som parameternavne.',
       },
       code: 'const scores = [88, 7, 105];\nconst sorted = [...scores].sort({{answer}});',
       expected: '(a, b) => a - b',

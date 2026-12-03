@@ -278,7 +278,7 @@ export const pro1AnswersDa1: DanishOverlay = {
   //   | };
   "pro1.s04.arrow": {
     // EN: The SAT arrow case supplies 4 and does not fall through to default.
-    "explanationDa": 'Arrow-caset for SAT giver 4 og falder ikke igennem til default.',
+    "explanationDa": 'SAT-grenen med -> giver 4. default-grenen bliver ikke udført.',
     // EN: 4
     "options.option-1": '4',
     // EN: 0
@@ -579,7 +579,7 @@ export const pro1AnswersDa1: DanishOverlay = {
   // Prompt: Given record Ticket(int seat, String zone) {}, which expression calls the generated public accessor for seat on Ticket ticket?
   "pro1.s07.accessor": {
     // EN: The generated public accessor is named exactly like the record component.
-    "explanationDa": 'Den genererede public accessor hedder nøjagtigt som record-komponenten.',
+    "explanationDa": 'Den genererede offentlige læsemetode har samme navn som record-komponenten.',
     // EN: ticket.getSeat()
     "options.option-1": 'ticket.getSeat()',
     // EN: ticket.seat()

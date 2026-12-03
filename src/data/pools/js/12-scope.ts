@@ -250,8 +250,8 @@ export const pool: NotePool = {
       slug: 'make-adder',
       section: 'Closures',
       prompt: {
-        en: 'Complete makeAdder so the returned function adds amount to its argument. Use an arrow function or a function expression.',
-        da: 'Udfyld makeAdder, så den returnerede funktion lægger amount til sit argument. Brug en arrow-funktion eller et funktionsudtryk.',
+        en: 'Complete makeAdder with one parameter named value. Use either an arrow function with an expression body for the sum, or a function expression that returns value + amount.',
+        da: 'Udfyld makeAdder med én parameter ved navn value. Brug enten en arrow-funktion med summen som udtryk, eller et funktionsudtryk, der returnerer value + amount.',
       },
       code: 'function makeAdder(amount) {\n  return {{answer}};\n}',
       expected: '(value) => value + amount',

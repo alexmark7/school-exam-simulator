@@ -24,8 +24,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A one-to-many relationship holds a collection of references, commonly an ArrayList<Player>. A single Player field would be one-to-one, and the element type must be Player.',
-        da: 'En en-til-mange-relation indeholder en samling af referencer, typisk en ArrayList<Player>. Et enkelt Player-felt ville være en-til-en, og elementtypen skal være Player.',
+        en: 'An ArrayList<Player> holds references to multiple players. A single Player field can reference at most one player per team, but it does not say how many teams may reference that player.',
+        da: 'En ArrayList<Player> rummer referencer til flere spillere. Et enkelt Player-felt kan henvise til højst én spiller pr. hold, men siger ikke, hvor mange hold der må henvise til den samme spiller.',
       },
     }),
     b.output({
@@ -1035,8 +1035,8 @@ export const pool: NotePool = {
       section: 'Shallow vs Deep Copy',
       topics: ['pro1.s13'],
       prompt: {
-        en: 'Each snippet copies an object or a list. Sort it: does the copy still share the original parts (shallow), or are the parts copied too (deep)?',
-        da: 'Hvert udsnit kopierer et objekt eller en liste. Sortér det: deler kopien stadig originalens dele (overfladisk), eller kopieres delene også (dyb)?',
+        en: 'Assume new Room(room) and new Window(other.window) copy all nested mutable state. In each snippet, does the copy share mutable objects with the original (shallow), or does it copy them too (deep)?',
+        da: 'Antag, at new Room(room) og new Window(other.window) også kopierer alle indlejrede foranderlige data. Deler hver kopi foranderlige objekter med originalen (lav kopi), eller kopierer den dem også (dyb kopi)?',
       },
       categories: [
         { en: 'Shallow copy', da: 'Overfladisk kopi' },
@@ -1057,8 +1057,8 @@ export const pool: NotePool = {
         [{ en: 'this.window = new Window(other.window);', da: 'this.window = new Window(other.window);' }, 1],
       ],
       explanation: {
-        en: 'Only creating new Room or Window objects makes a deep copy. A new list, clone or a plain field assignment still shares the original objects.',
-        da: 'Først når der oprettes nye Room- eller Window-objekter, bliver kopien dyb. En ny liste, clone eller en almindelig felttildeling deler stadig de oprindelige objekter.',
+        en: 'With the stated constructors, the new Room and Window objects have independent mutable state. Copying a list structure or assigning a reference alone still shares the objects it points to.',
+        da: 'Med de angivne konstruktører har de nye Room- og Window-objekter deres egne foranderlige data. Hvis du kun kopierer listen eller tildeler en reference, deles de objekter, referencerne peger på.',
       },
     }),
 

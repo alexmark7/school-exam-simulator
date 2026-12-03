@@ -96,7 +96,7 @@ export interface GeneratedPageSpec {
   title: string;
   baseId: string;
   /** Builds the shared page materials and returns this page's question specs. */
-  build: (rng: Rng) => { materials: Material[]; questions: GeneratedQuestionSpec[] };
+  build: (rng: Rng, version: 1 | 2) => { materials: Material[]; questions: GeneratedQuestionSpec[] };
 }
 
 const PLACEHOLDER = web1Provenance('generated');
@@ -122,7 +122,7 @@ const NESTING_ELEMENTS = [
   { open: '<mark>', close: '</mark>', effect: 'highlighted', effectDa: 'fremhævet med markering', id: 'mark' },
 ] as const;
 
-function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+function page01(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const semanticPicks = rng.shuffle(SEMANTIC_ELEMENTS).slice(0, 3);
   const tiles = rng.shuffle([...semanticPicks, ...NON_SEMANTIC_ELEMENTS]);
   const expectedCategorisation: Record<string, string> = {};
@@ -142,6 +142,7 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
   const distractorTokens = rng
     .shuffle(NESTING_ELEMENTS.filter((element) => !nestingChoice.includes(element)))
     .slice(0, 2);
+  const requiredElements = nestingChoice.map((element) => element.open).sort().join(', ');
 
   return {
     materials: [],
@@ -164,7 +165,10 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
           }),
       },
       {
-        id: 'web1.gen.p01.q02',
+         id: 'web1.gen.p01.q02',
+        ...(version === 2 ? {
+          promptDa: 'Antag, at dokumentet bruger sin egen URL som base, og at mailhåndtering er konfigureret. Match hvert link med den handling, det beder om.',
+        } : {}),
         baseId: 'web1.gen.p01.link-behaviour',
         topics: ['web1.html-fundamentals'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: links and URL forms)`],
@@ -172,7 +176,9 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
         difficulty: 'introductory',
         create: () =>
           web1Matching('web1.gen.p01.q02', {
-            prompt: 'Match each HTML <a> element with what happens when it is clicked.',
+            prompt: version === 2
+              ? 'Assume the document uses its own URL as its base and has a mail handler configured. Match each link with the behavior it requests.'
+              : 'Match each HTML <a> element with what happens when it is clicked.',
             topics: ['web1.html-fundamentals'],
             provenance: PLACEHOLDER,
             fragments: [
@@ -185,9 +191,9 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
               ),
             ],
             targets: [
-              tile('target-new-tab', 'Opens a new browser tab'),
+              tile('target-new-tab', version === 2 ? 'Opens in a new tab or window' : 'Opens a new browser tab'),
               tile('target-section', 'Navigates to a section on the same page'),
-              tile('target-email', 'Opens the default email application'),
+              tile('target-email', version === 2 ? 'Uses the configured mail handler' : 'Opens the default email application'),
               tile('target-page', 'Navigates to another page on the same website'),
             ],
             oneToOne: true,
@@ -205,7 +211,9 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
       },
       {
         id: 'web1.gen.p01.q03',
-        promptDa: `Placér HTML-tags, så de er korrekt indlejret. Teksten "${nestingText}" skal vises sådan: ${nestingChoice.map((element) => element.effectDa).join(', ')}.`,
+        promptDa: version === 2
+          ? `Omgiv teksten med disse tre elementer: ${requiredElements}. Du bestemmer rækkefølgen af starttaggene. Luk de inderste elementer først.`
+          : `Placér HTML-tags, så de er korrekt indlejret. Teksten "${nestingText}" skal vises sådan: ${nestingChoice.map((element) => element.effectDa).join(', ')}.`,
         baseId: 'web1.gen.p01.nesting',
         topics: ['web1.html-fundamentals'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: document structure and nesting)`],
@@ -213,9 +221,11 @@ function page01(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
         difficulty: 'intermediate',
         create: () =>
           web1CodeCompletion('web1.gen.p01.q03', {
-            prompt: `Arrange the HTML tags so that they are nested correctly. The text "${nestingText}" should be ${nestingChoice
-              .map((element) => element.effect)
-              .join(', ')}.`,
+            prompt: version === 2
+              ? `Wrap the text in these three elements: ${requiredElements}. Choose any opening order and close the innermost elements first.`
+              : `Arrange the HTML tags so that they are nested correctly. The text "${nestingText}" should be ${nestingChoice
+                .map((element) => element.effect)
+                .join(', ')}.`,
             topics: ['web1.html-fundamentals'],
             provenance: PLACEHOLDER,
             code: `<p>\n    {{slot-01}}{{slot-02}}{{slot-03}}${nestingText}{{slot-04}}{{slot-05}}{{slot-06}}\n</p>`,
@@ -296,7 +306,7 @@ function permutations(count: number): number[][] {
  * Page 2 - CSS Fundamentals
  * ------------------------------------------------------------------ */
 
-function page02(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+function page02(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const siteName = rng.pick(['Harbor Cafe', 'Northside Books', 'Copper Kettle', 'Maple Studio']);
   const className = rng.pick(['content', 'card', 'panel']);
   const idName = rng.pick(['products', 'gallery', 'menu']);
@@ -372,6 +382,7 @@ p {
     questions: [
       {
         id: 'web1.gen.p02.q01',
+        ...(version === 2 ? { promptDa: 'Hvad er den samlede bredde af hvert <div>-element?' } : {}),
         baseId: 'web1.gen.p02.box-model-width',
         topics: ['web1.css-fundamentals'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: box model)`],
@@ -380,7 +391,9 @@ p {
         difficulty: 'intermediate',
         create: () =>
           web1Single('web1.gen.p02.q01', {
-            prompt: 'What is the total width of the <div> elements?',
+            prompt: version === 2
+              ? 'What is the total width of each <div>, including its padding and borders?'
+              : 'What is the total width of the <div> elements?',
             topics: ['web1.css-fundamentals'],
             provenance: PLACEHOLDER,
             options: rng.shuffle([
@@ -421,6 +434,9 @@ p {
       },
       {
         id: 'web1.gen.p02.q03',
+        ...(version === 2 ? {
+          promptDa: 'Match selektorerne med deres specificitet og inline-deklarationen med dens plads i kaskaden. Antag, at alle deklarationer har samme vigtighed og stammer fra webstedet.',
+        } : {}),
         baseId: 'web1.gen.p02.specificity',
         topics: ['web1.css-fundamentals'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: selectors and specificity)`],
@@ -428,20 +444,22 @@ p {
         difficulty: 'intermediate',
         create: () =>
           web1Matching('web1.gen.p02.q03', {
-            prompt: 'The website uses different CSS selectors. Match the selector with its specificity level.',
+            prompt: version === 2
+              ? 'Match the selectors with their specificity and the inline declaration with its place in the cascade. Assume same-importance author declarations.'
+              : 'The website uses different CSS selectors. Match the selector with its specificity level.',
             topics: ['web1.css-fundamentals'],
             provenance: PLACEHOLDER,
             fragments: [
               tile('frag-element', 'div'),
               tile('frag-class', `.${className}`),
               tile('frag-id', `#${idName}`),
-              tile('frag-inline', 'style=""'),
+              tile('frag-inline', version === 2 ? `style="color: ${inlineColor};"` : 'style=""'),
             ],
             targets: [
               tile('target-lowest', 'Lowest specificity'),
               tile('target-medium', 'Medium specificity'),
               tile('target-high', 'High specificity'),
-              tile('target-highest', 'Highest specificity'),
+              tile('target-highest', version === 2 ? 'Takes precedence over the stylesheet rules' : 'Highest specificity'),
             ],
             oneToOne: true,
             grading: {
@@ -464,7 +482,7 @@ p {
  * Page 3 - Responsive Design
  * ------------------------------------------------------------------ */
 
-function page03(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+function page03(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const t1 = rng.pick([700, 750, 800, 850, 900]);
   const t2 = rng.pick([400, 450, 500, 550]);
   const band = rng.int(3);
@@ -499,7 +517,9 @@ function page03(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
     questions: [
       {
         id: 'web1.gen.p03.q01',
-        promptDa: `Hvor mange kolonner vises ved en skærmbredde på ${width}px? Brug koden nedenfor.`,
+        promptDa: version === 2
+          ? `Hvor mange kolonner vises, når browserens visningsområde er ${width} px bredt? Brug koden nedenfor.`
+          : `Hvor mange kolonner vises ved en skærmbredde på ${width}px? Brug koden nedenfor.`,
         baseId: 'web1.gen.p03.media-query-columns',
         topics: ['web1.responsive-design'],
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: responsive design and media queries)`],
@@ -507,7 +527,9 @@ function page03(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
         difficulty: 'intermediate',
         create: () =>
           web1Single('web1.gen.p03.q01', {
-            prompt: `How many columns are shown at ${width}px screen width (see code below)?`,
+            prompt: version === 2
+              ? `How many columns are displayed at a viewport width of ${width}px? Use the code below.`
+              : `How many columns are shown at ${width}px screen width (see code below)?`,
             topics: ['web1.responsive-design'],
             provenance: PLACEHOLDER,
             options: [
@@ -620,7 +642,7 @@ function layoutCells(choiceId: string, cells: PlacedCell[]): {
   }));
 }
 
-function page04(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+function page04(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const columns = rng.pick([2, 3]);
   const gap = rng.pick([8, 10, 12]);
   const labels = ['A', 'B', 'C', 'D'];
@@ -688,12 +710,8 @@ function page04(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
         sourceRefs: [NOTE_ANALYSIS_HTML_CSS, `${NOTE_ARCHIVE_HTML_CSS} (concept: Grid)`],
         learningObjective: 'Predict how auto-placement arranges items when one item spans every column.',
         difficulty: 'intermediate',
-        create: () =>
-          web1VisualChoice('web1.gen.p04.q01', {
-            prompt: 'How will the items be placed in the grid?',
-            topics: ['web1.css-grid'],
-            provenance: PLACEHOLDER,
-            choices: rng.shuffle([
+        create: () => {
+          const choices = rng.shuffle([
               {
                 id: 'choice-spanning',
                 label: 'Layout 1',
@@ -709,9 +727,21 @@ function page04(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
                 label: 'Layout 3',
                 layout: layoutCells('choice-doubled', doubled),
               },
-            ]),
-            grading: { mode: 'visual-choice', maxPoints: 1, expected: 'choice-spanning' },
-          }),
+          ]);
+          return {
+            ...web1VisualChoice('web1.gen.p04.q01', {
+              prompt: 'How will the items be placed in the grid?',
+              topics: ['web1.css-grid'],
+              provenance: PLACEHOLDER,
+              choices: version === 2
+                ? choices.map((choice, index) => ({ ...choice, label: `Layout ${index + 1}`, labelDa: `Gitter ${index + 1}` }))
+                : choices,
+              grading: { mode: 'visual-choice', maxPoints: 1, expected: 'choice-spanning' },
+            }),
+            // These choices were already shuffled before assigning their display numbers.
+            ...(version === 2 ? { fixedOrder: true } : {}),
+          };
+        },
       },
       {
         id: 'web1.gen.p04.q02',
@@ -852,13 +882,16 @@ function page05(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
  * Page 6 - Web Accessibility
  * ------------------------------------------------------------------ */
 
-function page06(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
-  const photo = rng.pick(['harbour.jpg', 'reading-room.jpg', 'pottery.jpg']);
-  const [description, descriptionDa] = rng.pick([
-    ['Fishing boats in the harbour at sunset', 'Fiskerbåde i havnen ved solnedgang'],
-    ['Students reading at long wooden tables', 'Studerende læser ved lange træborde'],
-    ['A potter shaping a clay bowl', 'En keramiker former en lerskål'],
-  ] as const);
+function page06(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+  const photos = [
+    ['harbour.jpg', 'Fishing boats in the harbour at sunset', 'Fiskerbåde i havnen ved solnedgang'],
+    ['reading-room.jpg', 'Students reading at long wooden tables', 'Studerende læser ved lange træborde'],
+    ['pottery.jpg', 'A potter shaping a clay bowl', 'En keramiker former en lerskål'],
+  ] as const;
+  const [photo, matchedDescription, matchedDescriptionDa] = rng.pick(photos);
+  const [, description, descriptionDa] = version === 1
+    ? rng.pick(photos)
+    : [photo, matchedDescription, matchedDescriptionDa];
   return {
     materials: [],
     questions: [
@@ -880,9 +913,15 @@ function page06(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
             topics: ['web1.web-accessibility'],
             provenance: PLACEHOLDER,
             options: rng.shuffle([
-              option('opt-descriptive-alt', `<img src="${photo}" alt="${description}">`),
+              {
+                ...option('opt-descriptive-alt', `<img src="${photo}" alt="${description}">`),
+                ...(version === 2 ? { labelDa: `<img src="${photo}" alt="${descriptionDa}">` } : {}),
+              },
               option('opt-missing-alt', `<img src="${photo}">`),
-              option('opt-generic-alt', `<img src="${photo}" alt="image">`),
+              {
+                ...option('opt-generic-alt', `<img src="${photo}" alt="image">`),
+                ...(version === 2 ? { labelDa: `<img src="${photo}" alt="billede">` } : {}),
+              },
               option('opt-empty-alt', `<img src="${photo}" alt="">`),
             ]),
             grading: { mode: 'exact', maxPoints: 1, expected: 'opt-descriptive-alt' },
@@ -985,7 +1024,14 @@ const DECLARATION_STATEMENTS = [
   { id: 'stmt-tdz', text: 'Throws a ReferenceError before its declaration inside the block', keyword: 'let' },
 ] as const;
 
-function page08(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+const DECLARATION_STATEMENTS_V2: Readonly<Record<string, string>> = {
+  'stmt-function-scope': 'Has function scope rather than block scope when declared inside a function',
+  'stmt-initial-value': 'Requires an initializer in a standalone declaration',
+  'stmt-hoisted-undefined': 'Can be read as undefined before the declaration inside a function',
+  'stmt-tdz': 'Can be reassigned, but reading it before its declaration within the same block throws ReferenceError',
+};
+
+function page08(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const statements = rng.shuffle([...DECLARATION_STATEMENTS]).slice(0, 3);
   const keywords = [...new Set(statements.map((statement) => statement.keyword))];
   const targets = rng.shuffle(keywords.map((keyword) => tile(`target-${keyword}`, keyword)));
@@ -1006,7 +1052,9 @@ function page08(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
               'Classify each statement according to whether it applies to const, let, or var. (Answer options can be reused.)',
             topics: ['web1.js-variables-scope'],
             provenance: PLACEHOLDER,
-            fragments: statements.map((statement) => tile(statement.id, statement.text)),
+            fragments: statements.map(({ id, text }) =>
+              tile(id, version === 2 ? DECLARATION_STATEMENTS_V2[id] ?? text : text),
+            ),
             targets,
             allowReuse: true,
             grading: {
@@ -1439,7 +1487,7 @@ function page12(rng: Rng): { materials: Material[]; questions: GeneratedQuestion
         create: () =>
           web1Single('web1.gen.p12.q03', {
             prompt:
-              'Which rewrite of the .then(response => response.json()) chain behaves the same way inside an async function?',
+              'The expression fetch("products.json").then(response => response.json()) resolves to parsed JSON on success. Which snippet fetches the same URL and stores the parsed value in data inside an async function?',
             topics: ['web1.fetch-api'],
             provenance: PLACEHOLDER,
             options: rng.shuffle([
@@ -1500,11 +1548,11 @@ export interface GeneratedWeb1Mock {
 export const WEB1_MOCK_PAGE_COUNT = WEB1_MOCK_PAGE_SPECS.length;
 
 /** Builds one page of the generated WEB1 mock for a seed; pages are independent of each other. */
-export function generateWeb1MockPage(seed: string, pageIndex: number): { page: ExamPage; questions: Question[] } {
+export function generateWeb1MockPage(seed: string, pageIndex: number, version: 1 | 2 = 1): { page: ExamPage; questions: Question[] } {
   const pageSpec = WEB1_MOCK_PAGE_SPECS[pageIndex];
   if (!pageSpec) throw new Error(`The generated WEB1 mock has no page ${pageIndex + 1}.`);
   const pageRng = createRng(hashString(deriveQuestionSeed(seed, pageSpec.baseId)));
-  const built = pageSpec.build(pageRng);
+  const built = pageSpec.build(pageRng, version);
   const additions: GeneratedQuestionSpec[] = (additionalMockQuestions[pageIndex + 1] ?? []).map(
     ([topic, prompt, expected, distractors, explanation], index) => {
       const id = `${pageSpec.baseId.replace('.page-', '.p')}.q${String(built.questions.length + index + 1).padStart(2, '0')}`;

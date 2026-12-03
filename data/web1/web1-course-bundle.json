@@ -407,7 +407,7 @@
             {
               "id": "target-new-tab",
               "label": "Opens a new browser tab",
-              "labelDa": "Åbner en ny fane i browseren"
+              "labelDa": "Åbner en ny fane eller et nyt vindue"
             },
             {
               "id": "target-section",
@@ -417,7 +417,7 @@
             {
               "id": "target-email",
               "label": "Opens the default email application",
-              "labelDa": "Åbner standard-e-mailprogrammet"
+              "labelDa": "Bruger den konfigurerede mailhåndtering"
             },
             {
               "id": "target-page",
@@ -429,7 +429,7 @@
           "explanation": "schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href=\"#registration\" jumps to the element with that id on the same page. An absolute https: URL with target=\"_blank\" opens a new browser tab.",
           "promptDa": "Match hvert HTML-element <a> med det, der sker, når du klikker på linket.",
           "retired": true,
-          "explanationDa": "schedule.html er en relativ URL til en anden side på det samme websted. Et mailto:-link åbner standard-e-mailprogrammet. href=\"#registration\" springer til elementet med det id på samme side. En absolut https:-URL med target=\"_blank\" åbner en ny fane i browseren."
+          "explanationDa": "Med sidens URL som base fører schedule.html til en anden side på samme websted, og href=\"#registration\" fører til elementet med det id. Et mailto:-link bruger den konfigurerede mailhåndtering. target=\"_blank\" beder browseren om at åbne linket i en ny fane eller et nyt vindue."
         },
         {
           "id": "web1.p01.q03",
@@ -472,7 +472,7 @@
             {
               "id": "row-d",
               "label": "A relative URL depends on the current page’s location.",
-              "labelDa": "En relativ URL afhænger af den aktuelle sides placering."
+              "labelDa": "En relativ URL afhænger af dokumentets base-URL, som normalt er sidens egen URL."
             }
           ],
           "columns": [
@@ -482,7 +482,7 @@
           "explanation": "\"schedule.html\" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true.",
           "promptDa": "Angiv, om hvert udsagn er sandt eller falsk.",
           "retired": true,
-          "explanationDa": "\"schedule.html\" er relativ i forhold til den aktuelle side, så A og D er sande. En relativ URL behøver aldrig den fulde sti på serveren, så B er falsk. En absolut URL indeholder altid protokollen og den fulde adresse, så C er sand.",
+          "explanationDa": "schedule.html er en relativ URL og behøver ikke begynde ved serverens rod. Browseren fortolker relative URL’er ud fra dokumentets base-URL, normalt sidens egen URL. En absolut web-URL indeholder selv et skema som https:.",
           "columnsDa": [
             "Sandt",
             "Falsk"
@@ -883,7 +883,7 @@
           "explanation": "Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=\"\"), so the four selectors map to lowest, medium, high, and highest specificity.",
           "promptDa": "Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau.",
           "retired": true,
-          "explanationDa": "Specificiteten stiger fra elementselektorer (div) over klasse-selektorer (.content) og id-selektorer (#awesomeProducts) til inline-styles (style=\"\"), så de fire selektorer svarer til lavest, middel, høj og højest specificitet."
+          "explanationDa": "Blandt selektorerne stiger specificiteten fra div over .content til #awesomeProducts. style=\"\" er en tom liste af inline-deklarationer, ikke en selektor. En deklaration i style-attributten har forrang for en deklaration med samme vigtighed i webstedets stilark."
         },
         {
           "id": "web1.p02.q03",
@@ -980,9 +980,9 @@
             }
           ],
           "explanation": "With box-sizing: content-box the div renders at 100px of content width plus 10px of padding on both sides and a 5px border on both sides: 100 + 20 + 20 = 130px.",
-          "promptDa": "Hvor brede er <div>-elementerne i alt?",
+          "promptDa": "Hvad er den samlede bredde af hvert <div>-element?",
           "retired": true,
-          "explanationDa": "Med box-sizing: content-box gengives div-elementet med 100px indholdsbredde plus 10px padding på hver side og 5px border på hver side: 100 + 20 + 20 = 130px."
+          "explanationDa": "Med box-sizing: content-box er indholdet 100 px bredt. Læg 10 px padding og 5 px kant til på hver side: 100 + 20 + 10 = 130 px."
         },
         {
           "id": "web1.p02.q05",
@@ -1071,9 +1071,9 @@
             }
           ],
           "explanation": "At 400px both media queries match, and because they have equal specificity the last matching rule wins, so the 500px rule applies and the container shows a single column.",
-          "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor.",
+          "promptDa": "Hvor mange kolonner vises, når browserens visningsområde er 400 px bredt? Brug koden nedenfor.",
           "retired": true,
-          "explanationDa": "Ved 400px matcher begge medieforespørgsler, og da de har samme specificitet, vinder den sidste regel, der matcher. Derfor gælder reglen for 500px, og containeren viser én enkelt kolonne."
+          "explanationDa": "Når visningsområdet er 400 px bredt, matcher begge medieforespørgsler. Begge regler har samme selektor, så den sidste gælder. Den viser én kolonne."
         },
         {
           "id": "web1.p04.q01",
@@ -1471,7 +1471,7 @@
           "explanation": "gap sets the size of the gutters between grid rows and columns, so it adds space between the items without changing their size or position.",
           "promptDa": "Hvilken virkning har \"gap: 10px\" i dette layout?",
           "retired": true,
-          "explanationDa": "gap angiver størrelsen på mellemrummene mellem gitterets rækker og kolonner, så det tilføjer plads mellem elementerne uden at ændre deres størrelse eller placering."
+          "explanationDa": "gap tilføjer mellemrum mellem gitterets rækker og kolonner. Mellemrummet optager plads, så der er mindre bredde til de to 1fr-kolonner."
         },
         {
           "id": "web1.p04.q05",
@@ -1515,7 +1515,7 @@
             {
               "id": "opt-fills-third-row-cell",
               "label": "It fills the empty cell in the existing third row (added for practice)",
-              "labelDa": "Det udfylder den tomme celle i den eksisterende tredje række (tilføjet som øvelse)"
+              "labelDa": "Det udfylder den tomme celle i den eksisterende tredje række"
             }
           ],
           "explanation": "With A spanning the first row, B and C fill the second row and D takes the first cell of the third row. A fifth item therefore fills the remaining empty cell of that existing third row.",
@@ -1554,7 +1554,7 @@
             {
               "id": "row-age-above-65",
               "label": "The Age field accepts values above 65",
-              "labelDa": "Alderfeltet accepterer værdier over 65"
+              "labelDa": "Værdier over 65 består aldersfeltets validering"
             },
             {
               "id": "row-first-name",
@@ -1576,7 +1576,7 @@
           "explanation": "The email input has type=\"email\", so the browser checks the format. The age input has max=\"65\", so it rejects values above 65. A textarea accepts multiple lines of text, so the comment statement is false.",
           "promptDa": "Angiv ud fra koden, om hvert udsagn er sandt eller falsk.",
           "retired": true,
-          "explanationDa": "E-mailfeltet har type=\"email\", så browseren kontrollerer formatet. Alderfeltet har max=\"65\", så det afviser værdier over 65. Et <textarea>-element kan indeholde flere linjer tekst, så udsagnet om kommentarfeltet er falsk.",
+          "explanationDa": "E-mailfeltet har type=\"email\", så browseren kontrollerer formatet. Værdier over 65 kan godt indtastes i aldersfeltet, men de består ikke valideringen med max=\"65\". Et <textarea>-element kan indeholde flere linjer tekst.",
           "columnsDa": [
             "Sandt",
             "Falsk"
@@ -1633,7 +1633,7 @@
             }
           ],
           "explanation": "Form fields are submitted as name/value pairs, the pair list is appended to the URL for a GET submission, and a form without a method attribute defaults to GET. The id attribute and fieldset grouping do not change what is sent.",
-          "promptDa": "Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.",
+          "promptDa": "Antag, at formularen ikke har en method-attribut. Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.",
           "retired": true,
           "explanationDa": "Formularfelter indsendes som navn/værdi-par, parlisten tilføjes til URL'en ved indsendelse med GET, og en formular uden method-attribut bruger GET som standard. id-attributten og grupperingen med fieldset ændrer ikke på, hvad der sendes."
         },
@@ -1877,7 +1877,7 @@
           "explanation": "A skip link is the first focusable link on the page and jumps keyboard and screen-reader users straight past the repeated navigation to the main content.",
           "promptDa": "Hvad er det primære formål med et springlink (skip link)?",
           "retired": true,
-          "explanationDa": "Et springlink er det første link på siden, der kan få fokus, og det fører tastatur- og skærmlæserbrugere direkte forbi den gentagne navigation til hovedindholdet."
+          "explanationDa": "Et springlink fører forbi gentagen navigation, f.eks. direkte til hovedindholdet. Placér det tidligt i fokusorden, så tastaturbrugere kan bruge det, før de når navigationen."
         },
         {
           "id": "web1.p06.q02",
@@ -1931,7 +1931,7 @@
           "explanation": "Accessibility helps users with visual, motor, cognitive, and hearing needs, not only blind users. Screen readers follow the HTML source order, good contrast improves readability, and removing CSS is a quick way to check that content order and structure still make sense.",
           "promptDa": "Angiv, om hvert udsagn er sandt eller falsk.",
           "retired": true,
-          "explanationDa": "Tilgængelighed hjælper brugere med visuelle, motoriske, kognitive og hørelsesmæssige behov, ikke kun blinde brugere. Skærmlæsere følger HTML-kildens rækkefølge, god kontrast forbedrer læsbarheden, og at fjerne CSS er en hurtig måde at kontrollere, at indholdets rækkefølge og struktur stadig giver mening.",
+          "explanationDa": "Tilgængelighed hjælper brugere med visuelle, motoriske, kognitive og hørelsesmæssige behov. Skærmlæsere bruger browserens tilgængelighedstræ, som normalt følger kilderækkefølgen. God kontrast gør teksten lettere at læse. Slå CSS fra for at se, om strukturen og rækkefølgen stadig giver mening.",
           "columnsDa": [
             "Sandt",
             "Falsk"
@@ -1994,7 +1994,7 @@
           "explanation": "The light grey #cccccc paragraph text on a white background fails contrast, \"Click here\" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute.",
           "promptDa": "Hvilke problemer vil Lighthouse sandsynligvis rapportere under Accessibility ud fra koden ovenfor? Flere svar kan være korrekte.",
           "retired": true,
-          "explanationDa": "Den lysegrå #cccccc-tekst i afsnittet på hvid baggrund opfylder ikke kontrastkravene, \"Click here\" er generisk linktekst, der ikke fortæller, hvor linket fører hen, og billedet paris.jpg har ingen alt-attribut."
+          "explanationDa": "Kontrasten er for lav, og paris.jpg mangler en alt-attribut. ”Click here” fortæller heller ikke, hvor linket fører hen. Det er et tilgængelighedsproblem, selv om Lighthouse i dag placerer testen af beskrivende linktekst under SEO. Den rekonstruerede opgave regner alle tre med."
         },
         {
           "id": "web1.p07.q01",
@@ -2723,7 +2723,7 @@
             }
           ],
           "explanation": "Array indexes start at 0, so data[1] is the second object, the mouse, and .name reads its \"name\" property, \"Mouse\".",
-          "promptDa": "Hvilken værdi giver data[1].name?",
+          "promptDa": "Hvilken værdi giver data[1].name, når den viste .then(data => { … })-funktion kører med det viste JSON-array?",
           "retired": true,
           "explanationDa": "Indeks i et array starter ved 0, så data[1] er det andet objekt, musen, og .name læser dens \"name\"-egenskab, som er \"Mouse\"."
         },
@@ -2766,7 +2766,7 @@
             {
               "id": "opt-key-value-lines",
               "label": "Keyboard: 299\nMouse: 149",
-              "labelDa": "Keyboard: 299 Mouse: 149"
+              "labelDa": "Keyboard: 299\nMouse: 149"
             },
             {
               "id": "opt-names-only",
@@ -2775,7 +2775,7 @@
             }
           ],
           "explanation": "JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them.",
-          "promptDa": "Hvad udskriver denne kode?",
+          "promptDa": "Hvad udskriver denne linje, hvis den køres inde i den viste .then(data => { … })-funktion med det viste JSON-array?",
           "retired": true,
           "explanationDa": "JSON.stringify returnerer arrayet som én JSON-tekststreng, og det er den, console.log udskriver. Den svarmulighed, der ses på billedet, viser enkelte anførselstegn yderst omkring strengen; selve konsollen viser dem ikke."
         },
@@ -2833,7 +2833,7 @@
             {
               "id": "target-convert-response",
               "label": "Converts the response to JavaScript object",
-              "labelDa": "Konverterer svaret til JavaScript-objekter"
+              "labelDa": "Returnerer et promise med den fortolkede JavaScript-værdi"
             },
             {
               "id": "target-request-json",
@@ -2850,7 +2850,7 @@
           "explanation": "fetch(\"products.json\") requests the JSON file, response.json() converts the response to JavaScript objects, data[1] accesses the second object in the array, and data[1].name accesses that product name.",
           "promptDa": "Match hvert kodestykke fra JavaScript-koden med dets formål.",
           "retired": true,
-          "explanationDa": "fetch(\"products.json\") anmoder om JSON-filen, response.json() konverterer svaret til JavaScript-objekter, data[1] tilgår det andet objekt i arrayet, og data[1].name tilgår produktets navn."
+          "explanationDa": "fetch(\"products.json\") anmoder om JSON-filen. response.json() returnerer et promise, som opfyldes med den fortolkede JavaScript-værdi, her et array. I den næste .then-funktion er data[1] arrayets andet objekt, og data[1].name læser produktets navn."
         },
         {
           "id": "web1.p12.q05",
@@ -2874,28 +2874,28 @@
             {
               "id": "opt-then-error",
               "label": ".then(error => {\n    console.log(\"Error loading data\");\n})",
-              "labelDa": ".then(error => {     console.log(\"Error loading data\"); })"
+              "labelDa": ".then(error => {\n    console.log(\"Error loading data\");\n})"
             },
             {
               "id": "opt-finally-error",
               "label": ".finally(error => {\n    console.log(\"Error loading data\");\n});",
-              "labelDa": ".finally(error => {     console.log(\"Error loading data\"); });"
+              "labelDa": ".finally(error => {\n    console.log(\"Error loading data\");\n});"
             },
             {
               "id": "opt-error-method",
               "label": ".error(error => {\n    console.log(\"Error loading data\");\n})",
-              "labelDa": ".error(error => {     console.log(\"Error loading data\"); })"
+              "labelDa": ".error(error => {\n    console.log(\"Error loading data\");\n})"
             },
             {
               "id": "opt-catch-error",
               "label": ".catch(error => {\n    console.log(\"Error loading data\");\n})",
-              "labelDa": ".catch(error => {     console.log(\"Error loading data\"); })"
+              "labelDa": ".catch(error => {\n    console.log(\"Error loading data\");\n})"
             }
           ],
           "explanation": "A .catch handler runs when the fetch promise is rejected, for example when the network request fails. Note that an HTTP error status such as 404 does not reject the promise; HTTP-level failures need an explicit response.ok check in a .then handler.",
           "promptDa": "Du vil udskrive \"Error loading data\" i konsollen, hvis products.json ikke kan indlæses. Hvilken kode skal tilføjes?",
           "retired": true,
-          "explanationDa": "En .catch-håndtering kører, når fetch-løftet afvises, for eksempel når netværksanmodningen fejler. Bemærk, at en HTTP-fejlstatus som 404 ikke afviser løftet; fejl på HTTP-niveau kræver en eksplicit kontrol af response.ok i en .then-håndtering."
+          "explanationDa": ".catch kører, hvis en tidligere del af promise-kæden afvises, f.eks. ved en netværksfejl eller ugyldig JSON. En HTTP-status som 404 afviser ikke i sig selv kæden. Kontrollér response.ok for at opdage HTTP-fejl."
         }
       ]
     },
@@ -3114,7 +3114,7 @@
             }
           ],
           "retired": true,
-          "promptDa": "Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor."
+          "promptDa": "Hvor mange kolonner vises, når browserens visningsområde er 400 px bredt? Brug koden nedenfor."
         },
         {
           "id": "web1.archive.p04.q01",
@@ -4632,12 +4632,12 @@
             {
               "id": "opt-783196707",
               "label": "Use the same id and distinct names",
-              "labelDa": "Brug det samme id og forskellige names"
+              "labelDa": "Brug det samme id og forskellige name-værdier"
             },
             {
               "id": "opt-928354657",
               "label": "Use distinct names and the same value",
-              "labelDa": "Brug forskellige names og samme værdi"
+              "labelDa": "Brug forskellige name-værdier og samme værdi"
             },
             {
               "id": "opt-1156142245",
@@ -4647,7 +4647,7 @@
             {
               "id": "opt-2788972795",
               "label": "Omit both names and use distinct values",
-              "labelDa": "Udelad begge names og brug forskellige værdier"
+              "labelDa": "Udelad begge name-attributter og brug forskellige værdier"
             }
           ],
           "promptDa": "To radioknapper i samme formular skal indsende ét leveringsvalg med navnet delivery. Hvordan skal deres name- og value-attributter sættes?",
@@ -4655,7 +4655,7 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p05.q03",
           "noteId": "web.html.18-form-controls",
           "noteSection": "Checkboxes and radio buttons",
-          "explanationDa": "Radioknapper, der deler det samme name i samme formular, udgør en gruppe. Den valgte radioknap sender sin værdi med under dette name."
+          "explanationDa": "Radioknapper med samme name-værdi i samme formular udgør en gruppe. Formularen sender værdien for den valgte radioknap under gruppens navn."
         },
         {
           "id": "web1.gen.p05.q04",
@@ -4945,7 +4945,7 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p07.q02",
           "noteId": "web.js.12-scope",
           "noteSection": "Global, module, function, and block scope",
-          "explanationDa": "En var-erklæring har funktionsomfang. Så snart dens tildeling udføres, kan værdien også læses efter blokken."
+          "explanationDa": "En var-deklaration i en funktion har funktionsscope. Når tildelingen udføres, kan værdien også læses efter blokken."
         },
         {
           "id": "web1.gen.p08.q01",
@@ -5157,7 +5157,7 @@
           "id": "web1.gen.p09.q03",
           "courseId": "web1",
           "type": "single-select",
-          "prompt": "What does a JavaScript function call evaluate to when execution reaches the end without a return statement?",
+          "prompt": "What does a call to a synchronous, non-generator JavaScript function with a block body return if execution reaches the end without a return statement?",
           "topics": [
             "web1.js-functions"
           ],
@@ -5197,7 +5197,7 @@
               "labelDa": "null"
             }
           ],
-          "promptDa": "Hvilken værdi giver et JavaScript-funktionskald, når funktionen når slutningen uden en return-sætning?",
+          "promptDa": "Hvad returnerer en synkron JavaScript-funktion med en blok som funktionskrop, når kørslen når slutningen uden en return-sætning? Funktionen er ikke en generator.",
           "learningObjective": "JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p09.q03",
           "noteId": "web.js.08-functions",
@@ -5451,7 +5451,7 @@
           "id": "web1.gen.p11.q03",
           "courseId": "web1",
           "type": "single-select",
-          "prompt": "Inside a submit event listener on a form, what prevents the browser’s default form submission while allowing other listeners to run?",
+          "prompt": "In a non-passive listener for a cancelable submit event, what prevents the browser’s default form submission without stopping other listeners from running?",
           "topics": [
             "web1.js-events"
           ],
@@ -5491,7 +5491,7 @@
               "labelDa": "event.preventDefault()"
             }
           ],
-          "promptDa": "Hvad forhindrer browserens almindelige formularindsendelse i en submit-hændelseshåndtering uden at forhindre andre lyttere i at køre?",
+          "promptDa": "En submit-hændelse kan annulleres. Hvad kan en ikke-passiv lytter kalde for at forhindre browserens normale formularindsendelse uden at stoppe de øvrige lyttere?",
           "learningObjective": "Preventing the default action and stopping event propagation are separate operations.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p11.q03",
           "noteId": "web.js.23-events",
@@ -5595,7 +5595,7 @@
           "id": "web1.gen.p12.q03",
           "courseId": "web1",
           "type": "single-select",
-          "prompt": "Which rewrite of the .then(response => response.json()) chain behaves the same way inside an async function?",
+          "prompt": "The expression fetch(\"products.json\").then(response => response.json()) resolves to parsed JSON on success. Which snippet fetches the same URL and stores the parsed value in data inside an async function?",
           "topics": [
             "web1.fetch-api"
           ],
@@ -5617,7 +5617,7 @@
             {
               "id": "opt-await-both",
               "label": "const response = await fetch(\"products.json\");\nconst data = await response.json();",
-              "labelDa": "const response = await fetch(\"products.json\"); const data = await response.json();"
+              "labelDa": "const response = await fetch(\"products.json\");\nconst data = await response.json();"
             },
             {
               "id": "opt-await-json-only",
@@ -5635,7 +5635,7 @@
               "labelDa": "const data = await fetch(\"products.json\");"
             }
           ],
-          "promptDa": "Hvilken omskrivning af .then(response => response.json()) opfører sig på samme måde i en async-funktion?",
+          "promptDa": "Når fetch(\"products.json\").then(response => response.json()) lykkes, opfyldes dets promise med den fortolkede JSON-værdi. Hvilket kodestykke henter den samme URL og gemmer værdien i data inde i en async-funktion?",
           "learningObjective": "Rewrite a .then fetch chain as an equivalent async/await sequence.",
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.async-await",
           "noteId": "web.js.27-async-and-await",
@@ -5741,7 +5741,7 @@
           "generationSeed": "web1:v1:web1-generated-mock-v1:web1.gen.p12.q05",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "The `Response` object",
-          "explanationDa": "Response.json() forbruger svarets body asynkront og parser JSON-teksten til en JavaScript-værdi."
+          "explanationDa": "Response.json() læser svarindholdet asynkront og fortolker JSON-teksten som en JavaScript-værdi."
         }
       ]
     },
@@ -8676,6 +8676,55 @@
             "expected": {
               "answer": ":where(h1, h2, h3)"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.02-selectors.choose-zero-specificity-headings",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Which valid selector matches the h1, h2 and h3 elements with zero specificity?",
+          "promptDa": "Hvilken gyldig selektor matcher h1-, h2- og h3-elementer med nul specificitet?",
+          "explanation": ":where() has zero specificity, and commas match any of the three element names. Spaces between names express ancestry, and a space after the colon makes the selector invalid.",
+          "explanationDa": ":where() har nul specificitet, og kommaerne gør, at hvert af de tre elementnavne kan matche. Mellemrum mellem navnene angiver forfædre, og mellemrum efter kolon gør selektoren ugyldig.",
+          "noteId": "web.css.02-selectors",
+          "noteSection": "`:is()`, `:where()`, `:not()`, and `:has()`",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/02 CSS Selectors.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": ":where(h1, h2, h3)",
+              "labelDa": ":where(h1, h2, h3)"
+            },
+            {
+              "id": "option-2",
+              "label": ":is(h1, h2, h3)",
+              "labelDa": ":is(h1, h2, h3)"
+            },
+            {
+              "id": "option-3",
+              "label": ": where(h1, h2, h3)",
+              "labelDa": ": where(h1, h2, h3)"
+            },
+            {
+              "id": "option-4",
+              "label": ":where(h1 h2 h3)",
+              "labelDa": ":where(h1 h2 h3)"
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
           }
         },
         {
@@ -10934,8 +10983,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A screen-reader-only heading must not be visible but must remain available to assistive technology. Which approach is correct?",
-          "promptDa": "En overskrift kun for skærmlæsere må ikke være synlig, men skal forblive tilgængelig for hjælpeteknologi. Hvilken tilgang er korrekt?",
+          "prompt": "Hide the heading visually without leaving blank space or an invisible tab stop. Screen readers should still be able to read it. Which approach fits?",
+          "promptDa": "Skjul overskriften visuelt uden at efterlade tom plads eller et usynligt stop i tastaturrækkefølgen. Skærmlæsere skal stadig kunne læse den. Hvilken tilgang passer?",
           "explanation": "display: none and visibility: hidden normally remove content from assistive technology. A visually hidden pattern hides it only visually, which is what screen-reader-only text needs.",
           "explanationDa": "display: none og visibility: hidden fjerner normalt indhold fra hjælpeteknologi. Et visually-hidden-mønster skjuler det kun visuelt, hvilket er det, tekst kun for skærmlæsere kræver.",
           "noteId": "web.css.06-display",
@@ -11036,8 +11085,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A horizontal navigation menu should keep its list structure but show no bullets. Which combination matches the note’s advice?",
-          "promptDa": "En vandret navigationsmenu skal beholde sin listestruktur men vise ingen punktopstilling. Hvilken kombination følger notens råd?",
+          "prompt": "Which combination keeps the navigation list structure and uses Flexbox to arrange its items in a row without bullets?",
+          "promptDa": "Hvilken kombination bevarer navigationens listestruktur og bruger Flexbox til at placere punkterne vandret uden punkttegn?",
           "explanation": "A navigation list usually keeps its list structure while list-style: none removes the markers and Flexbox arranges the items in a row.",
           "explanationDa": "En navigationsliste beholder normalt sin listestruktur, mens list-style: none fjerner markørerne, og Flexbox arrangerer elementerne på en række.",
           "noteId": "web.css.06-display",
@@ -12725,8 +12774,8 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "At WCAG AA, which of these are generally held to at least 3:1? Treat the control example as active, not inactive. Select all that apply.",
-          "promptDa": "Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Betragt kontroleksemplet som aktivt, ikke inaktivt. Vælg alle, der passer.",
+          "prompt": "For which examples is 3:1 the applicable WCAG AA minimum contrast ratio? Assume the control is active. Select all that apply.",
+          "promptDa": "For hvilke eksempler er 3:1 det gældende minimumskrav til kontrast ved WCAG AA? Antag, at kontrolelementet er aktivt. Vælg alle relevante svar.",
           "explanation": "Large text and visual information needed to identify an active control or meaningful graphic get the 3:1 minimum. Normal text needs 4.5:1; inactive controls, incidental text and logos are exceptions.",
           "explanationDa": "Stor tekst og visuel information, der er nødvendig for at identificere et aktivt kontrolelement eller meningsfuld grafik, har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1; inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.",
           "noteId": "web.css.09-color-contrast",
@@ -13204,6 +13253,47 @@
             "maxPoints": 1,
             "expected": {
               "answer": "rgb(0 0 0 / 0.7)"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.09-color-contrast.overlay-black-alpha-value",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-accessibility"
+          ],
+          "prompt": "Fill in the first gradient stop’s alpha so both stops are black at exactly 70% opacity. Use a number from 0 to 1.",
+          "promptDa": "Udfyld alfaværdien ved det første farvestop, så begge stop er sorte med præcis 70 % opacitet. Brug et tal fra 0 til 1.",
+          "explanation": "An alpha of 0.7 means 70% opacity. The two identical stops supply a uniform dark overlay behind the text.",
+          "explanationDa": "En alfaværdi på 0.7 betyder 70 % opacitet. De to ens farvestop giver et ensartet, mørkt lag bag teksten.",
+          "noteId": "web.css.09-color-contrast",
+          "noteSection": "Text over Images",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/09 Web Color Contrast.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".hero {\n    color: white;\n    background: linear-gradient(rgb(0 0 0 / {{answer}}), rgb(0 0 0 / 0.7)),\n        url(\"banner.jpg\") center / cover;\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                ".7",
+                "0.70"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "0.7"
             }
           }
         },
@@ -14504,6 +14594,43 @@
             "expected": {
               "answer": "min-width: 0;"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.10-flexbox.shrink-outer-item-below-title",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "In this Flexbox row, card is the flex item and title is its child. Fill in the min-width value that removes the automatic minimum so the long title can show an ellipsis. Use a unitless value.",
+          "promptDa": "I denne Flexbox-række er card flex-elementet, og title er dets barn. Udfyld min-width med et tal uden enhed, så den automatiske minimumsbredde fjernes, og den lange titel kan vises med udeladelsesprikker.",
+          "explanation": "Set min-width to 0 on the flex item so it can shrink below the width of its child. The title’s own overflow and text rules then display the ellipsis.",
+          "explanationDa": "Sæt min-width til 0 på flex-elementet, så det kan blive smallere end sit barn. Titlens egne regler for overløb og tekst viser derefter udeladelsesprikkerne.",
+          "noteId": "web.css.10-flexbox",
+          "noteSection": "Minimum size and long content",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/10 CSS Flexbox.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".row { display: flex; width: 10rem; }\n.card {\n    flex: 1;\n    min-width: {{answer}};\n}\n.card > .title {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "0"
+            }
           }
         },
         {
@@ -14633,6 +14760,107 @@
             "partialCredit": false,
             "expected": {
               "line-3": "bug"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.10-flexbox.ellipsis-outer-minimum-width",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "The flex item stays as wide as its long title, so the title never truncates. Which line keeps the item’s automatic minimum width?",
+          "promptDa": "Flex-elementet forbliver lige så bredt som sin lange titel, så titlen aldrig forkortes. Hvilken linje bevarer elementets automatiske minimumsbredde?",
+          "explanation": "min-width: auto lets the title set the flex item’s automatic minimum. Set min-width: 0 on the flex item to allow its child to truncate.",
+          "explanationDa": "Med min-width: auto bestemmer titlen flex-elementets automatiske minimumsbredde. Sæt min-width: 0 på flex-elementet, så titlen kan forkortes.",
+          "noteId": "web.css.10-flexbox",
+          "noteSection": "Minimum size and long content",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/10 CSS Flexbox.md"
+            ]
+          },
+          "type": "code-annotation",
+          "language": "css",
+          "code": ".row { display: flex; width: 10rem; }\n.card {\n    flex: 1;\n    min-width: auto;\n}\n.card > .title {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n}",
+          "targets": [
+            {
+              "id": "line-1",
+              "label": "Line 1",
+              "start": 0,
+              "end": 37
+            },
+            {
+              "id": "line-2",
+              "label": "Line 2",
+              "start": 38,
+              "end": 45
+            },
+            {
+              "id": "line-3",
+              "label": "Line 3",
+              "start": 50,
+              "end": 58
+            },
+            {
+              "id": "line-4",
+              "label": "Line 4",
+              "start": 63,
+              "end": 79
+            },
+            {
+              "id": "line-5",
+              "label": "Line 5",
+              "start": 80,
+              "end": 81
+            },
+            {
+              "id": "line-6",
+              "label": "Line 6",
+              "start": 82,
+              "end": 98
+            },
+            {
+              "id": "line-7",
+              "label": "Line 7",
+              "start": 103,
+              "end": 120
+            },
+            {
+              "id": "line-8",
+              "label": "Line 8",
+              "start": 125,
+              "end": 145
+            },
+            {
+              "id": "line-9",
+              "label": "Line 9",
+              "start": 150,
+              "end": 174
+            },
+            {
+              "id": "line-10",
+              "label": "Line 10",
+              "start": 175,
+              "end": 176
+            }
+          ],
+          "annotations": [
+            {
+              "id": "bug",
+              "label": "The bug is here",
+              "labelDa": "Fejlen er her"
+            }
+          ],
+          "grading": {
+            "mode": "annotation",
+            "maxPoints": 1,
+            "partialCredit": false,
+            "expected": {
+              "line-4": "bug"
             }
           }
         },
@@ -16126,8 +16354,8 @@
           "topics": [
             "web1.css-grid"
           ],
-          "prompt": "A section spans all four columns of the page grid, and its own children must align to those same columns. What completes the rule?",
-          "promptDa": "En sektion spænder over alle fire kolonner i side-gridet, og dens egne børn skal justeres efter netop disse kolonner. Hvad fuldender reglen?",
+          "prompt": "A section has display: grid and spans all four columns of the outer grid. Which declaration aligns its children with those columns?",
+          "promptDa": "En sektion har display: grid og spænder over alle fire kolonner i det ydre grid. Hvilken deklaration får børnene til at flugte med de kolonner?",
           "explanation": "subgrid makes the nested grid use the parent tracks it spans. Without subgrid, a nested grid defines its own independent tracks.",
           "explanationDa": "subgrid får det indlejrede grid til at bruge de tracks fra forældregridet, som det spænder over. Uden subgrid definerer et indlejret grid sine egne uafhængige tracks.",
           "noteId": "web.css.11-grid",
@@ -17459,8 +17687,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A sticky header hides headings when a fragment link jumps to them. Which declaration fixes that without changing the header?",
-          "promptDa": "En sticky header skjuler overskrifter, når et fragmentlink springer til dem. Hvilken deklaration løser det uden at ændre headeren?",
+          "prompt": "A 4rem-tall sticky header hides h2 headings when a fragment link jumps to them. Which declaration gives each target a 5rem scroll offset without changing the header?",
+          "promptDa": "En 4rem høj sticky header skjuler h2-overskrifter, når et fragmentlink fører til dem. Hvilken deklaration giver hvert mål en rulleafstand på 5rem uden at ændre headeren?",
           "explanation": "`scroll-margin-top` leaves extra room above the anchor target when the browser scrolls to it, so the sticky header no longer covers the heading.",
           "explanationDa": "`scroll-margin-top` efterlader ekstra plads over ankerets mål, når browseren ruller til det, så den sticky header ikke længere dækker overskriften.",
           "noteId": "web.css.12-positioning",
@@ -17806,8 +18034,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Pick the smallest z-index value that puts .front above the entire .back group, popup included.",
-          "promptDa": "Vælg den mindste z-index-værdi, der placerer .front over hele .back-gruppen, popup inkluderet.",
+          "prompt": "Both elements are in the same parent stacking context. Pick the smallest available z-index value that guarantees .front paints above all of .back, regardless of source order.",
+          "promptDa": "Begge elementer er i samme overordnede stacking context. Vælg den mindste viste z-index-værdi, der placerer .front over hele .back uanset kilderækkefølgen.",
           "explanation": "Within the same parent context, .front only needs a level above .back's 1, so 2 is the smallest sufficient value. 999 would also paint above .back here, but it is unnecessarily large; 0 and auto would not beat level 1.",
           "explanationDa": "Inden for samme forælderkontekst behøver .front kun et niveau over .backs 1, så 2 er den mindste tilstrækkelige værdi. 999 ville også male over .back her, men den er unødvendigt stor; 0 og auto slår ikke niveau 1.",
           "noteId": "web.css.13-stacking-context",
@@ -18784,6 +19012,43 @@
             "expected": {
               "answer": "--space: 1rem;"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.14-custom-properties.set-space-value",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Fill in the value of the custom property --space so it stores a length of one rem.",
+          "promptDa": "Udfyld værdien for den brugerdefinerede egenskab --space, så den gemmer længden én rem.",
+          "explanation": "--space: 1rem assigns the value 1rem. You can later substitute it with var(--space). Custom property names are case-sensitive.",
+          "explanationDa": "--space: 1rem tildeler værdien 1rem. Brug var(--space) til at indsætte værdien senere. Navnene skelner mellem store og små bogstaver.",
+          "noteId": "web.css.14-custom-properties",
+          "noteSection": "Declaration and substitution",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/14 CSS Custom Properties.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ":root {\n    --space: {{answer}};\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "1rem"
+            }
           }
         },
         {
@@ -19229,6 +19494,46 @@
             "expected": {
               "answer": "padding: calc(var(--gap) * 2);"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.14-custom-properties.double-gap-factor",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Assume --gap is a valid length. Fill in the multiplier so padding is twice that length.",
+          "promptDa": "Antag, at --gap indeholder en gyldig længde. Udfyld faktoren, så padding bliver dobbelt så stor.",
+          "explanation": "var(--gap) supplies the length. calc() multiplies that length by 2.",
+          "explanationDa": "var(--gap) indsætter længden. calc() ganger længden med 2.",
+          "noteId": "web.css.14-custom-properties",
+          "noteSection": "Calculations",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/14 CSS Custom Properties.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".card {\n    padding: calc(var(--gap) * {{answer}});\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                "2.0"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "2"
+            }
           }
         },
         {
@@ -19329,6 +19634,61 @@
           ],
           "material": {
             "id": "web1.web.css.14-custom-properties.var-in-media-query.code",
+            "type": "code",
+            "language": "css",
+            "content": ":root {\n    --breakpoint: 48rem;\n}\n\n@media (min-width: var(--breakpoint)) {\n    .layout {\n        grid-template-columns: 1fr 2fr;\n    }\n}"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.14-custom-properties.var-media-query-condition",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Can the min-width media feature use var(--breakpoint) as shown?",
+          "promptDa": "Kan min-width i denne media query bruge var(--breakpoint) som vist?",
+          "explanation": "var() substitutes element-specific values in declarations. This media condition has no element to read from. Use a valid breakpoint value such as 48rem or calc(24rem * 2).",
+          "explanationDa": "var() indsætter værdier fra et bestemt element i deklarationer. Denne mediebetingelse har intet element at læse fra. Brug en gyldig grænseværdi som 48rem eller calc(24rem * 2).",
+          "noteId": "web.css.14-custom-properties",
+          "noteSection": "Calculations",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/14 CSS Custom Properties.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "No. The media query cannot read a custom property from an element.",
+              "labelDa": "Nej. Media queryen kan ikke læse en brugerdefineret egenskab fra et element."
+            },
+            {
+              "id": "option-2",
+              "label": "Yes, because :root values are inherited.",
+              "labelDa": "Ja, fordi værdier fra :root nedarves."
+            },
+            {
+              "id": "option-3",
+              "label": "Only if --breakpoint is registered with @property.",
+              "labelDa": "Kun hvis --breakpoint registreres med @property."
+            },
+            {
+              "id": "option-4",
+              "label": "Only for print media.",
+              "labelDa": "Kun ved udskrift."
+            }
+          ],
+          "material": {
+            "id": "web1.web.css.14-custom-properties.var-media-query-condition.code",
             "type": "code",
             "language": "css",
             "content": ":root {\n    --breakpoint: 48rem;\n}\n\n@media (min-width: var(--breakpoint)) {\n    .layout {\n        grid-template-columns: 1fr 2fr;\n    }\n}"
@@ -19663,8 +20023,8 @@
           ],
           "prompt": "The progress bar does not change because `--progress` is never set. Mark the line with the bug.",
           "promptDa": "Statusbaren ændrer sig ikke, fordi `--progress` aldrig bliver sat. Markér linjen med fejlen.",
-          "explanation": "Custom property names begin with `--`. Without the dashes this sets an ordinary property named `progress`, so `var(--progress)` still uses its fallback.",
-          "explanationDa": "Navne på custom properties begynder med `--`. Uden bindestregerne sættes en almindelig egenskab med navnet `progress`, så `var(--progress)` stadig bruger sin fallback.",
+          "explanation": "The browser ignores progress because it is not a supported property name. Use --progress to set the custom property that var(--progress) reads.",
+          "explanationDa": "Browseren ignorerer progress, fordi det ikke er et understøttet egenskabsnavn. Brug --progress for at sætte den brugerdefinerede egenskab, som var(--progress) læser.",
           "noteId": "web.css.14-custom-properties",
           "noteSection": "Changing values with JavaScript",
           "provenance": {
@@ -19928,8 +20288,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "A stylesheet sets `html { font-size: 20px; }` and expects its `(min-width: 48rem)` breakpoint to move to 960px. Does it?",
-          "promptDa": "Et stylesheet sætter `html { font-size: 20px; }` og forventer, at dets breakpoint `(min-width: 48rem)` flytter sig til 960px. Gør det det?",
+          "prompt": "The browser’s initial font size is 16px. Does `html { font-size: 20px; }` move a `(min-width: 48rem)` breakpoint from 768px to 960px?",
+          "promptDa": "Browserens initiale skriftstørrelse er 16px. Flytter `html { font-size: 20px; }` et breakpoint ved `(min-width: 48rem)` fra 768px til 960px?",
           "explanation": "In media-query conditions, both em and rem use the browser's initial font size, which can reflect the user's default text-size preference. An authored html font size does not move the breakpoint; a different initial size does.",
           "explanationDa": "I media query-betingelser bruger både em og rem browserens initial-skriftstørrelse, som kan afspejle brugerens standardindstilling for tekststørrelse. En skrevet html-skriftstørrelse flytter ikke breakpointet; en anden initial størrelse gør.",
           "noteId": "web.css.15-media-queries",
@@ -21094,6 +21454,43 @@
             "expected": {
               "answer": "width: min(100% - 2rem, 75rem);"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.16-responsive-web-design.centered-container-width-bound",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Complete the second argument to min(). The centered container should be at most 75rem wide and leave at least 2rem of total side space when its containing block is at least 2rem wide.",
+          "promptDa": "Udfyld det andet argument til min(). Den centrerede container skal højst være 75rem bred og efterlade mindst 2rem i alt ved siderne, når dens containing block er mindst 2rem bred.",
+          "explanation": "The first argument reserves the side space. The second caps the width at 75rem. min() chooses the smaller value.",
+          "explanationDa": "Det første argument reserverer plads ved siderne. Det andet sætter den øvre grænse til 75rem. min() vælger den mindste værdi.",
+          "noteId": "web.css.16-responsive-web-design",
+          "noteSection": "Flexible widths and constraints",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/16 Responsive Web Design.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".container {\n    width: min(100% - 2rem, {{answer}});\n    margin-inline: auto;\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "75rem"
+            }
           }
         },
         {
@@ -21729,8 +22126,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "A flex or grid item with long unbroken content refuses to shrink and pushes the page wider. Which declaration allows it to shrink?",
-          "promptDa": "Et flex- eller grid-element med langt, ubrydeligt indhold nægter at krympe og gør siden bredere. Hvilken deklaration lader det krympe?",
+          "prompt": "A flex or grid item with long unbroken content refuses to shrink. Which declaration sets its minimum width to zero without changing how its text wraps?",
+          "promptDa": "Et flex- eller grid-element med langt, ubrudt indhold bliver ikke smallere. Hvilken deklaration sætter dets minimumsbredde til nul uden at ændre tekstens ombrydning?",
           "explanation": "The item’s automatic minimum content size prevents shrinking. `min-width: 0` lets the item itself shrink; the long token may still need `overflow-wrap: anywhere` to wrap.",
           "explanationDa": "Elementets automatiske minimumsindholdsbredde forhindrer krympning. `min-width: 0` lader selve elementet krympe; det lange token kan stadig kræve `overflow-wrap: anywhere` for at blive ombrudt.",
           "noteId": "web.css.16-responsive-web-design",
@@ -21931,6 +22328,43 @@
             "maxPoints": 1,
             "expected": {
               "answer": "overflow-wrap: anywhere;"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.16-responsive-web-design.overflow-wrap-min-content",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Fill in the overflow-wrap value that lets an unbroken word wrap as needed and counts those break points toward min-content size.",
+          "promptDa": "Udfyld overflow-wrap med den værdi, der tillader ombrydning af et ubrudt ord ved behov og medregner de nye brudmuligheder i min-content-størrelsen.",
+          "explanation": "anywhere introduces break opportunities that count when calculating min-content size. break-word wraps as needed too, but its extra break opportunities do not count for that size.",
+          "explanationDa": "anywhere tilføjer brudmuligheder, som medregnes i min-content-størrelsen. break-word tillader også ombrydning ved behov, men de ekstra brudmuligheder medregnes ikke.",
+          "noteId": "web.css.16-responsive-web-design",
+          "noteSection": "Overflow and reflow",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/16 Responsive Web Design.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".prose {\n    overflow-wrap: {{answer}};\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "anywhere"
             }
           }
         },
@@ -25512,6 +25946,46 @@
             "expected": {
               "answer": "display: flex;"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.20-navigation-bar.block-flex-display-value",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Fill in the display value that makes the list a block-level flex container.",
+          "promptDa": "Udfyld display med den værdi, der gør listen til en flex-container på blokniveau.",
+          "explanation": "display: flex gives the list a block outer display type and a flex inner display type. The default flex direction is row.",
+          "explanationDa": "display: flex gør listen til en blok udadtil og bruger flex-layout til indholdet. Standardretningen i Flexbox er row.",
+          "noteId": "web.css.20-navigation-bar",
+          "noteSection": "List layout",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/20 CSS Navigation Bar.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": "nav ul {\n    display: {{answer}};\n    flex-wrap: wrap;\n    gap: 0.25rem;\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                "block flex"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "flex"
+            }
           }
         },
         {
@@ -26146,6 +26620,43 @@
             "maxPoints": 1,
             "expected": {
               "answer": "flex-direction: column;"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.20-navigation-bar.narrow-nav-flex-direction",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Fill in flex-direction so the links stack from top to bottom in their original order on narrow screens.",
+          "promptDa": "Udfyld flex-direction, så linkene står fra top til bund i deres oprindelige rækkefølge på smalle skærme.",
+          "explanation": "In this horizontal writing mode, column changes the flex main axis from horizontal to vertical and preserves the item order.",
+          "explanationDa": "Ved vandret skriveretning ændrer column flex-hovedaksen fra vandret til lodret og bevarer elementernes rækkefølge.",
+          "noteId": "web.css.20-navigation-bar",
+          "noteSection": "Responsive arrangement",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/20 CSS Navigation Bar.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": "nav ul { display: flex; }\n@media (max-width: 30rem) {\n    nav ul {\n        flex-direction: {{answer}};\n    }\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "column"
             }
           }
         },
@@ -31497,10 +32008,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "In css/style.css, complete the URL that loads images/portrait.jpg at the site root.",
-          "promptDa": "I css/style.css: udfyld URL’en, der loader images/portrait.jpg på webstedets rod.",
+          "prompt": "In css/style.css, write the path to images/portrait.jpg relative to the stylesheet. The css and images folders are siblings.",
+          "promptDa": "Skriv i css/style.css stien til images/portrait.jpg relativt til stilarket. Mapperne css og images ligger i samme mappe.",
           "explanation": "CSS image URLs are resolved relative to the stylesheet, not the HTML document. The .. moves from css/ up to its parent folder, where images/ lives.",
-          "explanationDa": "Billed-URLs i CSS oversættes i forhold til stylesheetet, ikke HTML-dokumentet. .. går fra css/ op til mappen over, hvor images/ ligger.",
+          "explanationDa": "Browseren fortolker relative billedstier i CSS ud fra stilarkets placering. .. går fra css/ op til den mappe, hvor images/ ligger.",
           "noteId": "web.html.03-setup-and-file-organization",
           "noteSection": "Linking Files",
           "provenance": {
@@ -35086,7 +35597,7 @@
             {
               "id": "option-1",
               "label": "for must match the control’s unique id, so the label is not associated with the input.",
-              "labelDa": "for skal matche kontrollens unikke id, så labelen er ikke knyttet til inputfeltet."
+              "labelDa": "for skal matche feltets unikke id. Derfor er labelen ikke knyttet til feltet."
             },
             {
               "id": "option-2",
@@ -39153,8 +39664,8 @@
           ],
           "prompt": "A footer needs a control that opens a cookie dialog. Which implementation is appropriate?",
           "promptDa": "En sidefod skal have en kontrol, der åbner en cookie-dialog. Hvilken implementering er passende?",
-          "explanation": "Without href an anchor is not a hyperlink. For an action such as opening a dialog, use a button rather than href=\"#\" or a javascript: URL.",
-          "explanationDa": "Uden href er et anker ikke et hyperlink. Til en handling som at åbne en dialog bruges en button i stedet for href=\"#\" eller en javascript:-URL.",
+          "explanation": "Opening a dialog is an action, so use a button. A fragment link such as href=\"#dialog\" navigates to a target on the page and does not open a closed dialog by itself.",
+          "explanationDa": "Brug en knap til handlingen. Et fragmentlink som href=\"#dialog\" navigerer til et mål på siden og åbner ikke i sig selv en lukket dialog.",
           "noteId": "web.html.09-links",
           "noteSection": "Link content and accessible names",
           "provenance": {
@@ -39471,10 +39982,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "Write the href value that opens the calling handler for +45 12 34 56 78.",
-          "promptDa": "Skriv href-værdien, der åbner opkaldshåndteringen for +45 12 34 56 78.",
-          "explanation": "tel: opens a supported calling handler; the number is written directly after the scheme.",
-          "explanationDa": "tel: åbner en understøttet opkaldshåndtering; nummeret skrives direkte efter skemaet.",
+          "prompt": "Write the href value for a phone link to +45 12 34 56 78. Keep the leading + and omit separators.",
+          "promptDa": "Skriv href-værdien for et telefonlink til +45 12 34 56 78. Behold plusset først, og udelad skilletegn og mellemrum.",
+          "explanation": "Write tel: followed by the international number. The link passes the number to a calling app if the device has one configured.",
+          "explanationDa": "Skriv tel: efterfulgt af det internationale nummer. Linket sender nummeret til en opkaldsapp, hvis enheden har en tilknyttet app.",
           "noteId": "web.html.09-links",
           "noteSection": "Email and telephone links",
           "provenance": {
@@ -41902,7 +42413,7 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "What does the markup do to the Closed cell?",
+          "prompt": "How does the HTML place the cell containing Closed?",
           "promptDa": "Hvordan placerer HTML-koden cellen med teksten Closed?",
           "explanation": "colspan=\"2\" makes the cell occupy two columns; cells covered by a span are not repeated in the affected rows.",
           "explanationDa": "colspan=\"2\" får cellen til at fylde to kolonner; celler dækket af et span gentages ikke i de berørte rækker.",
@@ -42155,10 +42666,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "In a two-row group, Tuesday's header spans both rows as their shared header. Which scope value fits?",
-          "promptDa": "I en gruppe på to rækker spænder Tuesdays header over begge rækker som deres fælles header. Hvilken scope-værdi passer?",
-          "explanation": "The two rows form one row group, so their shared header uses scope=\"rowgroup\"; rowgroup and colgroup scopes apply to groups.",
-          "explanationDa": "De to rækker udgør én rækkegruppe, så deres fælles header bruger scope=\"rowgroup\"; værdierne rowgroup og colgroup gælder for grupper.",
+          "prompt": "A <tbody> has two rows for Tuesday. A single <th> labelled Tuesday spans both rows and serves as their shared header. Which scope value fits?",
+          "promptDa": "Et <tbody>-element indeholder to rækker for tirsdag. Én <th>-celle med teksten Tuesday dækker begge rækker og fungerer som fælles overskrift. Hvilken scope-værdi passer?",
+          "explanation": "The <tbody> defines the row group. The rowspan sets how far the header cell extends, and scope=\"rowgroup\" associates the header with the group’s cells.",
+          "explanationDa": "<tbody> afgrænser rækkegruppen. rowspan angiver, hvor mange rækker overskriftscellen dækker, og scope=\"rowgroup\" knytter overskriften til cellerne i gruppen.",
           "noteId": "web.html.11-tables",
           "noteSection": "`colspan` and `rowspan`",
           "provenance": {
@@ -44675,7 +45186,7 @@
           "prompt": "Is each statement about reflow and motion true or false?",
           "promptDa": "Er hvert udsagn om reflow og bevægelse sandt eller falsk?",
           "explanation": "Enlarged content must stay readable and operable; flexible, wrapping layouts support that. Reduced motion is a user preference, and removing an effect must not remove the information.",
-          "explanationDa": "Forstørret indhold skal forblive læseligt og betjeneligt; fleksible, ombrydende layouts understøtter det. Reduceret bevægelse er en brugerpræference, og at fjerne en effekt må ikke fjerne informationen.",
+          "explanationDa": "Indholdet skal stadig kunne læses og bruges, når det forstørres. Det hjælper, hvis layoutet er fleksibelt og kan ombrydes. Brugeren kan foretrække mindre bevægelse, men oplysningerne skal stadig være tilgængelige, når en effekt fjernes.",
           "noteId": "web.html.13-accessibility",
           "noteSection": "Reflow and Motion",
           "provenance": {
@@ -44698,7 +45209,7 @@
             {
               "id": "row-1",
               "label": "Content should remain readable and operable when enlarged.",
-              "labelDa": "Indholdet skal forblive læseligt og betjeneligt, når det forstørres."
+              "labelDa": "Indholdet skal stadig kunne læses og bruges, når det forstørres."
             },
             {
               "id": "row-2",
@@ -48231,7 +48742,7 @@
           "prompt": "Clicking the label does not focus the field, and a screen reader announces no name for it. Mark the line with the bug.",
           "promptDa": "Et klik på labelen giver ikke feltet fokus, og en skærmlæser annoncerer intet navn for det. Markér linjen med fejlen.",
           "explanation": "The label’s for=\"email\" points at an id the input does not have. The input needs id=\"email\" so the label is connected and supplies its accessible name.",
-          "explanationDa": "Labelens for=\"email\" peger på et id, som inputtet ikke har. Inputtet mangler id=\"email\", så labelen bliver forbundet og giver feltet dets tilgængelige navn.",
+          "explanationDa": "Labelens for=\"email\" matcher ikke noget id på feltet. Tilføj id=\"email\" til feltet, så browseren knytter labelen til feltet og bruger dens tekst som tilgængeligt navn.",
           "noteId": "web.html.17-forms",
           "noteSection": "`id`, `name`, and labels",
           "provenance": {
@@ -50338,7 +50849,7 @@
             "web1.html-forms"
           ],
           "prompt": "A reference code must be visible, focusable and submitted, but not editable. Which attribute fits?",
-          "promptDa": "En referencekode skal være synlig, fokuserbar og indsendt, men ikke redigerbar. Hvilket attribut passer?",
+          "promptDa": "En referencekode skal kunne ses, få fokus og sendes med formularen. Den må ikke kunne redigeres. Hvilken attribut passer?",
           "explanation": "readonly prevents editing on supported text-like fields while keeping the control focusable and submitted. disabled would remove it from focus and submission, hidden would hide it, and required only demands a value.",
           "explanationDa": "readonly forhindrer redigering på understøttede tekstlignende felter, mens kontrollen forbliver fokuserbar og indsendes. disabled ville fjerne den fra fokus og indsendelse, hidden ville skjule den, og required kræver kun en værdi.",
           "noteId": "web.html.18-form-controls",
@@ -50818,8 +51329,8 @@
           ],
           "prompt": "Label each marked part of the upload form.",
           "promptDa": "Sæt den rigtige forklaring på hver markeret del af upload-formularen.",
-          "explanation": "The enctype carries file contents, accept filters the picker, the submit button sends the form, and the output’s for attribute lists the control behind the calculated value.",
-          "explanationDa": "Enctypen bærer filindholdet, accept filtrerer filvælgeren, submit-knappen sender formularen, og outputtets for-attribut angiver kontrollen bag den beregnede værdi.",
+          "explanation": "Use multipart/form-data to submit the file contents. The accept attribute filters the file picker, and the submit button sends the form. The output’s for attribute points to the file input. The name lets scripts find the output through form.elements, but the output value is not submitted.",
+          "explanationDa": "Brug multipart/form-data til at indsende filens indhold. accept filtrerer filvælgeren, og indsendelsesknappen sender formularen. output-elementets for-attribut peger på filfeltet. Med name kan et script finde output-elementet via form.elements, men værdien sendes ikke med formularen.",
           "noteId": "web.html.18-form-controls",
           "noteSection": "Files, buttons, and calculated output",
           "provenance": {
@@ -54838,8 +55349,8 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "Can an automated accessibility tool establish each of these findings on its own?",
-          "promptDa": "Kan et automatisk tilgængelighedsværktøj selv fastslå hvert af disse fund?",
+          "prompt": "For each finding, decide whether an automated accessibility check can establish it or whether manual review is needed.",
+          "promptDa": "Angiv for hvert udsagn, om en automatisk tilgængelighedskontrol kan afgøre det, eller om det kræver en manuel vurdering.",
           "explanation": "Automated checks find missing names and broken ARIA references. Whether a name or alternative text is useful, and whether an order feels logical, requires human judgement.",
           "explanationDa": "Automatiske kontroller finder manglende navne og brudte ARIA-referencer. Om et navn eller en alternativtekst er brugbar, og om en rækkefølge føles logisk, kræver menneskelig vurdering.",
           "noteId": "web.html.22-accessibility-audits",
@@ -56424,7 +56935,7 @@
             "web1.web-foundations"
           ],
           "prompt": "What do other static hosts have in common with GitHub Pages for the class site?",
-          "promptDa": "Hvad har andre statiske hosts til fælles med GitHub Pages for klasens site?",
+          "promptDa": "Hvad har andre tjenester til hosting af statiske websteder til fælles med GitHub Pages, når klassen udgiver sit websted?",
           "explanation": "Other static hosts can serve the same files. None of them automatically supplies the server-side functionality a static form might need.",
           "explanationDa": "Andre statiske hosts kan servere de samme filer. Ingen af dem leverer automatisk den funktionalitet på serveren, en statisk formular måtte mangle.",
           "noteId": "web.html.23-hosting-with-github-pages",
@@ -56999,8 +57510,8 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "Complete the script tag so it loads app.js from the same folder as the HTML file.",
-          "promptDa": "Udfyld script-tagget, så det indlæser app.js fra samme mappe som HTML-filen.",
+          "prompt": "The HTML document uses its own URL as its base. Complete the src attribute to load app.js from the same folder. If you quote the value, use double quotes.",
+          "promptDa": "HTML-dokumentet bruger sin egen URL som base. Udfyld src-attributten, så app.js hentes fra samme mappe. Brug dobbelte anførselstegn, hvis du sætter værdien i anførselstegn.",
           "explanation": "The src attribute points at the JavaScript file. A relative path such as \"app.js\" or \"./app.js\" is resolved against the HTML document's base URL.",
           "explanationDa": "Attributten src peger på JavaScript-filen. En relativ sti som \"app.js\" eller \"./app.js\" beregnes ud fra HTML-dokumentets base-URL.",
           "noteId": "web.js.01-introduction",
@@ -57204,8 +57715,8 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "Complete the tag so app.js loads while the HTML is parsed but runs after parsing, in document order.",
-          "promptDa": "Udfyld tagget, så app.js indlæses, mens HTML'en fortolkes, men kører efter parsingen, i dokumentrækkefølge.",
+          "prompt": "Enter the bare attribute name that makes this external classic script run after HTML parsing, in document order.",
+          "promptDa": "Skriv kun navnet på attributten, der får dette klassiske eksterne script til at køre i dokumentrækkefølge, når browseren har fortolket HTML-koden.",
           "explanation": "The defer attribute loads the script alongside parsing and runs it after parsing, in document order — the right choice for external classic scripts that need the DOM.",
           "explanationDa": "Attributten defer indlæser scriptet under parsingen og kører det efter parsingen, i dokumentrækkefølge — det rigtige valg for klassiske eksterne scripts, der skal bruge DOM'en.",
           "noteId": "web.js.01-introduction",
@@ -59880,8 +60391,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Declare a constant binding named taxRate with the value 0.25.",
-          "promptDa": "Deklarér en konstant binding med navnet taxRate og værdien 0.25.",
+          "prompt": "Declare a constant binding named taxRate. Use 0.25 or 1 / 4 as the initializer.",
+          "promptDa": "Deklarér en konstant binding ved navn taxRate. Brug 0.25 eller 1 / 4 som startværdi.",
           "explanation": "const keeps the binding fixed and must be initialized in the same declaration. let would work but would allow a later reassignment the task does not want.",
           "explanationDa": "const holder bindingen fast og skal initialiseres i samme deklaration. let ville virke, men tillade en senere gentildeling, som opgaven ikke ønsker.",
           "noteId": "web.js.04-variables",
@@ -61258,10 +61769,10 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "You want to check that value is exactly null. Which line does that correctly?",
-          "promptDa": "Du vil kontrollere, at value er præcis null. Hvilken linje gør det korrekt?",
-          "explanation": "typeof null is \"object\", never \"null\", so a typeof check cannot find null. Use value === null.",
-          "explanationDa": "typeof null er \"object\" og aldrig \"null\", så en typeof-kontrol kan ikke finde null. Brug value === null.",
+          "prompt": "Which expression is true only when value is null, even if you replace its initial value with any other JavaScript value?",
+          "promptDa": "Hvilket udtryk er kun sandt, når value er null, selv hvis du erstatter startværdien med en hvilken som helst anden JavaScript-værdi?",
+          "explanation": "typeof null is \"object\", but typeof also returns \"object\" for ordinary objects. The strict comparison value === null matches only null.",
+          "explanationDa": "typeof null giver \"object\", men typeof giver også \"object\" for almindelige objekter. Den strenge sammenligning value === null matcher kun null.",
           "noteId": "web.js.05-data-types",
           "noteSection": "`typeof`",
           "provenance": {
@@ -63088,7 +63599,7 @@
             "web1.js-variables-scope"
           ],
           "prompt": "Complete the missing keyword so the middle branch runs only when the first branch did not match and score is 80 or higher.",
-          "promptDa": "Udfyld det manglende søgeord, så den midterste gren kun kører, når den første gren ikke matchede, og score er 80 eller derover.",
+          "promptDa": "Udfyld det manglende nøgleord, så den midterste gren kun kører, når den første betingelse er falsk, og score er 80 eller derover.",
           "explanation": "else if chains a new condition that is only tested when the previous branches did not match. else if is the correct spelling; else alone takes no condition.",
           "explanationDa": "else if kæder en ny betingelse, som kun testes, når de foregående grene ikke matchede. else if er den korrekte stavning; else alene tager ingen betingelse.",
           "noteId": "web.js.07-conditionals",
@@ -63248,6 +63759,95 @@
               "label": "Line 9",
               "start": 158,
               "end": 159
+            }
+          ],
+          "annotations": [
+            {
+              "id": "bug",
+              "label": "The bug is here",
+              "labelDa": "Fejlen er her"
+            }
+          ],
+          "grading": {
+            "mode": "annotation",
+            "maxPoints": 1,
+            "partialCredit": false,
+            "expected": {
+              "line-3": "bug"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.07-conditionals.branch-order-excellent-threshold",
+          "courseId": "web1",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "prompt": "Scores of at least 90 should log Excellent. Other scores of at least 60 should log Passed. This code logs Passed for 95. Mark the line that needs to change.",
+          "promptDa": "En score på mindst 90 skal udskrive Excellent. Andre scorer på mindst 60 skal udskrive Passed. Koden udskriver Passed for 95. Markér den linje, der skal ændres.",
+          "explanation": "Use score >= 90 in the first condition. It matches 95, so the Excellent branch runs and the later branches are skipped.",
+          "explanationDa": "Brug score >= 90 i den første betingelse. Den er sand for 95, så Excellent-grenen kører, og resten af kæden springes over.",
+          "noteId": "web.js.07-conditionals",
+          "noteSection": "`if`, `else if`, and `else`",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/07 JavaScript Conditionals.md"
+            ]
+          },
+          "type": "code-annotation",
+          "language": "javascript",
+          "code": "const score = 95;\n\nif (score >= 100) {\n    console.log(\"Excellent\");\n} else if (score >= 60) {\n    console.log(\"Passed\");\n} else {\n    console.log(\"Not passed\");\n}",
+          "targets": [
+            {
+              "id": "line-1",
+              "label": "Line 1",
+              "start": 0,
+              "end": 17
+            },
+            {
+              "id": "line-3",
+              "label": "Line 3",
+              "start": 19,
+              "end": 38
+            },
+            {
+              "id": "line-4",
+              "label": "Line 4",
+              "start": 43,
+              "end": 68
+            },
+            {
+              "id": "line-5",
+              "label": "Line 5",
+              "start": 69,
+              "end": 94
+            },
+            {
+              "id": "line-6",
+              "label": "Line 6",
+              "start": 99,
+              "end": 121
+            },
+            {
+              "id": "line-7",
+              "label": "Line 7",
+              "start": 122,
+              "end": 130
+            },
+            {
+              "id": "line-8",
+              "label": "Line 8",
+              "start": 135,
+              "end": 161
+            },
+            {
+              "id": "line-9",
+              "label": "Line 9",
+              "start": 162,
+              "end": 163
             }
           ],
           "annotations": [
@@ -63945,7 +64545,7 @@
           "prompt": "Complete the case label so the switch matches the fruit banana.",
           "promptDa": "Udfyld case-mærket, så switch'en matcher frugten banana.",
           "explanation": "A case label starts with the keyword case followed by the value to compare with, here the string \"banana\".",
-          "explanationDa": "Et case-mærke starter med søgeordet case efterfulgt af værdien, der skal sammenlignes med, her strengen \"banana\".",
+          "explanationDa": "Et case-mærke starter med nøgleordet case efterfulgt af værdien, der skal sammenlignes med, her strengen \"banana\".",
           "noteId": "web.js.07-conditionals",
           "noteSection": "`switch`",
           "provenance": {
@@ -64486,8 +65086,8 @@
           "topics": [
             "web1.js-functions"
           ],
-          "prompt": "Complete the parameter list so name defaults to \"Guest\".",
-          "promptDa": "Fuldfør parameterlisten, så name får standardværdien \"Guest\".",
+          "prompt": "Set the default for name to Guest, using a string literal in single or double quotes.",
+          "promptDa": "Giv name standardværdien Guest som en strengliteral med enkelte eller dobbelte anførselstegn.",
           "explanation": "The default is written after = in the parameter list. A supplied argument, such as \"Alex\", replaces the default.",
           "explanationDa": "Standardværdien skrives efter = i parameterlisten. Et angivet argument, som \"Alex\", erstatter standardværdien.",
           "noteId": "web.js.08-functions",
@@ -66112,9 +66712,9 @@
           "topics": [
             "web1.js-functions"
           ],
-          "prompt": "Complete the filter so big contains only the numbers greater than 10. Name the parameter number.",
-          "promptDa": "Udfyld filteret, så big kun indeholder tallene større end 10. Kald parameteren number.",
-          "explanation": "filter() keeps the elements for which the callback returns true. number > 10 is only true for 12 and 30, and the original array is unchanged.",
+          "prompt": "Use an arrow function with an expression body so big contains only numbers greater than 10. Name the parameter number.",
+          "promptDa": "Brug en arrow-funktion med et udtryk som funktionskrop, så big kun indeholder tal større end 10. Kald parameteren number.",
+          "explanation": "filter() keeps elements whose callback result is truthy. Here the callback returns true for 12 and 30. The original array is unchanged.",
           "explanationDa": "filter() beholder de elementer, hvor tilbagekaldsfunktionen returnerer true. number > 10 er kun sandt for 12 og 30, og det oprindelige array er uændret.",
           "noteId": "web.js.09-arrays",
           "noteSection": "Iterating and transforming",
@@ -66425,8 +67025,8 @@
           "topics": [
             "web1.js-functions"
           ],
-          "prompt": "Complete the comparator so sorted goes from the lowest to the highest score.",
-          "promptDa": "Udfyld sammenligningsfunktionen, så sorted går fra det laveste til det højeste tal.",
+          "prompt": "Sort the scores in ascending order with an arrow function that returns a subtraction. Use a and b or x and y as the parameter names.",
+          "promptDa": "Sortér resultaterne i stigende rækkefølge med en arrow-funktion, der returnerer en subtraktion. Brug a og b eller x og y som parameternavne.",
           "explanation": "a - b is negative when a is the smaller value, so the smaller number comes first. The spread copy keeps scores in its original order, because sort() changes the array it is called on.",
           "explanationDa": "a - b er negativt, når a er den mindste værdi, så det mindste tal kommer først. Kopien med [...] bevarer rækkefølgen i scores, fordi sort() ændrer det array, den kaldes på.",
           "noteId": "web.js.09-arrays",
@@ -67313,8 +67913,8 @@
           ],
           "prompt": "original has a name, a nested address object and a greet method. What is true about structuredClone(original)?",
           "promptDa": "original har et name, et indlejret address-objekt og en greet-metode. Hvad er rigtigt om structuredClone(original)?",
-          "explanation": "structuredClone can deep-clone supported data but cannot clone functions or DOM nodes. The nested address is deep-copied; the method is the blocker.",
-          "explanationDa": "structuredClone kan dybdeklone understøttede data, men kan ikke klone funktioner eller DOM-noder. Det indlejrede address-objekt dybdekopieres; metoden er problemet.",
+          "explanation": "structuredClone(original) throws DataCloneError because greet is a function. It returns no clone. Without greet, the nested address would be copied if it contains only supported data.",
+          "explanationDa": "structuredClone(original) kaster DataCloneError, fordi greet er en funktion. Der returneres ingen kopi. Uden greet ville det indlejrede address-objekt blive kopieret, hvis det kun indeholder understøttede data.",
           "noteId": "web.js.10-objects",
           "noteSection": "References and shallow copies",
           "provenance": {
@@ -69780,8 +70380,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Complete makeAdder so the returned function adds amount to its argument. Use an arrow function or a function expression.",
-          "promptDa": "Udfyld makeAdder, så den returnerede funktion lægger amount til sit argument. Brug en arrow-funktion eller et funktionsudtryk.",
+          "prompt": "Complete makeAdder with one parameter named value. Use either an arrow function with an expression body for the sum, or a function expression that returns value + amount.",
+          "promptDa": "Udfyld makeAdder med én parameter ved navn value. Brug enten en arrow-funktion med summen som udtryk, eller et funktionsudtryk, der returnerer value + amount.",
           "explanation": "The inner function closes over the amount parameter. Each call to makeAdder creates a new binding, so addThree and addTen remember different amounts.",
           "explanationDa": "Den indre funktion lukker over parameteren amount. Hvert kald til makeAdder opretter en ny binding, så addThree og addTen husker forskellige beløb.",
           "noteId": "web.js.12-scope",
@@ -71421,8 +72021,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Write the expression that gives the last character of text, using a negative index.",
-          "promptDa": "Skriv udtrykket, der giver det sidste tegn i text, ved hjælp af et negativt indeks.",
+          "prompt": "Assume text is nonempty and contains only ASCII characters. Get its last character with at(-1), slice(-1), or an index based on text.length.",
+          "promptDa": "Antag, at text ikke er tom og kun indeholder ASCII-tegn. Hent det sidste tegn med at(-1), slice(-1) eller et indeks beregnet ud fra text.length.",
           "explanation": "at(-1) counts one step from the end. slice(-1) and text[text.length - 1] are equally correct ways to reach the same character.",
           "explanationDa": "at(-1) tæller et skridt fra slutningen. slice(-1) og text[text.length - 1] er lige så korrekte måder at nå det samme tegn.",
           "noteId": "web.js.14-strings",
@@ -71567,8 +72167,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Which methods answer \"does this text contain that?\" with a boolean? Select all that apply.",
-          "promptDa": "Hvilke metoder svarer på \"indeholder denne tekst det?\" med en boolean? Vælg alle, der passer.",
+          "prompt": "Which methods return a boolean that says whether a string contains, starts with, or ends with the given text? Select all that apply.",
+          "promptDa": "Hvilke metoder returnerer en boolesk værdi, der angiver, om en streng indeholder, begynder med eller slutter med den angivne tekst? Vælg alle relevante svar.",
           "explanation": "includes, startsWith and endsWith return true or false. indexOf returns a number position, and charAt returns a character.",
           "explanationDa": "includes, startsWith og endsWith returnerer true eller false. indexOf returnerer en numerisk position, og charAt returnerer et tegn.",
           "noteId": "web.js.14-strings",
@@ -72932,8 +73532,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Complete the function so \"250\" becomes 250 while \"250 kr\" becomes NaN — anything that is not a complete number must be rejected.",
-          "promptDa": "Udfyld funktionen, så \"250\" bliver 250, mens \"250 kr\" bliver NaN — alt, der ikke er et fuldt tal, skal afvises.",
+          "prompt": "The input is a nonblank string. Complete the function to convert the whole string to a number, so \"250\" becomes 250 and \"250 kr\" becomes NaN.",
+          "promptDa": "Inputtet er en streng med mindst ét tegn, der ikke er blanktegn. Konvertér hele strengen til et tal, så \"250\" bliver 250, mens \"250 kr\" bliver NaN.",
           "explanation": "Number() turns a string into a number only when the whole string is numeric, so \"250 kr\" becomes NaN. parseInt would stop at the prefix and hide the bad input.",
           "explanationDa": "Number() gør kun en streng til et tal, når hele strengen er numerisk, så \"250 kr\" bliver NaN. parseInt ville stoppe ved tallet forrest og skjule det dårlige input.",
           "noteId": "web.js.15-numbers-and-math",
@@ -74449,10 +75049,10 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "A script contains a SyntaxError. What is the consequence for the rest of that script?",
-          "promptDa": "Et script indeholder en SyntaxError. Hvad er konsekvensen for resten af scriptet?",
-          "explanation": "A syntax error prevents the whole script from being parsed and executed, so no part of it runs. Other scripts may still run.",
-          "explanationDa": "En syntaksfejl forhindrer hele scriptet i at blive parset og udført, så ingen del af det kører. Andre scripts kan stadig køre.",
+          "prompt": "The JavaScript engine finds a syntax error while parsing the script source. What happens when the page loads the script?",
+          "promptDa": "JavaScript-motoren finder en syntaksfejl, når den fortolker scriptets kildekode. Hvad sker der, når siden indlæser scriptet?",
+          "explanation": "The engine cannot finish parsing the script, so none of it runs. Other scripts may still run.",
+          "explanationDa": "Motoren kan ikke fortolke hele scriptet, så ingen del af det kører. Andre scripts kan stadig køre.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Error types and stack traces",
           "provenance": {
@@ -78488,8 +79088,8 @@
           "topics": [
             "web1.js-dates-regex-timers"
           ],
-          "prompt": "Write a regex literal that matches any text containing either cat or dog.",
-          "promptDa": "Skriv et regex-literal, der matcher enhver tekst, der indeholder enten cat eller dog.",
+          "prompt": "Write a regular expression using cat and dog as alternatives, with no flags. Use a literal or the RegExp constructor.",
+          "promptDa": "Skriv et regulært udtryk med cat og dog som alternativer uden flag. Brug et regex-literal eller RegExp-konstruktøren.",
           "explanation": "cat|dog matches either alternative; a group such as (?:cat|dog) would also work, but the alternation alone is enough here.",
           "explanationDa": "cat|dog matcher enten cat eller dog; en gruppe som (?:cat|dog) ville også virke, men alternationen alene er nok her.",
           "noteId": "web.js.19-regular-expressions",
@@ -80007,8 +80607,8 @@
           ],
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
-          "explanation": "In an array the positions must be kept, so unsupported values become null. Object properties, by contrast, are omitted.",
-          "explanationDa": "I et array skal positionerne bevares, så værdier, der ikke understøttes, bliver null. Egenskaber i objekter udelades derimod.",
+          "explanation": "JSON.stringify writes null for both undefined and Infinity in an array. In an object, it omits properties with the value undefined but still writes null for Infinity.",
+          "explanationDa": "I et array skriver JSON.stringify null for både undefined og Infinity. I et objekt udelader den egenskaber med værdien undefined, men skriver stadig null for Infinity.",
           "noteId": "web.js.20-json",
           "noteSection": "Values that do not round-trip",
           "provenance": {
@@ -80350,10 +80950,10 @@
           "topics": [
             "web1.json"
           ],
-          "prompt": "The code should fetch an item and log its name. It throws a SyntaxError. Mark the line with the bug.",
-          "promptDa": "Koden skal hente et element og logge dets navn. Den kaster en SyntaxError. Markér linjen med fejlen.",
-          "explanation": "response.json() already returns the parsed value, so line 3 parses an object as if it were text. Use data directly.",
-          "explanationDa": "response.json() returnerer allerede den parsede værdi, så linje 3 parser et objekt, som om det var tekst. Brug data direkte.",
+          "prompt": "The server returns the JSON object {\"name\":\"Book\"}. The code should log Book, but it throws a SyntaxError. Mark the line with the bug.",
+          "promptDa": "Serveren returnerer JSON-objektet {\"name\":\"Book\"}. Koden skal udskrive Book, men den kaster en SyntaxError. Markér linjen med fejlen.",
+          "explanation": "Awaiting response.json() gives you the object. JSON.parse converts that object to \"[object Object]\", which cannot be parsed as JSON. Read data.name directly.",
+          "explanationDa": "Når du afventer response.json(), får du objektet. JSON.parse gør det til strengen \"[object Object]\", som ikke er gyldig JSON. Læs data.name direkte.",
           "noteId": "web.js.20-json",
           "noteSection": "JSON from storage or a response",
           "provenance": {
@@ -83010,8 +83610,8 @@
           "topics": [
             "web1.dom-manipulation"
           ],
-          "prompt": "The script selects an element that appears later in the body. Does the approach let the script find it?",
-          "promptDa": "Scriptet vælger et element, der optræder senere i body. Gør fremgangsmåden det muligt for scriptet at finde det?",
+          "prompt": "Compare these different page setups. Assume scripts are inserted by the HTML parser without async. Does the query run late enough to find the element?",
+          "promptDa": "Sammenlign de forskellige sideopsætninger. Antag, at HTML-fortolkeren indsætter scripts uden async. Kører søgningen sent nok til at finde elementet?",
           "explanation": "defer, module scripts, a position after the markup and DOMContentLoaded all wait until the element exists. A plain script in head runs immediately.",
           "explanationDa": "defer, module-scripts, en placering efter markupen og DOMContentLoaded venter alle, indtil elementet findes. Et almindeligt script i head kører med det samme.",
           "noteId": "web.js.22-dom",
@@ -83126,8 +83726,8 @@
           "topics": [
             "web1.dom-manipulation"
           ],
-          "prompt": "Complete the opening script tag so an external script runs after the document has been parsed.",
-          "promptDa": "Fuldfør script-tagget, så et eksternt script kører, efter dokumentet er parset.",
+          "prompt": "Enter the bare attribute name that makes this external classic script run after the browser finishes parsing the HTML.",
+          "promptDa": "Skriv kun navnet på attributten, der får dette klassiske eksterne script til at køre, når browseren har fortolket hele HTML-dokumentet.",
           "explanation": "The defer attribute tells the browser to download the script and run it after parsing, before DOMContentLoaded. A module script has similar timing.",
           "explanationDa": "Attributten defer fortæller browseren at hente scriptet og køre det efter parsing, før DOMContentLoaded. Et module-script kører på samme måde.",
           "noteId": "web.js.22-dom",
@@ -83221,8 +83821,8 @@
           ],
           "prompt": "The message should appear when the button is clicked, but it appears once when the script runs and never on click. Mark the line with the bug.",
           "promptDa": "Beskeden skal vises, når der klikkes på knappen, men den vises én gang, når scriptet kører, og aldrig ved klik. Markér linjen med fejlen.",
-          "explanation": "show() is called immediately, so its return value (undefined) is registered as the listener; drop the parentheses to register the function.",
-          "explanationDa": "show() bliver kaldt med det samme, så dens returværdi (undefined) bliver registreret som lytter; udelad parenteserne for at registrere funktionen.",
+          "explanation": "show() runs immediately and returns undefined, so the call supplies no listener. Pass show without parentheses to register the function.",
+          "explanationDa": "show() kører med det samme og returnerer undefined, så kaldet tilføjer ingen lytter. Giv show uden parenteser som argument for at registrere funktionen.",
           "noteId": "web.js.23-events",
           "noteSection": "Registering listeners",
           "provenance": {
@@ -84153,10 +84753,10 @@
           "topics": [
             "web1.js-events"
           ],
-          "prompt": "You must react when focus moves to any field inside a large form, using one listener on the form. Which pair fits?",
-          "promptDa": "Du skal reagere, når fokus flyttes til et vilkårligt felt i en stor formular, med én lytter på formularen. Hvilket par passer?",
-          "explanation": "focus and blur do not bubble, so a form-level listener would never fire; focusin and focusout are the bubbling equivalents.",
-          "explanationDa": "focus og blur bobler ikke, så en lytter på formularen ville aldrig udløses; focusin og focusout er modstykkerne, der bobler.",
+          "prompt": "You need one bubbling listener on a form to react when a field gains or loses focus. Which event names let you choose the direction?",
+          "promptDa": "Du skal reagere med én lytter på formularen i boblefasen, når et felt får eller mister fokus. Hvilke hændelsesnavne kan du vælge imellem?",
+          "explanation": "focusin bubbles when a field gains focus, and focusout bubbles when it loses focus. focus and blur do not bubble. A form listener could observe those events in the capture phase instead.",
+          "explanationDa": "focusin bobler, når et felt får fokus, og focusout bobler, når det mister fokus. focus og blur bobler ikke. En lytter på formularen kan i stedet opfange dem i opsamlingsfasen.",
           "noteId": "web.js.23-events",
           "noteSection": "Input, keyboard, and pointer events",
           "provenance": {
@@ -87856,8 +88456,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "What is logged?",
-          "promptDa": "Hvad bliver logget?",
+          "prompt": "What is logged? Assume the server responds with HTTP 500.",
+          "promptDa": "Hvad bliver logget? Antag, at serveren svarer med HTTP 500.",
           "explanation": "The guard throws because ok is false, so parsing and the later fulfillment handler are skipped. The rejection reaches .catch(), which logs failed HTTP 500.",
           "explanationDa": "Kontrollen kaster, fordi ok er false, så parsingen og den senere opfyldelseshåndtering springes over. Afvisningen når .catch(), som logger failed HTTP 500.",
           "noteId": "web.js.28-fetch-api",
@@ -87964,8 +88564,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "The second handler receives a Response instead of the parsed data. Mark the line with the bug.",
-          "promptDa": "Den anden håndtering modtager et Response i stedet for de parsede data. Markér linjen med fejlen.",
+          "prompt": "The fetch succeeds, but the second handler receives undefined instead of the parsed data. Mark the line with the bug.",
+          "promptDa": "Fetch-kaldet lykkes, men den anden .then-funktion modtager undefined i stedet for de fortolkede data. Markér linjen med fejlen.",
           "explanation": "Line 4 starts parsing but returns undefined, so the next handler receives undefined. It needs return response.json(), which also keeps the parse inside the chain.",
           "explanationDa": "Linje 4 starter parsingen, men returnerer undefined, så den næste håndtering modtager undefined. Der skal stå return response.json(), hvilket også holder parsingen inde i kæden.",
           "noteId": "web.js.28-fetch-api",
@@ -89334,8 +89934,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "What is logged?",
-          "promptDa": "Hvad bliver logget?",
+          "prompt": "What is logged? The server responds with HTTP 200 and a JSON object whose status field is \"success\".",
+          "promptDa": "Hvad bliver logget? Serveren svarer med HTTP 200 og et JSON-objekt, hvor status-feltet er \"success\".",
           "explanation": "response.status is the HTTP status, 200. data.status is the API’s own result field, success. response.ok describes HTTP success, while data.status describes the API result.",
           "explanationDa": "response.status er HTTP-statussen, 200. data.status er API’ens eget resultatfelt, success. response.ok beskriver HTTP-succes, mens data.status beskriver API-resultatet.",
           "noteId": "web.js.30-consuming-web-apis",
@@ -90444,10 +91044,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "What is logged?",
-          "promptDa": "Hvad bliver logget?",
-          "explanation": "The request succeeds with an empty items array. The Array.isArray check and the length check both send it to the No results branch, so it is not treated as a failure.",
-          "explanationDa": "Anmodningen lykkes med et tomt items-array. Både Array.isArray-kontrollen og længdekontrollen sender den til No results-grenen, så den behandles ikke som en fejl.",
+          "prompt": "What is logged? The server responds with HTTP 200 and the body {\"items\":[]}.",
+          "promptDa": "Hvad bliver logget? Serveren svarer med HTTP 200 og indholdet {\"items\":[]}.",
+          "explanation": "The request succeeds, and items is an array with length 0, so the code logs No results. A missing or invalid items value would take the same branch through the Array.isArray check.",
+          "explanationDa": "Anmodningen lykkes, og items er et array med længden 0, så koden udskriver No results. Hvis items mangler eller ikke er et array, fører Array.isArray-kontrollen til samme gren.",
           "noteId": "web.js.30-consuming-web-apis",
           "noteSection": "Response handling",
           "provenance": {
@@ -92014,8 +92614,8 @@
           "topics": [
             "web1.json"
           ],
-          "prompt": "Tab A and tab B both show pages from https://notes.example.com. Tab A runs localStorage.setItem(\"notes:theme\", \"dark\"). Tab A has a \"storage\" listener registered, and so does tab B. Where does the listener run?",
-          "promptDa": "Fane A og fane B viser begge sider fra https://notes.example.com. Fane A udfører localStorage.setItem(\"notes:theme\", \"dark\"). Fane A har en \"storage\"-lytter registreret, og det har fane B også. Hvor kører lytteren?",
+          "prompt": "Tabs A and B share localStorage at https://notes.example.com. Both have a storage listener. The stored notes:theme is \"light\". Tab A calls localStorage.setItem(\"notes:theme\", \"dark\"). Where does the listener run?",
+          "promptDa": "Fane A og B deler localStorage på https://notes.example.com. Begge har en storage-lytter. Den gemte værdi for notes:theme er \"light\". Fane A kalder localStorage.setItem(\"notes:theme\", \"dark\"). Hvor kører lytteren?",
           "explanation": "The storage event fires in other documents sharing the changed area, never in the document making the change.",
           "explanationDa": "Storage-hændelsen udløses i de andre dokumenter, der deler det ændrede område, aldrig i det dokument, der laver ændringen.",
           "noteId": "web.js.25-storage-api",
@@ -93314,8 +93914,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "Fetching the response and reading its body are two separate asynchronous steps. Which line reads the JSON body?",
-          "promptDa": "At hente svaret og læse dets indhold er to adskilte asynkrone trin. Hvilken linje læser JSON-indholdet?",
+          "prompt": "You have a Fetch Response named response. Which line waits for the JSON body to be parsed and assigns the parsed value to data?",
+          "promptDa": "Du har et Response-objekt ved navn response. Hvilken linje afventer fortolkningen af JSON-indholdet og tildeler den fortolkede værdi til data?",
           "explanation": "response.json() returns a promise for the parsed body, so it must be awaited. response is a Response object, not text to parse, and text() returns a promise for a string.",
           "explanationDa": "response.json() returnerer et løfte om den parsede brødtekst, så den skal afventes med await. response er et Response-objekt, ikke tekst, der skal parses, og text() returnerer et løfte om en streng.",
           "noteId": "web.js.27-async-and-await",
@@ -93576,8 +94176,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "What is logged?",
-          "promptDa": "Hvad bliver logget?",
+          "prompt": "What is logged? Assume this code runs as an ES module.",
+          "promptDa": "Hvad bliver logget? Antag, at koden køres som et ES-modul.",
           "explanation": "At the top level of a module, await is allowed, so value is the fulfilled value \"Ready\".",
           "explanationDa": "På øverste niveau i et modul er await tilladt, så value er den opfyldte værdi \"Ready\".",
           "noteId": "web.js.27-async-and-await",
@@ -94098,10 +94698,10 @@
           "topics": [
             "web1.js-dates-regex-timers"
           ],
-          "prompt": "A ticker keeps logging while the user is in another page section. Which call stops the repetitions?",
-          "promptDa": "En ticker bliver ved med at logge, mens brugeren er i en anden sektion af siden. Hvilket kald stopper gentagelserne?",
-          "explanation": "setInterval() repeats until clearInterval(id) is called with the identifier it returned. clearTimeout() belongs to one-shot timers, and there is no argument-less clearInterval.",
-          "explanationDa": "setInterval() gentages, indtil clearInterval(id) kaldes med det id, den returnerede. clearTimeout() hører til engangstimere, og der findes ikke et clearInterval uden argument.",
+          "prompt": "A ticker was started with setInterval(). Which call uses the cancellation function conventionally paired with setInterval()?",
+          "promptDa": "En gentagen timer blev startet med setInterval(). Hvilket kald bruger den stopfunktion, man normalt parrer med setInterval()?",
+          "explanation": "Use clearInterval(tickerId) for a timer started with setInterval(). Browsers share timer IDs between clearInterval() and clearTimeout(), so either can cancel it. A call without an ID does not cancel every timer.",
+          "explanationDa": "Brug clearInterval(tickerId) til en timer startet med setInterval(). Browseren deler timer-id’er mellem clearInterval() og clearTimeout(), så begge kan stoppe den. Et kald uden id stopper ikke alle timere.",
           "noteId": "web.js.29-timing-functions",
           "noteSection": "`setInterval()`",
           "provenance": {
@@ -97540,8 +98140,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "The screen is much wider than 70rem. Which width does the container get, and why?",
-          "promptDa": "Skærmen er meget bredere end 70rem. Hvilken bredde får containeren, og hvorfor?",
+          "prompt": "The containing block is 90rem wide. Which width does the container get, and why?",
+          "promptDa": "Containerens containing block er 90rem bred. Hvilken bredde får containeren, og hvorfor?",
           "explanation": "min() calculates a value from its arguments and picks the smallest, so the container caps at 70rem while still leaving room on narrow screens.",
           "explanationDa": "min() beregner en værdi af sine argumenter og vælger den mindste, så containeren højst bliver 70rem bred og stadig efterlader plads på smalle skærme.",
           "noteId": "web.css.01-basics",
@@ -97596,8 +98196,8 @@
           ],
           "prompt": "A wrapper should be the parent element’s full width minus 2rem. Which width value is valid CSS?",
           "promptDa": "En wrapper skal være forælderelementets fulde bredde minus 2rem. Hvilken breddeværdi er gyldig CSS?",
-          "explanation": "calc() is needed to mix a percentage with a length, and + and - need spaces on both sides inside calc(). A bare expression outside calc() is not a width value.",
-          "explanationDa": "calc() skal bruges for at blande en procentdel med en længde, og + og - skal have mellemrum på begge sider inde i calc(). Et bart udtryk uden for calc() er ikke en breddeværdi.",
+          "explanation": "calc(100% - 2rem) is the valid choice. Put the expression inside a CSS math function and leave spaces on both sides of the subtraction sign.",
+          "explanationDa": "calc(100% - 2rem) er det gyldige valg. Skriv regneudtrykket i en CSS-regnefunktion, og sæt mellemrum på begge sider af minustegnet.",
           "noteId": "web.css.01-basics",
           "noteSection": "Comments, functions, and at-rules",
           "provenance": {
@@ -99209,8 +99809,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Many stylesheets apply the same sizing model to every element and generated box. Complete the reset.",
-          "promptDa": "Mange stylesheets anvender samme boksmodel på hvert element og genereret boks. Udfyld nulstillingen.",
+          "prompt": "Complete the reset so declared widths and heights include the padding and borders of elements and their ::before and ::after pseudo-elements.",
+          "promptDa": "Udfyld nulstillingen, så angiven bredde og højde omfatter padding og kanter på elementer og deres ::before- og ::after-pseudoelementer.",
           "explanation": "The common reset sets box-sizing: border-box on elements and their generated boxes, so declared widths include padding and border everywhere.",
           "explanationDa": "Den gængse nulstilling sætter box-sizing: border-box på elementer og deres genererede bokse, så erklærede bredder overalt omfatter padding og kant.",
           "noteId": "web.css.05-box-model",
@@ -100376,8 +100976,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Type the six-digit hex value that equals #f3a.",
-          "promptDa": "Skriv den sekscifrede hex-værdi, som #f3a svarer til.",
+          "prompt": "Expand #f3a into a six-digit hex colour. Use lowercase letters.",
+          "promptDa": "Udvid #f3a til en sekscifret hex-farve. Brug små bogstaver.",
           "explanation": "In #RGB shorthand each digit is repeated: f→ff, 3→33, a→aa, giving #ff33aa.",
           "explanationDa": "I #RGB-formen gentages hvert ciffer: f→ff, 3→33, a→aa, hvilket giver #ff33aa.",
           "noteId": "web.css.07-colors",
@@ -100629,8 +101229,8 @@
           ],
           "prompt": "Which declaration uses the older comma syntax correctly for black at half opacity?",
           "promptDa": "Hvilken erklæring bruger den ældre kommasyntaks korrekt til sort med halv gennemsigtighed?",
-          "explanation": "The comma form keeps commas between all channels and uses rgba() for alpha: rgba(0, 0, 0, 0.5). A slash belongs to the space syntax, and alpha is 0–1, not 0–255.",
-          "explanationDa": "Kommaformen bruger kommaer mellem alle kanaler og rgba() til alfa: rgba(0, 0, 0, 0.5). En skråstreg hører til syntaksen med mellemrum, og alfa går fra 0 til 1, ikke 0 til 255.",
+          "explanation": "The legacy form separates the channels and alpha with commas. rgb() and rgba() are aliases. An alpha of 0.5 gives half opacity; the space-separated form uses a slash before alpha.",
+          "explanationDa": "Den ældre syntaks bruger kommaer mellem kanalerne og før alfa. rgb() og rgba() er synonymer. Alfa på 0.5 giver halv opacitet. Syntaksen med mellemrum bruger en skråstreg før alfa.",
           "noteId": "web.css.07-colors",
           "noteSection": "RGB",
           "provenance": {
@@ -100707,6 +101307,48 @@
             "maxPoints": 1,
             "expected": {
               "answer": "rgb(255 0 0 / 0.5)"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.07-colors.rgb-red-half-opacity",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Fill in the alpha value for pure red at 50% opacity. Use a number from 0 to 1 or a percentage.",
+          "promptDa": "Udfyld alfaværdien for ren rød med 50 % opacitet. Brug et tal fra 0 til 1 eller en procent.",
+          "explanation": "In the modern RGB syntax, the slash separates the RGB channels from alpha. 0.5 and 50% both make the colour half opaque.",
+          "explanationDa": "I den moderne RGB-syntaks adskiller skråstregen RGB-kanalerne fra alfa. Både 0.5 og 50% giver farven halv opacitet.",
+          "noteId": "web.css.07-colors",
+          "noteSection": "RGB",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/07 CSS Colors.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".flash {\n    background-color: rgb(255 0 0 / {{answer}});\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                "50%",
+                ".5",
+                "0.50"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "0.5"
             }
           }
         },

@@ -51,7 +51,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'for must match the control’s unique id, so the label is not associated with the input.',
-          da: 'for skal matche kontrollens unikke id, så labelen er ikke knyttet til inputfeltet.',
+          da: 'for skal matche feltets unikke id. Derfor er labelen ikke knyttet til feltet.',
         },
         {
           en: 'The label is fine, because for can match the input’s name.',

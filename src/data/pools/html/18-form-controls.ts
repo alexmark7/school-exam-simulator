@@ -409,7 +409,7 @@ export const pool: NotePool = {
       section: 'Disabled and read-only controls',
       prompt: {
         en: 'A reference code must be visible, focusable and submitted, but not editable. Which attribute fits?',
-        da: 'En referencekode skal være synlig, fokuserbar og indsendt, men ikke redigerbar. Hvilket attribut passer?',
+        da: 'En referencekode skal kunne ses, få fokus og sendes med formularen. Den må ikke kunne redigeres. Hvilken attribut passer?',
       },
       code: '<label for="reference">Reference</label>\n<input id="reference" name="reference" value="A42">',
       language: 'html',
@@ -607,8 +607,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2, 3],
       explanation: {
-        en: 'The enctype carries file contents, accept filters the picker, the submit button sends the form, and the output’s for attribute lists the control behind the calculated value.',
-        da: 'Enctypen bærer filindholdet, accept filtrerer filvælgeren, submit-knappen sender formularen, og outputtets for-attribut angiver kontrollen bag den beregnede værdi.',
+        en: 'Use multipart/form-data to submit the file contents. The accept attribute filters the file picker, and the submit button sends the form. The output’s for attribute points to the file input. The name lets scripts find the output through form.elements, but the output value is not submitted.',
+        da: 'Brug multipart/form-data til at indsende filens indhold. accept filtrerer filvælgeren, og indsendelsesknappen sender formularen. output-elementets for-attribut peger på filfeltet. Med name kan et script finde output-elementet via form.elements, men værdien sendes ikke med formularen.',
       },
     }),
     b.typed({

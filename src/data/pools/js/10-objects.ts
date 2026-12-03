@@ -240,8 +240,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'structuredClone can deep-clone supported data but cannot clone functions or DOM nodes. The nested address is deep-copied; the method is the blocker.',
-        da: 'structuredClone kan dybdeklone understøttede data, men kan ikke klone funktioner eller DOM-noder. Det indlejrede address-objekt dybdekopieres; metoden er problemet.',
+        en: 'structuredClone(original) throws DataCloneError because greet is a function. It returns no clone. Without greet, the nested address would be copied if it contains only supported data.',
+        da: 'structuredClone(original) kaster DataCloneError, fordi greet er en funktion. Der returneres ingen kopi. Uden greet ville det indlejrede address-objekt blive kopieret, hvis det kun indeholder understøttede data.',
       },
     }),
     b.match({

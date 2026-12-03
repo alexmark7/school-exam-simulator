@@ -163,8 +163,8 @@ export const pool: NotePool = {
       slug: 'stop-the-interval',
       section: '`setInterval()`',
       prompt: {
-        en: 'A ticker keeps logging while the user is in another page section. Which call stops the repetitions?',
-        da: 'En ticker bliver ved med at logge, mens brugeren er i en anden sektion af siden. Hvilket kald stopper gentagelserne?',
+        en: 'A ticker was started with setInterval(). Which call uses the cancellation function conventionally paired with setInterval()?',
+        da: 'En gentagen timer blev startet med setInterval(). Hvilket kald bruger den stopfunktion, man normalt parrer med setInterval()?',
       },
       options: [
         { en: 'clearInterval(tickerId)', da: 'clearInterval(tickerId)' },
@@ -174,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'setInterval() repeats until clearInterval(id) is called with the identifier it returned. clearTimeout() belongs to one-shot timers, and there is no argument-less clearInterval.',
-        da: 'setInterval() gentages, indtil clearInterval(id) kaldes med det id, den returnerede. clearTimeout() hører til engangstimere, og der findes ikke et clearInterval uden argument.',
+        en: 'Use clearInterval(tickerId) for a timer started with setInterval(). Browsers share timer IDs between clearInterval() and clearTimeout(), so either can cancel it. A call without an ID does not cancel every timer.',
+        da: 'Brug clearInterval(tickerId) til en timer startet med setInterval(). Browseren deler timer-id’er mellem clearInterval() og clearTimeout(), så begge kan stoppe den. Et kald uden id stopper ikke alle timere.',
       },
     }),
     b.single({

@@ -28,15 +28,15 @@ export const pool: NotePool = {
       slug: 'css-background-url',
       section: 'Linking Files',
       prompt: {
-        en: 'In css/style.css, complete the URL that loads images/portrait.jpg at the site root.',
-        da: 'I css/style.css: udfyld URL’en, der loader images/portrait.jpg på webstedets rod.',
+        en: 'In css/style.css, write the path to images/portrait.jpg relative to the stylesheet. The css and images folders are siblings.',
+        da: 'Skriv i css/style.css stien til images/portrait.jpg relativt til stilarket. Mapperne css og images ligger i samme mappe.',
       },
       code: '.banner {\n    background-image: url("{{answer}}");\n}',
       expected: '../images/portrait.jpg',
       language: 'css',
       explanation: {
         en: 'CSS image URLs are resolved relative to the stylesheet, not the HTML document. The .. moves from css/ up to its parent folder, where images/ lives.',
-        da: 'Billed-URLs i CSS oversættes i forhold til stylesheetet, ikke HTML-dokumentet. .. går fra css/ op til mappen over, hvor images/ ligger.',
+        da: 'Browseren fortolker relative billedstier i CSS ud fra stilarkets placering. .. går fra css/ op til den mappe, hvor images/ ligger.',
       },
     }),
     b.match({

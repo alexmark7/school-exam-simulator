@@ -10,9 +10,9 @@ const reconstructed: Readonly<Record<string, string>> = {
   'p02.q02':
     'Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau.',
   'p02.q03': 'Hvilken farve får teksten i <p>-elementerne?',
-  'p02.q04': 'Hvor brede er <div>-elementerne i alt?',
+  'p02.q04': 'Hvad er den samlede bredde af hvert <div>-element?',
   'p02.q05': 'Hvilken CSS-selektor vælger kun <h2>-elementet med teksten "Mission"?',
-  'p03.q01': 'Hvor mange kolonner vises ved en skærmbredde på 400px? Brug koden nedenfor.',
+  'p03.q01': 'Hvor mange kolonner vises, når browserens visningsområde er 400 px bredt? Brug koden nedenfor.',
   'p04.q01': 'Hvordan placeres elementerne i gitteret?',
   'p04.q02': 'Hvad gør CSS-reglen ".a { grid-column: 1 / 3; }"?',
   'p04.q03': 'Hvordan ser layoutet ud, hvis reglen for .a fjernes?',
@@ -20,7 +20,7 @@ const reconstructed: Readonly<Record<string, string>> = {
   'p04.q05': 'Hvad sker der, hvis der tilføjes et femte element?',
   'p05.q01': 'Angiv ud fra koden, om hvert udsagn er sandt eller falsk.',
   'p05.q02':
-    'Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.',
+    'Antag, at formularen ikke har en method-attribut. Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.',
   'p05.q03':
     'Hvilke af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor? Vælg alle relevante svar.',
   'p05.q04': 'Hvilket af de viste telefonnummerformater accepteres ifølge koden ovenfor?',
@@ -43,8 +43,8 @@ const reconstructed: Readonly<Record<string, string>> = {
   'p11.q02': 'Hvad vises efter det fjerde klik?',
   'p11.q03': 'Match hvert kodestykke med dets rolle.',
   'p12.q01': 'Hvor mange objekter er der i JSON-arrayet?',
-  'p12.q02': 'Hvilken værdi giver data[1].name?',
-  'p12.q03': 'Hvad udskriver denne kode?',
+  'p12.q02': 'Hvilken værdi giver data[1].name, når den viste .then(data => { … })-funktion kører med det viste JSON-array?',
+  'p12.q03': 'Hvad udskriver denne linje, hvis den køres inde i den viste .then(data => { … })-funktion med det viste JSON-array?',
   'p12.q04': 'Match hvert kodestykke fra JavaScript-koden med dets formål.',
   'p12.q05':
     'Du vil udskrive "Error loading data" i konsollen, hvis products.json ikke kan indlæses. Hvilken kode skal tilføjes?',
@@ -63,7 +63,7 @@ export const generatedPromptsDa: Readonly<Record<string, string>> = {
   'p01.q04': 'Hvilken HTML-kode gør en celle til kolonneoverskrift for datacellerne under den?',
   'p01.q05':
     'Hvilken href fører fra /courses/web1/index.html til /courses/assets/guide.pdf uden at starte ved webstedets rod?',
-  'p02.q01': reconstructed['p02.q04'],
+  'p02.q01': 'Hvor brede er <div>-elementerne i alt?',
   'p02.q02':
     'Stilarket formaterer afsnittene, men angiver ingen bredde på dem. Hvilken egenskab på et forældreelement arves af børn uden en egen regel for egenskaben?',
   'p02.q03': reconstructed['p02.q02'],
@@ -96,19 +96,19 @@ export const generatedPromptsDa: Readonly<Record<string, string>> = {
   'p09.q01': 'Hvad udskriver kaldet til console.log()?',
   'p09.q02': 'Hvad returnerer det tredje kald til next()?',
   'p09.q03':
-    'Hvilken værdi giver et JavaScript-funktionskald, når funktionen når slutningen uden en return-sætning?',
+    'Hvad returnerer en synkron JavaScript-funktion med en blok som funktionskrop, når kørslen når slutningen uden en return-sætning? Funktionen er ikke en generator.',
   'p10.q01': reconstructed['p10.q01'],
   'p10.q02':
     'Et script indsætter brugerens tekst i et afsnit. Hvilken egenskab på elementet viser indholdet som almindelig tekst uden at fortolke eventuelle HTML-tags?',
   'p11.q02':
     'Klikhåndteringen skal stoppe, når brugeren forlader afsnittet. Hvilken metode fjerner en hændelseshåndtering oprettet med addEventListener()?',
   'p11.q03':
-    'Hvad forhindrer browserens almindelige formularindsendelse i en submit-hændelseshåndtering uden at forhindre andre lyttere i at køre?',
+    'En submit-hændelse kan annulleres. Hvad kan en ikke-passiv lytter kalde for at forhindre browserens normale formularindsendelse uden at stoppe de øvrige lyttere?',
   'p12.q01': 'Hvad udskriver console.log()?',
   'p12.q02':
     'fetch-kaldet afsluttes med HTTP 404 Not Found, uden at dets promise afvises. Hvad skal koden kontrollere for at opdage det?',
   'p12.q03':
-    'Hvilken omskrivning af .then(response => response.json()) opfører sig på samme måde i en async-funktion?',
+    'Når fetch("products.json").then(response => response.json()) lykkes, opfyldes dets promise med den fortolkede JSON-værdi. Hvilket kodestykke henter den samme URL og gemmer værdien i data inde i en async-funktion?',
   'p12.q04': 'Hvilken streng er gyldig JSON for et objekt med en boolesk egenskab ved navn active?',
   'p12.q05':
     'Hvilket udtryk læser og fortolker JSON-indholdet fra response, når response er et Fetch Response-objekt?',

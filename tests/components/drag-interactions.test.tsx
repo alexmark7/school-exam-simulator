@@ -379,6 +379,33 @@ describe('code completion interactions', () => {
 });
 
 describe('code annotation interactions (synthetic fixture)', () => {
+  it('keeps the Danish annotation visible after placing it on either kind of target', async () => {
+    const question = {
+      ...annotationFixture,
+      annotations: annotationFixture.annotations.map((annotation) =>
+        annotation.id === 'annotation-function-name'
+          ? { ...annotation, labelDa: 'Funktionsnavn' }
+          : annotation,
+      ),
+    };
+    const rendered = renderQuestion(question);
+    const ranged = 'Annotation target 1: greet (the function name)';
+    const fallback = 'Annotation target 3: The return statement';
+
+    await selectAndPlace(rendered, 'Function name', ranged);
+    const rangedButton = screen.getByRole('button', { name: ranged });
+    expect(rangedButton).toHaveAccessibleDescription('Function name Funktionsnavn');
+    expect(within(rangedButton).getByText('Funktionsnavn')).toHaveAttribute('lang', 'da');
+    expect(rendered.latestAnswer()).toEqual({ 'target-function-name': 'annotation-function-name' });
+
+    await selectAndPlace(rendered, 'Function name', fallback);
+    const fallbackButton = screen.getByRole('button', { name: fallback });
+    expect(fallbackButton).toHaveAccessibleDescription('Function name Funktionsnavn');
+    expect(within(fallbackButton).getByText('Funktionsnavn')).toHaveAttribute('lang', 'da');
+    expect(rangedButton).not.toHaveAccessibleDescription();
+    expect(rendered.latestAnswer()).toEqual({ 'target-return': 'annotation-function-name' });
+  });
+
   it('highlights ranged targets in the code and lists offset-less targets as labelled markers', () => {
     const rendered = renderQuestion(annotationFixture);
 

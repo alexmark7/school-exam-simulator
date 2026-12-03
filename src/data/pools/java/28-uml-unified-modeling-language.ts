@@ -767,7 +767,7 @@ export const pool: NotePool = {
     }),
 
     // Abstract Classes and Enums
-    b.single({
+    { ...b.single({
       slug: 'abstract-class-marking',
       section: 'Abstract Classes and Enums',
       prompt: {
@@ -784,6 +784,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Standard UML italicises the name or adds «abstract». Underlining marks static members, $ is Mermaid notation for static, and a diamond shows a whole-part relationship.',
         da: 'Standard-UML kursiverer navnet eller tilføjer «abstract». Understregning markerer statiske medlemmer, $ er Mermaid-notation for static, og en diamant viser en helhed-del-relation.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'standard-uml-abstract-class',
+      section: 'Abstract Classes and Enums',
+      prompt: {
+        en: 'In standard UML, how can the diagram indicate that a class is abstract?',
+        da: 'Hvordan viser et standard-UML-diagram, at en klasse er abstrakt?',
+      },
+      options: [
+        { en: 'Italicize the class name or add {abstract} after or below it.', da: 'Skriv klassens navn i kursiv, eller tilføj {abstract} efter eller under navnet.' },
+        { en: 'Underline the class name.', da: 'Understreg klassens navn.' },
+        { en: 'Add a $ to the end of the class name.', da: 'Tilføj $ sidst i klassens navn.' },
+        { en: 'Put a filled diamond in front of the class name.', da: 'Sæt en udfyldt diamant foran klassens navn.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Standard UML allows an italic class name or the {abstract} annotation. A filled diamond marks composition on a relationship.',
+        da: 'Standard-UML bruger kursiv i klassens navn eller notationen {abstract}. En udfyldt diamant markerer komposition på en relation.',
       },
     }),
     b.bug({

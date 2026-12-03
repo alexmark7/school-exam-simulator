@@ -113,7 +113,7 @@ export const additionalMockQuestions: Partial<Record<number, AdditionalQuestion[
   9: [
     [
       'js-functions',
-      'What does a JavaScript function call evaluate to when execution reaches the end without a return statement?',
+      'What does a call to a synchronous, non-generator JavaScript function with a block body return if execution reaches the end without a return statement?',
       'undefined',
       ['null', 'The value of the last expression', 'false'],
       'JavaScript returns undefined when execution reaches the end of an ordinary function without an explicit return value.',
@@ -122,7 +122,7 @@ export const additionalMockQuestions: Partial<Record<number, AdditionalQuestion[
   11: [
     [
       'js-events',
-      'Inside a submit event listener on a form, what prevents the browser’s default form submission while allowing other listeners to run?',
+      'In a non-passive listener for a cancelable submit event, what prevents the browser’s default form submission without stopping other listeners from running?',
       'event.preventDefault()',
       ['event.stopPropagation()', 'event.stopImmediatePropagation()', 'event.target.blur()'],
       'Preventing the default action and stopping event propagation are separate operations.',

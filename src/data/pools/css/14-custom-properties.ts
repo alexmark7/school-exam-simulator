@@ -54,7 +54,7 @@ export const pool: NotePool = {
         da: 'Custom properties navngives med `--`, skelner mellem store og små bogstaver og gemmer token-sekvenser. De kan deklareres på ethvert element, og gyldigheden kontrolleres efter substitutionen i den modtagende deklaration.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'define-space',
       section: 'Declaration and substitution',
       prompt: {
@@ -68,6 +68,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'A custom property is declared like any other property, but its name starts with `--`. The stored value is later read with `var(--space)`.',
         da: 'En custom property deklareres som en almindelig egenskab, men navnet begynder med `--`. Den gemte værdi læses senere med `var(--space)`.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'set-space-value',
+      section: 'Declaration and substitution',
+      prompt: {
+        en: 'Fill in the value of the custom property --space so it stores a length of one rem.',
+        da: 'Udfyld værdien for den brugerdefinerede egenskab --space, så den gemmer længden én rem.',
+      },
+      code: ':root {\n    --space: {{answer}};\n}',
+      expected: '1rem',
+      language: 'css',
+      explanation: {
+        en: '--space: 1rem assigns the value 1rem. You can later substitute it with var(--space). Custom property names are case-sensitive.',
+        da: '--space: 1rem tildeler værdien 1rem. Brug var(--space) til at indsætte værdien senere. Navnene skelner mellem store og små bogstaver.',
       },
     }),
     b.match({
@@ -257,7 +272,7 @@ export const pool: NotePool = {
     }),
 
     // Calculations
-    b.typed({
+    { ...b.typed({
       slug: 'double-the-gap',
       section: 'Calculations',
       prompt: {
@@ -276,6 +291,22 @@ export const pool: NotePool = {
       explanation: {
         en: '`var()` can supply a value inside a function, but arithmetic must sit inside `calc()`. `var(--gap) * 2` outside a calculation is not a valid padding value.',
         da: '`var()` kan levere en værdi inde i en funktion, men regnearbejdet skal stå inde i `calc()`. `var(--gap) * 2` uden for en beregning er ikke en gyldig padding-værdi.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'double-gap-factor',
+      section: 'Calculations',
+      prompt: {
+        en: 'Assume --gap is a valid length. Fill in the multiplier so padding is twice that length.',
+        da: 'Antag, at --gap indeholder en gyldig længde. Udfyld faktoren, så padding bliver dobbelt så stor.',
+      },
+      code: '.card {\n    padding: calc(var(--gap) * {{answer}});\n}',
+      expected: '2',
+      alternatives: ['2.0'],
+      language: 'css',
+      explanation: {
+        en: 'var(--gap) supplies the length. calc() multiplies that length by 2.',
+        da: 'var(--gap) indsætter længden. calc() ganger længden med 2.',
       },
     }),
     b.single({
@@ -299,7 +330,7 @@ export const pool: NotePool = {
         da: '`var()` indsætter sin værdi inde i funktioner såvel som direkte i en deklaration. Her skaber `repeat(3, minmax(0, 1fr))` tre fleksible kolonner.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'var-in-media-query',
       section: 'Calculations',
       prompt: {
@@ -321,6 +352,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Custom properties cannot substitute into a media-query condition. The breakpoint has to be written as a literal value such as `48rem`.',
         da: 'Custom properties kan ikke indsættes i en media query-betingelse. Breakpointet skal skrives som en konkret værdi som `48rem`.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'var-media-query-condition',
+      section: 'Calculations',
+      prompt: {
+        en: 'Can the min-width media feature use var(--breakpoint) as shown?',
+        da: 'Kan min-width i denne media query bruge var(--breakpoint) som vist?',
+      },
+      code: ':root {\n    --breakpoint: 48rem;\n}\n\n@media (min-width: var(--breakpoint)) {\n    .layout {\n        grid-template-columns: 1fr 2fr;\n    }\n}',
+      language: 'css',
+      options: [
+        { en: 'No. The media query cannot read a custom property from an element.', da: 'Nej. Media queryen kan ikke læse en brugerdefineret egenskab fra et element.' },
+        { en: 'Yes, because :root values are inherited.', da: 'Ja, fordi værdier fra :root nedarves.' },
+        { en: 'Only if --breakpoint is registered with @property.', da: 'Kun hvis --breakpoint registreres med @property.' },
+        { en: 'Only for print media.', da: 'Kun ved udskrift.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'var() substitutes element-specific values in declarations. This media condition has no element to read from. Use a valid breakpoint value such as 48rem or calc(24rem * 2).',
+        da: 'var() indsætter værdier fra et bestemt element i deklarationer. Denne mediebetingelse har intet element at læse fra. Brug en gyldig grænseværdi som 48rem eller calc(24rem * 2).',
       },
     }),
     b.bug({
@@ -484,8 +536,8 @@ export const pool: NotePool = {
       line: 1,
       language: 'javascript',
       explanation: {
-        en: 'Custom property names begin with `--`. Without the dashes this sets an ordinary property named `progress`, so `var(--progress)` still uses its fallback.',
-        da: 'Navne på custom properties begynder med `--`. Uden bindestregerne sættes en almindelig egenskab med navnet `progress`, så `var(--progress)` stadig bruger sin fallback.',
+        en: 'The browser ignores progress because it is not a supported property name. Use --progress to set the custom property that var(--progress) reads.',
+        da: 'Browseren ignorerer progress, fordi det ikke er et understøttet egenskabsnavn. Brug --progress for at sætte den brugerdefinerede egenskab, som var(--progress) læser.',
       },
     }),
   ],

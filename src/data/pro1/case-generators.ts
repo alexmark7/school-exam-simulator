@@ -6,13 +6,13 @@ import { buildCase, caseSpecs, type Case } from './mock-cases';
  * material and the four case questions, re-IDed into the drawn instance.
  * The drawn exam shuffles their options; the case itself is fixed per spec.
  */
-function caseGenerator(spec: Case): QuestionGenerator {
-  const built = buildCase(spec);
+function caseGenerator(spec: Case, version: 1 | 2): QuestionGenerator {
+  const built = buildCase(spec, version);
   const onPage = built.page.questionIds.map((id) =>
     built.questions.find((question) => question.id === id)!,
   );
   return {
-    id: `pro1.case.${spec.id}@1`,
+    id: `pro1.case.${spec.id}@${version}`,
     topics: [...new Set(onPage.flatMap((question) => question.topics))],
     typeKey: 'case',
     build: (_seed, instanceId) => ({
@@ -26,4 +26,5 @@ function caseGenerator(spec: Case): QuestionGenerator {
   };
 }
 
-export const pro1CaseGenerators: QuestionGenerator[] = caseSpecs.map(caseGenerator);
+export const pro1CaseGenerators = caseSpecs.map((spec) => caseGenerator(spec, 2));
+export const archivedPro1CaseGenerators = caseSpecs.map((spec) => caseGenerator(spec, 1));

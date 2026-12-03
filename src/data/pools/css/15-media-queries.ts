@@ -95,8 +95,8 @@ export const pool: NotePool = {
       slug: 'rem-uses-initial-size',
       section: 'Width ranges and units',
       prompt: {
-        en: 'A stylesheet sets `html { font-size: 20px; }` and expects its `(min-width: 48rem)` breakpoint to move to 960px. Does it?',
-        da: 'Et stylesheet sætter `html { font-size: 20px; }` og forventer, at dets breakpoint `(min-width: 48rem)` flytter sig til 960px. Gør det det?',
+        en: 'The browser’s initial font size is 16px. Does `html { font-size: 20px; }` move a `(min-width: 48rem)` breakpoint from 768px to 960px?',
+        da: 'Browserens initiale skriftstørrelse er 16px. Flytter `html { font-size: 20px; }` et breakpoint ved `(min-width: 48rem)` fra 768px til 960px?',
       },
       options: [
         {

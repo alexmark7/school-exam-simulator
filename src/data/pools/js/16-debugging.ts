@@ -245,8 +245,8 @@ export const pool: NotePool = {
       slug: 'syntax-error-blocks-script',
       section: 'Error types and stack traces',
       prompt: {
-        en: 'A script contains a SyntaxError. What is the consequence for the rest of that script?',
-        da: 'Et script indeholder en SyntaxError. Hvad er konsekvensen for resten af scriptet?',
+        en: 'The JavaScript engine finds a syntax error while parsing the script source. What happens when the page loads the script?',
+        da: 'JavaScript-motoren finder en syntaksfejl, når den fortolker scriptets kildekode. Hvad sker der, når siden indlæser scriptet?',
       },
       options: [
         { en: 'The script does not run at all, because it cannot be parsed.', da: 'Scriptet kører slet ikke, fordi det ikke kan parses.' },
@@ -256,8 +256,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A syntax error prevents the whole script from being parsed and executed, so no part of it runs. Other scripts may still run.',
-        da: 'En syntaksfejl forhindrer hele scriptet i at blive parset og udført, så ingen del af det kører. Andre scripts kan stadig køre.',
+        en: 'The engine cannot finish parsing the script, so none of it runs. Other scripts may still run.',
+        da: 'Motoren kan ikke fortolke hele scriptet, så ingen del af det kører. Andre scripts kan stadig køre.',
       },
     }),
     b.single({

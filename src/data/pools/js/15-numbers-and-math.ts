@@ -97,8 +97,8 @@ export const pool: NotePool = {
       slug: 'strict-conversion',
       section: 'Converting strings',
       prompt: {
-        en: 'Complete the function so "250" becomes 250 while "250 kr" becomes NaN — anything that is not a complete number must be rejected.',
-        da: 'Udfyld funktionen, så "250" bliver 250, mens "250 kr" bliver NaN — alt, der ikke er et fuldt tal, skal afvises.',
+        en: 'The input is a nonblank string. Complete the function to convert the whole string to a number, so "250" becomes 250 and "250 kr" becomes NaN.',
+        da: 'Inputtet er en streng med mindst ét tegn, der ikke er blanktegn. Konvertér hele strengen til et tal, så "250" bliver 250, mens "250 kr" bliver NaN.',
       },
       code: 'function toAmount(text) {\n    return {{answer}};\n}',
       expected: 'Number(text)',

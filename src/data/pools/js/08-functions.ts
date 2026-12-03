@@ -113,8 +113,8 @@ export const pool: NotePool = {
       slug: 'default-guest-name',
       section: 'Default and rest parameters',
       prompt: {
-        en: 'Complete the parameter list so name defaults to "Guest".',
-        da: 'Fuldfør parameterlisten, så name får standardværdien "Guest".',
+        en: 'Set the default for name to Guest, using a string literal in single or double quotes.',
+        da: 'Giv name standardværdien Guest som en strengliteral med enkelte eller dobbelte anførselstegn.',
       },
       code: 'function greet(name = {{answer}}) {\n    return `Hello, ${name}`;\n}',
       expected: '"Guest"',

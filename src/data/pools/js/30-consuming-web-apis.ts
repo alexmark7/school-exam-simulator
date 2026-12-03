@@ -85,6 +85,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'http-status-vs-api-status',
       section: 'Requesting a dog image',
+      prompt: {
+        en: 'The server responds with HTTP 200 and a JSON object whose status field is "success".',
+        da: 'Serveren svarer med HTTP 200 og et JSON-objekt, hvor status-feltet er "success".',
+      },
       code: 'const response = await fetch("https://dog.ceo/api/breeds/image/random");\nconst data = await response.json();\n\nconsole.log(response.status);\nconsole.log(data.status);',
       options: ['200\nsuccess', 'success\n200', '200\n200', 'success\nsuccess'],
       answer: 0,
@@ -433,13 +437,17 @@ export const pool: NotePool = {
     b.output({
       slug: 'empty-search-results',
       section: 'Response handling',
+      prompt: {
+        en: 'The server responds with HTTP 200 and the body {"items":[]}.',
+        da: 'Serveren svarer med HTTP 200 og indholdet {"items":[]}.',
+      },
       code: 'const response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       options: ['No results', '0 results', 'Could not load (HTTP 200)', 'undefined'],
       answer: 0,
       run: 'const fetch = () => Promise.resolve({\n    ok: true,\n    status: 200,\n    json: () => Promise.resolve({ items: [] }),\n});\n\nconst response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       explanation: {
-        en: 'The request succeeds with an empty items array. The Array.isArray check and the length check both send it to the No results branch, so it is not treated as a failure.',
-        da: 'Anmodningen lykkes med et tomt items-array. Både Array.isArray-kontrollen og længdekontrollen sender den til No results-grenen, så den behandles ikke som en fejl.',
+        en: 'The request succeeds, and items is an array with length 0, so the code logs No results. A missing or invalid items value would take the same branch through the Array.isArray check.',
+        da: 'Anmodningen lykkes, og items er et array med længden 0, så koden udskriver No results. Hvis items mangler eller ikke er et array, fører Array.isArray-kontrollen til samme gren.',
       },
     }),
     b.single({

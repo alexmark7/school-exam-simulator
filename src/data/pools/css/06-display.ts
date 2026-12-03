@@ -308,8 +308,8 @@ export const pool: NotePool = {
       slug: 'visually-hidden-pattern',
       section: 'Removing or hiding a box',
       prompt: {
-        en: 'A screen-reader-only heading must not be visible but must remain available to assistive technology. Which approach is correct?',
-        da: 'En overskrift kun for skærmlæsere må ikke være synlig, men skal forblive tilgængelig for hjælpeteknologi. Hvilken tilgang er korrekt?',
+        en: 'Hide the heading visually without leaving blank space or an invisible tab stop. Screen readers should still be able to read it. Which approach fits?',
+        da: 'Skjul overskriften visuelt uden at efterlade tom plads eller et usynligt stop i tastaturrækkefølgen. Skærmlæsere skal stadig kunne læse den. Hvilken tilgang passer?',
       },
       options: [
         { en: 'Use a dedicated visually hidden pattern that keeps the box in the accessibility tree.', da: 'Brug et dedikeret visually-hidden-mønster, der beholder boksen i tilgængelighedstræet.' },
@@ -350,8 +350,8 @@ export const pool: NotePool = {
       slug: 'nav-list-keeps-structure',
       section: 'List items',
       prompt: {
-        en: 'A horizontal navigation menu should keep its list structure but show no bullets. Which combination matches the note’s advice?',
-        da: 'En vandret navigationsmenu skal beholde sin listestruktur men vise ingen punktopstilling. Hvilken kombination følger notens råd?',
+        en: 'Which combination keeps the navigation list structure and uses Flexbox to arrange its items in a row without bullets?',
+        da: 'Hvilken kombination bevarer navigationens listestruktur og bruger Flexbox til at placere punkterne vandret uden punkttegn?',
       },
       options: [
         { en: 'Keep the ul and li, set list-style: none, and make the ul a flex container.', da: 'Behold ul og li, sæt list-style: none, og gør ul til en flex-container.' },

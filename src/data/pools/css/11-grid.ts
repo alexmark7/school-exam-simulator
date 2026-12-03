@@ -531,8 +531,8 @@ export const pool: NotePool = {
       slug: 'subgrid-parent-tracks',
       section: 'Overlap and subgrid',
       prompt: {
-        en: 'A section spans all four columns of the page grid, and its own children must align to those same columns. What completes the rule?',
-        da: 'En sektion spænder over alle fire kolonner i side-gridet, og dens egne børn skal justeres efter netop disse kolonner. Hvad fuldender reglen?',
+        en: 'A section has display: grid and spans all four columns of the outer grid. Which declaration aligns its children with those columns?',
+        da: 'En sektion har display: grid og spænder over alle fire kolonner i det ydre grid. Hvilken deklaration får børnene til at flugte med de kolonner?',
       },
       options: [
         {

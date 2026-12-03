@@ -138,7 +138,7 @@ export const pool: NotePool = {
         da: 'Flexbox ændrer layoutet, ikke HTML’en: den forbliver en liste, mens en anden display på elementerne fjerner deres punktmarkører. Wrapping, centrering og nulstilling virker som beskrevet i de øvrige rækker.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'row-layout-declaration',
       section: 'List layout',
       prompt: {
@@ -152,6 +152,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'display: flex turns the list into a flex container, and its items are placed in a row by default.',
         da: 'display: flex gør listen til en flex-container, og dens elementer placeres på en række som standard.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'block-flex-display-value',
+      section: 'List layout',
+      prompt: {
+        en: 'Fill in the display value that makes the list a block-level flex container.',
+        da: 'Udfyld display med den værdi, der gør listen til en flex-container på blokniveau.',
+      },
+      code: 'nav ul {\n    display: {{answer}};\n    flex-wrap: wrap;\n    gap: 0.25rem;\n}',
+      expected: 'flex',
+      alternatives: ['block flex'],
+      language: 'css',
+      explanation: {
+        en: 'display: flex gives the list a block outer display type and a flex inner display type. The default flex direction is row.',
+        da: 'display: flex gør listen til en blok udadtil og bruger flex-layout til indholdet. Standardretningen i Flexbox er row.',
       },
     }),
 
@@ -401,7 +417,7 @@ export const pool: NotePool = {
         da: 'flex-direction: column ændrer hovedaksen, så linkene stables. flex-wrap tillader kun ekstra linjer, og centrering stabler ikke noget.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'narrow-layout-declaration',
       section: 'Responsive arrangement',
       prompt: {
@@ -415,6 +431,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The narrow layout stacks the links by changing the flex direction to column. Wrapping alone may be sufficient at some widths but does not stack them.',
         da: 'Det smalle layout stabler linkene ved at ændre flex-retningen til column. Wrapping alene kan være nok ved visse bredder, men stabler dem ikke.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'narrow-nav-flex-direction',
+      section: 'Responsive arrangement',
+      prompt: {
+        en: 'Fill in flex-direction so the links stack from top to bottom in their original order on narrow screens.',
+        da: 'Udfyld flex-direction, så linkene står fra top til bund i deres oprindelige rækkefølge på smalle skærme.',
+      },
+      code: 'nav ul { display: flex; }\n@media (max-width: 30rem) {\n    nav ul {\n        flex-direction: {{answer}};\n    }\n}',
+      expected: 'column',
+      language: 'css',
+      explanation: {
+        en: 'In this horizontal writing mode, column changes the flex main axis from horizontal to vertical and preserves the item order.',
+        da: 'Ved vandret skriveretning ændrer column flex-hovedaksen fra vandret til lodret og bevarer elementernes rækkefølge.',
       },
     }),
     b.single({

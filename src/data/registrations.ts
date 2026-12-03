@@ -7,10 +7,10 @@ import type {
 } from '../domain/types';
 import { notesManifest } from './pools/notes-manifest';
 import { pro1Templates, web1Templates } from './generators';
-import { pro1CaseGenerators } from './pro1/case-generators';
+import { archivedPro1CaseGenerators, pro1CaseGenerators } from './pro1/case-generators';
 import { controlAndData } from './pro1/control-and-data';
 import { objectsAndRelationships } from './pro1/objects-and-relationships';
-import { web1ScenarioGenerators } from './web1/scenario-generators';
+import { archivedWeb1ScenarioGenerators, web1ScenarioGenerators } from './web1/scenario-generators';
 import { WEB1_PAGE_TOPICS } from './web1/topics';
 import { generateWeb1Mock } from './generate-web1-mock';
 
@@ -286,12 +286,12 @@ const web1MockPages: DrawPage[] = web1ScenarioGenerators.map((generator, index) 
 
 export const courseExtensions: Record<'pro1' | 'web1', CourseExtensions> = {
   pro1: {
-    generators: generatorMap([...pro1CaseGenerators, ...pro1Templates]),
+    generators: generatorMap([...pro1CaseGenerators, ...archivedPro1CaseGenerators, ...pro1Templates]),
     drawBlueprints: [{ id: 'pro1.mock.draw', pages: pro1MockPages }],
     notes: notesOf('pro1'),
   },
   web1: {
-    generators: generatorMap([...web1ScenarioGenerators, ...web1Templates]),
+    generators: generatorMap([...web1ScenarioGenerators, ...archivedWeb1ScenarioGenerators, ...web1Templates]),
     drawBlueprints: [{ id: 'web1.generated.draw', pages: web1MockPages }],
     notes: notesOf('web1'),
   },

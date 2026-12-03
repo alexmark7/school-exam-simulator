@@ -23,12 +23,13 @@ export function template(
   section: string,
   language: NonNullable<GeneratedInstance['verify']>['language'],
   build: (rng: Rng) => TemplateQuestion,
+  version: 1 | 2 = 1,
 ): QuestionGenerator {
   const note = notesManifest.find(({ id }) => id === noteId);
   if (!note) throw new Error(`Unknown source note ${noteId} for ${family}`);
   const { courseId, topicIds: topics } = note;
   return {
-    id: `${courseId}.gen.${family}@1`,
+    id: `${courseId}.gen.${family}@${version}`,
     noteId,
     topics,
     typeKey: 'single-select',
@@ -53,4 +54,18 @@ export function template(
       };
     },
   };
+}
+
+/** Register the shipped instance alongside the revision used by new draws. */
+export function revisedTemplate(
+  family: string,
+  noteId: string,
+  section: string,
+  language: NonNullable<GeneratedInstance['verify']>['language'],
+  build: (rng: Rng, revised: boolean) => TemplateQuestion,
+): QuestionGenerator[] {
+  return [
+    { ...template(family, noteId, section, language, (rng) => build(rng, false)), retired: true },
+    template(family, noteId, section, language, (rng) => build(rng, true), 2),
+  ];
 }

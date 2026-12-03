@@ -42,17 +42,17 @@ function rename<T>(value: T, from: string, to: string): T {
   return value;
 }
 
-function scenarioGenerator(pageIndex: number): QuestionGenerator {
+function scenarioGenerator(pageIndex: number, version: 1 | 2): QuestionGenerator {
   const nn = String(pageIndex + 1).padStart(2, '0');
   const prefix = `web1.gen.p${nn}.`;
   const items = new Set(WEB1_SCENARIO_ITEMS[nn].map((item) => `${prefix}${item}`));
   const sample = generateWeb1MockPage('topics', pageIndex);
   return {
-    id: `web1.scenario.page-${nn}@1`,
+    id: `web1.scenario.page-${nn}@${version}`,
     topics: [...new Set(sample.questions.flatMap((question) => question.topics))],
     typeKey: 'case',
     build: (seed, instanceId) => {
-      const { page, questions } = generateWeb1MockPage(seed, pageIndex);
+      const { page, questions } = generateWeb1MockPage(seed, pageIndex, version);
       return rename(
         {
           questions: questions.filter((question) => items.has(question.id)).map(withScenarioDanish),
@@ -65,7 +65,13 @@ function scenarioGenerator(pageIndex: number): QuestionGenerator {
   };
 }
 
-export const web1ScenarioGenerators: QuestionGenerator[] = Array.from(
+const revisedPageIndexes = new Set([0, 1, 2, 3, 5, 7]);
+
+export const web1ScenarioGenerators = Array.from(
   { length: WEB1_MOCK_PAGE_COUNT },
-  (_, index) => scenarioGenerator(index),
+  (_, index) => scenarioGenerator(index, revisedPageIndexes.has(index) ? 2 : 1),
+);
+
+export const archivedWeb1ScenarioGenerators = [...revisedPageIndexes].map((index) =>
+  scenarioGenerator(index, 1),
 );

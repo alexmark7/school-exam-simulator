@@ -228,6 +228,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'chain-failure-skips',
       section: 'Promise-chain syntax',
+      prompt: {
+        en: 'Assume the server responds with HTTP 500.',
+        da: 'Antag, at serveren svarer med HTTP 500.',
+      },
       code: 'fetch("/data.json")\n    .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        return response.json();\n    })\n    .then((data) => console.log("title", data.title))\n    .catch((error) => console.log("failed", error.message));',
       options: ['failed HTTP 500', 'title Post', 'failed HTTP 500\ntitle Post', 'title Post\nfailed HTTP 500'],
       answer: 0,
@@ -261,8 +265,8 @@ export const pool: NotePool = {
       slug: 'forgotten-return-json',
       section: 'Promise-chain syntax',
       prompt: {
-        en: 'The second handler receives a Response instead of the parsed data. Mark the line with the bug.',
-        da: 'Den anden håndtering modtager et Response i stedet for de parsede data. Markér linjen med fejlen.',
+        en: 'The fetch succeeds, but the second handler receives undefined instead of the parsed data. Mark the line with the bug.',
+        da: 'Fetch-kaldet lykkes, men den anden .then-funktion modtager undefined i stedet for de fortolkede data. Markér linjen med fejlen.',
       },
       code: 'fetch("/data.json")\n    .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        response.json();\n    })\n    .then((data) => console.log(data));',
       line: 4,

@@ -454,7 +454,7 @@ export const pool: NotePool = {
     }),
 
     // Minimum size and long content
-    b.typed({
+    { ...b.typed({
       slug: 'shrink-below-title',
       section: 'Minimum size and long content',
       prompt: {
@@ -468,6 +468,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'A flex item has an automatic minimum main size, so it refuses to shrink below the title’s content width. `min-width: 0` removes that floor, and the other declarations display the ellipsis.',
         da: 'Et flex-element har en automatisk minimumsstørrelse på hovedaksen og nægter derfor at krympe under titlens indholdsbredde. `min-width: 0` fjerner den grænse, og de øvrige deklarationer viser ellipsen.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'shrink-outer-item-below-title',
+      section: 'Minimum size and long content',
+      prompt: {
+        en: 'In this Flexbox row, card is the flex item and title is its child. Fill in the min-width value that removes the automatic minimum so the long title can show an ellipsis. Use a unitless value.',
+        da: 'I denne Flexbox-række er card flex-elementet, og title er dets barn. Udfyld min-width med et tal uden enhed, så den automatiske minimumsbredde fjernes, og den lange titel kan vises med udeladelsesprikker.',
+      },
+      code: '.row { display: flex; width: 10rem; }\n.card {\n    flex: 1;\n    min-width: {{answer}};\n}\n.card > .title {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n}',
+      expected: '0',
+      language: 'css',
+      explanation: {
+        en: 'Set min-width to 0 on the flex item so it can shrink below the width of its child. The title’s own overflow and text rules then display the ellipsis.',
+        da: 'Sæt min-width til 0 på flex-elementet, så det kan blive smallere end sit barn. Titlens egne regler for overløb og tekst viser derefter udeladelsesprikkerne.',
       },
     }),
     b.single({
@@ -489,7 +504,7 @@ export const pool: NotePool = {
         da: 'I en kolonne er hovedaksen lodret, så det automatiske minimum gælder højden. `min-height: 0` fjerner det; `flex-shrink: 0` ville forhindre krympning helt.',
       },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'ellipsis-min-width-auto',
       section: 'Minimum size and long content',
       prompt: {
@@ -502,6 +517,21 @@ export const pool: NotePool = {
       explanation: {
         en: '`min-width: auto` keeps the automatic minimum content size, so the item cannot shrink below the title. It must be `min-width: 0` for the ellipsis to appear.',
         da: '`min-width: auto` beholder den automatiske minimumsstørrelse, så elementet ikke kan krympe under titlen. Der skal stå `min-width: 0`, før ellipsen vises.',
+      },
+    }), retired: true },
+    b.bug({
+      slug: 'ellipsis-outer-minimum-width',
+      section: 'Minimum size and long content',
+      prompt: {
+        en: 'The flex item stays as wide as its long title, so the title never truncates. Which line keeps the item’s automatic minimum width?',
+        da: 'Flex-elementet forbliver lige så bredt som sin lange titel, så titlen aldrig forkortes. Hvilken linje bevarer elementets automatiske minimumsbredde?',
+      },
+      code: '.row { display: flex; width: 10rem; }\n.card {\n    flex: 1;\n    min-width: auto;\n}\n.card > .title {\n    overflow: hidden;\n    white-space: nowrap;\n    text-overflow: ellipsis;\n}',
+      line: 4,
+      language: 'css',
+      explanation: {
+        en: 'min-width: auto lets the title set the flex item’s automatic minimum. Set min-width: 0 on the flex item to allow its child to truncate.',
+        da: 'Med min-width: auto bestemmer titlen flex-elementets automatiske minimumsbredde. Sæt min-width: 0 på flex-elementet, så titlen kan forkortes.',
       },
     }),
 

@@ -418,7 +418,7 @@ export const pro1AnswersDa2: DanishOverlay = {
     // EN: The 0..1 next to Locker is the number of lockers one member may have.
     "explanationDa": '0..1 ved Locker angiver, hvor mange skabe ét medlem må have.',
     // EN: A member may have one locker or none
-    "options.option-1": 'Et medlem kan have ét skab eller ingen',
+    "options.option-1": 'Et medlem kan højst have ét skab',
     // EN: A member must have one locker
     "options.option-2": 'Et medlem skal have ét skab',
     // EN: A member must have two lockers
@@ -487,7 +487,7 @@ export const pro1AnswersDa2: DanishOverlay = {
   // Prompt: The getter returns new ArrayList<>(entries), and Entry objects are mutable. What can the caller still change via the returned list?
   "pro1.s13.defensive-copy": {
     // EN: Copying the outer list makes a shallow copy. The lists are different objects but still hold references to the same Entry objects.
-    "explanationDa": 'En kopi af den ydre liste er en overfladisk kopi. Listerne er forskellige objekter, men indeholder stadig referencer til de samme Entry-objekter.',
+    "explanationDa": 'Kun selve listen kopieres. De to lister er forskellige objekter, men deres elementer henviser stadig til de samme Entry-objekter.',
     // EN: The original list structure
     "options.option-1": 'Den oprindelige listestruktur',
     // EN: Neither the original elements nor the original structure
@@ -582,7 +582,7 @@ export const pro1AnswersDa2: DanishOverlay = {
     // EN: An abstract class may declare a constructor.
     "rows.row-1": 'En abstrakt klasse må deklarere en konstruktør.',
     // EN: A class can extend two concrete classes directly.
-    "rows.row-2": 'En klasse kan udvide to konkrete klasser direkte.',
+    "rows.row-2": 'En klasse kan arve direkte fra to konkrete klasser.',
     // EN: A class can implement two interfaces.
     "rows.row-3": 'En klasse kan implementere to interfaces.',
     // EN: True

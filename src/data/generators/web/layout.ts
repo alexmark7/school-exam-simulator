@@ -16,7 +16,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { template } from '../template';
+import { revisedTemplate } from '../template';
 
 interface Variant {
   prompt: T;
@@ -101,7 +101,7 @@ function gridColumns(count: number, track: number, useRepeat: boolean): string {
     : Array.from({ length: count }, () => `${track}px`).join(' ');
 }
 
-const gridSpan = (rng: Rng): Variant => {
+const gridSpan = (rng: Rng, revised: boolean): Variant => {
   const branch = rng.int(6);
 
   // A spanning item's width: span 2/3 tracks plus the inner gaps.
@@ -194,8 +194,12 @@ const gridSpan = (rng: Rng): Variant => {
     const wrong = start === 2 ? [1, 3, 4] : start === 3 ? [2, 1, 4] : [3, 2, 1];
     return {
       prompt: {
-        en: '.first is placed before .item in the HTML. At which column line does .item start?',
-        da: ".first står før .item i HTML'en. Ved hvilken kolonnelinje starter .item?",
+        en: revised
+          ? 'The grid has exactly two direct children, .first followed by .item. At which column line does .item start?'
+          : '.first is placed before .item in the HTML. At which column line does .item start?',
+        da: revised
+          ? 'Gridet har præcis to direkte børn: .first efterfulgt af .item. Ved hvilken kolonnelinje starter .item?'
+          : ".first står før .item i HTML'en. Ved hvilken kolonnelinje starter .item?",
       },
       explanation:
         first === 'auto'
@@ -323,7 +327,7 @@ const ACCENTS = [
   'rgb(199, 21, 133)',
 ];
 
-const mediaMatch = (rng: Rng): Variant => {
+const mediaMatch = (rng: Rng, revised: boolean): Variant => {
   const base = rng.pick(NEUTRALS);
   const [first, second, decoy] = rng.shuffle(ACCENTS);
   const baseRule = block('.box', [`background-color: ${base}`]);
@@ -424,8 +428,8 @@ const mediaMatch = (rng: Rng): Variant => {
                 da: `Viewporten er landscape, men ${width}px opfylder min-width: ${minimum}px — ved komma-adskilte alternativer er ét match nok, så farven er ${first}.`,
               }
             : {
-                en: `The viewport is ${width}px wide (below the ${minimum}px minimum) and landscape (width ≥ height), so neither alternative matches and the colour stays ${base}.`,
-                da: `Viewporten er ${width}px bred (under minimumet på ${minimum}px) og landscape (bredde ≥ højde), så ingen af alternativerne matcher, og farven forbliver ${base}.`,
+                en: `The viewport is ${width}px wide (below the ${minimum}px minimum) and landscape (width ${revised ? '>' : '≥'} height), so neither alternative matches and the colour stays ${base}.`,
+                da: `Viewporten er ${width}px bred (under minimumet på ${minimum}px) og landscape (bredde ${revised ? '>' : '≥'} højde), så ingen af alternativerne matcher, og farven forbliver ${base}.`,
               },
       answer,
       distractors: distinct(answer, scene === 'small' ? [first, decoy, second] : [base, decoy, second]),
@@ -444,7 +448,10 @@ const mediaMatch = (rng: Rng): Variant => {
   const answer = inside ? first : base;
   const css = [authored, baseRule, mediaRule(query, first)].join('\n\n');
   return {
-    prompt: prompt(width),
+    prompt: revised ? {
+      en: `Assume an initial font size of 16px. ${prompt(width).en}`,
+      da: `Antag en initial skriftstørrelse på 16 px. ${prompt(width).da}`,
+    } : prompt(width),
     explanation: useMin
       ? inside
         ? {
@@ -478,15 +485,15 @@ const mediaMatch = (rng: Rng): Variant => {
 
 const FLEX_CONTAINERS = [560, 600, 620, 640, 660, 680];
 
-const flexPrompt = (container: number, items: readonly string[], asked: string): T => {
+const flexPrompt = (container: number, items: readonly string[], asked: string, revised: boolean): T => {
   const names = items.map((item) => `.${item}`);
   return {
-    en: `The flex container .row is ${container}px wide and contains ${names.join(', ').replace(/, ([^,]*)$/, ' and $1')}. How wide does .${asked} become?`,
-    da: `Flexbeholderen .row er ${container}px bred og indeholder ${names.join(', ').replace(/, ([^,]*)$/, ' og $1')}. Hvor bred bliver .${asked}?`,
+    en: `The flex container .row is ${container}px wide and contains ${names.join(', ').replace(/, ([^,]*)$/, ' and $1')}.${revised ? ' The flex items are empty.' : ''} How wide does .${asked} become?`,
+    da: `Flexbeholderen .row er ${container}px bred og indeholder ${names.join(', ').replace(/, ([^,]*)$/, ' og $1')}.${revised ? ' Flex-elementerne er tomme.' : ''} Hvor bred bliver .${asked}?`,
   };
 };
 
-const flexGrow = (rng: Rng): Variant => {
+const flexGrow = (rng: Rng, revised: boolean): Variant => {
   const branch = rng.int(5);
 
   // Grow factors split the free space from zero bases proportionally.
@@ -511,7 +518,7 @@ const flexGrow = (rng: Rng): Variant => {
       .join('\n\n')}`;
     const markup = `<div class="row">${letters.map((letter) => `<div class="${letter}"></div>`).join('')}</div>`;
     return {
-      prompt: flexPrompt(container, letters, letters[ask]),
+      prompt: flexPrompt(container, letters, letters[ask], revised),
       explanation: {
         en: `All three items start from a 0% basis, so the whole ${container}px is free space, and the grow factors split it: ${chosen.grows[ask]} out of ${sum} gives ${px(width)}.`,
         da: `Alle tre elementer starter med en basis på 0%, så hele ${container}px er ledig plads, som grow-faktorerne deler: ${chosen.grows[ask]} ud af ${sum} giver ${px(width)}.`,
@@ -542,7 +549,7 @@ const flexGrow = (rng: Rng): Variant => {
     const css = `${block('.row', ['display: flex', `width: ${container}px`])}\n\n${block('.a', [`flex: 1 1 ${basisA}px`])}\n\n${block('.b', [`flex: 1 1 ${basisB}px`])}`;
     const markup = '<div class="row"><div class="a"></div><div class="b"></div></div>';
     return {
-      prompt: flexPrompt(container, ['a', 'b'], askB ? 'b' : 'a'),
+      prompt: flexPrompt(container, ['a', 'b'], askB ? 'b' : 'a', revised),
       explanation: {
         en: `Both grow factors are 1, so the ${2 * extra}px of extra space is split evenly: .${askB ? 'b' : 'a'} keeps its ${basis}px basis and gains ${extra}px more.`,
         da: `Begge grow-faktorer er 1, så de ${2 * extra}px ekstra plads fordeles ligeligt: .${askB ? 'b' : 'a'} beholder sin basis på ${basis}px og får ${extra}px mere.`,
@@ -579,10 +586,10 @@ const flexGrow = (rng: Rng): Variant => {
     const markup = `<div class="row">${letters.map((letter) => `<div class="${letter}"></div>`).join('')}</div>`;
     const equalLoss = bases[ask] - Math.round(overflow / bases.length);
     return {
-      prompt: flexPrompt(container, letters, letters[ask]),
+      prompt: flexPrompt(container, letters, letters[ask], revised),
       explanation: {
-        en: `The bases total ${total}px inside a ${container}px container, so the items must give up ${overflow}px. Shrink is proportional to the bases, so .${letters[ask]} loses ${loss}px (${overflow} × ${bases[ask]}/${total}) and ends at ${px(width)}.`,
-        da: `Basisstørrelserne giver i alt ${total}px i en beholder på ${container}px, så elementerne må afgive ${overflow}px. Krympning er proportional med basisstørrelserne, så .${letters[ask]} mister ${loss}px (${overflow} × ${bases[ask]}/${total}) og ender på ${px(width)}.`,
+        en: `The bases total ${total}px inside a ${container}px container, so the items must give up ${overflow}px. ${revised ? 'All shrink factors are 1, so shrink is proportional to the bases' : 'Shrink is proportional to the bases'}, so .${letters[ask]} loses ${loss}px (${overflow} × ${bases[ask]}/${total}) and ends at ${px(width)}.`,
+        da: `Basisstørrelserne giver i alt ${total}px i en beholder på ${container}px, så elementerne må afgive ${overflow}px. ${revised ? 'Alle flex-shrink-værdier er 1, så elementerne krymper i forhold til deres basisstørrelser' : 'Krympning er proportional med basisstørrelserne'}, så .${letters[ask]} mister ${loss}px (${overflow} × ${bases[ask]}/${total}) og ender på ${px(width)}.`,
       },
       answer: px(width),
       distractors: distinct(px(width), [
@@ -606,7 +613,7 @@ const flexGrow = (rng: Rng): Variant => {
     const css = `${block('.row', ['display: flex', `width: ${container}px`])}\n\n${block('.a', ['flex: none', `width: ${fixed}px`])}\n\n${block('.b', ['flex: 1 1 0%'])}`;
     const markup = '<div class="row"><div class="a"></div><div class="b"></div></div>';
     return {
-      prompt: flexPrompt(container, ['a', 'b'], askB ? 'b' : 'a'),
+      prompt: flexPrompt(container, ['a', 'b'], askB ? 'b' : 'a', revised),
       explanation: askB
         ? {
             en: `flex: none expands to 0 0 auto, so .a keeps its ${fixed}px and never grows; .b starts from a 0% basis and takes the remaining ${container - fixed}px.`,
@@ -633,7 +640,7 @@ const flexGrow = (rng: Rng): Variant => {
   const css = `${block('.row', ['display: flex', `width: ${container}px`, `gap: ${gap}px`])}\n\n${block('.a', ['flex: 1 1 0%'])}\n\n${block('.b', ['flex: 1 1 0%'])}`;
   const markup = '<div class="row"><div class="a"></div><div class="b"></div></div>';
   return {
-    prompt: flexPrompt(container, ['a', 'b'], 'a'),
+    prompt: flexPrompt(container, ['a', 'b'], 'a', revised),
     explanation: {
       en: `The ${gap}px gap is subtracted first, leaving ${container - gap}px to share, so each zero-basis item gets ${px(each)}; the gap belongs to neither item.`,
       da: `Mellemrummet på ${gap}px trækkes fra først, så der er ${container - gap}px tilbage at fordele; hvert element med 0% i basis får ${px(each)}, og mellemrummet er ikke en del af nogen af dem.`,
@@ -647,7 +654,17 @@ const flexGrow = (rng: Rng): Variant => {
 };
 
 export const generators: QuestionGenerator[] = [
-  template('grid-span', 'web.css.11-grid', 'Placing items', 'browser', gridSpan),
-  template('media-match', 'web.css.15-media-queries', 'Width ranges and units', 'browser', mediaMatch),
-  template('flex-grow', 'web.css.10-flexbox', 'Growing, shrinking, and basis', 'browser', flexGrow),
+  ...revisedTemplate('grid-span', 'web.css.11-grid', 'Placing items', 'browser', (rng, revised) => {
+    const variant = gridSpan(rng, revised);
+    if (!revised) return variant;
+    return {
+      ...variant,
+      prompt: {
+        en: `${variant.prompt.en} Assume empty grid items and no other CSS.`,
+        da: `${variant.prompt.da} Antag, at grid-elementerne er tomme, og at der ikke er anden CSS.`,
+      },
+    };
+  }),
+  ...revisedTemplate('media-match', 'web.css.15-media-queries', 'Width ranges and units', 'browser', mediaMatch),
+  ...revisedTemplate('flex-grow', 'web.css.10-flexbox', 'Growing, shrinking, and basis', 'browser', flexGrow),
 ];

@@ -156,8 +156,8 @@ export const pool: NotePool = {
       slug: 'external-src-attribute',
       section: 'External scripts',
       prompt: {
-        en: 'Complete the script tag so it loads app.js from the same folder as the HTML file.',
-        da: 'Udfyld script-tagget, så det indlæser app.js fra samme mappe som HTML-filen.',
+        en: 'The HTML document uses its own URL as its base. Complete the src attribute to load app.js from the same folder. If you quote the value, use double quotes.',
+        da: 'HTML-dokumentet bruger sin egen URL som base. Udfyld src-attributten, så app.js hentes fra samme mappe. Brug dobbelte anførselstegn, hvis du sætter værdien i anførselstegn.',
       },
       code: '<script src={{answer}}></script>',
       language: 'html',
@@ -232,8 +232,8 @@ export const pool: NotePool = {
       slug: 'defer-attribute',
       section: '`defer` and `async`',
       prompt: {
-        en: 'Complete the tag so app.js loads while the HTML is parsed but runs after parsing, in document order.',
-        da: 'Udfyld tagget, så app.js indlæses, mens HTML\'en fortolkes, men kører efter parsingen, i dokumentrækkefølge.',
+        en: 'Enter the bare attribute name that makes this external classic script run after HTML parsing, in document order.',
+        da: 'Skriv kun navnet på attributten, der får dette klassiske eksterne script til at køre i dokumentrækkefølge, når browseren har fortolket HTML-koden.',
       },
       code: '<script src="app.js" {{answer}}></script>',
       language: 'html',

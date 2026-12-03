@@ -676,8 +676,8 @@ export const pool: NotePool = {
       slug: 'scroll-margin-anchor',
       section: 'Stacking and anchor spacing',
       prompt: {
-        en: 'A sticky header hides headings when a fragment link jumps to them. Which declaration fixes that without changing the header?',
-        da: 'En sticky header skjuler overskrifter, når et fragmentlink springer til dem. Hvilken deklaration løser det uden at ændre headeren?',
+        en: 'A 4rem-tall sticky header hides h2 headings when a fragment link jumps to them. Which declaration gives each target a 5rem scroll offset without changing the header?',
+        da: 'En 4rem høj sticky header skjuler h2-overskrifter, når et fragmentlink fører til dem. Hvilken deklaration giver hvert mål en rulleafstand på 5rem uden at ændre headeren?',
       },
       code: '.site-header {\n    position: sticky;\n    top: 0;\n    z-index: 10;\n    background-color: white;\n}',
       language: 'css',

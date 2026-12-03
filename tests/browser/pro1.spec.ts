@@ -55,7 +55,7 @@ test('returns to the question in view after refreshing a Java mock', async ({ pa
 
   const second = page.getByRole('region', { name: 'Question 2', exact: true });
   await expect(second.getByText('Question 2', { exact: true })).toBeInViewport();
-  await expect(second.getByText(/^Complete the field, constructor, and getter\./)).toBeVisible();
+  await expect(second.getByRole('heading', { name: /^Complete the field, constructor, and getter/ })).toBeVisible();
   await expect(second.locator('[lang="da"]').first()).toBeVisible();
   await second.getByRole('button', { name: 'extends', exact: true }).click();
   await second.getByRole('button', { name: 'Code slot inheritance' }).click();

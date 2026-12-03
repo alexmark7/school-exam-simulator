@@ -34,9 +34,12 @@ export function Bilingual({ en, da, as = 'span', enId, daId, className }: Biling
         {en}
       </span>
       {shown ? (
-        <span className="bi-da" lang="da" id={daId}>
-          {shown}
-        </span>
+        <>
+          {' '}
+          <span className="bi-da" lang="da" id={daId}>
+            {shown}
+          </span>
+        </>
       ) : null}
     </Tag>
   );
@@ -107,6 +110,7 @@ export interface ZoneButtonProps {
   zoneId: string;
   /** Full accessible name of the zone, e.g. `Answer area for href="index.html"`. */
   name: string;
+  describedBy?: string;
   occupied: boolean;
   /** False for zones that hold lists (categories); their removal happens per placed item. */
   removable?: boolean;
@@ -127,6 +131,7 @@ export interface ZoneButtonProps {
 export function ZoneButton({
   zoneId,
   name,
+  describedBy,
   occupied,
   removable = true,
   hasSelection,
@@ -147,6 +152,7 @@ export function ZoneButton({
       data-occupied={occupied || undefined}
       data-correct={reviewState === undefined ? undefined : reviewState === 'correct' ? 'true' : 'false'}
       aria-label={name}
+      aria-describedby={describedBy}
       onClick={() => {
         if (hasSelection) {
           onPlace();

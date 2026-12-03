@@ -234,7 +234,7 @@ const templates = [...pro1Templates, ...web1Templates];
 
 /** Every note pool, with the template families that also draw from its note. */
 export const allPools = registeredPools.map((pool) => {
-  const generatorIds = templates.filter(({ noteId }) => noteId === pool.noteId).map(({ id }) => id);
+  const generatorIds = templates.filter(({ noteId, retired }) => !retired && noteId === pool.noteId).map(({ id }) => id);
   return generatorIds.length > 0 ? { ...pool, generatorIds } : pool;
 });
 

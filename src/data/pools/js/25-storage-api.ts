@@ -464,8 +464,8 @@ export const pool: NotePool = {
       slug: 'event-fires-elsewhere',
       section: 'The `storage` event',
       prompt: {
-        en: 'Tab A and tab B both show pages from https://notes.example.com. Tab A runs localStorage.setItem("notes:theme", "dark"). Tab A has a "storage" listener registered, and so does tab B. Where does the listener run?',
-        da: 'Fane A og fane B viser begge sider fra https://notes.example.com. Fane A udfører localStorage.setItem("notes:theme", "dark"). Fane A har en "storage"-lytter registreret, og det har fane B også. Hvor kører lytteren?',
+        en: 'Tabs A and B share localStorage at https://notes.example.com. Both have a storage listener. The stored notes:theme is "light". Tab A calls localStorage.setItem("notes:theme", "dark"). Where does the listener run?',
+        da: 'Fane A og B deler localStorage på https://notes.example.com. Begge har en storage-lytter. Den gemte værdi for notes:theme er "light". Fane A kalder localStorage.setItem("notes:theme", "dark"). Hvor kører lytteren?',
       },
       options: [
         {

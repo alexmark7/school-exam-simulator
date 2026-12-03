@@ -406,8 +406,8 @@ export const pool: NotePool = {
       slug: 'conflicting-defaults',
       section: 'Interfaces',
       prompt: {
-        en: 'A concrete class implements two interfaces, and both declare `default String name()` with different bodies. What must the class do?',
-        da: 'En konkret klasse implementerer to interfaces, og begge erklærer `default String name()` med forskellige kroppe. Hvad skal klassen gøre?',
+        en: 'A concrete class implements two unrelated interfaces that each define default String name(). It inherits no implementation from a superclass. How does it resolve the conflict?',
+        da: 'En konkret klasse implementerer to uafhængige interfaces, der begge definerer default String name(). Klassen arver ingen implementering fra en superklasse. Hvordan løser den konflikten?',
       },
       options: [
         { en: 'Override name() itself to resolve the conflict.', da: 'Override name() selv for at løse konflikten.' },
@@ -884,8 +884,8 @@ export const pool: NotePool = {
       slug: 'transitivity-broken',
       section: 'Equality in class hierarchies',
       prompt: {
-        en: 'red and blue are coloured points at (1, 2) with different colours; point is a plain point there. Coloured points compare with plain points by coordinates, so red.equals(point) and point.equals(blue) are true. What follows?',
-        da: 'red og blue er farvede punkter på (1, 2) med forskellige farver; point er et almindeligt punkt dér. Farvede punkter sammenligner med almindelige punkter efter koordinater, så red.equals(point) og point.equals(blue) er sande. Hvad følger?',
+        en: 'red and blue have the same coordinates and different colours. Two coloured points compare both coordinates and colour. A plain point at those coordinates compares by coordinates only, so red.equals(point) and point.equals(blue) are both true. What follows?',
+        da: 'red og blue har samme koordinater, men forskellige farver. To farvede punkter sammenlignes på både koordinater og farve. Et almindeligt punkt point på samme sted sammenlignes kun på koordinater, så red.equals(point) og point.equals(blue) begge er sande. Hvad følger?',
       },
       options: [
         { en: 'red.equals(blue) is false because the colours differ: transitivity is broken.', da: 'red.equals(blue) er falsk, fordi farverne er forskellige: transitiviteten er brudt.' },

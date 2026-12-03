@@ -443,8 +443,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'super.eat() runs Animal’s implementation first, then the subclass method continues with its own line. Calling eat() or this.eat() would only run the Dog version.',
-        da: 'super.eat() kører først Animals implementering, og derefter fortsætter subklassens metode med sin egen linje. Et kald til eat() eller this.eat() ville kun køre Dog-versionen.',
+        en: 'super.eat() calls Animal.eat() first. Dog.eat() then prints its own line. Replacing super.eat() here with this.eat() or eat() would call Dog.eat() again before it could print.',
+        da: 'super.eat() kalder først Animal.eat(). Derefter udskriver Dog.eat() sin egen linje. Hvis du erstatter super.eat() her med this.eat() eller eat(), kalder Dog.eat() sig selv igen, før den kan udskrive noget.',
       },
     }),
     b.single({
@@ -1165,7 +1165,7 @@ export const pool: NotePool = {
         da: 'Arv skaber typerelationen, overskrivning erstatter adfærden, og polymorfi er det, der får erstatningen til at virke gennem en superklassereference.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'payroll-design',
       section: 'Inheritance, Overriding and Polymorphism Together',
       prompt: {
@@ -1182,6 +1182,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Depending on the general Employee type lets dynamic dispatch run each subclass’s pay() without the caller knowing the concrete types. New subclasses then work without changes to the payroll method.',
         da: 'Afhængighed af den generelle type Employee lader dynamisk dispatch køre hver subklasses pay(), uden at den kaldende kode kender de konkrete typer. Nye subklasser virker derefter uden ændringer i lønkørselsmetoden.',
+      },
+    })),
+    b.single({
+      slug: 'payroll-employee-iteration',
+      section: 'Inheritance, Overriding and Polymorphism Together',
+      prompt: {
+        en: 'Each Employee subtype overrides pay(). Which design lets a single payroll method call pay() on every employee in a collection, including future subtypes?',
+        da: 'Hver undertype af Employee tilsidesætter pay(). Hvilken løsning lader én lønmetode kalde pay() for hver medarbejder i en samling, også for fremtidige undertyper?',
+      },
+      options: [
+        { en: 'Accept an Iterable<? extends Employee> and call pay() on each element.', da: 'Tag imod en Iterable<? extends Employee>, og kald pay() på hvert element.' },
+        { en: 'Cast to each known subtype in an if/else chain.', da: 'Typekonvertér til hver kendt undertype i en if/else-kæde.' },
+        { en: 'Overload the payroll method for each known subtype.', da: 'Lav en overload af lønmetoden for hver kendt undertype.' },
+        { en: 'Accept an ArrayList<Object> and check every known subtype with instanceof.', da: 'Tag imod en ArrayList<Object>, og tjek hver kendt undertype med instanceof.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Every element is an Employee, so the payroll method can call pay() through the common type. Java dispatches to the implementation for the actual object.',
+        da: 'Hvert element er en Employee, så lønmetoden kan kalde pay() gennem den fælles type. Java vælger implementeringen ud fra objektets faktiske type.',
       },
     }),
   ],

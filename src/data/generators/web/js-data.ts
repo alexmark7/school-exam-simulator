@@ -4,7 +4,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { template } from '../template';
+import { revisedTemplate } from '../template';
 
 /** Output-prediction prompt, shared by the Node families in this file. */
 const WHAT_IS_LOGGED: T = { en: 'What is logged?', da: 'Hvad bliver logget?' };
@@ -42,7 +42,7 @@ const STRING_WORDS = [
   'Iteration', 'Prototype', 'Keyboard', 'Sunflower', 'Chapters',
 ];
 
-type StringBuilder = (word: string, rng: Rng) => StringVariant;
+type StringBuilder = (word: string, rng: Rng, revised: boolean) => StringVariant;
 
 // slice(a, b): the end index itself is excluded.
 const sliceRange: StringBuilder = (word, rng) => {
@@ -112,15 +112,19 @@ const substringSwap: StringBuilder = (word, rng) => {
 };
 
 // substring(a, -k): a negative end index is treated as 0.
-const substringNegativeEnd: StringBuilder = (word, rng) => {
+const substringNegativeEnd: StringBuilder = (word, rng, revised) => {
   const len = word.length;
   const k = between(2, 3, rng);
   const start = between(2, len - k - 1, rng);
   return {
     prompt: WHAT_IS_LOGGED,
     explanation: {
-      en: `substring() treats a negative index as 0, so substring(${start}, -${k}) copies from the start up to index ${start}. With slice(), -${k} would count from the end, which is the tempting option.`,
-      da: `substring() behandler et negativt indeks som 0, så substring(${start}, -${k}) kopierer fra starten og op til indeks ${start}. Med slice() ville -${k} blive talt fra slutningen, hvilket er det fristende svar.`,
+      en: revised
+        ? `substring(${start}, -${k}) treats the negative end as 0, then swaps the bounds. It copies from index 0 up to, but excluding, index ${start}. slice() instead counts negative indexes from the end.`
+        : `substring() treats a negative index as 0, so substring(${start}, -${k}) copies from the start up to index ${start}. With slice(), -${k} would count from the end, which is the tempting option.`,
+      da: revised
+        ? `substring(${start}, -${k}) erstatter det negative slutindeks med 0 og bytter derefter om på start og slut. Den kopierer fra indeks 0 op til, men uden, indeks ${start}. slice() tæller derimod negative indekser fra slutningen.`
+        : `substring() behandler et negativt indeks som 0, så substring(${start}, -${k}) kopierer fra starten og op til indeks ${start}. Med slice() ville -${k} blive talt fra slutningen, hvilket er det fristende svar.`,
     },
     answer: word.slice(0, start),
     distractors: [
@@ -182,18 +186,18 @@ const applyRounding = (method: RoundMethod, value: number): number => {
   }
 };
 
-const METHOD_SENTENCES: Record<RoundMethod, (value: string, result: number) => T> = {
+const METHOD_SENTENCES: Record<RoundMethod, (value: string, result: number, revised: boolean) => T> = {
   round: (value, result) => ({
     en: `Math.round(${value}) rounds to the nearest integer, and a .5 tie goes toward positive infinity, so it gives ${result}.`,
     da: `Math.round(${value}) runder til det nærmeste heltal, og præcis .5 runder op mod positiv uendelig, så resultatet er ${result}.`,
   }),
-  floor: (value, result) => ({
-    en: `Math.floor(${value}) rounds down to the integer below, so it gives ${result}.`,
-    da: `Math.floor(${value}) runder altid ned til heltallet under, så resultatet er ${result}.`,
+  floor: (value, result, revised) => ({
+    en: revised ? `Math.floor(${value}) gives ${result}, the greatest integer at most ${value}.` : `Math.floor(${value}) rounds down to the integer below, so it gives ${result}.`,
+    da: revised ? `Math.floor(${value}) giver ${result}, det største heltal, som højst er ${value}.` : `Math.floor(${value}) runder altid ned til heltallet under, så resultatet er ${result}.`,
   }),
-  ceil: (value, result) => ({
-    en: `Math.ceil(${value}) rounds up to the integer above, so it gives ${result}.`,
-    da: `Math.ceil(${value}) runder altid op til heltallet over, så resultatet er ${result}.`,
+  ceil: (value, result, revised) => ({
+    en: revised ? `Math.ceil(${value}) gives ${result}, the smallest integer at least ${value}.` : `Math.ceil(${value}) rounds up to the integer above, so it gives ${result}.`,
+    da: revised ? `Math.ceil(${value}) giver ${result}, det mindste heltal, som mindst er ${value}.` : `Math.ceil(${value}) runder altid op til heltallet over, så resultatet er ${result}.`,
   }),
   trunc: (value, result) => ({
     en: `Math.trunc(${value}) removes the decimals without rounding, so it gives ${result}.`,
@@ -215,10 +219,10 @@ const roundingAlternatives = (method: RoundMethod, value: MathValue, result: num
   return [...new Set([...others, value.text])].slice(0, 2);
 };
 
-type MathBuilder = (rng: Rng) => MathVariant;
+type MathBuilder = (rng: Rng, revised: boolean) => MathVariant;
 
 // Two Math calls in one console.log, each with its own rounding trap.
-const twoRoundings: MathBuilder = (rng) => {
+const twoRoundings: MathBuilder = (rng, revised) => {
   const method1 = rng.pick(ROUND_METHODS);
   const value1 = mathValue(rng, rng.next() < 0.5);
   const method2 = rng.pick(ROUND_METHODS);
@@ -231,10 +235,10 @@ const twoRoundings: MathBuilder = (rng) => {
   return {
     prompt: WHAT_IS_LOGGED,
     explanation: {
-      en: `${METHOD_SENTENCES[method1](value1.text, result1).en} ${METHOD_SENTENCES[method2](value2.text, result2).en} ${negative
+      en: `${METHOD_SENTENCES[method1](value1.text, result1, revised).en} ${METHOD_SENTENCES[method2](value2.text, result2, revised).en} ${negative
         ? 'For negative values trunc() removes the decimals without rounding down, which is where the tempting option comes from.'
         : 'A rounding method always returns an integer, never the value with its decimals.'}`,
-      da: `${METHOD_SENTENCES[method1](value1.text, result1).da} ${METHOD_SENTENCES[method2](value2.text, result2).da} ${negative
+      da: `${METHOD_SENTENCES[method1](value1.text, result1, revised).da} ${METHOD_SENTENCES[method2](value2.text, result2, revised).da} ${negative
         ? 'For negative værdier fjerner trunc() decimalerne uden at runde ned, og det er dér, det fristende svar kommer fra.'
         : 'En afrundingsmetode returnerer altid et heltal, aldrig værdien med decimalerne.'}`,
     },
@@ -245,7 +249,7 @@ const twoRoundings: MathBuilder = (rng) => {
 };
 
 // A perfect square plus one rounding call.
-const sqrtAndRounding: MathBuilder = (rng) => {
+const sqrtAndRounding: MathBuilder = (rng, revised) => {
   const square = rng.pick(SQUARES);
   const root = Math.sqrt(square);
   const method = rng.pick(ROUND_METHODS);
@@ -255,8 +259,8 @@ const sqrtAndRounding: MathBuilder = (rng) => {
   return {
     prompt: WHAT_IS_LOGGED,
     explanation: {
-      en: `Math.sqrt(${square}) is the non-negative root ${root}; Math.sqrt() never returns the negative root and is not half of the input. ${METHOD_SENTENCES[method](value.text, result).en}`,
-      da: `Math.sqrt(${square}) er den ikke-negative rod ${root}; Math.sqrt() returnerer aldrig den negative rod og er ikke halvdelen af inputtet. ${METHOD_SENTENCES[method](value.text, result).da}`,
+      en: `Math.sqrt(${square}) is the non-negative root ${root}; Math.sqrt() never returns the negative root and is not half of the input. ${METHOD_SENTENCES[method](value.text, result, revised).en}`,
+      da: `Math.sqrt(${square}) er den ikke-negative rod ${root}; Math.sqrt() returnerer aldrig den negative rod og er ikke halvdelen af inputtet. ${METHOD_SENTENCES[method](value.text, result, revised).da}`,
     },
     answer: `${root} ${result}`,
     distractors: [`${square / 2} ${result}`, `${-root} ${result}`, `${root} ${alt}`],
@@ -390,7 +394,7 @@ const objectText = (entries: Array<readonly [string, JsonCell]>, render: (cell: 
   return `{${parts.join(',')}}`;
 };
 
-type JsonBuilder = (rng: Rng) => JsonVariant;
+type JsonBuilder = (rng: Rng, revised: boolean) => JsonVariant;
 
 // An object literal mixing undefined, null and NaN/Infinity properties.
 const jsonObject: JsonBuilder = (rng) => {
@@ -442,7 +446,7 @@ const jsonArray: JsonBuilder = (rng) => {
 };
 
 // JSON.stringify of a top-level undefined value returns the value undefined.
-const jsonTopLevelUndefined: JsonBuilder = (rng) => {
+const jsonTopLevelUndefined: JsonBuilder = (rng, revised) => {
   const shape = rng.int(3);
   const code = shape === 0
     ? 'console.log(JSON.stringify(undefined));'
@@ -451,7 +455,14 @@ const jsonTopLevelUndefined: JsonBuilder = (rng) => {
       : 'console.log(typeof JSON.stringify(undefined));';
   return {
     prompt: WHAT_IS_LOGGED,
-    explanation: {
+    explanation: revised ? {
+      en: shape === 2
+        ? 'JSON.stringify returns the value undefined here. typeof turns it into the string "undefined", which console.log displays without quotes.'
+        : 'JSON.stringify returns the value undefined here. console.log prints undefined; no JSON string was produced.',
+      da: shape === 2
+        ? 'JSON.stringify returnerer her værdien undefined. typeof giver strengen "undefined", som console.log viser uden anførselstegn.'
+        : 'JSON.stringify returnerer her værdien undefined. console.log udskriver undefined. Der dannes ingen JSON-streng.',
+    } : {
       en: 'Stringifying undefined at the top level returns the value undefined, not JSON text, so it is logged without quotes. SyntaxError is what JSON.parse() reports, not JSON.stringify().',
       da: 'Stringifier man undefined på topniveau, er resultatet værdien undefined og ikke JSON-tekst, så den udskrives uden anførselstegn. SyntaxError er noget, JSON.parse() reagerer med, ikke JSON.stringify().',
     },
@@ -462,7 +473,7 @@ const jsonTopLevelUndefined: JsonBuilder = (rng) => {
 };
 
 // Function values are left out of objects during serialization.
-const jsonObjectWithFunction: JsonBuilder = (rng) => {
+const jsonObjectWithFunction: JsonBuilder = (rng, revised) => {
   const fn = rng.pick(['() => "hi"', '() => true']);
   const fnKey = rng.pick(['run', 'save', 'format']);
   const plains = Array.from({ length: 1 + rng.int(2) }, () => plainCell(rng));
@@ -477,7 +488,10 @@ const jsonObjectWithFunction: JsonBuilder = (rng) => {
     (cell) => (cell.t === 'fn' ? fnText : jsonOf(cell, false, 'omit', false));
   return {
     prompt: WHAT_IS_LOGGED,
-    explanation: {
+    explanation: revised ? {
+      en: 'JSON.stringify omits object properties whose values are functions or undefined. Function-valued array entries instead become null.',
+      da: 'JSON.stringify udelader egenskaber med en funktion eller undefined som værdi. Et array-element med en funktion som værdi bliver derimod til null.',
+    } : {
       en: 'Functions are left out when an object is serialized, just like undefined values; only array positions become null.',
       da: 'Funktioner udelades, når et objekt serialiseres, ligesom undefined-værdier; kun array-pladser bliver til null.',
     },
@@ -521,7 +535,7 @@ const dateParts = (rng: Rng): { parts: [string, string, string]; text: string } 
 
 const DATE_PATTERN = /(\d{4})-(\d{2})-(\d{2})/;
 
-type RegexBuilder = (rng: Rng) => RegexVariant;
+type RegexBuilder = (rng: Rng, revised: boolean) => RegexVariant;
 
 // Numeric match indexes: 0 is the whole match, the captured groups follow.
 const regexGroupIndex: RegexBuilder = (rng) => {
@@ -600,7 +614,7 @@ const ALTERNATION_SHAPES: Array<(a: string, b: string) => string> = [
   (a, b) => `${a}, then ${b}`,
 ];
 
-const regexAlternation: RegexBuilder = (rng) => {
+const regexAlternation: RegexBuilder = (rng, revised) => {
   const [a, b] = rng.pick(ALTERNATION_PAIRS);
   const text = rng.pick(ALTERNATION_SHAPES)(a, b);
   const answer = text.indexOf(a) < text.indexOf(b) ? a : b;
@@ -608,7 +622,7 @@ const regexAlternation: RegexBuilder = (rng) => {
     prompt: WHAT_IS_LOGGED,
     explanation: {
       en: 'Without anchors, the pattern matches at the first place in the text where either alternative fits, so the word that comes first in the text wins — not the one written first in the pattern.',
-      da: 'Mønsteret er ikke forankret, så det matcher det første sted i teksten, hvor en af alternativerne passer. Ordet, der kommer først i teksten, vinder — ikke det, der står først i mønstret.',
+      da: `Mønsteret er ikke forankret, så det matcher det første sted i teksten, hvor ${revised ? 'et' : 'en'} af alternativerne passer. Ordet, der kommer først i teksten, vinder — ikke det, der står først i mønstret.`,
     },
     answer,
     distractors: [answer === a ? b : a, text, 'null'],
@@ -625,19 +639,19 @@ const regexBuilders: RegexBuilder[] = [
 /* ------------------------------------------------------------------ */
 
 export const generators: QuestionGenerator[] = [
-  template('js-strings', 'web.js.14-strings', '`slice()` and `substring()`', 'javascript', (rng) => {
+  ...revisedTemplate('js-strings', 'web.js.14-strings', '`slice()` and `substring()`', 'javascript', (rng, revised) => {
     return withDistinctOptions(() => {
       const word = rng.pick(STRING_WORDS);
-      return rng.pick(stringBuilders)(word, rng);
+      return rng.pick(stringBuilders)(word, rng, revised);
     });
   }),
-  template('math-round', 'web.js.15-numbers-and-math', '`Math` methods', 'javascript', (rng) => {
-    return withDistinctOptions(() => rng.pick(mathBuilders)(rng));
+  ...revisedTemplate('math-round', 'web.js.15-numbers-and-math', '`Math` methods', 'javascript', (rng, revised) => {
+    return withDistinctOptions(() => rng.pick(mathBuilders)(rng, revised));
   }),
-  template('json-roundtrip', 'web.js.20-json', 'Values that do not round-trip', 'javascript', (rng) => {
-    return withDistinctOptions(() => rng.pick(jsonBuilders)(rng));
+  ...revisedTemplate('json-roundtrip', 'web.js.20-json', 'Values that do not round-trip', 'javascript', (rng, revised) => {
+    return withDistinctOptions(() => rng.pick(jsonBuilders)(rng, revised));
   }),
-  template('regex-match', 'web.js.19-regular-expressions', 'Groups and alternatives', 'javascript', (rng) => {
-    return withDistinctOptions(() => rng.pick(regexBuilders)(rng));
+  ...revisedTemplate('regex-match', 'web.js.19-regular-expressions', 'Groups and alternatives', 'javascript', (rng, revised) => {
+    return withDistinctOptions(() => rng.pick(regexBuilders)(rng, revised));
   }),
 ];

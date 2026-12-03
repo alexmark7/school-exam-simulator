@@ -5,7 +5,7 @@
  * those statements in a `main` with `java.util.*` imported and compares the
  * printed output with the keyed option.
  */
-import { template } from '../template';
+import { revisedTemplate, template } from '../template';
 import type { QuestionGenerator } from '../../../domain/types';
 
 /** Join option lines the way `println` prints them. */
@@ -190,7 +190,7 @@ export const generators: QuestionGenerator[] = [
   }),
 
   // -------------------------------------------------------------- nested-count
-  template('nested-count', 'java.20-nested-loops', 'Nested `for` Loops', 'java', (rng) => {
+  ...revisedTemplate('nested-count', 'java.20-nested-loops', 'Nested `for` Loops', 'java', (rng, revised) => {
     const variant = rng.int(6);
 
     if (variant <= 1) {
@@ -233,8 +233,8 @@ export const generators: QuestionGenerator[] = [
           da: 'Hvad udskriver denne indlejrede while-løkke?',
         },
         explanation: {
-          en: `col is reset to 1 for every row, so the inner loop prints ${cols} stars each time and the grid gets ${rows} rows. Without the reset only the first row would be printed.`,
-          da: `col nulstilles til 1 for hver række, så den indre løkke udskriver ${cols} stjerner hver gang, og gitteret får ${rows} rækker. Uden nulstillingen ville kun den første række blive udskrevet.`,
+          en: `col is reset to 1 for every row, so the inner loop prints ${cols} stars each time and the grid gets ${rows} rows. ${revised ? 'Without the reset, only the first row would contain stars; the later rows would be blank.' : 'Without the reset only the first row would be printed.'}`,
+          da: `col nulstilles til 1 for hver række, så den indre løkke udskriver ${cols} stjerner hver gang, og gitteret får ${rows} rækker. ${revised ? 'Uden nulstillingen ville kun den første række indeholde stjerner. De øvrige rækker ville være tomme.' : 'Uden nulstillingen ville kun den første række blive udskrevet.'}`,
         },
         answer,
         distractors: [starRow(cols), lines(...Array<string>(cols).fill(starRow(rows))), lines(...Array<string>(rows).fill('*'))],

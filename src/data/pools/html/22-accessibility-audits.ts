@@ -133,8 +133,8 @@ export const pool: NotePool = {
       slug: 'automated-vs-manual',
       section: 'Lighthouse',
       prompt: {
-        en: 'Can an automated accessibility tool establish each of these findings on its own?',
-        da: 'Kan et automatisk tilgængelighedsværktøj selv fastslå hvert af disse fund?',
+        en: 'For each finding, decide whether an automated accessibility check can establish it or whether manual review is needed.',
+        da: 'Angiv for hvert udsagn, om en automatisk tilgængelighedskontrol kan afgøre det, eller om det kræver en manuel vurdering.',
       },
       rows: [
         [{ en: 'A form field has no accessible name.', da: 'Et formularfelt mangler et tilgængeligt navn.' }, 0],
