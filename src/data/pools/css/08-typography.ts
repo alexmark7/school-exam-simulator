@@ -1,0 +1,469 @@
+import { poolBuilder } from '../builders';
+import type { NotePool } from '../types';
+
+const noteId = 'web.css.08-typography';
+const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
+
+export const pool: NotePool = {
+  noteId,
+  questions: [
+    // Font families and fallbacks
+    b.single({
+      slug: 'fallback-order',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Inter is neither installed nor loaded as a web font. Which family does the browser use for the body text?',
+        da: 'Inter er hverken installeret eller indlæst som webfont. Hvilken skriftfamilie bruger browseren til brødteksten?',
+      },
+      code: 'body {\n    font-family: "Inter", system-ui, sans-serif;\n}',
+      language: 'css',
+      options: [
+        { en: 'system-ui', da: 'system-ui' },
+        { en: 'sans-serif', da: 'sans-serif' },
+        { en: 'The browser’s default serif font', da: 'Browserens standard-seriffont' },
+        { en: 'No text is shown', da: 'Der vises ingen tekst' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The browser tries the families in order and uses the first available one. system-ui comes before the generic sans-serif fallback, so it wins when Inter is missing.',
+        da: 'Browseren prøver skriftfamilierne i rækkefølge og bruger den første, der findes. system-ui står før den generiske sans-serif-fallback, så den vinder, når Inter mangler.',
+      },
+    }),
+    b.match({
+      slug: 'font-stack-roles',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Match each font stack with the role it is written for.',
+        da: 'Match hver fontstack med den rolle, den er skrevet til.',
+      },
+      pairs: [
+        [{ code: '"Inter", system-ui, sans-serif' }, { en: 'Sans-serif body text', da: 'Sans-serif-brødtekst' }],
+        [{ code: 'Georgia, "Times New Roman", serif' }, { en: 'Serif headings', da: 'Serif-overskrifter' }],
+        [{ code: 'Consolas, "Liberation Mono", monospace' }, { en: 'Monospace code', da: 'Monospace-kode' }],
+        [{ code: 'system-ui, sans-serif' }, { en: 'A system font that needs no download', da: 'En systemfont, der ikke skal downloades' }],
+      ],
+      explanation: {
+        en: 'Each stack ends in the generic family that matches its purpose. Names containing spaces are quoted, and system fonts require no download.',
+        da: 'Hver stack slutter med den generiske familie, der passer til formålet. Navne med mellemrum står i citationstegn, og systemfonte kræver ingen download.',
+      },
+    }),
+    b.single({
+      slug: 'generic-family-during-loading',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Why should a downloadable font be followed by a generic family in the stack?',
+        da: 'Hvorfor bør en downloadbar font efterfølges af en generisk familie i stacken?',
+      },
+      options: [
+        { en: 'So text stays readable while the font loads or if it is unavailable', da: 'Så teksten forbliver læsbar, mens fonten indlæses, eller hvis den ikke findes' },
+        { en: 'So the font file becomes smaller', da: 'Så fontfilen bliver mindre' },
+        { en: 'So the browser skips the download entirely', da: 'Så browseren springer downloadet helt over' },
+        { en: 'Because generic families support more weights', da: 'Fordi generiske familier understøtter flere vægte' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A downloadable font needs a usable fallback while loading and when the requested font is unavailable. The generic family guarantees that some readable font can be used.',
+        da: 'En downloadbar font kræver en brugbar fallback under indlæsningen og når den ønskede font ikke findes. Den generiske familie sikrer, at der altid kan bruges en læsbar font.',
+      },
+    }),
+
+    // Font size and type scales
+    b.single({
+      slug: 'rem-heading-from-root',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'With the browser’s default root size of 16px, what font size does the h1 get, even when it is nested deep in the page?',
+        da: 'Med browserens standardstørrelse for roden på 16px, hvilken fontstørrelse får h1, også når den ligger dybt i siden?',
+      },
+      code: 'html {\n    font-size: 100%;\n}\n\nh1 {\n    font-size: 2.5rem;\n}',
+      language: 'css',
+      options: [
+        { en: '40px', da: '40px' },
+        { en: '25px', da: '25px' },
+        { en: '16px', da: '16px' },
+        { en: '62.5px', da: '62.5px' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Ordinary rem lengths use the root font size, so 2.5 × 16px is 40px regardless of where the heading sits. The heading sizes share one reference.',
+        da: 'Almindelige rem-længder bruger rodens fontstørrelse, så 2.5 × 16px er 40px uanset, hvor overskriften ligger. Overskriftsstørrelserne deler én reference.',
+      },
+    }),
+    b.single({
+      slug: 'fixed-root-ignores-user-preference',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'A visitor has set the browser’s default text size to 20px. The site uses this CSS. What happens to the heading?',
+        da: 'En besøgende har sat browserens standardtekststørrelse til 20px. Sitet bruger denne CSS. Hvad sker der med overskriften?',
+      },
+      code: 'html {\n    font-size: 16px;\n}\n\nh1 {\n    font-size: 2.5rem;\n}',
+      language: 'css',
+      options: [
+        { en: 'It stays 40px, because the fixed pixel root overrides the preference.', da: 'Den forbliver 40px, fordi den faste pixelrod tilsidesætter indstillingen.' },
+        { en: 'It becomes 50px, because rem follows the visitor’s 20px.', da: 'Den bliver 50px, fordi rem følger den besøgendes 20px.' },
+        { en: 'It becomes 20px, because the browser scales everything down.', da: 'Den bliver 20px, fordi browseren skalerer alt ned.' },
+        { en: 'The browser refuses to render the page.', da: 'Browseren nægter at vise siden.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'html { font-size: 16px; } fixes the root reference at 16px, overriding the user’s default font-size preference. Using rem elsewhere does not restore it.',
+        da: 'html { font-size: 16px; } fastlåser rodreferencen på 16px og tilsidesætter brugerens standardindstilling for fontstørrelse. Brug af rem andre steder genskaber den ikke.',
+      },
+    }),
+    b.matrix({
+      slug: 'type-scale-claims',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'Is each statement about font sizes and type scales true or false?',
+        da: 'Er hvert udsagn om fontstørrelser og typeskalaer sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'Leaving the root at its default or a percentage follows the user’s default font-size.', da: 'At lade roden stå på standard eller en procentdel følger brugerens standardfontstørrelse.' }, 0],
+        [{ en: 'A fixed pixel root still follows the user’s default font-size preference.', da: 'En fast pixelrod følger stadig brugerens standardindstilling for fontstørrelse.' }, 1],
+        [{ en: 'Viewport-only font sizes respect zoom enlargement.', da: 'Fontstørrelser kun i viewport-enheder respekterer forstørrelse ved zoom.' }, 1],
+        [{ en: 'A mixed clamp() expression automatically guarantees enough text enlargement.', da: 'Et blandet clamp()-udtryk garanterer automatisk tilstrækkelig tekstforstørrelse.' }, 1],
+      ],
+      explanation: {
+        en: 'A default or percentage root preserves the preference, while a fixed pixel root overrides it. Viewport-only text can counteract zoom, and even a mixed clamp() still needs bounds that allow meaningful enlargement.',
+        da: 'En standard- eller procentrod bevarer indstillingen, mens en fast pixelrod tilsidesætter den. Ren viewportstekst kan modvirke zoom, og selv et blandet clamp() kræver grænser, der tillader meningsfuld forstørrelse.',
+      },
+    }),
+    b.annotate({
+      slug: 'clamp-parts',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'Label each marked part of the fluid heading size.',
+        da: 'Sæt den rigtige betegnelse på hver markeret del af den flydende overskriftsstørrelse.',
+      },
+      language: 'css',
+      code: 'h1 {\n    font-size: clamp(2rem, 1.4rem + 3vw, 4rem);\n}',
+      targets: [
+        { text: '2rem', label: 'lower bound' },
+        { text: '1.4rem + 3vw', label: 'preferred value' },
+        { text: '4rem', label: 'upper bound', occurrence: 2 },
+      ],
+      annotations: [
+        { en: 'The lower bound of the clamp', da: 'Den nedre grænse for clamp' },
+        { en: 'The preferred value that grows with the viewport', da: 'Den foretrukne værdi, der vokser med viewporten' },
+        { en: 'The upper bound of the clamp', da: 'Den øvre grænse for clamp' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'clamp() takes a minimum, a preferred value and a maximum. The rem terms provide root-relative bounds and 3vw makes the preferred value grow with the viewport.',
+        da: 'clamp() tager en minimumsværdi, en foretrukken værdi og en maksimumsværdi. Rem-leddene giver grænser, der er relative til roden, og 3vw får den foretrukne værdi til at vokse med viewporten.',
+      },
+    }),
+
+    // Line height and measure
+    b.single({
+      slug: 'unitless-line-height-child',
+      section: 'Line height and measure',
+      prompt: {
+        en: 'The note paragraph has font-size: 20px. What line box height does it get from the inherited line height?',
+        da: 'Noteafsnittet har font-size: 20px. Hvilken line box-højde får det fra den nedarvede line-height?',
+      },
+      code: 'body {\n    font-size: 16px;\n    line-height: 1.6;\n}\n\n.note {\n    font-size: 20px;\n}',
+      language: 'css',
+      options: [
+        { en: '32px', da: '32px' },
+        { en: '25.6px', da: '25.6px' },
+        { en: '20px', da: '20px' },
+        { en: '1.6px', da: '1.6px' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A unitless line-height inherits as a multiplier, so each descendant multiplies it by its own font size: 1.6 × 20px = 32px. A fixed length would have inherited unchanged.',
+        da: 'En enhedsløs line-height nedarves som et forholdstal, så hvert efterkommerelement ganger det med sin egen fontstørrelse: 1.6 × 20px = 32px. En fast længde ville være nedarvet uændret.',
+      },
+    }),
+    b.single({
+      slug: 'measure-is-approximate',
+      section: 'Line height and measure',
+      prompt: {
+        en: 'A prose column is limited with max-width: 65ch. Why is that only an approximation of 65 characters per line?',
+        da: 'En tekstkolonne begrænses med max-width: 65ch. Hvorfor er det kun en tilnærmelse til 65 tegn pr. linje?',
+      },
+      options: [
+        { en: 'ch is the advance width of the 0 glyph, and other characters have different widths.', da: 'ch er advancebredden af 0-tegnet, og andre tegn har forskellige bredder.' },
+        { en: 'ch counts pixels, not characters.', da: 'ch tæller pixels, ikke tegn.' },
+        { en: 'Browsers round 65ch to the nearest 10 characters.', da: 'Browsere runder 65ch til nærmeste 10 tegn.' },
+        { en: '65ch is a fixed 65-word limit.', da: '65ch er en fast grænse på 65 ord.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The font decides the ch width, and proportional fonts give different characters different widths. The reading range of roughly 45–75 characters is therefore a guide, not an exact count.',
+        da: 'Fonten bestemmer ch-bredden, og proportionale fonte giver forskellige tegn forskellige bredder. Læseområdet på cirka 45–75 tegn er derfor en rettesnor, ikke et præcist antal.',
+      },
+    }),
+    b.single({
+      slug: 'line-height-not-paragraph-margin',
+      section: 'Line height and measure',
+      prompt: {
+        en: 'The lines inside a paragraph feel too tight, but the space between paragraphs is fine. Which property should change?',
+        da: 'Linjerne inde i et afsnit føles for tætte, men afstanden mellem afsnittene er fin. Hvilken egenskab bør ændres?',
+      },
+      options: [
+        { en: 'line-height', da: 'line-height' },
+        { en: 'margin-block', da: 'margin-block' },
+        { en: 'padding-block', da: 'padding-block' },
+        { en: 'letter-spacing', da: 'letter-spacing' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Line height spaces the lines inside a paragraph; margins separate the paragraph blocks. Changing margin-block would open the gaps between paragraphs instead.',
+        da: 'Line-height skaber afstand mellem linjerne inde i et afsnit; margins adskiller afsnittene som blokke. Ændres margin-block, ville hullerne mellem afsnittene i stedet blive større.',
+      },
+    }),
+    b.typed({
+      slug: 'unitless-line-height-value',
+      section: 'Line height and measure',
+      prompt: {
+        en: 'Write the unitless value that gives body text a line height 1.6 times its own font size, so descendants can recalculate it.',
+        da: 'Skriv den enhedsløse værdi, der giver brødtekst en line-height på 1.6 gange sin egen fontstørrelse, så efterkommere kan beregne den igen.',
+      },
+      language: 'css',
+      code: 'body {\n    line-height: {{answer}};\n}',
+      expected: '1.6',
+      alternatives: ['1.60'],
+      explanation: {
+        en: 'A unitless line-height inherits as a factor. If it were written as a length, descendants would inherit that fixed length instead of scaling it to their own font size.',
+        da: 'En enhedsløs line-height nedarves som et forholdstal. Hvis den blev skrevet som en længde, ville efterkommere arve den faste længde i stedet for at skalere den til deres egen fontstørrelse.',
+      },
+    }),
+
+    // Weight, style, and decoration
+    b.single({
+      slug: 'weight-supported-by-font',
+      section: 'Weight, style, and decoration',
+      prompt: {
+        en: 'A designer asks for font-weight: 550 on a family that only provides 400 and 700. Which statement matches the note?',
+        da: 'En designer beder om font-weight: 550 på en familie, der kun tilbyder 400 og 700. Hvilket udsagn følger noten?',
+      },
+      options: [
+        { en: 'CSS allows the value, but the family may support only selected weights.', da: 'CSS tillader værdien, men familien understøtter måske kun udvalgte vægte.' },
+        { en: '550 is invalid, because only 400 and 700 exist in CSS.', da: '550 er ugyldig, fordi kun 400 og 700 findes i CSS.' },
+        { en: 'The browser downloads a 550 face automatically.', da: 'Browseren downloader automatisk en 550-vægt.' },
+        { en: 'The value is silently changed to 400 in every browser.', da: 'Værdien ændres stille til 400 i enhver browser.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'CSS permits numeric weights from 1 to 1000, but a font may support only some weights or a particular variable range. The family may therefore not have a true 550 face.',
+        da: 'CSS tillader numeriske vægte fra 1 til 1000, men en font understøtter måske kun nogle vægte eller et bestemt variabelt interval. Familien har derfor muligvis ikke en ægte 550-vægt.',
+      },
+    }),
+    b.single({
+      slug: 'text-transform-does-not-rewrite',
+      section: 'Weight, style, and decoration',
+      prompt: {
+        en: 'The text in the markup is "New arrivals", and CSS applies text-transform: uppercase. What is stored in the document?',
+        da: 'Teksten i markupen er "New arrivals", og CSS anvender text-transform: uppercase. Hvad står der i dokumentet?',
+      },
+      code: '<p class="eyebrow">New arrivals</p>',
+      language: 'html',
+      options: [
+        { en: 'New arrivals; only the presentation is uppercase', da: 'New arrivals; kun præsentationen er med store bogstaver' },
+        { en: 'NEW ARRIVALS, because CSS rewrites the text', da: 'NEW ARRIVALS, fordi CSS omskriver teksten' },
+        { en: 'new arrivals, because uppercase is removed', da: 'new arrivals, fordi store bogstaver fjernes' },
+        { en: 'The text is removed from the accessibility tree', da: 'Teksten fjernes fra tilgængelighedstræet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'text-transform changes presentation without rewriting the stored text, so the original casing remains in the document and in copied or accessed text.',
+        da: 'text-transform ændrer præsentationen uden at omskrive den gemte tekst, så den oprindelige skrivemåde bliver i dokumentet og i kopieret eller tilgået tekst.',
+      },
+    }),
+    b.single({
+      slug: 'underline-beyond-colour',
+      section: 'Weight, style, and decoration',
+      prompt: {
+        en: 'A link is distinguished only by a different colour, with no underline. Why is that a problem?',
+        da: 'Et link kendes kun på en anden farve, uden understregning. Hvorfor er det et problem?',
+      },
+      options: [
+        { en: 'Colour alone may not communicate the link; an underline adds a non-colour cue.', da: 'Farve alene formidler måske ikke linket; en understregning giver et signal uden om farven.' },
+        { en: 'Links must always use the browser’s default blue.', da: 'Links skal altid bruge browserens standardblå.' },
+        { en: 'Underlines make the page load faster.', da: 'Understregninger gør siden hurtigere at indlæse.' },
+        { en: 'text-decoration removes the link target.', da: 'text-decoration fjerner linkets mål.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Link underlines provide a cue beyond colour, which matters when colour is hard to distinguish. text-decoration-thickness can adjust how strong the underline is.',
+        da: 'Understregninger på links giver et signal ud over farven, hvilket betyder noget, når farver er svære at skelne. text-decoration-thickness kan justere, hvor kraftig understregningen er.',
+      },
+    }),
+    b.match({
+      slug: 'type-property-roles',
+      section: 'Weight, style, and decoration',
+      prompt: {
+        en: 'Match each declaration with what it controls.',
+        da: 'Match hver deklaration med det, den styrer.',
+      },
+      pairs: [
+        [{ code: 'font-weight: 400' }, { en: 'Normal weight', da: 'Normal vægt' }],
+        [{ code: 'font-weight: 700' }, { en: 'Bold weight', da: 'Fed vægt' }],
+        [{ code: 'font-style: italic' }, { en: 'Italic style, often used for emphasis', da: 'Kursiv stil, ofte brugt til fremhævning' }],
+        [{ code: 'text-decoration: underline' }, { en: 'A visible cue for a link beyond colour', da: 'Et synligt signal om et link ud over farven' }],
+        [{ code: 'font-variant-numeric: tabular-nums' }, { en: 'Equal-width digits in numeric columns', da: 'Lige brede cifre i numeriske kolonner' }],
+      ],
+      explanation: {
+        en: '400 is commonly normal and 700 bold; italic styles emphasis, underlines mark links without relying on colour, and tabular numerals keep digits aligned in columns.',
+        da: '400 er normalt normal og 700 fed; kursiv fremhæver, understregninger markerer links uden at stole på farve, og tabular-nums holder cifrene på linje i kolonner.',
+      },
+    }),
+
+    // Alignment and wrapping
+    b.single({
+      slug: 'start-alignment-long-prose',
+      section: 'Alignment and wrapping',
+      prompt: {
+        en: 'Which text-align value generally suits long prose and follows the text direction?',
+        da: 'Hvilken text-align-værdi passer generelt til lang brødtekst og følger tekstens retning?',
+      },
+      options: [
+        { en: 'start', da: 'start' },
+        { en: 'center', da: 'center' },
+        { en: 'end', da: 'end' },
+        { en: 'justify', da: 'justify' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'start and end follow the text direction, so start stays correct in both left-to-right and right-to-left text. Centring is more useful for short headings than long prose.',
+        da: 'start og end følger tekstens retning, så start forbliver korrekt i både venstre-til-højre og højre-til-venstre tekst. Centrering er mere nyttig til korte overskrifter end lang brødtekst.',
+      },
+    }),
+    b.single({
+      slug: 'balance-short-heading',
+      section: 'Alignment and wrapping',
+      prompt: {
+        en: 'A short hero heading wraps onto two lines and ends with one lonely word. Which declaration improves the balance?',
+        da: 'En kort hero-overskrift brydes over to linjer og ender med et ensomt ord. Hvilken deklaration forbedrer balancen?',
+      },
+      options: [
+        { en: 'text-wrap: balance', da: 'text-wrap: balance' },
+        { en: 'text-wrap: nowrap', da: 'text-wrap: nowrap' },
+        { en: 'overflow-wrap: anywhere', da: 'overflow-wrap: anywhere' },
+        { en: 'white-space: pre', da: 'white-space: pre' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'text-wrap: balance balances short multi-line headings so the lines end more evenly. nowrap prevents wrapping, and overflow-wrap: anywhere is a fix for long unbreakable strings.',
+        da: 'text-wrap: balance balancerer korte overskrifter over flere linjer, så linjerne slutter mere jævnt. nowrap forhindrer ombrydning, og overflow-wrap: anywhere er en løsning til lange ord, der ikke kan brydes.',
+      },
+    }),
+    b.single({
+      slug: 'long-url-overflow',
+      section: 'Alignment and wrapping',
+      prompt: {
+        en: 'A long URL forces the prose column wider than its max-width. Which declaration helps?',
+        da: 'En lang URL tvinger tekstkolonnen bredere end dens max-width. Hvilken deklaration hjælper?',
+      },
+      code: '.prose {\n    max-width: 65ch;\n}',
+      language: 'css',
+      options: [
+        { en: 'overflow-wrap: anywhere', da: 'overflow-wrap: anywhere' },
+        { en: 'text-wrap: balance', da: 'text-wrap: balance' },
+        { en: 'white-space: nowrap', da: 'white-space: nowrap' },
+        { en: 'font-variant-numeric: tabular-nums', da: 'font-variant-numeric: tabular-nums' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'overflow-wrap: anywhere lets a long unbreakable string break so it cannot force the column wider. balance changes line distribution, not the width of an unbreakable token.',
+        da: 'overflow-wrap: anywhere lader en lang streng, der ikke kan brydes, bryde op, så den ikke tvinger kolonnen bredere. balance ændrer fordelingen af linjer, ikke bredden af et ubrydeligt ord.',
+      },
+    }),
+
+    // Web fonts
+    b.single({
+      slug: 'font-url-relative-to-stylesheet',
+      section: 'Web fonts',
+      prompt: {
+        en: 'The external stylesheet lives at css/site.css and contains this rule. Where does the browser look for the font file?',
+        da: 'Det eksterne stylesheet ligger på css/site.css og indeholder denne regel. Hvor leder browseren efter fontfilen?',
+      },
+      code: '@font-face {\n    font-family: "Inter";\n    src: url("../fonts/inter.woff2") format("woff2");\n}',
+      language: 'css',
+      options: [
+        { en: 'Relative to the stylesheet, so in fonts/ next to the css folder', da: 'Relativt til stylesheetet, altså i fonts/ ved siden af css-mappen' },
+        { en: 'Relative to the HTML document that links the stylesheet', da: 'Relativt til det HTML-dokument, der linker stylesheetet' },
+        { en: 'Always at the site root, ignoring the path', da: 'Altid i site-roden, uden hensyn til stien' },
+        { en: 'In the browser’s own font folder', da: 'I browserens egen fontmappe' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'URLs inside an external stylesheet are resolved relative to that stylesheet. From css/site.css, ../fonts/inter.woff2 points to fonts/inter.woff2 beside the css folder.',
+        da: 'URL’er inde i et eksternt stylesheet opløses relativt til dette stylesheet. Fra css/site.css peger ../fonts/inter.woff2 på fonts/inter.woff2 ved siden af css-mappen.',
+      },
+    }),
+    b.tokens({
+      slug: 'font-display-swap',
+      section: 'Web fonts',
+      prompt: {
+        en: 'Complete the descriptor so fallback text is shown immediately while the font loads and the font swaps in when ready.',
+        da: 'Udfyld deskriptoren, så fallback-tekst vises med det samme, mens fonten indlæses, og fonten skifter ind, når den er klar.',
+      },
+      language: 'css',
+      code: '@font-face {\n    font-family: "Inter";\n    src: url("inter.woff2") format("woff2");\n    font-display: {{value}};\n}',
+      tokens: ['swap', 'block', 'fallback', 'optional'],
+      answers: { value: 0 },
+      explanation: {
+        en: 'font-display: swap shows fallback text during loading and swaps in the downloaded font when it is available. The other values change when or whether the font is shown.',
+        da: 'font-display: swap viser fallback-tekst under indlæsningen og skifter til den downloadede font, når den findes. De andre værdier ændrer, hvornår eller om fonten vises.',
+      },
+    }),
+    b.bug({
+      slug: 'static-font-claims-variable-range',
+      section: 'Web fonts',
+      prompt: {
+        en: 'inter-regular.woff2 is a static regular face, but the rule claims a whole weight range and the browser may fake weights. Mark the line with the bug.',
+        da: 'inter-regular.woff2 er en statisk regular-vægt, men reglen påstår et helt vægtinterval, og browseren kan efterligne vægte. Markér linjen med fejlen.',
+      },
+      language: 'css',
+      code: '@font-face {\n    font-family: "Inter";\n    src: url("inter-regular.woff2") format("woff2");\n    font-weight: 100 900;\n}',
+      line: 4,
+      explanation: {
+        en: 'A range such as 100 900 assumes a variable font that contains those weights. A static face should declare its actual weight, here 400.',
+        da: 'Et interval som 100 900 forudsætter en variabel font, der indeholder vægtene. En statisk vægt skal angive sin faktiske vægt, her 400.',
+      },
+    }),
+    b.multi({
+      slug: 'webfont-loading-advice',
+      section: 'Web fonts',
+      prompt: {
+        en: 'Which statements about loading web fonts follow the note? Select all that apply.',
+        da: 'Hvilke udsagn om indlæsning af webfonte følger noten? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'Load only the families, styles and weights the design actually needs.', da: 'Indlæs kun de familier, stilarter og vægte, designet faktisk behøver.' },
+        { en: 'The font’s licence must permit web use.', da: 'Fontens licens skal tillade brug på nettet.' },
+        { en: 'Different font metrics can change line wrapping and layout.', da: 'Forskellige fontmetrik kan ændre linjebrydning og layout.' },
+        { en: 'A web font always wraps text exactly like the fallback font.', da: 'En webfont bryder altid teksten på præcis samme steder som fallback-fonten.' },
+        { en: 'Any font file found online may be used freely.', da: 'Enhver fontfil, der findes på nettet, må bruges frit.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Loading only what is needed reduces download cost, the licence must permit web use, and different metrics can change wrapping and layout. The metrics may therefore differ from the fallback, and an arbitrary font file is not automatically licensed.',
+        da: 'Det reducerer downloadomkostningerne kun at indlæse det nødvendige, licensen skal tillade webbrug, og forskellig metrik kan ændre linjebrydning og layout. Metrikken kan altså afvige fra fallback-fonten, og en tilfældig fontfil er ikke automatisk licenseret.',
+      },
+    }),
+    b.multi({
+      slug: 'font-stack-and-webfont-advice',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Which statements follow the note’s advice on font stacks and web fonts? Select all that apply.',
+        da: 'Hvilke udsagn følger notens råd om fontstacks og webfonte? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'Quote family names that contain spaces.', da: 'Sæt citationstegn om familienavne, der indeholder mellemrum.' },
+        { en: 'End the stack with an appropriate generic family.', da: 'Afslut stacken med en passende generisk familie.' },
+        { en: 'System fonts require no font download.', da: 'Systemfonte kræver ingen download af font.' },
+        { en: 'A downloaded font needs no fallback once it has been declared.', da: 'En downloadet font kræver ingen fallback, når den er erklæret.' },
+        { en: 'Every font supports every weight from 1 to 1000.', da: 'Enhver font understøtter enhver vægt fra 1 til 1000.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Quote names with spaces, end with a generic family, and remember that system fonts need no download. A downloadable font still needs a usable fallback, and a font may support only selected weights.',
+        da: 'Sæt citationstegn om navne med mellemrum, afslut med en generisk familie, og husk at systemfonte ikke skal downloades. En downloadbar font kræver stadig en brugbar fallback, og en font understøtter måske kun udvalgte vægte.',
+      },
+    }),
+  ],
+};
