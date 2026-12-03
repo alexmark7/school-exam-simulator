@@ -46,8 +46,17 @@ export function fingerprintGenerator(generator: QuestionGenerator): string {
   const outputs = FINGERPRINT_SEEDS.map((seed) => {
     const instance = generator.build(seed, `${generator.id}~${seed}`);
     return {
-      questions: instance.questions.map((question) => ({ id: question.id, meaning: meaning(question) })),
+      questions: instance.questions.map((question) => ({
+        id: question.id,
+        meaning: meaning(question),
+        // A template can change its answer text or code without changing an option ID.
+        ...(instance.verify && question.type === 'single-select' ? {
+          material: question.material,
+          options: question.options.map(({ id, label }) => ({ id, label })),
+        } : {}),
+      })),
       materials: instance.materials ?? [],
+      ...(instance.verify ? { output: instance.verify.expectedOutput } : {}),
     };
   });
   return sha256(stableJson(outputs));

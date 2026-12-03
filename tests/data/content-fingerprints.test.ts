@@ -43,4 +43,28 @@ describe('shipped content fingerprints', () => {
       fingerprintQuestion({ ...first, grading: { ...first.grading, expected: '__changed__' } }),
     ).not.toBe(fingerprintQuestion(first));
   });
+
+  it('freezes the displayed code and answer text of a seeded template even when its grade key stays the same', () => {
+    const generator = sampleTemplate('System.out.println(1);', '1');
+    expect(fingerprintGenerator(generator)).not.toBe(fingerprintGenerator(
+      sampleTemplate('System.out.println(2);', '2'),
+    ));
+  });
 });
+
+function sampleTemplate(code: string, answer: string) {
+  const sample = [...collectRegisteredContent(listCourses()).questions.values()].find((q) => q.type === 'single-select')!;
+  return {
+    id: 'template@1',
+    topics: sample.topics,
+    typeKey: 'single-select' as const,
+    build: (_seed: string, id: string) => ({
+      questions: [{
+        ...sample, id,
+        material: { id: `${id}.code`, type: 'code' as const, language: 'java' as const, content: code },
+        options: sample.options.map((option) => option.id === sample.grading.expected ? { ...option, label: answer } : option),
+      }],
+      verify: { language: 'java' as const, code, expectedOutput: answer },
+    }),
+  };
+}
