@@ -167,11 +167,17 @@ export function CodeCompletionQuestion({
                 );
               }
               const linkedBlank = linkedBlanks.get(segment.slotId);
+              const placedLabel = placedTokenId === undefined ? undefined : placedToken?.label ?? 'Previously placed token';
+              const blankLabel = linkedBlank === undefined
+                ? slot.placeholder ?? '_______'
+                : [`[${linkedBlank}]`, slot.placeholder].filter(Boolean).join(' ');
+              const name = slotName(segment.slotId);
+              const linkedStatus = placedLabel ?? (slot.placeholder ? `empty, ${slot.placeholder}` : 'empty');
               return (
                 <ZoneButton
                   key={index}
                   zoneId={segment.slotId}
-                  name={slotName(segment.slotId)}
+                  name={linkedBlank === undefined ? name : `${name}: ${linkedStatus}`}
                   occupied={placedTokenId !== undefined}
                   hasSelection={selection.selectedItemId !== null}
                   onPlace={() => {
@@ -187,11 +193,7 @@ export function CodeCompletionQuestion({
                   reviewState={reviewState}
                   className="code-slot"
                 >
-                  {placedToken !== undefined
-                    ? placedToken.label
-                    : placedTokenId !== undefined
-                      ? 'Previously placed token'
-                      : linkedBlank === undefined ? (slot.placeholder ?? '_______') : `[${linkedBlank}]`}
+                  {placedLabel ?? blankLabel}
                 </ZoneButton>
               );
             })}
@@ -229,8 +231,12 @@ export function CodeCompletionQuestion({
           <p className="bank-hint">
             {linkedBlanks.size > 0 ? (
               <Bilingual
-                en="Choose a token, then click a blank. Blanks with the same number share a token."
-                da="Vælg en kodebrik, og klik på et tomt felt. Felter med samme nummer får den samme brik."
+                en={reuseAllowed
+                  ? 'Blanks with the same number share a token. You can use a token in more than one group.'
+                  : 'Choose a token, then click a blank. Blanks with the same number share a token.'}
+                da={reuseAllowed
+                  ? 'Felter med samme nummer får den samme brik. Du kan bruge en brik i flere grupper.'
+                  : 'Vælg en kodebrik, og klik på et tomt felt. Felter med samme nummer får den samme brik.'}
               />
             ) : reuseAllowed ? 'Each token can be used in more than one slot.' : 'Each token can be used in one slot.'}
           </p>

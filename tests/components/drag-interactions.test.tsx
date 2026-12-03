@@ -254,8 +254,8 @@ describe('code completion interactions', () => {
   it('identifies linked blanks and grades a single token assignment for each pair of HTML tags', async () => {
     const question = textAndSemantics.questions.find(({ id }) => id.endsWith('.sub-and-sup-marks'))!;
     const rendered = renderQuestion(question);
-    const water = screen.getAllByRole('button', { name: 'Linked blank 1' });
-    const area = screen.getAllByRole('button', { name: 'Linked blank 2' });
+    const water = screen.getAllByRole('button', { name: 'Linked blank 1: empty' });
+    const area = screen.getAllByRole('button', { name: 'Linked blank 2: empty' });
 
     expect(water.map((button) => button.textContent)).toEqual(['[1]', '[1]']);
     expect(area.map((button) => button.textContent)).toEqual(['[2]', '[2]']);
@@ -270,6 +270,22 @@ describe('code completion interactions', () => {
     await rendered.user.click(area[0]);
     expect(area.map((button) => button.textContent)).toEqual(['sup', 'sup']);
     expect(gradeQuestion(question, rendered.latestAnswer()).correct).toBe(true);
+  });
+
+  it('announces saved values and empty hints for linked code blanks', () => {
+    const question = textAndSemantics.questions.find(({ id }) => id.endsWith('.sub-and-sup-marks'));
+    if (question?.type !== 'code-completion') throw new Error('Expected an HTML completion exercise');
+    renderQuestion({
+      ...question,
+      allowTokenReuse: true,
+      slots: question.slots.map((slot) => slot.id === 'sup' ? { ...slot, placeholder: 'area tag' } : slot),
+    }, { answer: { sub: 'token-1' } });
+
+    const filled = screen.getAllByRole('button', { name: 'Linked blank 1: sub' });
+    const empty = screen.getAllByRole('button', { name: 'Linked blank 2: empty, area tag' });
+    expect(filled).toHaveLength(2);
+    expect(empty.map((button) => button.textContent)).toEqual(['[2] area tag', '[2] area tag']);
+    expect(screen.getByText(/You can use a token in more than one group/)).toBeVisible();
   });
 
   it('preserves the authored code exactly, with slots as inline placeholders', () => {
