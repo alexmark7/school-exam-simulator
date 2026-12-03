@@ -50,6 +50,34 @@ describe('shipped content fingerprints', () => {
       sampleTemplate('System.out.println(2);', '2'),
     ));
   });
+
+  it('detects changes to typed grading inputs even when the expected answer is unchanged', () => {
+    const question = questions.get('web1.web.css.23-design-systems.button-focus-rule');
+    if (question?.type !== 'code-completion') throw new Error('Expected a typed CSS question');
+    const original = fingerprintQuestion(question);
+    const slots = question.slots.map((slot) => ({ ...slot, acceptedAlternatives: undefined }));
+    expect(fingerprintQuestion({ ...question, slots })).not.toBe(original);
+    expect(fingerprintQuestion({ ...question, inputMode: undefined })).not.toBe(original);
+    expect(fingerprintQuestion({ ...question, language: 'java' })).not.toBe(original);
+  });
+
+  it('detects changed WEB1 scenario answer content even when the IDs and grading are unchanged', () => {
+    const scenario = generators.get('web1.scenario.page-01@1')!;
+    const changed = {
+      ...scenario,
+      build(seed: string, instanceId: string) {
+        const instance = scenario.build(seed, instanceId);
+        return {
+          ...instance,
+          questions: instance.questions.map((question) => {
+            if (question.type !== 'matching') return question;
+            return { ...question, fragments: question.fragments.map((tile) => ({ ...tile, label: `${tile.label} changed` })) };
+          }),
+        };
+      },
+    };
+    expect(fingerprintGenerator(changed)).not.toBe(fingerprintGenerator(scenario));
+  });
 });
 
 function sampleTemplate(code: string, answer: string) {

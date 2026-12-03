@@ -24,7 +24,7 @@ function stableJson(value: unknown): string {
 
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
-function meaning(question: Question): Record<string, unknown> {
+function legacyMeaning(question: Question): Record<string, unknown> {
   const grading = { ...question.grading };
   delete grading.sourceNote;
   const ids = Object.fromEntries(
@@ -38,24 +38,74 @@ function meaning(question: Question): Record<string, unknown> {
   return { type: question.type, grading, ids, ...extra };
 }
 
-export function fingerprintQuestion(question: Question): string {
-  return sha256(stableJson(meaning(question)));
+const withoutDanishLabels = <T extends { labelDa?: string }>(items: readonly T[]) =>
+  items.map((item) => ({ ...item, labelDa: undefined }));
+
+function answerContent(question: Question): Record<string, unknown> {
+  switch (question.type) {
+    case 'single-select':
+    case 'multi-select':
+      return { options: withoutDanishLabels(question.options) };
+    case 'matrix':
+      return { columns: question.columns, rows: withoutDanishLabels(question.rows) };
+    case 'matching':
+      return {
+        fragments: withoutDanishLabels(question.fragments), targets: withoutDanishLabels(question.targets),
+        allowReuse: question.allowReuse, oneToOne: question.oneToOne,
+      };
+    case 'categorisation':
+      return { tiles: withoutDanishLabels(question.tiles), categories: withoutDanishLabels(question.categories), allowReuse: question.allowReuse };
+    case 'code-completion':
+      return {
+        code: question.code, language: question.language, inputMode: question.inputMode,
+        slots: question.slots, tokens: question.tokens && withoutDanishLabels(question.tokens),
+        allowTokenReuse: question.allowTokenReuse,
+      };
+    case 'code-annotation':
+      return {
+        code: question.code, language: question.language, targets: question.targets,
+        annotations: withoutDanishLabels(question.annotations),
+      };
+    case 'visual-choice':
+      return { choices: withoutDanishLabels(question.choices), layout: question.layout };
+    case 'visual-completion':
+      return { tiles: withoutDanishLabels(question.tiles), cells: question.cells };
+  }
 }
 
-export function fingerprintGenerator(generator: QuestionGenerator): string {
+type FingerprintVersion = 1 | 2;
+
+function meaning(question: Question, version: FingerprintVersion): Record<string, unknown> {
+  const legacy = legacyMeaning(question);
+  if (version === 1) return legacy;
+  return {
+    ...legacy,
+    material: question.material,
+    materials: question.materials,
+    fixedOrder: question.fixedOrder,
+    ...answerContent(question),
+  };
+}
+
+export function fingerprintQuestion(question: Question, version: FingerprintVersion = 2): string {
+  return sha256(stableJson(meaning(question, version)));
+}
+
+export function fingerprintGenerator(generator: QuestionGenerator, version: FingerprintVersion = 2): string {
   const outputs = FINGERPRINT_SEEDS.map((seed) => {
     const instance = generator.build(seed, `${generator.id}~${seed}`);
     return {
       questions: instance.questions.map((question) => ({
         id: question.id,
-        meaning: meaning(question),
+        meaning: meaning(question, version),
         // A template can change its answer text or code without changing an option ID.
-        ...(instance.verify && question.type === 'single-select' ? {
+        ...(version === 1 && instance.verify && question.type === 'single-select' ? {
           material: question.material,
           options: question.options.map(({ id, label }) => ({ id, label })),
         } : {}),
       })),
       materials: instance.materials ?? [],
+      ...(version === 2 ? { title: instance.title } : {}),
       ...(instance.verify ? { output: instance.verify.expectedOutput } : {}),
     };
   });
@@ -78,6 +128,7 @@ export function collectRegisteredContent(courses: readonly CourseRegistration[])
 }
 
 export interface FingerprintFile {
+  version?: FingerprintVersion;
   questions: Record<string, string>;
   generators: Record<string, string>;
 }
@@ -86,17 +137,18 @@ export interface FingerprintFile {
 export function mergeFingerprints(
   existing: FingerprintFile,
   courses: readonly CourseRegistration[],
+  version: FingerprintVersion = 2,
 ): FingerprintFile {
   const { questions, generators } = collectRegisteredContent(courses);
   const nextQuestions = { ...existing.questions };
   const nextGenerators = { ...existing.generators };
   questions.forEach((question, id) => {
-    nextQuestions[id] ??= fingerprintQuestion(question);
+    nextQuestions[id] ??= fingerprintQuestion(question, version);
   });
   generators.forEach((generator, id) => {
-    nextGenerators[id] ??= fingerprintGenerator(generator);
+    nextGenerators[id] ??= fingerprintGenerator(generator, version);
   });
   const sorted = (record: Record<string, string>) =>
     Object.fromEntries(Object.entries(record).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
-  return { questions: sorted(nextQuestions), generators: sorted(nextGenerators) };
+  return { ...(version === 2 ? { version } : {}), questions: sorted(nextQuestions), generators: sorted(nextGenerators) };
 }

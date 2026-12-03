@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AppLink } from '../components/AppLink';
-import { createDrill, drawableCounts } from '../../core/exams/draw';
+import { createDrill, drawableCounts, drillCapacity } from '../../core/exams/draw';
 import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type {
   Attempt,
@@ -106,6 +106,16 @@ export function CourseDashboard({
     notes.filter((note) => note.topicIds.includes(topicId) && counts.notes.has(note.id));
   const countLabel = (count = 0) => `${count} ${count === 1 ? 'question' : 'questions'}`;
 
+  // A topic with no chosen notes contributes all its notes once any note is chosen.
+  const noteIds = practiceNotes.length === 0 ? undefined : [...new Set(
+    practiceTopics.flatMap((topicId) => {
+      const own = notesOf(topicId).map((note) => note.id);
+      const chosen = own.filter((noteId) => practiceNotes.includes(noteId));
+      return chosen.length > 0 ? chosen : own;
+    }),
+  )];
+  const available = practiceTopics.length > 0 ? drillCapacity(course, practiceTopics, noteIds) : 0;
+
   const togglePracticeTopic = (topicId: string): void => {
     if (practiceTopics.includes(topicId)) {
       const dropped = new Set(notesOf(topicId).map((note) => note.id));
@@ -131,16 +141,8 @@ export function CourseDashboard({
       setPracticeError('Select at least one topic to practise.');
       return;
     }
-    // A topic with no chosen notes contributes all its notes once any note is chosen.
-    const noteIds = practiceNotes.length === 0
-      ? undefined
-      : practiceTopics.flatMap((topicId) => {
-          const own = notesOf(topicId).map((note) => note.id);
-          const chosen = own.filter((noteId) => practiceNotes.includes(noteId));
-          return chosen.length > 0 ? chosen : own;
-        });
     try {
-      startExam(createDrill(course, practiceTopics, noteIds && [...new Set(noteIds)], drillSize));
+      startExam(createDrill(course, practiceTopics, noteIds, drillSize));
     } catch (error) {
       setPracticeError(messageOf(error));
     }
@@ -310,6 +312,13 @@ export function CourseDashboard({
                 ))}
               </select>
             </label>
+            <div role="status">
+              {practiceTopics.length > 0 && available < drillSize ? (
+                <p className="muted">
+                  {available} of the requested {drillSize} questions are available. This drill will contain {countLabel(available)}.
+                </p>
+              ) : null}
+            </div>
             {practiceError ? (
               <div role="alert" className="notice notice-warning">
                 <p>{practiceError}</p>

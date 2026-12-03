@@ -16,6 +16,7 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const opener = document.activeElement;
     dialog.focus();
 
     const handleKeyDown = (event: KeyboardEvent): void => {
@@ -27,25 +28,27 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
       if (event.key !== 'Tab') return;
 
       const focusable = dialog.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        'button:enabled, [href], input:enabled:not([type="hidden"]), select:enabled, textarea:enabled, [tabindex]',
       );
-      if (focusable.length === 0) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      const stops = [...focusable].filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+      const active = document.activeElement;
+      const first = stops[0] ?? dialog;
+      const last = stops.at(-1) ?? dialog;
+      if (!stops.some((stop) => stop === active) || active === (event.shiftKey ? first : last)) {
         event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      } else if (!dialog.contains(document.activeElement)) {
-        event.preventDefault();
-        first.focus();
+        (event.shiftKey ? last : first).focus();
       }
     };
 
     document.addEventListener('keydown', handleKeyDown, true);
-    return () => document.removeEventListener('keydown', handleKeyDown, true);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown, true);
+      const active = document.activeElement;
+      // An overview jump can already have focused its destination.
+      if (opener instanceof HTMLElement && opener.isConnected && (active === document.body || dialog.contains(active))) {
+        opener.focus({ preventScroll: true });
+      }
+    };
   }, []);
 
   return dialogRef;

@@ -25,6 +25,8 @@ export function attemptStorageKey(courseId: string): string {
 export interface AttemptStore {
   read(courseId: string): string | null;
   write(courseId: string, value: string): void;
+  /** Returns a retry for an in-memory write that has not reached persistent storage. */
+  pendingSave?(courseId: string): (() => void) | undefined;
 }
 
 /** In-memory store: the localStorage fallback and a seam for tests and hosts without storage. */
@@ -52,6 +54,19 @@ export function createBrowserAttemptStore(scope: StorageScope = globalThis): Att
     }
   };
   const pendingWrites = new Map<string, string>();
+  const write = (courseId: string, value: string): void => {
+    const storage = resolve();
+    try {
+      if (storage) {
+        storage.setItem(attemptStorageKey(courseId), value);
+        pendingWrites.delete(courseId);
+        return;
+      }
+    } catch {
+      // Fall through to the session fallback.
+    }
+    pendingWrites.set(courseId, value);
+  };
   return {
     read: (courseId) => {
       // A rejected write can leave an older record readable in localStorage.
@@ -65,18 +80,13 @@ export function createBrowserAttemptStore(scope: StorageScope = globalThis): Att
       }
       return null;
     },
-    write: (courseId, value) => {
-      const storage = resolve();
-      try {
-        if (storage) {
-          storage.setItem(attemptStorageKey(courseId), value);
-          pendingWrites.delete(courseId);
-          return;
-        }
-      } catch {
-        // Fall through to the session fallback.
-      }
-      pendingWrites.set(courseId, value);
+    write,
+    pendingSave: (courseId) => {
+      if (!pendingWrites.has(courseId)) return undefined;
+      return () => {
+        const latest = pendingWrites.get(courseId);
+        if (latest !== undefined) write(courseId, latest);
+      };
     },
   };
 }

@@ -10,9 +10,19 @@ const existing = current === undefined ? empty : (JSON.parse(current) as Fingerp
 
 const courses = listCourses();
 const serialise = (value: FingerprintFile) => `${JSON.stringify(value, null, 2)}\n`;
+const upgrade = process.argv.includes('--upgrade');
+const check = process.argv.includes('--check');
+const actual = mergeFingerprints(empty, courses, upgrade ? 1 : 2);
+const changed = (['questions', 'generators'] as const).flatMap((key) =>
+  Object.entries(existing[key]).filter(([id, hash]) => actual[key][id] !== hash).map(([id]) => id),
+);
 
-if (process.argv.includes('--check')) {
-  const actual = mergeFingerprints(empty, courses);
+if (upgrade && (!current || existing.version !== undefined || check)) {
+  throw new Error('--upgrade requires an existing version 1 fingerprint file and cannot run with --check.');
+} else if (changed.length > 0) {
+  console.error(`Missing or changed shipped content:\n${changed.join('\n')}`);
+  process.exitCode = 1;
+} else if (check) {
   if (current !== serialise(actual)) {
     console.error('Content fingerprints differ from registered content. Check shipped IDs and grading before regenerating.');
     process.exitCode = 1;
@@ -20,7 +30,7 @@ if (process.argv.includes('--check')) {
     console.log(`Verified ${Object.keys(actual.questions).length} question and ${Object.keys(actual.generators).length} generator fingerprints.`);
   }
 } else {
-  const merged = mergeFingerprints(existing, courses);
+  const merged = upgrade ? mergeFingerprints(empty, courses) : actual;
   writeFileSync(target, serialise(merged));
   const addedQuestions = Object.keys(merged.questions).length - Object.keys(existing.questions).length;
   const addedGenerators = Object.keys(merged.generators).length - Object.keys(existing.generators).length;

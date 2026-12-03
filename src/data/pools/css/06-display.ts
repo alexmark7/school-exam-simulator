@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.css.06-display';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
 export const pool: NotePool = {
@@ -177,7 +179,7 @@ export const pool: NotePool = {
     }),
 
     // Outer and inner display
-    b.single({
+    retire(b.single({
       slug: 'two-keyword-inline-flex',
       section: 'Outer and inner display',
       prompt: {
@@ -192,11 +194,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The two-keyword form states the outer role first and the inner layout second, so display: inline flex gives inline placement and flex layout inside.',
-        da: 'To-nøgleordsformen angiver den ydre rolle først og den indre layout bagefter, så display: inline flex giver inline-placering og flex-layout indeni.',
+        en: 'This retired question had two valid answers: both display: inline flex and display: flex inline create an inline-level flex container. Saved attempts keep the original score.',
+        da: 'Dette udgåede spørgsmål havde to gyldige svar: Både display: inline flex og display: flex inline opretter en flex-container på inline-niveau. Gemte forsøg beholder den oprindelige score.',
       },
-    }),
-    b.bug({
+    })),
+    retire(b.bug({
       slug: 'two-keyword-order-reversed',
       section: 'Outer and inner display',
       prompt: {
@@ -207,8 +209,42 @@ export const pool: NotePool = {
       code: '.toolbar {\n    display: flex inline;\n    gap: 1rem;\n}',
       line: 2,
       explanation: {
-        en: 'The two-keyword form states the outer role first and the inner role second: display: inline flex. flex inline is invalid, so the browser drops the declaration.',
-        da: 'To-nøgleordsformen angiver den ydre rolle først og den indre rolle bagefter: display: inline flex. flex inline er ugyldig, så browseren forkaster deklarationen.',
+        en: 'This retired question incorrectly marked a valid declaration as a bug. The keywords can appear in either order. Saved attempts keep the original score.',
+        da: 'Dette udgåede spørgsmål markerede fejlagtigt en gyldig deklaration som en fejl. Nøgleordene kan stå i begge rækkefølger. Gemte forsøg beholder den oprindelige score.',
+      },
+    })),
+    b.single({
+      slug: 'inline-placement-flex-children',
+      section: 'Outer and inner display',
+      prompt: {
+        en: 'A toolbar should sit within a line of text, and its buttons should use Flexbox. Which declaration does both?',
+        da: 'En værktøjslinje skal kunne stå på en tekstlinje, og dens knapper skal bruge Flexbox. Hvilken deklaration opfylder begge krav?',
+      },
+      options: [
+        { en: 'display: inline flex', da: 'display: inline flex' },
+        { en: 'display: inline grid', da: 'display: inline grid' },
+        { en: 'display: block flex', da: 'display: block flex' },
+        { en: 'display: inline flow-root', da: 'display: inline flow-root' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'inline sets the toolbar’s outer display type and flex lays out its children. The keywords can appear in either order, so flex inline also works.',
+        da: 'inline angiver værktøjslinjens ydre visningstype, og flex styrer layoutet af dens børn. Nøgleordene kan stå i begge rækkefølger, så flex inline virker også.',
+      },
+    }),
+    b.bug({
+      slug: 'display-two-inner-keywords',
+      section: 'Outer and inner display',
+      prompt: {
+        en: 'A toolbar uses the rule below, but its buttons are not laid out with Flexbox. Mark the line the browser ignores because its property value is invalid.',
+        da: 'En værktøjslinje bruger reglen nedenfor, men dens knapper får ikke flex-layout. Markér linjen, som browseren ignorerer, fordi egenskabens værdi er ugyldig.',
+      },
+      language: 'css',
+      code: '.toolbar {\n    display: flex grid;\n    gap: 1rem;\n}',
+      line: 2,
+      explanation: {
+        en: 'flex and grid both describe the inner layout. You can combine one inner keyword with one outer keyword, such as inline flex, but cannot specify two inner layouts.',
+        da: 'flex og grid beskriver begge det indre layout. Du kan kombinere ét indre nøgleord med ét ydre, som i inline flex, men du kan ikke angive to indre layouts.',
       },
     }),
     b.match({

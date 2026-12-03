@@ -33,6 +33,62 @@ async function submit(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Submit exam now' }).click();
 }
 
+test('warns when a submitted result could only be kept in the current tab', async ({ page }) => {
+  await page.goto('/#/course/pro1');
+  await page.getByRole('checkbox', { name: /Select topic: 09 · Exceptions/ }).check();
+  await page.getByRole('button', { name: 'Start topic practice' }).click();
+  await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
+  await page.evaluate(() => {
+    const save = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'ses:attempts:v1:pro1') throw new DOMException('Storage is full', 'QuotaExceededError');
+      save.call(this, key, value);
+    };
+    window.addEventListener('restore-audit-storage', () => { Storage.prototype.setItem = save; }, { once: true });
+  });
+  await submit(page);
+  await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('only in this tab');
+  expect(await currentQuestionIds(page)).toHaveLength(10);
+  await page.evaluate(() => window.dispatchEvent(new Event('restore-audit-storage')));
+  await page.getByRole('button', { name: 'Retry save' }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('ses:attempts:v1:pro1')!).submitted.length)).toBe(1);
+});
+
+for (const modal of [
+  { button: 'Submit exam', dialog: 'Submit this exam', first: 'Submit exam now', last: 'Keep working' },
+  { button: 'Exam overview', dialog: 'Exam overview', first: 'Go to page 1, question 1', last: 'Close overview' },
+]) {
+  test(`keeps keyboard focus in ${modal.dialog} and restores the opener`, async ({ page }) => {
+    await page.goto('/#/course/pro1');
+    await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
+    const opener = page.getByRole('button', { name: modal.button, exact: true });
+    await opener.click();
+    const dialog = page.getByRole('dialog', { name: modal.dialog, exact: true });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Shift+Tab');
+    await expect(dialog.getByRole('button', { name: modal.last, exact: true })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button', { name: modal.first, exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+  });
+}
+
+test('shows the available drill size before starting an undersupplied selection', async ({ page }) => {
+  await page.goto('/#/course/pro1');
+  await page.getByRole('checkbox', { name: 'Select topic: 12 · Relationships and multiplicity' }).check();
+  await page.getByRole('combobox', { name: 'Questions per drill' }).selectOption('20');
+  await expect(page.getByRole('status')).toHaveText('11 of the requested 20 questions are available. This drill will contain 11 questions.');
+  await page.getByRole('button', { name: 'Start topic practice' }).click();
+  await expect(page.getByRole('heading', { name: '12 · Relationships and multiplicity · practice' })).toBeVisible();
+  expect(await currentQuestionIds(page)).toHaveLength(11);
+});
+
 test('preserves line breaks in an output prediction answer', async ({ page }) => {
   await page.goto('/#/course/web1');
   await page.getByRole('checkbox', { name: 'Select topic: JavaScript Variables and Scope' }).check();

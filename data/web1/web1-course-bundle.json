@@ -10474,8 +10474,8 @@
           ],
           "prompt": "Which declaration creates an inline-level container whose children are laid out with Flexbox?",
           "promptDa": "Hvilken deklaration skaber en container på inline-niveau, hvis børn lægges ud med Flexbox?",
-          "explanation": "The two-keyword form states the outer role first and the inner layout second, so display: inline flex gives inline placement and flex layout inside.",
-          "explanationDa": "To-nøgleordsformen angiver den ydre rolle først og den indre layout bagefter, så display: inline flex giver inline-placering og flex-layout indeni.",
+          "explanation": "This retired question had two valid answers: both display: inline flex and display: flex inline create an inline-level flex container. Saved attempts keep the original score.",
+          "explanationDa": "Dette udgåede spørgsmål havde to gyldige svar: Både display: inline flex og display: flex inline opretter en flex-container på inline-niveau. Gemte forsøg beholder den oprindelige score.",
           "noteId": "web.css.06-display",
           "noteSection": "Outer and inner display",
           "provenance": {
@@ -10512,7 +10512,8 @@
             "mode": "exact",
             "maxPoints": 1,
             "expected": "option-1"
-          }
+          },
+          "retired": true
         },
         {
           "id": "web1.web.css.06-display.two-keyword-order-reversed",
@@ -10522,8 +10523,8 @@
           ],
           "prompt": "The toolbar should be an inline-level flex container, but it stays block-level because the declaration is ignored. Mark the line with the bug.",
           "promptDa": "Værktøjslinjen skal være en flex-container på inline-niveau, men den forbliver på blokniveau, fordi deklarationen ignoreres. Markér linjen med fejlen.",
-          "explanation": "The two-keyword form states the outer role first and the inner role second: display: inline flex. flex inline is invalid, so the browser drops the declaration.",
-          "explanationDa": "To-nøgleordsformen angiver den ydre rolle først og den indre rolle bagefter: display: inline flex. flex inline er ugyldig, så browseren forkaster deklarationen.",
+          "explanation": "This retired question incorrectly marked a valid declaration as a bug. The keywords can appear in either order. Saved attempts keep the original score.",
+          "explanationDa": "Dette udgåede spørgsmål markerede fejlagtigt en gyldig deklaration som en fejl. Nøgleordene kan stå i begge rækkefølger. Gemte forsøg beholder den oprindelige score.",
           "noteId": "web.css.06-display",
           "noteSection": "Outer and inner display",
           "provenance": {
@@ -10560,6 +10561,119 @@
               "label": "Line 4",
               "start": 52,
               "end": 53
+            }
+          ],
+          "annotations": [
+            {
+              "id": "bug",
+              "label": "The bug is here",
+              "labelDa": "Fejlen er her"
+            }
+          ],
+          "grading": {
+            "mode": "annotation",
+            "maxPoints": 1,
+            "partialCredit": false,
+            "expected": {
+              "line-2": "bug"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.06-display.inline-placement-flex-children",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "A toolbar should sit within a line of text, and its buttons should use Flexbox. Which declaration does both?",
+          "promptDa": "En værktøjslinje skal kunne stå på en tekstlinje, og dens knapper skal bruge Flexbox. Hvilken deklaration opfylder begge krav?",
+          "explanation": "inline sets the toolbar’s outer display type and flex lays out its children. The keywords can appear in either order, so flex inline also works.",
+          "explanationDa": "inline angiver værktøjslinjens ydre visningstype, og flex styrer layoutet af dens børn. Nøgleordene kan stå i begge rækkefølger, så flex inline virker også.",
+          "noteId": "web.css.06-display",
+          "noteSection": "Outer and inner display",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/06 CSS Display.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "display: inline flex",
+              "labelDa": "display: inline flex"
+            },
+            {
+              "id": "option-2",
+              "label": "display: inline grid",
+              "labelDa": "display: inline grid"
+            },
+            {
+              "id": "option-3",
+              "label": "display: block flex",
+              "labelDa": "display: block flex"
+            },
+            {
+              "id": "option-4",
+              "label": "display: inline flow-root",
+              "labelDa": "display: inline flow-root"
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          }
+        },
+        {
+          "id": "web1.web.css.06-display.display-two-inner-keywords",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "A toolbar uses the rule below, but its buttons are not laid out with Flexbox. Mark the line the browser ignores because its property value is invalid.",
+          "promptDa": "En værktøjslinje bruger reglen nedenfor, men dens knapper får ikke flex-layout. Markér linjen, som browseren ignorerer, fordi egenskabens værdi er ugyldig.",
+          "explanation": "flex and grid both describe the inner layout. You can combine one inner keyword with one outer keyword, such as inline flex, but cannot specify two inner layouts.",
+          "explanationDa": "flex og grid beskriver begge det indre layout. Du kan kombinere ét indre nøgleord med ét ydre, som i inline flex, men du kan ikke angive to indre layouts.",
+          "noteId": "web.css.06-display",
+          "noteSection": "Outer and inner display",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/06 CSS Display.md"
+            ]
+          },
+          "type": "code-annotation",
+          "language": "css",
+          "code": ".toolbar {\n    display: flex grid;\n    gap: 1rem;\n}",
+          "targets": [
+            {
+              "id": "line-1",
+              "label": "Line 1",
+              "start": 0,
+              "end": 10
+            },
+            {
+              "id": "line-2",
+              "label": "Line 2",
+              "start": 15,
+              "end": 34
+            },
+            {
+              "id": "line-3",
+              "label": "Line 3",
+              "start": 39,
+              "end": 49
+            },
+            {
+              "id": "line-4",
+              "label": "Line 4",
+              "start": 50,
+              "end": 51
             }
           ],
           "annotations": [

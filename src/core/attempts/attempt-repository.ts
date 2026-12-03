@@ -28,6 +28,7 @@ export interface LoadedCourseAttempts extends StoredCourseAttempts {
 export interface AttemptRepository {
   load(courseId: string): LoadedCourseAttempts;
   save(courseId: string, state: StoredCourseAttempts): void;
+  pendingSave?: AttemptStore['pendingSave'];
 }
 
 class StoredRecordError extends Error {}
@@ -160,6 +161,7 @@ function parseStoredRecord(raw: string, courseId: string): StoredCourseAttempts 
 /** Creates a repository over a store. */
 export function createAttemptRepository(store: AttemptStore): AttemptRepository {
   return {
+    pendingSave: (courseId) => store.pendingSave?.(courseId),
     load(courseId: string): LoadedCourseAttempts {
       const raw = store.read(courseId);
       if (raw === null) return { current: null, submitted: [] };

@@ -178,6 +178,8 @@ export interface AppStore {
   clearCurrentAttempt(courseId: string): boolean;
   /** Starts a clean retry of one submitted attempt, if the slot is free; `fresh` draws new questions. */
   retrySubmitted(courseId: string, attemptId: string, fresh?: boolean): RetryResult;
+  hasPendingSave(courseId: string): boolean;
+  retryPendingSave(courseId: string): void;
   dismissWarning(courseId: string): void;
   clearError(courseId: string): void;
 }
@@ -331,6 +333,15 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
 
     courseSummaries(courseId: string): AttemptSummary[] {
       return service.listAttemptSummaries(courseId);
+    },
+
+    hasPendingSave(courseId: string): boolean {
+      return service.pendingSave?.(courseId) !== undefined;
+    },
+
+    retryPendingSave(courseId: string): void {
+      const retry = service.pendingSave?.(courseId);
+      if (retry) commit(retry);
     },
 
     submittedAttempt(courseId: string, attemptId: string): StoredSubmittedAttempt | undefined {

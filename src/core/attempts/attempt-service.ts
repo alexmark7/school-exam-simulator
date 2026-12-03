@@ -69,6 +69,7 @@ export interface AttemptSummary {
 }
 
 export interface AttemptService {
+  pendingSave?: AttemptRepository['pendingSave'];
   /** Creates a fresh in-progress attempt with an immutable snapshot of `exam`. Not persisted until saved. */
   createAttempt(exam: Exam): Attempt;
   /** Persists `attempt` as the course's current in-progress attempt, preserving the submitted history. */
@@ -207,6 +208,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
   };
 
   return {
+    pendingSave: (courseId) => repository.pendingSave?.(courseId),
     createAttempt(exam: Exam): Attempt {
       const course = requireRegistration(exam.courseId, 'create an attempt');
       const drawn = materialise(course, exam);

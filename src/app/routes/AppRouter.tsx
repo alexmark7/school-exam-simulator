@@ -79,9 +79,19 @@ export function AppRouter({ store }: { store: AppStore }) {
   const session = state.sessions[course.id];
   if (!session) return null;
 
+  const saveNotice = store.hasPendingSave(course.id) ? (
+    <div role="alert" className="notice notice-warning">
+      <p>Changes are only in this tab because the browser couldn’t save them. Reloading or closing this tab may lose them.</p>
+      <button type="button" className="app-button is-quiet" onClick={() => store.retryPendingSave(course.id)}>
+        Retry save
+      </button>
+    </div>
+  ) : null;
+
   if (route.name === 'course') {
     return (
       <main className="app-shell">
+        {saveNotice}
         <CourseDashboard
           key={course.id}
           store={store}
@@ -94,6 +104,7 @@ export function AppRouter({ store }: { store: AppStore }) {
   if (route.name === 'history') {
     return (
       <main className="app-shell">
+        {saveNotice}
         <AttemptHistoryScreen key={course.id} store={store} course={course} session={session} />
       </main>
     );
@@ -101,6 +112,7 @@ export function AppRouter({ store }: { store: AppStore }) {
   if (route.name === 'exam') {
     return (
       <main className="app-shell">
+        {saveNotice}
         <ExamScreen
           key={course.id}
           store={store}
@@ -114,6 +126,7 @@ export function AppRouter({ store }: { store: AppStore }) {
 
   return (
     <main className="app-shell">
+      {saveNotice}
       <ResultsScreen
         key={course.id}
         store={store}

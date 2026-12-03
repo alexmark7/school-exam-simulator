@@ -229,6 +229,15 @@ export function drawableCounts(
   return { topics, notes };
 }
 
+/** Counts distinct eligible items for one drill, including cross-listed notes only once. */
+export function drillCapacity(course: CourseRegistration, topicIds: string[], noteIds?: string[]): number {
+  const [page] = drillPages(topicIds, noteIds, 0, course.notes ?? [], course.topics);
+  const questions = course.questionBanks.flatMap((bank) => bank.questions);
+  const generators = [...(course.generators?.values() ?? [])];
+  return questions.filter((question) => !question.retired && matchesPage(page, question.topics, question.noteId)).length
+    + generators.filter((generator) => generator.typeKey !== 'case' && matchesPage(page, generator.topics, generator.noteId)).length;
+}
+
 /** The single page of a topic drill. Drills of 10 or more include a typed-code question when the pool has one. */
 export function drillPages(
   topicIds: string[],
