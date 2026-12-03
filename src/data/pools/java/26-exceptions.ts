@@ -134,7 +134,7 @@ export const pool: NotePool = {
       answers: [0, 1, 2],
       explanation: {
         en: 'A stack trace shows what went wrong, the message, where it happened and the call chain. It does not show variable values or how to fix the problem.',
-        da: 'En stack trace viser, hvad der gik galt, beskeden, hvor det skete, og kaldekæden. Den viser ikke variablernes værdier eller hvordan problemet rettes.',
+        da: 'En stack trace viser, hvad der gik galt, beskeden, hvor det skete, og kaldkæden. Den viser ikke variablernes værdier eller hvordan problemet rettes.',
       },
     }),
 
@@ -422,7 +422,7 @@ export const pool: NotePool = {
       section: 'Exception Propagation',
       prompt: {
         en: 'An unchecked exception is thrown, and no method on the call stack catches it. What happens?',
-        da: 'En unchecked undtagelse bliver kastet, og ingen metode på kaldestakken fanger den. Hvad sker der?',
+        da: 'En unchecked undtagelse bliver kastet, og ingen metode på kaldstakken fanger den. Hvad sker der?',
       },
       options: [
         { en: 'The program terminates and prints a stack trace.', da: 'Programmet stopper og udskriver en stack trace.' },
@@ -433,7 +433,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Java walks back through the call stack looking for a matching catch. If none is found, the program stops and prints the stack trace.',
-        da: 'Java går baglæns gennem kaldestakken og leder efter en passende catch. Findes der ingen, stopper programmet og udskriver stack tracen.',
+        da: 'Java går baglæns gennem kaldstakken og leder efter en passende catch. Findes der ingen, stopper programmet og udskriver stack tracen.',
       },
     }),
 

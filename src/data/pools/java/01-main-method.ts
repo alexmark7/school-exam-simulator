@@ -1,0 +1,207 @@
+import { poolBuilder } from '../builders';
+import type { NotePool } from '../types';
+
+const noteId = 'java.01-main-method';
+const b = poolBuilder('pro1', noteId, ['pro1.s01']);
+
+export const pool: NotePool = {
+  noteId,
+  questions: [
+    // Compact source files (Java 25+)
+    b.single({
+      slug: 'compact-implicit-class',
+      section: 'Compact source files (Java 25+)',
+      prompt: {
+        en: 'This file has no class declaration, yet it compiles and runs. Why?',
+        da: 'Denne fil har ingen klasseerklæring, men den kompilerer og kører alligevel. Hvorfor?',
+      },
+      code: 'void main() {\n    IO.println("Hello, world!");\n}',
+      options: [
+        { en: 'The compiler supplies an implicit class that contains main.', da: 'Compileren leverer en implisit klasse, der indeholder main.' },
+        { en: 'Java treats the file as a script, so no class is needed.', da: 'Java behandler filen som et script, så der behøves ingen klasse.' },
+        { en: 'The class is only implicit when the file is named Main.java.', da: 'Klassen er kun implisit, hvis filen hedder Main.java.' },
+        { en: 'IO.println creates the class while the program runs.', da: 'IO.println opretter klassen, mens programmet kører.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'In a compact source file the compiler writes the surrounding class for you. The file is still compiled into a normal class; neither the file name nor IO.println has anything to do with it.',
+        da: 'I en kompakt kildefil skriver compileren den omgivende klasse for dig. Filen kompileres stadig til en almindelig klasse; hverken filnavnet eller IO.println har noget med det at gøre.',
+      },
+    }),
+    b.multi({
+      slug: 'compact-optional-parts',
+      section: 'Compact source files (Java 25+)',
+      prompt: {
+        en: 'In the compact form (Java 25+), which parts of the conventional main method can you leave out? Select all that apply.',
+        da: 'I den kompakte form (Java 25+), hvilke dele af den konventionelle main-metode kan udelades? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'A class declaration of its own', da: 'En klasseerklæring af sin egen' },
+        { en: 'The keyword public', da: 'Nøgleordet public' },
+        { en: 'The keyword static', da: 'Nøgleordet static' },
+        { en: 'The keyword void', da: 'Nøgleordet void' },
+        { en: 'The name main', da: 'Navnet main' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The compiler supplies the class, and in this form main needs neither public nor static. But the method must still be called main, and a launchable main returns no value, so void stays.',
+        da: 'Compileren leverer klassen, og i denne form behøver main hverken public eller static. Men metoden skal stadig hedde main, og en main, der kan startes, returnerer ingen værdi, så void er stadig nødvendig.',
+      },
+    }),
+    b.single({
+      slug: 'compact-version',
+      section: 'Compact source files (Java 25+)',
+      prompt: {
+        en: 'A student with Java 21 writes this file and runs it. What happens?',
+        da: 'En studerende med Java 21 skriver denne fil og kører den. Hvad sker der?',
+      },
+      code: 'void main() {\n    IO.println("Hello, world!");\n}',
+      options: [
+        { en: 'It fails: the form was finalized in Java 25, so the program must be written in the traditional class-based form.', da: 'Det fejler: formen blev færdiggjort i Java 25, så programmet må skrives i den traditionelle klasseform.' },
+        { en: 'It runs, because IO.println works in every Java version.', da: 'Det kører, fordi IO.println virker i alle Java-versioner.' },
+        { en: 'It runs, but only if the file is named Main.java.', da: 'Det kører, men kun hvis filen hedder Main.java.' },
+        { en: 'It compiles, but prints nothing, because main is not public.', da: 'Det kompilerer, men udskriver ingenting, fordi main ikke er public.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The compact form was finalized in Java 25, so it is not available on older versions; there the program needs the traditional class-based form. The available form depends on the Java version.',
+        da: 'Den kompakte form blev færdiggjort i Java 25, så den findes ikke på ældre versioner; dér skal programmet skrives i den traditionelle klasseform. Den tilgængelige form afhænger af Java-versionen.',
+      },
+    }),
+    b.output({
+      slug: 'compact-println-lines',
+      section: 'Compact source files (Java 25+)',
+      code: 'void main() {\n    IO.println("Hello,");\n    IO.println("world!");\n}',
+      options: ['Hello,\nworld!', 'Hello, world!', 'Hello,world!', 'world!\nHello,'],
+      answer: 0,
+      explanation: {
+        en: 'Each IO.println prints its text and then starts a new line, so the two texts come out on separate lines.',
+        da: 'Hvert IO.println udskriver sin tekst og begynder derefter en ny linje, så de to tekster kommer på hver deres linje.',
+      },
+      // IO.println only exists from Java 25, and the checker runs output code
+      // with `javac --release 17`, so this equivalent Java 17 program proves
+      // the keyed output by printing the same lines.
+      run: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello,");\n        System.out.println("world!");\n    }\n}',
+    }),
+    b.matrix({
+      slug: 'compact-claims',
+      section: 'Compact source files (Java 25+)',
+      prompt: {
+        en: 'Is each statement about the compact form true or false?',
+        da: 'Er hvert udsagn om den kompakte form sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The compiler supplies an implicit class.', da: 'Compileren leverer en implisit klasse.' }, 0],
+        [{ en: 'In the compact form, main needs no String[] args parameter.', da: 'I den kompakte form behøver main ingen String[] args-parameter.' }, 0],
+        [{ en: 'IO.println is available from Java 25 and later.', da: 'IO.println er tilgængelig fra Java 25 og frem.' }, 0],
+        [{ en: 'The compact form was already standard in Java 17.', da: 'Den kompakte form var allerede standard i Java 17.' }, 1],
+        [{ en: 'From Java 25, the traditional class-based form no longer works.', da: 'Fra Java 25 virker den traditionelle klasseform ikke længere.' }, 1],
+      ],
+      explanation: {
+        en: 'The compact form was finalized in Java 25 together with IO.println, and the traditional class-based form keeps working. In the compact form the compiler writes the class, and the args parameter is not needed.',
+        da: 'Den kompakte form blev færdiggjort i Java 25 sammen med IO.println, og den traditionelle klasseform virker stadig. I den kompakte form skriver compileren klassen, og args-parameteren er ikke nødvendig.',
+      },
+    }),
+
+    // Traditional class-based form
+    b.single({
+      slug: 'static-no-object',
+      section: 'Traditional class-based form',
+      prompt: {
+        en: 'This program is started with `java Main`. Nothing in the code creates a Main object, yet main runs. Why?',
+        da: 'Dette program startes med `java Main`. Ingen steder i koden oprettes et Main-objekt, men main kører alligevel. Hvorfor?',
+      },
+      code: 'public class Main {\n    public static void main(String[] args) {\n        System.out.println("Ready");\n    }\n}',
+      options: [
+        { en: 'static puts the method on the class itself, so it can run without creating a Main object.', da: 'static hører til selve klassen, så metoden kan køre uden at oprette et Main-objekt.' },
+        { en: 'The JVM creates a hidden Main object before calling main.', da: 'JVM’en opretter et skjult Main-objekt, før den kalder main.' },
+        { en: 'void methods do not need an object to run.', da: 'void-metoder behøver ikke et objekt for at køre.' },
+        { en: 'The args parameter contains the Main object.', da: 'args-parameteren indeholder Main-objektet.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'static belongs to the class rather than to an object, so the JVM calls main directly on Main. void only describes the return value, and args carries the command-line arguments, not an object.',
+        da: 'static hører til klassen og ikke til et objekt, så JVM’en kalder main direkte på Main. void beskriver kun returværdien, og args bærer kommandolinjeargumenterne, ikke et objekt.',
+      },
+    }),
+    b.multi({
+      slug: 'launchable-forms',
+      section: 'Traditional class-based form',
+      prompt: {
+        en: 'Which programs can the java command start on modern Java (25+)? Select all that apply.',
+        da: 'Hvilke programmer kan java-kommandoen starte på moderne Java (25+)? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'A named class with public static void main(String[] args)', da: 'En navngiven klasse med public static void main(String[] args)' },
+        { en: 'A named class where main is a non-static (instance) method', da: 'En navngiven klasse, hvor main er en ikke-statisk (instans)metode' },
+        { en: 'A compact source file where main is just void main()', da: 'En kompakt kildefil, hvor main bare er void main()' },
+        { en: 'A class where the entry method is written Main with a capital M', da: 'En klasse, hvor indgangsmetoden er skrevet Main med stort M' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The conventional public static main still works, and modern Java also launches instance main methods in named classes and main in compact source files. The entry point must be called main in lower case; the JVM does not find Main.',
+        da: 'Den konventionelle public static main virker stadig, og moderne Java starter også instans-main-metoder i navngivne klasser og main i kompakte kildefiler. Indgangspunktet skal hedde main med små bogstaver; JVM’en finder ikke Main.',
+      },
+    }),
+    b.match({
+      slug: 'main-parts',
+      section: 'Traditional class-based form',
+      prompt: {
+        en: 'Match each piece of code from the traditional form with what it does.',
+        da: 'Match hvert stykke kode fra den traditionelle form med, hvad det gør.',
+      },
+      pairs: [
+        [{ code: 'void' }, { en: 'Means the method returns no value', da: 'Betyder, at metoden ikke returnerer nogen værdi' }],
+        [{ code: 'String[] args' }, { en: 'Holds the command-line arguments', da: 'Indeholder kommandolinjeargumenterne' }],
+        [{ code: 'main' }, { en: 'The name the JVM looks for as the entry point', da: 'Navnet, som JVM’en leder efter som indgangspunkt' }],
+        [{ code: 'public class Main { ... }' }, { en: 'The explicit class declaration around main in the traditional form', da: 'Den eksplicitte klasseerklæring omkring main i den traditionelle form' }],
+      ],
+      explanation: {
+        en: 'In the traditional form main sits in an explicit class: void says the method returns nothing, String[] args carries the command-line arguments, and main is the name the JVM starts the program from.',
+        da: 'I den traditionelle form ligger main i en eksplicit klasse: void siger, at metoden ikke returnerer noget, String[] args bærer kommandolinjeargumenterne, og main er navnet, som JVM’en starter programmet fra.',
+      },
+    }),
+    b.typed({
+      slug: 'args-parameter-type',
+      section: 'Traditional class-based form',
+      prompt: {
+        en: 'The JVM puts the command-line arguments in args. Complete the parameter’s type, so `java Echo` can launch the class.',
+        da: 'JVM’en lægger kommandolinjeargumenterne i args. Udfyld parameterens type, så `java Echo` kan starte klassen.',
+      },
+      code: 'public class Echo {\n    public static void main({{answer}} args) {\n        System.out.println("Launched");\n    }\n}',
+      expected: 'String[]',
+      alternatives: ['String...', 'java.lang.String[]'],
+      codeCheck:
+        'public class Main {\n    public static void main({{answer}} args) {\n        System.out.println("Launched");\n    }\n}',
+      explanation: {
+        en: 'In the conventional header the args parameter is a String[]: the command-line arguments arrive as an array of strings. A plain String would compile, but the launcher would not find a main it can start.',
+        da: 'I det konventionelle hoved er args-parameteren en String[]: kommandolinjeargumenterne kommer som et array af strenge. En almindelig String ville kompilere, men java-kommandoen ville ikke finde en main, den kan starte.',
+      },
+    }),
+    b.bug({
+      slug: 'wrong-return-type',
+      section: 'Traditional class-based form',
+      prompt: {
+        en: 'This class compiles, but `java Timer` refuses to start it and reports "Main method not found". Mark the line with the bug.',
+        da: 'Denne klasse kompilerer, men `java Timer` nægter at starte den og melder "Main method not found". Markér linjen med fejlen.',
+      },
+      code: 'public class Timer {\n    public static int main(String[] args) {\n        System.out.println("Starting");\n        return 0;\n    }\n}',
+      line: 2,
+      explanation: {
+        en: 'Line 2 declares int as the return type, but a launchable main returns nothing: void means no value. With int the JVM does not recognise the method as its entry point.',
+        da: 'Linje 2 erklærer int som returværditype, men en main, der kan startes, returnerer ingenting: void betyder ingen værdi. Med int genkender JVM’en ikke metoden som sit indgangspunkt.',
+      },
+    }),
+    b.output({
+      slug: 'only-main-runs',
+      section: 'Traditional class-based form',
+      code: 'public class Main {\n    public static void main(String[] args) {\n        System.out.print("M");\n    }\n\n    public static void other(String[] args) {\n        System.out.print("O");\n    }\n}',
+      options: ['M', 'MO', 'OM', 'M\nO'],
+      answer: 0,
+      explanation: {
+        en: 'The JVM starts the program at main and runs only what main calls. other is never called, so only M is printed.',
+        da: 'JVM’en starter programmet ved main og kører kun det, main beder om. other bliver aldrig kaldt, så kun M bliver udskrevet.',
+      },
+    }),
+  ],
+};
