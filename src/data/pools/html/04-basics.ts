@@ -354,8 +354,8 @@ export const pool: NotePool = {
       slug: 'quoted-title-value',
       section: 'Attributes',
       prompt: {
-        en: 'What is the title of this paragraph?',
-        da: 'Hvad er titlen på dette p-element?',
+        en: 'What text does the browser read from the title attribute after decoding the HTML character references?',
+        da: 'Hvilken tekst får browseren fra title-attributten, når den har afkodet HTML-kodens tegnreferencer?',
       },
       code: '<p title="An &quot;important&quot; message">Read this.</p>',
       language: 'html',
@@ -367,8 +367,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '&quot; is a character reference for a double quote. It lets a double-quoted attribute contain a quote without ending the value early.',
-        da: '&quot; er en tegnreference for et dobbelt citationstegn. Den lader en attribut i dobbelte citationstegn indeholde et citationstegn uden at afslutte værdien for tidligt.',
+        en: 'Each &quot; becomes a double quote, so the title text is An "important" message.',
+        da: 'Browseren erstatter hver &quot; med et dobbelt anførselstegn, så title-attributtens værdi bliver An "important" message.',
       },
     }),
     b.typed({

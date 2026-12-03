@@ -34,7 +34,7 @@ export const pool: NotePool = {
       section: 'Headings and paragraphs',
       prompt: {
         en: 'What does the browser do with this markup?',
-        da: 'Hvad gør browseren med denne markering?',
+        da: 'Hvordan viser browseren denne HTML-kode?',
       },
       code: '<p>Services available to all members. <h2>Printing</h2> Prices are low.</p>',
       language: 'html',
@@ -232,7 +232,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The entities &lt; and &gt; are displayed as < and >, so the element\'s name appears as text. Raw markup would instead create a real paragraph.',
-        da: 'Entiteterne &lt; og &gt; vises som < og >, så elementets navn kommer til at stå som tekst. Rå markering ville i stedet lave et rigtigt afsnit.',
+        da: 'Browseren viser &lt; og &gt; som < og >, så tagget vises som tekst. Skriver du <p> direkte i HTML-koden, fortolker browseren det som starten på et afsnit.',
       },
     }),
     b.typed({
@@ -255,15 +255,15 @@ export const pool: NotePool = {
       slug: 'unescaped-br-sample',
       section: 'Code, input, and output',
       prompt: {
-        en: 'The page should show the line-break element\'s name as text, but the markup breaks instead. Mark the line with the bug.',
-        da: 'Siden skal vise linjeskift-elementets navn som tekst, men markeringen bryder i stedet. Markér linjen med fejlen.',
+        en: 'The page should show <br> as text, but the browser inserts a line break. Mark the line that causes it.',
+        da: 'Siden skal vise <br> som tekst, men browseren indsætter et linjeskift. Markér linjen, der giver linjeskiftet.',
       },
       code: '<h1>HTML tips</h1>\n<p>Use <code>&lt;p&gt;</code> for a paragraph.</p>\n<p>Use <code><br></code> for a line break.</p>',
       line: 3,
       language: 'html',
       explanation: {
         en: 'The < character in a code sample must be written as &lt;, so line 3 needs <code>&lt;br&gt;</code>. The first paragraph does it right.',
-        da: 'Tegnet < i et kodeeksempel skal skrives som &lt;, så linje 3 behøver <code>&lt;br&gt;</code>. Første afsnit gør det rigtigt.',
+        da: 'Skriv <code>&lt;br&gt;</code> på linje 3, så browseren viser <br> som tekst. Det første afsnit bruger allerede den samme teknik.',
       },
     }),
     b.match({
@@ -410,16 +410,16 @@ export const pool: NotePool = {
       slug: 'sub-and-sup-marks',
       section: 'Editorial text',
       prompt: {
-        en: 'Complete the markup so the 2 in H2O sits low and the 2 in 10 m2 sits high.',
-        da: 'Udfyld markeringen, så 2\'eren i H2O står sænket og 2\'eren i 10 m2 hævet.',
+        en: 'Complete the HTML so the browser displays H₂O and 10 m².',
+        da: 'Udfyld felterne i HTML-koden, så resultatet vises som H₂O og 10 m².',
       },
       code: '<p>Water: H<{{sub}}>2</{{sub}}>O. Area: 10 m<{{sup}}>2</{{sup}}>.</p>',
       tokens: ['sub', 'sup', 'del', 'small'],
       answers: { sub: 0, sup: 1 },
       language: 'html',
       explanation: {
-        en: 'sub marks subscripts and sup marks superscripts; del and small do not change a character\'s position.',
-        da: 'sub markerer sænket skrift og sup markerer hævet skrift; del og small ændrer ikke et tegns placering.',
+        en: 'Use <sub>2</sub> in H₂O to lower the 2 and <sup>2</sup> in 10 m² to raise it.',
+        da: 'Brug <sub>2</sub> i H₂O til at sænke 2-tallet og <sup>2</sup> i 10 m² til at hæve det.',
       },
     }),
     b.categorise({

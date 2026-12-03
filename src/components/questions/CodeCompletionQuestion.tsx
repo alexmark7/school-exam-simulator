@@ -13,7 +13,7 @@ import {
   useDragSelection,
   writeAnswerRecord,
 } from './drag-state';
-import { Announcer, TileButton, ZoneButton } from './answer-controls';
+import { Announcer, Bilingual, TileButton, ZoneButton } from './answer-controls';
 
 /**
  * Code completion renderer: the code as inert text with inline slot buttons,
@@ -72,6 +72,23 @@ export function CodeCompletionQuestion({
   const tokenById = new Map(tokens.map((token) => [token.id, token]));
   const segments = parseCodeSegments(question.code, new Set(slotsById.keys()));
   const languageLabel = question.language ?? 'code';
+  const slotOccurrences = new Map<string, number>();
+  for (const segment of segments) {
+    if (segment.kind === 'slot') {
+      slotOccurrences.set(segment.slotId, (slotOccurrences.get(segment.slotId) ?? 0) + 1);
+    }
+  }
+  const linkedBlanks = new Map<string, number>();
+  if (!typed) {
+    for (const [id, count] of slotOccurrences) {
+      if (count > 1) linkedBlanks.set(id, linkedBlanks.size + 1);
+    }
+  }
+
+  const slotName = (id: string) => {
+    const number = linkedBlanks.get(id);
+    return number === undefined ? `Code slot ${id}` : `Linked blank ${number}`;
+  };
 
   const tokenLabel = (tokenId: string) => tokenById.get(tokenId)?.label ?? tokenId;
 
@@ -81,9 +98,9 @@ export function CodeCompletionQuestion({
     selection.announce(
       placementMessage(
         tokenLabel(tokenId),
-        `code slot ${slotId}`,
+        slotName(slotId),
         result.replacedItemId !== undefined ? tokenLabel(result.replacedItemId) : undefined,
-        result.movedFromZoneId !== undefined ? `code slot ${result.movedFromZoneId}` : undefined,
+        result.movedFromZoneId !== undefined ? slotName(result.movedFromZoneId) : undefined,
       ),
     );
     selection.clear();
@@ -103,7 +120,7 @@ export function CodeCompletionQuestion({
     const removed = removeZoneAssignment(record, slotId);
     if (removed.removedItemId === undefined) return;
     emitZoneKeyedAnswer(onChange, removed.record);
-    selection.announce(removalMessage(tokenLabel(removed.removedItemId), `code slot ${slotId}`));
+    selection.announce(removalMessage(tokenLabel(removed.removedItemId), slotName(slotId)));
   };
 
   return (
@@ -149,11 +166,12 @@ export function CodeCompletionQuestion({
                   />
                 );
               }
+              const linkedBlank = linkedBlanks.get(segment.slotId);
               return (
                 <ZoneButton
                   key={index}
                   zoneId={segment.slotId}
-                  name={`Code slot ${segment.slotId}`}
+                  name={slotName(segment.slotId)}
                   occupied={placedTokenId !== undefined}
                   hasSelection={selection.selectedItemId !== null}
                   onPlace={() => {
@@ -173,7 +191,7 @@ export function CodeCompletionQuestion({
                     ? placedToken.label
                     : placedTokenId !== undefined
                       ? 'Previously placed token'
-                      : (slot.placeholder ?? '_______')}
+                      : linkedBlank === undefined ? (slot.placeholder ?? '_______') : `[${linkedBlank}]`}
                 </ZoneButton>
               );
             })}
@@ -209,9 +227,12 @@ export function CodeCompletionQuestion({
             })}
           </ul>
           <p className="bank-hint">
-            {reuseAllowed
-              ? 'Each token can be used in more than one slot.'
-              : 'Each token can be used in one slot.'}
+            {linkedBlanks.size > 0 ? (
+              <Bilingual
+                en="Choose a token, then click a blank. Blanks with the same number share a token."
+                da="Vælg en kodebrik, og klik på et tomt felt. Felter med samme nummer får den samme brik."
+              />
+            ) : reuseAllowed ? 'Each token can be used in more than one slot.' : 'Each token can be used in one slot.'}
           </p>
         </div>
       ) : null}

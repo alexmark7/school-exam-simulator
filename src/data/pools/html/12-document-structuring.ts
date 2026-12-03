@@ -381,7 +381,7 @@ export const pool: NotePool = {
     }),
 
     // Headings and reading order
-    b.tokens({
+    { ...b.tokens({
       slug: 'heading-hierarchy',
       section: 'Headings and reading order',
       prompt: {
@@ -393,8 +393,24 @@ export const pool: NotePool = {
       answers: { page: 0, sub: 2 },
       language: 'html',
       explanation: {
-        en: 'The page gets one `h1`, its main sections use `h2`, and a subsection inside a section moves down to `h3`. A new `section` does not reset heading levels by itself.',
-        da: 'Siden får én `h1`, dens hovedsektioner bruger `h2`, og en undersektion inde i en sektion går ned til `h3`. En ny `section` nulstiller ikke selv overskriftsniveauerne.',
+        en: 'This retired exercise omitted the opening < before the first blank. The intended headings were h1 for the page title and h3 for the subsection.',
+        da: 'I denne udgåede øvelse manglede < før det første felt. Sidens titel skulle bruge h1 og underafsnittets overskrift h3.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'library-heading-levels',
+      section: 'Headings and reading order',
+      prompt: {
+        en: 'Complete the HTML so City Library is the page’s main heading and Holiday hours is one heading level below Opening hours.',
+        da: 'Udfyld HTML-koden, så City Library er sidens hovedoverskrift, og Holiday hours står ét overskriftsniveau under Opening hours.',
+      },
+      code: '<header>\n    <{{page}}>City Library</{{page}}>\n</header>\n<main>\n    <h2>Opening hours</h2>\n    <section>\n        <{{sub}}>Holiday hours</{{sub}}>\n    </section>\n</main>',
+      tokens: ['h1', 'h2', 'h3', 'h4'],
+      answers: { page: 0, sub: 2 },
+      language: 'html',
+      explanation: {
+        en: 'Use h1 for the page’s main heading. Opening hours is an h2, so its subsection Holiday hours uses h3.',
+        da: 'Brug h1 til sidens hovedoverskrift. Opening hours bruger h2, så underafsnittet Holiday hours får en h3-overskrift.',
       },
     }),
     b.single({

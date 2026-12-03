@@ -33344,10 +33344,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "What is the title of this paragraph?",
-          "promptDa": "Hvad er titlen på dette p-element?",
-          "explanation": "&quot; is a character reference for a double quote. It lets a double-quoted attribute contain a quote without ending the value early.",
-          "explanationDa": "&quot; er en tegnreference for et dobbelt citationstegn. Den lader en attribut i dobbelte citationstegn indeholde et citationstegn uden at afslutte værdien for tidligt.",
+          "prompt": "What text does the browser read from the title attribute after decoding the HTML character references?",
+          "promptDa": "Hvilken tekst får browseren fra title-attributten, når den har afkodet HTML-kodens tegnreferencer?",
+          "explanation": "Each &quot; becomes a double quote, so the title text is An \"important\" message.",
+          "explanationDa": "Browseren erstatter hver &quot; med et dobbelt anførselstegn, så title-attributtens værdi bliver An \"important\" message.",
           "noteId": "web.html.04-basics",
           "noteSection": "Attributes",
           "provenance": {
@@ -36038,7 +36038,7 @@
             "web1.html-fundamentals"
           ],
           "prompt": "What does the browser do with this markup?",
-          "promptDa": "Hvad gør browseren med denne markering?",
+          "promptDa": "Hvordan viser browseren denne HTML-kode?",
           "explanation": "The parser can close the paragraph early, so a heading may not sit inside a p. Links and other phrasing content are allowed inside a paragraph.",
           "explanationDa": "Parseren kan afslutte afsnittet for tidligt, så en overskrift må ikke ligge i et p-element. Links og andet inline-indhold må gerne ligge i et afsnit.",
           "noteId": "web.html.07-text-and-semantics",
@@ -36627,7 +36627,7 @@
           "prompt": "What does the browser display in the paragraph?",
           "promptDa": "Hvad viser browseren i afsnittet?",
           "explanation": "The entities &lt; and &gt; are displayed as < and >, so the element's name appears as text. Raw markup would instead create a real paragraph.",
-          "explanationDa": "Entiteterne &lt; og &gt; vises som < og >, så elementets navn kommer til at stå som tekst. Rå markering ville i stedet lave et rigtigt afsnit.",
+          "explanationDa": "Browseren viser &lt; og &gt; som < og >, så tagget vises som tekst. Skriver du <p> direkte i HTML-koden, fortolker browseren det som starten på et afsnit.",
           "noteId": "web.html.07-text-and-semantics",
           "noteSection": "Code, input, and output",
           "provenance": {
@@ -36717,10 +36717,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "The page should show the line-break element's name as text, but the markup breaks instead. Mark the line with the bug.",
-          "promptDa": "Siden skal vise linjeskift-elementets navn som tekst, men markeringen bryder i stedet. Markér linjen med fejlen.",
+          "prompt": "The page should show <br> as text, but the browser inserts a line break. Mark the line that causes it.",
+          "promptDa": "Siden skal vise <br> som tekst, men browseren indsætter et linjeskift. Markér linjen, der giver linjeskiftet.",
           "explanation": "The < character in a code sample must be written as &lt;, so line 3 needs <code>&lt;br&gt;</code>. The first paragraph does it right.",
-          "explanationDa": "Tegnet < i et kodeeksempel skal skrives som &lt;, så linje 3 behøver <code>&lt;br&gt;</code>. Første afsnit gør det rigtigt.",
+          "explanationDa": "Skriv <code>&lt;br&gt;</code> på linje 3, så browseren viser <br> som tekst. Det første afsnit bruger allerede den samme teknik.",
           "noteId": "web.html.07-text-and-semantics",
           "noteSection": "Code, input, and output",
           "provenance": {
@@ -37212,10 +37212,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "Complete the markup so the 2 in H2O sits low and the 2 in 10 m2 sits high.",
-          "promptDa": "Udfyld markeringen, så 2'eren i H2O står sænket og 2'eren i 10 m2 hævet.",
-          "explanation": "sub marks subscripts and sup marks superscripts; del and small do not change a character's position.",
-          "explanationDa": "sub markerer sænket skrift og sup markerer hævet skrift; del og small ændrer ikke et tegns placering.",
+          "prompt": "Complete the HTML so the browser displays H₂O and 10 m².",
+          "promptDa": "Udfyld felterne i HTML-koden, så resultatet vises som H₂O og 10 m².",
+          "explanation": "Use <sub>2</sub> in H₂O to lower the 2 and <sup>2</sup> in 10 m² to raise it.",
+          "explanationDa": "Brug <sub>2</sub> i H₂O til at sænke 2-tallet og <sup>2</sup> i 10 m² til at hæve det.",
           "noteId": "web.html.07-text-and-semantics",
           "noteSection": "Editorial text",
           "provenance": {
@@ -41262,7 +41262,7 @@
             "web1.html-fundamentals"
           ],
           "prompt": "Are the statements about table markup true or false?",
-          "promptDa": "Er udsagnene om tabelmarkering sande eller falske?",
+          "promptDa": "Er udsagnene om tabellers HTML-kode sande eller falske?",
           "explanation": "A caption is optional; when present, it names the table. Use th for actual headers, and remember that borders are a CSS choice, so tables do not automatically display a grid.",
           "explanationDa": "En caption er valgfri; når den er der, navngiver den tabellen. Brug th til rigtige headere, og husk at kanter er et CSS-valg, så tabeller ikke automatisk viser en gitterlinje.",
           "noteId": "web.html.11-tables",
@@ -41750,7 +41750,7 @@
             "web1.html-fundamentals"
           ],
           "prompt": "What does the markup do to the Closed cell?",
-          "promptDa": "Hvad gør markeringen ved cellen Closed?",
+          "promptDa": "Hvordan placerer HTML-koden cellen med teksten Closed?",
           "explanation": "colspan=\"2\" makes the cell occupy two columns; cells covered by a span are not repeated in the affected rows.",
           "explanationDa": "colspan=\"2\" får cellen til at fylde to kolonner; celler dækket af et span gentages ikke i de berørte rækker.",
           "noteId": "web.html.11-tables",
@@ -41955,7 +41955,7 @@
             "web1.html-fundamentals"
           ],
           "prompt": "A table uses overlapping rowspans to copy a complicated printed form. What does good table markup advise?",
-          "promptDa": "En tabel bruger overlappende rowspan-attributter for at kopiere en kompliceret trykt formular. Hvad anbefaler god tabelmarkering?",
+          "promptDa": "En tabel bruger overlappende rowspan-attributter til at efterligne en kompliceret papirformular. Hvordan bør man i stedet strukturere tabellen?",
           "explanation": "Spans should stay as simple as the data allows; overlapping or mismatched spans make the header relationships difficult to follow.",
           "explanationDa": "Span bør holdes så enkle som dataene tillader; overlappende eller uoverensstemmende span gør header-relationerne svære at følge.",
           "noteId": "web.html.11-tables",
@@ -42051,7 +42051,7 @@
             "web1.html-fundamentals"
           ],
           "prompt": "Which markup can set a width for the table's second column?",
-          "promptDa": "Hvilken markering kan sætte en bredde på tabellens anden kolonne?",
+          "promptDa": "Hvilken HTML-kode kan angive bredden på tabellens anden kolonne?",
           "explanation": "colgroup and col identify columns for a limited set of CSS properties, including width and background; they do not wrap cells.",
           "explanationDa": "colgroup og col identificerer kolonner for en begrænset mængde CSS-egenskaber, herunder width og background; de omslutter ikke celler.",
           "noteId": "web.html.11-tables",
@@ -43450,8 +43450,8 @@
           ],
           "prompt": "Complete the headings so the page has one top heading, its main sections one level below, and the subsection one level below its section.",
           "promptDa": "Udfyld overskrifterne, så siden har én øverste overskrift, dens hovedsektioner står et niveau under, og undersektionen et niveau under sin sektion.",
-          "explanation": "The page gets one `h1`, its main sections use `h2`, and a subsection inside a section moves down to `h3`. A new `section` does not reset heading levels by itself.",
-          "explanationDa": "Siden får én `h1`, dens hovedsektioner bruger `h2`, og en undersektion inde i en sektion går ned til `h3`. En ny `section` nulstiller ikke selv overskriftsniveauerne.",
+          "explanation": "This retired exercise omitted the opening < before the first blank. The intended headings were h1 for the page title and h3 for the subsection.",
+          "explanationDa": "I denne udgåede øvelse manglede < før det første felt. Sidens titel skulle bruge h1 og underafsnittets overskrift h3.",
           "noteId": "web.html.12-document-structuring",
           "noteSection": "Headings and reading order",
           "provenance": {
@@ -43464,6 +43464,65 @@
           "type": "code-completion",
           "language": "html",
           "code": "<header>\n    {{page}}>City Library</{{page}}>\n</header>\n<main>\n    <h2>Opening hours</h2>\n    <section>\n        <{{sub}}>Holiday hours</{{sub}}>\n    </section>\n</main>",
+          "tokens": [
+            {
+              "id": "token-1",
+              "label": "h1"
+            },
+            {
+              "id": "token-2",
+              "label": "h2"
+            },
+            {
+              "id": "token-3",
+              "label": "h3"
+            },
+            {
+              "id": "token-4",
+              "label": "h4"
+            }
+          ],
+          "slots": [
+            {
+              "id": "page"
+            },
+            {
+              "id": "sub"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "page": "token-1",
+              "sub": "token-3"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.html.12-document-structuring.library-heading-levels",
+          "courseId": "web1",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "prompt": "Complete the HTML so City Library is the page’s main heading and Holiday hours is one heading level below Opening hours.",
+          "promptDa": "Udfyld HTML-koden, så City Library er sidens hovedoverskrift, og Holiday hours står ét overskriftsniveau under Opening hours.",
+          "explanation": "Use h1 for the page’s main heading. Opening hours is an h2, so its subsection Holiday hours uses h3.",
+          "explanationDa": "Brug h1 til sidens hovedoverskrift. Opening hours bruger h2, så underafsnittet Holiday hours får en h3-overskrift.",
+          "noteId": "web.html.12-document-structuring",
+          "noteSection": "Headings and reading order",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/HTML/12 HTML Document Structuring.md"
+            ]
+          },
+          "type": "code-completion",
+          "language": "html",
+          "code": "<header>\n    <{{page}}>City Library</{{page}}>\n</header>\n<main>\n    <h2>Opening hours</h2>\n    <section>\n        <{{sub}}>Holiday hours</{{sub}}>\n    </section>\n</main>",
           "tokens": [
             {
               "id": "token-1",

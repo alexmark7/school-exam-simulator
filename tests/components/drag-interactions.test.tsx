@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { gradeQuestion } from '../../src/core/grading/grader';
+import { pool as textAndSemantics } from '../../src/data/pools/html/07-text-and-semantics';
 import {
   annotationFixture,
   correctAnswerFor,
@@ -250,6 +251,27 @@ describe('categorisation interactions', () => {
 });
 
 describe('code completion interactions', () => {
+  it('identifies linked blanks and grades a single token assignment for each pair of HTML tags', async () => {
+    const question = textAndSemantics.questions.find(({ id }) => id.endsWith('.sub-and-sup-marks'))!;
+    const rendered = renderQuestion(question);
+    const water = screen.getAllByRole('button', { name: 'Linked blank 1' });
+    const area = screen.getAllByRole('button', { name: 'Linked blank 2' });
+
+    expect(water.map((button) => button.textContent)).toEqual(['[1]', '[1]']);
+    expect(area.map((button) => button.textContent)).toEqual(['[2]', '[2]']);
+    expect(screen.getByText(/Blanks with the same number share a token/)).toBeVisible();
+
+    await rendered.user.click(screen.getByRole('button', { name: /^sub$/ }));
+    await rendered.user.click(water[1]);
+    expect(water.map((button) => button.textContent)).toEqual(['sub', 'sub']);
+    expect(area.map((button) => button.textContent)).toEqual(['[2]', '[2]']);
+
+    await rendered.user.click(screen.getByRole('button', { name: /^sup$/ }));
+    await rendered.user.click(area[0]);
+    expect(area.map((button) => button.textContent)).toEqual(['sup', 'sup']);
+    expect(gradeQuestion(question, rendered.latestAnswer()).correct).toBe(true);
+  });
+
   it('preserves the authored code exactly, with slots as inline placeholders', () => {
     const rendered = renderQuestion(nestingQ);
 

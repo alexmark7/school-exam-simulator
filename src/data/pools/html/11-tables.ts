@@ -32,7 +32,7 @@ export const pool: NotePool = {
       section: 'Caption and headers',
       prompt: {
         en: 'Are the statements about table markup true or false?',
-        da: 'Er udsagnene om tabelmarkering sande eller falske?',
+        da: 'Er udsagnene om tabellers HTML-kode sande eller falske?',
       },
       rows: [
         [{ en: 'caption belongs directly inside table.', da: 'caption hører direkte inde i table.' }, 0],
@@ -187,7 +187,7 @@ export const pool: NotePool = {
       section: '`colspan` and `rowspan`',
       prompt: {
         en: 'What does the markup do to the Closed cell?',
-        da: 'Hvad gør markeringen ved cellen Closed?',
+        da: 'Hvordan placerer HTML-koden cellen med teksten Closed?',
       },
       code: '<table>\n    <tr><th scope="col">Day</th><th scope="col">Room A</th><th scope="col">Room B</th></tr>\n    <tr><th scope="row">Monday</th><td colspan="2">Closed</td></tr>\n</table>',
       language: 'html',
@@ -258,7 +258,7 @@ export const pool: NotePool = {
       section: '`colspan` and `rowspan`',
       prompt: {
         en: 'A table uses overlapping rowspans to copy a complicated printed form. What does good table markup advise?',
-        da: 'En tabel bruger overlappende rowspan-attributter for at kopiere en kompliceret trykt formular. Hvad anbefaler god tabelmarkering?',
+        da: 'En tabel bruger overlappende rowspan-attributter til at efterligne en kompliceret papirformular. Hvordan bør man i stedet strukturere tabellen?',
       },
       options: [
         { en: 'Keep spans as simple as the data allows; overlapping spans make header relationships hard to follow.', da: 'Hold span så enkle som dataene tillader; overlappende span gør header-relationerne svære at følge.' },
@@ -298,7 +298,7 @@ export const pool: NotePool = {
       section: 'Column groups',
       prompt: {
         en: 'Which markup can set a width for the table\'s second column?',
-        da: 'Hvilken markering kan sætte en bredde på tabellens anden kolonne?',
+        da: 'Hvilken HTML-kode kan angive bredden på tabellens anden kolonne?',
       },
       options: [
         { en: 'A col inside colgroup can carry the width.', da: 'En col inde i colgroup kan bære bredden.' },
