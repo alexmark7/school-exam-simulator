@@ -24,7 +24,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Eight billion is beyond the 32-bit range of int, so it needs long and the L suffix. A long literal cannot be assigned to an int without a conversion.',
-        da: 'Otte milliarder er uden for ints 32-bit-interval, så tallet kræver long og suffikset L. En long-literale kan ikke tildeles en int uden typekonvertering.',
+        da: 'Otte milliarder er uden for ints 32-bit-interval, så tallet kræver long og suffikset L. Et long-literal kan ikke tildeles en int uden typekonvertering.',
       },
     }),
     b.match({

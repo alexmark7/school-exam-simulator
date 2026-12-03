@@ -151,8 +151,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Query strings can appear in history, logs and referrer information. POST keeps the value out of the address bar, but the body is still inspectable by the user and the server unless HTTPS protects it.',
-        da: 'Query-strenge kan optræde i historik, logs og referrer-oplysninger. POST holder værdien ude af adresselinjen, men bodyen kan stadig ses af brugeren og serveren, medmindre HTTPS beskytter den.',
+        en: 'Query strings can appear in history, logs and referrer information. POST keeps the value out of the address bar, but the user and receiving server can still access it. HTTPS protects it in transit from network observers.',
+        da: 'Query-strenge kan optræde i historik, logs og referrer-oplysninger. POST holder værdien ude af adresselinjen, men brugeren og den modtagende server kan stadig se den. HTTPS beskytter værdien under overførslen mod andre, der overvåger netværket.',
       },
     }),
 
@@ -161,8 +161,8 @@ export const pool: NotePool = {
       slug: 'default-encoding',
       section: 'URL-encoded data',
       prompt: {
-        en: 'A form is submitted with its default encoding. Which Content-Type does the request use?',
-        da: 'En formular indsendes med sin standardkodning. Hvilken Content-Type bruger requesten?',
+        en: 'A form is submitted with method="post" and its default encoding. Which Content-Type does the request body use?',
+        da: 'En formular indsendes med method="post" og sin standardkodning. Hvilken Content-Type bruger requestens body?',
       },
       options: [
         { en: 'application/x-www-form-urlencoded', da: 'application/x-www-form-urlencoded' },

@@ -73,8 +73,8 @@ export const pool: NotePool = {
       slug: 'write-pdf-link',
       section: 'Link Purpose',
       prompt: {
-        en: 'Write a link to cv.pdf whose link text is exactly "Download Alex\'s CV (PDF)". Use the a element with double quotes around the href value.',
-        da: 'Skriv et link til cv.pdf, hvis linktekst præcis er "Download Alex\'s CV (PDF)". Brug a-elementet med dobbelte citationstegn omkring href-værdien.',
+        en: 'Write a link to cv.pdf whose link text is exactly "Download Alex\'s CV (PDF)".',
+        da: 'Skriv et link til cv.pdf, hvis linktekst præcis er "Download Alex\'s CV (PDF)".',
       },
       code: '{{answer}}',
       language: 'html',

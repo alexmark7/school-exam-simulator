@@ -26,24 +26,47 @@ export const pool: NotePool = {
         da: 'ok er true for 200–299, og status er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'body-read-once',
+        section: 'The `Response` object',
+        code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
+        prompt: {
+          en: 'The code reads the body twice. What is the problem?',
+          da: 'Koden læser bodyen to gange. Hvad er problemet?',
+        },
+        options: [
+          { en: 'The body stream is normally consumed once, so the second read fails or is empty.', da: 'Body-streamen forbruges normalt kun én gang, så den anden læsning fejler eller er tom.' },
+          { en: 'json() automatically clears text() and starts over.', da: 'json() rydder automatisk text() og starter forfra.' },
+          { en: 'Both reads work because Response caches every format.', da: 'Begge læsninger virker, fordi Response cacherer hvert format.' },
+          { en: 'json() must be called before text(), otherwise it throws a syntax error.', da: 'json() skal kaldes før text(), ellers giver det en syntaksfejl.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Retired: response.text() consumes the body, so response.json() rejects on the second read; it does not return an empty body.',
+          da: 'Udgået: response.text() forbruger bodyen, så response.json() afvises ved den anden læsning; den returnerer ikke en tom body.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'body-read-once',
+      slug: 'body-read-once-after-consumption',
       section: 'The `Response` object',
       code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
       prompt: {
-        en: 'The code reads the body twice. What is the problem?',
-        da: 'Koden læser bodyen to gange. Hvad er problemet?',
+        en: 'response.text() has consumed the response body. What happens when response.json() is called next?',
+        da: 'response.text() har forbrugt response-bodyen. Hvad sker der, når response.json() kaldes bagefter?',
       },
       options: [
-        { en: 'The body stream is normally consumed once, so the second read fails or is empty.', da: 'Body-streamen forbruges normalt kun én gang, så den anden læsning fejler eller er tom.' },
-        { en: 'json() automatically clears text() and starts over.', da: 'json() rydder automatisk text() og starter forfra.' },
-        { en: 'Both reads work because Response caches every format.', da: 'Begge læsninger virker, fordi Response cacherer hvert format.' },
-        { en: 'json() must be called before text(), otherwise it throws a syntax error.', da: 'json() skal kaldes før text(), ellers giver det en syntaksfejl.' },
+        { en: 'Its promise rejects with a TypeError because the body has already been consumed.', da: 'Dens promise afvises med en TypeError, fordi bodyen allerede er forbrugt.' },
+        { en: 'It resolves with null.', da: 'Den opfyldes med null.' },
+        { en: 'It reads the cached body again and parses it.', da: 'Den læser den cachede body igen og parser den.' },
+        { en: 'It rejects with a JSON syntax error before reading the body.', da: 'Den afvises med en JSON-syntaksfejl, før den læser bodyen.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Reading the body consumes its stream. Parse the text yourself or clone the response before reading if two consumers are needed.',
-        da: 'Læsning af bodyen forbruger dens stream. Parse teksten selv, eller klon svaret før læsning, hvis to forbrugere er nødvendige.',
+        en: 'A Response body is a single-use stream. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
+        da: 'En Response-body er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
       },
     }),
     b.match({
@@ -359,8 +382,8 @@ export const pool: NotePool = {
         [{ en: 'mode should normally be changed to control CORS yourself.', da: 'mode bør normalt ændres for selv at styre CORS.' }, 1],
       ],
       explanation: {
-        en: 'GET and HEAD have no body, credentials defaults to "same-origin", and some headers are controlled by the browser. Leave the CORS behaviour in place rather than setting mode.',
-        da: 'GET og HEAD har ingen body, credentials er som standard "same-origin", og nogle headere styres af browseren. Lad CORS-adfærden være i stedet for at sætte mode.',
+        en: 'Fetch requests using GET or HEAD cannot have a body, credentials defaults to "same-origin", and some headers are controlled by the browser. Leave the CORS behaviour in place rather than setting mode.',
+        da: 'Fetch-anmodninger med GET eller HEAD kan ikke have en body, credentials er som standard "same-origin", og nogle headere styres af browseren. Lad CORS-adfærden være i stedet for at sætte mode.',
       },
     }),
 

@@ -277,8 +277,8 @@ export const pool: NotePool = {
       slug: 'choose-the-loop',
       section: '`for...in`',
       prompt: {
-        en: 'Match each job to the construct that fits it.',
-        da: 'Match hver opgave med den konstruktion, der passer til den.',
+        en: 'Assume the object contains only enumerable own string keys. Match each job to the construct that fits it.',
+        da: 'Antag, at objektet kun indeholder opregnelige egne strengnøgler. Match hver opgave med den konstruktion, der passer til den.',
       },
       pairs: [
         [{ en: 'Count down from 10 to 1', da: 'Tælle ned fra 10 til 1' }, { en: 'a for loop with a counter', da: 'en for-løkke med en tæller' }],

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.16-enums';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s04']);
 
 export const pool: NotePool = {
@@ -220,7 +222,7 @@ export const pool: NotePool = {
         da: 'valueOf gør "WEDNESDAY" til Day.WEDNESDAY, hvis ordinal er 2, fordi den første konstant er 0. Lægges 1 til, fås 3. Udskrives konstanten selv, fås WEDNESDAY.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'valueof-uppercased-input',
       section: 'String to Enum — `valueOf()`',
       prompt: {
@@ -234,6 +236,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'valueOf needs an exact match, so the input is uppercased before the lookup. Constants are uppercase, and toUpperCase leaves text that is already uppercase unchanged.',
         da: 'valueOf kræver et præcist match, så input gøres stort før opslaget. Konstanterne er store, og toUpperCase lader tekst, der allerede er store bogstaver, være uændret.',
+      },
+    })),
+    b.typed({
+      slug: 'valueof-uppercased-input-locale-root',
+      section: 'String to Enum — `valueOf()`',
+      prompt: {
+        en: 'Complete the method so input in any case, such as "friday", becomes a Day even when the default locale is Turkish. Do not trim the text.',
+        da: 'Fuldfør metoden, så input med vilkårlig bogstavstørrelse, for eksempel "friday", bliver til en Day, også når standardsproget er tyrkisk. Teksten skal ikke trimmes.',
+      },
+      code: 'static Day parseInput(String input) {\n    return {{answer}};\n}',
+      expected: 'Day.valueOf(input.toUpperCase(java.util.Locale.ROOT))',
+      codeCheck:
+        'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static Day parseInput(String input) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        java.util.Locale original = java.util.Locale.getDefault();\n        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("tr-TR"));\n        try {\n            if (parseInput("friday") != Day.FRIDAY) throw new AssertionError("friday");\n            if (parseInput("MONDAY") != Day.MONDAY) throw new AssertionError("MONDAY");\n            if (parseInput("Wednesday") != Day.WEDNESDAY) throw new AssertionError("Wednesday");\n        } finally {\n            java.util.Locale.setDefault(original);\n        }\n    }\n}',
+      explanation: {
+        en: 'valueOf needs an exact match, so normalize input with toUpperCase(java.util.Locale.ROOT). ROOT makes the conversion independent of the computer’s default locale, including locales where lowercase i uppercases differently.',
+        da: 'valueOf kræver et præcist match, så normalisér input med toUpperCase(java.util.Locale.ROOT). ROOT gør konverteringen uafhængig af computerens standardsprog, også hvor lille i bliver til et andet stort bogstav.',
       },
     }),
     b.single({

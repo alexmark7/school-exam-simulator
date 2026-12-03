@@ -59,7 +59,7 @@ export const pool: NotePool = {
           { en: 'Code in an async function before the first await runs synchronously.', da: 'Kode i en async-funktion før den første await kører synkront.' },
           0,
         ],
-        [{ en: 'await blocks the whole page until the promise settles.', da: 'await blokerer hele siden, indtil løftet er opgjort.' }, 1],
+        [{ en: 'await blocks the whole page until the promise settles.', da: 'await blokerer hele siden, indtil det afventede promise er blevet opfyldt eller afvist.' }, 1],
         [{ en: 'An async function always returns a promise.', da: 'En async-funktion returnerer altid et løfte.' }, 0],
         [
           { en: 'CPU-heavy code in an async function still blocks the page.', da: 'CPU-tung kode i en async-funktion blokerer stadig siden.' },
@@ -80,7 +80,7 @@ export const pool: NotePool = {
       },
       options: [
         { en: 'It keeps running — the function only suspends at the await.', da: 'Den kører videre — funktionen suspenderer kun ved await.' },
-        { en: 'It freezes until the await finishes.', da: 'Den fryser, indtil await-udtrykket er opgjort.' },
+        { en: 'It freezes until the await finishes.', da: 'Den fryser, indtil await er færdig med at vente.' },
         { en: 'The browser moves the await to a worker thread.', da: 'Browseren flytter await ud på en worker-tråd.' },
         { en: 'The page pauses until the async function completes.', da: 'Siden sættes på pause, indtil async-funktionen er færdig.' },
       ],
@@ -120,13 +120,13 @@ export const pool: NotePool = {
           en: 'It catches the rejection, because store.write() is called inside the try block.',
           da: 'Den fanger afvisningen, fordi store.write() kaldes inde i try-blokken.',
         },
-        { en: 'It pauses save() until the promise settles.', da: 'Den sætter save() på pause, indtil løftet er opgjort.' },
+        { en: 'It pauses save() until the promise settles.', da: 'Den sætter save() på pause, indtil det returnerede promise er blevet opfyldt eller afvist.' },
         { en: 'It turns the rejection into a thrown error at once.', da: 'Den gør afvisningen til en kastet fejl med det samme.' },
       ],
       answer: 0,
       explanation: {
-        en: 'A try block only catches rejections from promises it awaits (or gives a handler to). An unawaited promise escapes the try and becomes an unhandled rejection.',
-        da: 'En try-blok fanger kun afvisninger fra løfter, den afventer (eller giver en handler). Et uafventet løfte undslipper try og bliver en uhåndteret afvisning.',
+        en: 'Using await inside try would throw the rejection at that point so the catch block could handle it. Here store.write() returns immediately, and the later rejection goes unhandled.',
+        da: 'Med await inde i try ville afvisningen kaste en fejl dér, så catch-blokken kunne håndtere den. Her returnerer store.write() med det samme, og afvisningen håndteres derfor ikke.',
       },
     }),
     b.typed({
@@ -190,8 +190,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Only awaited (or handled) promises are caught by the surrounding try; finally runs whether the try block succeeded or failed.',
-        da: 'Kun afventede (eller håndterede) løfter fanges af den omgivende try; finally kører, uanset om try-blokken lykkedes eller fejlede.',
+        en: 'When a promise awaited inside try rejects, await throws and the catch block handles the error. The finally block runs whether the try block succeeds or fails.',
+        da: 'Hvis et promise afvises, mens try-blokken afventer det, kaster await en fejl, som catch-blokken håndterer. finally-blokken kører både ved succes og ved fejl.',
       },
     }),
 
@@ -204,7 +204,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Promise.all() resolves with the results in the input array’s order, even though the second promise settled first.',
-        da: 'Promise.all() opgøres med resultaterne i inputrækkefølgen, selv om det andet løfte blev opgjort først.',
+        da: 'Promise.all() giver resultaterne i samme rækkefølge som i input-arrayet, selv om det andet promise bliver opfyldt først.',
       },
     }),
     b.single({
@@ -379,8 +379,8 @@ export const pool: NotePool = {
       slug: 'fetch-happy-path',
       section: 'Fetching data',
       prompt: {
-        en: 'The code runs when /data.json is served with status 200.',
-        da: 'Koden kører, når /data.json serveres med status 200.',
+        en: 'The server returns HTTP 200 for /data.json with the JSON body {"topic": "CSS"}.',
+        da: 'Serveren svarer på /data.json med HTTP-status 200 og JSON-indholdet {"topic": "CSS"}.',
       },
       code: 'async function loadTopic() {\n    const response = await fetch("/data.json");\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const data = await response.json();\n    console.log(data.topic);\n}\n\nloadTopic().catch((error) => console.error(error.message));',
       run: `${fakeFetch(200, { topic: 'CSS' })}async function loadTopic() {\n    const response = await fetch("/data.json");\n    if (!response.ok) throw new Error(\`HTTP \${response.status}\`);\n    const data = await response.json();\n    console.log(data.topic);\n}\n\nloadTopic().catch((error) => console.error(error.message));`,
@@ -388,7 +388,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'fetch resolves with a Response; ok is true, so the status check passes, the body is parsed as JSON, and data.topic is logged.',
-        da: 'fetch opgøres med et Response-objekt; ok er true, så statuskontrollen går igennem, indholdet parses som JSON, og data.topic logges.',
+        da: 'fetch giver et Response-objekt med ok sat til true. Koden læser derefter svaret som JSON og logger værdien af data.topic, som er CSS.',
       },
     }),
     b.output({
@@ -403,8 +403,8 @@ export const pool: NotePool = {
       options: ['HTTP 404', '404', 'Error: HTTP 404', 'HTTP 200'],
       answer: 0,
       explanation: {
-        en: 'HTTP error statuses do not reject fetch automatically. The response still resolves, ok is false, and the thrown Error carries the message "HTTP 404" to the catch.',
-        da: 'HTTP-fejlstatus får ikke fetch til automatisk at afvise. Svaret opgøres stadig, ok er false, og den kastede Error bærer beskeden "HTTP 404" hen til catch.',
+        en: 'fetch gives you a Response object for HTTP 404. Its ok property is false, so the code throws an error and catch logs "HTTP 404".',
+        da: 'fetch giver et Response-objekt ved HTTP-status 404. Egenskaben ok er false, så koden kaster en fejl, og catch logger "HTTP 404".',
       },
     }),
     b.single({
@@ -417,7 +417,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'It resolves with a Response whose ok is false and status is 500.',
-          da: 'Den opgøres med et Response-objekt, hvor ok er false, og status er 500.',
+          da: 'response bliver et Response-objekt med ok sat til false og status sat til 500.',
         },
         { en: 'It rejects with an HTTP error.', da: 'Den afvises med en HTTP-fejl.' },
         { en: 'It returns null, because the request failed.', da: 'Den returnerer null, fordi anmodningen fejlede.' },
@@ -425,8 +425,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Only network-level failures reject fetch; HTTP error statuses still resolve. That is why the response.ok check is still necessary with await.',
-        da: 'Det er kun fejl på netværksniveau, der får fetch til at afvise; HTTP-fejlstatus opgøres stadig. Derfor er kontrollen med response.ok stadig nødvendig sammen med await.',
+        en: 'An HTTP 500 response fulfills the fetch promise and sets response.ok to false. Check response.ok after await to detect an HTTP error status.',
+        da: 'Ved HTTP-status 500 bliver fetch-kaldets promise opfyldt med et svar, hvor response.ok er false. Kontrollér response.ok efter await for at opdage en HTTP-fejlstatus.',
       },
     }),
     b.single({

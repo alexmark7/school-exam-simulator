@@ -35,7 +35,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'An if condition must be a boolean expression. isReady already is one; count = 1 is an int assignment, 1 is an int literal, and "true" is a String, so none of those is a boolean.',
-        da: 'En if-betingelse skal være et boolean-udtryk. isReady er allerede et; count = 1 er en int-tildeling, 1 er en int-literale, og "true" er en String, så ingen af dem er en boolean.',
+        da: 'En if-betingelse skal være et boolean-udtryk. isReady er allerede et; count = 1 er en int-tildeling, 1 er et heltalsliteral, og "true" er en String, så ingen af dem er en boolean.',
       },
     }),
     b.bug({

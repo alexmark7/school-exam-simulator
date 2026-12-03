@@ -336,8 +336,8 @@ export const pool: NotePool = {
       slug: 'tooltip-centring',
       section: 'Percentage offsets and transforms',
       prompt: {
-        en: 'Why does the tooltip end up horizontally centred above the trigger?',
-        da: 'Hvorfor ender værktøjstippet vandret centreret over udløseren?',
+        en: 'Assume `.tooltip` is a child of `.trigger`, which has `position: relative`. Why does the tooltip end up horizontally centred above the trigger?',
+        da: 'Antag, at `.tooltip` er et barn af `.trigger`, som har `position: relative`. Hvorfor ender værktøjstippet vandret centreret over udløseren?',
       },
       code: '.tooltip {\n    position: absolute;\n    bottom: calc(100% + 0.5rem);\n    left: 50%;\n    translate: -50% 0;\n}',
       language: 'css',
@@ -421,8 +421,8 @@ export const pool: NotePool = {
       slug: 'fixed-floating-button',
       section: '`fixed`',
       prompt: {
-        en: 'A “back to top” button uses `position: fixed; right: 1rem; bottom: 1rem`. How does it behave while the page scrolls?',
-        da: 'En “til top”-knap bruger `position: fixed; right: 1rem; bottom: 1rem`. Hvordan opfører den sig, mens siden ruller?',
+        en: 'With no ancestor establishing a fixed-position containing block, a “back to top” button uses `position: fixed; right: 1rem; bottom: 1rem`. How does it behave while the page scrolls?',
+        da: 'Når ingen forfader etablerer et containing block for fixed positionering, bruger en “til top”-knap `position: fixed; right: 1rem; bottom: 1rem`. Hvordan opfører den sig, mens siden ruller?',
       },
       options: [
         {
@@ -630,15 +630,15 @@ export const pool: NotePool = {
       slug: 'z-index-length',
       section: 'Stacking and anchor spacing',
       prompt: {
-        en: 'The sticky header never rises above the cards. Mark the line with the bug.',
-        da: 'Den sticky header kommer aldrig over kortene. Markér linjen med fejlen.',
+        en: 'The author intends this sticky header to have stack level 10, but that value is not applied. Mark the invalid declaration.',
+        da: 'Forfatteren vil give denne sticky header stacking-niveau 10, men værdien anvendes ikke. Markér den ugyldige deklaration.',
       },
       code: '.site-header {\n    position: sticky;\n    top: 0;\n    z-index: 10px;\n    background-color: white;\n}',
       line: 4,
       language: 'css',
       explanation: {
-        en: '`z-index` takes an integer, not a length. `10px` is invalid, so the declaration is dropped and the header has no stacking level of its own.',
-        da: '`z-index` tager et heltal, ikke en længde. `10px` er ugyldigt, så deklarationen forkastes, og headeren har ikke sit eget stacking-niveau.',
+        en: '`z-index` takes an integer, not a length. `10px` is invalid, so the declaration is dropped and does not give the header level 10. Sticky still creates a stacking context; its automatic level may paint below other contexts.',
+        da: '`z-index` tager et heltal, ikke en længde. `10px` er ugyldigt, så deklarationen forkastes og giver ikke headeren niveau 10. Sticky opretter stadig en stacking context; dens automatiske niveau kan blive malet under andre contexts.',
       },
     }),
     b.single({

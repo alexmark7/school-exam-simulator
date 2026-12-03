@@ -842,8 +842,8 @@ function unitBuilder(rng: Rng): Variant {
       .slice(0, 3);
     return {
       prompt: {
-        en: 'The viewport is 800px wide. What computed width does the bar get?',
-        da: 'Viewporten er 800px bred. Hvilken beregnet bredde får baren?',
+        en: 'The viewport is 800px wide. What is the resulting width of the bar?',
+        da: 'Viewporten er 800px bred. Hvor bred bliver bjælken?',
       },
       explanation: {
         en: `${factor}vw is ${computed}px, but max-width: 300px caps the used width below that value. The bar therefore ends up 300px wide.`,

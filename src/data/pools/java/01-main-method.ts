@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.01-main-method';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s01']);
 
 export const pool: NotePool = {
@@ -17,9 +19,9 @@ export const pool: NotePool = {
       },
       code: 'void main() {\n    IO.println("Hello, world!");\n}',
       options: [
-        { en: 'The compiler supplies an implicit class that contains main.', da: 'Compileren leverer en implisit klasse, der indeholder main.' },
+        { en: 'The compiler supplies an implicit class that contains main.', da: 'Compileren leverer en implicit klasse, der indeholder main.' },
         { en: 'Java treats the file as a script, so no class is needed.', da: 'Java behandler filen som et script, så der behøves ingen klasse.' },
-        { en: 'The class is only implicit when the file is named Main.java.', da: 'Klassen er kun implisit, hvis filen hedder Main.java.' },
+        { en: 'The class is only implicit when the file is named Main.java.', da: 'Klassen er kun implicit, hvis filen hedder Main.java.' },
         { en: 'IO.println creates the class while the program runs.', da: 'IO.println opretter klassen, mens programmet kører.' },
       ],
       answer: 0,
@@ -28,7 +30,7 @@ export const pool: NotePool = {
         da: 'I en kompakt kildefil skriver compileren den omgivende klasse for dig. Filen kompileres stadig til en almindelig klasse; hverken filnavnet eller IO.println har noget med det at gøre.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'compact-optional-parts',
       section: 'Compact source files (Java 25+)',
       prompt: {
@@ -36,7 +38,7 @@ export const pool: NotePool = {
         da: 'I den kompakte form (Java 25+), hvilke dele af den konventionelle main-metode kan udelades? Vælg alle, der passer.',
       },
       options: [
-        { en: 'A class declaration of its own', da: 'En klasseerklæring af sin egen' },
+        { en: 'A class declaration of its own', da: 'En selvstændig klasseerklæring' },
         { en: 'The keyword public', da: 'Nøgleordet public' },
         { en: 'The keyword static', da: 'Nøgleordet static' },
         { en: 'The keyword void', da: 'Nøgleordet void' },
@@ -44,8 +46,29 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'The compiler supplies the class, and in this form main needs neither public nor static. But the method must still be called main, and a launchable main returns no value, so void stays.',
-        da: 'Compileren leverer klassen, og i denne form behøver main hverken public eller static. Men metoden skal stadig hedde main, og en main, der kan startes, returnerer ingen værdi, så void er stadig nødvendig.',
+        en: 'The compiler supplies the class, and in this form main needs neither public nor static. But the method must still be called main, and a launchable main returns no value, so void stays. Retired: the question omitted String[] args as an answer option even though that parameter can also be left out.',
+        da: 'Compileren leverer klassen, og i denne form behøver main hverken public eller static. Men metoden skal stadig hedde main, og en main, der kan startes, returnerer ingen værdi, så void er stadig nødvendig. Udgået: Spørgsmålet manglede String[] args som svarmulighed, selv om parameteren også kan udelades.',
+      },
+    })),
+    b.multi({
+      slug: 'compact-optional-parts-complete',
+      section: 'Compact source files (Java 25+)',
+      prompt: {
+        en: 'In the compact form (Java 25+), which parts of the conventional class-and-main structure can you leave out? Select all that apply.',
+        da: 'I den kompakte form (Java 25+), hvilke dele af den konventionelle klasse- og main-struktur kan udelades? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'A class declaration of its own', da: 'En selvstændig klasseerklæring' },
+        { en: 'The keyword public', da: 'Nøgleordet public' },
+        { en: 'The keyword static', da: 'Nøgleordet static' },
+        { en: 'The String[] args parameter', da: 'String[] args-parameteren' },
+        { en: 'The keyword void', da: 'Nøgleordet void' },
+        { en: 'The name main', da: 'Navnet main' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: 'The compiler supplies the class; compact main needs neither public, static, nor the String[] args parameter. It must still be named main and return no value, so main and void remain.',
+        da: 'Compileren leverer klassen; main-metoden i kompakt form behøver hverken public, static eller String[] args-parameteren. Den skal stadig hedde main og ikke returnere en værdi, så navnet main og nøgleordet void skal være med.',
       },
     }),
     b.single({
@@ -91,7 +114,7 @@ export const pool: NotePool = {
         da: 'Er hvert udsagn om den kompakte form sandt eller falsk?',
       },
       rows: [
-        [{ en: 'The compiler supplies an implicit class.', da: 'Compileren leverer en implisit klasse.' }, 0],
+        [{ en: 'The compiler supplies an implicit class.', da: 'Compileren leverer en implicit klasse.' }, 0],
         [{ en: 'In the compact form, main needs no String[] args parameter.', da: 'I den kompakte form behøver main ingen String[] args-parameter.' }, 0],
         [{ en: 'IO.println is available from Java 25 and later.', da: 'IO.println er tilgængelig fra Java 25 og frem.' }, 0],
         [{ en: 'The compact form was already standard in Java 17.', da: 'Den kompakte form var allerede standard i Java 17.' }, 1],

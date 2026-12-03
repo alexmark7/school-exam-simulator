@@ -74,3 +74,18 @@ it.each([
     expect(snippets.some((snippet) => form.test(snippet)), `${family}: missing ${form}`).toBe(true);
   }
 });
+
+it('asks for the resulting width after the CSS width constraint', () => {
+  const generators = getCourse('web1')!.generators!;
+  const { questions: [question], verify } = buildGenerated({ generatorId: 'web1.gen.units@1', seed: 'verify-23' }, generators);
+  expect(question.prompt).toMatch(/resulting width/i);
+  expect(question.promptDa).toMatch(/bred.*får|hvor bred/i);
+  expect(verify?.expectedOutput).toBe('300px');
+});
+
+it('explains in Danish that the Java for loop includes both endpoints', () => {
+  const generators = getCourse('pro1')!.generators!;
+  const { questions: [question], verify } = buildGenerated({ generatorId: 'pro1.gen.loop-trace@1', seed: 'verify-3' }, generators);
+  expect(question.explanationDa).toContain('inklusive begge ender');
+  expect(verify?.expectedOutput).toBe('2\n3\n4\n5');
+});

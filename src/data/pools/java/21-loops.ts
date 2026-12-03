@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.21-loops';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s05']);
 
 export const pool: NotePool = {
@@ -104,7 +106,7 @@ export const pool: NotePool = {
         da: 'i starter på 0, og kroppen kører, mens i < 3, så i antager værdierne 0, 1 og 2 — tre udskrivninger. Efter tredje gennemløb er i 3, og betingelsen er falsk.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'terminating-whiles',
       section: 'Loops',
       prompt: {
@@ -122,19 +124,38 @@ export const pool: NotePool = {
         en: 'A while loop stops only when its condition becomes false. In the first two loops the counter moves towards the limit; in the third i never changes, and in the fourth i jumps from 9 to 12 and never equals 10.',
         da: 'En while-løkke stopper først, når betingelsen bliver falsk. I de to første løkker bevæger tælleren sig mod grænsen; i den tredje ændres i aldrig, og i den fjerde springer i fra 9 til 12 og bliver aldrig lig 10.',
       },
+    })),
+    b.multi({
+      slug: 'terminating-whiles-overflow-safe',
+      section: 'Loops',
+      prompt: {
+        en: 'Which of these snippets are guaranteed to terminate on their own in Java? Select all that apply.',
+        da: 'Hvilke af disse kodestykker afsluttes med garanti af sig selv i Java? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'int i = 0;\nwhile (i < 5) {\n    i++;\n}', da: 'int i = 0;\nwhile (i < 5) {\n    i++;\n}' },
+        { en: 'int i = 10;\nwhile (i > 0) {\n    i--;\n}', da: 'int i = 10;\nwhile (i > 0) {\n    i--;\n}' },
+        { en: 'int i = 0;\nwhile (i < 5) {\n    System.out.println(i);\n}', da: 'int i = 0;\nwhile (i < 5) {\n    System.out.println(i);\n}' },
+        { en: 'int i = 0;\nwhile (true) {\n    i += 3;\n}', da: 'int i = 0;\nwhile (true) {\n    i += 3;\n}' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'A while loop stops only when its condition becomes false. In the first two loops the counter moves towards the limit; in the third i never changes, and the fourth condition is always true.',
+        da: 'En while-løkke stopper først, når betingelsen bliver falsk. I de to første løkker bevæger tælleren sig mod grænsen; i den tredje ændres i aldrig, og den fjerde betingelse er altid sand.',
+      },
     }),
     b.bug({
       slug: 'countdown-infinite',
       section: 'Loops',
       prompt: {
-        en: 'countdown(3) should print 3, 2, 1 and then Liftoff, but the loop never stops. Mark the line with the bug.',
-        da: 'countdown(3) skal udskrive 3, 2, 1 og derefter Liftoff, men løkken stopper aldrig. Markér linjen med fejlen.',
+        en: 'countdown(3) should print 3, 2, 1 and then Liftoff, but it counts upward instead. Mark the line with the bug.',
+        da: 'countdown(3) skal udskrive 3, 2, 1 og derefter Liftoff, men den tæller op i stedet. Markér linjen med fejlen.',
       },
       code: 'static void countdown(int start) {\n    while (start > 0) {\n        System.out.println(start);\n        start++;\n    }\n    System.out.println("Liftoff");\n}',
       line: 4,
       explanation: {
-        en: 'start must move towards 0 so the condition start > 0 can become false; start++ makes it larger, so the loop never ends. The update should be start--.',
-        da: 'start skal bevæge sig mod 0, så betingelsen start > 0 kan blive falsk; start++ gør den større, så løkken aldrig ender. Opdateringen skal være start--.',
+        en: 'start must move towards 0 so the condition start > 0 can become false; start++ makes it larger instead of counting down. The update should be start--.',
+        da: 'start skal bevæge sig mod 0, så betingelsen start > 0 kan blive falsk; start++ gør den større i stedet for at tælle ned. Opdateringen skal være start--.',
       },
     }),
 

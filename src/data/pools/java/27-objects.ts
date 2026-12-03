@@ -981,8 +981,8 @@ public class Main {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'toString(), equals() and hashCode() come from Object and are therefore available on every object. length() belongs to String and arrays, and sort() belongs to Arrays.',
-        da: 'toString(), equals() og hashCode() kommer fra Object og findes derfor på ethvert objekt. length() hører til String og arrays, og sort() hører til Arrays.',
+        en: 'toString(), equals() and hashCode() come from Object and are therefore available on every object. String has a length() method, arrays have a length field, and sort() belongs to Arrays.',
+        da: 'toString(), equals() og hashCode() kommer fra Object og findes derfor på ethvert objekt. String har metoden length(), arrays har feltet length, og sort() hører til Arrays.',
       },
     }),
     b.single({
@@ -1126,7 +1126,7 @@ public class Main {
       code: `Person p1 = new Person("Alice", 25);
 Person p2 = new Person("Alice", 25);`,
       options: [
-        { en: 'false — the default equals() inherited from Object behaves like == and compares references', da: 'false — standard-equals() arvet fra Object opfører sig som == og sammenligner referencer' },
+        { en: 'false — the default equals() inherited from Object behaves like == and compares references', da: 'false — equals()-metoden arvet fra Object opfører sig som == og sammenligner referencer' },
         { en: 'true — equals() compares the field values', da: 'true — equals() sammenligner feltværdierne' },
         { en: 'true — equals() always compares the contents of two objects', da: 'true — equals() sammenligner altid indholdet af to objekter' },
         { en: 'false — equals() only works on String objects', da: 'false — equals() virker kun på String-objekter' },
@@ -1769,8 +1769,8 @@ public class Main {
       slug: 'complete-parts',
       section: 'Complete Object Example',
       prompt: {
-        en: 'The complete Person example combines many ideas. Match each fragment with the concept it demonstrates.',
-        da: 'Det komplette Person-eksempel samler mange idéer. Match hvert fragment med det begreb, det demonstrerer.',
+        en: 'Match each code fragment with the concept it demonstrates.',
+        da: 'Match hvert kodestykke med det begreb, det demonstrerer.',
       },
       pairs: [
         [{ code: 'public Person(String id, String name) {\n    this(id, name, 0);\n}' }, { en: 'Constructor chaining: one constructor reuses another', da: 'Konstruktørkæde: én konstruktør genbruger en anden' }],
@@ -1787,8 +1787,8 @@ public class Main {
       slug: 'why-id-equality',
       section: 'Complete Object Example',
       prompt: {
-        en: 'In the complete Person example, equals() compares only the id field. Why is id a good field to define equality by?',
-        da: 'I det komplette Person-eksempel sammenligner equals() kun feltet id. Hvorfor er id et godt felt at definere lighed med?',
+        en: 'Person.equals() compares only the final id field. Why is id a good field to define equality by?',
+        da: 'Person.equals() sammenligner kun id-feltet, som er erklæret final. Hvorfor er id et godt felt at definere lighed ud fra?',
       },
       options: [
         { en: 'id is final and never changes, so equality stays consistent even when name or age change', da: 'id er final og ændres aldrig, så ligheden forbliver konsistent, selv når name eller age ændres' },

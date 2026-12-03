@@ -12,8 +12,8 @@ export const pool: NotePool = {
       slug: 'open-devtools',
       section: 'Elements and Styles',
       prompt: {
-        en: 'Which of these can open the browser developer tools? Select all that apply.',
-        da: 'Hvilke af disse kan åbne browserens developer tools? Vælg alle, der passer.',
+        en: 'In Chrome or Edge on Windows, which of these can open the developer tools? Select all that apply.',
+        da: 'Hvilke af disse kan åbne udviklerværktøjerne i Chrome eller Edge på Windows? Vælg alle, der passer.',
       },
       options: [
         { en: 'F12', da: 'F12' },

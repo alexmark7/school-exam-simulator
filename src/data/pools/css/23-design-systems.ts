@@ -26,8 +26,8 @@ export const pool: NotePool = {
         '.button:focus-visible { outline-offset: 3px; outline: solid 3px #0f172a; }',
       ],
       explanation: {
-        en: 'The focus state needs its own definition; :focus-visible targets keyboard focus, and outline-offset moves the ring 3px away from the button edge.',
-        da: 'Fokustilstanden kræver sin egen definition; :focus-visible gælder, når fokus kommer fra tastaturet, og outline-offset flytter rammen 3px væk fra knappens kant.',
+        en: 'The focus state needs its own definition; :focus-visible uses the browser’s heuristics to show the indicator when appropriate, including during keyboard navigation, and outline-offset moves the ring 3px away from the button edge.',
+        da: 'Fokustilstanden kræver sin egen definition; :focus-visible bruger browserens vurdering af, hvornår fokus skal markeres, blandt andet ved tastaturnavigation, og outline-offset flytter rammen 3px væk fra knappens kant.',
       },
     }),
     b.tokens({

@@ -235,8 +235,8 @@ export const pool: NotePool = {
       slug: 'missing-name',
       section: '`id`, `name`, and labels',
       prompt: {
-        en: 'The user types a note and submits the form. What does the browser send?',
-        da: 'Brugeren taster en note og indsender formularen. Hvad sender browseren?',
+        en: 'The user types a note and submits the form. What entry does this input contribute?',
+        da: 'Brugeren taster en note og indsender formularen. Hvilken formularpost bidrager dette input med?',
       },
       code: '<label for="notes">Notes</label>\n<input type="text" id="notes">',
       language: 'html',
@@ -482,8 +482,8 @@ export const pool: NotePool = {
       slug: 'which-buttons-submit',
       section: 'Buttons and form ownership',
       prompt: {
-        en: 'Which buttons submit the form they belong to when clicked? Select all that apply.',
-        da: 'Hvilke knapper indsender den formular, de hører til, ved et klik? Vælg alle, der passer.',
+        en: 'A form has id="checkout". Which of these controls submit that form when clicked? Select all that apply.',
+        da: 'En formular har id="checkout". Hvilke af disse kontroller indsender formularen ved klik? Vælg alle, der passer.',
       },
       options: [
         {
@@ -492,7 +492,7 @@ export const pool: NotePool = {
         },
         {
           en: 'A button outside the form with form="checkout" and no type attribute.',
-          da: 'En knap uden for formularen med form="checkout" og ingen type-attribut.',
+          da: 'En knap uden for formularen med form="checkout" og uden type-attribut.',
         },
         {
           en: 'A button inside the form with type="button".',

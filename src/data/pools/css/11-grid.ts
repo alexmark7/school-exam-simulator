@@ -392,7 +392,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'justify-* works on the inline axis and align-* on the block axis; place-items is the two-item shorthand. justify-content and align-content distribute the tracks themselves when there is spare space.',
-        da: 'justify-* virker på den inline akse og align-* på block-aksen; place-items er den korte form for begge. justify-content og align-content fordelar selve trackene, når der er ekstra plads.',
+        da: 'justify-* virker på den inline akse og align-* på block-aksen; place-items er den korte form for begge. justify-content og align-content fordeler selve trackene, når der er ekstra plads.',
       },
     }),
     b.single({
@@ -400,7 +400,7 @@ export const pool: NotePool = {
       section: 'Alignment',
       prompt: {
         en: 'A grid has `gap: 1rem`, and its edges sit flush with the container\'s padding. Why is there no extra 1rem outside the grid\'s outermost tracks?',
-        da: 'Et grid har `gap: 1rem`, og dets kanter ligger flugtende med containerens padding. Hvorfor kommer der ikke ekstra 1rem uden for gridets ytterste tracks?',
+        da: 'Et grid har `gap: 1rem`, og dets kanter ligger flugtende med containerens padding. Hvorfor kommer der ikke ekstra 1rem uden for gridets yderste tracks?',
       },
       options: [
         {
@@ -473,17 +473,46 @@ export const pool: NotePool = {
     }),
 
     // Overlap and subgrid
+    // Retired: the original answer incorrectly said the item's own context limits its z-index.
+    {
+      ...b.single({
+        slug: 'grid-item-z-index',
+        section: 'Overlap and subgrid',
+        prompt: {
+          en: 'Two grid items are placed in the same area, and one must paint above the other. What is true?',
+          da: 'To grid-elementer er placeret i samme område, og ét skal males over det andet. Hvad er rigtigt?',
+        },
+        options: [
+          {
+            en: 'A grid item can use z-index without being positioned, though its own stacking context still limits the value.',
+            da: 'Et grid-element kan bruge z-index uden at være positioneret, selv om dets egen stacking context stadig begrænser værdien.',
+          },
+          { en: 'z-index only works on grid items that also have position: absolute.', da: 'z-index virker kun på grid-elementer, der også har position: absolute.' },
+          {
+            en: 'Overlapping areas are impossible; the second item is pushed to the next row.',
+            da: 'Overlappende områder er umulige; det andet element skubbes til næste række.',
+          },
+          { en: 'A z-index above 100 is ignored on grid items.', da: 'En z-index over 100 ignoreres på grid-elementer.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Items may occupy the same area, and z-index works on grid items without any positioning — but a value can still be capped by a stacking context the item itself sits in.',
+          da: 'Elementer må optage samme område, og z-index virker på grid-elementer uden nogen positionering — men en værdi kan stadig begrænses af en stacking context, elementet selv ligger i.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'grid-item-z-index',
+      slug: 'grid-item-z-index-ancestor-context',
       section: 'Overlap and subgrid',
       prompt: {
-        en: 'Two grid items are placed in the same area, and one must paint above the other. What is true?',
-        da: 'To grid-elementer er placeret i samme område, og ét skal males over det andet. Hvad er rigtigt?',
+        en: 'A grid item has `z-index: 9999` but remains below a neighboring panel because its ancestor stacking context has a lower level. Which statement explains this?',
+        da: 'Et grid-element har `z-index: 9999`, men forbliver under et nabopanel, fordi dets forfaders stacking context har et lavere niveau. Hvilket udsagn forklarer det?',
       },
       options: [
         {
-          en: 'A grid item can use z-index without being positioned, though its own stacking context still limits the value.',
-          da: 'Et grid-element kan bruge z-index uden at være positioneret, selv om dets egen stacking context stadig begrænser værdien.',
+          en: 'A grid item can use z-index without being positioned, but its ancestor stacking context limits its position relative to outside content.',
+          da: 'Et grid-element kan bruge z-index uden at være positioneret, men forfaderens stacking context begrænser dets placering i forhold til indhold uden for den.',
         },
         { en: 'z-index only works on grid items that also have position: absolute.', da: 'z-index virker kun på grid-elementer, der også har position: absolute.' },
         {
@@ -494,8 +523,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Items may occupy the same area, and z-index works on grid items without any positioning — but a value can still be capped by a stacking context the item itself sits in.',
-        da: 'Elementer må optage samme område, og z-index virker på grid-elementer uden nogen positionering — men en værdi kan stadig begrænses af en stacking context, elementet selv ligger i.',
+        en: 'Grid items accept z-index without positioning. The item is nevertheless stacked within its ancestor context, which is compared with the neighboring panel’s context.',
+        da: 'Grid-elementer kan bruge z-index uden positionering. Elementet stables dog inden for forfaderens context, som sammenlignes med nabopanelets context.',
       },
     }),
     b.single({

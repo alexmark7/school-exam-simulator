@@ -29,7 +29,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The popup\'s 999 only orders it inside .back. Between siblings, the parent context compares .back\'s 1 with .front\'s 2, so the entire .back group — popup included — paints below .front.',
-        da: 'Popupens 999 ordner den kun inde i .back. Mellem søskende sammenligner forælderkonteksten .backs 1 med .fronts 2, så hele .back-gruppen — popup inkluderet — males under .front.',
+        da: 'Popupens 999 bestemmer kun dens rækkefølge inde i `.back`. Mellem søskende sammenligner forældrenes stacking context niveau 1 for `.back` med niveau 2 for `.front`, så hele `.back`-gruppen — også popup\'en — males under `.front`.',
       },
     }),
     b.single({
@@ -176,8 +176,8 @@ export const pool: NotePool = {
       slug: 'context-not-containing-block',
       section: 'Creating a context',
       prompt: {
-        en: 'A wrapper gets `opacity: 0.9`. A child uses `position: absolute; top: 0; left: 0`. Which containing block does the child position against?',
-        da: 'En wrapper får `opacity: 0.9`. Et barn bruger `position: absolute; top: 0; left: 0`. Hvilken containing block positionerer barnet i forhold til?',
+        en: 'An unpositioned wrapper gets `opacity: 0.9`. The child is absolutely positioned, and its nearest positioned ancestor is outside the wrapper. Which containing block does it use?',
+        da: 'En ikke-positioneret wrapper får `opacity: 0.9`. Barnet er absolut positioneret, og dets nærmeste positionerede forfader er uden for wrapperen. Hvilket containing block bruger barnet?',
       },
       options: [
         {
@@ -398,7 +398,7 @@ export const pool: NotePool = {
       language: 'css',
       explanation: {
         en: 'Stacking order does not remove clipping: the ancestor\'s overflow: hidden clips the menu no matter how high its z-index is. The popup needs an ancestor without the clipping, or the clipping must go.',
-        da: 'Stackingrækkefølgen fjerner ikke klipning: forfaderns overflow: hidden klipper menuen, uanset hvor høj dens z-index er. Popup\'en skal have en forfader uden klipningen, eller klipningen skal væk.',
+        da: 'Stackingrækkefølgen fjerner ikke klipning: forfaderens `overflow: hidden` klipper menuen, uanset hvor høj dens z-index er. Popup\'en skal have en forfader uden klipning, eller klipningen skal fjernes.',
       },
     }),
     b.single({
@@ -434,7 +434,7 @@ export const pool: NotePool = {
         da: 'Hvilke udsagn om stacking, klipning og input er rigtige? Vælg alle, der passer.',
       },
       options: [
-        { en: 'Stacking order removes the effect of an ancestor\'s clipping.', da: 'Stackingrækkefølgen fjerner en forfaderns klipnings effekt.' },
+        { en: 'Stacking order removes the effect of an ancestor\'s clipping.', da: 'Stackingrækkefølgen fjerner effekten af en forfaders klipning.' },
         { en: 'An invisible box above a button can still intercept its pointer input.', da: 'En usynlig boks over en knap kan stadig opsnappe dens pegeinput.' },
         { en: 'A popup with the highest local z-index can still be clipped by an ancestor.', da: 'En popup med den højeste lokale z-index kan stadig klippes af en forfader.' },
         { en: 'Browser developer tools can show which properties create stacking contexts.', da: 'Browserens udviklerværktøjer kan vise, hvilke egenskaber der skaber stacking contexts.' },

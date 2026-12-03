@@ -5758,8 +5758,8 @@
           ],
           "prompt": "Write the complete rule (selector and block) that gives .button a clear focus ring for keyboard users: an outline of 3px solid #0f172a, offset 3px.",
           "promptDa": "Skriv hele reglen (selektor og blok), der giver .button en tydelig fokusramme til tastaturbrugere: en outline på 3px solid #0f172a, forskudt 3px fra knappens kant.",
-          "explanation": "The focus state needs its own definition; :focus-visible targets keyboard focus, and outline-offset moves the ring 3px away from the button edge.",
-          "explanationDa": "Fokustilstanden kræver sin egen definition; :focus-visible gælder, når fokus kommer fra tastaturet, og outline-offset flytter rammen 3px væk fra knappens kant.",
+          "explanation": "The focus state needs its own definition; :focus-visible uses the browser’s heuristics to show the indicator when appropriate, including during keyboard navigation, and outline-offset moves the ring 3px away from the button edge.",
+          "explanationDa": "Fokustilstanden kræver sin egen definition; :focus-visible bruger browserens vurdering af, hvornår fokus skal markeres, blandt andet ved tastaturnavigation, og outline-offset flytter rammen 3px væk fra knappens kant.",
           "noteId": "web.css.23-design-systems",
           "noteSection": "Components and States",
           "provenance": {
@@ -6447,9 +6447,9 @@
             "web1.web-design-ux"
           ],
           "prompt": "Match each role in a usability test to its job.",
-          "promptDa": "Match hver rolle i en brugervenlighedstest med sin opgave.",
+          "promptDa": "Kobl hver rolle i en brugervenlighedstest til dens opgave.",
           "explanation": "Three roles: the participant attempts the task, the task expresses a goal, and the facilitator introduces it and observes without steering.",
-          "explanationDa": "Tre roller: deltageren prøver opgaven af, opgaven udtrykker et mål, og facilitatoren introducerer den og observerer uden at styre.",
+          "explanationDa": "Tre roller: deltageren forsøger at løse opgaven, opgaven udtrykker et mål, og facilitatoren introducerer den og observerer uden at styre.",
           "noteId": "web.css.25-usability-testing",
           "noteSection": "Participant, Task, and Facilitator",
           "provenance": {
@@ -6491,7 +6491,7 @@
             {
               "id": "target-1",
               "label": "Attempts a realistic task",
-              "labelDa": "Prøver en realistisk opgave af"
+              "labelDa": "Forsøger at løse en realistisk opgave"
             }
           ],
           "oneToOne": true,
@@ -6675,7 +6675,7 @@
             {
               "id": "row-3",
               "label": "The participant attempts a realistic task.",
-              "labelDa": "Deltageren prøver en realistisk opgave af."
+              "labelDa": "Deltageren forsøger at løse en realistisk opgave."
             },
             {
               "id": "row-4",
@@ -6750,7 +6750,7 @@
             "web1.web-design-ux"
           ],
           "prompt": "In a think-aloud test a participant says: \"I expected this button to save my changes, but it opened another page.\" What does hearing this mainly help the team do?",
-          "promptDa": "I en think-aloud-test siger deltageren: \"Jeg ventede, at denne knap ville gemme mine ændringer, men den åbnede en anden side.\" Hvad hjælper det især teamet med?",
+          "promptDa": "I en think-aloud-test siger deltageren: \"Jeg forventede, at denne knap ville gemme mine ændringer, men den åbnede en anden side.\" Hvad hjælper det især teamet med?",
           "explanation": "The participant's own explanation separates an accidental click from a misunderstanding of the control — information an observer alone would miss. Timing, variant comparison and instruction-following are different questions.",
           "explanationDa": "Deltagerens egen forklaring adskiller et tilfældigt klik fra en misforståelse af kontrolelementet — oplysninger, en observatør alene ville gå glip af. Tid, variantvalg og det at følge instrukserne er andre spørgsmål.",
           "noteId": "web.css.25-usability-testing",
@@ -6815,7 +6815,7 @@
             {
               "id": "option-1",
               "label": "The participant describes what they expect to happen.",
-              "labelDa": "Deltageren beskriver, hvad de venter, der vil ske."
+              "labelDa": "Deltageren beskriver, hvad de forventer, der vil ske."
             },
             {
               "id": "option-2",
@@ -6852,7 +6852,7 @@
           "prompt": "A participant clicks \"Continue\" without hesitating. Afterwards the team cannot tell whether the click was deliberate. Which technique would have helped?",
           "promptDa": "En deltager klikker på \"Fortsæt\" uden at tøve. Bagefter kan teamet ikke se, om klikket var bevidst. Hvilken teknik ville have hjulpet?",
           "explanation": "Think-aloud captures what the participant expects and looks for, which separates an accidental click from a misunderstanding. An A/B test measures outcomes, not this reasoning.",
-          "explanationDa": "Think-aloud fanger, hvad deltageren venter og leder efter, og det adskiller et tilfældigt klik fra en misforståelse. En A/B-test måler udfald, ikke denne tankegang.",
+          "explanationDa": "Think-aloud fanger, hvad deltageren forventer og leder efter, og det adskiller et tilfældigt klik fra en misforståelse. En A/B-test måler udfald, ikke denne tankegang.",
           "noteId": "web.css.25-usability-testing",
           "noteSection": "Think-Aloud",
           "provenance": {
@@ -7031,8 +7031,57 @@
           ],
           "prompt": "A team wants results from 40 participants in different time zones. Prepared tasks are shown in a tool that records the screen; nobody is present. Which setup is this?",
           "promptDa": "Et team vil have resultater fra 40 deltagere i forskellige tidszoner. Forberedte opgaver vises i et værktøj, der optager skærmen; ingen er til stede. Hvilken opsætning er det?",
-          "explanation": "Participants complete prepared tasks recorded without live guidance — that is unmoderated. A think-aloud test needs participants describing their expectations, which this setup does not collect.",
-          "explanationDa": "Deltagerne gennemfører forberedte opgaver, der optages uden vejledning undervejs — det er umodereret. En think-aloud-test kræver, at deltagerne beskriver deres forventninger, og det indsamler denne opsætning ikke.",
+          "explanation": "Retired: screen recording without live guidance does not exclude think-aloud if participants’ narration is recorded. The original prompt did not say whether participants spoke; the replacement makes the screen-only assumption explicit.",
+          "explanationDa": "Udgået: skærmoptagelse uden live-vejledning udelukker ikke think-aloud, hvis deltagernes forklaringer optages. Den oprindelige opgave angav ikke, om deltagerne talte; erstatningen præciserer, at den kun optager skærmen.",
+          "noteId": "web.css.25-usability-testing",
+          "noteSection": "Moderated and Unmoderated Tests",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/25 Web Usability Testing.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "An unmoderated test.",
+              "labelDa": "En umodereret test."
+            },
+            {
+              "id": "option-2",
+              "label": "A moderated test.",
+              "labelDa": "En modereret test."
+            },
+            {
+              "id": "option-3",
+              "label": "An A/B test.",
+              "labelDa": "En A/B-test."
+            },
+            {
+              "id": "option-4",
+              "label": "A think-aloud test.",
+              "labelDa": "En think-aloud-test."
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.25-usability-testing.pick-unmoderated-screen-only",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-design-ux"
+          ],
+          "prompt": "A team wants results from 40 participants in different time zones. Prepared tasks are shown in a tool that records only the screen; participants are not asked to narrate their thoughts, and nobody is present. Which setup is this?",
+          "promptDa": "Et team vil have resultater fra 40 deltagere i forskellige tidszoner. Forberedte opgaver vises i et værktøj, der kun optager skærmen; deltagerne bliver ikke bedt om at tænke højt, og ingen er til stede. Hvilken opsætning er det?",
+          "explanation": "Participants complete prepared tasks without live guidance, and no think-aloud narration is collected; this is unmoderated. Think-aloud can be combined with an unmoderated session when narration is recorded, but this scenario excludes it.",
+          "explanationDa": "Deltagerne gennemfører forberedte opgaver uden live-vejledning, og der indsamles ingen think-aloud-forklaringer; derfor er testen umodereret. Think-aloud kan kombineres med en umodereret session, når forklaringer optages, men det er udelukket her.",
           "noteId": "web.css.25-usability-testing",
           "noteSection": "Moderated and Unmoderated Tests",
           "provenance": {
@@ -12676,10 +12725,10 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "At WCAG AA, which of these are generally held to at least 3:1? Select all that apply.",
-          "promptDa": "Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Vælg alle, der passer.",
-          "explanation": "Large text and required visual information about controls and meaningful graphics get the 3:1 minimum. Normal text needs 4.5:1, and inactive controls, incidental text and logos are exceptions.",
-          "explanationDa": "Stor tekst og påkrævet visuel information om kontrolelementer og meningsfuld grafik har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1, og inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.",
+          "prompt": "At WCAG AA, which of these are generally held to at least 3:1? Treat the control example as active, not inactive. Select all that apply.",
+          "promptDa": "Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Betragt kontroleksemplet som aktivt, ikke inaktivt. Vælg alle, der passer.",
+          "explanation": "Large text and visual information needed to identify an active control or meaningful graphic get the 3:1 minimum. Normal text needs 4.5:1; inactive controls, incidental text and logos are exceptions.",
+          "explanationDa": "Stor tekst og visuel information, der er nødvendig for at identificere et aktivt kontrolelement eller meningsfuld grafik, har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1; inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.",
           "noteId": "web.css.09-color-contrast",
           "noteSection": "Contrast Ratios",
           "provenance": {
@@ -13120,10 +13169,10 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "Complete the first gradient stop so both stops are the same semi-transparent black with an alpha of 0.7.",
-          "promptDa": "Udfyld det første gradient-stop, så begge stops er den samme halvgennemsigtige sorte farve med alpha 0,7.",
-          "explanation": "rgb(0 0 0 / 0.7) is black at 70% opacity — the rgba(...) form and the 70% form mean the same. A high alpha is what makes the photo dark and predictable behind the text.",
-          "explanationDa": "rgb(0 0 0 / 0.7) er sort med 70 % opacitet — rgba(...)-formen og 70 %-formen betyder det samme. En høj alpha er det, der gør fotoet mørkt og forudsigeligt bag teksten.",
+          "prompt": "Complete the first gradient stop so both stops are the same semi-transparent black, at about 70% opacity.",
+          "promptDa": "Udfyld det første gradient-stop, så begge stops er den samme halvgennemsigtige sorte farve med cirka 70 % opacitet.",
+          "explanation": "rgb(0 0 0 / 0.7) is black at 70% opacity; rgba(...) and the 70% form mean the same. The hex alternative is the nearest 8-bit approximation. A high alpha makes the photo dark and predictable behind the text.",
+          "explanationDa": "rgb(0 0 0 / 0.7) er sort med 70 % opacitet; rgba(...) og 70 %-formen betyder det samme. Hex-alternativet er den nærmeste 8-bit-tilnærmelse. En høj alpha gør fotoet mørkt og forudsigeligt bag teksten.",
           "noteId": "web.css.09-color-contrast",
           "noteSection": "Text over Images",
           "provenance": {
@@ -13463,10 +13512,10 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "Which statements about measuring contrast are right? Select all that apply.",
-          "promptDa": "Hvilke udsagn om at måle kontrast er rigtige? Vælg alle, der passer.",
-          "explanation": "Tools compute the ratio from the relative luminance of the colours. Simulation is approximate, and judging by eye is not a measurement.",
-          "explanationDa": "Værktøjer beregner forholdet ud fra farvernes relative luminans. Simulering er tilnærmelsesvis, og at bedømme med øjnene er ikke en måling.",
+          "prompt": "Some browsers include contrast-aware colour pickers in their developer tools. Which statements about measuring contrast are right? Select all that apply.",
+          "promptDa": "Nogle browsere har farvevælgere med kontrastmåling i deres udviklerværktøjer. Hvilke udsagn om at måle kontrast er rigtige? Vælg alle, der passer.",
+          "explanation": "Some browser developer-tool colour pickers calculate the ratio from relative luminance; not every browser has one. Vision simulation is approximate, and judging by eye is not a measurement.",
+          "explanationDa": "Nogle farvevælgere i browserens udviklerværktøjer beregner forholdet ud fra relativ luminans; ikke alle browsere har en sådan. Synssimulering er tilnærmelsesvis, og at bedømme med øjnene er ikke en måling.",
           "noteId": "web.css.09-color-contrast",
           "noteSection": "Measuring Contrast",
           "provenance": {
@@ -13574,10 +13623,10 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "Which description of the axes is correct for this stack?",
-          "promptDa": "Hvilken beskrivelse af akserne er korrekt for denne stak?",
-          "explanation": "`flex-direction` sets the main axis; with `column` it follows the block direction, usually top to bottom. The cross axis is always perpendicular to it.",
-          "explanationDa": "`flex-direction` fastlægger hovedaksen; med `column` følger den blokretningen, normalt oppefra og ned. Tværaksen står altid vinkelret på den.",
+          "prompt": "Assuming the default horizontal writing mode, which description of the axes is correct for this stack?",
+          "promptDa": "Når dokumentet bruger standardindstillingen for vandret skriveretning, hvilken beskrivelse af akserne er korrekt for denne stak?",
+          "explanation": "In the default horizontal writing mode, the block direction is vertical. `flex-direction: column` follows that direction for the main axis, and the cross axis is perpendicular.",
+          "explanationDa": "Med standardindstillingen for vandret skriveretning er blokretningen lodret. `flex-direction: column` følger den retning på hovedaksen, og tværaksen står vinkelret på den.",
           "noteId": "web.css.10-flexbox",
           "noteSection": "Main and cross axes",
           "provenance": {
@@ -14249,8 +14298,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "Two items sit in a 60rem row with no gaps. Their `flex-basis` values are 10rem and 20rem, and both have `flex-grow: 1`. What are their final widths?",
-          "promptDa": "To elementer ligger i en række på 60rem uden gap. Deres `flex-basis` er 10rem og 20rem, og begge har `flex-grow: 1`. Hvad bliver deres endelige bredder?",
+          "prompt": "Two items sit in a 60rem row with no gaps, margins, padding or borders, and neither hits a minimum-size constraint. Their `flex-basis` values are 10rem and 20rem, and both have `flex-grow: 1`. What are their final widths?",
+          "promptDa": "To elementer ligger i en række på 60rem uden gap, margin, padding eller kanter, og ingen af dem rammer en minimumsstørrelse. Deres `flex-basis` er 10rem og 20rem, og begge har `flex-grow: 1`. Hvad bliver deres endelige bredder?",
           "explanation": "The bases use 30rem, leaving 30rem of extra space. Each grow factor gets half of that extra space, so the items become 10 + 15 = 25rem and 20 + 15 = 35rem, not equal widths.",
           "explanationDa": "Basisstørrelserne bruger 30rem og efterlader 30rem fri plads. Hver grow-faktor får halvdelen af den frie plads, så elementerne bliver 10 + 15 = 25rem og 20 + 15 = 35rem, ikke lige brede.",
           "noteId": "web.css.10-flexbox",
@@ -14593,8 +14642,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "In a left-to-right row, what does this declaration do to `.account`?",
-          "promptDa": "I en venstre-til-højre-række, hvad gør denne deklaration ved `.account`?",
+          "prompt": "In a left-to-right row with free space, what does this declaration do to `.account`?",
+          "promptDa": "I en venstre-til-højre-række med fri plads, hvad gør denne deklaration ved `.account`?",
           "explanation": "An automatic main-axis margin eats the free space before `justify-content` would distribute it. In this row it pushes the account to the end.",
           "explanationDa": "En automatisk margin på hovedaksen spiser den fri plads, før `justify-content` ville fordele den. I denne række skubber den kontoen til slutningen.",
           "noteId": "web.css.10-flexbox",
@@ -14647,8 +14696,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "A row has `justify-content: center`, and one item also has `margin-inline-start: auto`. Which rule decides the result?",
-          "promptDa": "En række har `justify-content: center`, og ét element har også `margin-inline-start: auto`. Hvilken regel afgør resultatet?",
+          "prompt": "A row with free space has `justify-content: center`, and one item also has `margin-inline-start: auto`. Which rule decides the result?",
+          "promptDa": "En række med fri plads har `justify-content: center`, og ét element har også `margin-inline-start: auto`. Hvilken regel afgør resultatet?",
           "explanation": "Automatic margins take available space before `justify-content` distributes it. The item therefore moves to the end instead of staying centred.",
           "explanationDa": "Automatiske marginer tager den tilgængelige plads, før `justify-content` fordeler den. Elementet flytter derfor til slutningen i stedet for at forblive centreret.",
           "noteId": "web.css.10-flexbox",
@@ -15756,7 +15805,7 @@
           "prompt": "Match each alignment declaration to what it aligns.",
           "promptDa": "Match hver alignment-deklaration med det, den justerer.",
           "explanation": "justify-* works on the inline axis and align-* on the block axis; place-items is the two-item shorthand. justify-content and align-content distribute the tracks themselves when there is spare space.",
-          "explanationDa": "justify-* virker på den inline akse og align-* på block-aksen; place-items er den korte form for begge. justify-content og align-content fordelar selve trackene, når der er ekstra plads.",
+          "explanationDa": "justify-* virker på den inline akse og align-* på block-aksen; place-items er den korte form for begge. justify-content og align-content fordeler selve trackene, når der er ekstra plads.",
           "noteId": "web.css.11-grid",
           "noteSection": "Alignment",
           "provenance": {
@@ -15831,7 +15880,7 @@
             "web1.css-grid"
           ],
           "prompt": "A grid has `gap: 1rem`, and its edges sit flush with the container's padding. Why is there no extra 1rem outside the grid's outermost tracks?",
-          "promptDa": "Et grid har `gap: 1rem`, og dets kanter ligger flugtende med containerens padding. Hvorfor kommer der ikke ekstra 1rem uden for gridets ytterste tracks?",
+          "promptDa": "Et grid har `gap: 1rem`, og dets kanter ligger flugtende med containerens padding. Hvorfor kommer der ikke ekstra 1rem uden for gridets yderste tracks?",
           "explanation": "gap only places space between adjacent tracks. Space at the grid's outer edge would need padding or margin on the container.",
           "explanationDa": "gap placerer kun mellemrum mellem nabotracks. Plads ved gridets yderkant kræver padding eller margin på containeren.",
           "noteId": "web.css.11-grid",
@@ -15999,6 +16048,55 @@
               "id": "option-1",
               "label": "A grid item can use z-index without being positioned, though its own stacking context still limits the value.",
               "labelDa": "Et grid-element kan bruge z-index uden at være positioneret, selv om dets egen stacking context stadig begrænser værdien."
+            },
+            {
+              "id": "option-2",
+              "label": "z-index only works on grid items that also have position: absolute.",
+              "labelDa": "z-index virker kun på grid-elementer, der også har position: absolute."
+            },
+            {
+              "id": "option-3",
+              "label": "Overlapping areas are impossible; the second item is pushed to the next row.",
+              "labelDa": "Overlappende områder er umulige; det andet element skubbes til næste række."
+            },
+            {
+              "id": "option-4",
+              "label": "A z-index above 100 is ignored on grid items.",
+              "labelDa": "En z-index over 100 ignoreres på grid-elementer."
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.11-grid.grid-item-z-index-ancestor-context",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-grid"
+          ],
+          "prompt": "A grid item has `z-index: 9999` but remains below a neighboring panel because its ancestor stacking context has a lower level. Which statement explains this?",
+          "promptDa": "Et grid-element har `z-index: 9999`, men forbliver under et nabopanel, fordi dets forfaders stacking context har et lavere niveau. Hvilket udsagn forklarer det?",
+          "explanation": "Grid items accept z-index without positioning. The item is nevertheless stacked within its ancestor context, which is compared with the neighboring panel’s context.",
+          "explanationDa": "Grid-elementer kan bruge z-index uden positionering. Elementet stables dog inden for forfaderens context, som sammenlignes med nabopanelets context.",
+          "noteId": "web.css.11-grid",
+          "noteSection": "Overlap and subgrid",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/11 CSS Grid.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "A grid item can use z-index without being positioned, but its ancestor stacking context limits its position relative to outside content.",
+              "labelDa": "Et grid-element kan bruge z-index uden at være positioneret, men forfaderens stacking context begrænser dets placering i forhold til indhold uden for den."
             },
             {
               "id": "option-2",
@@ -16709,8 +16807,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Why does the tooltip end up horizontally centred above the trigger?",
-          "promptDa": "Hvorfor ender værktøjstippet vandret centreret over udløseren?",
+          "prompt": "Assume `.tooltip` is a child of `.trigger`, which has `position: relative`. Why does the tooltip end up horizontally centred above the trigger?",
+          "promptDa": "Antag, at `.tooltip` er et barn af `.trigger`, som har `position: relative`. Hvorfor ender værktøjstippet vandret centreret over udløseren?",
           "explanation": "The `left` percentage resolves against the containing block, while a translate percentage uses the element’s own box. Together they centre the tooltip and leave a gap above the trigger.",
           "explanationDa": "`left`-procenten løses mod containing blocket, mens en translate-procent bruger elementets egen boks. Sammen centrerer de værktøjstippet og efterlader et mellemrum over udløseren.",
           "noteId": "web.css.12-positioning",
@@ -16859,8 +16957,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A “back to top” button uses `position: fixed; right: 1rem; bottom: 1rem`. How does it behave while the page scrolls?",
-          "promptDa": "En “til top”-knap bruger `position: fixed; right: 1rem; bottom: 1rem`. Hvordan opfører den sig, mens siden ruller?",
+          "prompt": "With no ancestor establishing a fixed-position containing block, a “back to top” button uses `position: fixed; right: 1rem; bottom: 1rem`. How does it behave while the page scrolls?",
+          "promptDa": "Når ingen forfader etablerer et containing block for fixed positionering, bruger en “til top”-knap `position: fixed; right: 1rem; bottom: 1rem`. Hvordan opfører den sig, mens siden ruller?",
           "explanation": "A fixed box is out of flow and normally positioned against the viewport, so it does not move as the document scrolls its content.",
           "explanationDa": "En fixed boks er ude af flowet og placeres normalt i forhold til viewporten, så den flytter sig ikke, når dokumentets indhold ruller.",
           "noteId": "web.css.12-positioning",
@@ -17237,10 +17335,10 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "The sticky header never rises above the cards. Mark the line with the bug.",
-          "promptDa": "Den sticky header kommer aldrig over kortene. Markér linjen med fejlen.",
-          "explanation": "`z-index` takes an integer, not a length. `10px` is invalid, so the declaration is dropped and the header has no stacking level of its own.",
-          "explanationDa": "`z-index` tager et heltal, ikke en længde. `10px` er ugyldigt, så deklarationen forkastes, og headeren har ikke sit eget stacking-niveau.",
+          "prompt": "The author intends this sticky header to have stack level 10, but that value is not applied. Mark the invalid declaration.",
+          "promptDa": "Forfatteren vil give denne sticky header stacking-niveau 10, men værdien anvendes ikke. Markér den ugyldige deklaration.",
+          "explanation": "`z-index` takes an integer, not a length. `10px` is invalid, so the declaration is dropped and does not give the header level 10. Sticky still creates a stacking context; its automatic level may paint below other contexts.",
+          "explanationDa": "`z-index` tager et heltal, ikke en længde. `10px` er ugyldigt, så deklarationen forkastes og giver ikke headeren niveau 10. Sticky opretter stadig en stacking context; dens automatiske niveau kan blive malet under andre contexts.",
           "noteId": "web.css.12-positioning",
           "noteSection": "Stacking and anchor spacing",
           "provenance": {
@@ -17506,7 +17604,7 @@
           "prompt": ".back and .front are siblings in the same parent stacking context, and .popup sits inside .back. Which paints on top?",
           "promptDa": ".back og .front er søskende i samme forældre-stacking context, og .popup ligger inde i .back. Hvad males øverst?",
           "explanation": "The popup's 999 only orders it inside .back. Between siblings, the parent context compares .back's 1 with .front's 2, so the entire .back group — popup included — paints below .front.",
-          "explanationDa": "Popupens 999 ordner den kun inde i .back. Mellem søskende sammenligner forælderkonteksten .backs 1 med .fronts 2, så hele .back-gruppen — popup inkluderet — males under .front.",
+          "explanationDa": "Popupens 999 bestemmer kun dens rækkefølge inde i `.back`. Mellem søskende sammenligner forældrenes stacking context niveau 1 for `.back` med niveau 2 for `.front`, så hele `.back`-gruppen — også popup'en — males under `.front`.",
           "noteId": "web.css.13-stacking-context",
           "noteSection": "`z-index`",
           "provenance": {
@@ -17901,8 +17999,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A wrapper gets `opacity: 0.9`. A child uses `position: absolute; top: 0; left: 0`. Which containing block does the child position against?",
-          "promptDa": "En wrapper får `opacity: 0.9`. Et barn bruger `position: absolute; top: 0; left: 0`. Hvilken containing block positionerer barnet i forhold til?",
+          "prompt": "An unpositioned wrapper gets `opacity: 0.9`. The child is absolutely positioned, and its nearest positioned ancestor is outside the wrapper. Which containing block does it use?",
+          "promptDa": "En ikke-positioneret wrapper får `opacity: 0.9`. Barnet er absolut positioneret, og dets nærmeste positionerede forfader er uden for wrapperen. Hvilket containing block bruger barnet?",
           "explanation": "A new stacking context is not necessarily a new positioning containing block. Opacity stacks the wrapper's contents as one group, but absolute positioning still resolves against the nearest positioned ancestor.",
           "explanationDa": "En ny stacking context er ikke nødvendigvis også en ny containing block for positionering. Opacity stakker wrapperens indhold som én gruppe, men absolut positionering opløses stadig i forhold til den nærmeste positionerede forfader.",
           "noteId": "web.css.13-stacking-context",
@@ -18351,7 +18449,7 @@
           "prompt": "The dropdown menu has the highest z-index in the component, yet its lower half is cut off. Mark the line with the bug.",
           "promptDa": "Dropdown-menuen har den højeste z-index i komponenten, men dens nederste halvdel klippes af. Markér linjen med fejlen.",
           "explanation": "Stacking order does not remove clipping: the ancestor's overflow: hidden clips the menu no matter how high its z-index is. The popup needs an ancestor without the clipping, or the clipping must go.",
-          "explanationDa": "Stackingrækkefølgen fjerner ikke klipning: forfaderns overflow: hidden klipper menuen, uanset hvor høj dens z-index er. Popup'en skal have en forfader uden klipningen, eller klipningen skal væk.",
+          "explanationDa": "Stackingrækkefølgen fjerner ikke klipning: forfaderens `overflow: hidden` klipper menuen, uanset hvor høj dens z-index er. Popup'en skal have en forfader uden klipning, eller klipningen skal fjernes.",
           "noteId": "web.css.13-stacking-context",
           "noteSection": "Stacking and clipping",
           "provenance": {
@@ -18508,7 +18606,7 @@
             {
               "id": "option-1",
               "label": "Stacking order removes the effect of an ancestor's clipping.",
-              "labelDa": "Stackingrækkefølgen fjerner en forfaderns klipnings effekt."
+              "labelDa": "Stackingrækkefølgen fjerner effekten af en forfaders klipning."
             },
             {
               "id": "option-2",
@@ -20758,8 +20856,8 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "On a 1600px-wide viewport, how wide is the container?",
-          "promptDa": "På en viewport, der er 1600px bred, hvor bred er containeren?",
+          "prompt": "Assume its containing block is 1600px wide and `1rem` is 16px. How wide is the container?",
+          "promptDa": "Antag, at dens containing block er 1600px bred, og at `1rem` er 16px. Hvor bred er containeren?",
           "explanation": "`min()` chooses the smaller value. On a wide viewport, 75rem is smaller than the available width minus 2rem, so the container stops growing at 75rem.",
           "explanationDa": "`min()` vælger den mindste værdi. På en bred viewport er 75rem mindre end den tilgængelige bredde minus 2rem, så containeren stopper med at vokse ved 75rem.",
           "noteId": "web.css.16-responsive-web-design",
@@ -20914,10 +21012,10 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "A card uses a fixed height and the text is translated into a longer language. What is the likely result, and what is the better choice?",
-          "promptDa": "Et kort bruger en fast højde, og teksten oversættes til et sprog med længere ord. Hvad er det sandsynlige resultat, og hvad er det bedre valg?",
-          "explanation": "A fixed height cannot adapt when text enlarges, translations grow or controls wrap, so content can be clipped. Prose and forms should use content-driven height.",
-          "explanationDa": "En fast højde kan ikke tilpasse sig, når teksten forstørres, oversættelser bliver længere, eller felter ombryder, så indhold kan blive klippet. Prosa og formularer bør bruge indholdsstyret højde.",
+          "prompt": "A card uses a fixed height with `overflow: hidden`, and its text is translated into a longer language. What is the likely result, and what is the better choice?",
+          "promptDa": "Et kort bruger en fast højde med `overflow: hidden`, og teksten oversættes til et sprog med længere ord. Hvad er det sandsynlige resultat, og hvad er det bedre valg?",
+          "explanation": "With `overflow: hidden`, the longer translated text is clipped by the fixed height. Prose and forms should use content-driven height so they can grow.",
+          "explanationDa": "Med `overflow: hidden` klippes den længere oversatte tekst af den faste højde. Prosa og formularer bør have en indholdsstyret højde, så de kan vokse.",
           "noteId": "web.css.16-responsive-web-design",
           "noteSection": "Flexible widths and constraints",
           "provenance": {
@@ -21255,10 +21353,10 @@
           "topics": [
             "web1.responsive-design"
           ],
-          "prompt": "What happens at 48rem and wider, and what is this approach called?",
-          "promptDa": "Hvad sker der ved 48rem og derover, og hvad kaldes denne fremgangsmåde?",
-          "explanation": "The base rule gives one column, and the `min-width` query adds the wider two-column layout. Adding wider-screen rules to a narrow default is the mobile-first approach.",
-          "explanationDa": "Grundreglen giver én kolonne, og `min-width`-queryen tilføjer det bredere to-kolonne-layout. At tilføje regler for bredere skærme til en smal standard er mobile-first-tilgangen.",
+          "prompt": "Assuming the base layout is one column, what happens at 48rem and wider, and what is this approach called?",
+          "promptDa": "Hvis grundlayoutet antages at have én kolonne, hvad sker der ved 48rem og derover, og hvad kaldes denne fremgangsmåde?",
+          "explanation": "With the assumed one-column base, the `min-width` query adds a wider two-column layout in a 1:2 ratio. Adding wider-screen rules to a narrow default is the mobile-first approach.",
+          "explanationDa": "Med det antagne grundlayout på én kolonne tilføjer `min-width`-queryen et bredere layout med to kolonner i forholdet 1:2. At tilføje regler for bredere skærme til en smal standard er mobile-first-tilgangen.",
           "noteId": "web.css.16-responsive-web-design",
           "noteSection": "Structural breakpoints",
           "provenance": {
@@ -21633,8 +21731,8 @@
           ],
           "prompt": "A flex or grid item with long unbroken content refuses to shrink and pushes the page wider. Which declaration allows it to shrink?",
           "promptDa": "Et flex- eller grid-element med langt, ubrydeligt indhold nægter at krympe og gør siden bredere. Hvilken deklaration lader det krympe?",
-          "explanation": "The item’s automatic minimum content size prevents shrinking. `min-width: 0` removes that floor so the item can reflow inside the available width.",
-          "explanationDa": "Elementets automatiske minimumsindholdsbredde forhindrer krympning. `min-width: 0` fjerner den grænse, så elementet kan ombryde inden for den tilgængelige bredde.",
+          "explanation": "The item’s automatic minimum content size prevents shrinking. `min-width: 0` lets the item itself shrink; the long token may still need `overflow-wrap: anywhere` to wrap.",
+          "explanationDa": "Elementets automatiske minimumsindholdsbredde forhindrer krympning. `min-width: 0` lader selve elementet krympe; det lange token kan stadig kræve `overflow-wrap: anywhere` for at blive ombrudt.",
           "noteId": "web.css.16-responsive-web-design",
           "noteSection": "Overflow and reflow",
           "provenance": {
@@ -35094,8 +35192,8 @@
           ],
           "prompt": "Both inputs below use id=\"email\". What is the problem with the label?",
           "promptDa": "Begge inputfelter nedenfor bruger id=\"email\". Hvad er problemet med labelen?",
-          "explanation": "for refers to the control’s unique id. When several controls share that id, which one the label belongs to becomes ambiguous, and the duplicate id is also invalid.",
-          "explanationDa": "for henviser til kontrollens unikke id. Når flere kontroller deler det id, bliver det tvetydigt, hvilken kontrol labelen hører til, og det dobbelte id er også ugyldigt.",
+          "explanation": "This question was retired because it described the label association as ambiguous. Both inputs have the same invalid duplicate ID, and the browser associates the label with the first input.",
+          "explanationDa": "Spørgsmålet er udgået, fordi det beskrev labelens tilknytning som tvetydig. De to inputfelter har samme id, hvilket er ugyldigt. Browseren knytter labelen til det første felt.",
           "noteId": "web.html.06-validation",
           "noteSection": "HTML Validation",
           "provenance": {
@@ -35130,6 +35228,61 @@
           ],
           "material": {
             "id": "web1.web.html.06-validation.ambiguous-label-for.code",
+            "type": "code",
+            "language": "html",
+            "content": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"work\" type=\"email\">\n<input id=\"email\" name=\"home\" type=\"email\">"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.html.06-validation.duplicate-id-label-targets-first",
+          "courseId": "web1",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "prompt": "Both inputs below use id=\"email\". Which statement about the document and the label association is correct?",
+          "promptDa": "Begge inputfelter nedenfor bruger id=\"email\". Hvilket udsagn om dokumentet og labelens tilknytning er korrekt?",
+          "explanation": "An ID must be unique. The browser finds the first element with id=\"email\" in tree order. Because that element is an input, it becomes the labeled control.",
+          "explanationDa": "Et id skal være unikt. Browseren finder det første element med id=\"email\" i dokumentrækkefølgen. Det er et inputfelt, så browseren knytter labelen til det.",
+          "noteId": "web.html.06-validation",
+          "noteSection": "HTML Validation",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/HTML/06 Web Validation.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The duplicate ID violates the uniqueness rule, and the label is associated with the first input.",
+              "labelDa": "Det dobbelte id overtræder kravet om unikke id’er, og labelen knyttes til det første inputfelt."
+            },
+            {
+              "id": "option-2",
+              "label": "The label is associated with both inputs because ids may be repeated.",
+              "labelDa": "Labelen knyttes til begge inputfelter, fordi id’er må gentages."
+            },
+            {
+              "id": "option-3",
+              "label": "The label works only if for matches the input’s name attribute.",
+              "labelDa": "Labelen virker kun, hvis for matcher inputfeltets name-attribut."
+            },
+            {
+              "id": "option-4",
+              "label": "The browser discards both inputs because their ids are duplicated.",
+              "labelDa": "Browseren fjerner begge inputfelter, fordi deres id’er er ens."
+            }
+          ],
+          "material": {
+            "id": "web1.web.html.06-validation.duplicate-id-label-targets-first.code",
             "type": "code",
             "language": "html",
             "content": "<label for=\"email\">Email</label>\n<input id=\"email\" name=\"work\" type=\"email\">\n<input id=\"email\" name=\"home\" type=\"email\">"
@@ -44877,8 +45030,8 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "Write a link to cv.pdf whose link text is exactly \"Download Alex's CV (PDF)\". Use the a element with double quotes around the href value.",
-          "promptDa": "Skriv et link til cv.pdf, hvis linktekst præcis er \"Download Alex's CV (PDF)\". Brug a-elementet med dobbelte citationstegn omkring href-værdien.",
+          "prompt": "Write a link to cv.pdf whose link text is exactly \"Download Alex's CV (PDF)\".",
+          "promptDa": "Skriv et link til cv.pdf, hvis linktekst præcis er \"Download Alex's CV (PDF)\".",
           "explanation": "The link text names what the user gets, and the file format in the text helps them predict what will open. The destination belongs in href, not in the link text.",
           "explanationDa": "Linkteksten fortæller, hvad brugeren får, og filformatet i teksten hjælper med at forudse, hvad der åbnes. Destinationen hører til i href, ikke i linkteksten.",
           "noteId": "web.html.14-accessible-links-and-images",
@@ -46750,7 +46903,7 @@
           "prompt": "Every page has a long navigation menu. Why does the page start with a skip link?",
           "promptDa": "Hver side har en lang navigationsmenu. Hvorfor starter den med et skip link?",
           "explanation": "A skip link lets a keyboard user move directly to the main content instead of tabbing through every repeated navigation link. It is about navigation effort, not download speed or search indexing.",
-          "explanationDa": "Et skip link lader en tastaturbruger gå direkte til hovedindholdet i stedet for at tabe gennem hvert gentaget navigationslink. Det handler om navigationsarbejde, ikke downloadhastighed eller søgeindeksering.",
+          "explanationDa": "Et skip link lader en tastaturbruger gå direkte til hovedindholdet i stedet for at gå gennem hvert gentaget navigationslink. Det handler om navigationsarbejde, ikke downloadhastighed eller søgeindeksering.",
           "noteId": "web.html.16-skip-links",
           "noteSection": "Showing It on Focus",
           "provenance": {
@@ -47967,8 +48120,8 @@
           "topics": [
             "web1.html-forms"
           ],
-          "prompt": "The user types a note and submits the form. What does the browser send?",
-          "promptDa": "Brugeren taster en note og indsender formularen. Hvad sender browseren?",
+          "prompt": "The user types a note and submits the form. What entry does this input contribute?",
+          "promptDa": "Brugeren taster en note og indsender formularen. Hvilken formularpost bidrager dette input med?",
           "explanation": "Without a name attribute an ordinary input contributes no form entry; the id alone does not name the entry.",
           "explanationDa": "Uden en name-attribut bidrager et almindeligt input ikke med nogen formularpost; id’et alene navngiver ikke posten.",
           "noteId": "web.html.17-forms",
@@ -48449,8 +48602,8 @@
           "topics": [
             "web1.html-forms"
           ],
-          "prompt": "Which buttons submit the form they belong to when clicked? Select all that apply.",
-          "promptDa": "Hvilke knapper indsender den formular, de hører til, ved et klik? Vælg alle, der passer.",
+          "prompt": "A form has id=\"checkout\". Which of these controls submit that form when clicked? Select all that apply.",
+          "promptDa": "En formular har id=\"checkout\". Hvilke af disse kontroller indsender formularen ved klik? Vælg alle, der passer.",
           "explanation": "A button associated with a form normally submits when its type is omitted; type=\"button\" never submits, and a div is not a button — without a submit handler it does nothing, and it has neither button semantics nor keyboard behaviour.",
           "explanationDa": "En knap, der hører til en formular, indsender normalt, når dens type er udeladt; type=\"button\" indsender aldrig, og en div er ikke en knap — uden en submit-handler gør den intet, og den har hverken knapsemantik eller tastaturadfærd.",
           "noteId": "web.html.17-forms",
@@ -48472,7 +48625,7 @@
             {
               "id": "option-2",
               "label": "A button outside the form with form=\"checkout\" and no type attribute.",
-              "labelDa": "En knap uden for formularen med form=\"checkout\" og ingen type-attribut."
+              "labelDa": "En knap uden for formularen med form=\"checkout\" og uden type-attribut."
             },
             {
               "id": "option-3",
@@ -52361,8 +52514,8 @@
           ],
           "prompt": "A login form sends a password. Which statements are correct? Select all that apply.",
           "promptDa": "En login-formular sender en adgangskode. Hvilke udsagn er korrekte? Vælg alle, der passer.",
-          "explanation": "Query strings can appear in history, logs and referrer information. POST keeps the value out of the address bar, but the body is still inspectable by the user and the server unless HTTPS protects it.",
-          "explanationDa": "Query-strenge kan optræde i historik, logs og referrer-oplysninger. POST holder værdien ude af adresselinjen, men bodyen kan stadig ses af brugeren og serveren, medmindre HTTPS beskytter den.",
+          "explanation": "Query strings can appear in history, logs and referrer information. POST keeps the value out of the address bar, but the user and receiving server can still access it. HTTPS protects it in transit from network observers.",
+          "explanationDa": "Query-strenge kan optræde i historik, logs og referrer-oplysninger. POST holder værdien ude af adresselinjen, men brugeren og den modtagende server kan stadig se den. HTTPS beskytter værdien under overførslen mod andre, der overvåger netværket.",
           "noteId": "web.html.20-form-submission",
           "noteSection": "GET and POST",
           "provenance": {
@@ -52410,8 +52563,8 @@
           "topics": [
             "web1.html-forms"
           ],
-          "prompt": "A form is submitted with its default encoding. Which Content-Type does the request use?",
-          "promptDa": "En formular indsendes med sin standardkodning. Hvilken Content-Type bruger requesten?",
+          "prompt": "A form is submitted with method=\"post\" and its default encoding. Which Content-Type does the request body use?",
+          "promptDa": "En formular indsendes med method=\"post\" og sin standardkodning. Hvilken Content-Type bruger requestens body?",
           "explanation": "The default form encoding is application/x-www-form-urlencoded. multipart/form-data is used when the form must send file contents.",
           "explanationDa": "Standardkodningen for formularer er application/x-www-form-urlencoded. multipart/form-data bruges, når formularen skal sende filindhold.",
           "noteId": "web.html.20-form-submission",
@@ -56391,8 +56544,8 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "Which of these can the class site do on a static host, without a custom backend? Select all that apply.",
-          "promptDa": "Hvad kan klasens site på en statisk host uden en egen backend? Vælg alle, der passer.",
+          "prompt": "The class site is configured to deploy from its repository to a static host. Which tasks can it do without a custom backend? Select all that apply.",
+          "promptDa": "Klassens websted er sat op til at blive udgivet fra sit repository på en statisk hostingtjeneste. Hvilke opgaver kan det klare uden sin egen backend? Vælg alle, der passer.",
           "explanation": "Publishing and updating files is static hosting's job; storing accounts or processing logins needs a custom backend, and changing host does not add it automatically.",
           "explanationDa": "At udgive og opdatere filer er statisk hostings opgave; at gemme konti eller behandle log ind kræver en egen backend, og at skifte host tilføjer den ikke automatisk.",
           "noteId": "web.html.23-hosting-with-github-pages",
@@ -57460,8 +57613,8 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "Which of these can open the browser developer tools? Select all that apply.",
-          "promptDa": "Hvilke af disse kan åbne browserens developer tools? Vælg alle, der passer.",
+          "prompt": "In Chrome or Edge on Windows, which of these can open the developer tools? Select all that apply.",
+          "promptDa": "Hvilke af disse kan åbne udviklerværktøjerne i Chrome eller Edge på Windows? Vælg alle, der passer.",
           "explanation": "F12, Ctrl+Shift+I and the Inspect command open the developer tools. Ctrl+U shows the page source instead.",
           "explanationDa": "F12, Ctrl+Shift+I og Inspect-kommandoen åbner developer tools. Ctrl+U viser i stedet sidens kildekode.",
           "noteId": "web.js.02-browser-developer-tools",
@@ -68472,8 +68625,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Match each job to the construct that fits it.",
-          "promptDa": "Match hver opgave med den konstruktion, der passer til den.",
+          "prompt": "Assume the object contains only enumerable own string keys. Match each job to the construct that fits it.",
+          "promptDa": "Antag, at objektet kun indeholder opregnelige egne strengnøgler. Match hver opgave med den konstruktion, der passer til den.",
           "explanation": "for is for a counted number of passes, for...of walks an iterable's values, for...in walks keys (check hasOwn), and Object.entries() gives own key/value pairs.",
           "explanationDa": "for bruges til et bestemt antal gennemløb, for...of gennemløber værdierne i en iterable, for...in løber nøglerne igennem (kontrollér hasOwn), og Object.entries() giver egne nøgle-/værdipar.",
           "noteId": "web.js.11-loops",
@@ -69942,8 +70095,8 @@
           ],
           "prompt": "Sort each situation into the value it produces.",
           "promptDa": "Sortér hver situation efter den værdi, den giver.",
-          "explanation": "Missing values arrive as undefined; null is what code or a browser API sets on purpose to say \"nothing here\".",
-          "explanationDa": "Manglende værdier kommer som undefined; null er, hvad kode eller en browser-API selv sætter for at sige \"intet her\".",
+          "explanation": "This item was retired because “empties the selection” names no API or return behavior. Do not infer null from an unspecified cleared selection; use a documented API result instead. Saved attempts keep their original score.",
+          "explanationDa": "Dette punkt er pensioneret, fordi “tømmer valget” ikke angiver nogen API eller returadfærd. Udled ikke null af et uspecificeret tømt valg; brug i stedet resultatet fra en dokumenteret API. Gemte forsøg beholder deres oprindelige point.",
           "noteId": "web.js.13-null-and-undefined",
           "noteSection": "Where `undefined` comes from",
           "provenance": {
@@ -70005,6 +70158,55 @@
               "item-4": "category-2",
               "item-5": "category-2"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.13-null-and-undefined.window-prompt-cancelled",
+          "courseId": "web1",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "prompt": "What does window.prompt() return when the user cancels it?",
+          "promptDa": "Hvad returnerer window.prompt(), når brugeren annullerer det?",
+          "explanation": "window.prompt() returns null when cancelled. If the user submits the dialog with no text, it returns an empty string instead.",
+          "explanationDa": "window.prompt() returnerer null, når dialogen annulleres. Hvis brugeren sender dialogen uden tekst, returnerer den i stedet en tom streng.",
+          "noteId": "web.js.13-null-and-undefined",
+          "noteSection": "Where `undefined` comes from",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/13 JavaScript Null and Undefined.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "null",
+              "labelDa": "null"
+            },
+            {
+              "id": "option-2",
+              "label": "undefined",
+              "labelDa": "undefined"
+            },
+            {
+              "id": "option-3",
+              "label": "An empty string",
+              "labelDa": "En tom streng"
+            },
+            {
+              "id": "option-4",
+              "label": "false",
+              "labelDa": "false"
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
           }
         },
         {
@@ -74115,8 +74317,8 @@
           "topics": [
             "web1.web-foundations"
           ],
-          "prompt": "Sort each situation into the error type it typically produces.",
-          "promptDa": "Sortér hver situation i den fejltype, den typisk giver.",
+          "prompt": "Assume JSON with a trailing comma is passed to JSON.parse(), and a misspelled function name is undeclared. Sort each situation into the error type it typically produces.",
+          "promptDa": "Antag, at JSON med et afsluttende komma sendes til JSON.parse(), og at et fejlstavet funktionsnavn ikke er deklareret. Sortér hver situation i den fejltype, den typisk giver.",
           "explanation": "Malformed code or JSON gives SyntaxError, an unavailable name gives ReferenceError, and an invalid operation on a value (calling a non-function, reading from null) gives TypeError.",
           "explanationDa": "Forkert kode eller JSON giver SyntaxError, et utilgængeligt navn giver ReferenceError, og en ugyldig handling på en værdi (kalde en ikke-funktion, læse fra null) giver TypeError.",
           "noteId": "web.js.16-debugging",
@@ -75922,10 +76124,10 @@
           "topics": [
             "web1.js-functions"
           ],
-          "prompt": "A recursive function without a working base case runs out of stack in the browser. What does the browser typically report?",
-          "promptDa": "En rekursiv funktion uden et virkende basistilfælde løber tør for stak i browseren. Hvad rapporterer browseren typisk?",
-          "explanation": "Browsers commonly report RangeError: Maximum call stack size exceeded when the call stack is exhausted.",
-          "explanationDa": "Browserne rapporterer typisk RangeError: Maximum call stack size exceeded, når kaldstakken er brugt op.",
+          "prompt": "When recursion exhausts the call stack in Chrome, what error is typically reported?",
+          "promptDa": "Hvilken fejl rapporterer Chrome typisk, når rekursion bruger hele kaldstakken?",
+          "explanation": "Chrome commonly reports RangeError: Maximum call stack size exceeded when recursion exhausts the call stack.",
+          "explanationDa": "Chrome rapporterer typisk RangeError: Maximum call stack size exceeded, når rekursion bruger hele kaldstakken.",
           "noteId": "web.js.17-recursion",
           "noteSection": "Stack limits",
           "provenance": {
@@ -76896,10 +77098,10 @@
           "topics": [
             "web1.js-dates-regex-timers"
           ],
-          "prompt": "Complete the statement that moves date to the same local clock time on the following local calendar day. date is a Date object.",
-          "promptDa": "Fuldfør sætningen, der flytter date til samme lokale klokkeslæt på den næste lokale kalenderdag. date er et Date-objekt.",
-          "explanation": "setDate(getDate() + 1) works in local calendar days, so month ends and daylight-saving transitions are handled. Adding 86,400,000 milliseconds would add exactly 24 hours instead.",
-          "explanationDa": "setDate(getDate() + 1) regner i lokale kalenderdage, så månedsskift og sommertid håndteres. At lægge 86.400.000 millisekunder til ville i stedet lægge præcis 24 timer til.",
+          "prompt": "Complete the statement that moves date to the same local clock time on the following local calendar day, when that time exists on the target day. date is a Date object.",
+          "promptDa": "Fuldfør sætningen, der flytter date til samme lokale klokkeslæt på den næste lokale kalenderdag, når klokkeslættet findes den dag. date er et Date-objekt.",
+          "explanation": "setDate(getDate() + 1) advances by a local calendar day, including month ends and daylight-saving transitions. If the target local time is skipped or ambiguous, JavaScript normalizes it according to Date’s local-time rules. Adding 86,400,000 milliseconds adds exactly 24 hours instead.",
+          "explanationDa": "setDate(getDate() + 1) går én lokal kalenderdag frem, også over månedsskift og sommertidsovergange. Hvis det lokale klokkeslæt springes over eller er tvetydigt, normaliserer JavaScript det efter Date-objektets regler for lokal tid. At lægge 86.400.000 millisekunder til giver i stedet præcis 24 timer.",
           "noteId": "web.js.18-dates",
           "noteSection": "Calendar days and daylight saving",
           "provenance": {
@@ -76940,10 +77142,10 @@
           "topics": [
             "web1.js-dates-regex-timers"
           ],
-          "prompt": "addOneDay should return the same local clock time on the following calendar day. On daylight-saving transition days it is one hour off. Mark the line with the bug.",
-          "promptDa": "addOneDay skal returnere samme lokale klokkeslæt på den næste kalenderdag. På dage med overgang til eller fra sommertid er den en time forkert. Markér linjen med fejlen.",
-          "explanation": "Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead.",
-          "explanationDa": "Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1).",
+          "prompt": "addOneDay should return the same local clock time on the following calendar day. It can be one hour off around daylight-saving transitions. Mark the line with the bug.",
+          "promptDa": "addOneDay skal returnere samme lokale klokkeslæt på den næste kalenderdag. Omkring overgangen til eller fra sommertid kan klokkeslættet afvige med en time. Markér linjen med fejlen.",
+          "explanation": "Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead. A skipped or ambiguous target time is still normalized by JavaScript.",
+          "explanationDa": "Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1). JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.",
           "noteId": "web.js.18-dates",
           "noteSection": "Calendar days and daylight saving",
           "provenance": {
@@ -83647,8 +83849,8 @@
           ],
           "prompt": "Why listen for submit on the form rather than only click on the submit button?",
           "promptDa": "Hvorfor lytte efter submit på formularen frem for kun click på submit-knappen?",
-          "explanation": "Submitting with the keyboard fires submit on the form without a click on the button, so the form listener catches every way of submitting.",
-          "explanationDa": "Indsendelse med tastaturet udløser submit på formularen uden klik på knappen, så formularens lytter fanger alle måder at indsende på.",
+          "explanation": "Retired: pressing Enter can activate the default submit button and fire its click event, so the claim that keyboard submission never clicks the button is unreliable.",
+          "explanationDa": "Udgået: Enter kan aktivere formularens standard-indsend-knap og udløse dens click-hændelse, så påstanden om, at tastaturindsendelse aldrig klikker på knappen, er upålidelig.",
           "noteId": "web.js.23-events",
           "noteSection": "Default actions and forms",
           "provenance": {
@@ -83679,6 +83881,55 @@
               "id": "option-4",
               "label": "preventDefault() only works on forms.",
               "labelDa": "preventDefault() virker kun på formularer."
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.23-events.submit-event-covers-requestsubmit",
+          "courseId": "web1",
+          "topics": [
+            "web1.js-events"
+          ],
+          "prompt": "Code submits the form with form.requestSubmit() without a button click. Which event should the form listen for?",
+          "promptDa": "Koden indsender formularen med form.requestSubmit() uden et knapklik. Hvilken hændelse skal formularen lytte efter?",
+          "explanation": "requestSubmit() runs the form submission process and fires submit; a button click listener does not cover this call.",
+          "explanationDa": "requestSubmit() gennemfører formularindsendelsen og udløser submit; en click-lytter på knappen dækker ikke dette kald.",
+          "noteId": "web.js.23-events",
+          "noteSection": "Default actions and forms",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/23 JavaScript Events.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The form’s submit event.",
+              "labelDa": "Formularens submit-hændelse."
+            },
+            {
+              "id": "option-2",
+              "label": "A click event on the submit button.",
+              "labelDa": "En click-hændelse på submit-knappen."
+            },
+            {
+              "id": "option-3",
+              "label": "A change event on the form.",
+              "labelDa": "En change-hændelse på formularen."
+            },
+            {
+              "id": "option-4",
+              "label": "A keydown event on the document.",
+              "labelDa": "En keydown-hændelse på dokumentet."
             }
           ],
           "grading": {
@@ -85332,8 +85583,8 @@
           ],
           "prompt": "Some cross-origin requests first send a preflight request. Which HTTP method does that preflight use?",
           "promptDa": "Nogle cross-origin-anmodninger sender først en preflight-anmodning. Hvilken HTTP-metode bruger den preflight?",
-          "explanation": "A preflight is an OPTIONS request that asks the server which cross-origin request is allowed. HEAD and GET cannot carry that question.",
-          "explanationDa": "En preflight er en OPTIONS-anmodning, der spørger serveren, hvilken cross-origin-anmodning der er tilladt. HEAD og GET kan ikke bære det spørgsmål.",
+          "explanation": "A CORS preflight is sent as an OPTIONS request so the browser can check whether the cross-origin request is allowed.",
+          "explanationDa": "En CORS-preflight sendes som en OPTIONS-anmodning, så browseren kan kontrollere, om cross-origin-anmodningen er tilladt.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "CORS and the Same-Origin Policy",
           "provenance": {
@@ -85426,10 +85677,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "A login form sends the password in a POST body over plain HTTP. What does the POST method protect?",
-          "promptDa": "En login-formular sender adgangskoden i en POST-body over almindelig HTTP. Hvad beskytter POST-metoden?",
-          "explanation": "POST keeps the password out of the address bar, but HTTP does not encrypt the body. The connection still needs HTTPS.",
-          "explanationDa": "POST holder adgangskoden ude af adresselinjen, men HTTP krypterer ikke bodyen. Forbindelsen kræver stadig HTTPS.",
+          "prompt": "A login form sends the password in a POST body over plain HTTP instead of putting it in the URL. What does that avoid, and what protection is still missing?",
+          "promptDa": "En login-formular sender adgangskoden i en POST-body over almindelig HTTP i stedet for at placere den i URL’en. Hvad undgår det, og hvilken beskyttelse mangler stadig?",
+          "explanation": "Putting the password in the request body keeps it out of the URL; that is not encryption. HTTPS is still needed to protect it in transit.",
+          "explanationDa": "Når adgangskoden placeres i anmodningens body, holdes den ude af URL’en; det er ikke kryptering. HTTPS er stadig nødvendigt for at beskytte den under overførslen.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "HTTPS and Secure Contexts",
           "provenance": {
@@ -87021,8 +87272,8 @@
           ],
           "prompt": "The code reads the body twice. What is the problem?",
           "promptDa": "Koden læser bodyen to gange. Hvad er problemet?",
-          "explanation": "Reading the body consumes its stream. Parse the text yourself or clone the response before reading if two consumers are needed.",
-          "explanationDa": "Læsning af bodyen forbruger dens stream. Parse teksten selv, eller klon svaret før læsning, hvis to forbrugere er nødvendige.",
+          "explanation": "Retired: response.text() consumes the body, so response.json() rejects on the second read; it does not return an empty body.",
+          "explanationDa": "Udgået: response.text() forbruger bodyen, så response.json() afvises ved den anden læsning; den returnerer ikke en tom body.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "The `Response` object",
           "provenance": {
@@ -87057,6 +87308,61 @@
           ],
           "material": {
             "id": "web1.web.js.28-fetch-api.body-read-once.code",
+            "type": "code",
+            "language": "javascript",
+            "content": "const response = await fetch(\"/data.json\");\nconst text = await response.text();\nconst data = await response.json();"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.28-fetch-api.body-read-once-after-consumption",
+          "courseId": "web1",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "prompt": "response.text() has consumed the response body. What happens when response.json() is called next?",
+          "promptDa": "response.text() har forbrugt response-bodyen. Hvad sker der, når response.json() kaldes bagefter?",
+          "explanation": "A Response body is a single-use stream. Choose one reader, parse the text yourself, or clone the response before consuming it twice.",
+          "explanationDa": "En Response-body er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.",
+          "noteId": "web.js.28-fetch-api",
+          "noteSection": "The `Response` object",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/28 JavaScript Fetch API.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Its promise rejects with a TypeError because the body has already been consumed.",
+              "labelDa": "Dens promise afvises med en TypeError, fordi bodyen allerede er forbrugt."
+            },
+            {
+              "id": "option-2",
+              "label": "It resolves with null.",
+              "labelDa": "Den opfyldes med null."
+            },
+            {
+              "id": "option-3",
+              "label": "It reads the cached body again and parses it.",
+              "labelDa": "Den læser den cachede body igen og parser den."
+            },
+            {
+              "id": "option-4",
+              "label": "It rejects with a JSON syntax error before reading the body.",
+              "labelDa": "Den afvises med en JSON-syntaksfejl, før den læser bodyen."
+            }
+          ],
+          "material": {
+            "id": "web1.web.js.28-fetch-api.body-read-once-after-consumption.code",
             "type": "code",
             "language": "javascript",
             "content": "const response = await fetch(\"/data.json\");\nconst text = await response.text();\nconst data = await response.json();"
@@ -88000,8 +88306,8 @@
           ],
           "prompt": "Is each statement about fetch options true or false?",
           "promptDa": "Er hvert udsagn om fetch-indstillinger sandt eller falsk?",
-          "explanation": "GET and HEAD have no body, credentials defaults to \"same-origin\", and some headers are controlled by the browser. Leave the CORS behaviour in place rather than setting mode.",
-          "explanationDa": "GET og HEAD har ingen body, credentials er som standard \"same-origin\", og nogle headere styres af browseren. Lad CORS-adfærden være i stedet for at sætte mode.",
+          "explanation": "Fetch requests using GET or HEAD cannot have a body, credentials defaults to \"same-origin\", and some headers are controlled by the browser. Leave the CORS behaviour in place rather than setting mode.",
+          "explanationDa": "Fetch-anmodninger med GET eller HEAD kan ikke have en body, credentials er som standard \"same-origin\", og nogle headere styres af browseren. Lad CORS-adfærden være i stedet for at sætte mode.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "Request options",
           "provenance": {
@@ -90483,8 +90789,8 @@
           ],
           "prompt": "A page request fails because of CORS. Which statement about the browser tools is correct?",
           "promptDa": "En sideanmodning fejler på grund af CORS. Hvilket udsagn om browserens værktøjer er korrekt?",
-          "explanation": "The Network panel exposes the HTTP exchange, including status, headers and body, while the console reports the CORS failure. Neither fixes the missing server permission.",
-          "explanationDa": "Network-panelet viser HTTP-udvekslingen, inklusive status, headers og body, mens konsollen rapporterer CORS-fejlen. Ingen af dem løser den manglende servertilladelse.",
+          "explanation": "Retired: response details in DevTools vary by browser and failure; the Network panel cannot be assumed to expose every blocked response body.",
+          "explanationDa": "Udgået: svardetaljer i DevTools varierer efter browser og fejl; man kan ikke gå ud fra, at Network-panelet viser alle blokerede response-bodyer.",
           "noteId": "web.js.30-consuming-web-apis",
           "noteSection": "Browser access and CORS",
           "provenance": {
@@ -90515,6 +90821,55 @@
               "id": "option-4",
               "label": "The Network panel cannot show headers for failed requests.",
               "labelDa": "Network-panelet kan ikke vise headers for fejlede anmodninger."
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.30-consuming-web-apis.diagnose-cors-request",
+          "courseId": "web1",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "prompt": "A cross-origin request is blocked by CORS. Which tool pairing is useful, while accounting for browser-dependent response details?",
+          "promptDa": "En cross-origin-anmodning blokeres af CORS. Hvilken kombination af værktøjer er nyttig, når man tager højde for browserafhængige svardetaljer?",
+          "explanation": "The Network panel helps inspect the request and any preflight, and the Console reports the CORS failure. Browser tools may not expose every response detail.",
+          "explanationDa": "Network-panelet hjælper med at undersøge anmodningen og en eventuel preflight, og Console rapporterer CORS-fejlen. Browserens værktøjer viser muligvis ikke alle svardetaljer.",
+          "noteId": "web.js.30-consuming-web-apis",
+          "noteSection": "Browser access and CORS",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/30 Consuming Web APIs.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Use Network to inspect the request and any preflight; use Console for the CORS error. Response details may vary.",
+              "labelDa": "Brug Network til at undersøge anmodningen og en eventuel preflight; brug Console til CORS-fejlen. Svardetaljer kan variere."
+            },
+            {
+              "id": "option-2",
+              "label": "Use Console for the full blocked response body; Network hides the request.",
+              "labelDa": "Brug Console til hele den blokerede response-body; Network skjuler anmodningen."
+            },
+            {
+              "id": "option-3",
+              "label": "Use neither; CORS failures are never reported in browser tools.",
+              "labelDa": "Brug ingen af dem; CORS-fejl rapporteres aldrig i browserens værktøjer."
+            },
+            {
+              "id": "option-4",
+              "label": "Use Network only after success; it cannot show failed requests.",
+              "labelDa": "Brug kun Network efter succes; den kan ikke vise fejlede anmodninger."
             }
           ],
           "grading": {
@@ -92114,7 +92469,7 @@
             {
               "id": "row-2",
               "label": "await blocks the whole page until the promise settles.",
-              "labelDa": "await blokerer hele siden, indtil løftet er opgjort."
+              "labelDa": "await blokerer hele siden, indtil det afventede promise er blevet opfyldt eller afvist."
             },
             {
               "id": "row-3",
@@ -92168,7 +92523,7 @@
             {
               "id": "option-2",
               "label": "It freezes until the await finishes.",
-              "labelDa": "Den fryser, indtil await-udtrykket er opgjort."
+              "labelDa": "Den fryser, indtil await er færdig med at vente."
             },
             {
               "id": "option-3",
@@ -92249,8 +92604,8 @@
           ],
           "prompt": "store.write() returns a promise that rejects later. What does the try block do?",
           "promptDa": "store.write() returnerer et løfte, der afvises senere. Hvad gør try-blokken?",
-          "explanation": "A try block only catches rejections from promises it awaits (or gives a handler to). An unawaited promise escapes the try and becomes an unhandled rejection.",
-          "explanationDa": "En try-blok fanger kun afvisninger fra løfter, den afventer (eller giver en handler). Et uafventet løfte undslipper try og bliver en uhåndteret afvisning.",
+          "explanation": "Using await inside try would throw the rejection at that point so the catch block could handle it. Here store.write() returns immediately, and the later rejection goes unhandled.",
+          "explanationDa": "Med await inde i try ville afvisningen kaste en fejl dér, så catch-blokken kunne håndtere den. Her returnerer store.write() med det samme, og afvisningen håndteres derfor ikke.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "`try`, `catch`, and `finally`",
           "provenance": {
@@ -92275,7 +92630,7 @@
             {
               "id": "option-3",
               "label": "It pauses save() until the promise settles.",
-              "labelDa": "Den sætter save() på pause, indtil løftet er opgjort."
+              "labelDa": "Den sætter save() på pause, indtil det returnerede promise er blevet opfyldt eller afvist."
             },
             {
               "id": "option-4",
@@ -92346,8 +92701,8 @@
           ],
           "prompt": "Is each statement about async error handling true or false?",
           "promptDa": "Er hvert udsagn om asynkron fejlhåndtering sandt eller falsk?",
-          "explanation": "Only awaited (or handled) promises are caught by the surrounding try; finally runs whether the try block succeeded or failed.",
-          "explanationDa": "Kun afventede (eller håndterede) løfter fanges af den omgivende try; finally kører, uanset om try-blokken lykkedes eller fejlede.",
+          "explanation": "When a promise awaited inside try rejects, await throws and the catch block handles the error. The finally block runs whether the try block succeeds or fails.",
+          "explanationDa": "Hvis et promise afvises, mens try-blokken afventer det, kaster await en fejl, som catch-blokken håndterer. finally-blokken kører både ved succes og ved fejl.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "`try`, `catch`, and `finally`",
           "provenance": {
@@ -92409,7 +92764,7 @@
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
           "explanation": "Promise.all() resolves with the results in the input array’s order, even though the second promise settled first.",
-          "explanationDa": "Promise.all() opgøres med resultaterne i inputrækkefølgen, selv om det andet løfte blev opgjort først.",
+          "explanationDa": "Promise.all() giver resultaterne i samme rækkefølge som i input-arrayet, selv om det andet promise bliver opfyldt først.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Sequential and concurrent operations",
           "provenance": {
@@ -92803,10 +93158,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "What is logged? The code runs when /data.json is served with status 200.",
-          "promptDa": "Hvad bliver logget? Koden kører, når /data.json serveres med status 200.",
+          "prompt": "What is logged? The server returns HTTP 200 for /data.json with the JSON body {\"topic\": \"CSS\"}.",
+          "promptDa": "Hvad bliver logget? Serveren svarer på /data.json med HTTP-status 200 og JSON-indholdet {\"topic\": \"CSS\"}.",
           "explanation": "fetch resolves with a Response; ok is true, so the status check passes, the body is parsed as JSON, and data.topic is logged.",
-          "explanationDa": "fetch opgøres med et Response-objekt; ok er true, så statuskontrollen går igennem, indholdet parses som JSON, og data.topic logges.",
+          "explanationDa": "fetch giver et Response-objekt med ok sat til true. Koden læser derefter svaret som JSON og logger værdien af data.topic, som er CSS.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Fetching data",
           "provenance": {
@@ -92859,8 +93214,8 @@
           ],
           "prompt": "What is logged? The code runs when the server answers /data.json with status 404.",
           "promptDa": "Hvad bliver logget? Koden kører, når serveren svarer /data.json med status 404.",
-          "explanation": "HTTP error statuses do not reject fetch automatically. The response still resolves, ok is false, and the thrown Error carries the message \"HTTP 404\" to the catch.",
-          "explanationDa": "HTTP-fejlstatus får ikke fetch til automatisk at afvise. Svaret opgøres stadig, ok er false, og den kastede Error bærer beskeden \"HTTP 404\" hen til catch.",
+          "explanation": "fetch gives you a Response object for HTTP 404. Its ok property is false, so the code throws an error and catch logs \"HTTP 404\".",
+          "explanationDa": "fetch giver et Response-objekt ved HTTP-status 404. Egenskaben ok er false, så koden kaster en fejl, og catch logger \"HTTP 404\".",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Fetching data",
           "provenance": {
@@ -92913,8 +93268,8 @@
           ],
           "prompt": "A server answers a fetch() with status 500. What does `const response = await fetch(url)` do?",
           "promptDa": "En server svarer på et fetch()-kald med status 500. Hvad gør `const response = await fetch(url)`?",
-          "explanation": "Only network-level failures reject fetch; HTTP error statuses still resolve. That is why the response.ok check is still necessary with await.",
-          "explanationDa": "Det er kun fejl på netværksniveau, der får fetch til at afvise; HTTP-fejlstatus opgøres stadig. Derfor er kontrollen med response.ok stadig nødvendig sammen med await.",
+          "explanation": "An HTTP 500 response fulfills the fetch promise and sets response.ok to false. Check response.ok after await to detect an HTTP error status.",
+          "explanationDa": "Ved HTTP-status 500 bliver fetch-kaldets promise opfyldt med et svar, hvor response.ok er false. Kontrollér response.ok efter await for at opdage en HTTP-fejlstatus.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Fetching data",
           "provenance": {
@@ -92929,7 +93284,7 @@
             {
               "id": "option-1",
               "label": "It resolves with a Response whose ok is false and status is 500.",
-              "labelDa": "Den opgøres med et Response-objekt, hvor ok er false, og status er 500."
+              "labelDa": "response bliver et Response-objekt med ok sat til false og status sat til 500."
             },
             {
               "id": "option-2",
@@ -95491,8 +95846,8 @@
           ],
           "prompt": "Does each review note contain a complete finding: observation, consequence and principle?",
           "promptDa": "Indeholder hver anmeldelse et fuldstændigt fund: observation, konsekvens og princip?",
-          "explanation": "A complete finding links a concrete observation to its effect on the user and to a principle. A bare observation or a vague judgement lacks at least one of the three parts.",
-          "explanationDa": "Et fuldstændigt fund forbinder en konkret observation med dens virkning for brugeren og med et princip. En nøgen observation eller en vag vurdering mangler mindst en af de tre dele.",
+          "explanation": "Retired: this row said required fields could be submitted empty, but native browser validation blocks submission when they are empty. The replacement tests a genuinely missing required constraint.",
+          "explanationDa": "Udgået: denne række påstod, at obligatoriske felter kunne indsendes tomme, men browserens native validering blokerer indsendelsen. Erstatningen tester en manglende required-begrænsning.",
           "noteId": "web.css.24-heuristic-evaluation",
           "noteSection": "Describing a Finding",
           "provenance": {
@@ -95516,6 +95871,69 @@
               "id": "row-1",
               "label": "The submit button stays enabled while required fields are empty, so incomplete forms are sent; this conflicts with error prevention.",
               "labelDa": "Indsend-knappen forbliver aktiv, mens obligatoriske felter er tomme, så ufuldstændige formularer sendes; dette strider imod fejlforebyggelse."
+            },
+            {
+              "id": "row-2",
+              "label": "The Cancel button is on the left.",
+              "labelDa": "Annuller-knappen står til venstre."
+            },
+            {
+              "id": "row-3",
+              "label": "The form is confusing.",
+              "labelDa": "Formularen er forvirrende."
+            },
+            {
+              "id": "row-4",
+              "label": "The date field rejects 31 February with only a red border, so users cannot tell what is wrong; this conflicts with recognising, diagnosing, and recovering from errors.",
+              "labelDa": "Datofeltet afviser 31. februar med kun en rød ramme, så brugerne ikke kan se, hvad der er galt; dette strider imod genkendelse, diagnosticering og rettelse af fejl."
+            }
+          ],
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "row-1": "Complete",
+              "row-2": "Incomplete",
+              "row-3": "Incomplete",
+              "row-4": "Complete"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.24-heuristic-evaluation.complete-finding-required-constraints",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-design-ux"
+          ],
+          "prompt": "Classify each review note: does it contain an observation, its consequence for the user, and the relevant principle?",
+          "promptDa": "Klassificér hver anmeldelse: indeholder den en observation, dens konsekvens for brugeren og det relevante princip?",
+          "explanation": "A complete finding links a concrete observation to its effect on the user and to a principle. A bare observation or a vague judgement lacks at least one of the three parts.",
+          "explanationDa": "Et fuldstændigt fund forbinder en konkret observation med dens virkning for brugeren og med et princip. En nøgen observation eller en vag vurdering mangler mindst en af de tre dele.",
+          "noteId": "web.css.24-heuristic-evaluation",
+          "noteSection": "Describing a Finding",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/24 Web Heuristic Evaluation.md"
+            ]
+          },
+          "type": "matrix",
+          "columns": [
+            "Complete",
+            "Incomplete"
+          ],
+          "columnsDa": [
+            "Fuldstændigt",
+            "Ufuldstændigt"
+          ],
+          "rows": [
+            {
+              "id": "row-1",
+              "label": "The order form has no required attributes on fields needed to place an order, so the browser allows it to be submitted with those fields empty; this conflicts with error prevention.",
+              "labelDa": "Ordreformularen mangler required-attributter på felter, der er nødvendige for at afgive en ordre, så browseren tillader, at formularen indsendes med felterne tomme; det strider imod fejlforebyggelse."
             },
             {
               "id": "row-2",
@@ -97642,10 +98060,10 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "A style attribute sets color: teal !important on the element. The site stylesheet sets .note { color: plum !important; } on the same element. Which colour wins?",
-          "promptDa": "En style-attribut sætter color: teal !important på elementet. Sitets stylesheet sætter .note { color: plum !important; } på samme element. Hvilken farve vinder?",
-          "explanation": "An inline !important sits at the top of the author origin. Only important user or user-agent rules and running transitions can still override it.",
-          "explanationDa": "En inline !important ligger i toppen af forfatter-oprindelsen. Kun vigtige bruger- eller brugeragent-regler og kørende transitions kan stadig slå den.",
+          "prompt": "An element has class=\"note\" and style=\"color: teal !important\". The site stylesheet has .note { color: plum !important; }. Which colour wins?",
+          "promptDa": "Et element har class=\"note\" og style=\"color: teal !important\". Sitets stylesheet har .note { color: plum !important; }. Hvilken farve vinder?",
+          "explanation": "Both declarations are author styles marked !important. Among them, the inline declaration takes priority over stylesheet rules, including rules inside cascade layers.",
+          "explanationDa": "Begge deklarationer kommer fra webstedets egen kode og bruger !important. Inline-deklarationen har forrang over regler i stylesheetet, også når reglerne står i et kaskadelag.",
           "noteId": "web.css.03-cascade-and-specificity",
           "noteSection": "Layers and inline declarations",
           "provenance": {
@@ -97670,7 +98088,7 @@
             {
               "id": "option-3",
               "label": "Teal — no author stylesheet declaration can beat an inline !important",
-              "labelDa": "Turkis — ingen forfatter-erklæring i et stylesheet kan slå en inline !important"
+              "labelDa": "Turkis — ingen regel i webstedets stylesheet har forrang over inline !important"
             },
             {
               "id": "option-4",
@@ -98270,8 +98688,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Two @scope rules both match an element and their selectors are equally specific. The element is closer (fewer ancestor hops) to the first rule’s scope root. Which rule supplies the value?",
-          "promptDa": "To @scope-regler matcher begge elementet, og deres selektorer er lige specifikke. Elementet er nærmere (færre forældrehop) til den første regels scope-rod. Hvilken regel leverer værdien?",
+          "prompt": "Two @scope rules in the same origin, importance level and cascade layer both match an element, and their selectors are equally specific. The element is closer (fewer ancestor hops) to the first rule’s scope root. Which rule supplies the value?",
+          "promptDa": "To @scope-regler i samme oprindelse, vigtighed og kaskadelag matcher begge elementet, og deres selektorer er lige specifikke. Elementet er tættere på den første regels scope-rod (der er færre forældrehop). Hvilken regel leverer værdien?",
           "explanation": "When specificity ties, @scope proximity counts the ancestor hops to the scoping root and the nearer scope wins. The scope root itself does not add selector specificity.",
           "explanationDa": "Når specificiteten udligner, tæller @scope-nærheden antallet af forældrehop til scope-roden, og den nærmere vinder. Scope-roden tilføjer ikke selv selektorspecificitet.",
           "noteId": "web.css.03-cascade-and-specificity",
@@ -98390,7 +98808,7 @@
             {
               "id": "option-1",
               "label": "Keep selectors small instead of stacking IDs and !important declarations",
-              "labelDa": "Hold selektorerne små i stedet for at stakle id’er og !important-erklæringer"
+              "labelDa": "Hold selektorerne små i stedet for at ophobe id’er og !important-erklæringer"
             },
             {
               "id": "option-2",
@@ -100823,7 +101241,7 @@
             "web1.css-fundamentals"
           ],
           "prompt": "A paragraph of ordinary 16px regular text sits on a coloured background. Which WCAG AA contrast ratio should it meet?",
-          "promptDa": "Et afsnit med almindelig 16px regular-tekst står på en farvet baggrund. Hvilket WCAG AA-kontrastforhold bør det opfylde?",
+          "promptDa": "Et afsnit med almindelig tekst på 16px og normal skriftvægt står på en farvet baggrund. Hvilket WCAG AA-kontrastforhold bør det opfylde?",
           "explanation": "WCAG AA asks for 4.5:1 for ordinary text; 3:1 applies to large text and to visual information needed to identify UI components and states.",
           "explanationDa": "WCAG AA kræver 4,5:1 for almindelig tekst; 3:1 gælder stor tekst og visuel information, der er nødvendig for at identificere UI-komponenter og tilstande.",
           "noteId": "web.css.07-colors",
@@ -100871,9 +101289,9 @@
             "web1.css-fundamentals"
           ],
           "prompt": "A heading is 20px bold. Which ratio applies to it under AA, and why?",
-          "promptDa": "En overskrift er 20px bold. Hvilket forhold gælder for den under AA, og hvorfor?",
+          "promptDa": "En overskrift er 20px og fed. Hvilket forhold gælder for den under AA, og hvorfor?",
           "explanation": "Large text under AA is at least 24 CSS pixels regular or about 18.67 CSS pixels bold, and needs 3:1. At 20px bold the heading is large text.",
-          "explanationDa": "Stor tekst under AA er mindst 24 CSS-pixels regular eller omkring 18,67 CSS-pixels bold og behøver 3:1. Ved 20px bold er overskriften stor tekst.",
+          "explanationDa": "Stor tekst under AA er mindst 24 CSS-pixels med normal skriftvægt eller omkring 18,67 CSS-pixels med fed skrift og kræver 3:1. Ved 20px med fed skrift er overskriften stor tekst.",
           "noteId": "web.css.07-colors",
           "noteSection": "Contrast and meaning",
           "provenance": {
@@ -100888,7 +101306,7 @@
             {
               "id": "option-1",
               "label": "3:1 — large text starts at 24px regular or about 18.67px bold",
-              "labelDa": "3:1 — stor tekst begynder ved 24px regular eller omkring 18,67px bold"
+              "labelDa": "3:1 — stor tekst begynder ved 24px med normal skriftvægt eller omkring 18,67px med fed skrift"
             },
             {
               "id": "option-2",

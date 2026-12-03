@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.js.13-null-and-undefined';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
 
 export const pool: NotePool = {
@@ -44,7 +46,7 @@ export const pool: NotePool = {
         da: 'En manglende egenskab, et manglende argument eller en manglende returværdi giver undefined, men læses et navn, der aldrig er erklæret, kastes en ReferenceError.',
       },
     }),
-    b.categorise({
+    retire(b.categorise({
       slug: 'undefined-or-null-source',
       section: 'Where `undefined` comes from',
       prompt: {
@@ -63,8 +65,27 @@ export const pool: NotePool = {
         [{ en: 'The chosen item right after the user empties the selection', da: 'Det valgte element lige efter, at brugeren tømmer valget' }, 1],
       ],
       explanation: {
-        en: 'Missing values arrive as undefined; null is what code or a browser API sets on purpose to say "nothing here".',
-        da: 'Manglende værdier kommer som undefined; null er, hvad kode eller en browser-API selv sætter for at sige "intet her".',
+        en: 'This item was retired because “empties the selection” names no API or return behavior. Do not infer null from an unspecified cleared selection; use a documented API result instead. Saved attempts keep their original score.',
+        da: 'Dette punkt er pensioneret, fordi “tømmer valget” ikke angiver nogen API eller returadfærd. Udled ikke null af et uspecificeret tømt valg; brug i stedet resultatet fra en dokumenteret API. Gemte forsøg beholder deres oprindelige point.',
+      },
+    })),
+    b.single({
+      slug: 'window-prompt-cancelled',
+      section: 'Where `undefined` comes from',
+      prompt: {
+        en: 'What does window.prompt() return when the user cancels it?',
+        da: 'Hvad returnerer window.prompt(), når brugeren annullerer det?',
+      },
+      options: [
+        { en: 'null', da: 'null' },
+        { en: 'undefined', da: 'undefined' },
+        { en: 'An empty string', da: 'En tom streng' },
+        { en: 'false', da: 'false' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'window.prompt() returns null when cancelled. If the user submits the dialog with no text, it returns an empty string instead.',
+        da: 'window.prompt() returnerer null, når dialogen annulleres. Hvis brugeren sender dialogen uden tekst, returnerer den i stedet en tom streng.',
       },
     }),
 

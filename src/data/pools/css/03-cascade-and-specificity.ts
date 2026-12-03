@@ -263,8 +263,8 @@ export const pool: NotePool = {
       slug: 'inline-important-ceiling',
       section: 'Layers and inline declarations',
       prompt: {
-        en: 'A style attribute sets color: teal !important on the element. The site stylesheet sets .note { color: plum !important; } on the same element. Which colour wins?',
-        da: 'En style-attribut s\u00e6tter color: teal !important p\u00e5 elementet. Sitets stylesheet s\u00e6tter .note { color: plum !important; } p\u00e5 samme element. Hvilken farve vinder?',
+        en: 'An element has class="note" and style="color: teal !important". The site stylesheet has .note { color: plum !important; }. Which colour wins?',
+        da: 'Et element har class="note" og style="color: teal !important". Sitets stylesheet har .note { color: plum !important; }. Hvilken farve vinder?',
       },
       options: [
         { en: 'Plum \u2014 stylesheet rules beat style attributes', da: 'Lyslilla \u2014 stylesheet-regler sl\u00e5r style-attributter' },
@@ -274,14 +274,14 @@ export const pool: NotePool = {
         },
         {
           en: 'Teal \u2014 no author stylesheet declaration can beat an inline !important',
-          da: 'Turkis \u2014 ingen forfatter-erkl\u00e6ring i et stylesheet kan sl\u00e5 en inline !important',
+          da: 'Turkis — ingen regel i webstedets stylesheet har forrang over inline !important',
         },
         { en: 'Neither \u2014 two important declarations conflict', da: 'Ingen \u2014 to vigtige erkl\u00e6ringer strider' },
       ],
       answer: 2,
       explanation: {
-        en: 'An inline !important sits at the top of the author origin. Only important user or user-agent rules and running transitions can still override it.',
-        da: 'En inline !important ligger i toppen af forfatter-oprindelsen. Kun vigtige bruger- eller brugeragent-regler og k\u00f8rende transitions kan stadig sl\u00e5 den.',
+        en: 'Both declarations are author styles marked !important. Among them, the inline declaration takes priority over stylesheet rules, including rules inside cascade layers.',
+        da: 'Begge deklarationer kommer fra webstedets egen kode og bruger !important. Inline-deklarationen har forrang over regler i stylesheetet, også når reglerne står i et kaskadelag.',
       },
     }),
     b.annotate({
@@ -548,8 +548,8 @@ export const pool: NotePool = {
       slug: 'scope-proximity',
       section: 'Scoping proximity and source order',
       prompt: {
-        en: 'Two @scope rules both match an element and their selectors are equally specific. The element is closer (fewer ancestor hops) to the first rule\u2019s scope root. Which rule supplies the value?',
-        da: 'To @scope-regler matcher begge elementet, og deres selektorer er lige specifikke. Elementet er n\u00e6rmere (f\u00e6rre for\u00e6ldrehop) til den f\u00f8rste regels scope-rod. Hvilken regel leverer v\u00e6rdien?',
+        en: 'Two @scope rules in the same origin, importance level and cascade layer both match an element, and their selectors are equally specific. The element is closer (fewer ancestor hops) to the first rule\u2019s scope root. Which rule supplies the value?',
+        da: 'To @scope-regler i samme oprindelse, vigtighed og kaskadelag matcher begge elementet, og deres selektorer er lige specifikke. Elementet er t\u00e6ttere p\u00e5 den f\u00f8rste regels scope-rod (der er f\u00e6rre for\u00e6ldrehop). Hvilken regel leverer v\u00e6rdien?',
       },
       options: [
         { en: 'The rule that appears later in the stylesheet', da: 'Reglen, der st\u00e5r senere i stylesheetet' },
@@ -611,7 +611,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'Keep selectors small instead of stacking IDs and !important declarations',
-          da: 'Hold selektorerne sm\u00e5 i stedet for at stakle id\u2019er og !important-erkl\u00e6ringer',
+          da: 'Hold selektorerne sm\u00e5 i stedet for at ophobe id\u2019er og !important-erkl\u00e6ringer',
         },
         { en: 'Use cascade layers for broad ordering', da: 'Brug kaskadelag til den grove r\u00e6kkef\u00f8lge' },
         {

@@ -442,8 +442,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A preflight is an OPTIONS request that asks the server which cross-origin request is allowed. HEAD and GET cannot carry that question.',
-        da: 'En preflight er en OPTIONS-anmodning, der spørger serveren, hvilken cross-origin-anmodning der er tilladt. HEAD og GET kan ikke bære det spørgsmål.',
+        en: 'A CORS preflight is sent as an OPTIONS request so the browser can check whether the cross-origin request is allowed.',
+        da: 'En CORS-preflight sendes som en OPTIONS-anmodning, så browseren kan kontrollere, om cross-origin-anmodningen er tilladt.',
       },
     }),
     b.single({
@@ -471,8 +471,8 @@ export const pool: NotePool = {
       slug: 'post-body-not-encrypted',
       section: 'HTTPS and Secure Contexts',
       prompt: {
-        en: 'A login form sends the password in a POST body over plain HTTP. What does the POST method protect?',
-        da: 'En login-formular sender adgangskoden i en POST-body over almindelig HTTP. Hvad beskytter POST-metoden?',
+        en: 'A login form sends the password in a POST body over plain HTTP instead of putting it in the URL. What does that avoid, and what protection is still missing?',
+        da: 'En login-formular sender adgangskoden i en POST-body over almindelig HTTP i stedet for at placere den i URL’en. Hvad undgår det, og hvilken beskyttelse mangler stadig?',
       },
       options: [
         { en: 'It keeps the password out of the address bar, but does not encrypt the connection.', da: 'Den holder adgangskoden ude af adresselinjen, men krypterer ikke forbindelsen.' },
@@ -482,8 +482,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'POST keeps the password out of the address bar, but HTTP does not encrypt the body. The connection still needs HTTPS.',
-        da: 'POST holder adgangskoden ude af adresselinjen, men HTTP krypterer ikke bodyen. Forbindelsen kræver stadig HTTPS.',
+        en: 'Putting the password in the request body keeps it out of the URL; that is not encryption. HTTPS is still needed to protect it in transit.',
+        da: 'Når adgangskoden placeres i anmodningens body, holdes den ude af URL’en; det er ikke kryptering. HTTPS er stadig nødvendigt for at beskytte den under overførslen.',
       },
     }),
     b.single({

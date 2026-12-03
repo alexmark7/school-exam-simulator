@@ -201,8 +201,8 @@ export const pool: NotePool = {
       slug: 'error-type-causes',
       section: 'Error types and stack traces',
       prompt: {
-        en: 'Sort each situation into the error type it typically produces.',
-        da: 'Sortér hver situation i den fejltype, den typisk giver.',
+        en: 'Assume JSON with a trailing comma is passed to JSON.parse(), and a misspelled function name is undeclared. Sort each situation into the error type it typically produces.',
+        da: 'Antag, at JSON med et afsluttende komma sendes til JSON.parse(), og at et fejlstavet funktionsnavn ikke er deklareret. Sortér hver situation i den fejltype, den typisk giver.',
       },
       categories: [
         { en: 'SyntaxError', da: 'SyntaxError' },

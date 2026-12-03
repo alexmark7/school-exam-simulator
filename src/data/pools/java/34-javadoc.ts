@@ -1068,8 +1068,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '*.java expands to source files in the current directory only. For the named package, use `javadoc -d docs -sourcepath src com.example.arithmetic` instead.',
-        da: '*.java udvides kun til kildefiler i det aktuelle katalog. Til den navngivne pakke skal man i stedet bruge `javadoc -d docs -sourcepath src com.example.arithmetic`.',
+        en: '*.java expands to source files in the current directory only. To document the package under com/example, use `javadoc -d docs -sourcepath src com.example` instead.',
+        da: '*.java udvides kun til kildefiler i det aktuelle katalog. For at dokumentere pakken under com/example skal man i stedet bruge `javadoc -d docs -sourcepath src com.example`.',
       },
     }),
     b.matrix({

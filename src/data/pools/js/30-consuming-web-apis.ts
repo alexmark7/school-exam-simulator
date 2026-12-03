@@ -536,23 +536,45 @@ export const pool: NotePool = {
         da: 'Et offentligt endpoint er ikke nødvendigvis læsbart fra enhver hjemmeside; serveren skal tillade cross-origin-browseradgang via CORS. En kommandolinjeanmodning omgår den browserregel.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'network-panel-and-console',
+        section: 'Browser access and CORS',
+        prompt: {
+          en: 'A page request fails because of CORS. Which statement about the browser tools is correct?',
+          da: 'En sideanmodning fejler på grund af CORS. Hvilket udsagn om browserens værktøjer er korrekt?',
+        },
+        options: [
+          { en: 'The Network panel shows HTTP status, response headers and body; the console can report the CORS failure.', da: 'Network-panelet viser HTTP-status, svarshoveder og body; konsollen kan rapportere CORS-fejlen.' },
+          { en: 'The console shows the full response body, and the Network panel hides it.', da: 'Konsollen viser hele svarets body, og Network-panelet skjuler den.' },
+          { en: 'CORS failures never appear in the console.', da: 'CORS-fejl vises aldrig i konsollen.' },
+          { en: 'The Network panel cannot show headers for failed requests.', da: 'Network-panelet kan ikke vise headers for fejlede anmodninger.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Retired: response details in DevTools vary by browser and failure; the Network panel cannot be assumed to expose every blocked response body.',
+          da: 'Udgået: svardetaljer i DevTools varierer efter browser og fejl; man kan ikke gå ud fra, at Network-panelet viser alle blokerede response-bodyer.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'network-panel-and-console',
+      slug: 'diagnose-cors-request',
       section: 'Browser access and CORS',
       prompt: {
-        en: 'A page request fails because of CORS. Which statement about the browser tools is correct?',
-        da: 'En sideanmodning fejler på grund af CORS. Hvilket udsagn om browserens værktøjer er korrekt?',
+        en: 'A cross-origin request is blocked by CORS. Which tool pairing is useful, while accounting for browser-dependent response details?',
+        da: 'En cross-origin-anmodning blokeres af CORS. Hvilken kombination af værktøjer er nyttig, når man tager højde for browserafhængige svardetaljer?',
       },
       options: [
-        { en: 'The Network panel shows HTTP status, response headers and body; the console can report the CORS failure.', da: 'Network-panelet viser HTTP-status, svarshoveder og body; konsollen kan rapportere CORS-fejlen.' },
-        { en: 'The console shows the full response body, and the Network panel hides it.', da: 'Konsollen viser hele svarets body, og Network-panelet skjuler den.' },
-        { en: 'CORS failures never appear in the console.', da: 'CORS-fejl vises aldrig i konsollen.' },
-        { en: 'The Network panel cannot show headers for failed requests.', da: 'Network-panelet kan ikke vise headers for fejlede anmodninger.' },
+        { en: 'Use Network to inspect the request and any preflight; use Console for the CORS error. Response details may vary.', da: 'Brug Network til at undersøge anmodningen og en eventuel preflight; brug Console til CORS-fejlen. Svardetaljer kan variere.' },
+        { en: 'Use Console for the full blocked response body; Network hides the request.', da: 'Brug Console til hele den blokerede response-body; Network skjuler anmodningen.' },
+        { en: 'Use neither; CORS failures are never reported in browser tools.', da: 'Brug ingen af dem; CORS-fejl rapporteres aldrig i browserens værktøjer.' },
+        { en: 'Use Network only after success; it cannot show failed requests.', da: 'Brug kun Network efter succes; den kan ikke vise fejlede anmodninger.' },
       ],
       answer: 0,
       explanation: {
-        en: 'The Network panel exposes the HTTP exchange, including status, headers and body, while the console reports the CORS failure. Neither fixes the missing server permission.',
-        da: 'Network-panelet viser HTTP-udvekslingen, inklusive status, headers og body, mens konsollen rapporterer CORS-fejlen. Ingen af dem løser den manglende servertilladelse.',
+        en: 'The Network panel helps inspect the request and any preflight, and the Console reports the CORS failure. Browser tools may not expose every response detail.',
+        da: 'Network-panelet hjælper med at undersøge anmodningen og en eventuel preflight, og Console rapporterer CORS-fejlen. Browserens værktøjer viser muligvis ikke alle svardetaljer.',
       },
     }),
     b.categorise({

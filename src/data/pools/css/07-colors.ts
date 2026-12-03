@@ -589,7 +589,7 @@ export const pool: NotePool = {
       section: 'Contrast and meaning',
       prompt: {
         en: 'A paragraph of ordinary 16px regular text sits on a coloured background. Which WCAG AA contrast ratio should it meet?',
-        da: 'Et afsnit med almindelig 16px regular-tekst st\u00e5r p\u00e5 en farvet baggrund. Hvilket WCAG AA-kontrastforhold b\u00f8r det opfylde?',
+        da: 'Et afsnit med almindelig tekst p\u00e5 16px og normal skriftv\u00e6gt st\u00e5r p\u00e5 en farvet baggrund. Hvilket WCAG AA-kontrastforhold b\u00f8r det opfylde?',
       },
       options: [
         { en: '1.5:1 \u2014 any visible difference will do', da: '1,5:1 \u2014 enhver synlig forskel er nok' },
@@ -614,12 +614,12 @@ export const pool: NotePool = {
       section: 'Contrast and meaning',
       prompt: {
         en: 'A heading is 20px bold. Which ratio applies to it under AA, and why?',
-        da: 'En overskrift er 20px bold. Hvilket forhold g\u00e6lder for den under AA, og hvorfor?',
+        da: 'En overskrift er 20px og fed. Hvilket forhold g\u00e6lder for den under AA, og hvorfor?',
       },
       options: [
         {
           en: '3:1 \u2014 large text starts at 24px regular or about 18.67px bold',
-          da: '3:1 \u2014 stor tekst begynder ved 24px regular eller omkring 18,67px bold',
+          da: '3:1 \u2014 stor tekst begynder ved 24px med normal skriftv\u00e6gt eller omkring 18,67px med fed skrift',
         },
         {
           en: '4.5:1 \u2014 every text needs the ordinary ratio',
@@ -637,7 +637,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Large text under AA is at least 24 CSS pixels regular or about 18.67 CSS pixels bold, and needs 3:1. At 20px bold the heading is large text.',
-        da: 'Stor tekst under AA er mindst 24 CSS-pixels regular eller omkring 18,67 CSS-pixels bold og beh\u00f8ver 3:1. Ved 20px bold er overskriften stor tekst.',
+        da: 'Stor tekst under AA er mindst 24 CSS-pixels med normal skriftv\u00e6gt eller omkring 18,67 CSS-pixels med fed skrift og kr\u00e6ver 3:1. Ved 20px med fed skrift er overskriften stor tekst.',
       },
     }),
     b.multi({

@@ -341,8 +341,8 @@ export const pool: NotePool = {
       slug: 'no-backend-needed',
       section: 'Static Hosting Alternatives',
       prompt: {
-        en: 'Which of these can the class site do on a static host, without a custom backend? Select all that apply.',
-        da: 'Hvad kan klasens site på en statisk host uden en egen backend? Vælg alle, der passer.',
+        en: 'The class site is configured to deploy from its repository to a static host. Which tasks can it do without a custom backend? Select all that apply.',
+        da: 'Klassens websted er sat op til at blive udgivet fra sit repository på en statisk hostingtjeneste. Hvilke opgaver kan det klare uden sin egen backend? Vælg alle, der passer.',
       },
       options: [
         { en: 'Publish new HTML by pushing a commit.', da: 'Udgive ny HTML ved at sende en commit med git push.' },

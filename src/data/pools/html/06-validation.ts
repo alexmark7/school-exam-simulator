@@ -95,7 +95,7 @@ export const pool: NotePool = {
         da: 'HTML-validatoren finder strukturelle problemer som dobbelte id’er, ugyldig nesting og manglende krævede attributter. Den vurderer ikke kontrast eller om en destinations-URL virker.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'ambiguous-label-for',
       section: 'HTML Validation',
       prompt: {
@@ -124,8 +124,41 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'for refers to the control’s unique id. When several controls share that id, which one the label belongs to becomes ambiguous, and the duplicate id is also invalid.',
-        da: 'for henviser til kontrollens unikke id. Når flere kontroller deler det id, bliver det tvetydigt, hvilken kontrol labelen hører til, og det dobbelte id er også ugyldigt.',
+        en: 'This question was retired because it described the label association as ambiguous. Both inputs have the same invalid duplicate ID, and the browser associates the label with the first input.',
+        da: 'Spørgsmålet er udgået, fordi det beskrev labelens tilknytning som tvetydig. De to inputfelter har samme id, hvilket er ugyldigt. Browseren knytter labelen til det første felt.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'duplicate-id-label-targets-first',
+      section: 'HTML Validation',
+      prompt: {
+        en: 'Both inputs below use id="email". Which statement about the document and the label association is correct?',
+        da: 'Begge inputfelter nedenfor bruger id="email". Hvilket udsagn om dokumentet og labelens tilknytning er korrekt?',
+      },
+      code: '<label for="email">Email</label>\n<input id="email" name="work" type="email">\n<input id="email" name="home" type="email">',
+      language: 'html',
+      options: [
+        {
+          en: 'The duplicate ID violates the uniqueness rule, and the label is associated with the first input.',
+          da: 'Det dobbelte id overtræder kravet om unikke id’er, og labelen knyttes til det første inputfelt.',
+        },
+        {
+          en: 'The label is associated with both inputs because ids may be repeated.',
+          da: 'Labelen knyttes til begge inputfelter, fordi id’er må gentages.',
+        },
+        {
+          en: 'The label works only if for matches the input’s name attribute.',
+          da: 'Labelen virker kun, hvis for matcher inputfeltets name-attribut.',
+        },
+        {
+          en: 'The browser discards both inputs because their ids are duplicated.',
+          da: 'Browseren fjerner begge inputfelter, fordi deres id’er er ens.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An ID must be unique. The browser finds the first element with id="email" in tree order. Because that element is an input, it becomes the labeled control.',
+        da: 'Et id skal være unikt. Browseren finder det første element med id="email" i dokumentrækkefølgen. Det er et inputfelt, så browseren knytter labelen til det.',
       },
     }),
     b.bug({

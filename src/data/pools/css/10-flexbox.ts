@@ -33,8 +33,8 @@ export const pool: NotePool = {
       slug: 'column-axes',
       section: 'Main and cross axes',
       prompt: {
-        en: 'Which description of the axes is correct for this stack?',
-        da: 'Hvilken beskrivelse af akserne er korrekt for denne stak?',
+        en: 'Assuming the default horizontal writing mode, which description of the axes is correct for this stack?',
+        da: 'Når dokumentet bruger standardindstillingen for vandret skriveretning, hvilken beskrivelse af akserne er korrekt for denne stak?',
       },
       code: '.stack {\n    display: flex;\n    flex-direction: column;\n}',
       language: 'css',
@@ -58,8 +58,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`flex-direction` sets the main axis; with `column` it follows the block direction, usually top to bottom. The cross axis is always perpendicular to it.',
-        da: '`flex-direction` fastlægger hovedaksen; med `column` følger den blokretningen, normalt oppefra og ned. Tværaksen står altid vinkelret på den.',
+        en: 'In the default horizontal writing mode, the block direction is vertical. `flex-direction: column` follows that direction for the main axis, and the cross axis is perpendicular.',
+        da: 'Med standardindstillingen for vandret skriveretning er blokretningen lodret. `flex-direction: column` følger den retning på hovedaksen, og tværaksen står vinkelret på den.',
       },
     }),
     b.matrix({
@@ -385,8 +385,8 @@ export const pool: NotePool = {
       slug: 'grow-shares-extra-space',
       section: 'Growing, shrinking, and basis',
       prompt: {
-        en: 'Two items sit in a 60rem row with no gaps. Their `flex-basis` values are 10rem and 20rem, and both have `flex-grow: 1`. What are their final widths?',
-        da: 'To elementer ligger i en række på 60rem uden gap. Deres `flex-basis` er 10rem og 20rem, og begge har `flex-grow: 1`. Hvad bliver deres endelige bredder?',
+        en: 'Two items sit in a 60rem row with no gaps, margins, padding or borders, and neither hits a minimum-size constraint. Their `flex-basis` values are 10rem and 20rem, and both have `flex-grow: 1`. What are their final widths?',
+        da: 'To elementer ligger i en række på 60rem uden gap, margin, padding eller kanter, og ingen af dem rammer en minimumsstørrelse. Deres `flex-basis` er 10rem og 20rem, og begge har `flex-grow: 1`. Hvad bliver deres endelige bredder?',
       },
       options: [
         { en: '25rem and 35rem', da: '25rem og 35rem' },
@@ -510,8 +510,8 @@ export const pool: NotePool = {
       slug: 'auto-margin-pushes-account',
       section: 'Automatic margins',
       prompt: {
-        en: 'In a left-to-right row, what does this declaration do to `.account`?',
-        da: 'I en venstre-til-højre-række, hvad gør denne deklaration ved `.account`?',
+        en: 'In a left-to-right row with free space, what does this declaration do to `.account`?',
+        da: 'I en venstre-til-højre-række med fri plads, hvad gør denne deklaration ved `.account`?',
       },
       code: '.toolbar .account {\n    margin-inline-start: auto;\n}',
       language: 'css',
@@ -543,8 +543,8 @@ export const pool: NotePool = {
       slug: 'auto-margin-before-justify',
       section: 'Automatic margins',
       prompt: {
-        en: 'A row has `justify-content: center`, and one item also has `margin-inline-start: auto`. Which rule decides the result?',
-        da: 'En række har `justify-content: center`, og ét element har også `margin-inline-start: auto`. Hvilken regel afgør resultatet?',
+        en: 'A row with free space has `justify-content: center`, and one item also has `margin-inline-start: auto`. Which rule decides the result?',
+        da: 'En række med fri plads har `justify-content: center`, og ét element har også `margin-inline-start: auto`. Hvilken regel afgør resultatet?',
       },
       options: [
         {

@@ -86,8 +86,8 @@ export const pool: NotePool = {
       slug: 'three-to-one-cases',
       section: 'Contrast Ratios',
       prompt: {
-        en: 'At WCAG AA, which of these are generally held to at least 3:1? Select all that apply.',
-        da: 'Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Vælg alle, der passer.',
+        en: 'At WCAG AA, which of these are generally held to at least 3:1? Treat the control example as active, not inactive. Select all that apply.',
+        da: 'Ved WCAG AA, hvilke af disse kræves generelt mindst 3:1? Betragt kontroleksemplet som aktivt, ikke inaktivt. Vælg alle, der passer.',
       },
       options: [
         { en: 'Large text (18pt regular or 14pt bold)', da: 'Stor tekst (18pt regular eller 14pt bold)' },
@@ -98,8 +98,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 2],
       explanation: {
-        en: 'Large text and required visual information about controls and meaningful graphics get the 3:1 minimum. Normal text needs 4.5:1, and inactive controls, incidental text and logos are exceptions.',
-        da: 'Stor tekst og påkrævet visuel information om kontrolelementer og meningsfuld grafik har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1, og inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.',
+        en: 'Large text and visual information needed to identify an active control or meaningful graphic get the 3:1 minimum. Normal text needs 4.5:1; inactive controls, incidental text and logos are exceptions.',
+        da: 'Stor tekst og visuel information, der er nødvendig for at identificere et aktivt kontrolelement eller meningsfuld grafik, har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1; inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.',
       },
     }),
     b.match({
@@ -260,8 +260,8 @@ export const pool: NotePool = {
       slug: 'overlay-alpha-stop',
       section: 'Text over Images',
       prompt: {
-        en: 'Complete the first gradient stop so both stops are the same semi-transparent black with an alpha of 0.7.',
-        da: 'Udfyld det første gradient-stop, så begge stops er den samme halvgennemsigtige sorte farve med alpha 0,7.',
+        en: 'Complete the first gradient stop so both stops are the same semi-transparent black, at about 70% opacity.',
+        da: 'Udfyld det første gradient-stop, så begge stops er den samme halvgennemsigtige sorte farve med cirka 70 % opacitet.',
       },
       code: '.hero {\n    color: white;\n    background: linear-gradient({{answer}}, rgb(0 0 0 / 0.7)),\n        url("banner.jpg") center / cover;\n}',
       expected: 'rgb(0 0 0 / 0.7)',
@@ -275,8 +275,8 @@ export const pool: NotePool = {
       ],
       language: 'css',
       explanation: {
-        en: 'rgb(0 0 0 / 0.7) is black at 70% opacity — the rgba(...) form and the 70% form mean the same. A high alpha is what makes the photo dark and predictable behind the text.',
-        da: 'rgb(0 0 0 / 0.7) er sort med 70 % opacitet — rgba(...)-formen og 70 %-formen betyder det samme. En høj alpha er det, der gør fotoet mørkt og forudsigeligt bag teksten.',
+        en: 'rgb(0 0 0 / 0.7) is black at 70% opacity; rgba(...) and the 70% form mean the same. The hex alternative is the nearest 8-bit approximation. A high alpha makes the photo dark and predictable behind the text.',
+        da: 'rgb(0 0 0 / 0.7) er sort med 70 % opacitet; rgba(...) og 70 %-formen betyder det samme. Hex-alternativet er den nærmeste 8-bit-tilnærmelse. En høj alpha gør fotoet mørkt og forudsigeligt bag teksten.',
       },
     }),
     b.bug({
@@ -407,8 +407,8 @@ export const pool: NotePool = {
       slug: 'measuring-facts',
       section: 'Measuring Contrast',
       prompt: {
-        en: 'Which statements about measuring contrast are right? Select all that apply.',
-        da: 'Hvilke udsagn om at måle kontrast er rigtige? Vælg alle, der passer.',
+        en: 'Some browsers include contrast-aware colour pickers in their developer tools. Which statements about measuring contrast are right? Select all that apply.',
+        da: 'Nogle browsere har farvevælgere med kontrastmåling i deres udviklerværktøjer. Hvilke udsagn om at måle kontrast er rigtige? Vælg alle, der passer.',
       },
       options: [
         { en: 'Browser colour pickers can calculate the contrast ratio.', da: 'Browserens farvevælgere kan beregne kontrastforholdet.' },
@@ -419,8 +419,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Tools compute the ratio from the relative luminance of the colours. Simulation is approximate, and judging by eye is not a measurement.',
-        da: 'Værktøjer beregner forholdet ud fra farvernes relative luminans. Simulering er tilnærmelsesvis, og at bedømme med øjnene er ikke en måling.',
+        en: 'Some browser developer-tool colour pickers calculate the ratio from relative luminance; not every browser has one. Vision simulation is approximate, and judging by eye is not a measurement.',
+        da: 'Nogle farvevælgere i browserens udviklerværktøjer beregner forholdet ud fra relativ luminans; ikke alle browsere har en sådan. Synssimulering er tilnærmelsesvis, og at bedømme med øjnene er ikke en måling.',
       },
     }),
   ],

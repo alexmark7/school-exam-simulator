@@ -327,18 +327,61 @@ export const pool: NotePool = {
         da: 'Den manglende tekst er observationen, og genkendelse frem for at huske er princippet. Konsekvensen er virkningen for brugeren: at måtte gætte, hvad hvert ikon gør.',
       },
     }),
+    {
+      ...b.matrix({
+        slug: 'complete-finding',
+        section: 'Describing a Finding',
+        prompt: {
+          en: 'Does each review note contain a complete finding: observation, consequence and principle?',
+          da: 'Indeholder hver anmeldelse et fuldstændigt fund: observation, konsekvens og princip?',
+        },
+        rows: [
+          [
+            {
+              en: 'The submit button stays enabled while required fields are empty, so incomplete forms are sent; this conflicts with error prevention.',
+              da: 'Indsend-knappen forbliver aktiv, mens obligatoriske felter er tomme, så ufuldstændige formularer sendes; dette strider imod fejlforebyggelse.',
+            },
+            0,
+          ],
+          [
+            { en: 'The Cancel button is on the left.', da: 'Annuller-knappen står til venstre.' },
+            1,
+          ],
+          [
+            { en: 'The form is confusing.', da: 'Formularen er forvirrende.' },
+            1,
+          ],
+          [
+            {
+              en: 'The date field rejects 31 February with only a red border, so users cannot tell what is wrong; this conflicts with recognising, diagnosing, and recovering from errors.',
+              da: 'Datofeltet afviser 31. februar med kun en rød ramme, så brugerne ikke kan se, hvad der er galt; dette strider imod genkendelse, diagnosticering og rettelse af fejl.',
+            },
+            0,
+          ],
+        ],
+        columns: [
+          { en: 'Complete', da: 'Fuldstændigt' },
+          { en: 'Incomplete', da: 'Ufuldstændigt' },
+        ],
+        explanation: {
+          en: 'Retired: this row said required fields could be submitted empty, but native browser validation blocks submission when they are empty. The replacement tests a genuinely missing required constraint.',
+          da: 'Udgået: denne række påstod, at obligatoriske felter kunne indsendes tomme, men browserens native validering blokerer indsendelsen. Erstatningen tester en manglende required-begrænsning.',
+        },
+      }),
+      retired: true,
+    },
     b.matrix({
-      slug: 'complete-finding',
+      slug: 'complete-finding-required-constraints',
       section: 'Describing a Finding',
       prompt: {
-        en: 'Does each review note contain a complete finding: observation, consequence and principle?',
-        da: 'Indeholder hver anmeldelse et fuldstændigt fund: observation, konsekvens og princip?',
+        en: 'Classify each review note: does it contain an observation, its consequence for the user, and the relevant principle?',
+        da: 'Klassificér hver anmeldelse: indeholder den en observation, dens konsekvens for brugeren og det relevante princip?',
       },
       rows: [
         [
           {
-            en: 'The submit button stays enabled while required fields are empty, so incomplete forms are sent; this conflicts with error prevention.',
-            da: 'Indsend-knappen forbliver aktiv, mens obligatoriske felter er tomme, så ufuldstændige formularer sendes; dette strider imod fejlforebyggelse.',
+            en: 'The order form has no required attributes on fields needed to place an order, so the browser allows it to be submitted with those fields empty; this conflicts with error prevention.',
+            da: 'Ordreformularen mangler required-attributter på felter, der er nødvendige for at afgive en ordre, så browseren tillader, at formularen indsendes med felterne tomme; det strider imod fejlforebyggelse.',
           },
           0,
         ],

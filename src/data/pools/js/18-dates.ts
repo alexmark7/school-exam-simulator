@@ -251,8 +251,8 @@ export const pool: NotePool = {
       slug: 'next-local-day',
       section: 'Calendar days and daylight saving',
       prompt: {
-        en: 'Complete the statement that moves date to the same local clock time on the following local calendar day. date is a Date object.',
-        da: 'Fuldfør sætningen, der flytter date til samme lokale klokkeslæt på den næste lokale kalenderdag. date er et Date-objekt.',
+        en: 'Complete the statement that moves date to the same local clock time on the following local calendar day, when that time exists on the target day. date is a Date object.',
+        da: 'Fuldfør sætningen, der flytter date til samme lokale klokkeslæt på den næste lokale kalenderdag, når klokkeslættet findes den dag. date er et Date-objekt.',
       },
       code: '{{answer}}\nconsole.log(date.toISOString());',
       expected: 'date.setDate(date.getDate() + 1);',
@@ -260,22 +260,22 @@ export const pool: NotePool = {
       codeCheck:
         'const date = new Date(2026, 0, 31, 12, 0);\n{{answer}}\nif (date.getFullYear() !== 2026 || date.getMonth() !== 1 || date.getDate() !== 1) throw new Error("not the next calendar day");\nif (date.getHours() !== 12 || date.getMinutes() !== 0) throw new Error("local clock time changed");',
       explanation: {
-        en: 'setDate(getDate() + 1) works in local calendar days, so month ends and daylight-saving transitions are handled. Adding 86,400,000 milliseconds would add exactly 24 hours instead.',
-        da: 'setDate(getDate() + 1) regner i lokale kalenderdage, så månedsskift og sommertid håndteres. At lægge 86.400.000 millisekunder til ville i stedet lægge præcis 24 timer til.',
+        en: 'setDate(getDate() + 1) advances by a local calendar day, including month ends and daylight-saving transitions. If the target local time is skipped or ambiguous, JavaScript normalizes it according to Date’s local-time rules. Adding 86,400,000 milliseconds adds exactly 24 hours instead.',
+        da: 'setDate(getDate() + 1) går én lokal kalenderdag frem, også over månedsskift og sommertidsovergange. Hvis det lokale klokkeslæt springes over eller er tvetydigt, normaliserer JavaScript det efter Date-objektets regler for lokal tid. At lægge 86.400.000 millisekunder til giver i stedet præcis 24 timer.',
       },
     }),
     b.bug({
       slug: 'add-one-day-bug',
       section: 'Calendar days and daylight saving',
       prompt: {
-        en: 'addOneDay should return the same local clock time on the following calendar day. On daylight-saving transition days it is one hour off. Mark the line with the bug.',
-        da: 'addOneDay skal returnere samme lokale klokkeslæt på den næste kalenderdag. På dage med overgang til eller fra sommertid er den en time forkert. Markér linjen med fejlen.',
+        en: 'addOneDay should return the same local clock time on the following calendar day. It can be one hour off around daylight-saving transitions. Mark the line with the bug.',
+        da: 'addOneDay skal returnere samme lokale klokkeslæt på den næste kalenderdag. Omkring overgangen til eller fra sommertid kan klokkeslættet afvige med en time. Markér linjen med fejlen.',
       },
       code: 'function addOneDay(date) {\n    return new Date(date.getTime() + 86_400_000);\n}',
       line: 2,
       explanation: {
-        en: 'Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead.',
-        da: 'Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1).',
+        en: 'Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead. A skipped or ambiguous target time is still normalized by JavaScript.',
+        da: 'Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1). JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.',
       },
     }),
     b.match({

@@ -93,7 +93,7 @@ export const generators: QuestionGenerator[] = [
         },
         explanation: {
           en: `The loop starts at i = ${start} and runs while i <= ${end}, so it prints every number from ${start} to ${end}, including both ends.`,
-          da: `Løkken starter ved i = ${start} og kører, mens i <= ${end}, så den udskriver alle tal fra ${start} til ${end}, begge ender med.`,
+          da: `Løkken starter ved i = ${start} og kører, mens i <= ${end}, så den udskriver alle tal fra ${start} til ${end}, inklusive begge ender.`,
         },
         answer,
         distractors: [

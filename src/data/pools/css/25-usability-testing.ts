@@ -13,16 +13,16 @@ export const pool: NotePool = {
       section: 'Participant, Task, and Facilitator',
       prompt: {
         en: 'Match each role in a usability test to its job.',
-        da: 'Match hver rolle i en brugervenlighedstest med sin opgave.',
+        da: 'Kobl hver rolle i en brugervenlighedstest til dens opgave.',
       },
       pairs: [
-        [{ en: 'The participant', da: 'Deltageren' }, { en: 'Attempts a realistic task', da: 'Prøver en realistisk opgave af' }],
+        [{ en: 'The participant', da: 'Deltageren' }, { en: 'Attempts a realistic task', da: 'Forsøger at løse en realistisk opgave' }],
         [{ en: 'The task', da: 'Opgaven' }, { en: 'States a goal without explaining how to reach it', da: 'Formulerer et mål uden at forklare, hvordan man når det' }],
         [{ en: 'The facilitator', da: 'Facilitatoren' }, { en: 'Introduces the task and observes without steering', da: 'Introducerer opgaven og observerer uden at styre deltageren' }],
       ],
       explanation: {
         en: 'Three roles: the participant attempts the task, the task expresses a goal, and the facilitator introduces it and observes without steering.',
-        da: 'Tre roller: deltageren prøver opgaven af, opgaven udtrykker et mål, og facilitatoren introducerer den og observerer uden at styre.',
+        da: 'Tre roller: deltageren forsøger at løse opgaven, opgaven udtrykker et mål, og facilitatoren introducerer den og observerer uden at styre.',
       },
     }),
     b.single({
@@ -78,7 +78,7 @@ export const pool: NotePool = {
       rows: [
         [{ en: 'The facilitator explains how to complete the task.', da: 'Facilitatoren forklarer, hvordan opgaven løses.' }, 1],
         [{ en: 'The task expresses a goal without explaining how to reach it.', da: 'Opgaven udtrykker et mål uden at forklare, hvordan man når det.' }, 0],
-        [{ en: 'The participant attempts a realistic task.', da: 'Deltageren prøver en realistisk opgave af.' }, 0],
+        [{ en: 'The participant attempts a realistic task.', da: 'Deltageren forsøger at løse en realistisk opgave.' }, 0],
         [{ en: 'A facilitator should steer the participant back on track.', da: 'En facilitator bør styre deltageren tilbage på rette spor.' }, 1],
       ],
       explanation: {
@@ -112,7 +112,7 @@ export const pool: NotePool = {
       section: 'Think-Aloud',
       prompt: {
         en: 'In a think-aloud test a participant says: "I expected this button to save my changes, but it opened another page." What does hearing this mainly help the team do?',
-        da: 'I en think-aloud-test siger deltageren: "Jeg ventede, at denne knap ville gemme mine ændringer, men den åbnede en anden side." Hvad hjælper det især teamet med?',
+        da: 'I en think-aloud-test siger deltageren: "Jeg forventede, at denne knap ville gemme mine ændringer, men den åbnede en anden side." Hvad hjælper det især teamet med?',
       },
       options: [
         { en: 'Distinguish an accidental click from a misunderstanding of the control.', da: 'At skelne et tilfældigt klik fra en misforståelse af kontrolelementet.' },
@@ -134,7 +134,7 @@ export const pool: NotePool = {
         da: 'Hvad indgår i en think-aloud-test? Vælg alle, der passer.',
       },
       options: [
-        { en: 'The participant describes what they expect to happen.', da: 'Deltageren beskriver, hvad de venter, der vil ske.' },
+        { en: 'The participant describes what they expect to happen.', da: 'Deltageren beskriver, hvad de forventer, der vil ske.' },
         { en: 'The participant says what they are looking for.', da: 'Deltageren siger, hvad de leder efter.' },
         { en: 'The participant thinks aloud while attempting the task.', da: 'Deltageren tænker højt, mens de prøver opgaven af.' },
         { en: 'The facilitator tells the participant which control to use.', da: 'Facilitatoren fortæller deltageren, hvilket kontrolelement de skal bruge.' },
@@ -161,7 +161,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Think-aloud captures what the participant expects and looks for, which separates an accidental click from a misunderstanding. An A/B test measures outcomes, not this reasoning.',
-        da: 'Think-aloud fanger, hvad deltageren venter og leder efter, og det adskiller et tilfældigt klik fra en misforståelse. En A/B-test måler udfald, ikke denne tankegang.',
+        da: 'Think-aloud fanger, hvad deltageren forventer og leder efter, og det adskiller et tilfældigt klik fra en misforståelse. En A/B-test måler udfald, ikke denne tankegang.',
       },
     }),
 
@@ -210,12 +210,34 @@ export const pool: NotePool = {
         da: 'Test på afstand og fysisk test er forskellige rammer, ikke forskellige definitioner af brugervenlighed.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'pick-unmoderated',
+        section: 'Moderated and Unmoderated Tests',
+        prompt: {
+          en: 'A team wants results from 40 participants in different time zones. Prepared tasks are shown in a tool that records the screen; nobody is present. Which setup is this?',
+          da: 'Et team vil have resultater fra 40 deltagere i forskellige tidszoner. Forberedte opgaver vises i et værktøj, der optager skærmen; ingen er til stede. Hvilken opsætning er det?',
+        },
+        options: [
+          { en: 'An unmoderated test.', da: 'En umodereret test.' },
+          { en: 'A moderated test.', da: 'En modereret test.' },
+          { en: 'An A/B test.', da: 'En A/B-test.' },
+          { en: 'A think-aloud test.', da: 'En think-aloud-test.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Retired: screen recording without live guidance does not exclude think-aloud if participants’ narration is recorded. The original prompt did not say whether participants spoke; the replacement makes the screen-only assumption explicit.',
+          da: 'Udgået: skærmoptagelse uden live-vejledning udelukker ikke think-aloud, hvis deltagernes forklaringer optages. Den oprindelige opgave angav ikke, om deltagerne talte; erstatningen præciserer, at den kun optager skærmen.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'pick-unmoderated',
+      slug: 'pick-unmoderated-screen-only',
       section: 'Moderated and Unmoderated Tests',
       prompt: {
-        en: 'A team wants results from 40 participants in different time zones. Prepared tasks are shown in a tool that records the screen; nobody is present. Which setup is this?',
-        da: 'Et team vil have resultater fra 40 deltagere i forskellige tidszoner. Forberedte opgaver vises i et værktøj, der optager skærmen; ingen er til stede. Hvilken opsætning er det?',
+        en: 'A team wants results from 40 participants in different time zones. Prepared tasks are shown in a tool that records only the screen; participants are not asked to narrate their thoughts, and nobody is present. Which setup is this?',
+        da: 'Et team vil have resultater fra 40 deltagere i forskellige tidszoner. Forberedte opgaver vises i et værktøj, der kun optager skærmen; deltagerne bliver ikke bedt om at tænke højt, og ingen er til stede. Hvilken opsætning er det?',
       },
       options: [
         { en: 'An unmoderated test.', da: 'En umodereret test.' },
@@ -225,8 +247,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Participants complete prepared tasks recorded without live guidance — that is unmoderated. A think-aloud test needs participants describing their expectations, which this setup does not collect.',
-        da: 'Deltagerne gennemfører forberedte opgaver, der optages uden vejledning undervejs — det er umodereret. En think-aloud-test kræver, at deltagerne beskriver deres forventninger, og det indsamler denne opsætning ikke.',
+        en: 'Participants complete prepared tasks without live guidance, and no think-aloud narration is collected; this is unmoderated. Think-aloud can be combined with an unmoderated session when narration is recorded, but this scenario excludes it.',
+        da: 'Deltagerne gennemfører forberedte opgaver uden live-vejledning, og der indsamles ingen think-aloud-forklaringer; derfor er testen umodereret. Think-aloud kan kombineres med en umodereret session, når forklaringer optages, men det er udelukket her.',
       },
     }),
 

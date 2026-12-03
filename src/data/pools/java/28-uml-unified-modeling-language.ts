@@ -213,8 +213,8 @@ export const pool: NotePool = {
       slug: 'class-name-pascal-case',
       section: 'Class Structure',
       prompt: {
-        en: 'A student adds a class for a student record to a class diagram. Which class name follows normal UML naming?',
-        da: 'En studerende tilføjer en klasse til en studenterrecord til et klassediagram. Hvilket klassenavn følger den normale UML-navngivning?',
+        en: 'A student adds a class for a student record to a class diagram. Which name follows the common Java class-naming convention?',
+        da: 'En studerende tilføjer en klasse, der repræsenterer en studenterregistrering, til et klassediagram. Hvilket navn følger den almindelige navngivningskonvention for Java-klasser?',
       },
       options: [
         { en: 'StudentRecord', da: 'StudentRecord' },
@@ -224,8 +224,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Class names are normally PascalCase, such as Person or BankAccount, and they carry no visibility symbol. The other spellings use camelCase, underscores or a member-style prefix.',
-        da: 'Klassenavne skrives normalt i PascalCase, som Person eller BankAccount, og de har intet synlighedssymbol. De andre stavemåder bruger camelCase, understreger eller et medlemslignende præfiks.',
+        en: 'Java class names commonly use PascalCase, such as Person or BankAccount; class names in UML have no visibility symbol. The other spellings use camelCase, underscores or a member-style prefix.',
+        da: 'Java-klassenavne skrives ofte i PascalCase, som Person eller BankAccount; klassenavne i UML har intet synlighedssymbol. De andre stavemåder bruger camelCase, understregninger eller et medlemslignende præfiks.',
       },
     }),
     b.matrix({

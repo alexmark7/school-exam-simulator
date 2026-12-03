@@ -1,8 +1,30 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.30-inheritance';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s14']);
+
+// Retired because "has" and "contains" alone do not establish lifecycle ownership.
+const relationshipExamples = b.match({
+  slug: 'relationship-examples',
+  section: 'The "Is-A" Relationship',
+  prompt: {
+    en: 'Match each example to the kind of relationship it describes.',
+    da: 'Match hvert eksempel med den type forhold, det beskriver.',
+  },
+  pairs: [
+    [{ en: 'A Person lives at an Address', da: 'En Person bor på en Address' }, { en: 'Association', da: 'Association (forbindelse)' }],
+    [{ en: 'A Car has an Engine', da: 'En Car har en Engine' }, { en: 'Aggregation', da: 'Aggregation' }],
+    [{ en: 'A House contains Rooms', da: 'Et House indeholder Rooms' }, { en: 'Composition', da: 'Komposition' }],
+    [{ en: 'A Student is a Person', da: 'En Student er en Person' }, { en: 'Inheritance', da: 'Arv (nedarvning)' }],
+  ],
+  explanation: {
+    en: 'Inheritance is the only one of the four that creates a type hierarchy; association, aggregation and composition all connect separate objects.',
+    da: 'Arv er det eneste af de fire, der skaber et typehierarki; association, aggregation og komposition forbinder alle sammen separate objekter.',
+  },
+});
 
 export const pool: NotePool = {
   noteId,
@@ -28,22 +50,23 @@ export const pool: NotePool = {
         da: 'Arv betyder “er en slags”. En motor er en komponent i en bil, så forholdet er has-a og hører i et felt, ikke i en extends-erklæring.',
       },
     }),
+    retire(relationshipExamples),
     b.match({
-      slug: 'relationship-examples',
+      slug: 'relationship-examples-lifecycle',
       section: 'The "Is-A" Relationship',
       prompt: {
-        en: 'Match each example to the kind of relationship it describes.',
-        da: 'Match hvert eksempel med den type forhold, det beskriver.',
+        en: 'Match each example to the relationship type supported by its stated ownership and lifecycle facts.',
+        da: 'Match hvert eksempel med den relationstype, som de angivne fakta om ejerskab og livscyklus understøtter.',
       },
       pairs: [
-        [{ en: 'A Person lives at an Address', da: 'En Person bor på en Address' }, { en: 'Association', da: 'Association (forbindelse)' }],
-        [{ en: 'A Car has an Engine', da: 'En Car har en Engine' }, { en: 'Aggregation', da: 'Aggregation' }],
-        [{ en: 'A House contains Rooms', da: 'Et House indeholder Rooms' }, { en: 'Composition', da: 'Komposition' }],
+        [{ en: 'A Person references an Address; neither controls the other’s lifecycle', da: 'En Person refererer til en Address; ingen af dem styrer den andens livscyklus' }, { en: 'Association', da: 'Association (forbindelse)' }],
+        [{ en: 'A Car has a replaceable Engine that can exist independently of the Car', da: 'En Car har en udskiftelig Engine, der kan eksistere uafhængigt af bilen' }, { en: 'Aggregation', da: 'Aggregation' }],
+        [{ en: 'A House owns Rooms whose lifecycles are tied to the House', da: 'Et House ejer Rooms, hvis livscyklus er knyttet til huset' }, { en: 'Composition', da: 'Komposition' }],
         [{ en: 'A Student is a Person', da: 'En Student er en Person' }, { en: 'Inheritance', da: 'Arv (nedarvning)' }],
       ],
       explanation: {
-        en: 'Inheritance is the only one of the four that creates a type hierarchy; association, aggregation and composition all connect separate objects.',
-        da: 'Arv er det eneste af de fire, der skaber et typehierarki; association, aggregation og komposition forbinder alle sammen separate objekter.',
+        en: 'The Engine can exist without the Car, so that is aggregation; the Rooms’ lifecycle is tied to the House, so that is composition. Inheritance alone creates a type hierarchy; association, aggregation and composition connect separate objects.',
+        da: 'Engine kan eksistere uden Car, så det er aggregation; rummenes livscyklus er knyttet til House, så det er komposition. Kun arv skaber et typehierarki; association, aggregation og komposition forbinder separate objekter.',
       },
     }),
     b.matrix({

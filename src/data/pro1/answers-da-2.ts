@@ -2,6 +2,34 @@ import type { DanishOverlay } from '../danish-overlay';
 
 /** Danish for PRO1 bank questions written before the bilingual builders (part 2). */
 export const pro1AnswersDa2: DanishOverlay = {
+  // ── pro1.s09.unchecked (single-select, retained for saved attempts)
+  // Prompt: Which exception is unchecked?
+  "pro1.s09.unchecked": {
+    "explanationDa": 'NumberFormatException nedarver fra RuntimeException. De øvrige nævnte undtagelser er kontrollerede.',
+    "options.option-1": 'IOException',
+    "options.option-2": 'InterruptedException',
+    "options.option-3": 'NumberFormatException',
+    "options.option-4": 'ClassNotFoundException',
+  },
+  // ── pro1.s09.specific-first (single-select, retained for saved attempts)
+  // Prompt: Which catch order is valid for code that can throw IOException or FileNotFoundException?
+  "pro1.s09.specific-first": {
+    "explanationDa": 'FileNotFoundException er en undertype af IOException. Fang den specifikke undertype først, så dens handler ikke bliver utilgængelig.',
+    "options.option-1": 'IOException og derefter FileNotFoundException',
+    "options.option-2": 'FileNotFoundException og derefter IOException',
+    "options.option-3": 'Begge rækkefølger er gyldige',
+    "options.option-4": 'De kan kun håndteres i separate try-blokke',
+  },
+  // ── pro1.s09.propagation (matrix, retained for saved attempts)
+  // Prompt: Mark each statement about exception handling.
+  "pro1.s09.propagation": {
+    "explanationDa": 'Undtagelser kan sendes videre gennem metodekald. finally udføres normalt ved begge afslutningsveje, og en catch-blok kan selv kaste en undtagelse.',
+    "rows.row-1": 'En matchende catch-blok kan håndtere en undtagelse, der kastes af en kaldt metode.',
+    "rows.row-2": 'En finally-blok udføres kun, hvis der opstår en undtagelse.',
+    "rows.row-3": 'En catch-blok kan kaste en anden undtagelse.',
+    "columns.True": 'Sandt',
+    "columns.False": 'Falsk',
+  },
   // ── pro1.s08.remove-int (single-select)
   // Prompt: Which call removes the value 6 from the list, even when 6 is not its index?
   //   | ArrayList<Integer> codes = new ArrayList<>(List.of(6, 9, 12));

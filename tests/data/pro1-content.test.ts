@@ -5,6 +5,8 @@ import { gradeExam } from '../../src/core/grading/grader';
 import { getCourse } from '../../src/domain/course-registry';
 import { validateImport } from '../../src/domain/validate-import';
 import { pro1CourseBundle } from '../../src/data/pro1/course';
+import { pro1PracticeVariants } from '../../src/data/pro1/practice-variants';
+import { missingDanish } from '../../src/data/pools/danish';
 import { createAttemptService } from '../../src/core/attempts/attempt-service';
 import { createMemoryAttemptStore } from '../../src/core/attempts/storage';
 import { buildCorrectAnswer } from './helpers/reference-grader';
@@ -16,6 +18,19 @@ function registeredPro1() {
 }
 
 describe('built-in PRO1 assessments', () => {
+  it('keeps Danish feedback and labels on earlier practice questions', () => {
+    const bank = registeredPro1().questionBanks.flatMap(({ questions }) => questions);
+    for (const { variants } of pro1PracticeVariants) {
+      for (const { questions } of variants) {
+        for (const { id } of questions) {
+          const question = bank.find((entry) => entry.id === id);
+          expect(question, id).toBeDefined();
+          expect(missingDanish(question!), id).toEqual([]);
+        }
+      }
+    }
+  });
+
   it('offers a 40-question Java mock focused on sessions 5–14', () => {
     const course = registeredPro1();
     const mocks = course.exams.filter((exam) => !exam.practiceOnly);

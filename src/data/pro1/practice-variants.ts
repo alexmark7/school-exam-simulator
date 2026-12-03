@@ -3,7 +3,32 @@ import { questionsFor } from './questions';
 
 type Variant = { id: string; questions: Question[] };
 type SetForTopic = { topic: string; variants: Variant[]; replaceOriginal?: boolean };
-const da = (question: Question, promptDa: string): Question => ({ ...question, promptDa });
+const da = (question: Question, promptDa: string, explanationDa: string): Question => {
+  const label = <Item extends { label: string; labelDa?: string }>(item: Item): Item => {
+    // Keep the original label verbatim for saved-attempt compatibility.
+    const separator = item.label.indexOf(' / ');
+    return { ...item, labelDa: separator === -1 ? item.label : item.label.slice(separator + 3) };
+  };
+  const localized = { ...question, promptDa, explanationDa };
+  switch (localized.type) {
+    case 'single-select':
+      localized.options = localized.options.map(label);
+      break;
+    case 'matrix':
+      localized.rows = localized.rows.map(label);
+      localized.columnsDa = ['Sandt', 'Falsk'];
+      break;
+    case 'matching':
+      localized.fragments = localized.fragments.map(label);
+      localized.targets = localized.targets.map(label);
+      break;
+    case 'categorisation':
+      localized.tiles = localized.tiles.map(label);
+      localized.categories = localized.categories.map(label);
+      break;
+  }
+  return localized;
+};
 
 const exceptions = questionsFor('s09', '26 Exceptions');
 
@@ -28,6 +53,7 @@ const exceptionVariants: Variant[] = [
           ],
         ),
         'Skriv kontrollen, der kaster IllegalArgumentException med beskeden "seats", når seats er mindre end 1. Gør intet ved gyldige værdier.',
+        'Kontrollér den nedre grænse, før metoden fortsætter. IllegalArgumentException er ukontrolleret.',
       ),
       da(
         exceptions.matchBlocks(
@@ -50,6 +76,7 @@ const exceptionVariants: Variant[] = [
           'Read the exception type and the code that runs. Put the narrower catch before the broader catch.',
         ),
         'Match hver Java-blok med dens opgave. Antag, at hjælpefunktionerne findes.',
+        'Se på undtagelsestypen og den kode, der udføres. Placér den mere specifikke catch-blok før den bredere.',
       ),
       da(
         exceptions.choice(
@@ -61,6 +88,7 @@ const exceptionVariants: Variant[] = [
           'try {\n    System.out.print("A");\n    Integer.parseInt("bad");\n    System.out.print("B");\n} catch (NumberFormatException e) {\n    System.out.print("C");\n} finally {\n    System.out.print("F");\n}',
         ),
         'Gennemgå koden. Hvad bliver udskrevet?',
+        'parseInt kaster en undtagelse; B springes over, catch udskriver C, og finally udskriver F.',
       ),
     ],
   },
@@ -77,6 +105,7 @@ const exceptionVariants: Variant[] = [
           'The method declares propagation with throws IOException; throw is used in the method body.',
         ),
         'Udfyld deklarationen, så read kan sende IOException videre til den kaldende kode uden at fange den. Antag, at IOException er importeret, og at load() findes.',
+        'Metoden deklarerer videresendelse med throws IOException; throw bruges i metodens krop.',
       ),
       da(
         exceptions.matrix(
@@ -93,6 +122,7 @@ const exceptionVariants: Variant[] = [
           'Normal completion, return, and exception unwinding run finally. JVM termination can prevent it.',
         ),
         'Hvilke forløb når finally-blokken?',
+        'finally udføres ved normal afslutning, ved return og når en undtagelse forlader blokken. Afslutning af JVM’en kan forhindre det.',
       ),
       da(
         exceptions.categorise(
@@ -108,6 +138,7 @@ const exceptionVariants: Variant[] = [
           'RuntimeException subclasses are unchecked. IOException and ClassNotFoundException are checked.',
         ),
         'Inddel undtagelserne i kontrollerede (checked) og ukontrollerede (unchecked).',
+        'Undertyper af RuntimeException er ukontrollerede. IOException og ClassNotFoundException er kontrollerede.',
       ),
     ],
   },
@@ -128,6 +159,7 @@ const exceptionVariants: Variant[] = [
           ],
         ),
         'Skriv en catch-blok, der fanger NumberFormatException og returnerer -1. Kald parameteren e, ex eller exception.',
+        'Fang kun NumberFormatException, og returnér den angivne reserveværdi. En vellykket konvertering returnerer fra try-blokken.',
       ),
       da(
         exceptions.matchBlocks(
@@ -147,6 +179,7 @@ const exceptionVariants: Variant[] = [
           'throw signals a failure, throws declares what may leave the method, and catch handles a matching type.',
         ),
         'Match hver Java-blok med dens rolle i håndteringen af undtagelser.',
+        'throw signalerer en fejl, throws deklarerer, hvad der kan forlade metoden, og catch håndterer en matchende type.',
       ),
       da(
         exceptions.matrix(
@@ -159,6 +192,7 @@ const exceptionVariants: Variant[] = [
           'FileNotFoundException is an IOException subtype. The broader catch cannot go first.',
         ),
         'Står catch-blokkene i en gyldig rækkefølge? try-blokken kan kaste IOException.',
+        'FileNotFoundException er en undertype af IOException. Den bredere catch-blok må ikke stå først.',
       ),
     ],
   },
@@ -195,6 +229,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         ],
       ),
       'Skriv en for-each-løkke, der øger count for hver lige værdi i numbers. Brug n eller number som løkkevariabel.',
+      'Gennemløb værdierne, test resten, og øg kun tælleren for lige tal.',
     ),
     da(
       loops.matchBlocks(
@@ -208,6 +243,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'break and continue affect the nearest enclosing loop here; return leaves the method.',
       ),
       'Match hvert udsagn med det, der sker i den inderste løkke.',
+      'break og continue påvirker her den nærmeste omsluttende løkke; return forlader metoden.',
     ),
   ]),
   alternate('s06', [
@@ -221,6 +257,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'The indexed assignment writes into copy, leaving source unchanged.',
       ),
       'Skriv én tildeling, der kopierer element i fra source til det samme indeks i copy.',
+      'Den indekserede tildeling skriver til copy og lader source være uændret.',
     ),
     da(
       arrays.matchBlocks(
@@ -234,6 +271,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'Array indexes start at 0 and length is the number of slots.',
       ),
       'Match hvert arrayudtryk med det, det læser. Arrayet er ikke tomt.',
+      'Arrayindeks starter ved 0, og length er antallet af pladser.',
     ),
   ]),
   alternate('s07', [
@@ -248,6 +286,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         ['return order.price() * order.units();'],
       ),
       'Returnér produktet af recordens to komponenter i én sætning.',
+      'Kald den genererede accessor for hver komponent.',
     ),
     da(
       records.matchBlocks(
@@ -261,6 +300,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'The record header declares the component, new creates a value, and the accessor returns the component value.',
       ),
       'Match hvert kodestykke med dets rolle.',
+      'Record-headeren deklarerer komponenten, new opretter en instans, og accessoren returnerer komponentens værdi.',
     ),
   ]),
   alternate('s08', [
@@ -278,6 +318,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         ],
       ),
       'Returnér det første element i names, eller null hvis listen er tom. Skriv return-sætningen med den ternære operator.',
+      'Kontrollér, om listen er tom, før indeks 0 tilgås.',
     ),
     da(
       lists.matchBlocks(
@@ -291,6 +332,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'add appends here, set replaces without changing length, and remove(0) removes the item by index.',
       ),
       'Match hver listeoperation med det, den gør.',
+      'add tilføjer sidst, set erstatter uden at ændre længden, og remove(0) fjerner elementet ved indeks.',
     ),
   ]),
   { topic: 's09', variants: exceptionVariants, replaceOriginal: true },
@@ -305,6 +347,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'The parameter shadows the field, so this selects the instance field.',
       ),
       'Tildel argumentet side til det private felt side i én sætning.',
+      'Parameteren skygger for feltet, så this vælger instansfeltet.',
     ),
     da(
       objects.matchBlocks(
@@ -318,6 +361,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'The field holds state, a getter reads it, and a setter may validate before changing it.',
       ),
       'Match hver Java-deklaration med dens rolle.',
+      'Feltet holder tilstand, en getter læser den, og en setter kan validere, før den ændrer den.',
     ),
   ]),
   alternate('s11', [
@@ -331,6 +375,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'this(...) invokes another constructor of the same class.',
       ),
       'Kald den anden konstruktør med standardstørrelsen 8.',
+      'this(...) kalder en anden konstruktør i samme klasse.',
     ),
     da(
       moreObjects.matchBlocks(
@@ -344,6 +389,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'A static field is shared; an instance field belongs to an object.',
       ),
       'Match hvert medlem med det, det repræsenterer.',
+      'Et static-felt deles af klassen; et instansfelt tilhører et objekt.',
     ),
   ]),
   alternate('s12', [
@@ -358,6 +404,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         ['new ArrayList<Member>()'],
       ),
       'Initialisér den private liste af Member-objekter med en tom ArrayList. Skriv kun udtrykket.',
+      'Deklarér List, og opret en konkret ArrayList.',
     ),
     da(
       links.matchBlocks(
@@ -371,6 +418,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'The lower and upper bounds are inclusive; * means there is no upper limit.',
       ),
       'Match hver UML-multiplicitet med dens betydning.',
+      'Den nedre og øvre grænse er inklusive; * betyder, at der ikke er nogen øvre grænse.',
     ),
   ]),
   alternate('s13', [
@@ -386,6 +434,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'Temporary use is a dependency; independent shared parts model aggregation; exclusive owned parts model composition.',
       ),
       'Match hvert designeksempel med den relation, det viser.',
+      'Midlertidig brug er en afhængighed; uafhængige, delte dele modellerer aggregering; eksklusivt ejede dele modellerer komposition.',
     ),
     da(
       relations.typed(
@@ -398,6 +447,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         ['return new ArrayList<Entry>(entries);'],
       ),
       'Returnér en overfladisk ArrayList-kopi af entries i én sætning. Den kaldende kode må ikke kunne ændre den oprindelige listestruktur.',
+      'Den nye liste har sin egen struktur, men refererer stadig til de samme elementobjekter.',
     ),
   ]),
   alternate('s14', [
@@ -411,6 +461,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'super(name) invokes the parent constructor with the name argument.',
       ),
       'Send name videre til superklassens konstruktør i én sætning.',
+      'super(name) kalder superklassens konstruktør med argumentet name.',
     ),
     da(
       inheritance.matchBlocks(
@@ -430,6 +481,7 @@ export const pro1PracticeVariants: SetForTopic[] = [
         'Abstract classes describe a common base, extends declares inheritance, and @Override checks that a parent member is overridden.',
       ),
       'Match hver deklaration med dens rolle.',
+      'Abstrakte klasser beskriver et fælles grundlag, extends deklarerer nedarvning, og @Override kontrollerer en tilsigtet overskrivning.',
     ),
   ]),
 ];

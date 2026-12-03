@@ -166,8 +166,8 @@ export const pool: NotePool = {
       slug: 'multi-types-for-equals',
       section: 'Simple Types',
       prompt: {
-        en: 'For which of these types does == compare the values themselves? Select all that apply.',
-        da: 'For hvilke af disse typer sammenligner == selve værdierne? Vælg alle, der passer.',
+        en: 'For which of these types does == compare primitive values rather than object references? Select all that apply.',
+        da: 'For hvilke af disse typer sammenligner == primitive værdier i stedet for objektreferencer? Vælg alle, der passer.',
       },
       options: [
         { en: 'int', da: 'int' },

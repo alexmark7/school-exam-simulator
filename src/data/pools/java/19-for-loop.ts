@@ -60,14 +60,14 @@ export const pool: NotePool = {
       slug: 'cd-infinite-bug',
       section: 'Counting Down',
       prompt: {
-        en: 'The loop should print 3, 2, 1 and then stop, but it runs forever. Mark the line with the bug.',
-        da: 'Løkken skal udskrive 3, 2, 1 og derefter stoppe, men den kører for evigt. Markér linjen med fejlen.',
+        en: 'The loop should print 3, 2, 1 and then stop, but it counts upward instead. Mark the line with the bug.',
+        da: 'Løkken skal udskrive 3, 2, 1 og derefter stoppe, men den tæller op i stedet. Markér linjen med fejlen.',
       },
       code: 'for (int i = 3; i >= 1; i++) {\n    System.out.println(i);\n}',
       line: 1,
       explanation: {
-        en: 'A countdown needs the update i--, not i++. With i++ the value of i moves away from the end of the condition i >= 1, so the condition stays true forever.',
-        da: 'En nedtælling kræver opdateringen i--, ikke i++. Med i++ bevæger i sig væk fra betingelsen i >= 1s slutværdi, så betingelsen forbliver sand for altid.',
+        en: 'A countdown needs the update i--, not i++. With i++, i increases instead of counting down, so the loop does not produce the requested sequence.',
+        da: 'En nedtælling kræver opdateringen i--, ikke i++. Med i++ tæller i op i stedet for ned, så løkken udskriver ikke den ønskede talrække.',
       },
     }),
     b.typed({

@@ -295,26 +295,48 @@ export const pool: NotePool = {
         da: 'preventDefault() annullerer den annullerbare standardhandling, så siden ikke genindlæses, og handleren kan læse felterne i stedet.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'submit-not-only-click',
+        section: 'Default actions and forms',
+        prompt: {
+          en: 'Why listen for submit on the form rather than only click on the submit button?',
+          da: 'Hvorfor lytte efter submit på formularen frem for kun click på submit-knappen?',
+        },
+        options: [
+          {
+            en: 'Keyboard submission (for example Enter) also fires submit, but not the button’s click.',
+            da: 'Indsendelse med tastaturet (for eksempel Enter) udløser også submit, men ikke knappens click.',
+          },
+          { en: 'The form element is faster to query.', da: 'Formularelementet er hurtigere at finde.' },
+          { en: 'The button’s click event does not bubble up to the form.', da: 'Knappens click-hændelse bobler ikke op til formularen.' },
+          { en: 'preventDefault() only works on forms.', da: 'preventDefault() virker kun på formularer.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Retired: pressing Enter can activate the default submit button and fire its click event, so the claim that keyboard submission never clicks the button is unreliable.',
+          da: 'Udgået: Enter kan aktivere formularens standard-indsend-knap og udløse dens click-hændelse, så påstanden om, at tastaturindsendelse aldrig klikker på knappen, er upålidelig.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'submit-not-only-click',
+      slug: 'submit-event-covers-requestsubmit',
       section: 'Default actions and forms',
       prompt: {
-        en: 'Why listen for submit on the form rather than only click on the submit button?',
-        da: 'Hvorfor lytte efter submit på formularen frem for kun click på submit-knappen?',
+        en: 'Code submits the form with form.requestSubmit() without a button click. Which event should the form listen for?',
+        da: 'Koden indsender formularen med form.requestSubmit() uden et knapklik. Hvilken hændelse skal formularen lytte efter?',
       },
       options: [
-        {
-          en: 'Keyboard submission (for example Enter) also fires submit, but not the button’s click.',
-          da: 'Indsendelse med tastaturet (for eksempel Enter) udløser også submit, men ikke knappens click.',
-        },
-        { en: 'The form element is faster to query.', da: 'Formularelementet er hurtigere at finde.' },
-        { en: 'The button’s click event does not bubble up to the form.', da: 'Knappens click-hændelse bobler ikke op til formularen.' },
-        { en: 'preventDefault() only works on forms.', da: 'preventDefault() virker kun på formularer.' },
+        { en: 'The form’s submit event.', da: 'Formularens submit-hændelse.' },
+        { en: 'A click event on the submit button.', da: 'En click-hændelse på submit-knappen.' },
+        { en: 'A change event on the form.', da: 'En change-hændelse på formularen.' },
+        { en: 'A keydown event on the document.', da: 'En keydown-hændelse på dokumentet.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Submitting with the keyboard fires submit on the form without a click on the button, so the form listener catches every way of submitting.',
-        da: 'Indsendelse med tastaturet udløser submit på formularen uden klik på knappen, så formularens lytter fanger alle måder at indsende på.',
+        en: 'requestSubmit() runs the form submission process and fires submit; a button click listener does not cover this call.',
+        da: 'requestSubmit() gennemfører formularindsendelsen og udløser submit; en click-lytter på knappen dækker ikke dette kald.',
       },
     }),
     b.bug({

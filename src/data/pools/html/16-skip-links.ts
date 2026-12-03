@@ -27,7 +27,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'A skip link lets a keyboard user move directly to the main content instead of tabbing through every repeated navigation link. It is about navigation effort, not download speed or search indexing.',
-        da: 'Et skip link lader en tastaturbruger gå direkte til hovedindholdet i stedet for at tabe gennem hvert gentaget navigationslink. Det handler om navigationsarbejde, ikke downloadhastighed eller søgeindeksering.',
+        da: 'Et skip link lader en tastaturbruger gå direkte til hovedindholdet i stedet for at gå gennem hvert gentaget navigationslink. Det handler om navigationsarbejde, ikke downloadhastighed eller søgeindeksering.',
       },
     }),
     b.single({

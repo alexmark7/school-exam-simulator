@@ -86,8 +86,8 @@ export const pool: NotePool = {
       slug: 'container-min-width',
       section: 'Flexible widths and constraints',
       prompt: {
-        en: 'On a 1600px-wide viewport, how wide is the container?',
-        da: 'På en viewport, der er 1600px bred, hvor bred er containeren?',
+        en: 'Assume its containing block is 1600px wide and `1rem` is 16px. How wide is the container?',
+        da: 'Antag, at dens containing block er 1600px bred, og at `1rem` er 16px. Hvor bred er containeren?',
       },
       code: '.container {\n    width: min(100% - 2rem, 75rem);\n    margin-inline: auto;\n}',
       language: 'css',
@@ -150,8 +150,8 @@ export const pool: NotePool = {
       slug: 'fixed-height-clips',
       section: 'Flexible widths and constraints',
       prompt: {
-        en: 'A card uses a fixed height and the text is translated into a longer language. What is the likely result, and what is the better choice?',
-        da: 'Et kort bruger en fast højde, og teksten oversættes til et sprog med længere ord. Hvad er det sandsynlige resultat, og hvad er det bedre valg?',
+        en: 'A card uses a fixed height with `overflow: hidden`, and its text is translated into a longer language. What is the likely result, and what is the better choice?',
+        da: 'Et kort bruger en fast højde med `overflow: hidden`, og teksten oversættes til et sprog med længere ord. Hvad er det sandsynlige resultat, og hvad er det bedre valg?',
       },
       options: [
         {
@@ -164,8 +164,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A fixed height cannot adapt when text enlarges, translations grow or controls wrap, so content can be clipped. Prose and forms should use content-driven height.',
-        da: 'En fast højde kan ikke tilpasse sig, når teksten forstørres, oversættelser bliver længere, eller felter ombryder, så indhold kan blive klippet. Prosa og formularer bør bruge indholdsstyret højde.',
+        en: 'With `overflow: hidden`, the longer translated text is clipped by the fixed height. Prose and forms should use content-driven height so they can grow.',
+        da: 'Med `overflow: hidden` klippes den længere oversatte tekst af den faste højde. Prosa og formularer bør have en indholdsstyret højde, så de kan vokse.',
       },
     }),
     b.typed({
@@ -313,8 +313,8 @@ export const pool: NotePool = {
       slug: 'mobile-first-breakpoint',
       section: 'Structural breakpoints',
       prompt: {
-        en: 'What happens at 48rem and wider, and what is this approach called?',
-        da: 'Hvad sker der ved 48rem og derover, og hvad kaldes denne fremgangsmåde?',
+        en: 'Assuming the base layout is one column, what happens at 48rem and wider, and what is this approach called?',
+        da: 'Hvis grundlayoutet antages at have én kolonne, hvad sker der ved 48rem og derover, og hvad kaldes denne fremgangsmåde?',
       },
       code: '.layout {\n    display: grid;\n    gap: 1.5rem;\n}\n\n@media (min-width: 48rem) {\n    .layout {\n        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);\n    }\n}',
       language: 'css',
@@ -329,8 +329,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The base rule gives one column, and the `min-width` query adds the wider two-column layout. Adding wider-screen rules to a narrow default is the mobile-first approach.',
-        da: 'Grundreglen giver én kolonne, og `min-width`-queryen tilføjer det bredere to-kolonne-layout. At tilføje regler for bredere skærme til en smal standard er mobile-first-tilgangen.',
+        en: 'With the assumed one-column base, the `min-width` query adds a wider two-column layout in a 1:2 ratio. Adding wider-screen rules to a narrow default is the mobile-first approach.',
+        da: 'Med det antagne grundlayout på én kolonne tilføjer `min-width`-queryen et bredere layout med to kolonner i forholdet 1:2. At tilføje regler for bredere skærme til en smal standard er mobile-first-tilgangen.',
       },
     }),
     b.single({
@@ -496,8 +496,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The item’s automatic minimum content size prevents shrinking. `min-width: 0` removes that floor so the item can reflow inside the available width.',
-        da: 'Elementets automatiske minimumsindholdsbredde forhindrer krympning. `min-width: 0` fjerner den grænse, så elementet kan ombryde inden for den tilgængelige bredde.',
+        en: 'The item’s automatic minimum content size prevents shrinking. `min-width: 0` lets the item itself shrink; the long token may still need `overflow-wrap: anywhere` to wrap.',
+        da: 'Elementets automatiske minimumsindholdsbredde forhindrer krympning. `min-width: 0` lader selve elementet krympe; det lange token kan stadig kræve `overflow-wrap: anywhere` for at blive ombrudt.',
       },
     }),
     b.single({

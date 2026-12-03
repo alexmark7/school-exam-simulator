@@ -354,8 +354,8 @@ export const pool: NotePool = {
       slug: 'stack-exhausted-message',
       section: 'Stack limits',
       prompt: {
-        en: 'A recursive function without a working base case runs out of stack in the browser. What does the browser typically report?',
-        da: 'En rekursiv funktion uden et virkende basistilfælde løber tør for stak i browseren. Hvad rapporterer browseren typisk?',
+        en: 'When recursion exhausts the call stack in Chrome, what error is typically reported?',
+        da: 'Hvilken fejl rapporterer Chrome typisk, når rekursion bruger hele kaldstakken?',
       },
       options: [
         { en: 'RangeError: Maximum call stack size exceeded', da: 'RangeError: Maximum call stack size exceeded' },
@@ -365,8 +365,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Browsers commonly report RangeError: Maximum call stack size exceeded when the call stack is exhausted.',
-        da: 'Browserne rapporterer typisk RangeError: Maximum call stack size exceeded, når kaldstakken er brugt op.',
+        en: 'Chrome commonly reports RangeError: Maximum call stack size exceeded when recursion exhausts the call stack.',
+        da: 'Chrome rapporterer typisk RangeError: Maximum call stack size exceeded, når rekursion bruger hele kaldstakken.',
       },
     }),
     b.bug({
