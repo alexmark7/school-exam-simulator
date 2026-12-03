@@ -45,6 +45,52 @@ function isExamResultLike(value: JsonValue | undefined): boolean {
   );
 }
 
+function resultRecord(attempt: Attempt): Record<string, JsonValue> | undefined {
+  const { result } = attempt;
+  return result && typeof result === 'object' && !Array.isArray(result) ? result : undefined;
+}
+
+function scoreQuestionIds(attempt: Attempt, rowCount: number): string[] | undefined {
+  const ids = attempt.examSnapshot?.pages.flatMap(({ questionIds }) => questionIds);
+  return ids?.length === rowCount && new Set(ids).size === rowCount ? ids : undefined;
+}
+
+/** Scores follow snapshot order. Keep older or extended row objects as-is. */
+function packScores(attempt: Attempt): Attempt {
+  const result = resultRecord(attempt);
+  const rows = result?.questionResults;
+  if (!Array.isArray(rows) || rows.length === 0) return attempt;
+  const ids = scoreQuestionIds(attempt, rows.length);
+  if (!ids) return attempt;
+  const packed: number[][] = [];
+  for (const [index, row] of rows.entries()) {
+    if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).length !== 5
+      || row.questionId !== ids[index] || typeof row.answered !== 'boolean' || typeof row.correct !== 'boolean'
+      || typeof row.points !== 'number' || typeof row.maxPoints !== 'number') return attempt;
+    packed.push([Number(row.answered) + 2 * Number(row.correct), row.points, row.maxPoints]);
+  }
+  return { ...attempt, result: { ...result, questionResults: packed } };
+}
+
+function unpackScores(attempt: Attempt): Attempt {
+  const result = resultRecord(attempt);
+  const rows = result?.questionResults;
+  if (!Array.isArray(rows) || rows.length === 0 || !rows.every(Array.isArray)) return attempt;
+  const ids = scoreQuestionIds(attempt, rows.length);
+  if (!ids) return attempt;
+  const scores: JsonValue[] = [];
+  for (const [index, row] of rows.entries()) {
+    if (row.length !== 3) return attempt;
+    const [flags, points, maxPoints] = row;
+    if (typeof flags !== 'number' || !Number.isInteger(flags) || flags < 0 || flags > 3
+      || typeof points !== 'number' || typeof maxPoints !== 'number') {
+      return attempt;
+    }
+    scores.push({ questionId: ids[index], answered: Boolean(flags & 1), correct: Boolean(flags & 2), points, maxPoints });
+  }
+  return { ...attempt, result: { ...result, questionResults: scores } };
+}
+
 function parseAttempt(value: unknown, courseId: string): Attempt {
   const parsed = attemptSchema.safeParse(value);
   if (!parsed.success) {
@@ -105,7 +151,7 @@ function parseStoredRecord(raw: string, courseId: string): StoredCourseAttempts 
   }
   const state: StoredCourseAttempts = {
     current: currentCandidate === null ? null : parseAttempt(currentCandidate, courseId),
-    submitted: submittedCandidate.map((value) => parseAttempt(value, courseId)),
+    submitted: submittedCandidate.map((value) => unpackScores(parseAttempt(value, courseId))),
   };
   validateState(state, courseId);
   return state;
@@ -139,7 +185,7 @@ export function createAttemptRepository(store: AttemptStore): AttemptRepository 
         version: ATTEMPT_STORAGE_VERSION,
         courseId,
         current: parsed.current,
-        submitted: parsed.submitted,
+        submitted: parsed.submitted.map(packScores),
       };
       store.write(courseId, JSON.stringify(record));
     },

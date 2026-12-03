@@ -4,14 +4,11 @@ import type { AttemptStore } from '../../src/core/attempts/storage';
 import { createDrill } from '../../src/core/exams/draw';
 import { rngFromSeed } from '../../src/core/random';
 import { getCourse } from '../../src/domain/course-registry';
-import type { Attempt, CourseRegistration, DrawPage, Exam } from '../../src/domain/types';
+import type { CourseRegistration, DrawPage, Exam } from '../../src/domain/types';
 
 const BUDGET_BYTES = 4_000_000;
 const DRILLS = 300;
 const MOCKS = 100;
-
-/** A store that keeps nothing, so each submission is measured on its own. */
-const nullStore: AttemptStore = { read: () => null, write: () => undefined };
 
 /** Uses the course's registered drawn mock when it has one, else a 40-question stand-in over all topics. */
 function drawnMock(course: CourseRegistration): { course: CourseRegistration; mock: Exam } {
@@ -45,23 +42,30 @@ describe('storage budget', () => {
     for (const courseId of ['pro1', 'web1']) {
       const { course, mock } = drawnMock(getCourse(courseId)!);
       let seed = 0;
+      // Each submission goes through the actual storage codec. Account for
+      // each serialized attempt without repeatedly writing the growing history.
+      const encoder = new TextEncoder();
+      const store: AttemptStore = {
+        read: () => null,
+        write: (_courseId, raw) => {
+          const { submitted: [attempt] } = JSON.parse(raw);
+          totalBytes += encoder.encode(JSON.stringify(attempt)).length + 1;
+        },
+      };
       const service = createAttemptService({
         getRegistration: () => course,
-        store: nullStore,
+        store,
         newSeed: () => `budget${(seed += 1)}`,
       });
       const rng = rngFromSeed(courseId);
       const topics = course.topics.filter((topic) => !topic.drillOnly).map((topic) => topic.id);
-      const submitted: Attempt[] = [];
       for (let index = 0; index < DRILLS; index += 1) {
         const drill = createDrill(course, [rng.pick(topics)], undefined, 10);
-        submitted.push(service.submitAttempt(service.createAttempt(drill)));
+        service.submitAttempt(service.createAttempt(drill));
       }
       for (let index = 0; index < MOCKS; index += 1) {
-        submitted.push(service.submitAttempt(service.createAttempt(mock)));
+        service.submitAttempt(service.createAttempt(mock));
       }
-      const bytes = new TextEncoder().encode(JSON.stringify(submitted)).length;
-      totalBytes += bytes;
     }
     expect(totalBytes).toBeLessThan(BUDGET_BYTES);
   });

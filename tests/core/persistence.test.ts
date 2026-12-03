@@ -116,6 +116,57 @@ describe('persistence: keys and versions', () => {
     expect(loaded.current).toEqual(current);
     expect(loaded.submitted).toEqual([submitted]);
   });
+
+  it('stores ordered scores without repeating snapshot IDs and reads the older object format', () => {
+    const store = memoryStore();
+    const repository = withStore(store);
+    const attempt = {
+      ...submittedAttempt(COURSE_A),
+      result: {
+        ...fakeResult() as Record<string, JsonValue>,
+        questionResults: [{ questionId: `${COURSE_A}.q1`, answered: true, correct: false, points: 0.5, maxPoints: 1 }],
+      },
+    };
+    repository.save(COURSE_A, { current: null, submitted: [attempt] });
+    const raw = JSON.parse(store.read(COURSE_A)!);
+    expect(raw.submitted[0].result.questionResults).toEqual([[1, 0.5, 1]]);
+    expect(repository.load(COURSE_A).submitted).toEqual([attempt]);
+
+    store.write(COURSE_A, JSON.stringify({ ...raw, submitted: [attempt] }));
+    expect(repository.load(COURSE_A).submitted).toEqual([attempt]);
+  });
+
+  it('keeps older rows that cannot be packed without changing their shape', () => {
+    const store = memoryStore();
+    const repository = withStore(store);
+    const attempt = {
+      ...submittedAttempt(COURSE_A),
+      examSnapshot: {
+        ...examSnapshot(COURSE_A)!,
+        pages: [{
+          id: 'legacy',
+          title: 'Legacy',
+          questionIds: [`${COURSE_A}.q1`, `${COURSE_A}.q1`],
+        }],
+      },
+      result: {
+        ...fakeResult() as Record<string, JsonValue>,
+        questionResults: [{ questionId: `${COURSE_A}.q1`, answered: true, correct: true, points: 1, maxPoints: 1 }],
+      },
+    };
+    repository.save(COURSE_A, { current: null, submitted: [attempt] });
+    expect(repository.load(COURSE_A).submitted).toEqual([attempt]);
+  });
+
+  it('does not discard the course history when an older result contains mixed rows', () => {
+    const repository = withStore(memoryStore());
+    const attempt = {
+      ...submittedAttempt(COURSE_A),
+      result: { ...fakeResult() as Record<string, JsonValue>, questionResults: [[1, 0.5, 1], { questionId: 'legacy' }] },
+    };
+    repository.save(COURSE_A, { current: null, submitted: [attempt] });
+    expect(repository.load(COURSE_A).submitted).toEqual([attempt]);
+  });
 });
 
 /* ------------------------------------------------------------------ *
