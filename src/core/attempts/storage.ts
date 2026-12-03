@@ -26,7 +26,12 @@ export interface AttemptStore {
   read(courseId: string): string | null;
   write(courseId: string, value: string): void;
   /** Returns a retry for an in-memory write that has not reached persistent storage. */
-  pendingSave?(courseId: string): (() => void) | undefined;
+  pendingSave?(courseId: string): PendingSave | undefined;
+}
+
+export interface PendingSave {
+  retry(): void;
+  conflict: boolean;
 }
 
 /** In-memory store: the localStorage fallback and a seam for tests and hosts without storage. */
@@ -53,25 +58,41 @@ export function createBrowserAttemptStore(scope: StorageScope = globalThis): Att
       return null;
     }
   };
-  const pendingWrites = new Map<string, string>();
+  const pendingWrites = new Map<string, { value: string; previous?: string | null; conflict: boolean }>();
   const write = (courseId: string, value: string): void => {
     const storage = resolve();
+    const key = attemptStorageKey(courseId);
+    const pending = pendingWrites.get(courseId);
+    let previous = pending?.previous;
     try {
       if (storage) {
-        storage.setItem(attemptStorageKey(courseId), value);
+        if (pending) {
+          const persisted = storage.getItem(key);
+          if (persisted !== null && persisted !== previous) {
+            pendingWrites.set(courseId, { ...pending, value, conflict: true });
+            return;
+          }
+        }
+        storage.setItem(key, value);
         pendingWrites.delete(courseId);
         return;
       }
     } catch {
-      // Fall through to the session fallback.
+      if (!pending) {
+        try {
+          previous = storage?.getItem(key);
+        } catch {
+          // If it could not be read, retry must not overwrite an existing record.
+        }
+      }
     }
-    pendingWrites.set(courseId, value);
+    pendingWrites.set(courseId, { value, previous, conflict: pending?.conflict ?? false });
   };
   return {
     read: (courseId) => {
       // A rejected write can leave an older record readable in localStorage.
       const pending = pendingWrites.get(courseId);
-      if (pending !== undefined) return pending;
+      if (pending !== undefined) return pending.value;
       const storage = resolve();
       try {
         if (storage) return storage.getItem(attemptStorageKey(courseId));
@@ -82,10 +103,14 @@ export function createBrowserAttemptStore(scope: StorageScope = globalThis): Att
     },
     write,
     pendingSave: (courseId) => {
-      if (!pendingWrites.has(courseId)) return undefined;
-      return () => {
-        const latest = pendingWrites.get(courseId);
-        if (latest !== undefined) write(courseId, latest);
+      const pending = pendingWrites.get(courseId);
+      if (!pending) return undefined;
+      return {
+        conflict: pending.conflict,
+        retry: () => {
+          const latest = pendingWrites.get(courseId);
+          if (latest) write(courseId, latest.value);
+        },
       };
     },
   };

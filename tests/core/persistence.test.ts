@@ -435,6 +435,30 @@ describe('persistence: store implementations', () => {
     expect(withStore(createBrowserAttemptStore()).load(COURSE_A).current).toBeNull();
   });
 
+  it('does not replace a newer saved record when retrying an in-memory write', () => {
+    const repository = withStore(createBrowserAttemptStore());
+    const original = currentAttempt(COURSE_A);
+    repository.save(COURSE_A, { current: original, submitted: [] });
+    const blockedWrite = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage quota exceeded', 'QuotaExceededError');
+    });
+    const pending = { ...original, elapsedSeconds: 60 };
+    try {
+      repository.save(COURSE_A, { current: pending, submitted: [] });
+    } finally {
+      blockedWrite.mockRestore();
+    }
+
+    const otherTab = withStore(createBrowserAttemptStore());
+    const submitted = submittedAttempt(COURSE_A, original.id);
+    otherTab.save(COURSE_A, { current: null, submitted: [submitted] });
+    repository.pendingSave?.(COURSE_A)?.retry();
+
+    expect(otherTab.load(COURSE_A)).toEqual({ current: null, submitted: [submitted] });
+    expect(repository.load(COURSE_A).current).toEqual(pending);
+    expect(repository.pendingSave?.(COURSE_A)?.conflict).toBe(true);
+  });
+
   it('falls back to session memory when localStorage is absent', () => {
     const store = createBrowserAttemptStore({});
     const repository = withStore(store);

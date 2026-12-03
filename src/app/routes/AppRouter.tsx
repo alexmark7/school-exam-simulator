@@ -79,10 +79,16 @@ export function AppRouter({ store }: { store: AppStore }) {
   const session = state.sessions[course.id];
   if (!session) return null;
 
-  const saveNotice = store.hasPendingSave(course.id) ? (
+  const pending = store.pendingSave(course.id);
+  const saveNotice = pending ? (
     <div role="alert" className="notice notice-warning">
-      <p>Changes are only in this tab because the browser couldn’t save them. Reloading or closing this tab may lose them.</p>
-      <button type="button" className="app-button is-quiet" onClick={() => store.retryPendingSave(course.id)}>
+      <p>
+        {pending.conflict
+          ? 'Changes are only in this tab. The saved record changed elsewhere, so this tab could not replace it.'
+          : 'Changes are only in this tab because the browser couldn’t save them.'}
+        {' Reloading or closing this tab may lose them.'}
+      </p>
+      <button type="button" className="app-button is-quiet" onClick={pending.retry}>
         Retry save
       </button>
     </div>

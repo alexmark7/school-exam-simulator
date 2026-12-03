@@ -49,7 +49,11 @@ interface Candidate {
 const overlaps = (a: readonly string[] | undefined, b: readonly string[]) =>
   (a ?? []).some((value) => b.includes(value));
 
-function matchesPage(page: DrawPage, topics: readonly string[], noteId: string | undefined): boolean {
+function matchesPage(
+  page: Pick<DrawPage, 'noteIds' | 'topicIds' | 'excludeTopicIds'>,
+  topics: readonly string[],
+  noteId: string | undefined,
+): boolean {
   if (overlaps(page.excludeTopicIds, topics)) return false;
   if (page.noteIds?.length) return noteId !== undefined && page.noteIds.includes(noteId);
   return overlaps(page.topicIds, topics);
@@ -231,7 +235,7 @@ export function drawableCounts(
 
 /** Counts distinct eligible items for one drill, including cross-listed notes only once. */
 export function drillCapacity(course: CourseRegistration, topicIds: string[], noteIds?: string[]): number {
-  const [page] = drillPages(topicIds, noteIds, 0, course.notes ?? [], course.topics);
+  const page = { topicIds, noteIds };
   const questions = course.questionBanks.flatMap((bank) => bank.questions);
   const generators = [...(course.generators?.values() ?? [])];
   return questions.filter((question) => !question.retired && matchesPage(page, question.topics, question.noteId)).length

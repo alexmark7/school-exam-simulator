@@ -6,6 +6,7 @@ import type {
   StoredSubmittedAttempt,
   SubmittedAttempt,
 } from '../../core/attempts/attempt-service';
+import type { PendingSave } from '../../core/attempts/storage';
 
 /**
  * The application state store.
@@ -178,8 +179,7 @@ export interface AppStore {
   clearCurrentAttempt(courseId: string): boolean;
   /** Starts a clean retry of one submitted attempt, if the slot is free; `fresh` draws new questions. */
   retrySubmitted(courseId: string, attemptId: string, fresh?: boolean): RetryResult;
-  hasPendingSave(courseId: string): boolean;
-  retryPendingSave(courseId: string): void;
+  pendingSave(courseId: string): PendingSave | undefined;
   dismissWarning(courseId: string): void;
   clearError(courseId: string): void;
 }
@@ -335,13 +335,9 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       return service.listAttemptSummaries(courseId);
     },
 
-    hasPendingSave(courseId: string): boolean {
-      return service.pendingSave?.(courseId) !== undefined;
-    },
-
-    retryPendingSave(courseId: string): void {
-      const retry = service.pendingSave?.(courseId);
-      if (retry) commit(retry);
+    pendingSave(courseId: string): PendingSave | undefined {
+      const pending = service.pendingSave?.(courseId);
+      return pending && { ...pending, retry: () => commit(pending.retry) };
     },
 
     submittedAttempt(courseId: string, attemptId: string): StoredSubmittedAttempt | undefined {

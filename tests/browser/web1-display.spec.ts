@@ -16,8 +16,11 @@ test('keys the only inline flex declaration and annotates a genuinely invalid de
 
   const bug = active.find((question) => question.type === 'code-annotation');
   if (bug?.type !== 'code-annotation') throw new Error('No active invalid CSS display question');
-  const declaration = bug.code.match(/display: ([^;]+);/)?.[1];
-  if (!declaration) throw new Error('Expected a display declaration');
-  expect(await page.evaluate((value) => CSS.supports('display', value), declaration)).toBe(false);
+  const target = bug.targets.find(({ start, end }) => bug.code.slice(start, end).startsWith('display:'));
+  if (!target) throw new Error('Expected an annotated display declaration');
+  const value = bug.code.slice(target.start, target.end).match(/^display:\s*([^;]+);$/)?.[1];
+  if (!value) throw new Error('Expected a display value on the annotated line');
+  expect(bug.grading.expected).toEqual({ [target.id]: 'bug' });
+  expect(await page.evaluate((value) => CSS.supports('display', value), value)).toBe(false);
   expect(await page.evaluate(() => CSS.supports('display', 'flex inline'))).toBe(true);
 });
