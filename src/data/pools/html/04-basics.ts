@@ -1,0 +1,509 @@
+import { poolBuilder } from '../builders';
+import type { NotePool } from '../types';
+
+const noteId = 'web.html.04-basics';
+const b = poolBuilder('web1', noteId, ['web1.html-fundamentals']);
+
+export const pool: NotePool = {
+  noteId,
+  questions: [
+    // Elements and tags
+    b.single({
+      slug: 'html-describes-structure',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'What does HTML describe on a web page?',
+        da: 'Hvad beskriver HTML på en webside?',
+      },
+      options: [
+        { en: 'The structure and meaning of the content', da: 'Indholdets struktur og betydning' },
+        { en: 'The colours, spacing, and visual appearance', da: 'Farver, afstande og det visuelle udseende' },
+        { en: 'The behaviour that runs in the browser', da: 'Den adfærd, der kører i browseren' },
+        { en: 'The addresses that DNS looks up', da: 'De adresser, som DNS slår op' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'HTML describes structure and meaning with elements. CSS controls appearance, and JavaScript can add behaviour.',
+        da: 'HTML beskriver struktur og betydning med elementer. CSS styrer udseendet, og JavaScript kan tilføje adfærd.',
+      },
+    }),
+    b.match({
+      slug: 'element-parts',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'Match each part of <p class="intro">Hello, web!</p> to its name.',
+        da: 'Match hver del af <p class="intro">Hello, web!</p> med dens navn.',
+      },
+      pairs: [
+        [{ code: '<p class="intro">' }, { en: 'Opening tag', da: 'Åbningstag' }],
+        [{ code: 'class="intro"' }, { en: 'Attribute', da: 'Attribut' }],
+        [{ code: 'Hello, web!' }, { en: 'Text content', da: 'Tekstindhold' }],
+        [{ code: '</p>' }, { en: 'Closing tag', da: 'Lukketag' }],
+      ],
+      explanation: {
+        en: 'The opening tag starts the element, the attribute supplies extra information, the text is the content, and the closing tag ends the element. Together they form the element.',
+        da: 'Åbningstagget starter elementet, attributten giver ekstra oplysninger, teksten er indholdet, og lukketagget afslutter elementet. Sammen udgør de elementet.',
+      },
+    }),
+    b.matrix({
+      slug: 'element-statements',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'Is each statement about elements and tags true or false?',
+        da: 'Er hvert udsagn om elementer og tags sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'HTML tag names are case-sensitive.', da: 'HTML-tagnavne skelner mellem store og små bogstaver.' }, 1],
+        [{ en: 'Lowercase tag names are the convention in HTML.', da: 'Små bogstaver i tagnavne er konventionen i HTML.' }, 0],
+        [{ en: 'An element consists of its tags and their content.', da: 'Et element består af dets tags og deres indhold.' }, 0],
+        [{ en: 'class="intro" is the text content of the paragraph.', da: 'class="intro" er p-elementets tekstindhold.' }, 1],
+        [{ en: 'HTML is a programming language.', da: 'HTML er et programmeringssprog.' }, 1],
+      ],
+      explanation: {
+        en: 'Tag names are case-insensitive, though lowercase is conventional. An element is the tags plus their content; class="intro" is an attribute, not content. HTML is a markup language, not a programming language.',
+        da: 'Tagnavne skelner ikke mellem store og små bogstaver, men små bogstaver er konventionen. Et element er tags plus deres indhold; class="intro" er en attribut, ikke indhold. HTML er et markup-sprog, ikke et programmeringssprog.',
+      },
+    }),
+    b.single({
+      slug: 'strong-semantics',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'What does the strong element mark in this paragraph?',
+        da: 'Hvad markerer strong-elementet i dette afsnit?',
+      },
+      code: '<p>The water is <strong>very hot</strong>.</p>',
+      language: 'html',
+      options: [
+        { en: 'Important text, normally shown in bold', da: 'Vigtig tekst, som normalt vises med fed' },
+        { en: 'A link to another page', da: 'Et link til en anden side' },
+        { en: 'Text that the browser must not display', da: 'Tekst som browseren ikke må vise' },
+        { en: 'A line break before the next word', da: 'Et linjeskift før det næste ord' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'strong marks important text and is normally displayed in bold. It is not a link, hidden text, or a line break.',
+        da: 'strong markerer vigtig tekst og vises normalt med fed. Det er ikke et link, skjult tekst eller et linjeskift.',
+      },
+    }),
+    b.single({
+      slug: 'tag-name-case',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'A colleague writes <P>Hello</P> instead of <p>Hello</p>. How does the browser treat the tag names?',
+        da: 'En kollega skriver <P>Hello</P> i stedet for <p>Hello</p>. Hvordan behandler browseren tagnavnene?',
+      },
+      options: [
+        { en: 'As the same paragraph element, because tag names are case-insensitive.', da: 'Som det samme p-element, fordi tagnavne ikke skelner mellem store og små bogstaver.' },
+        { en: 'As a new, unknown element that the browser ignores.', da: 'Som et nyt, ukendt element, som browseren ignorerer.' },
+        { en: 'As an error that stops the page from loading.', da: 'Som en fejl, der forhindrer siden i at indlæse.' },
+        { en: 'As a heading, because uppercase means heading.', da: 'Som en overskrift, fordi store bogstaver betyder overskrift.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'HTML tag names are case-insensitive, so <P> is the same element as <p>. Lowercase is still the conventional style.',
+        da: 'HTML-tagnavne skelner ikke mellem store og små bogstaver, så <P> er det samme element som <p>. Små bogstaver er stadig den konventionelle stil.',
+      },
+    }),
+
+    // Nesting
+    b.single({
+      slug: 'parent-of-em',
+      section: 'Nesting',
+      prompt: {
+        en: 'In this paragraph, which element is the parent of em?',
+        da: 'I dette afsnit: hvilket element er forælder til em?',
+      },
+      code: '<p>I am learning <em>HTML</em> today.</p>',
+      language: 'html',
+      options: [
+        { en: 'p', da: 'p' },
+        { en: 'em', da: 'em' },
+        { en: 'today', da: 'today' },
+        { en: 'The document has no parent here.', da: 'Dokumentet har ingen forælder her.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'em sits inside p, so p is its parent and em is a child of p. The text “today” is content, not an element.',
+        da: 'em ligger inde i p, så p er dens forælder, og em er et barn af p. Teksten “today” er indhold, ikke et element.',
+      },
+    }),
+    b.bug({
+      slug: 'overlapping-tags',
+      section: 'Nesting',
+      prompt: {
+        en: 'In the second paragraph the tags overlap instead of closing the inner element first. Mark the line with the bug.',
+        da: 'I det andet afsnit overlapper taggene, i stedet for at det indre element lukkes først. Markér linjen med fejlen.',
+      },
+      code: '<p>I am learning <em>HTML</em> today.</p>\n<p>I am learning <em>HTML</p></em> today.',
+      line: 2,
+      language: 'html',
+      explanation: {
+        en: 'Line 2 closes p before em, so the tags overlap. The inner em must close before the outer p: <em>HTML</em></p>.',
+        da: 'Linje 2 lukker p før em, så taggene overlapper. Det indre em skal lukkes før det ydre p: <em>HTML</em></p>.',
+      },
+    }),
+    b.matrix({
+      slug: 'nesting-rules',
+      section: 'Nesting',
+      prompt: {
+        en: 'Is each statement about nesting and content rules true or false?',
+        da: 'Er hvert udsagn om nesting og indholdsregler sandt eller falsk?',
+      },
+      rows: [
+        [
+          { en: 'In <p>I am learning <em>HTML</em> today.</p>, em is a child of p.', da: 'I <p>I am learning <em>HTML</em> today.</p> er em et barn af p.' },
+          0,
+        ],
+        [{ en: 'An inner element must close before the outer element.', da: 'Et indre element skal lukkes før det ydre element.' }, 0],
+        [{ en: '<p><em>HTML</p></em> is valid nesting.', da: '<p><em>HTML</p></em> er gyldig nesting.' }, 1],
+        [{ en: 'A paragraph may contain a heading.', da: 'Et p-element må indeholde en overskrift.' }, 1],
+        [
+          { en: 'Browser error recovery makes malformed source correct.', da: 'Browserens fejlretning gør fejlbehæftet kildekode korrekt.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'Inner elements close first, and em inside p is a child of p. A paragraph cannot contain a heading or another paragraph, and browser repair does not make malformed source correct.',
+        da: 'Indre elementer lukkes først, og em inde i p er et barn af p. Et p-element må ikke indeholde en overskrift eller et andet p-element, og browserens reparation gør ikke fejlbehæftet kildekode korrekt.',
+      },
+    }),
+    b.single({
+      slug: 'paragraph-auto-close',
+      section: 'Nesting',
+      prompt: {
+        en: 'A paragraph contains a heading: <p>Intro <h2>Details</h2></p>. What may the browser do?',
+        da: 'Et p-element indeholder en overskrift: <p>Intro <h2>Details</h2></p>. Hvad kan browseren gøre?',
+      },
+      options: [
+        {
+          en: 'Close the paragraph before the heading, so the DOM differs from the source.',
+          da: 'Lukke p-elementet før overskriften, så DOM’en afviger fra kildekoden.',
+        },
+        { en: 'Keep the heading inside the paragraph as written.', da: 'Beholde overskriften inde i p-elementet som skrevet.' },
+        { en: 'Reject the whole document and display nothing.', da: 'Afvise hele dokumentet og vise intet.' },
+        { en: 'Turn the heading into ordinary paragraph text.', da: 'Lave overskriften om til almindelig tekst.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A paragraph cannot contain a heading, so the browser may close the first paragraph automatically. The source remains malformed even though error recovery produced a DOM.',
+        da: 'Et p-element må ikke indeholde en overskrift, så browseren kan lukke det første p-element automatisk. Kildekoden er stadig fejlbehæftet, selv om fejlretningen gav en DOM.',
+      },
+    }),
+
+    // Void elements
+    b.multi({
+      slug: 'void-element-list',
+      section: 'Void elements',
+      prompt: {
+        en: 'Which of these are void elements? Select all that apply.',
+        da: 'Hvilke af disse er void-elementer? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'br', da: 'br' },
+        { en: 'img', da: 'img' },
+        { en: 'input', da: 'input' },
+        { en: 'div', da: 'div' },
+        { en: 'script', da: 'script' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'br, img, and input have no child content and no closing tag. div and script are ordinary elements that need closing tags.',
+        da: 'br, img og input har intet underliggende indhold og intet lukketag. div og script er almindelige elementer, der skal have lukketags.',
+      },
+    }),
+    b.categorise({
+      slug: 'void-or-closing-tag',
+      section: 'Void elements',
+      prompt: {
+        en: 'Sort each element by whether it is void or needs a closing tag.',
+        da: 'Sortér hvert element efter, om det er et void-element, eller om det skal have et lukketag.',
+      },
+      categories: [
+        { en: 'Void: no closing tag', da: 'Void: intet lukketag' },
+        { en: 'Needs a closing tag', da: 'Skal have et lukketag' },
+      ],
+      items: [
+        [{ en: 'br', da: 'br' }, 0],
+        [{ en: 'img', da: 'img' }, 0],
+        [{ en: 'input', da: 'input' }, 0],
+        [{ en: 'hr', da: 'hr' }, 0],
+        [{ en: 'meta', da: 'meta' }, 0],
+        [{ en: 'link', da: 'link' }, 0],
+        [{ en: 'p', da: 'p' }, 1],
+        [{ en: 'script', da: 'script' }, 1],
+      ],
+      explanation: {
+        en: 'Void elements such as br, img, input, hr, meta, and link have no content or closing tag. p and script are ordinary elements and must be closed.',
+        da: 'Void-elementer som br, img, input, hr, meta og link har intet indhold og intet lukketag. p og script er almindelige elementer og skal lukkes.',
+      },
+    }),
+    b.single({
+      slug: 'script-self-closing',
+      section: 'Void elements',
+      prompt: {
+        en: 'A developer writes <script src="app.js" /> and expects the script element to be closed. What happens in HTML?',
+        da: 'En udvikler skriver <script src="app.js" /> og forventer, at script-elementet er lukket. Hvad sker der i HTML?',
+      },
+      options: [
+        {
+          en: 'The trailing slash does not close an ordinary element; a </script> end tag is still needed.',
+          da: 'Den afsluttende skråstreg lukker ikke et almindeligt element; der kræves stadig et </script>-sluttag.',
+        },
+        {
+          en: 'The trailing slash makes the script self-closing, so no end tag is needed.',
+          da: 'Den afsluttende skråstreg gør scriptet selv-lukkende, så der ikke kræves et sluttag.',
+        },
+        {
+          en: 'The browser treats script as a void element and ignores its content.',
+          da: 'Browseren behandler script som et void-element og ignorerer dets indhold.',
+        },
+        {
+          en: 'The page fails to load because self-closing syntax is forbidden.',
+          da: 'Siden kan ikke indlæses, fordi selv-lukkende syntaks er forbudt.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A trailing slash is optional on void elements, but it does not make an ordinary element self-closing. A script element still needs </script>.',
+        da: 'En afsluttende skråstreg er valgfri på void-elementer, men den gør ikke et almindeligt element selv-lukkende. Et script-element skal stadig have </script>.',
+      },
+    }),
+
+    // Attributes
+    b.annotate({
+      slug: 'attribute-roles',
+      section: 'Attributes',
+      prompt: {
+        en: 'Label each marked attribute by its role.',
+        da: 'Sæt den rigtige forklaring på hver markeret attribut.',
+      },
+      code: '<a href="about.html" class="menu-link active">About</a>\n<button type="button" disabled>Save</button>',
+      language: 'html',
+      targets: [
+        { text: 'href="about.html"', label: 'the destination' },
+        { text: 'class="menu-link active"', label: 'the class list' },
+        { text: 'disabled', label: 'the boolean attribute' },
+      ],
+      annotations: [
+        { en: 'Supplies the link destination', da: 'Angiver linkets destination' },
+        { en: 'Holds space-separated names used by CSS and JavaScript', da: 'Indeholder navne adskilt med mellemrum, som CSS og JavaScript bruger' },
+        { en: 'True because the attribute is present', da: 'Sand, fordi attributten er til stede' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'href gives the link destination, class holds space-separated names, and a boolean attribute such as disabled is true when present.',
+        da: 'href angiver linkets destination, class indeholder mellemrumsadskilte navne, og en boolean-attribut som disabled er sand, når den er til stede.',
+      },
+    }),
+    b.single({
+      slug: 'id-unique',
+      section: 'Attributes',
+      prompt: {
+        en: 'Which attribute identifies one element and must be unique in the document?',
+        da: 'Hvilken attribut identificerer ét element og skal være unik i dokumentet?',
+      },
+      options: [
+        { en: 'id', da: 'id' },
+        { en: 'class', da: 'class' },
+        { en: 'href', da: 'href' },
+        { en: 'type', da: 'type' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'id identifies one element and must be unique. class may be reused on many elements and holds space-separated names.',
+        da: 'id identificerer ét element og skal være unik. class kan genbruges på mange elementer og indeholder mellemrumsadskilte navne.',
+      },
+    }),
+    b.single({
+      slug: 'disabled-false',
+      section: 'Attributes',
+      prompt: {
+        en: 'This button has disabled="false". How does the browser treat it?',
+        da: 'Denne knap har disabled="false". Hvordan behandler browseren den?',
+      },
+      code: '<button type="button" disabled="false">Save</button>',
+      language: 'html',
+      options: [
+        { en: 'It stays disabled, because the attribute is present.', da: 'Den forbliver deaktiveret, fordi attributten er til stede.' },
+        { en: 'It becomes enabled, because the value is false.', da: 'Den bliver aktiv, fordi værdien er false.' },
+        { en: 'It becomes enabled, because boolean attributes must be written without a value.', da: 'Den bliver aktiv, fordi boolean-attributter skal skrives uden en værdi.' },
+        { en: 'The page is invalid and the button is removed.', da: 'Siden er ugyldig, og knappen fjernes.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A boolean attribute is true whenever it is present, so disabled="false" still disables the button. Remove the attribute to enable it.',
+        da: 'En boolean-attribut er sand, når den er til stede, så disabled="false" deaktiverer stadig knappen. Fjern attributten for at aktivere den.',
+      },
+    }),
+    b.bug({
+      slug: 'unquoted-class',
+      section: 'Attributes',
+      prompt: {
+        en: 'The link should have both class names menu-link and active, but the browser only treats menu-link as the class. Mark the line with the bug.',
+        da: 'Linket skal have begge klassenavne menu-link og active, men browseren behandler kun menu-link som klassen. Markér linjen med fejlen.',
+      },
+      code: '<p>Choose a page:</p>\n<a href="about.html" class=menu-link active>About</a>',
+      line: 2,
+      language: 'html',
+      explanation: {
+        en: 'The class value is not quoted, so it ends at the space and active becomes a separate, invalid attribute. Quote values that contain spaces: class="menu-link active".',
+        da: 'Klasseværdien er ikke i anførselstegn, så den slutter ved mellemrummet, og active bliver en separat, ugyldig attribut. Sæt værdier med mellemrum i anførselstegn: class="menu-link active".',
+      },
+    }),
+    b.single({
+      slug: 'quoted-title-value',
+      section: 'Attributes',
+      prompt: {
+        en: 'What is the title of this paragraph?',
+        da: 'Hvad er titlen på dette p-element?',
+      },
+      code: '<p title="An &quot;important&quot; message">Read this.</p>',
+      language: 'html',
+      options: [
+        { en: 'An "important" message', da: 'An "important" message' },
+        { en: 'An &quot;important&quot; message', da: 'An &quot;important&quot; message' },
+        { en: 'An important message', da: 'An important message' },
+        { en: "An 'important' message", da: "An 'important' message" },
+      ],
+      answer: 0,
+      explanation: {
+        en: '&quot; is a character reference for a double quote. It lets a double-quoted attribute contain a quote without ending the value early.',
+        da: '&quot; er en tegnreference for et dobbelt citationstegn. Den lader en attribut i dobbelte citationstegn indeholde et citationstegn uden at afslutte værdien for tidligt.',
+      },
+    }),
+    b.typed({
+      slug: 'write-opening-tag',
+      section: 'Attributes',
+      prompt: {
+        en: 'Write the opening paragraph tag that gives the element the class intro.',
+        da: 'Skriv åbningstagget til et p-element, der giver elementet klassen intro.',
+      },
+      code: '{{answer}}\nHello, web!\n</p>',
+      expected: '<p class="intro">',
+      alternatives: ["<p class='intro'>"],
+      language: 'html',
+      explanation: {
+        en: 'The opening tag names the element and carries its attribute: <p class="intro">. Single quotes would also be valid, but double quotes are conventional.',
+        da: 'Åbningstagget angiver elementet og har dets attribut: <p class="intro">. Enkelte citationstegn ville også være gyldige, men dobbelte er konventionen.',
+      },
+    }),
+
+    // Whitespace and character references
+    b.single({
+      slug: 'whitespace-collapse',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'How is this paragraph displayed under normal CSS whitespace rules?',
+        da: 'Hvordan vises dette p-element under normale CSS-regler for whitespace?',
+      },
+      code: '<p>Hello,\n    web!</p>',
+      language: 'html',
+      options: [
+        { en: 'Hello, web!', da: 'Hello, web!' },
+        { en: 'Hello,\n    web!', da: 'Hello,\n    web!' },
+        { en: 'Hello,     web!', da: 'Hello,     web!' },
+        { en: 'Hello,web!', da: 'Hello,web!' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A run of spaces, tabs, and newlines collapses into one space. The indentation before web does not create visual spacing.',
+        da: 'En sekvens af mellemrum, tabulatorer og linjeskift kollapser til ét mellemrum. Indrykningen før web skaber ikke visuel afstand.',
+      },
+    }),
+    b.single({
+      slug: 'pre-preserves-whitespace',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'Which element preserves whitespace instead of collapsing it?',
+        da: 'Hvilket element bevarer whitespace i stedet for at kollapse det?',
+      },
+      options: [
+        { en: 'pre', da: 'pre' },
+        { en: 'p', da: 'p' },
+        { en: 'strong', da: 'strong' },
+        { en: 'br', da: 'br' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'pre preserves the whitespace in its content. p uses normal collapsing rules, strong only marks importance, and br inserts a line break.',
+        da: 'pre bevarer whitespace i indholdet. p bruger de normale kollapsregler, strong markerer kun vigtighed, og br indsætter et linjeskift.',
+      },
+    }),
+    b.single({
+      slug: 'ampersand-reference',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'Which character reference displays an ampersand (&)?',
+        da: 'Hvilken tegnreference viser et ampersand (&)?',
+      },
+      options: [
+        { en: '&amp;', da: '&amp;' },
+        { en: '&lt;', da: '&lt;' },
+        { en: '&gt;', da: '&gt;' },
+        { en: '&quot;', da: '&quot;' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '&amp; displays &. &lt; and &gt; display the angle brackets, and &quot; displays a double quote.',
+        da: '&amp; viser &. &lt; og &gt; viser vinkelparenteserne, og &quot; viser et dobbelt citationstegn.',
+      },
+    }),
+    b.single({
+      slug: 'nbsp-purpose',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'What is a non-breaking space (&nbsp;) for?',
+        da: 'Hvad bruges et non-breaking space (&nbsp;) til?',
+      },
+      options: [
+        { en: 'Preventing a line break between the words around it', da: 'At forhindre et linjeskift mellem ordene omkring det' },
+        { en: 'Adding a fixed margin around an element', da: 'At tilføje en fast margen omkring et element' },
+        { en: 'Creating a paragraph break', da: 'At skabe et afsnitsbrud' },
+        { en: 'Preserving every space in the whole document', da: 'At bevare alle mellemrum i hele dokumentet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '&nbsp; prevents a line break between the words around it. It is not a substitute for margins or padding, which belong in CSS.',
+        da: '&nbsp; forhindrer et linjeskift mellem ordene omkring det. Det er ikke en erstatning for margen eller padding, som hører til i CSS.',
+      },
+    }),
+
+    // Comments
+    b.multi({
+      slug: 'comment-facts',
+      section: 'Comments',
+      prompt: {
+        en: 'Which statements about HTML comments are true? Select all that apply.',
+        da: 'Hvilke udsagn om HTML-kommentarer er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'A comment does not appear in the rendered page.', da: 'En kommentar vises ikke på den renderede side.' },
+        { en: 'A comment remains readable in the page source.', da: 'En kommentar kan læses i sidens kildekode.' },
+        { en: 'A comment must not contain secrets.', da: 'En kommentar må ikke indeholde hemmeligheder.' },
+        { en: 'A comment is displayed as visible text on the page.', da: 'En kommentar vises som synlig tekst på siden.' },
+        { en: 'A comment changes how CSS styles the next element.', da: 'En kommentar ændrer, hvordan CSS styler det næste element.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Comments are invisible in the rendered page but readable in the source, so they must not hold secrets. They do not affect how CSS styles the page.',
+        da: 'Kommentarer er usynlige på den renderede side, men kan læses i kildekoden, så de må ikke indeholde hemmeligheder. De påvirker ikke, hvordan CSS styler siden.',
+      },
+    }),
+    b.tokens({
+      slug: 'comment-markers',
+      section: 'Comments',
+      prompt: {
+        en: 'Complete the HTML comment so the note is not shown on the rendered page.',
+        da: 'Fuldend HTML-kommentaren, så noten ikke vises på den renderede side.',
+      },
+      code: '{{start}}TODO: add prices.{{end}}\n<p>Prices.</p>',
+      tokens: ['<!--', '-->', '</p>', '<br>'],
+      answers: { start: 0, end: 1 },
+      language: 'html',
+      explanation: {
+        en: 'An HTML comment starts with <!-- and ends with -->, so the note stays in the source but is not rendered. </p> and <br> are tag markers, not comment markers.',
+        da: 'En HTML-kommentar starter med <!-- og slutter med -->, så noten bliver i kildekoden, men vises ikke. </p> og <br> er tagmarkører, ikke kommentarmarkører.',
+      },
+    }),
+  ],
+};
