@@ -16,6 +16,9 @@ import { web1ReconstructedBank } from '../../src/data/web1/reconstructed-exam';
 import { generateWeb1Mock } from '../../src/data/generate-web1-mock';
 import { WEB1_GENERATED_MOCK_SEED } from '../../src/data/web1/generated-mock-exam';
 import { buildCorrectAnswer } from '../data/helpers/reference-grader';
+import { registerDemoCourses } from '../helpers/demo-courses';
+
+registerDemoCourses();
 
 /* ------------------------------------------------------------------ *
  * Service fixtures: the registered demo and WEB1 courses, an injectable

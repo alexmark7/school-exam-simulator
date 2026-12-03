@@ -1,4 +1,3 @@
-import { demoCourses } from '../data/demo-courses';
 import { pro1CourseBundle } from '../data/pro1/course';
 import { courseExtensions } from '../data/registrations';
 import { web1CourseBundle } from '../data/web1/course';
@@ -111,10 +110,6 @@ export function getExam(courseId: string, examId: string): Exam | undefined {
 
 export function clearCourses(): void {
   courses.clear();
-}
-
-for (const bundle of demoCourses) {
-  registerCourse(bundle);
 }
 
 registerCourse(web1CourseBundle, { extensions: courseExtensions.web1 });

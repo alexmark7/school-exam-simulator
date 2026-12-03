@@ -11,6 +11,9 @@ import {
 } from '../../src/core/attempts/storage';
 import { createAppStore, type AppStore } from '../../src/app/state/app-store';
 import { AppRouter } from '../../src/app/routes/AppRouter';
+import { registerDemoCourses } from '../helpers/demo-courses';
+
+registerDemoCourses();
 
 /**
  * Shared app-test harness.

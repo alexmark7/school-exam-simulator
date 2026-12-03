@@ -72,7 +72,7 @@ npm run format
 Validate a course data file from the command line.
 
 ```bash
-npm run validate:data -- data/demo/synthetic-java-bank.json
+npm run validate:data -- data/web1/web1-course-bundle.json
 ```
 
 Regenerate the tracked source coverage manifest.
@@ -100,7 +100,8 @@ The workspace includes tasks for the development server, tests, and validation. 
 - `src/domain` will contain course-independent contracts, schemas, and registries.
 - `src/core` will contain grading, attempts, persistence, and exam selection.
 - `src/components` will contain reusable question and results components.
-- `src/data` contains shareable demo data and later course modules.
+- `src/data` contains the built-in course modules.
+- `data/demo` contains fixtures for automated tests.
 - `data/local` is the ignored path for private local imports.
 - `reference/web1/source` stores the approved WEB1 source package copied without moving the originals.
 - `reports` records source coverage, gaps, and implementation evidence.
@@ -109,4 +110,4 @@ The architecture boundaries are documented in [docs/architecture.md](docs/archit
 
 ## Adding a built-in course
 
-Define the topics, blueprints, question banks, and exams under `src/data`, and register the bundle at startup. The registry validates the complete bundle. The demo data provides small Java and text/matrix examples. [Bundle format](docs/import-format.md)
+Define the topics, blueprints, question banks, and exams under `src/data`, and register the bundle at startup. The registry validates the complete bundle. [Bundle format](docs/import-format.md)

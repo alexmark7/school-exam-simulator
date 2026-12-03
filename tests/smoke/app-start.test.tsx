@@ -12,10 +12,8 @@ describe('application shell', () => {
 
     expect(document.title).toBe('School Exam Simulator');
     expect(screen.getByRole('heading', { name: 'School Exam Simulator' })).toBeInTheDocument();
-    // The built-in registrations are visible from the first paint, and both
-    // synthetic demo courses are marked as such.
     expect(screen.getByRole('heading', { name: 'WEB1 Web Development' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Synthetic Java Fundamentals' })).toBeInTheDocument();
-    expect(screen.getAllByText('Synthetic demonstration course').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByRole('heading', { name: 'PRO1 Programming 1 (Java)' })).toBeInTheDocument();
+    expect(screen.queryAllByText('Synthetic demonstration course')).toHaveLength(0);
   });
 });

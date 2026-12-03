@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Validate data
-        run: npm run validate:data -- data/demo/synthetic-java-bank.json
+        run: npm run validate:data -- data/web1/web1-course-bundle.json
       - name: Build site
         run: npm run build
         env:

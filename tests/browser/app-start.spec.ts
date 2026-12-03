@@ -1,11 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-test('loads the application shell', async ({ page }) => {
+test('loads the application shell with only WEB1 and PRO1', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle('School Exam Simulator');
   await expect(page.getByRole('heading', { name: 'School Exam Simulator' })).toBeVisible();
-  // Built-in courses register at startup; the landing lists them honestly.
   await expect(page.getByRole('heading', { name: 'WEB1 Web Development' })).toBeVisible();
-  await expect(page.getByText('Synthetic demonstration course').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'PRO1 Programming 1 (Java)' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Open course:/ })).toHaveCount(2);
+  await expect(page.getByText('Synthetic demonstration course')).toHaveCount(0);
+
+  for (const courseId of ['synthetic-java', 'synthetic-text']) {
+    await page.goto(`/#/course/${courseId}`);
+    await expect(page.getByRole('heading', { name: 'Course not found' })).toBeVisible();
+  }
 });
