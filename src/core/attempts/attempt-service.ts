@@ -2,7 +2,7 @@ import type { Attempt, CourseRegistration, Exam, JsonValue } from '../../domain/
 import { compactExamResult, gradeExam } from '../grading/grader';
 import { resolveExamQuestions } from '../exams/exam-selection';
 import { createDrill, drawExam, drawPagesFor } from '../exams/draw';
-import { parseLegacyPracticeTopics } from '../exams/topic-practice';
+import { isTopicPractice, parseLegacyPracticeTopics } from '../exams/topic-practice';
 import { newSeed as defaultNewSeed } from '../random';
 import { createExamSnapshot, deepFreeze } from './attempt-snapshot';
 import {
@@ -17,7 +17,7 @@ import { createBrowserAttemptStore, type AttemptStore } from './storage';
  *
  * An attempt always carries an immutable exam snapshot (`createExamSnapshot`)
  * and the exam's version, so it grades against exactly the exam the learner
- * saw. `saveAttempt` persists the single in-progress attempt per course;
+ * saw. `saveAttempt` persists an exam or practice draft in its own slot;
  * `submitAttempt` grades once against the snapshot, stores the result on the
  * attempt, moves it to the submitted history, and throws on any second
  * submission of the same attempt ID; `retryAttempt` starts a clean retry with
@@ -51,11 +51,15 @@ export interface StoredSubmittedAttempt extends Attempt {
 }
 
 export interface RestoredAttempt {
-  /** The course's single in-progress attempt, when one was saved. */
+  /** The course's in-progress exam, when one was saved. */
   attempt?: Attempt;
+  /** The course's in-progress practice round, when one was saved. */
+  practiceAttempt?: Attempt;
   /** Set when malformed stored state had to be discarded; the state is empty but usable. */
   warning?: string;
 }
+
+export type AttemptKind = 'exam' | 'practice';
 
 export interface AttemptSummary {
   attemptId: string;
@@ -72,14 +76,14 @@ export interface AttemptService {
   pendingSave?: AttemptRepository['pendingSave'];
   /** Creates a fresh in-progress attempt with an immutable snapshot of `exam`. Not persisted until saved. */
   createAttempt(exam: Exam): Attempt;
-  /** Persists `attempt` as the course's current in-progress attempt, preserving the submitted history. */
-  saveAttempt(attempt: Attempt): Attempt;
-  /** Removes only the current in-progress attempt, preserving submitted history. */
-  clearCurrentAttempt(courseId: string): boolean;
-  /** Reads the course's current in-progress attempt, reporting any storage-recovery warning. */
+  /** Persists a draft; UI starts and updates check the latest saved slot. */
+  saveAttempt(attempt: Attempt, mode?: 'start' | 'update'): Attempt;
+  /** Removes only the requested draft, preserving submitted history and the other slot. */
+  clearCurrentAttempt(courseId: string, kind?: AttemptKind, attemptId?: string): boolean;
+  /** Reads both in-progress drafts, reporting any storage-recovery warning. */
   restoreAttempt(courseId: string): RestoredAttempt;
   /** Grades the attempt against its snapshot, stores the result, and moves it to the submitted history. */
-  submitAttempt(attempt: Attempt): SubmittedAttempt;
+  submitAttempt(attempt: Attempt, requireCurrent?: boolean): SubmittedAttempt;
   /**
    * Starts a clean attempt over the same snapshot, or with `fresh` over newly
    * drawn questions when the snapshot is drawn or an old topic practice.
@@ -165,13 +169,16 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
 
   const loadState = (courseId: string): LoadedCourseAttempts => repository.load(courseId);
 
-  const recentQuestionIds = (courseId: string): Set<string> => {
-    const submitted = loadState(courseId).submitted
+  const recentQuestionIds = (courseId: string, includePractice = false): Set<string> => {
+    const state = loadState(courseId);
+    const submitted = state.submitted
       .map((attempt, index) => ({ attempt, index, at: readSubmittedAt(attempt) ?? -Infinity }))
       .sort((a, b) => b.at - a.at || b.index - a.index)
-      .slice(0, RECENT_ATTEMPTS);
+      .slice(0, RECENT_ATTEMPTS)
+      .map(({ attempt }) => attempt);
     const ids = new Set<string>();
-    submitted.forEach(({ attempt }) => {
+    const recentlySeen = includePractice && state.practice ? [...submitted, state.practice] : submitted;
+    recentlySeen.forEach((attempt) => {
       const snapshot = attempt.examSnapshot;
       if (!snapshot) return;
       examQuestionIds(snapshot).forEach((id) => ids.add(id));
@@ -189,7 +196,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       questions: course.questionBanks.flatMap((bank) => bank.questions),
       generators: course.generators ?? new Map(),
       seed: newSeed(),
-      recentIds: recentQuestionIds(course.id),
+      recentIds: recentQuestionIds(course.id, isTopicPractice(exam)),
     });
   };
 
@@ -225,7 +232,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
       };
     },
 
-    saveAttempt(attempt: Attempt): Attempt {
+    saveAttempt(attempt: Attempt, mode?: 'start' | 'update'): Attempt {
       requireRegistration(attempt.courseId, 'save an attempt');
       if (attempt.status !== 'in-progress') {
         throw new Error(
@@ -259,44 +266,58 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
         saved.examVersion = snapshot.version;
       }
       const state = loadState(attempt.courseId);
-      repository.save(attempt.courseId, { current: saved, submitted: state.submitted });
+      const slot = isTopicPractice(snapshot) ? 'practice' : 'current';
+      const existing = state[slot];
+      if (mode === 'update' && existing?.id !== attempt.id) {
+        throw new Error('This attempt is no longer in progress.');
+      }
+      if (mode === 'start' && slot === 'current' && existing && existing.id !== attempt.id) {
+        throw new Error('An exam is already in progress. Reload this course to resume it.');
+      }
+      repository.save(attempt.courseId, { ...state, [slot]: saved });
       return saved;
     },
 
-    clearCurrentAttempt(courseId: string): boolean {
+    clearCurrentAttempt(courseId: string, kind: AttemptKind = 'exam', attemptId?: string): boolean {
       const state = loadState(courseId);
-      if (state.current === null) return false;
-      repository.save(courseId, { current: null, submitted: state.submitted });
+      const existing = kind === 'practice' ? state.practice : state.current;
+      if (!existing || (attemptId !== undefined && existing.id !== attemptId)) return false;
+      repository.save(courseId, kind === 'practice'
+        ? { ...state, practice: undefined }
+        : { ...state, current: null });
       return true;
     },
 
     restoreAttempt(courseId: string): RestoredAttempt {
       const state = loadState(courseId);
-      if (state.current === null) {
-        return state.warning === undefined ? {} : { warning: state.warning };
-      }
-      const attempt: Attempt = {
-        ...state.current,
-        ...(state.current.examSnapshot === undefined
-          ? {}
-          : { examSnapshot: deepFreeze(state.current.examSnapshot) }),
+      const freezeSnapshot = (draft: Attempt): Attempt => ({
+        ...draft,
+        examSnapshot: deepFreeze(draft.examSnapshot),
+      });
+      return {
+        ...(state.current ? { attempt: freezeSnapshot(state.current) } : {}),
+        ...(state.practice ? { practiceAttempt: freezeSnapshot(state.practice) } : {}),
+        ...(state.warning === undefined ? {} : { warning: state.warning }),
       };
-      return state.warning === undefined ? { attempt } : { attempt, warning: state.warning };
     },
 
-    submitAttempt(attempt: Attempt): SubmittedAttempt {
+    submitAttempt(attempt: Attempt, requireCurrent = false): SubmittedAttempt {
       if (attempt.status === 'submitted') {
         throw new Error(`Attempt ${attempt.id} was already submitted.`);
       }
       const registration = requireRegistration(attempt.courseId, 'submit an attempt');
       const snapshot = snapshotOf(attempt, 'submit');
-      const questions = resolveExamQuestions(snapshot, registration.questionBanks, registration.generators);
-      const result = compactExamResult(gradeExam(snapshot, attempt.answers, questions));
-
       const state = loadState(attempt.courseId);
       if (state.submitted.some((submitted) => submitted.id === attempt.id)) {
         throw new Error(`Attempt ${attempt.id} was already submitted.`);
       }
+      const existing = isTopicPractice(snapshot) ? state.practice : state.current;
+      if (requireCurrent && existing?.id !== attempt.id) {
+        throw new Error('This attempt is no longer in progress.');
+      }
+      const questions = resolveExamQuestions(snapshot, registration.questionBanks, registration.generators);
+      const result = compactExamResult(gradeExam(snapshot, attempt.answers, questions));
+
       const submittedAttempt: SubmittedAttempt = {
         ...attempt,
         examSnapshot: deepFreeze(snapshot),
@@ -310,7 +331,8 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
         submittedAttempt.examVersion = snapshot.version;
       }
       repository.save(attempt.courseId, {
-        current: state.current !== null && state.current.id === attempt.id ? null : state.current,
+        current: state.current?.id === attempt.id ? null : state.current,
+        practice: state.practice?.id === attempt.id ? undefined : state.practice,
         submitted: [...state.submitted, submittedAttempt],
       });
       return submittedAttempt;
@@ -350,7 +372,7 @@ export function createAttemptService(options: AttemptServiceOptions): AttemptSer
           points,
           maxPoints,
           ...(submittedAt === undefined ? {} : { submittedAt }),
-          ...(attempt.elapsedSeconds === undefined
+          ...(attempt.elapsedSeconds === undefined || isTopicPractice(attempt.examSnapshot)
             ? {}
             : { elapsedSeconds: attempt.elapsedSeconds }),
         };

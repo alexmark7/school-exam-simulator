@@ -1,12 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import type { AnswerValue, Attempt, CourseRegistration, Exam } from '../../domain/types';
 import type {
+  AttemptKind,
   AttemptService,
   AttemptSummary,
   StoredSubmittedAttempt,
   SubmittedAttempt,
 } from '../../core/attempts/attempt-service';
 import type { PendingSave } from '../../core/attempts/storage';
+import { isTopicPractice } from '../../core/exams/topic-practice';
 
 /**
  * The application state store.
@@ -21,9 +23,8 @@ import type { PendingSave } from '../../core/attempts/storage';
  * The store is a plain external store (`subscribe`/`getState`) so React can
  * bind through `useSyncExternalStore` without a router or state-library
  * dependency. Mutations call the attempt service synchronously (its storage is
- * synchronous) and save immediately, per the one-current-attempt policy: each
- * course has at most one in-progress attempt, a new start is blocked while one
- * exists, and the block message names the in-progress exam.
+ * synchronous) and save immediately. Each course has one exam draft and one
+ * practice draft. A new practice round replaces only the previous practice.
  */
 
 /* ------------------------------------------------------------------ *
@@ -38,6 +39,7 @@ export type AppRoute =
   | { name: 'landing' }
   | { name: 'course'; courseId: string }
   | { name: 'exam'; courseId: string }
+  | { name: 'practice'; courseId: string }
   | { name: 'history'; courseId: string }
   | { name: 'results'; courseId: string; attemptId: string }
   | { name: 'unknown'; hash: string };
@@ -60,7 +62,9 @@ export function parseHash(raw: string): AppRoute {
   if (segments[0] === 'course' && segments.length >= 2) {
     const courseId = segments[1];
     if (segments.length === 2) return { name: 'course', courseId };
-    if (segments.length === 3 && segments[2] === 'exam') return { name: 'exam', courseId };
+    if (segments.length === 3 && (segments[2] === 'exam' || segments[2] === 'practice')) {
+      return { name: segments[2], courseId };
+    }
     if (segments.length === 3 && segments[2] === 'history') return { name: 'history', courseId };
     if (segments.length === 4 && segments[2] === 'results') {
       return { name: 'results', courseId, attemptId: segments[3] };
@@ -78,7 +82,8 @@ export function hashFor(route: AppRoute): string {
     case 'course':
       return `#/course/${encodeURIComponent(route.courseId)}`;
     case 'exam':
-      return `#/course/${encodeURIComponent(route.courseId)}/exam`;
+    case 'practice':
+      return `#/course/${encodeURIComponent(route.courseId)}/${route.name}`;
     case 'history':
       return `#/course/${encodeURIComponent(route.courseId)}/history`;
     case 'results':
@@ -103,10 +108,11 @@ export function routesEqual(a: AppRoute, b: AppRoute): boolean {
  * State
  * ------------------------------------------------------------------ */
 
-/** One course's session: its single current attempt and restore notices. */
+/** One course's exam and practice drafts and restore notices. */
 export interface CourseSession {
-  /** The course's one in-progress attempt, or null when none is saved. */
+  /** The course's in-progress exam, or null when none is saved. */
   attempt: Attempt | null;
+  practiceAttempt: Attempt | null;
   /** Storage-recovery warning from `restoreAttempt`; null when healthy. */
   warning: string | null;
   /** The last lifecycle/save error; null when the last action succeeded. */
@@ -165,19 +171,19 @@ export interface AppStore {
   courseSummaries(courseId: string): AttemptSummary[];
   /** Reads one submitted attempt; undefined when it is not stored. */
   submittedAttempt(courseId: string, attemptId: string): StoredSubmittedAttempt | undefined;
-  /** Starts an attempt for `exam`, honouring the one-current policy. */
+  /** Starts an exam or replaces the course's practice round. */
   startExam(courseId: string, exam: Exam): StartExamResult;
-  setAnswer(courseId: string, questionId: string, answer: AnswerValue): void;
-  toggleFlag(courseId: string, questionId: string): void;
-  goToPage(courseId: string, pageIndex: number, questionId?: string): void;
+  setAnswer(courseId: string, questionId: string, answer: AnswerValue, kind?: AttemptKind): void;
+  toggleFlag(courseId: string, questionId: string, kind?: AttemptKind): void;
+  goToPage(courseId: string, pageIndex: number, questionId?: string, kind?: AttemptKind): void;
   setOverviewOpen(courseId: string, open: boolean): void;
   setSubmissionOpen(courseId: string, open: boolean): void;
-  addElapsed(courseId: string, seconds: number): void;
-  /** Grades and stores the course's current attempt, then shows results. */
-  submitCurrent(courseId: string): SubmitResult;
+  addElapsed(courseId: string, seconds: number, attemptId?: string): void;
+  /** Grades and stores the selected draft, then shows results. */
+  submitCurrent(courseId: string, kind?: AttemptKind): SubmitResult;
   /** Clears an unusable current attempt while preserving submitted history. */
-  clearCurrentAttempt(courseId: string): boolean;
-  /** Starts a clean retry of one submitted attempt, if the slot is free; `fresh` draws new questions. */
+  clearCurrentAttempt(courseId: string, kind?: AttemptKind): boolean;
+  /** Repeats a submitted attempt; `fresh` draws new questions. Exams need a free exam slot. */
   retrySubmitted(courseId: string, attemptId: string, fresh?: boolean): RetryResult;
   pendingSave(courseId: string): PendingSave | undefined;
   dismissWarning(courseId: string): void;
@@ -192,12 +198,15 @@ const defaultSetHash = (hash: string): void => {
 
 const emptySession: CourseSession = {
   attempt: null,
+  practiceAttempt: null,
   warning: null,
   error: null,
   restored: false,
 };
 
 const freshExamUi = (): ExamUiState => ({ overviewOpen: false, submissionOpen: false });
+
+const draftField = (kind: AttemptKind) => kind === 'practice' ? 'practiceAttempt' : 'attempt';
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -253,6 +262,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
     const session: CourseSession = {
       ...emptySession,
       attempt: restored.attempt ?? null,
+      practiceAttempt: restored.practiceAttempt ?? null,
       warning: restored.warning ?? null,
       error: null,
       restored: true,
@@ -262,7 +272,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   };
 
   const courseOfRoute = (route: AppRoute): string | null =>
-    route.name === 'course' || route.name === 'exam' || route.name === 'history' ||
+    route.name === 'course' || route.name === 'exam' || route.name === 'practice' || route.name === 'history' ||
       route.name === 'results'
       ? route.courseId
       : null;
@@ -270,10 +280,14 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   /** Sets the route on a draft: restores course sessions and resets exam views. */
   const applyRoute = (draft: AppState, route: AppRoute): void => {
     const courseId = courseOfRoute(route);
-    if (courseId !== null) ensureRestored(draft, courseId);
-    if (route.name === 'exam') {
+    const session = courseId === null ? undefined : ensureRestored(draft, courseId);
+    // Older practice links used /exam. Keep those drafts reachable.
+    if (route.name === 'exam' && session?.practiceAttempt && !session.attempt) {
+      route = { ...route, name: 'practice' };
+    }
+    if (route.name === 'exam' || route.name === 'practice') {
       const previous = draft.route;
-      const enteredExam = previous.name !== 'exam' || previous.courseId !== route.courseId;
+      const enteredExam = previous.name !== route.name || previous.courseId !== route.courseId;
       if (enteredExam) draft.examUi[route.courseId] = freshExamUi();
     }
     draft.route = route;
@@ -289,15 +303,23 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
   };
 
   /** Saves the attempt, keeping the previous one and surfacing errors. */
-  const saveAttempt = (draft: AppState, courseId: string, attempt: Attempt): boolean => {
+  const saveAttempt = (draft: AppState, courseId: string, attempt: Attempt, kind: AttemptKind): boolean => {
     try {
-      const saved = service.saveAttempt(attempt);
-      patchSession(draft, courseId, { attempt: saved, error: null });
+      const saved = service.saveAttempt(attempt, 'update');
+      patchSession(draft, courseId, { [draftField(kind)]: saved, error: null });
       return true;
     } catch (error) {
       patchSession(draft, courseId, { error: `The change could not be saved: ${messageOf(error)}` });
       return false;
     }
+  };
+
+  const startAttempt = (draft: AppState, courseId: string, attempt: Attempt, kind: AttemptKind): Attempt => {
+    const saved = service.saveAttempt(attempt, 'start');
+    patchSession(draft, courseId, { [draftField(kind)]: saved, error: null });
+    draft.examUi[courseId] = freshExamUi();
+    applyRoute(draft, { name: kind, courseId });
+    return saved;
   };
 
   // Restore the boot route's course synchronously so the first paint is honest.
@@ -328,7 +350,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       commit((draft) => {
         applyRoute(draft, route);
       });
-      setHash(hashFor(route));
+      syncHashToRoute();
     },
 
     courseSummaries(courseId: string): AttemptSummary[] {
@@ -347,49 +369,47 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
     startExam(courseId: string, exam: Exam): StartExamResult {
       const result = commit((draft): StartExamResult => {
         const session = ensureRestored(draft, courseId);
-        if (session.attempt) {
+        const kind = isTopicPractice(exam) ? 'practice' : 'exam';
+        if (kind === 'exam' && session.attempt) {
           return { status: 'blocked', message: blockedMessage(session.attempt) };
         }
         try {
-          const created = service.createAttempt(exam);
-          const saved = service.saveAttempt(created);
-          patchSession(draft, courseId, { attempt: saved, error: null });
-          applyRoute(draft, { name: 'exam', courseId });
-          return { status: 'started', attempt: saved };
+          return { status: 'started', attempt: startAttempt(draft, courseId, service.createAttempt(exam), kind) };
         } catch (error) {
-          return { status: 'error', message: `The exam could not be started: ${messageOf(error)}` };
+          const label = kind === 'practice' ? 'practice round' : 'exam';
+          return { status: 'error', message: `The ${label} could not be started: ${messageOf(error)}` };
         }
       });
       if (result.status === 'started') syncHashToRoute();
       return result;
     },
 
-    setAnswer(courseId: string, questionId: string, answer: AnswerValue): void {
+    setAnswer(courseId: string, questionId: string, answer: AnswerValue, kind: AttemptKind = 'exam'): void {
       commit((draft) => {
-        const attempt = sessionOf(draft, courseId).attempt;
+        const attempt = sessionOf(draft, courseId)[draftField(kind)];
         if (!attempt) return;
         saveAttempt(draft, courseId, {
           ...attempt,
           answers: { ...attempt.answers, [questionId]: answer },
-        });
+        }, kind);
       });
     },
 
-    toggleFlag(courseId: string, questionId: string): void {
+    toggleFlag(courseId: string, questionId: string, kind: AttemptKind = 'exam'): void {
       commit((draft) => {
-        const attempt = sessionOf(draft, courseId).attempt;
+        const attempt = sessionOf(draft, courseId)[draftField(kind)];
         if (!attempt) return;
         const flags = attempt.flaggedQuestionIds ?? [];
         const nextFlags = flags.includes(questionId)
           ? flags.filter((flag) => flag !== questionId)
           : [...flags, questionId];
-        saveAttempt(draft, courseId, { ...attempt, flaggedQuestionIds: nextFlags });
+        saveAttempt(draft, courseId, { ...attempt, flaggedQuestionIds: nextFlags }, kind);
       });
     },
 
-    goToPage(courseId: string, pageIndex: number, questionId?: string): void {
+    goToPage(courseId: string, pageIndex: number, questionId?: string, kind: AttemptKind = 'exam'): void {
       commit((draft) => {
-        const attempt = sessionOf(draft, courseId).attempt;
+        const attempt = sessionOf(draft, courseId)[draftField(kind)];
         const pages = attempt?.examSnapshot?.pages;
         if (!attempt || !pages?.length) return;
         const next = Math.min(Math.max(0, pageIndex), pages.length - 1);
@@ -401,7 +421,7 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
             pageIndex: next,
             ...(questionId && pages[next]?.questionIds.includes(questionId) ? { questionId } : {}),
           },
-        });
+        }, kind);
       });
     },
 
@@ -419,47 +439,55 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
       });
     },
 
-    addElapsed(courseId: string, seconds: number): void {
+    addElapsed(courseId: string, seconds: number, attemptId?: string): void {
       commit((draft) => {
         const attempt = sessionOf(draft, courseId).attempt;
         if (!attempt) return;
+        if (attemptId !== undefined && (draft.route.name !== 'exam' ||
+            draft.route.courseId !== courseId || attempt.id !== attemptId)) return;
         saveAttempt(draft, courseId, {
           ...attempt,
           elapsedSeconds: (attempt.elapsedSeconds ?? 0) + seconds,
-        });
+        }, 'exam');
       });
     },
 
-    submitCurrent(courseId: string): SubmitResult {
+    submitCurrent(courseId: string, kind: AttemptKind = 'exam'): SubmitResult {
       const result = commit((draft): SubmitResult => {
-        const attempt = ensureRestored(draft, courseId).attempt;
+        const slot = draftField(kind);
+        const attempt = ensureRestored(draft, courseId)[slot];
         if (!attempt) {
-          return { status: 'missing', message: 'No exam is in progress for this course.' };
+          const label = kind === 'practice' ? 'practice round' : 'exam';
+          return { status: 'missing', message: `No ${label} is in progress for this course.` };
         }
         try {
-          const submitted = service.submitAttempt(attempt);
-          patchSession(draft, courseId, { attempt: null, error: null });
+          const submitted = service.submitAttempt(attempt, true);
+          patchSession(draft, courseId, { [slot]: null, error: null });
           applyRoute(draft, { name: 'results', courseId, attemptId: submitted.id });
           return { status: 'submitted', attempt: submitted };
         } catch (error) {
-          return { status: 'error', message: `The exam could not be submitted: ${messageOf(error)}` };
+          const action = kind === 'practice' ? 'finish the practice round' : 'submit the exam';
+          return { status: 'error', message: `Could not ${action}: ${messageOf(error)}` };
         }
       });
       if (result.status === 'submitted') syncHashToRoute();
       return result;
     },
 
-    clearCurrentAttempt(courseId: string): boolean {
+    clearCurrentAttempt(courseId: string, kind: AttemptKind = 'exam'): boolean {
+      const slot = draftField(kind);
+      const attempt = sessionOf(state, courseId)[slot];
+      if (!attempt) return false;
       try {
-        if (!service.clearCurrentAttempt(courseId)) return false;
+        if (!service.clearCurrentAttempt(courseId, kind, attempt.id)) return false;
       } catch (error) {
         commit((draft) => {
-          patchSession(draft, courseId, { error: `The current exam could not be cleared: ${messageOf(error)}` });
+          patchSession(draft, courseId, { error: `The draft could not be cleared: ${messageOf(error)}` });
         });
         return false;
       }
       commit((draft) => {
-        patchSession(draft, courseId, { attempt: null, error: null });
+        patchSession(draft, courseId, { [slot]: null, error: null });
         applyRoute(draft, { name: 'course', courseId });
       });
       syncHashToRoute();
@@ -476,14 +504,13 @@ export function createAppStore(deps: AppStoreDeps): AppStore {
           };
         }
         const session = ensureRestored(draft, courseId);
-        if (session.attempt) {
+        const kind = isTopicPractice(submitted.examSnapshot) ? 'practice' : 'exam';
+        if (kind === 'exam' && session.attempt) {
           return { status: 'blocked', message: blockedMessage(session.attempt) };
         }
         try {
-          const retry = service.saveAttempt(service.retryAttempt(submitted, { fresh }));
-          patchSession(draft, courseId, { attempt: retry, error: null });
-          applyRoute(draft, { name: 'exam', courseId });
-          return { status: 'started', attempt: retry };
+          const retry = service.retryAttempt(submitted, { fresh });
+          return { status: 'started', attempt: startAttempt(draft, courseId, retry, kind) };
         } catch (error) {
           return { status: 'error', message: `The retry could not be started: ${messageOf(error)}` };
         }

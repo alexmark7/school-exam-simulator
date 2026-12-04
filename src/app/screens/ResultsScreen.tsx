@@ -4,7 +4,7 @@ import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
 import { resolveExamPages, resolveExamQuestions } from '../../core/exams/exam-selection';
-import { parseLegacyPracticeTopics } from '../../core/exams/topic-practice';
+import { isTopicPractice, parseLegacyPracticeTopics } from '../../core/exams/topic-practice';
 import { gradeQuestion } from '../../core/grading/grader';
 import type { CourseRegistration, JsonValue, Question } from '../../domain/types';
 import type {
@@ -157,7 +157,7 @@ export function ResultsScreen({
           {submitted.submittedAt !== undefined ? (
             <span>Submitted {formatTimestamp(submitted.submittedAt)}</span>
           ) : null}
-          {submitted.elapsedSeconds !== undefined ? (
+          {!isTopicPractice(submittedSnapshot) && submitted.elapsedSeconds !== undefined ? (
             <span>Time used {formatClock(submitted.elapsedSeconds)}</span>
           ) : null}
         </p>

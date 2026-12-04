@@ -7,17 +7,19 @@ type StoredCurrent = {
   answers: Record<string, unknown>;
 } | null;
 
-/** The stored current attempt of a course. */
-async function current(page: Page, courseId: string): Promise<StoredCurrent> {
-  return page.evaluate((id) => {
-    const raw = localStorage.getItem(`ses:attempts:v1:${id}`);
-    return raw ? ((JSON.parse(raw) as { current: StoredCurrent }).current ?? null) : null;
-  }, courseId);
+type DraftSlot = 'current' | 'practice';
+
+/** The stored exam or practice draft of a course. */
+async function current(page: Page, courseId: string, slot: DraftSlot = 'current'): Promise<StoredCurrent> {
+  return page.evaluate(({ courseId, slot }) => {
+    const raw = localStorage.getItem(`ses:attempts:v1:${courseId}`);
+    return raw ? ((JSON.parse(raw) as Record<DraftSlot, StoredCurrent>)[slot] ?? null) : null;
+  }, { courseId, slot });
 }
 
-/** The question IDs, in order, of the stored current attempt. */
-async function currentQuestionIds(page: Page, courseId = 'pro1'): Promise<string[]> {
-  return (await current(page, courseId))?.examSnapshot.pages.flatMap((entry) => entry.questionIds) ?? [];
+/** The question IDs, in order, of the stored draft. */
+async function currentQuestionIds(page: Page, courseId = 'pro1', slot: DraftSlot = 'current'): Promise<string[]> {
+  return (await current(page, courseId, slot))?.examSnapshot.pages.flatMap((entry) => entry.questionIds) ?? [];
 }
 
 async function expectNoHorizontalOverflow(page: Page): Promise<void> {
@@ -28,9 +30,10 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
   expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
 }
 
-async function submit(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
-  await page.getByRole('button', { name: 'Submit exam now' }).click();
+async function submit(page: Page, kind: 'exam' | 'practice' = 'exam'): Promise<void> {
+  const action = kind === 'practice' ? 'Finish practice' : 'Submit exam';
+  await page.getByRole('button', { name: action, exact: true }).click();
+  await page.getByRole('button', { name: `${action} now` }).click();
 }
 
 test('warns when a submitted result could only be kept in the current tab', async ({ page }) => {
@@ -46,10 +49,10 @@ test('warns when a submitted result could only be kept in the current tab', asyn
     };
     window.addEventListener('restore-audit-storage', () => { Storage.prototype.setItem = save; }, { once: true });
   });
-  await submit(page);
+  await submit(page, 'practice');
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
   await expect(page.getByRole('alert')).toContainText('only in this tab');
-  expect(await currentQuestionIds(page)).toHaveLength(10);
+  expect(await currentQuestionIds(page, 'pro1', 'practice')).toHaveLength(10);
   await page.evaluate(() => window.dispatchEvent(new Event('restore-audit-storage')));
   await page.getByRole('button', { name: 'Retry save' }).click();
   await expect(page.getByRole('alert')).toHaveCount(0);
@@ -86,22 +89,22 @@ test('shows the available drill size before starting an undersupplied selection'
   await expect(page.getByRole('status')).toContainText('11 of the requested 20 questions are available. This drill will contain 11 questions.');
   await page.getByRole('button', { name: 'Start topic practice' }).click();
   await expect(page.getByRole('heading', { name: '12 · Relationships and multiplicity · practice' })).toBeVisible();
-  expect(await currentQuestionIds(page)).toHaveLength(11);
+  expect(await currentQuestionIds(page, 'pro1', 'practice')).toHaveLength(11);
 });
 
 test('preserves line breaks in an output prediction answer', async ({ page }) => {
   await page.goto('/#/course/web1');
   await page.getByRole('checkbox', { name: 'Select topic: JavaScript Variables and Scope' }).check();
   await page.getByRole('button', { name: 'Start topic practice' }).click();
-  await page.waitForURL('**/exam');
-  const attempt = (await current(page, 'web1'))!;
+  await page.waitForURL('**/practice');
+  const attempt = (await current(page, 'web1', 'practice'))!;
   await page.evaluate((snapshot) => {
     const key = 'ses:attempts:v1:web1';
     const record = JSON.parse(localStorage.getItem(key)!);
     snapshot.pages[0].questionIds = ['web1.web.js.13-null-and-undefined.nullish-fallbacks'];
     delete snapshot.order;
     delete snapshot.generated;
-    record.current.examSnapshot = snapshot;
+    record.practice.examSnapshot = snapshot;
     localStorage.setItem(key, JSON.stringify(record));
   }, attempt.examSnapshot);
   await page.reload();
@@ -122,21 +125,21 @@ test('draws a drill, keeps it across reload, and repeats or redraws it from the 
   await page.getByRole('button', { name: 'Start topic practice' }).click();
   await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
 
-  const first = await currentQuestionIds(page);
+  const first = await currentQuestionIds(page, 'pro1', 'practice');
   expect(first).toHaveLength(5);
   await page.reload();
-  expect(await currentQuestionIds(page)).toEqual(first);
+  expect(await currentQuestionIds(page, 'pro1', 'practice')).toEqual(first);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-  await submit(page);
+  await submit(page, 'practice');
   await page.getByRole('button', { name: `Repeat these questions: ${TITLE}` }).click();
   await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
-  expect(await currentQuestionIds(page)).toEqual(first);
+  expect(await currentQuestionIds(page, 'pro1', 'practice')).toEqual(first);
 
-  await submit(page);
+  await submit(page, 'practice');
   await page.getByRole('button', { name: `New questions: ${TITLE}` }).click();
   await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
-  const fresh = await currentQuestionIds(page);
+  const fresh = await currentQuestionIds(page, 'pro1', 'practice');
   expect(fresh).toHaveLength(5);
   expect(fresh.filter((id) => first.includes(id))).toEqual([]);
 });
@@ -165,11 +168,11 @@ for (const viewport of VIEWPORTS) {
         await page.getByRole('checkbox', { name: /Select topic: 09 · Exceptions/ }).check();
         await page.getByRole('button', { name: 'Start topic practice' }).click();
         await expect(page.getByRole('heading', { name: TITLE })).toBeVisible();
-        return currentQuestionIds(page);
+        return currentQuestionIds(page, 'pro1', 'practice');
       };
       const first = await start();
       expect(first).toHaveLength(10);
-      await submit(page);
+      await submit(page, 'practice');
       await page.getByRole('link', { name: 'Course dashboard' }).click();
       const second = await start();
       expect(second).toHaveLength(10);
@@ -179,7 +182,7 @@ for (const viewport of VIEWPORTS) {
       // random draw has a choice with its own Danish line, so draw again until one does.
       const option = page.locator('.option, .matrix-option').filter({ has: page.locator('.bi-da') }).first();
       for (let attempt = 0; attempt < 5 && (await option.count()) === 0; attempt += 1) {
-        await submit(page);
+        await submit(page, 'practice');
         await page.getByRole('link', { name: 'Course dashboard' }).click();
         await start();
       }
@@ -287,12 +290,12 @@ for (const drill of [
     await page.getByRole('combobox', { name: 'Questions per drill' }).selectOption('5');
     await page.getByRole('button', { name: 'Start topic practice' }).click();
     await expect(page.getByRole('heading', { name: drill.title })).toBeVisible();
-    const first = await currentQuestionIds(page, drill.course);
+    const first = await currentQuestionIds(page, drill.course, 'practice');
     expect(first).toHaveLength(5);
-    await submit(page);
+    await submit(page, 'practice');
     await page.getByRole('button', { name: `New questions: ${drill.title}` }).click();
     await expect(page.getByRole('heading', { name: drill.title })).toBeVisible();
-    const second = await currentQuestionIds(page, drill.course);
+    const second = await currentQuestionIds(page, drill.course, 'practice');
     expect(second).toHaveLength(5);
     expect(second.filter((id) => first.includes(id))).toEqual([]);
     expect(errors).toEqual([]);

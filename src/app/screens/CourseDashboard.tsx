@@ -54,9 +54,8 @@ type MenuMessage = { en: string; da: string };
 /**
  * One course's dashboard.
  *
- * Shows only this course's exams, topics, progress, and current attempt; the
- * one-current-attempt policy is explained in place, with resume offered
- * rather than a silent overwrite. Every empty or missing state is honest.
+ * Shows this course's exams, topics, and progress, with separate resume
+ * actions for the exam and practice drafts.
  */
 export function CourseDashboard({
   store,
@@ -87,8 +86,8 @@ export function CourseDashboard({
     setConflict({
       en: result.message,
       da: result.status === 'blocked'
-        ? 'Fortsæt og aflever din igangværende prøve, før du starter en ny.'
-        : 'Prøven kunne ikke startes.',
+        ? 'Fortsæt og aflever din igangværende prøve, før du starter en ny prøve.'
+        : exam.draw?.kind === 'drill' ? 'Øvelsen kunne ikke startes.' : 'Prøven kunne ikke startes.',
     });
   };
 
@@ -200,8 +199,8 @@ export function CourseDashboard({
           </p>
           <p className="muted">
             <Bilingual
-              en="Resume and submit this attempt before starting another."
-              da="Fortsæt og aflever dette forsøg, før du starter et nyt."
+              en="Finish this exam before starting another exam. You can practise topics in the meantime."
+              da="Aflever denne prøve, før du starter en ny prøve. Du kan øve dig efter emne imens."
             />
           </p>
           <AppLink
@@ -265,6 +264,31 @@ export function CourseDashboard({
 
       <section className="dashboard-section" aria-labelledby="practice-title">
         <h3 id="practice-title"><Bilingual en="Topic practice" da="Træn efter emne" /></h3>
+        {session.practiceAttempt ? (
+          <div className="current-attempt">
+            <p>
+              <Bilingual
+                en={`Practice in progress: ${attemptBannerTitle(session.practiceAttempt)}.`}
+                da={`Igangværende øvelse: ${attemptBannerTitle(session.practiceAttempt)}.`}
+              />
+            </p>
+            <p className="muted">
+              <Bilingual
+                en="Starting a new round replaces this practice round."
+                da="Hvis du starter en ny øvelse, erstatter den den igangværende."
+              />
+            </p>
+            <AppLink
+              to={{ name: 'practice', courseId }}
+              store={store}
+              ariaLabel="Resume practice"
+              ariaDescribedBy="resume-practice-da"
+              className="app-link is-button-link"
+            >
+              <Bilingual en="Resume practice" da="Fortsæt øvelse" daId="resume-practice-da" />
+            </AppLink>
+          </div>
+        ) : null}
         {course.topics.length === 0 ? (
           <p className="empty-note">
             <Bilingual en="No topics are registered for this course yet." da="Der er endnu ingen emner i dette fag." />
@@ -365,11 +389,15 @@ export function CourseDashboard({
             <button
               type="button"
               className="app-button"
-              aria-label="Start topic practice"
+              aria-label={session.practiceAttempt ? 'Start new practice round' : 'Start topic practice'}
               aria-describedby="start-practice-da"
               onClick={startTopicPractice}
             >
-              <Bilingual en="Start topic practice" da="Start emneøvelse" daId="start-practice-da" />
+              <Bilingual
+                en={session.practiceAttempt ? 'Start new practice round' : 'Start topic practice'}
+                da={session.practiceAttempt ? 'Start ny øvelse' : 'Start emneøvelse'}
+                daId="start-practice-da"
+              />
             </button>
           </form>
         )}

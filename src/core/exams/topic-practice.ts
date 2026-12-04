@@ -29,6 +29,13 @@ export function parseLegacyPracticeTopics(examId: string): string[] | undefined 
   return topics.length > 0 ? topics : undefined;
 }
 
+/** Identifies current drills and older practice snapshots without changing their IDs. */
+export function isTopicPractice(exam: Exam | undefined): boolean {
+  return exam !== undefined && (
+    exam.draw?.kind === 'drill' || exam.practiceOnly === true || parseLegacyPracticeTopics(exam.id) !== undefined
+  );
+}
+
 /**
  * Builds the topic practice exam. Throws when no topic is requested, when the
  * exam references questions missing from `questions`, or when the requested

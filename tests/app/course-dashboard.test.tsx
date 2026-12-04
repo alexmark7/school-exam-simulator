@@ -53,6 +53,46 @@ afterEach(() => {
 });
 
 describe('course dashboard: drill picker', () => {
+  it('starts fresh practice beside an exam and resumes each saved draft separately', async () => {
+    const { store, attemptStore } = createAppHarness({ hash: `#/course/${JAVA}` });
+    const started = store.startExam(JAVA, getCourse(JAVA)!.exams[0]);
+    if (started.status !== 'started') throw new Error(started.message);
+    store.setAnswer(JAVA, 'synthetic-java.q1', 'integer');
+    store.navigate({ name: 'course', courseId: JAVA });
+    const user = userEvent.setup();
+    renderApp(store);
+
+    await user.click(screen.getByRole('checkbox', { name: 'Select topic: Variables and types' }));
+    await user.click(screen.getByRole('button', { name: 'Start topic practice' }));
+    expect(screen.getByRole('heading', { name: 'Variables and types · practice' })).toBeVisible();
+    const first = store.getState().sessions[JAVA].practiceAttempt;
+    expect(first?.id).toBeDefined();
+    expect(screen.queryByText(/Time remaining|^Elapsed/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Course dashboard' }));
+    expect(screen.getByRole('link', { name: 'Resume exam in progress' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Resume practice' })).toBeVisible();
+    await user.click(screen.getByRole('checkbox', { name: 'Select topic: Control flow' }));
+    await user.click(screen.getByRole('button', { name: 'Start new practice round' }));
+    expect(screen.getByRole('heading', { name: 'Control flow · practice' })).toBeVisible();
+    const second = store.getState().sessions[JAVA].practiceAttempt;
+    expect(second?.id).not.toBe(first?.id);
+    expect(second?.answers).toEqual({});
+    expect(store.getState().sessions[JAVA].attempt?.answers).toEqual({ 'synthetic-java.q1': 'integer' });
+
+    cleanup();
+    const restarted = createAppHarness({ attemptStore, hash: `#/course/${JAVA}/practice` });
+    renderApp(restarted.store);
+    expect(screen.getByRole('heading', { name: 'Control flow · practice' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Finish practice' }));
+    await user.click(screen.getByRole('button', { name: 'Finish practice now' }));
+    expect(screen.getByRole('heading', { name: 'Question review' })).toBeVisible();
+    await user.click(screen.getByRole('link', { name: 'Course dashboard' }));
+    await user.click(screen.getByRole('link', { name: 'Resume exam in progress' }));
+    expect(screen.getByRole('heading', { name: 'Java quick check' })).toBeVisible();
+    expect(restarted.store.getState().sessions[JAVA].attempt?.answers).toEqual({ 'synthetic-java.q1': 'integer' });
+  });
+
   it('starts a drill of the chosen size over the chosen topics', async () => {
     const { store } = createAppHarness({ hash: `#/course/${JAVA}` });
     const startExam = vi.spyOn(store, 'startExam');
@@ -117,7 +157,7 @@ describe('results: retry choices', () => {
     expect(screen.getByRole('button', { name: `Repeat these questions: ${title}` })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Retry exam/ })).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: `New questions: ${title}` }));
-    const current = store.getState().sessions[JAVA]?.attempt;
+    const current = store.getState().sessions[JAVA]?.practiceAttempt;
     expect(current?.examSnapshot?.seed).toBeDefined();
     expect(current?.examSnapshot?.seed).not.toBe(submitted.examSnapshot?.seed);
   });

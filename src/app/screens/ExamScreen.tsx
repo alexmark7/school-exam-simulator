@@ -7,6 +7,7 @@ import { AppLink } from '../components/AppLink';
 import { QuestionRenderer } from '../../components/questions/QuestionRenderer';
 import { MaterialView } from '../../components/questions/CodeBlock';
 import { resolveExamPages, resolveExamQuestions } from '../../core/exams/exam-selection';
+import type { AttemptKind } from '../../core/attempts/attempt-service';
 import type { AnswerValue, CourseRegistration, Question } from '../../domain/types';
 import type { AppStore, AppState, CourseSession, ExamUiState } from '../state/app-store';
 import { answerProgress, emptyAnswerFor, type AnswerProgress } from '../state/answer-status';
@@ -70,14 +71,17 @@ export function ExamScreen({
   state,
   course,
   session,
+  kind,
 }: {
   store: AppStore;
   state: AppState;
   course: CourseRegistration;
   session: CourseSession;
+  kind: AttemptKind;
 }) {
   const courseId = course.id;
-  const attempt = session.attempt;
+  const practice = kind === 'practice';
+  const attempt = practice ? session.practiceAttempt : session.attempt;
   const snapshot = attempt?.examSnapshot;
   const attemptId = attempt?.id;
   const pageCount = snapshot?.pages.length ?? 0;
@@ -106,10 +110,10 @@ export function ExamScreen({
   }, [snapshot, course.generators]);
 
   useEffect(() => {
-    if (attemptId === undefined) return;
-    const timer = window.setInterval(() => store.addElapsed(courseId, 1), 1000);
+    if (attemptId === undefined || practice) return;
+    const timer = window.setInterval(() => store.addElapsed(courseId, 1, attemptId), 1000);
     return () => window.clearInterval(timer);
-  }, [store, courseId, attemptId]);
+  }, [store, courseId, attemptId, practice]);
 
   useLayoutEffect(() => {
     if (!questionId || !showQuestion(questionId)) {
@@ -129,26 +133,28 @@ export function ExamScreen({
         return bounds.top <= readingLine && bounds.bottom > readingLine;
       });
       const visibleId = visibleQuestion?.dataset.questionId;
-      if (visibleId !== questionId) store.goToPage(courseId, pageIndex, visibleId);
+      if (visibleId !== questionId) store.goToPage(courseId, pageIndex, visibleId, kind);
     };
     window.addEventListener('pagehide', rememberVisibleQuestion);
     return () => window.removeEventListener('pagehide', rememberVisibleQuestion);
-  }, [store, courseId, pageIndex, questionId]);
+  }, [store, courseId, pageIndex, questionId, kind]);
 
   if (!attempt || !snapshot) {
     return (
       <>
         <header className="screen-header">
           <p className="eyebrow">{course.title}</p>
-          <h2>No exam in progress</h2>
-          <p className="muted">This course has no exam in progress right now.</p>
+          <h2>{practice ? 'No practice round in progress' : 'No exam in progress'}</h2>
+          <p className="muted">
+            {practice ? 'Choose topics on the course dashboard to start practising.' : 'This course has no exam in progress right now.'}
+          </p>
           <AppLink
             to={{ name: 'course', courseId }}
             store={store}
-            ariaLabel="Choose an exam on the course dashboard"
+            ariaLabel={practice ? 'Choose topics on the course dashboard' : 'Choose an exam on the course dashboard'}
             className="app-link is-button-link"
           >
-            Choose an exam
+            {practice ? 'Choose topics' : 'Choose an exam'}
           </AppLink>
         </header>
       </>
@@ -163,8 +169,8 @@ export function ExamScreen({
           <h2>{snapshot.title}</h2>
           <div role="alert" className="notice notice-error">
             <p>
-              This exam snapshot references questions that are missing from the course data, so it
-              cannot be shown.
+              This {practice ? 'practice round' : 'exam snapshot'} references questions that are
+              missing from the course data, so it cannot be shown.
             </p>
             <p>
               The in-progress attempt cannot be graded with the current course registration. You can
@@ -174,7 +180,7 @@ export function ExamScreen({
           <button
             type="button"
             className="app-button is-danger"
-            onClick={() => store.clearCurrentAttempt(courseId)}
+            onClick={() => store.clearCurrentAttempt(courseId, kind)}
           >
             Clear unavailable attempt
           </button>
@@ -236,7 +242,7 @@ export function ExamScreen({
     plannedSeconds === null ? null : Math.max(0, plannedSeconds - (attempt.elapsedSeconds ?? 0));
 
   const confirmSubmission = (): void => {
-    const result = store.submitCurrent(courseId);
+    const result = store.submitCurrent(courseId, kind);
     if (result.status === 'submitted') return;
     setSubmitError(result.message);
     store.setSubmissionOpen(courseId, false);
@@ -249,6 +255,7 @@ export function ExamScreen({
         courseId={courseId}
         courseTitle={course.title}
         examTitle={snapshot.title}
+        kind={kind}
         pageIndex={pageIndex}
         pageCount={pageCount}
         elapsedSeconds={attempt.elapsedSeconds ?? 0}
@@ -313,7 +320,7 @@ export function ExamScreen({
                     ? `Remove flag from question ${view.localNumber}`
                     : `Flag question ${view.localNumber} for review`
                 }
-                onClick={() => store.toggleFlag(courseId, view.question.id)}
+                onClick={() => store.toggleFlag(courseId, view.question.id, kind)}
               >
                 {view.flagged ? 'Unflag' : 'Flag'}
               </button>
@@ -335,7 +342,7 @@ export function ExamScreen({
               question={view.question}
               answer={view.answer}
               mode="exam"
-              onChange={(next) => store.setAnswer(courseId, view.question.id, next)}
+              onChange={(next) => store.setAnswer(courseId, view.question.id, next, kind)}
               idPrefix={`q-${view.question.id}`}
             />
           </section>
@@ -345,16 +352,17 @@ export function ExamScreen({
       <PageNavigator
         pageIndex={pageIndex}
         pageCount={pageCount}
-        onPrevious={() => store.goToPage(courseId, pageIndex - 1)}
-        onNext={() => store.goToPage(courseId, pageIndex + 1)}
+        onPrevious={() => store.goToPage(courseId, pageIndex - 1, undefined, kind)}
+        onNext={() => store.goToPage(courseId, pageIndex + 1, undefined, kind)}
       />
 
       {examUi.overviewOpen ? (
         <ExamOverview
+          title={practice ? 'Practice overview' : 'Exam overview'}
           pages={overviewPages}
           onJumpTo={(targetPage, localNumber) => {
             const targetId = snapshot.pages[targetPage].questionIds[localNumber - 1];
-            store.goToPage(courseId, targetPage, targetId);
+            store.goToPage(courseId, targetPage, targetId, kind);
             if (targetId && targetId === questionId) showQuestion(targetId);
           }}
           onClose={() => store.setOverviewOpen(courseId, false)}
@@ -362,6 +370,7 @@ export function ExamScreen({
       ) : null}
       {examUi.submissionOpen ? (
         <SubmissionDialog
+          kind={kind}
           unanswered={unansweredEntries}
           partial={partialEntries}
           flagged={flaggedEntries}

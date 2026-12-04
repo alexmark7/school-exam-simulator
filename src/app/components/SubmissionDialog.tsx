@@ -1,4 +1,6 @@
 import { useDialogBehaviour } from './dialog-behaviour';
+import { Bilingual } from '../../components/questions/answer-controls';
+import type { AttemptKind } from '../../core/attempts/attempt-service';
 
 /** One question referenced by the submission confirmation. */
 export interface SubmissionEntry {
@@ -18,12 +20,14 @@ function countLine(count: number, adjective: string): string {
  * the answer key. Submitting is always the learner's explicit choice.
  */
 export function SubmissionDialog({
+  kind,
   unanswered,
   partial,
   flagged,
   onConfirm,
   onCancel,
 }: {
+  kind: AttemptKind;
   unanswered: SubmissionEntry[];
   partial: SubmissionEntry[];
   flagged: SubmissionEntry[];
@@ -31,6 +35,7 @@ export function SubmissionDialog({
   onCancel: () => void;
 }) {
   const dialogRef = useDialogBehaviour(onCancel);
+  const practice = kind === 'practice';
 
   const entryLabel = (entry: SubmissionEntry): string =>
     `Page ${entry.pageIndex + 1}, Question ${entry.localNumber}`;
@@ -44,12 +49,14 @@ export function SubmissionDialog({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Submit this exam"
+        aria-label={practice ? 'Finish this practice round' : 'Submit this exam'}
         tabIndex={-1}
         className="dialog submission-dialog"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <h2>Submit this exam?</h2>
+        <h2>
+          {practice ? <Bilingual en="Finish this practice round?" da="Vil du afslutte denne øvelse?" /> : 'Submit this exam?'}
+        </h2>
         <p>{unanswered.length === 0 ? 'Every question has an answer.' : countLine(unanswered.length, 'unanswered')}</p>
         <p>{partial.length === 0 ? 'No question is partly answered.' : countLine(partial.length, 'partly answered')}</p>
         <p>{flagged.length === 0 ? 'No question is flagged for review.' : countLine(flagged.length, 'flagged for review')}</p>
@@ -86,8 +93,16 @@ export function SubmissionDialog({
         ) : null}
 
         <div className="dialog-actions">
-          <button type="button" className="app-button" onClick={onConfirm}>
-            Submit exam now
+          <button
+            type="button"
+            className="app-button"
+            onClick={onConfirm}
+            aria-label={practice ? 'Finish practice now' : undefined}
+            aria-describedby={practice ? 'confirm-finish-practice-da' : undefined}
+          >
+            {practice ? (
+              <Bilingual en="Finish practice now" da="Afslut øvelsen nu" daId="confirm-finish-practice-da" />
+            ) : 'Submit exam now'}
           </button>
           <button type="button" className="app-button is-quiet" onClick={onCancel}>
             Keep working

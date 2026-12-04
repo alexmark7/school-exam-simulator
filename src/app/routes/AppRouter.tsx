@@ -115,16 +115,18 @@ export function AppRouter({ store }: { store: AppStore }) {
       </main>
     );
   }
-  if (route.name === 'exam') {
+  if (route.name === 'exam' || route.name === 'practice') {
+    const attempt = route.name === 'practice' ? session.practiceAttempt : session.attempt;
     return (
       <main className="app-shell">
         {saveNotice}
         <ExamScreen
-          key={course.id}
+          key={`${course.id}:${route.name}:${attempt?.id ?? ''}`}
           store={store}
           state={state}
           course={course}
           session={session}
+          kind={route.name}
         />
       </main>
     );

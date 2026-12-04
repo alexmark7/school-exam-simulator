@@ -1,4 +1,6 @@
 import { AppLink } from './AppLink';
+import { Bilingual } from '../../components/questions/answer-controls';
+import type { AttemptKind } from '../../core/attempts/attempt-service';
 import { formatClock } from '../state/format';
 import type { AppStore } from '../state/app-store';
 
@@ -8,6 +10,7 @@ export function ExamHeader({
   courseId,
   courseTitle,
   examTitle,
+  kind,
   pageIndex,
   pageCount,
   elapsedSeconds,
@@ -20,6 +23,7 @@ export function ExamHeader({
   courseId: string;
   courseTitle: string;
   examTitle: string;
+  kind: AttemptKind;
   pageIndex: number;
   pageCount: number;
   elapsedSeconds: number;
@@ -29,6 +33,7 @@ export function ExamHeader({
   onToggleOverview: () => void;
   onSubmit: () => void;
 }) {
+  const practice = kind === 'practice';
   return (
     <header className="exam-header">
       <p className="eyebrow">{courseTitle}</p>
@@ -37,8 +42,12 @@ export function ExamHeader({
         <span>
           Page {pageIndex + 1} of {pageCount}
         </span>
-        <span>Elapsed {formatClock(elapsedSeconds)}</span>
-        {remainingSeconds === null ? null : remainingSeconds > 0 ? (
+        {practice ? (
+          <Bilingual en="Untimed practice" da="Øvelse uden tidsgrænse" />
+        ) : (
+          <span>Elapsed {formatClock(elapsedSeconds)}</span>
+        )}
+        {practice || remainingSeconds === null ? null : remainingSeconds > 0 ? (
           <span>Time remaining {formatClock(remainingSeconds)}</span>
         ) : (
           <span>Planned time elapsed</span>
@@ -49,9 +58,13 @@ export function ExamHeader({
           type="button"
           className="app-button is-quiet"
           aria-expanded={overviewOpen}
+          aria-label={practice ? 'Practice overview' : undefined}
+          aria-describedby={practice ? 'practice-overview-da' : undefined}
           onClick={onToggleOverview}
         >
-          Exam overview
+          {practice ? (
+            <Bilingual en="Practice overview" da="Øvelsesoversigt" daId="practice-overview-da" />
+          ) : 'Exam overview'}
         </button>
         <AppLink to={{ name: 'course', courseId }} store={store}>
           Course dashboard
@@ -59,8 +72,16 @@ export function ExamHeader({
         <AppLink to={{ name: 'landing' }} store={store}>
           Back to course selection
         </AppLink>
-        <button type="button" className="app-button" onClick={onSubmit}>
-          Submit exam
+        <button
+          type="button"
+          className="app-button"
+          onClick={onSubmit}
+          aria-label={practice ? 'Finish practice' : undefined}
+          aria-describedby={practice ? 'finish-practice-da' : undefined}
+        >
+          {practice ? (
+            <Bilingual en="Finish practice" da="Afslut øvelse" daId="finish-practice-da" />
+          ) : 'Submit exam'}
         </button>
       </div>
     </header>

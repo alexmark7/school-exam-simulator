@@ -33,8 +33,7 @@ export function AttemptHistoryScreen({
         </p>
         <h2>Attempt history</h2>
         <p className="muted">
-          Submitted exams for this course, newest first. Each result keeps the exam exactly as you
-          saw it.
+          Completed exams and practice rounds, newest first. Each result keeps the questions you answered.
         </p>
         <AppLink to={{ name: 'landing' }} store={store}>
           Back to course selection
@@ -56,12 +55,12 @@ export function AttemptHistoryScreen({
 
       {summaries.length === 0 ? (
         <p className="empty-note">
-          No submitted attempts yet for this course. Finish an exam to see it here.
+          No submitted attempts yet for this course. Finish an exam or practice round to see it here.
         </p>
       ) : (
         <ol className="history-list">
           {summaries.map((summary) => {
-            const examTitle = summary.examTitle || 'Submitted exam';
+            const examTitle = summary.examTitle || 'Submitted attempt';
             return (
               <li key={summary.attemptId} className="history-row">
                 <h3>{examTitle}</h3>

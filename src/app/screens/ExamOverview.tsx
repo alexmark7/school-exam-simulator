@@ -22,10 +22,12 @@ export interface OverviewPage {
  * or answers - so it stays safe to open mid-exam.
  */
 export function ExamOverview({
+  title,
   pages,
   onJumpTo,
   onClose,
 }: {
+  title: string;
   pages: OverviewPage[];
   onJumpTo: (pageIndex: number, localNumber: number) => void;
   onClose: () => void;
@@ -38,12 +40,12 @@ export function ExamOverview({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Exam overview"
+        aria-label={title}
         tabIndex={-1}
         className="dialog overview-dialog"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <h2>Exam overview</h2>
+        <h2>{title}</h2>
         <div className="overview-pages">
           {pages.map((page) => (
             <section key={page.pageIndex} className="overview-page">

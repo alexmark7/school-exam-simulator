@@ -508,6 +508,39 @@ describe('attempt service: topic practice', () => {
   const practiceExam = () =>
     selectTopicPractice(web1ReconstructedExam(), PRACTICE_TOPICS, web1ReconstructedBank.questions);
 
+  it('moves an old practice draft out of the exam slot without losing its answers', () => {
+    const { service, store } = createHarness();
+    const draft = { ...service.createAttempt(practiceExam()), answers: practiceAnswers() };
+    store.rawWrite(WEB1_COURSE, JSON.stringify({
+      version: 1,
+      courseId: WEB1_COURSE,
+      current: draft,
+      submitted: [],
+    }));
+
+    expect(service.restoreAttempt(WEB1_COURSE)).toEqual({ practiceAttempt: draft });
+    const exam = service.saveAttempt(service.createAttempt(web1ReconstructedExam()), 'start');
+    expect(service.restoreAttempt(WEB1_COURSE)).toEqual({ attempt: exam, practiceAttempt: draft });
+  });
+
+  it('replaces only the practice draft and rejects writes from an older round', () => {
+    const { service, store } = createHarness();
+    const exam = service.saveAttempt(service.createAttempt(web1ReconstructedExam()), 'start');
+    const first = service.saveAttempt(service.createAttempt(practiceExam()), 'start');
+    const second = service.saveAttempt(service.createAttempt(practiceExam()), 'start');
+    const otherTab = createAttemptService({ getRegistration: getCourse, store });
+
+    expect(otherTab.restoreAttempt(WEB1_COURSE)).toEqual({ attempt: exam, practiceAttempt: second });
+    expect(() => otherTab.saveAttempt(first, 'update')).toThrow(/no longer in progress/);
+    expect(() => otherTab.submitAttempt(first, true)).toThrow(/no longer in progress/);
+    expect(otherTab.clearCurrentAttempt(WEB1_COURSE, 'practice', first.id)).toBe(false);
+    otherTab.submitAttempt(exam, true);
+    expect(service.restoreAttempt(WEB1_COURSE)).toEqual({ practiceAttempt: second });
+    otherTab.submitAttempt(second, true);
+    expect(service.restoreAttempt(WEB1_COURSE)).toEqual({});
+    expect(service.listAttemptSummaries(WEB1_COURSE)).toHaveLength(2);
+  });
+
   const practiceAnswers = (): Record<string, AnswerValue> => {
     const answers: Record<string, AnswerValue> = {};
     web1ReconstructedBank.questions.forEach((question) => {

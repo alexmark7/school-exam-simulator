@@ -41,7 +41,7 @@ test('opens a separate untimed topic drill with its refresher', async ({ page })
     page.getByText(/In a stream pipeline, filter keeps matching elements/),
   ).toBeVisible();
   await expect(page.getByText(/Time remaining/)).toHaveCount(0);
-  await page.getByRole('button', { name: 'Exam overview' }).click();
+  await page.getByRole('button', { name: 'Practice overview' }).click();
   await expect(page.getByRole('button', { name: /Go to page \d+, question \d+/ })).toHaveCount(10);
 });
 

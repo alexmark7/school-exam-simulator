@@ -3,7 +3,7 @@
  *
  * Storage layout: one versioned key per course ID,
  * `ses:attempts:v<ATTEMPT_STORAGE_VERSION>:<courseId>`, holding that course's
- * current in-progress attempt and its submitted history. Records are never
+ * current exam and practice drafts and its submitted history. Records are never
  * combined across course IDs - the key carries the course, and the repository
  * rejects any record whose contents name a different course.
  *
