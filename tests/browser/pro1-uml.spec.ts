@@ -53,11 +53,12 @@ test('solves bilingual UML cases inside the 40-question PRO1 mock, a different c
     const caseDiagram = page.getByRole('img', { name: CASE_TITLES });
     await expect(caseDiagram).toBeVisible();
     titles.push(await nameOf(caseDiagram));
-    await expect(page.getByRole('heading', { name: /^Write (?:only )?the for-each loop in / })).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Code answer: loop' })).toBeVisible();
+    const loop = page.getByRole('region', { name: 'Question 4', exact: true });
+    await expect(loop.getByRole('button', { name: 'Code slot match' })).toBeVisible();
+    await expect(loop.getByRole('textbox')).toHaveCount(0);
   }
   expect(new Set(titles).size).toBe(3);
-  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
+  await page.getByRole('button', { name: 'Finish exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
   await expect(diagram).toBeVisible();

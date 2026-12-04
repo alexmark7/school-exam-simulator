@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, DragEvent } from 'react';
 import type { AnswerValue, MatchingTile } from '../../domain/types';
 
 /**
@@ -211,6 +211,30 @@ export function removalMessage(itemLabel: string, zoneLabel: string): string {
 
 export function returnedMessage(itemLabel: string, zoneLabel: string): string {
   return `Returned "${itemLabel}" from "${zoneLabel}" to the tile bank.`;
+}
+
+/** A placed block carries its source slot only within its own question. */
+export function placedBlockDrag(questionInstanceId: string, onReturn: (zoneId: string) => void) {
+  const type = `application/x-school-block-${encodeURIComponent(questionInstanceId).toLowerCase()}`;
+  const sourceOf = (event: DragEvent) => event.dataTransfer.getData(type);
+  return {
+    sourceOf,
+    start(event: DragEvent, zoneId: string) {
+      event.dataTransfer.setData(type, zoneId);
+      event.dataTransfer.effectAllowed = 'move';
+    },
+    bankProps: {
+      onDragOver(event: DragEvent) {
+        if (event.dataTransfer.types.includes(type)) event.preventDefault();
+      },
+      onDrop(event: DragEvent) {
+        const zoneId = sourceOf(event);
+        if (!zoneId) return;
+        event.preventDefault();
+        onReturn(zoneId);
+      },
+    },
+  };
 }
 
 /* ------------------------------------------------------------------ *

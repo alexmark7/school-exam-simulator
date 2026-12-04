@@ -6,6 +6,7 @@ import {
   assignPlacement,
   emitZoneKeyedAnswer,
   findKeyForValue,
+  placedBlockDrag,
   placementMessage,
   readAnswerRecord,
   removalMessage,
@@ -176,8 +177,10 @@ export function CodeAnnotationQuestion({
 
   const dropPlace = (event: DragEvent<HTMLButtonElement>, targetId: string) => {
     event.preventDefault();
-    const annotationId = event.dataTransfer.getData('text/plain');
-    if (!annotationById.has(annotationId)) {
+    const sourceId = drag.sourceOf(event);
+    if (sourceId === targetId) return;
+    const annotationId = sourceId ? record[sourceId] : event.dataTransfer.getData('text/plain');
+    if (!annotationId || !annotationById.has(annotationId)) {
       selection.announce('That annotation does not belong to this question.');
       return;
     }
@@ -190,6 +193,7 @@ export function CodeAnnotationQuestion({
     emitZoneKeyedAnswer(onChange, removed.record);
     selection.announce(removalMessage(annotationLabel(removed.removedItemId), `annotation target ${targetId}`));
   };
+  const drag = placedBlockDrag(descriptionPrefix, remove);
 
   const reviewStateFor = (targetId: string) => {
     const assignment = review?.assignments?.find((entry) => entry.keyId === targetId);
@@ -249,7 +253,9 @@ export function CodeAnnotationQuestion({
                       }
                     }}
                     onDropItem={(event) => dropPlace(event, segment.entry.target.id)}
+                    onDragStart={placedId ? (event) => drag.start(event, segment.entry.target.id) : undefined}
                     onRemove={() => remove(segment.entry.target.id)}
+                    clickToRemove
                     onCancelSelection={selection.cancel}
                     onEmptyClick={() => selection.announce('Select an annotation first.')}
                     reviewState={reviewStateFor(segment.entry.target.id)}
@@ -293,7 +299,9 @@ export function CodeAnnotationQuestion({
                     }
                   }}
                   onDropItem={(event) => dropPlace(event, entry.target.id)}
+                  onDragStart={placedId ? (event) => drag.start(event, entry.target.id) : undefined}
                   onRemove={() => remove(entry.target.id)}
+                  clickToRemove
                   onCancelSelection={selection.cancel}
                   onEmptyClick={() => selection.announce('Select an annotation first.')}
                   reviewState={reviewStateFor(entry.target.id)}
@@ -320,7 +328,7 @@ export function CodeAnnotationQuestion({
           })}
         </ul>
       ) : null}
-      <div className="tile-bank">
+      <div className="tile-bank" role="group" aria-label="Annotations" {...drag.bankProps}>
         <p className="bank-title">
           <Bilingual en="Annotations" da="Annotationer" />
         </p>
@@ -348,8 +356,8 @@ export function CodeAnnotationQuestion({
         </ul>
         <p className="bank-hint">
           <Bilingual
-            en="Each annotation labels one target."
-            da="Hver annotation mærker ét mål."
+            en="Drag a label onto the code, or select it and tap a marked spot. Tap a placed label or drag it back here to remove it."
+            da="Træk en markør hen på koden, eller vælg den og tryk på et markeret sted. Tryk på den placerede markør, eller træk den tilbage hertil for at fjerne den."
           />
         </p>
       </div>

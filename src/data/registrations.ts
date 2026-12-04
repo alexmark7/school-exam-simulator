@@ -244,7 +244,7 @@ const caseIds = pro1CaseGenerators.map((generator) => generator.id);
 
 /**
  * PRO1 mock: 28 questions over sessions 1–14, most of them from sessions
- * 5–14, then three different UML and live-coding cases.
+ * 5–14, then three different UML and code-completion cases.
  */
 const pro1MockPages: DrawPage[] = [
   {
@@ -267,11 +267,11 @@ const pro1MockPages: DrawPage[] = [
   },
   ...[1, 2, 3].map((number) => ({
     id: `pro1.mock.case-${number}`,
-    title: 'UML and live coding',
+    title: 'UML and code completion',
     count: 4,
     scenario: { generatorIds: caseIds },
   })),
-].map((page) => ({ ...page, excludeTopicIds: OPTIONAL_JAVA }));
+].map((page) => ({ ...page, excludeTopicIds: OPTIONAL_JAVA, maxTypes: { typed: 0 } }));
 
 const web1Pages = generateWeb1Mock('titles').exam.pages;
 
@@ -281,6 +281,7 @@ const web1MockPages: DrawPage[] = web1ScenarioGenerators.map((generator, index) 
   title: web1Pages[index].title,
   count: web1Pages[index].questionIds.length,
   topicIds: [...WEB1_PAGE_TOPICS[index]],
+  maxTypes: { typed: 0 },
   scenario: { generatorIds: [generator.id] },
 }));
 

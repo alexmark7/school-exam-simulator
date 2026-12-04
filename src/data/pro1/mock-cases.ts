@@ -75,7 +75,7 @@ export const caseSpecs: Case[] = [
   ...parkingFestivalRecycling,
 ];
 
-export function buildCase(spec: Case, version: 1 | 2): { page: ExamPage; questions: Question[] } {
+export function buildCase(spec: Case, version: 1 | 2 | 3): { page: ExamPage; questions: Question[] } {
   const {
     id,
     title,
@@ -96,7 +96,7 @@ export function buildCase(spec: Case, version: 1 | 2): { page: ExamPage; questio
   const forInheritance = questionsFor('s14', '30 Inheritance', '31 Abstract Classes & Interfaces');
   const forRelationships = questionsFor('s12', '29 Relationships', '25 ArrayLists');
   const forLoops = questionsFor('s05', '19 For Loop', '25 ArrayLists');
-  const updated = version === 2;
+  const updated = version >= 2;
   /** Adds the Danish: prompt, explanation and, in order, the option or category labels. Code tiles read the same. */
   const fromMock = (question: Question, promptDa: string, explanationDa: string, labelsDa: string[] = []): Question => ({
     ...question,
@@ -385,6 +385,15 @@ ${initialise}    for (${base} item : {{source}}) {
     ),
   ];
 
+  const page = {
+    id: `pro1.mock.${id}`,
+    title,
+    materials: [diagram],
+  };
+  if (version === 3) {
+    return { page: { ...page, questionIds: questions.map((question) => question.id) }, questions };
+  }
+
   const checkMatches = {
     filter: `if (!result.equals(List.of(first, second))) throw new AssertionError("wrong matches or order");`,
     count: `if (result != 2) throw new AssertionError("wrong count");`,
@@ -458,10 +467,8 @@ ${initialise}    {{answer}}
   const questionIds = [...questions.slice(0, -1), typedLoop].map((question) => question.id);
   return {
     page: {
-      id: `pro1.mock.${id}`,
-      title,
+      ...page,
       questionIds,
-      materials: [diagram],
     },
     questions: [...questions, typedLoop],
   };

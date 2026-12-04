@@ -74,7 +74,7 @@ describe('exam flow: starting and running an exam', () => {
     expect(screen.getAllByText(/^Question 1$/)).toHaveLength(1);
   });
 
-  it('navigates with previous and next and disables at the page bounds', async () => {
+  it('navigates between pages and opens the confirmation from the last page', async () => {
     const { store } = createAppHarness({ hash: '#/course/web1' });
     const user = userEvent.setup();
     renderApp(store);
@@ -92,7 +92,12 @@ describe('exam flow: starting and running an exam', () => {
     const lastPageButton = screen.getByRole('button', { name: 'Go to page 12, question 1' });
     await user.click(lastPageButton);
     expect(screen.getAllByText('Page 12 of 12').length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeDisabled();
+    const finish = screen.getByRole('button', { name: 'Finish exam' });
+    await user.click(finish);
+    expect(screen.getByRole('dialog', { name: 'Submit this exam' })).toBeVisible();
+    expect(store.getState().sessions.web1.attempt).not.toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Keep working' }));
+    expect(finish).toHaveFocus();
   });
 
   it('saves answers, flags, and elapsed time immediately and restores after a refresh', async () => {

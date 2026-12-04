@@ -1,4 +1,4 @@
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDrill } from '../../src/core/exams/draw';
@@ -84,7 +84,10 @@ describe('course dashboard: drill picker', () => {
     const restarted = createAppHarness({ attemptStore, hash: `#/course/${JAVA}/practice` });
     renderApp(restarted.store);
     expect(screen.getByRole('heading', { name: 'Control flow · practice' })).toBeVisible();
-    await user.click(screen.getByRole('button', { name: 'Finish practice' }));
+    const finish = within(screen.getByRole('navigation', { name: 'Page navigation' }))
+      .getByRole('button', { name: 'Finish practice' });
+    await user.click(finish);
+    expect(screen.getByRole('dialog', { name: 'Finish this practice round' })).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Finish practice now' }));
     expect(screen.getByRole('heading', { name: 'Question review' })).toBeVisible();
     await user.click(screen.getByRole('link', { name: 'Course dashboard' }));

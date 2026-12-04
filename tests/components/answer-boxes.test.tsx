@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Bilingual } from '../../src/components/questions/answer-controls';
 import { gradeQuestion } from '../../src/core/grading/grader';
@@ -93,7 +93,8 @@ describe('answer boxes', () => {
   it('labels matrix cells in both languages and selects from the cell text', async () => {
     const { user, onChangeSpy } = renderQuestion(matrix);
     expect(screen.getByText('Række 0')).toHaveAttribute('lang', 'da');
-    await user.click(screen.getAllByText('Kolonne 1')[0]);
+    const firstRow = screen.getByRole('group', { name: matrix.rows[0].label });
+    await user.click(within(firstRow).getByText('Kolonne 1'));
     expect(onChangeSpy).toHaveBeenLastCalledWith({ [matrix.rows[0].id]: matrix.columns[1] });
   });
 

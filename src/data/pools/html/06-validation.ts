@@ -187,8 +187,8 @@ export const pool: NotePool = {
       line: 1,
       language: 'html',
       explanation: {
-        en: 'p opens first and strong opens second, so strong must close first. The line closes p before strong, which creates invalid nesting that the browser may try to repair.',
-        da: 'p åbnes først, og strong åbnes som det andet, så strong skal lukkes først. Linjen lukker p før strong, hvilket skaber ugyldig nesting, som browseren kan forsøge at reparere.',
+        en: 'Close </strong> before </p>: <strong> is inside <p>, so it must end first.',
+        da: 'Sæt </strong> før </p>: <strong> står inde i <p> og skal derfor lukkes først.',
       },
     }),
     b.match({
@@ -268,8 +268,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'CSS parsers often discard an invalid declaration and keep the rest of the rule, so the page can appear mostly correct. A nonzero length such as 16 needs a unit.',
-        da: 'CSS-parsere kasserer ofte en ugyldig deklaration og beholder resten af reglen, så siden kan se næsten korrekt ud. En længde som 16, der ikke er nul, kræver en enhed.',
+        en: 'The font size is missing px. Write font-size: 16px; instead. The browser ignores the font-size line without a unit, but still applies color and background.',
+        da: 'Fontstørrelsen mangler px. Skriv font-size: 16px; i stedet. Browseren ignorerer font-size-linjen uden en enhed, men bruger stadig color og background.',
       },
     }),
     b.single({
@@ -287,8 +287,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A nonzero length needs a valid unit, so 16 must be written as 16px or another length. Zero needs no unit, and a percentage is a valid value here.',
-        da: 'En længde, der ikke er nul, kræver en gyldig enhed, så 16 skal skrives som 16px eller en anden gyldig længde. Nul kræver ingen enhed, og en procentdel er en gyldig værdi her.',
+        en: 'font-size: 16 is missing a unit. Use font-size: 16px to set it to 16 pixels. margin: 0 works without a unit, and width can use a percentage.',
+        da: 'font-size: 16 mangler en enhed. Brug font-size: 16px for at sætte størrelsen til 16 pixels. margin: 0 virker uden en enhed, og width kan angives i procent.',
       },
     }),
     b.multi({
@@ -332,8 +332,8 @@ export const pool: NotePool = {
       alternatives: ['font-size: 16px'],
       language: 'css',
       explanation: {
-        en: 'The property is font-size, and a nonzero length needs a unit: 16px. The semicolon ends the declaration.',
-        da: 'Egenskaben er font-size, og en længde, der ikke er nul, kræver en enhed: 16px. Semikolonet afslutter deklarationen.',
+        en: 'Write font-size: 16px;. The px means pixels. Without a unit, the browser ignores the line.',
+        da: 'Skriv font-size: 16px;. px betyder pixels. Uden en enhed ignorerer browseren linjen.',
       },
     }),
     b.categorise({
@@ -370,8 +370,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'css',
       explanation: {
-        en: 'A nonzero length needs a valid unit, so line 3 must be font-size: 16px. Without the unit the declaration is invalid and is discarded.',
-        da: 'En længde, der ikke er nul, kræver en gyldig enhed, så linje 3 skal være font-size: 16px. Uden enheden er deklarationen ugyldig og kasseres.',
+        en: 'Line 3 is missing px after 16. Write font-size: 16px; instead. The browser ignores the line without a unit.',
+        da: 'Linje 3 mangler px efter 16. Skriv font-size: 16px; i stedet. Browseren ignorerer linjen uden en enhed.',
       },
     }),
     b.matrix({

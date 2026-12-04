@@ -198,6 +198,16 @@ describe('multi-select rendering', () => {
 });
 
 describe('matrix rendering', () => {
+  it('uses shared True/False columns without changing the saved values from practice pools', async () => {
+    const matrix = { ...matrixQ, columns: ['True', 'False'] };
+    const rendered = renderQuestion(matrix);
+
+    expect(rendered.container.querySelector('.matrix-columns')).toHaveTextContent('True');
+    const row = screen.getByRole('group', { name: matrix.rows[0].label });
+    await rendered.user.click(within(row).getByRole('radio', { name: 'False' }));
+    expect(rendered.latestAnswer()).toEqual({ [matrix.rows[0].id]: 'False' });
+  });
+
   it('renders one independent radio group per row with humanized column labels', async () => {
     const rendered = renderQuestion(matrixWideQ);
 

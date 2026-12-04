@@ -129,7 +129,7 @@ describe('built-in PRO1 assessments', () => {
     expect(reloaded.retryAttempt(submitted).examSnapshot).toEqual(legacy.examSnapshot);
   });
 
-  it('accepts a parenthesized predicate and prefix increment in new case loops only', () => {
+  it('keeps grading old typed loops and uses code blocks for new case loops', () => {
     const course = registeredPro1();
     const loop = 'for (Exhibit item : items) { if ((item.needsInspection())) ++result; }';
     const current = course.generators?.get('pro1.case.museum@2');
@@ -145,7 +145,7 @@ describe('built-in PRO1 assessments', () => {
       generatorId.startsWith('pro1.case.'),
     );
     expect(refs).toHaveLength(3);
-    expect(refs.every(({ generatorId }) => generatorId.endsWith('@2'))).toBe(true);
+    expect(refs.every(({ generatorId }) => generatorId.endsWith('@3'))).toBe(true);
   });
 
   it('rejects a UML edge pointing to a class missing from the diagram', () => {

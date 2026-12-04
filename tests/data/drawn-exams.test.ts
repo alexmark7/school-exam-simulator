@@ -52,7 +52,8 @@ describe('drawn PRO1 mock', () => {
     expect(new Set(caseIds).size).toBe(12);
     for (const id of caseIds) {
       expect(pro1().generators?.get(id)?.typeKey).toBe('case');
-      expect(pro1().generators?.get(id.replace(/@2$/, '@1'))?.typeKey).toBe('case');
+      expect(pro1().generators?.get(id.replace(/@3$/, '@1'))?.typeKey).toBe('case');
+      expect(pro1().generators?.get(id.replace(/@3$/, '@2'))?.typeKey).toBe('case');
     }
   });
 
@@ -65,6 +66,7 @@ describe('drawn PRO1 mock', () => {
         seed,
       ).toEqual(PRO1_COUNTS);
       expect(questions).toHaveLength(40);
+      expect(questions.some((question) => question.type === 'code-completion' && question.inputMode === 'typed')).toBe(false);
       expect(
         questions.filter((question) =>
           question.topics.some((topic) => OPTIONAL_JAVA.includes(topic)),
@@ -96,16 +98,16 @@ describe('drawn PRO1 mock', () => {
     expect(variants.size).toBeGreaterThan(40);
   });
 
-  it('draws a case page with the typed loop and the diagram as a valid import', () => {
+  it('draws code blocks in all three case pages and no typed code in a new mock', () => {
     const { exam } = draw(pro1(), 'pro1.mock.exam', 'valid');
     const questions = resolveExamQuestions(exam, pro1().questionBanks, pro1().generators);
-    expect(
-      questions
-        .slice(-12)
-        .filter(
-          (question) => question.type === 'code-completion' && question.inputMode === 'typed',
-        ),
-    ).toHaveLength(3);
+    expect(questions.some((question) => question.type === 'code-completion' && question.inputMode === 'typed')).toBe(false);
+    for (const index of [31, 35, 39]) {
+      expect(questions[index]).toMatchObject({
+        type: 'code-completion',
+        slots: expect.arrayContaining([expect.objectContaining({ id: 'match' })]),
+      });
+    }
     const bundle = {
       schemaVersion: 1 as const,
       course: {
@@ -141,6 +143,7 @@ describe('drawn WEB1 mock', () => {
         seed,
       ).toEqual(WEB1_COUNTS);
       expect(questions).toHaveLength(40);
+      expect(questions.some((question) => question.type === 'code-completion' && question.inputMode === 'typed')).toBe(false);
       expect(exam.generated?.filter(({ generatorId }) => generatorId.startsWith('web1.scenario.')).map((ref) => ref.generatorId)).toEqual(
         WEB1_COUNTS.map((_, index) => {
           const nn = String(index + 1).padStart(2, '0');

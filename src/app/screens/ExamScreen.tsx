@@ -241,6 +241,11 @@ export function ExamScreen({
   const remainingSeconds =
     plannedSeconds === null ? null : Math.max(0, plannedSeconds - (attempt.elapsedSeconds ?? 0));
 
+  const requestSubmission = (): void => {
+    setSubmitError(null);
+    store.setSubmissionOpen(courseId, true);
+  };
+
   const confirmSubmission = (): void => {
     const result = store.submitCurrent(courseId, kind);
     if (result.status === 'submitted') return;
@@ -262,10 +267,7 @@ export function ExamScreen({
         remainingSeconds={remainingSeconds}
         overviewOpen={examUi.overviewOpen}
         onToggleOverview={() => store.setOverviewOpen(courseId, !examUi.overviewOpen)}
-        onSubmit={() => {
-          setSubmitError(null);
-          store.setSubmissionOpen(courseId, true);
-        }}
+        onSubmit={requestSubmission}
       />
 
       {session.error ? (
@@ -354,6 +356,8 @@ export function ExamScreen({
         pageCount={pageCount}
         onPrevious={() => store.goToPage(courseId, pageIndex - 1, undefined, kind)}
         onNext={() => store.goToPage(courseId, pageIndex + 1, undefined, kind)}
+        onFinish={requestSubmission}
+        practice={practice}
       />
 
       {examUi.overviewOpen ? (

@@ -74,14 +74,19 @@ describe('PRO1 practice variation', () => {
     }
   });
 
-  it('includes a typed enhanced-for exercise in each UML case of the 40-question mock', () => {
-    const cases = [...course.generators!.values()].filter(({ typeKey }) => typeKey === 'case');
+  it('includes an enhanced-for exercise with supplied blocks in each new UML case', () => {
+    const cases = [...course.generators!.values()].filter(
+      ({ id, typeKey }) => typeKey === 'case' && id.endsWith('@3'),
+    );
     expect(cases.length).toBeGreaterThanOrEqual(3);
     for (const generator of cases) {
       const questions = generator.build('seed', `${generator.id}~seed`).questions;
       expect(questions[3]).toMatchObject({
-        type: 'code-completion', inputMode: 'typed', codeCheck: { language: 'java' },
+        type: 'code-completion',
+        language: 'java',
+        slots: expect.arrayContaining([expect.objectContaining({ id: 'predicate' })]),
       });
+      expect(questions[3]).not.toHaveProperty('inputMode', 'typed');
     }
     expect(course.questionBanks.flatMap(({ questions }) => questions).some(
       ({ id }) => id === 'pro1.s05.greenhouse-loop',

@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import type { DragEvent } from 'react';
 import type { CodeCompletionQuestion as CodeCompletionModel, CodeSlot } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
@@ -6,6 +6,7 @@ import {
   assignPlacement,
   emitZoneKeyedAnswer,
   findKeyForValue,
+  placedBlockDrag,
   placementMessage,
   readAnswerRecord,
   removalMessage,
@@ -61,6 +62,7 @@ export function CodeCompletionQuestion({
   feedback,
 }: QuestionRendererProps<CodeCompletionModel>) {
   const record = readAnswerRecord(answer);
+  const questionInstanceId = useId();
   const selection = useDragSelection();
   const reuseAllowed = question.allowTokenReuse ?? false;
   const review = mode === 'review' ? feedback : undefined;
@@ -92,15 +94,18 @@ export function CodeCompletionQuestion({
 
   const tokenLabel = (tokenId: string) => tokenById.get(tokenId)?.label ?? tokenId;
 
-  const place = (slotId: string, tokenId: string) => {
-    const result = assignPlacement(record, { direction: 'zone-keyed', reuseAllowed }, slotId, tokenId);
+  const place = (slotId: string, tokenId: string, sourceId?: string) => {
+    if (sourceId === slotId) return;
+    const remaining = sourceId === undefined ? record : removeZoneAssignment(record, sourceId).record;
+    const result = assignPlacement(remaining, { direction: 'zone-keyed', reuseAllowed }, slotId, tokenId);
+    const movedFrom = sourceId ?? result.movedFromZoneId;
     onChange(writeAnswerRecord(result.record));
     selection.announce(
       placementMessage(
         tokenLabel(tokenId),
         slotName(slotId),
         result.replacedItemId !== undefined ? tokenLabel(result.replacedItemId) : undefined,
-        result.movedFromZoneId !== undefined ? slotName(result.movedFromZoneId) : undefined,
+        movedFrom !== undefined ? slotName(movedFrom) : undefined,
       ),
     );
     selection.clear();
@@ -108,12 +113,13 @@ export function CodeCompletionQuestion({
 
   const dropPlace = (event: DragEvent<HTMLButtonElement>, slotId: string) => {
     event.preventDefault();
-    const tokenId = event.dataTransfer.getData('text/plain');
-    if (!tokenById.has(tokenId)) {
-      selection.announce('That token does not belong to this question.');
+    const sourceId = drag.sourceOf(event);
+    const tokenId = sourceId ? record[sourceId] : event.dataTransfer.getData('text/plain');
+    if (!tokenId || !tokenById.has(tokenId)) {
+      selection.announce('That code block does not belong to this question.');
       return;
     }
-    place(slotId, tokenId);
+    place(slotId, tokenId, sourceId || undefined);
   };
 
   const remove = (slotId: string) => {
@@ -122,6 +128,7 @@ export function CodeCompletionQuestion({
     emitZoneKeyedAnswer(onChange, removed.record);
     selection.announce(removalMessage(tokenLabel(removed.removedItemId), slotName(slotId)));
   };
+  const drag = placedBlockDrag(questionInstanceId, remove);
 
   return (
     <div className="code-completion">
@@ -173,11 +180,15 @@ export function CodeCompletionQuestion({
                 : [`[${linkedBlank}]`, slot.placeholder].filter(Boolean).join(' ');
               const name = slotName(segment.slotId);
               const linkedStatus = placedLabel ?? (slot.placeholder ? `empty, ${slot.placeholder}` : 'empty');
+              const descriptionId = linkedBlank === undefined && placedLabel !== undefined
+                ? `${questionInstanceId}-placed-${index}`
+                : undefined;
               return (
                 <ZoneButton
                   key={index}
                   zoneId={segment.slotId}
                   name={linkedBlank === undefined ? name : `${name}: ${linkedStatus}`}
+                  describedBy={descriptionId}
                   occupied={placedTokenId !== undefined}
                   hasSelection={selection.selectedItemId !== null}
                   onPlace={() => {
@@ -187,13 +198,15 @@ export function CodeCompletionQuestion({
                     }
                   }}
                   onDropItem={(event) => dropPlace(event, segment.slotId)}
+                  onDragStart={placedTokenId ? (event) => drag.start(event, segment.slotId) : undefined}
                   onRemove={() => remove(segment.slotId)}
+                  clickToRemove
                   onCancelSelection={selection.cancel}
-                  onEmptyClick={() => selection.announce('Select a token first.')}
+                  onEmptyClick={() => selection.announce('Select a code block first.')}
                   reviewState={reviewState}
                   className="code-slot"
                 >
-                  {placedLabel ?? blankLabel}
+                  {descriptionId ? <span id={descriptionId}>{placedLabel}</span> : placedLabel ?? blankLabel}
                 </ZoneButton>
               );
             })}
@@ -204,8 +217,8 @@ export function CodeCompletionQuestion({
         <p className="bank-hint">Type only the missing code. Compare with the accepted snippets after submitting.</p>
       ) : null}
       {tokens.length > 0 ? (
-        <div className="tile-bank">
-          <p className="bank-title">Tokens</p>
+        <div className="tile-bank" role="group" aria-label="Code blocks" {...drag.bankProps}>
+          <p className="bank-title"><Bilingual en="Code blocks" da="Kodeblokke" /></p>
           <ul className="tile-list">
             {tokens.map((token) => {
               const used = reuseAllowed ? false : findKeyForValue(record, token.id) !== undefined;
@@ -229,16 +242,27 @@ export function CodeCompletionQuestion({
             })}
           </ul>
           <p className="bank-hint">
+            <Bilingual
+              en="Drag a block into a blank, or select it and tap the blank. Tap a filled blank or drag its block back here to clear it."
+              da="Træk en kodeblok ind i et tomt felt, eller vælg blokken og tryk på feltet. Tryk på et udfyldt felt, eller træk blokken tilbage hertil for at rydde det."
+            />
+          </p>
+          <p className="bank-hint">
             {linkedBlanks.size > 0 ? (
               <Bilingual
                 en={reuseAllowed
                   ? 'Blanks with the same number share a token. You can use a token in more than one group.'
-                  : 'Choose a token, then click a blank. Blanks with the same number share a token.'}
+                  : 'Blanks with the same number share a token.'}
                 da={reuseAllowed
                   ? 'Felter med samme nummer får den samme brik. Du kan bruge en brik i flere grupper.'
-                  : 'Vælg en kodebrik, og klik på et tomt felt. Felter med samme nummer får den samme brik.'}
+                  : 'Felter med samme nummer får den samme brik.'}
               />
-            ) : reuseAllowed ? 'Each token can be used in more than one slot.' : 'Each token can be used in one slot.'}
+            ) : (
+              <Bilingual
+                en={reuseAllowed ? 'You can use a block in several blanks.' : 'You can use each block once.'}
+                da={reuseAllowed ? 'Du kan bruge en kodeblok i flere felter.' : 'Du kan bruge hver kodeblok én gang.'}
+              />
+            )}
           </p>
         </div>
       ) : null}

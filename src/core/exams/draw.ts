@@ -225,10 +225,12 @@ export function drawableCounts(
     if (noteId !== undefined) notes.set(noteId, (notes.get(noteId) ?? 0) + 1);
   };
   questions.forEach((question) => {
-    if (!question.retired) add(question.topics, question.noteId);
+    if (!question.retired && typeKeyOf(question) !== 'typed') add(question.topics, question.noteId);
   });
   generators.forEach((generator) => {
-    if (!generator.retired && generator.typeKey !== 'case') add(generator.topics, generator.noteId);
+    if (!generator.retired && generator.typeKey !== 'case' && generator.typeKey !== 'typed') {
+      add(generator.topics, generator.noteId);
+    }
   });
   return { topics, notes };
 }
@@ -238,13 +240,16 @@ export function drillCapacity(course: CourseRegistration, topicIds: string[], no
   const page = { topicIds, noteIds };
   const questions = course.questionBanks.flatMap((bank) => bank.questions);
   const generators = [...(course.generators?.values() ?? [])];
-  return questions.filter((question) => !question.retired && matchesPage(page, question.topics, question.noteId)).length
+  return questions.filter((question) =>
+    !question.retired && typeKeyOf(question) !== 'typed' && matchesPage(page, question.topics, question.noteId),
+  ).length
     + generators.filter((generator) =>
-      !generator.retired && generator.typeKey !== 'case' && matchesPage(page, generator.topics, generator.noteId),
+      !generator.retired && generator.typeKey !== 'case' && generator.typeKey !== 'typed' &&
+      matchesPage(page, generator.topics, generator.noteId),
     ).length;
 }
 
-/** The single page of a topic drill. Drills of 10 or more include a typed-code question when the pool has one. */
+/** The single page of a topic drill. Fresh rounds do not require typing code. */
 export function drillPages(
   topicIds: string[],
   noteIds: string[] | undefined,
@@ -264,7 +269,7 @@ export function drillPages(
       count: size,
       topicIds,
       ...(noteIds?.length ? { noteIds } : {}),
-      ...(size >= 10 ? { minTypes: { typed: 1 } } : {}),
+      maxTypes: { typed: 0 },
     },
   ];
 }

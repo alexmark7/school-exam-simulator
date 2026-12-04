@@ -117,7 +117,10 @@ export interface ZoneButtonProps {
   hasSelection: boolean;
   onPlace: () => void;
   onDropItem: (event: DragEvent<HTMLButtonElement>) => void;
+  onDragStart?: (event: DragEvent<HTMLButtonElement>) => void;
   onRemove: () => void;
+  /** Clicking a filled inline blank with no selected tile can return it. */
+  clickToRemove?: boolean;
   onCancelSelection: () => void;
   /** Clicking an empty zone with no selection. */
   onEmptyClick?: () => void;
@@ -137,7 +140,9 @@ export function ZoneButton({
   hasSelection,
   onPlace,
   onDropItem,
+  onDragStart,
   onRemove,
+  clickToRemove = false,
   onCancelSelection,
   onEmptyClick,
   reviewState,
@@ -150,12 +155,17 @@ export function ZoneButton({
       className={className === undefined ? 'zone-button' : `zone-button ${className}`}
       data-zone-id={zoneId}
       data-occupied={occupied || undefined}
+      data-ready={hasSelection || undefined}
       data-correct={reviewState === undefined ? undefined : reviewState === 'correct' ? 'true' : 'false'}
       aria-label={name}
       aria-describedby={describedBy}
+      draggable={onDragStart === undefined ? undefined : true}
+      onDragStart={onDragStart}
       onClick={() => {
         if (hasSelection) {
           onPlace();
+        } else if (clickToRemove && occupied) {
+          onRemove();
         } else {
           onEmptyClick?.();
         }

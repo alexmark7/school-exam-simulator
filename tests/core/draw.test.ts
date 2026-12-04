@@ -261,9 +261,9 @@ describe('drawExam', () => {
     );
   });
 
-  it('counts the drawable questions per topic and note, one per single-question generator', () => {
+  it('counts non-typing practice questions per topic and note, one per single-question generator', () => {
     const counts = drawableCounts(pool, generators);
-    const live = pool.filter((question) => !question.retired);
+    const live = pool.filter((question) => !question.retired && typeKeyOf(question) !== 'typed');
     expect(counts.notes.get('n1')).toBe(live.filter((question) => question.noteId === 'n1').length + 1);
     expect(counts.notes.get('n2')).toBe(live.filter((question) => question.noteId === 'n2').length);
     expect(counts.topics.get('nothing')).toBeUndefined();
@@ -294,15 +294,15 @@ describe('drawExam', () => {
 describe('drillPages', () => {
   const notes = NOTES.map((id) => ({ id, title: `Note ${id}`, topicIds: ['core'] }));
 
-  it('builds one page with a typed minimum for drills of 10 or more', () => {
+  it('builds one page without typed questions', () => {
     expect(drillPages(['core'], undefined, 10, notes, [{ id: 'core', title: 'Core' }])).toEqual([
-      { id: 'drill', title: 'Core', count: 10, topicIds: ['core'], minTypes: { typed: 1 } },
+      { id: 'drill', title: 'Core', count: 10, topicIds: ['core'], maxTypes: { typed: 0 } },
     ]);
   });
 
   it('narrows to chosen notes and has no minimum for small drills', () => {
     expect(drillPages(['core'], ['n1', 'n2'], 5, notes, [{ id: 'core', title: 'Core' }])).toEqual([
-      { id: 'drill', title: 'Note n1 · Note n2', count: 5, topicIds: ['core'], noteIds: ['n1', 'n2'] },
+      { id: 'drill', title: 'Note n1 · Note n2', count: 5, topicIds: ['core'], noteIds: ['n1', 'n2'], maxTypes: { typed: 0 } },
     ]);
   });
 });

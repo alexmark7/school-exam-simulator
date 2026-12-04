@@ -32,7 +32,7 @@ async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 
 async function submit(page: Page, kind: 'exam' | 'practice' = 'exam'): Promise<void> {
   const action = kind === 'practice' ? 'Finish practice' : 'Submit exam';
-  await page.getByRole('button', { name: action, exact: true }).click();
+  await page.locator('header').getByRole('button', { name: action, exact: true }).click();
   await page.getByRole('button', { name: `${action} now` }).click();
 }
 
@@ -180,7 +180,7 @@ for (const viewport of VIEWPORTS) {
 
       // The drill pools are bilingual: clicking an answer's Danish line selects it. Not every
       // random draw has a choice with its own Danish line, so draw again until one does.
-      const option = page.locator('.option, .matrix-option').filter({ has: page.locator('.bi-da') }).first();
+      const option = page.locator('.option, .matrix-option').filter({ has: page.locator('.bi-da:visible') }).first();
       for (let attempt = 0; attempt < 5 && (await option.count()) === 0; attempt += 1) {
         await submit(page, 'practice');
         await page.getByRole('link', { name: 'Course dashboard' }).click();

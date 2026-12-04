@@ -189,6 +189,21 @@ describe('matching interactions (one-to-one)', () => {
   });
 });
 
+it.each([
+  [annotationFixture, 'Annotation target 1: greet (the function name)', 'Function name', 'Annotations'],
+  [nestingQ, 'Code slot open-1', '<u>', 'Code blocks'],
+] as const)('returns a placed block to its bank for $id', async (question, targetName, tileName, bankName) => {
+  const rendered = renderQuestion(question);
+  await selectAndPlace(rendered, tileName, targetName);
+  const target = screen.getByRole('button', { name: targetName });
+  expect(target).toHaveAttribute('draggable', 'true');
+  const dataTransfer = makeDataTransfer();
+  fireEvent.dragStart(target, { dataTransfer });
+  fireEvent.drop(screen.getByRole('group', { name: bankName }), { dataTransfer });
+  expect(rendered.latestAnswer()).toBeNull();
+  expect(target).not.toHaveAttribute('data-occupied');
+});
+
 describe('categorisation interactions', () => {
   const semanticZone = 'Category Semantic';
   const nonSemanticZone = 'Category Non-semantic';
@@ -337,7 +352,7 @@ describe('code completion interactions', () => {
   it('lets one token fill several slots when token reuse is allowed', async () => {
     const rendered = renderQuestion(tableQ);
 
-    expect(screen.getByText('Each token can be used in more than one slot.')).toBeInTheDocument();
+    expect(screen.getByText('You can use a block in several blanks.')).toBeInTheDocument();
 
     await selectAndPlace(rendered, '<tr>', 'Code slot slot-02');
     await selectAndPlace(rendered, '<tr>', 'Code slot slot-08');
@@ -448,8 +463,8 @@ describe('code annotation interactions (synthetic fixture)', () => {
     expect(screen.getByText('Mål 3: Linje 3')).toBeInTheDocument();
     expect(screen.getByText('Annotations')).toBeInTheDocument();
     expect(screen.getByText('Annotationer')).toBeInTheDocument();
-    expect(screen.getByText('Each annotation labels one target.')).toBeInTheDocument();
-    expect(screen.getByText('Hver annotation mærker ét mål.')).toBeInTheDocument();
+    expect(screen.getByText(/Drag a label onto the code/)).toBeInTheDocument();
+    expect(screen.getByText(/Træk en markør hen på koden/)).toBeInTheDocument();
 
     await selectAndPlace(rendered, 'Function name', rangedName);
     expect(rendered.latestAnswer()).toEqual({ 'target-function-name': 'annotation-function-name' });
