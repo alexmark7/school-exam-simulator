@@ -107,6 +107,33 @@ function ClassBox({ node }: { node: UmlClass }) {
   );
 }
 
+function describeDiagramDa({ classes, relations }: UmlMaterial): string {
+  const visibility = { '+': 'plus', '-': 'minus', '#': 'nummertegn', '~': 'tilde' };
+  const member = (label: string) => label.replace(/^([+\-#~])\s*/, (_, sign: keyof typeof visibility) =>
+    `${visibility[sign]} `,
+  );
+  const classLabels = classes.map(({ name, abstract, fields, methods }) => [
+    `${name}${abstract ? ' med navn i kursiv' : ''}.`,
+    fields?.length ? `Felter: ${fields.map(member).join('; ')}.` : '',
+    methods?.length ? `Metoder${abstract ? ' i kursiv' : ''}: ${methods.map(member).join('; ')}.` : '',
+  ].filter(Boolean).join(' '));
+  const relationLabels = relations.map(({ from, to, kind, fromMultiplicity, toMultiplicity, navigable }) => {
+    const shape = {
+      association: '',
+      aggregation: ` med en hul diamant ved ${from}`,
+      composition: ` med en udfyldt diamant ved ${from}`,
+      generalization: ` med en hul trekant ved ${to}`,
+    }[kind];
+    return [
+      `${from} og ${to} er forbundet med en linje${shape}.`,
+      navigable ? `En åben pil peger mod ${to}.` : '',
+      fromMultiplicity ? `Ved ${from} står ${fromMultiplicity}.` : '',
+      toMultiplicity ? `Ved ${to} står ${toMultiplicity}.` : '',
+    ].filter(Boolean).join(' ');
+  });
+  return [...classLabels, ...relationLabels].join(' ');
+}
+
 export function UmlDiagram({ material }: { material: UmlMaterial }) {
   const id = useId();
   const nodes = new Map(material.classes.map((node) => [node.name, node]));
@@ -120,7 +147,7 @@ export function UmlDiagram({ material }: { material: UmlMaterial }) {
         <svg
           role="img"
           aria-labelledby={`${id}-title`}
-          aria-describedby={`${id}-description`}
+          aria-describedby={`${id}-description ${id}-description-da`}
           viewBox={`0 0 ${diagramWidth} ${diagramHeight}`}
           width={diagramWidth}
           height={diagramHeight}
@@ -143,6 +170,7 @@ export function UmlDiagram({ material }: { material: UmlMaterial }) {
             <ClassBox key={node.name} node={node} />
           ))}
         </svg>
+        <span id={`${id}-description-da`} lang="da" hidden>{describeDiagramDa(material)}</span>
       </div>
     </figure>
   );

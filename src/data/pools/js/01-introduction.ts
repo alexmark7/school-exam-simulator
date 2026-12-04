@@ -92,7 +92,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'An inline script runs where it stands in the HTML. Placed above the paragraph, it runs before the paragraph is parsed, so #message does not exist yet. Put the script after the element it needs.',
-        da: 'Et inline-script kører, der hvor det står i HTML\'en. Står det over afsnittet, kører det, før afsnittet er fortolket, så findes #message endnu ikke. Placér scriptet efter det element, det skal bruge.',
+        da: 'Et inline-script kører, der hvor det står i HTML\'en. Står det over afsnittet, kører det, før afsnittet er fortolket, så #message endnu ikke findes. Placér scriptet efter det element, det skal bruge.',
       },
     }),
     b.single({
@@ -224,8 +224,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'defer scripts need the DOM (they run after parsing) and keep document order, so both with defer satisfies both requirements. async gives no order guarantee, and without an attribute parsing pauses.',
-        da: 'Scripts med defer skal bruge DOM\'en (de kører efter parsingen) og følger dokumentrækkefølgen, så begge med defer opfylder begge krav. async giver ingen rækkefølgegaranti, og uden attribut standser parsingen.',
+        en: 'Scripts with defer run after parsing, which suits code that needs the parsed DOM, and they keep document order; so both with defer satisfies both requirements. async gives no order guarantee, and without an attribute parsing pauses.',
+        da: 'Scripts med defer kører efter parsingen, hvilket passer til kode, der skal bruge den færdige DOM, og de følger dokumentrækkefølgen; så begge med defer opfylder begge krav. async giver ingen rækkefølgegaranti, og uden attribut standser parsingen.',
       },
     }),
     b.typed({

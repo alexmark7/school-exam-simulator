@@ -218,8 +218,8 @@ console.log(/^cat/.test("cats"));`,
         ],
       ],
       explanation: {
-        en: '^ and $ anchor to input or line boundaries with m; \\b and \\B are zero-width assertions, so they test a boundary but consume nothing.',
-        da: '^ og $ forankrer til input- eller linjegrænser med m; \\b og \\B er assertioner uden bredde, så de tester en grænse, men bruger ingen tegn.',
+        en: '^ and $ anchor to input or line boundaries with m. \\b and \\B are zero-width assertions: \\b succeeds at a word boundary, and \\B succeeds where no word boundary is present; neither consumes characters.',
+        da: '^ og $ forankrer til input- eller linjegrænser med m. \\b og \\B er assertioner uden bredde: \\b lykkes ved en ordgrænse, og \\B lykkes, hvor der ikke er nogen ordgrænse; ingen af dem bruger tegn.',
       },
     }),
 
@@ -269,8 +269,8 @@ console.log(/^cat/.test("cats"));`,
       ],
       answer: 0,
       explanation: {
-        en: 'A trailing ? turns the greedy + into a lazy one, so the match stops at the first > instead of the last.',
-        da: 'Et afsluttende ? gør den grådige + doven, så matchet stopper ved det første > i stedet for det sidste.',
+        en: 'A trailing ? makes + lazy: it prefers the shortest match that still lets the rest of the pattern match. Because + must consume at least one character, a > immediately after < cannot end the match, but the first later > can. For example, /<.+?>/.exec("<>text>") returns "<>text>".',
+        da: 'Et afsluttende ? gør + doven: den foretrækker det korteste match, hvor resten af mønsteret stadig kan matche. Fordi + mindst skal forbruge ét tegn, kan et > umiddelbart efter < ikke afslutte matchet, men det første senere > kan. For eksempel giver /<.+?>/.exec("<>text>") "<>text>".',
       },
     }),
 

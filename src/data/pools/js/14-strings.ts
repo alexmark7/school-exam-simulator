@@ -160,15 +160,15 @@ export const pool: NotePool = {
         da: 'Hvorfor er if (text.indexOf("Hi")) en fejl, når text kan starte med "Hi"?',
       },
       options: [
-        { en: 'indexOf returns 0 for a match at the start, and 0 is falsy.', da: 'indexOf returnerer 0 for et match i starten, og 0 er falsk.' },
+        { en: 'indexOf returns 0 for a match at the start, and 0 is falsy.', da: 'indexOf returnerer 0 for et match i starten, og 0 bliver til false i en betingelse.' },
         { en: 'indexOf returns undefined for a match at the start.', da: 'indexOf returnerer undefined for et match i starten.' },
         { en: 'indexOf returns -1 for a match at the start.', da: 'indexOf returnerer -1 for et match i starten.' },
         { en: 'indexOf returns a string, which is always truthy.', da: 'indexOf returnerer en streng, som altid er sand.' },
       ],
       answer: 0,
       explanation: {
-        en: 'A match at position 0 gives 0, so the condition takes the false branch. Compare with !== -1, or use includes().',
-        da: 'Et match på position 0 giver 0, så betingelsen vælger den falske gren. Sammenlign med !== -1, eller brug includes().',
+        en: 'A match at position 0 gives 0, which is falsy, so the condition takes the false branch. A missing substring gives -1, which is truthy, so it takes the true branch. Compare with !== -1, or use includes().',
+        da: 'Et match på position 0 giver 0, som bliver til false, så betingelsen vælger den falske gren. En manglende delstreng giver -1, som er truthy, så den vælger den sande gren. Sammenlign med !== -1, eller brug includes().',
       },
     }),
     b.multi({
@@ -200,8 +200,8 @@ export const pool: NotePool = {
       options: ['Java\nScript\nScript\nScript', 'Java\nScript\nScript\nJava', 'Java\nScript\ntext\nScript', 'Java\nvaScript\nScript\nScript'],
       answer: 0,
       explanation: {
-        en: 'slice(0, 4) and slice(-6) both give Java and Script. substring(4, 10) gives Script, and substring swaps its arguments when start is greater, so substring(10, 4) gives Script too.',
-        da: 'slice(0, 4) og slice(-6) giver begge Java og Script. substring(4, 10) giver Script, og substring bytter argumenterne, når start er størst, så substring(10, 4) også giver Script.',
+        en: 'slice(0, 4) gives Java, and slice(-6) gives Script. substring(4, 10) gives Script, and substring swaps its arguments when start is greater, so substring(10, 4) gives Script too.',
+        da: 'slice(0, 4) giver Java, og slice(-6) giver Script. substring(4, 10) giver Script, og substring bytter argumenterne, når start er størst, så substring(10, 4) også giver Script.',
       },
     }),
     b.single({

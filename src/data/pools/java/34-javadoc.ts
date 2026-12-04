@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.34-javadoc';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.javadoc']);
 
 export const pool: NotePool = {
@@ -36,8 +38,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Only /** ... */ is a documentation comment; /* ... */ is an ordinary block comment, so Javadoc ignores it. A missing description is not an error for the tool.',
-        da: 'Kun /** ... */ er en dokumentationskommentar; /* ... */ er en almindelig blokkommentar, så Javadoc ignorerer den. En manglende beskrivelse er ikke en fejl for værktøjet.',
+        en: 'Only the traditional /** ... */ block is a documentation comment; /* ... */ is an ordinary block comment, so Javadoc ignores it. Markdown documentation comments use /// from JDK 23. A missing description is not an error for the tool.',
+        da: 'Kun den traditionelle /** ... */-blok er en dokumentationskommentar; /* ... */ er en almindelig blokkommentar, så Javadoc ignorerer den. Markdown-dokumentationskommentarer bruger /// fra JDK 23. En manglende beskrivelse er ikke en fejl for værktøjet.',
       },
     }),
     b.matrix({
@@ -270,7 +272,7 @@ export const pool: NotePool = {
         da: 'Udelad @return for konstruktører og void-metoder. Konstruktøren beskriver starttilstanden og valideringen; det oprettede objekt er ikke en returværdi.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'throws-tag-adds-no-clause',
       section: 'Descriptions and tags',
       prompt: {
@@ -300,6 +302,38 @@ export const pool: NotePool = {
       explanation: {
         en: 'An @throws tag explains an exception; it does not add a Java throws clause, validate anything, or change the exception rules. Only the Java code decides what must be caught or declared.',
         da: 'Et @throws-tag forklarer en undtagelse; det tilføjer ikke en Java throws-erklæring, validerer intet eller ændrer undtagelsesreglerne. Kun Java-koden afgør, hvad der skal fanges eller erklæres.',
+      },
+    })),
+    b.single({
+      slug: 'throws-tag-adds-no-clause-javadoc',
+      section: 'Descriptions and tags',
+      prompt: {
+        en: 'The method documents IOException but never throws it and has no throws clause. What happens when the code is compiled and the documentation is generated?',
+        da: 'Metoden dokumenterer IOException, men kaster den aldrig og har ingen throws-erklæring. Hvad sker der, når koden kompileres, og dokumentationen genereres?',
+      },
+      code: '/**\n * Reads the configuration from disk.\n *\n * @throws IOException if the file cannot be read\n */\npublic static String readConfig() {\n    return "default";\n}',
+      options: [
+        {
+          en: 'It compiles; the tag does not affect javac, and Javadoc can still reject an invalid @throws tag.',
+          da: 'Den kompilerer; tagget ændrer ikke, hvad javac accepterer, og Javadoc kan stadig afvise et ugyldigt @throws-tag.',
+        },
+        {
+          en: 'It fails because IOException is checked and must be declared.',
+          da: 'Den fejler, fordi IOException er checked og skal erklæres.',
+        },
+        {
+          en: 'It fails because @throws requires a matching throws clause.',
+          da: 'Den fejler, fordi @throws kræver en tilsvarende throws-erklæring.',
+        },
+        {
+          en: 'It compiles only if callers wrap the call in try-catch.',
+          da: 'Den kompilerer kun, hvis den kaldende kode pakker kaldet i try-catch.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An @throws tag explains an exception; it does not add a Java throws clause or change the exception rules, so javac is unaffected. Javadoc can still reject a documented checked exception that the method never declares.',
+        da: 'Et @throws-tag forklarer en undtagelse; det tilføjer ikke en Java throws-erklæring og ændrer ikke undtagelsesreglerne, så javac påvirkes ikke. Javadoc kan stadig afvise en dokumenteret kontrolleret undtagelse, som metoden aldrig erklærer.',
       },
     }),
 
@@ -955,11 +989,11 @@ export const pool: NotePool = {
       ],
       answers: { declaration: 0 },
       explanation: {
-        en: 'package-info.java contains the package comment followed by the package declaration. The classes in the package must also declare the same package and live under the matching source directory.',
-        da: 'package-info.java indeholder pakkekommentaren efterfulgt af pakke-erklæringen. Klasserne i pakken skal også erklære samme pakke og ligge under det matchende kildekatalog.',
+        en: 'package-info.java contains the package comment followed by the package declaration. The classes in the package must also declare the same package, and they live under the matching source directory when the tool finds sources through -sourcepath or when the course build expects it.',
+        da: 'package-info.java indeholder pakkekommentaren efterfulgt af pakke-erklæringen. Klasserne i pakken skal også erklære samme pakke, og de ligger under det matchende kildekatalog, når værktøjet finder kilder via -sourcepath, eller når holdets build forventer det.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'package-structure',
       section: 'Packages',
       prompt: {
@@ -1006,6 +1040,55 @@ export const pool: NotePool = {
       explanation: {
         en: 'A package has one package-info.java, and every class declares the same package and sits in the matching directory. module-info.java is for modules, not for documenting one package.',
         da: 'En pakke har én package-info.java, og hver klasse erklærer samme pakke og ligger i det matchende katalog. module-info.java er til moduler, ikke til at dokumentere én pakke.',
+      },
+    })),
+    b.matrix({
+      slug: 'package-structure-source-path',
+      section: 'Packages',
+      prompt: {
+        en: 'Are these statements about package documentation and the source layout true or false?',
+        da: 'Er disse udsagn om pakkedokumentation og kildekatalogernes struktur sande eller falske?',
+      },
+      rows: [
+        [
+          {
+            en: 'A class in com.example.arithmetic must declare package com.example.arithmetic;.',
+            da: 'En klasse i com.example.arithmetic skal erklære package com.example.arithmetic;.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'When the tool finds source files through -sourcepath, the package directories must match the package name.',
+            da: 'Når værktøjet finder kildefiler via -sourcepath, skal pakkekatalogerne svare til pakkenavnet.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'package-info.java contains a package declaration after its documentation comment.',
+            da: 'package-info.java indeholder en pakke-erklæring efter sin dokumentationskommentar.',
+          },
+          0,
+        ],
+        [
+          {
+            en: "Package documentation can be placed in any of the package's classes instead.",
+            da: 'Pakkens dokumentation kan i stedet lægges i en vilkårlig af pakkens klasser.',
+          },
+          1,
+        ],
+        [
+          {
+            en: "module-info.java is the standard place for a single package's documentation.",
+            da: 'module-info.java er standardstedet for en enkelt pakkes dokumentation.',
+          },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'A package has one package-info.java, and every class declares the same package. The directory layout matters when the tool finds sources through -sourcepath or when the course build expects it; an explicitly given source file can declare another package. module-info.java is for modules, not for documenting one package.',
+        da: 'En pakke har én package-info.java, og hver klasse erklærer samme pakke. Kataloglayoutet betyder noget, når værktøjet finder kilder via -sourcepath, eller når holdets build forventer det; en eksplicit angivet kildefil kan erklære en anden pakke. module-info.java er til moduler, ikke til at dokumentere én pakke.',
       },
     }),
 

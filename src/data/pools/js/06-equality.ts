@@ -249,8 +249,8 @@ export const pool: NotePool = {
       slug: 'object-is-vs-strict',
       section: '`Object.is()`',
       prompt: {
-        en: 'Compare the two expressions. Which result does each produce?',
-        da: 'Sammenlign de to udtryk. Hvilket resultat giver hvert af dem?',
+        en: 'Compare the four expressions. Which result does each produce?',
+        da: 'Sammenlign de fire udtryk. Hvilket resultat giver hvert af dem?',
       },
       rows: [
         [{ en: 'NaN === NaN', da: 'NaN === NaN' }, 1],
@@ -325,8 +325,8 @@ export const pool: NotePool = {
         [{ en: 'NaN === NaN', da: 'NaN === NaN' }, 1],
       ],
       explanation: {
-        en: 'Loose equality makes false, the empty string, and null/undefined pairs equal, but null does not equal 0. Strict comparison of different types and NaN with itself are false.',
-        da: 'Loose equality gør false, den tomme streng og null/undefined-parret ens, men null er ikke lig 0. Strict sammenligning af forskellige typer og NaN med sig selv er falsk.',
+        en: 'Loose equality converts a string or boolean to a number when comparing it with a number, so false == 0 and "" == 0 are true. null == undefined is a special case where both are treated as equal, while null == 0 is false. Strict comparison of different types and NaN with itself are false.',
+        da: 'Løs sammenligning konverterer en streng eller boolean til et tal, når den sammenlignes med et tal, så false == 0 og "" == 0 er sande. null == undefined er et særtilfælde, hvor begge behandles som ens, mens null == 0 er falsk. Streng sammenligning af forskellige typer og NaN med sig selv er falsk.',
       },
     }),
     b.multi({

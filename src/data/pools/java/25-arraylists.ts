@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.25-arraylists';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s08']);
 
 export const pool: NotePool = {
@@ -60,8 +62,8 @@ export const pool: NotePool = {
       codeCheck:
         '{{answer}}\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> names = new ArrayList<>();\n        names.add("Ada");\n        if (!names.get(0).equals("Ada")) throw new AssertionError("ArrayList not usable");\n    }\n}',
       explanation: {
-        en: 'ArrayList lives in the java.util package, so it must be imported. Only classes from java.lang (such as String) are available without an import.',
-        da: 'ArrayList ligger i pakken java.util, så den skal importeres. Kun klasser fra java.lang (som String) kan bruges uden import.',
+        en: 'This class uses the short name ArrayList, so add the import for java.util.ArrayList. Classes from java.lang, classes in the current package and fully qualified names need no import. In a compact source file (Java 25+) the public top-level classes of java.base are imported implicitly.',
+        da: 'Klassen bruger det korte navn `ArrayList`. Importér derfor `java.util.ArrayList`. Klasses fra java.lang, klasser i den nuværende pakke og fuldt kvalificerede navne kræver ingen import. I en kompakt kildefil (Java 25+) importeres de offentlige klasser på øverste niveau fra java.base automatisk.',
       },
     }),
 
@@ -85,7 +87,7 @@ export const pool: NotePool = {
     }),
 
     // Primitive Types and Wrapper Classes
-    b.single({
+    retire(b.single({
       slug: 'arraylist-int-not-allowed',
       section: 'Primitive Types and Wrapper Classes',
       prompt: {
@@ -103,6 +105,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'The element type of an ArrayList must be a class type. int is primitive, so the wrapper class Integer is used instead; the empty <> itself is fine.',
         da: 'Elementtypen i en ArrayList skal være en klassetype. int er primitiv, så wrapperklassen Integer bruges i stedet; den tomme <> er i orden.',
+      },
+    })),
+    b.single({
+      slug: 'arraylist-int-not-allowed-reference-type',
+      section: 'Primitive Types and Wrapper Classes',
+      prompt: {
+        en: 'The compiler marks this line, which declares an ArrayList of numbers. What is wrong with the type argument?',
+        da: 'Compileren markerer denne linje, som erklærer en ArrayList af tal. Hvad er der galt med typeargumentet?',
+      },
+      code: 'ArrayList<int> numbers = new ArrayList<>(); // Error',
+      options: [
+        {
+          en: 'int is a primitive type; a type argument must be a reference type, so the wrapper class Integer is used.',
+          da: 'int er en primitiv type; et typeargument skal være en referencetype, så wrapperklassen Integer bruges.',
+        },
+        { en: 'An ArrayList cannot store numbers at all, only text.', da: 'En ArrayList kan slet ikke gemme tal, kun tekst.' },
+        { en: 'The empty diamond <> is not allowed.', da: 'Den tomme diamant <> er ikke tilladt.' },
+        { en: 'The variable must be created with new ArrayList<int>();', da: 'Variablen skal oprettes med new ArrayList<int>();' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The element type of an ArrayList must be a reference type. int is primitive, so the wrapper class Integer is used instead; interface types and array types are reference types too, and the empty <> itself is fine.',
+        da: 'Elementtypen i en ArrayList skal være en referencetype. int er primitiv, så wrapperklassen Integer bruges i stedet; interfacetyper og arraytyper er også referencetyper, og den tomme <> er i orden.',
       },
     }),
     b.match({
@@ -264,8 +289,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'set() replaces an element without changing the size. Only add() makes the list longer and only remove() makes it shorter.',
-        da: 'set() erstatter et element uden at ændre størrelsen. Kun add() gør listen længere, og kun remove() gør den kortere.',
+        en: 'set() replaces an element without changing the size. Of add, set and remove, add inserts, set replaces and remove deletes.',
+        da: 'set() erstatter et element uden at ændre størrelsen. Af add, set og remove indsætter add, erstatter set og sletter remove.',
       },
     }),
     b.bug({
@@ -365,7 +390,7 @@ export const pool: NotePool = {
         da: 'For-each-variablen er en kopi af elementet, så fordoblingen ændrer ikke listen, som forbliver [1, 2, 3]. Den indeksstyrede løkke kalder set() på listen selv og giver [2, 4, 6].',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'regular-for-use-cases',
       section: 'Looping Through an ArrayList',
       prompt: {
@@ -382,6 +407,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'For-each gives no index, and its loop variable is a copy, so it cannot replace elements. A regular for loop gives the index and can print positions, modify with set() and run backwards.',
         da: 'For-each giver ikke adgang til indekset, og dens løkkevariabel er en kopi, så den kan ikke erstatte elementer. Den almindelige for-løkke giver indekset og kan derfor udskrive positioner, ændre med set() og løbe baglæns.',
+      },
+    })),
+    b.multi({
+      slug: 'regular-for-use-cases-index-loop',
+      section: 'Looping Through an ArrayList',
+      prompt: {
+        en: 'When is an index-based loop a good fit for these tasks on the original list? Select all that apply.',
+        da: 'Hvornår er det praktisk at bruge en løkke med indeks på den oprindelige liste? Vælg alle, der passer.',
+      },
+      options: [
+        { en: "Printing each element's index together with its value", da: 'Udskrive hvert elements indeks sammen med dets værdi' },
+        { en: 'Replacing elements in the list with set() while looping', da: 'Erstatte elementer i listen med set() under løkken' },
+        { en: 'Printing every value in the list once', da: 'Udskrive hver værdi i listen én gang' },
+        { en: 'Looping backwards through the list', da: 'Løbe listen baglæns igennem' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'An index-based loop is a good fit when the index itself is useful, when the list is changed with set() while looping, or when the list is walked backwards. It is not the only way: a manual counter can number the elements, and Java 21+ also has List.reversed() and ListIterator.',
+        da: 'En løkke med indeks passer, når indekset i sig selv er nyttigt, når listen ændres med set() under løkken, eller når listen skal løbes baglæns. Det er ikke den eneste måde: en manuel tæller kan nummerere elementerne, og Java 21+ har også List.reversed() og ListIterator.',
       },
     }),
     b.typed({
@@ -401,7 +445,7 @@ export const pool: NotePool = {
         'import java.util.ArrayList;\n\npublic class Main {\n    static void check1() {\n        ArrayList<Integer> numbers = new ArrayList<>();\n        numbers.add(1);\n        numbers.add(2);\n        numbers.add(3);\n        {{answer}} {\n            numbers.set(i, numbers.get(i) * 2);\n        }\n        if (!numbers.toString().equals("[2, 4, 6]")) throw new AssertionError("list: " + numbers);\n    }\n\n    static void check2() {\n        ArrayList<Integer> numbers = new ArrayList<>();\n        numbers.add(5);\n        {{answer}} {\n            numbers.set(i, numbers.get(i) * 2);\n        }\n        if (!numbers.toString().equals("[10]")) throw new AssertionError("list: " + numbers);\n    }\n\n    public static void main(String[] args) throws Exception {\n        check1();\n        check2();\n    }\n}',
       explanation: {
         en: 'The loop must cover every valid index: i starts at 0 and continues while i < numbers.size(). Inside the loop, set() writes the doubled value back at index i.',
-        da: 'Løkken skal gennemløbe alle gyldige indeks: i starter på 0 og fortsætter, mens i < numbers.size(). Indeni skriver set() den fordoblede værdi tilbage på indeks i.',
+        da: 'Løkken skal gennemløbe alle gyldige indekser: i starter på 0 og fortsætter, mens i < numbers.size(). I løkken skriver set() den fordoblede værdi tilbage på indeks i.',
       },
     }),
 
@@ -433,8 +477,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'contains(name) is true when the name exists, so the condition is negated with !. indexOf(name) > 0 wrongly rejects a name stored at index 0, and get() takes an index as its argument, not a name.',
-        da: 'contains(name) er true, når navnet findes, så betingelsen negeres med !. indexOf(name) > 0 afviser fejlagtigt et navn på indeks 0, og get() tager et indeks som argument, ikke et navn.',
+        en: 'contains(name) is true when the name exists, so the condition is negated with !. indexOf(name) > 0 rejects new names (-1) and lets through duplicates at positions 1 and higher, and get() takes an index as its argument, not a name.',
+        da: 'contains(name) er true, når navnet findes, så betingelsen negeres med !. indexOf(name) > 0 afviser nye navne (-1) og lader dubletter på indeks 1 og derover slippe igennem, og get() tager et indeks som argument, ikke et navn.',
       },
     }),
 

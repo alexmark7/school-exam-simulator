@@ -24,7 +24,7 @@ export const pool: NotePool = {
       section: 'Counting Down',
       prompt: {
         en: 'Match each part of a for loop header to its job.',
-        da: 'Match hver del af et for-løkke-hoved med dens opgave.',
+        da: 'Match hver del af hovedet i en for-løkke med dens opgave.',
       },
       pairs: [
         [{ code: 'int i = 5' }, { en: 'Initialization: runs once, before the loop starts', da: 'Initialisering: kører én gang, før løkken starter' }],
@@ -41,7 +41,7 @@ export const pool: NotePool = {
       section: 'Counting Down',
       prompt: {
         en: 'How many times does the body of this loop run?',
-        da: 'Hvor mange gange kører løkkens krop?',
+        da: 'Hvor mange gange kører løkkens indhold?',
       },
       code: 'for (int i = 10; i >= 1; i--) {\n    System.out.println(i);\n}',
       options: [
@@ -75,7 +75,7 @@ export const pool: NotePool = {
       section: 'Counting Down',
       prompt: {
         en: 'Write the loop header that counts down from 100 to 1, printing every number. Use i as the loop variable.',
-        da: 'Skriv løkke-hovedet, der tæller ned fra 100 til 1 og udskriver hvert tal. Brug i som løkkevariabel.',
+        da: 'Skriv løkkens hoved, der tæller ned fra 100 til 1 og udskriver hvert tal. Brug i som løkkevariabel.',
       },
       code: 'void main() {\n    {{answer}} {\n        System.out.println(i);\n    }\n}',
       expected: 'for (int i = 100; i >= 1; i--)',
@@ -98,7 +98,7 @@ export const pool: NotePool = {
       section: 'Counting Down',
       prompt: {
         en: 'Which loop headers print a countdown from 4 down to 1, that is 4, 3, 2, 1?',
-        da: 'Hvilke løkke-hoveder udskriver en nedtælling fra 4 ned til 1, altså 4, 3, 2, 1?',
+        da: 'Hvilke løkkehoveder udskriver en nedtælling fra 4 ned til 1, altså 4, 3, 2, 1?',
       },
       rows: [
         [{ en: 'for (int i = 4; i >= 1; i--)', da: 'for (int i = 4; i >= 1; i--)' }, 0],
@@ -111,8 +111,8 @@ export const pool: NotePool = {
         { en: 'Does not', da: 'Gør ikke' },
       ],
       explanation: {
-        en: 'i > 1 stops the loop at 2, the upward header prints 1 to 4, and i >= 0 also prints 0. Only the inclusive condition i >= 1 with i-- gives exactly 4, 3, 2, 1.',
-        da: 'i > 1 stopper løkken ved 2, det opadgående hoved udskriver 1 til 4, og i >= 0 udskriver også 0. Kun den inklusive betingelse i >= 1 med i-- giver præcis 4, 3, 2, 1.',
+        en: 'i > 1 prints 4, 3 and 2, and its condition first fails at 1; the upward header prints 1 to 4, and i >= 0 also prints 0. Only the inclusive condition i >= 1 with i-- gives exactly 4, 3, 2, 1.',
+        da: 'i > 1 udskriver 4, 3 og 2, og betingelsen bliver først falsk ved 1; det opadgående hoved udskriver 1 til 4, og i >= 0 udskriver også 0. Kun den inklusive betingelse i >= 1 med i-- giver præcis 4, 3, 2, 1.',
       },
     }),
     b.output({
@@ -123,7 +123,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The loop counts down through 4, 3, 2, 1 and the body prints i * 100, so the lines come in countdown order: 400, 300, 200, 100.',
-        da: 'Løkken tæller ned gennem 4, 3, 2, 1, og kroppen udskriver i * 100, så linjerne kommer i nedtællingsrækkefølge: 400, 300, 200, 100.',
+        da: 'Løkken tæller ned gennem 4, 3, 2, 1, og løkkens indhold udskriver i * 100, så linjerne kommer i nedtællingsrækkefølge: 400, 300, 200, 100.',
       },
     }),
 
@@ -144,7 +144,7 @@ export const pool: NotePool = {
       section: 'Using Different Steps',
       prompt: {
         en: 'How many times does the body of this loop run?',
-        da: 'Hvor mange gange kører løkkens krop?',
+        da: 'Hvor mange gange kører løkkens indhold?',
       },
       code: 'for (int i = 0; i <= 20; i += 5) {\n    System.out.println(i);\n}',
       options: [
@@ -164,7 +164,7 @@ export const pool: NotePool = {
       section: 'Using Different Steps',
       prompt: {
         en: 'Match each loop header to the numbers it prints.',
-        da: 'Match hvert løkke-hoved med de tal, det udskriver.',
+        da: 'Match hvert løkkehoved med de tal, det udskriver.',
       },
       pairs: [
         [{ code: 'for (int i = 1; i <= 4; i++)' }, { en: '1 2 3 4', da: '1 2 3 4' }],
@@ -182,7 +182,7 @@ export const pool: NotePool = {
       section: 'Using Different Steps',
       prompt: {
         en: 'Write the loop header that prints every third number from 3 up to and including 15. Use i as the loop variable.',
-        da: 'Skriv løkke-hovedet, der udskriver hvert tredje tal fra 3 til og med 15. Brug i som løkkevariabel.',
+        da: 'Skriv løkkens hoved, der udskriver hvert tredje tal fra 3 til og med 15. Brug i som løkkevariabel.',
       },
       code: 'void main() {\n    {{answer}} {\n        System.out.println(i);\n    }\n}',
       expected: 'for (int i = 3; i <= 15; i += 3)',
@@ -208,8 +208,8 @@ export const pool: NotePool = {
       code: 'for (int i = 2; i < 10; i += 2) {\n    System.out.println(i);\n}',
       line: 1,
       explanation: {
-        en: 'The condition i < 10 stops the loop at 8. To include the last value, the condition must be i <= 10.',
-        da: 'Betingelsen i < 10 stopper løkken ved 8. Skal slutværdien med, skal betingelsen være i <= 10.',
+        en: 'The condition i < 10 is false when i reaches 10, so the last value printed is 8. One repair is i <= 10; with this step, i < 11 works as well.',
+        da: 'Betingelsen i < 10 er falsk, når i når 10, så den sidste udskrevne værdi er 8. En mulig reparation er i <= 10; med dette trin virker i < 11 også.',
       },
     }),
     b.output({
@@ -273,8 +273,8 @@ export const pool: NotePool = {
       slug: 'fw-scenario-while',
       section: '`for` vs `while`',
       prompt: {
-        en: 'A program must keep halving a number until it is below 1. How many halvings that takes is not known beforehand. Which loop header fits best?',
-        da: 'Et program skal blive ved med at halvere et tal, indtil det er under 1. Hvor mange halveringer det kræver, er ikke kendt på forhånd. Hvilket løkke-hoved passer bedst?',
+        en: 'A program must keep halving a number until it is below 1. The number starts at 8 and is halved once per repetition. How many halvings that takes is not known beforehand. Which loop header fits best?',
+        da: 'Et program skal blive ved med at halvere et tal, indtil det er under 1. Tallet starter på 8 og halveres én gang per gentagelse. Hvor mange halveringer det kræver, er ikke kendt på forhånd. Hvilket løkkehoved passer bedst?',
       },
       options: [
         { en: 'while (number >= 1)', da: 'while (number >= 1)' },
@@ -284,8 +284,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The number of repetitions is unknown, so a while loop that continues as long as number >= 1 fits. The inverted condition number < 1 would never run, and a fixed for loop would just guess the count.',
-        da: 'Antallet af gentagelser er ukendt, så en while-løkke, der fortsætter, mens number >= 1, passer. Den omvendte betingelse number < 1 ville aldrig køre, og en for-løkke med fast antal gætter kun gentagelserne.',
+        en: 'The number of repetitions is unknown, so a while loop that continues as long as number >= 1 fits. With a starting value of 8 the inverted condition number < 1 is false from the start, so that loop would never run its body, and a fixed for loop would just guess the count.',
+        da: 'Antallet af gentagelser er ukendt, så en while-løkke, der fortsætter, mens number >= 1, passer. Med startværdien 8 er den omvendte betingelse number < 1 falsk fra starten, så løkkens indhold aldrig kører, og en for-løkke med fast antal gætter kun gentagelserne.',
       },
     }),
     b.matrix({
@@ -299,11 +299,11 @@ export const pool: NotePool = {
         [{ en: 'A for loop fits when the number of repetitions is known in advance.', da: 'En for-løkke passer, når antallet af gentagelser er kendt på forhånd.' }, 0],
         [{ en: 'A while loop fits when the number of repetitions is not known beforehand.', da: 'En while-løkke passer, når antallet af gentagelser ikke er kendt på forhånd.' }, 0],
         [{ en: 'A for loop can only be used to count upwards.', da: 'En for-løkke kan kun bruges til at tælle opad.' }, 1],
-        [{ en: 'A for loop always runs its body at least once.', da: 'En for-løkke kører altid sin krop mindst én gang.' }, 1],
+        [{ en: 'A for loop always runs its body at least once.', da: 'En for-løkke kører altid sit indhold mindst én gang.' }, 1],
       ],
       explanation: {
         en: 'for fits known counts and while fits unknown ones. A for loop can count down with i-- as well as up, and like a while loop it checks the condition before the first repetition, so the body may run zero times.',
-        da: 'for passer til kendte antal, og while passer til ukendte. En for-løkke kan både tælle ned med i-- og op, og ligesom en while-løkke tjekker den betingelsen før første gentagelse, så kroppen kan køre nul gange.',
+        da: 'for passer til kendte antal, og while passer til ukendte. En for-løkke kan både tælle ned med i-- og op, og ligesom en while-løkke tjekker den betingelsen før første gentagelse, så løkkens indhold kan køre nul gange.',
       },
     }),
 
@@ -336,7 +336,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The body prints i for 1, 2 and 3. When i reaches 4, break runs before the println, so the loop stops after three numbers.',
-        da: 'Kroppen udskriver i for 1, 2 og 3. Når i når 4, kører break før printlnen, så løkken stopper efter tre tal.',
+        da: 'Kroppen udskriver i for 1, 2 og 3. Når i når 4, kører break før kaldet til `println`, så løkken stopper efter tre tal.',
       },
     }),
     b.multi({
@@ -349,14 +349,14 @@ export const pool: NotePool = {
       options: [
         { en: 'break stops the loop immediately, even though the condition is still true.', da: 'break stopper løkken med det samme, selv om betingelsen stadig er sand.' },
         { en: 'break can be used inside a for loop.', da: 'break kan bruges i en for-løkke.' },
-        { en: 'When break runs, the rest of the loop body is skipped.', da: 'Når break kører, springes resten af løkkens krop over.' },
+        { en: 'When break runs, the rest of the loop body is skipped.', da: 'Når break kører, springes resten af løkkens indhold over.' },
         { en: 'break ends the whole program.', da: 'break afslutter hele programmet.' },
         { en: 'break sends the loop on to the next repetition.', da: 'break sender løkken videre til næste gentagelse.' },
       ],
       answers: [0, 1, 2],
       explanation: {
         en: 'break leaves the loop at once: the condition is not checked again and the rest of the body does not run. Execution continues after the loop, so the program does not end.',
-        da: 'break forlader løkken med det samme: betingelsen tjekkes ikke igen, og resten af kroppen kører ikke. Programmet fortsætter efter løkken, så det afsluttes ikke.',
+        da: 'break forlader løkken med det samme: betingelsen tjekkes ikke igen, og resten af løkkens indhold kører ikke. Programmet fortsætter efter løkken, så det afsluttes ikke.',
       },
     }),
     b.typed({
@@ -386,7 +386,7 @@ export const pool: NotePool = {
       line: 2,
       explanation: {
         en: 'The println runs before the check, so i = 5 is printed before break stops the loop. Put the if with break first and the println after it.',
-        da: 'printlnen kører før tjekket, så i = 5 bliver udskrevet, før break stopper løkken. Læg if med break først og printlnen efter.',
+        da: 'Kaldet til `println` ligger før betingelsen, så i = 5 bliver udskrevet, før break stopper løkken. Læg if med break først og kaldet til `println` efter.',
       },
     }),
     b.output({
@@ -397,7 +397,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The loop prints 0, 2 and 4. When i becomes 6, break runs before the println, so 6 and the values after it are not printed.',
-        da: 'Løkken udskriver 0, 2 og 4. Når i bliver 6, kører break før printlnen, så 6 og værdierne efter den ikke bliver udskrevet.',
+        da: 'Løkken udskriver 0, 2 og 4. Når i bliver 6, kører break før kaldet til `println`, så 6 og værdierne efter den ikke bliver udskrevet.',
       },
     }),
   ],

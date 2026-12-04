@@ -291,6 +291,7 @@ const p10PreviewMaterial: Material = {
   id: 'web1.p10.mat.preview',
   type: 'browser-preview',
   title: 'Browser window before JavaScript',
+  titleDa: 'Browservindue før JavaScript',
   tiles: [
     { id: 'web1.p10.preview.heading', text: 'Welcome', color: 'black', size: 'large' },
     { id: 'web1.p10.preview.paragraph', text: 'Not started', color: 'black', size: 'small' },
@@ -1281,8 +1282,20 @@ const p10: Question[] = [
       browserTile('tile-h', 'H', 'Welcome', 'black', 'large'),
     ],
     cells: [
-      { id: 'cell-heading', row: 0, column: 0, label: 'Heading' },
-      { id: 'cell-paragraph', row: 1, column: 0, label: 'Paragraph' },
+      {
+        id: 'cell-heading',
+        row: 0,
+        column: 0,
+        label: 'Heading',
+        labelDa: 'Overskrift',
+      },
+      {
+        id: 'cell-paragraph',
+        row: 1,
+        column: 0,
+        label: 'Paragraph',
+        labelDa: 'Afsnit',
+      },
     ],
     grading: web1Grading('visual-completion', 2, {
       expected: { 'cell-heading': 'tile-b', 'cell-paragraph': 'tile-c' },

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.22-incrementing-and-decrementing';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s05']);
 
 export const pool: NotePool = {
@@ -23,8 +25,8 @@ export const pool: NotePool = {
       slug: 'shorthand-long-forms',
       section: 'Operation and Assignment',
       prompt: {
-        en: 'Match each shorthand statement to the longer statement it replaces.',
-        da: 'Match hver kort form med den længere sætning, den erstatter.',
+        en: 'Match each shorthand statement to the longer statement it replaces. Here number is an int.',
+        da: 'Match hver kort form med den længere sætning, den erstatter. Her er number en int.',
       },
       pairs: [
         [{ code: 'number += 2;' }, { en: 'number = number + 2;', da: 'number = number + 2;' }],
@@ -33,8 +35,8 @@ export const pool: NotePool = {
         [{ code: 'number /= 2;' }, { en: 'number = number / 2;', da: 'number = number / 2;' }],
       ],
       explanation: {
-        en: 'A compound assignment applies the operator to the variable itself and stores the result back in it, so number += 2 means number = number + 2.',
-        da: 'En sammensat tildeling anvender operatoren på variablen selv og gemmer resultatet tilbage i den, så number += 2 betyder number = number + 2.',
+        en: 'A compound assignment applies the operator to the variable itself and stores the result back in it, so for an int, number += 2 means number = number + 2. With a byte the two are not equivalent, because the arithmetic is done in int and then converted back.',
+        da: 'En sammensat tildeling anvender operatoren på variablen selv og gemmer resultatet tilbage i den, så for en int betyder number += 2, at number = number + 2. Med en byte er de to ikke ens, fordi regnestykket laves i int og derefter laves om tilbage.',
       },
     }),
     b.multi({
@@ -107,8 +109,8 @@ export const pool: NotePool = {
       options: ['7\n8', '8\n8', '8\n7', '7\n7'],
       answer: 0,
       explanation: {
-        en: 'Postfix uses the value first, so the first println prints 7. Only then does a become 8, which the second println shows.',
-        da: 'Postfix bruger værdien først, så den første println udskriver 7. Først derefter bliver a til 8, som den anden println viser.',
+        en: 'Postfix has the old value 7 and updates a to 8 before the println call runs, so the first line prints the saved value 7 while a is already 8. The second println prints the new value 8.',
+        da: 'Postfix har den gamle værdi 7 og opdaterer a til 8, før println-kaldet kører, så den første linje udskriver den gemte værdi 7, selv om a allerede er 8. Den anden println udskriver den nye værdi 8.',
       },
     }),
     b.single({
@@ -127,8 +129,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'a++ hands its old value, 5, to b and then increases a to 6. Assigning b does not change the order in which postfix works.',
-        da: 'a++ giver sin gamle værdi, 5, til b og øger derefter a til 6. Tildelingen til b ændrer ikke den rækkefølge, postfix følger.',
+        en: 'a++ returns the old value 5 and updates a to 6 before the assignment completes, so b receives 5 while a ends at 6.',
+        da: 'a++ giver den gamle værdi 5 og opdaterer a til 6, før tildelingen afsluttes, så b modtager 5, mens a ender på 6.',
       },
     }),
     b.output({
@@ -138,11 +140,11 @@ export const pool: NotePool = {
       options: ['3\n2', '2\n3', '2\n2', '3\n3'],
       answer: 0,
       explanation: {
-        en: 'The postfix decrement lives-- prints the current value, 3, and then decreases lives to 2, which the second println shows.',
-        da: 'lives-- er postfix: den udskriver den aktuelle værdi, 3, og mindsker derefter lives til 2, som den anden println viser.',
+        en: 'The postfix decrement lives-- has the current value 3 and decreases lives to 2 before the println call runs, so the first line prints 3 and the second prints 2.',
+        da: 'lives-- er postfix: udtrykket har den aktuelle værdi 3 og mindsker lives til 2, før println-kaldet kører, så den første linje udskriver 3 og den anden udskriver 2.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'postfix-facts',
       section: 'Postfix `a++`',
       prompt: {
@@ -159,6 +161,31 @@ export const pool: NotePool = {
       explanation: {
         en: 'Postfix yields the value as it was and then changes it by 1, in either direction. The change happens whether or not the value is printed, and a++ adds 1, not 2.',
         da: 'Postfix giver værdien, som den var, og ændrer den derefter med 1, i begge retninger. Ændringen sker, uanset om værdien bliver udskrevet, og a++ lægger 1 til, ikke 2.',
+      },
+    })),
+    b.matrix({
+      slug: 'postfix-facts-update-order',
+      section: 'Postfix `a++`',
+      prompt: {
+        en: 'Is each statement about postfix true or false? Look at what the expression returns and when it changes the variable.',
+        da: 'Er hvert udsagn om postfix sandt eller falsk? Se på, hvad udtrykket giver, og hvornår det ændrer variablen.',
+      },
+      rows: [
+        [{ en: 'Postfix returns the value the variable had before the change.', da: 'Postfix giver den værdi, variablen havde før ændringen.' }, 0],
+        [{ en: 'a++ increases a by 1.', da: 'a++ øger a med 1.' }, 0],
+        [{ en: 'System.out.println(a++) prints the new value of a.', da: 'System.out.println(a++) udskriver den nye værdi af a.' }, 1],
+        [
+          {
+            en: 'a-- returns the old value and decreases a by 1 before the enclosing call or assignment uses the value.',
+            da: 'a-- giver den gamle værdi og mindsker a med 1, før det omsluttende metodekald eller tildeling bruger værdien.',
+          },
+          0,
+        ],
+        [{ en: 'a++ only changes a when its value is printed.', da: 'a++ ændrer kun a, når dens værdi bliver udskrevet.' }, 1],
+      ],
+      explanation: {
+        en: 'Postfix returns the value the variable had before the change and updates the variable before the enclosing call or assignment consumes the result. The change happens whether or not the value is printed, and a++ adds 1, not 2.',
+        da: 'Postfix giver den værdi, variablen havde før ændringen, og opdaterer variablen, før det omsluttende metodekald eller tildeling bruger resultatet. Ændringen sker, uanset om værdien bliver udskrevet, og a++ lægger 1 til, ikke 2.',
       },
     }),
     b.bug({
@@ -179,8 +206,8 @@ export const pool: NotePool = {
       slug: 'postfix-print-typed',
       section: 'Postfix `a++`',
       prompt: {
-        en: 'Write the System.out.println statement that prints the current value of a and then increases a by 1.',
-        da: 'Skriv System.out.println-sætningen, der udskriver den aktuelle værdi af a og derefter øger a med 1.',
+        en: 'Write the System.out.println statement that prints the old value of a and increases a by 1.',
+        da: 'Skriv System.out.println-sætningen, der udskriver den gamle værdi af a og øger a med 1.',
       },
       code: 'int a = 5;\n{{answer}}\nSystem.out.println(a);',
       expected: 'System.out.println(a++);',
@@ -188,8 +215,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    public static void main(String[] args) throws Exception {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        int a = 5;\n        {{answer}}\n        System.setOut(original);\n        String printed = buffer.toString().trim();\n        if (!printed.equals("5")) throw new AssertionError("printed " + printed);\n        if (a != 6) throw new AssertionError("a is " + a);\n    }\n}',
       explanation: {
-        en: 'a++ is postfix: println receives the old value 5, and only afterwards does a become 6. Prefix would print 6 instead.',
-        da: 'a++ er postfix: println modtager den gamle værdi 5, og først bagefter bliver a til 6. Prefix ville udskrive 6 i stedet.',
+        en: 'a++ is postfix: the expression has the old value 5, and a is increased to 6 before the println call runs, so the call prints 5. Prefix would print 6 instead.',
+        da: 'a++ er postfix: udtrykket har den gamle værdi 5, og a øges til 6, før println-kaldet kører, så kaldet udskriver 5. Prefix ville udskrive 6 i stedet.',
       },
     }),
 
@@ -246,8 +273,8 @@ export const pool: NotePool = {
       code: 'int count = 5;\nSystem.out.println(count--);\nSystem.out.println(count);',
       line: 2,
       explanation: {
-        en: 'count-- is postfix, so line 2 prints 5 before decreasing count. To decrease first and print 4, use --count.',
-        da: 'count-- er postfix, så linje 2 udskriver 5, før count mindskes. Brug --count for først at mindske og derefter udskrive 4.',
+        en: 'count-- is postfix: the expression has the old value 5 and count is decreased to 4 before the println call runs, so line 2 prints 5. To decrease first and print 4, use --count.',
+        da: 'count-- er postfix: udtrykket har den gamle værdi 5, og count mindskes til 4, før println-kaldet kører, så linje 2 udskriver 5. Brug --count for først at mindske og derefter udskrive 4.',
       },
     }),
     b.matrix({
@@ -295,11 +322,11 @@ export const pool: NotePool = {
       options: ['3\n4\n4\n4', '3\n4\n3\n4', '4\n4\n4\n4', '3\n3\n4\n4'],
       answer: 0,
       explanation: {
-        en: 'a++ prints 3 and then makes a 4; ++b makes b 4 before printing it. The last two lines therefore print 4 and 4.',
-        da: 'a++ udskriver 3 og gør derefter a til 4; ++b gør b til 4, før den udskrives. De sidste to linjer udskriver derfor 4 og 4.',
+        en: 'a++ has the old value 3 and makes a 4 before the println call runs, so the first line prints 3; ++b makes b 4 and yields 4, so the second line prints 4. The last two lines therefore print 4 and 4.',
+        da: 'a++ har den gamle værdi 3 og gør a til 4, før println-kaldet kører, så den første linje udskriver 3; ++b gør b til 4 og giver 4, så den anden linje udskriver 4. De sidste to linjer udskriver derfor 4 og 4.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'expression-orders',
       section: 'Prefix vs Postfix',
       prompt: {
@@ -315,6 +342,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'Postfix (a++ and a--) yields the old value before changing it. Prefix (++a and --a) changes the value first and then yields the new one.',
         da: 'Postfix (a++ og a--) giver den gamle værdi, før den ændres. Prefix (++a og --a) ændrer værdien først og giver derefter den nye.',
+      },
+    })),
+    b.match({
+      slug: 'expression-orders-return-and-update',
+      section: 'Prefix vs Postfix',
+      prompt: {
+        en: 'Match each expression to what it returns and when it changes the variable.',
+        da: 'Match hvert udtryk med, hvad det giver, og hvornår det ændrer variablen.',
+      },
+      pairs: [
+        [
+          { code: 'a++' },
+          { en: 'Returns the old value and increases a by 1 before the call or assignment uses it', da: 'Giver den gamle værdi og øger a med 1, før kaldet eller tildelingen bruger den' },
+        ],
+        [{ code: '++a' }, { en: 'Increases a by 1 and returns the new value', da: 'Øger a med 1 og giver den nye værdi' }],
+        [
+          { code: 'a--' },
+          { en: 'Returns the old value and decreases a by 1 before the call or assignment uses it', da: 'Giver den gamle værdi og mindsker a med 1, før kaldet eller tildelingen bruger den' },
+        ],
+        [{ code: '--a' }, { en: 'Decreases a by 1 and returns the new value', da: 'Mindsker a med 1 og giver den nye værdi' }],
+      ],
+      explanation: {
+        en: 'Postfix (a++ and a--) returns the old value and updates the variable before the enclosing call or assignment consumes the result. Prefix (++a and --a) changes the value first and then returns the new one.',
+        da: 'Postfix (a++ og a--) giver den gamle værdi og opdaterer variablen, før det omsluttende metodekald eller tildeling bruger resultatet. Prefix (++a og --a) ændrer værdien først og giver derefter den nye.',
       },
     }),
     b.typed({
@@ -361,8 +412,8 @@ export const pool: NotePool = {
       options: ['5\n7', '5\n6', '6\n6', '5\n5'],
       answer: 0,
       explanation: {
-        en: 'b receives the old value 5, and a then becomes 6. After that ++a raises a to 7 and gives c that new value, so the output is 5 and 7.',
-        da: 'b modtager den gamle værdi 5, og derefter bliver a 6. Så øger ++a a til 7 og giver c den nye værdi, så udskriften er 5 og 7.',
+        en: 'b receives the old value 5, and a is already 6 when the assignment completes. After that ++a raises a to 7 and gives c that new value, so the output is 5 and 7.',
+        da: 'b modtager den gamle værdi 5, og a er allerede 6, når tildelingen afsluttes. Så øger ++a a til 7 og giver c den nye værdi, så udskriften er 5 og 7.',
       },
     }),
     b.tokens({
@@ -376,8 +427,8 @@ export const pool: NotePool = {
       tokens: ['a++', '++a', 'a--', '--a'],
       answers: { pick: 0 },
       explanation: {
-        en: 'a++ gives b the old value 5 and then increases a to 6, so the line prints 6 5. ++a would give b 6 and print 6 6.',
-        da: 'a++ giver b den gamle værdi 5 og øger derefter a til 6, så linjen udskriver 6 5. ++a ville give b 6 og udskrive 6 6.',
+        en: 'a++ returns the old value 5 and increases a to 6 before the assignment completes, so b is 5 and the line prints 6 5. ++a would give b 6 and print 6 6.',
+        da: 'a++ giver den gamle værdi 5 og øger a til 6, før tildelingen afsluttes, så b er 5, og linjen udskriver 6 5. ++a ville give b 6 og udskrive 6 6.',
       },
     }),
     b.categorise({

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.27-objects';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s10', 'pro1.s11']);
 
 const S10 = ['pro1.s10'];
@@ -1199,7 +1201,7 @@ String b = new String("Hello");`,
     }),
 
     // `hashCode()`
-    b.matrix({
+    retire(b.matrix({
       slug: 'hash-facts',
       section: '`hashCode()`',
       topics: S10,
@@ -1218,8 +1220,34 @@ String b = new String("Hello");`,
         en: 'Equal objects must hash the same, but two different objects may collide — that is a hash collision. hashCode() must therefore be built from the same fields as equals().',
         da: 'Ens objekter skal have samme hashkode, men to forskellige objekter må godt kollidere — det kaldes en hashkollision. Derfor skal hashCode() bygge på de samme felter som equals().',
       },
+    })),
+    b.matrix({
+      slug: 'hash-facts-contract',
+      section: '`hashCode()`',
+      topics: S10,
+      prompt: {
+        en: 'Is each statement about the contract between equals() and hashCode() true or false?',
+        da: 'Er hvert udsagn om kontrakten mellem equals() og hashCode() sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'Equal objects must have equal hash codes.', da: 'Ens objekter skal have ens hashkoder.' }, 0],
+        [{ en: 'Two different objects may have the same hash code.', da: 'To forskellige objekter kan have samme hashkode.' }, 0],
+        [{ en: 'Every object must have a unique hash code.', da: 'Hvert objekt skal have en unik hashkode.' }, 1],
+        [{ en: 'If a class overrides equals(), it must also override hashCode().', da: 'Hvis en klasse tilsidesætter equals(), skal den også tilsidesætte hashCode().' }, 0],
+        [
+          {
+            en: 'hashCode() must use exactly the same fields as equals().',
+            da: 'hashCode() skal bruge nøjagtig de samme felter som equals().',
+          },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'Equal objects must hash the same, but two different objects may collide — that is a hash collision. hashCode() must only use information that equality guarantees is identical, so a hash built from a subset of the compared fields can be correct.',
+        da: 'Ens objekter skal have samme hashkode, men to forskellige objekter må godt kollidere — det kaldes en hashkollision. hashCode() må kun bruge oplysninger, der altid er ens for objekter, som equals() anser for ens, så en hash bygget på en delmængde af de sammenlignede felter kan være korrekt.',
+      },
     }),
-    b.single({
+    retire(b.single({
       slug: 'hash-field-mismatch',
       section: '`hashCode()`',
       topics: S10,
@@ -1249,6 +1277,41 @@ public int hashCode() {
       explanation: {
         en: 'Equal objects must have equal hash codes. If equals() compares id while hashCode() mixes in name and age, two equal persons can hash differently.',
         da: 'Ens objekter skal have ens hashkoder. Sammenligner equals() kun id, mens hashCode() blander name og age ind, kan to ens personer få forskellige hashkoder.',
+      },
+    })),
+    b.single({
+      slug: 'hash-field-mismatch-id',
+      section: '`hashCode()`',
+      topics: S10,
+      prompt: {
+        en: 'Person overrides equals() to compare only the id field, but hashCode() is written as shown. Two persons with the same id but different names are equal by equals(). What should hashCode() hash instead?',
+        da: 'Person tilsidesætter equals(), så den kun sammenligner feltet id, men hashCode() er skrevet som vist. To personer med samme id men forskellige navne er ens ifølge equals(). Hvad skal hashCode() hashe i stedet?',
+      },
+      code: `@Override
+public boolean equals(Object obj) {
+    if (!(obj instanceof Person other)) {
+        return false;
+    }
+    return Objects.equals(id, other.id);
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(name, age);
+}`,
+      options: [
+        {
+          en: 'hashCode() must only hash information that equals() guarantees is identical; hashing id alone would be a suitable implementation here',
+          da: 'hashCode() må kun hashe oplysninger, som equals() garanterer er ens; at hashe id alene ville være en passende løsning her',
+        },
+        { en: 'Nothing — hashCode() must simply use every field of the class', da: 'Intet — hashCode() skal blot bruge alle klassens felter' },
+        { en: 'equals() must also compare name and age, so the codes match', da: 'equals() skal også sammenligne name og age, så koderne matcher' },
+        { en: 'hashCode() is not allowed to use the Objects class', da: 'hashCode() må ikke bruge klassen Objects' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Equal objects must have equal hash codes. equals() compares id, so hashCode() may only hash id — hashing name and age as well lets two equal persons get different hash codes.',
+        da: 'Ens objekter skal have ens hashkoder. equals() sammenligner id, så hashCode() må kun hashe id — at hashe name og age med lader to ens personer få forskellige hashkoder.',
       },
     }),
 
@@ -1664,8 +1727,8 @@ public class Main {
     }
 }`,
       explanation: {
-        en: 'Calling a method on null throws a NullPointerException, so guard the call with a null check. text != null and null != text mean the same thing.',
-        da: 'At kalde en metode på null kaster en NullPointerException, så vagt kaldet med et null-tjek. text != null og null != text betyder det samme.',
+        en: 'Calling an instance method on null throws a NullPointerException, so guard the call with a null check. text != null and null != text mean the same thing. Looking up a static method through a null reference does not itself dereference it.',
+        da: 'At kalde en instansmetode på null kaster en NullPointerException, så vagt kaldet med et null-tjek. text != null og null != text betyder det samme. At slå en statisk metode op gennem en null-reference derefererer ikke referencen i sig selv.',
       },
     }),
     b.single({
@@ -1689,7 +1752,7 @@ public class Main {
         da: 'null er kun til referencetyper som String, ArrayList, arrays og egne objekter. Primitive typer som int indeholder altid en værdi, så linjen kan ikke kompilere.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'null-facts',
       section: '`null`',
       topics: S10,
@@ -1708,8 +1771,34 @@ public class Main {
         en: 'Reference fields default to null, but local variables must be assigned before use. Calling a method on null is a run-time NullPointerException, so guard or initialise where needed.',
         da: 'Referencefelter har null som standard, men lokale variabler skal tildeles, før de bruges. At kalde en metode på null giver en NullPointerException ved kørsel, så vagt eller initialisér, hvor det er nødvendigt.',
       },
+    })),
+    b.matrix({
+      slug: 'null-facts-instance-method',
+      section: '`null`',
+      topics: S10,
+      prompt: {
+        en: 'Is each statement about null and references true or false?',
+        da: 'Er hvert udsagn om null og referencer sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'A reference-type field that is never initialised automatically contains null.', da: 'Et referencetype-felt, der aldrig initialiseres, indeholder automatisk null.' }, 0],
+        [{ en: 'A local variable is automatically null until you assign it.', da: 'En lokal variabel er automatisk null, indtil du tildeler den.' }, 1],
+        [{ en: 'int x = null; compiles.', da: 'int x = null; kan kompilere.' }, 1],
+        [
+          {
+            en: 'Calling an instance method on a null reference throws a NullPointerException at run time.',
+            da: 'At kalde en instansmetode på en null-reference kaster en NullPointerException ved kørsel.',
+          },
+          0,
+        ],
+        [{ en: 'A reference field can be initialised with a useful object, like new ArrayList<>(), to avoid null.', da: 'Et referencefelt kan initialiseres med et nyttigt objekt, som new ArrayList<>(), for at undgå null.' }, 0],
+      ],
+      explanation: {
+        en: 'Reference fields default to null, but local variables must be assigned before use. Calling an instance method on null is a run-time NullPointerException, so guard or initialise where needed. Looking up a static method through a null reference does not itself dereference it.',
+        da: 'Referencefelter har null som standard, men lokale variabler skal tildeles, før de bruges. At kalde en instansmetode på null giver en NullPointerException ved kørsel, så vagt eller initialisér, hvor det er nødvendigt. At slå en statisk metode op gennem en null-reference derefererer ikke referencen i sig selv.',
+      },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'npe-causes',
       section: '`null`',
       topics: S10,
@@ -1728,6 +1817,30 @@ public class Main {
       explanation: {
         en: 'The typical causes are an uninitialised field, an explicit null assignment, a method returning null or a missing expected object — a method is then called on null. Primitives have no null, and running out of memory is an Error.',
         da: 'De typiske årsager er et uinitialiseret felt, en eksplicit null-tildeling, en metode, der returnerer null, eller et forventet objekt, der mangler — og så kaldes en metode på null. Primitive typer har ingen null, og tom hukommelse er en Error.',
+      },
+    })),
+    b.multi({
+      slug: 'npe-causes-dereference',
+      section: '`null`',
+      topics: S10,
+      prompt: {
+        en: 'Which of these lead to a null reference being dereferenced? Select all that apply.',
+        da: 'Hvilke af disse fører til, at en null-reference derefereres? Vælg alle, der passer.',
+      },
+      options: [
+        {
+          en: 'A method returned null, and the result was dereferenced without checking.',
+          da: 'En metode returnerede null, og resultatet blev dereferenceret uden tjek.',
+        },
+        { en: 'A field was never initialised and is then dereferenced.', da: 'Et felt blev aldrig initialiseret og derefereres derefter.' },
+        { en: 'A variable was explicitly set to null and then dereferenced.', da: 'En variabel blev eksplicit sat til null og derefereres derefter.' },
+        { en: 'A primitive int had the value 0 and was used in a calculation.', da: 'En primitiv int havde værdien 0 og blev brugt i en beregning.' },
+        { en: 'The program ran out of memory.', da: 'Programmet løb tør for hukommelse.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'A NullPointerException happens when a null reference is dereferenced: an uninitialised field, an explicit null assignment, a method returning null or a missing expected object. Primitives have no null, and running out of memory is an Error.',
+        da: 'En NullPointerException opstår, når en null-reference derefereres: et uinitialiseret felt, en eksplicit null-tildeling, en metode, der returnerer null, eller et forventet objekt, der mangler. Primitive typer har ingen null, og tom hukommelse er en Error.',
       },
     }),
 
@@ -1781,7 +1894,7 @@ public class Main {
       answer: 0,
       explanation: {
         en: 'The constructor stores 25, addHobby grows the list, and setAge(26) replaces the age before printing. println uses toString(), which shows the current values.',
-        da: 'Konstruktøren gemmer 25, addHobby vokser listen, og setAge(26) erstatter alderen inden udskrivning. println bruger toString(), som viser de aktuelle værdier.',
+        da: 'Konstruktøren gemmer 25, `addHobby` tilføjer en hobby til listen, og setAge(26) erstatter alderen inden udskrivning. println bruker toString(), som viser de aktuelle værdier.',
       },
     }),
     b.match({

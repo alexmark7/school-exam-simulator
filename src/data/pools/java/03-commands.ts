@@ -8,9 +8,11 @@
  * using `System.out.println`.
  */
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.03-commands';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s01']);
 
 export const pool: NotePool = {
@@ -25,16 +27,16 @@ export const pool: NotePool = {
       options: ['Hello\nHello', 'HelloHello', 'Hello', 'Hello Hello'],
       answer: 0,
       explanation: {
-        en: 'Both statements print Hello and then a line break. IO.println is the Java 25 way of doing what System.out.println has always done.',
-        da: 'Begge sætninger udskriver Hello og derefter et linjeskift. IO.println er Java 25-måden at gøre det, som System.out.println altid har gjort.',
+        en: 'These fragments use java.lang.IO, which became standard in Java 25. On Java 25 or later both statements print Hello and then a line break. IO.println is the Java 25 way of doing what System.out.println has always done.',
+        da: 'De her kodefragmenter bruger java.lang.IO, som blev standard i Java 25. På Java 25 eller senere udskriver begge sætninger Hello og derefter et linjeskift. IO.println er Java 25-måden at gøre det, som System.out.println altid har gjort.',
       },
     }),
     b.single({
       slug: 'older-java-print',
       section: 'Output',
       prompt: {
-        en: 'The program must also run on Java versions older than 25, before the IO class existed. Which line prints Hello?',
-        da: 'Programmet skal også kunne køre på Java-versioner ældre end 25, før IO-klassen fandtes. Hvilken linje udskriver Hello?',
+        en: 'The program must also run on Java 17, before the IO class existed. Which line prints Hello?',
+        da: 'Programmet skal også kunne køre på Java 17, før IO-klassen fandtes. Hvilken linje udskriver Hello?',
       },
       options: [
         { en: 'System.out.println("Hello");', da: 'System.out.println("Hello");' },
@@ -44,11 +46,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'IO.println was introduced in Java 25. System.out.println works in older Java versions too, so it is the safe choice. The last two lines do not exist in Java.',
-        da: 'IO.println blev introduceret i Java 25. System.out.println virker også i ældre Java-versioner, så det er det sikre valg. De to sidste linjer findes ikke i Java.',
+        en: 'java.lang.IO became standard in Java 25; Java 23 and 24 had it as a preview. System.out.println works on Java 17 too, so it is the safe choice. System has no println member, and Java has no console variable, so the last two lines do not exist in Java.',
+        da: 'java.lang.IO blev standard i Java 25; i Java 23 og 24 var den en preview. System.out.println virker også på Java 17, så det er det sikre valg. System har ikke noget println-medlem, og Java har ingen console-variabel, så de to sidste linjer findes ikke i Java.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'print-hello-statement',
       section: 'Output',
       prompt: {
@@ -63,6 +65,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'System.out.println prints its text and then a line break, so Hello stands alone on the line. The text must be in double quotes.',
         da: 'System.out.println udskriver sin tekst og derefter et linjeskift, så Hello står alene på linjen. Teksten skal stå i dobbelte anførselstegn.',
+      },
+    })),
+    b.typed({
+      slug: 'print-hello-statement-exact-literal',
+      section: 'Output',
+      prompt: {
+        en: 'Write one System.out.println call that prints exactly the text Hello on its own line. Use the string literal "Hello".',
+        da: 'Skriv ét System.out.println-kald, der udskriver netop teksten Hello på sin egen linje. Brug strengliteralen "Hello".',
+      },
+      code: 'public class Main {\n    public static void main(String[] args) {\n        {{answer}}\n    }\n}',
+      expected: 'System.out.println("Hello");',
+      codeCheck:
+        'import java.io.ByteArrayOutputStream;\nimport java.io.PrintStream;\n\npublic class Main {\n    public static void main(String[] args) {\n        PrintStream original = System.out;\n        ByteArrayOutputStream buffer = new ByteArrayOutputStream();\n        System.setOut(new PrintStream(buffer, true));\n        {{answer}}\n        System.setOut(original);\n        String printed = buffer.toString().replace("\\r\\n", "\\n");\n        if (!printed.equals("Hello\\n")) throw new AssertionError("printed: <" + printed + ">");\n    }\n}',
+      explanation: {
+        en: 'System.out.println prints its text and then a line break, so Hello stands alone on the line. The call takes the string literal "Hello", written with double quotes.',
+        da: 'System.out.println udskriver sin tekst og derefter et linjeskift, så Hello står alene på linjen. Kaldet tager strengliteralen "Hello", skrevet med dobbelte anførselstegn.',
       },
     }),
 
@@ -116,7 +134,7 @@ export const pool: NotePool = {
       section: 'Comments',
       prompt: {
         en: 'Match each fragment with what it is.',
-        da: 'Match hver del med det, den er.',
+        da: 'Match hvert kodestykke med den rigtige beskrivelse.',
       },
       pairs: [
         [{ code: '// Count the points' }, { en: 'A one-line comment', da: 'En kommentar på én linje' }],
@@ -134,16 +152,16 @@ export const pool: NotePool = {
       slug: 'parse-input-int',
       section: 'Input and conversion',
       prompt: {
-        en: 'Complete the line that turns the user’s input into an int.',
-        da: 'Udfyld linjen, der gør brugerens input om til en int.',
+        en: 'Complete the line that turns the user’s input into an int. The program uses java.lang.IO, so it runs on Java 25 or later.',
+        da: 'Udfyld linjen, der gør brugerens input om til en int. Programmet bruger java.lang.IO, så det kører på Java 25 eller senere.',
       },
       code: 'String input = IO.readln("Enter your age: ");\nint age = {{answer}};',
       expected: 'Integer.parseInt(input)',
       codeCheck:
         'public class Main {\n    static int toAge(String input) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (toAge("42") != 42) throw new AssertionError("42");\n        if (toAge("0") != 0) throw new AssertionError("0");\n        if (toAge("-7") != -7) throw new AssertionError("-7");\n    }\n}',
       explanation: {
-        en: 'IO.readln always gives a String. Integer.parseInt converts that text to an int so it can be used as a number.',
-        da: 'IO.readln giver altid en String. Integer.parseInt konverterer teksten til en int, så den kan bruges som et tal.',
+        en: 'When the user enters a line, IO.readln returns it as a String. Integer.parseInt converts that text to an int so it can be used as a number. This question assumes the user enters a valid int; at the end of the input IO.readln can return null.',
+        da: 'Når brugeren indtaster en linje, returnerer IO.readln den som en String. Integer.parseInt konverterer teksten til en int, så den kan bruges som et tal. Dette spørgsmål antager, at brugeren indtaster et gyldigt heltal; ved slutningen af inputtet kan IO.readln returnere null.',
       },
     }),
     b.output({
@@ -161,8 +179,8 @@ export const pool: NotePool = {
       slug: 'invalid-text-throws',
       section: 'Input and conversion',
       prompt: {
-        en: 'The user types abc and presses Enter. What happens?',
-        da: 'Brugeren taster abc og trykker på Enter. Hvad sker der?',
+        en: 'The program runs on Java 25 or later, where java.lang.IO is standard. The user types abc and presses Enter. What happens?',
+        da: 'Programmet kører på Java 25 eller senere, hvor java.lang.IO er standard. Brugeren taster abc og trykker på Enter. Hvad sker der?',
       },
       code: 'String input = IO.readln("Enter your age: ");\nint age = Integer.parseInt(input);\nSystem.out.println("Age: " + age);',
       options: [
@@ -181,8 +199,8 @@ export const pool: NotePool = {
       slug: 'read-convert-print-roles',
       section: 'Input and conversion',
       prompt: {
-        en: 'Match each line with its job in the program.',
-        da: 'Match hver linje med dens opgave i programmet.',
+        en: 'The program runs on Java 25 or later, where java.lang.IO is standard. Match each line with its job in the program.',
+        da: 'Programmet kører på Java 25 eller senere, hvor java.lang.IO er standard. Match hver linje med dens opgave i programmet.',
       },
       pairs: [
         [{ code: 'String input = IO.readln("Enter your age: ");' }, { en: 'Reads one line from the user', da: 'Læser én linje fra brugeren' }],
@@ -214,8 +232,8 @@ export const pool: NotePool = {
       slug: 'input-facts',
       section: 'Input and conversion',
       prompt: {
-        en: 'Which statements about input and conversion are true? Select all that apply.',
-        da: 'Hvilke udsagn om input og konvertering er sande? Vælg alle, der passer.',
+        en: 'Which statements about input and conversion are true? Select all that apply. The snippets use java.lang.IO, which is standard from Java 25.',
+        da: 'Hvilke udsagn om input og konvertering er sande? Vælg alle, der passer. Kodefragmenterne bruger java.lang.IO, som er standard fra Java 25.',
       },
       options: [
         { en: 'IO.readln returns the user’s input as a String.', da: 'IO.readln returnerer brugerens input som en String.' },
@@ -226,16 +244,16 @@ export const pool: NotePool = {
       ],
       answers: [0, 2, 4],
       explanation: {
-        en: 'readln always returns a String, so the text must be parsed before it can be used as a number. Parsing gives a real int, and parseInt throws when the text is not a valid int.',
-        da: 'readln returnerer altid en String, så teksten skal konverteres, før den kan bruges som et tal. Konverteringen giver et rigtigt heltal, og parseInt kaster en undtagelse, når teksten ikke er et gyldigt heltal.',
+        en: 'When the user enters a line, IO.readln returns it as a String, so the text must be parsed before it can be used as a number. At the end of the input IO.readln can return null. Parsing gives a real int, and parseInt throws when the text is not a valid int.',
+        da: 'Når brugeren indtaster en linje, returnerer IO.readln den som en String, så teksten skal konverteres, før den kan bruges som et tal. Ved slutningen af inputtet kan IO.readln returnere null. Konverteringen giver et rigtigt heltal, og parseInt kaster en undtagelse, når teksten ikke er et gyldigt heltal.',
       },
     }),
     b.bug({
       slug: 'wrong-parser-type',
       section: 'Input and conversion',
       prompt: {
-        en: 'The program should print the age as a whole number, but for the input 25 it prints "Age: 25.0". Mark the line with the bug.',
-        da: 'Programmet skal udskrive alderen som et helt tal, men ved input 25 udskriver det "Age: 25.0". Markér linjen med fejlen.',
+        en: 'The program runs on Java 25 or later, where java.lang.IO is standard. It should print the age as a whole number, but for the input 25 it prints "Age: 25.0". Mark the line with the bug.',
+        da: 'Programmet kører på Java 25 eller senere, hvor java.lang.IO er standard. Det skal udskrive alderen som et helt tal, men ved input 25 udskriver det "Age: 25.0". Markér linjen med fejlen.',
       },
       code: 'String input = IO.readln("Enter your age: ");\ndouble age = Double.parseDouble(input);\nSystem.out.println("Age: " + age);',
       line: 2,
@@ -258,8 +276,8 @@ export const pool: NotePool = {
         [{ en: 'Boolean.parseBoolean("true") gives the boolean true.', da: 'Boolean.parseBoolean("true") giver den boolske værdi true.' }, 0],
       ],
       explanation: {
-        en: 'Text is only parsed when it is a valid number for the requested type: "4.75" is a valid double but not a valid int. "42" is a valid double, and "true" gives the boolean true.',
-        da: 'Teksten kan kun konverteres, hvis den er et gyldigt tal for den ønskede type: "4.75" er et gyldigt kommatal, men ikke et gyldigt heltal. "42" er et gyldigt kommatal, og "true" giver den boolske værdi true.',
+        en: 'The two numeric methods only parse valid numbers: "4.75" is a valid double but not a valid int, and "42" is a valid double. Boolean.parseBoolean works differently: it returns true for "true" regardless of capitalisation and false for every other text.',
+        da: 'De to numeriske metoder konverterer kun gyldige tal: "4.75" er et gyldigt kommatal, men ikke et gyldigt heltal, og "42" er et gyldigt kommatal. Boolean.parseBoolean fungerer anderledes: den returnerer true for "true" uanset store og små bogstaver og false for enhver anden tekst.',
       },
     }),
   ],

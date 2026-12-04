@@ -22,47 +22,120 @@ const SOURCE_LABELS = {
   generated: 'Generated practice',
 } as const;
 
-function buildLabelIndex(question: Question): Map<string, string> {
-  const labels = new Map<string, string>();
-  const add = (id: string, label: string) => {
-    if (!labels.has(id)) labels.set(id, label);
+interface LabelEntry {
+  en: string;
+  da?: string;
+}
+
+interface LabelIndex {
+  byId: Map<string, LabelEntry>;
+  /** English label text → Danish label text, for translating grader descriptions. */
+  daByEnglish: Map<string, string>;
+}
+
+function buildLabelIndex(question: Question): LabelIndex {
+  const byId = new Map<string, LabelEntry>();
+  const daByEnglish = new Map<string, string>();
+  const add = (id: string, en: string, da?: string) => {
+    if (!byId.has(id)) byId.set(id, { en, ...(da === undefined ? {} : { da }) });
+    if (da !== undefined && da.trim() !== '' && !daByEnglish.has(en)) {
+      daByEnglish.set(en, da);
+    }
   };
 
   switch (question.type) {
     case 'single-select':
     case 'multi-select':
-      question.options.forEach((option) => add(option.id, option.label));
+      question.options.forEach((option) => add(option.id, option.label, option.labelDa));
       break;
     case 'matrix':
-      question.rows.forEach((row) => add(row.id, row.label));
-      question.columns.forEach((column) => add(column, humanizeLabel(column)));
+      question.rows.forEach((row) => add(row.id, row.label, row.labelDa));
+      question.columns.forEach((column, index) => {
+        const columnDa = question.columnsDa?.[index];
+        add(column, humanizeLabel(column), columnDa);
+        if (columnDa !== undefined && columnDa.trim() !== '' && !daByEnglish.has(column)) {
+          daByEnglish.set(column, columnDa);
+        }
+      });
       break;
     case 'matching':
-      question.fragments.forEach((fragment) => add(fragment.id, fragment.label));
-      question.targets.forEach((target) => add(target.id, target.label));
+      question.fragments.forEach((fragment) => add(fragment.id, fragment.label, fragment.labelDa));
+      question.targets.forEach((target) => add(target.id, target.label, target.labelDa));
       break;
     case 'categorisation':
-      question.tiles.forEach((tile) => add(tile.id, tile.label));
-      question.categories.forEach((category) => add(category.id, category.label));
+      question.tiles.forEach((tile) => add(tile.id, tile.label, tile.labelDa));
+      question.categories.forEach((category) => add(category.id, category.label, category.labelDa));
       break;
     case 'code-completion':
       question.slots.forEach((slot) => add(slot.id, slot.id));
-      (question.tokens ?? []).forEach((token) => add(token.id, token.label));
+      (question.tokens ?? []).forEach((token) => add(token.id, token.label, token.labelDa));
       break;
-    case 'code-annotation':
-      question.targets.forEach((target, index) => add(target.id, target.label ?? `Target ${index + 1}`));
-      question.annotations.forEach((annotation) => add(annotation.id, annotation.label));
+    case 'code-annotation': {
+      question.targets.forEach((target, index) => {
+        const labelDa = typeof target.labelDa === 'string' ? target.labelDa : undefined;
+        add(target.id, target.label ?? `Target ${index + 1}`, labelDa);
+      });
+      question.annotations.forEach((annotation) => add(annotation.id, annotation.label, annotation.labelDa));
       break;
+    }
     case 'visual-choice':
-      question.choices.forEach((choice) => add(choice.id, choice.label));
+      question.choices.forEach((choice) => add(choice.id, choice.label, choice.labelDa));
       break;
     case 'visual-completion':
       question.tiles.forEach((tile) => add(tile.id, describeBrowserTile(tile)));
-      question.cells.forEach((cell) => add(cell.id, typeof cell.label === 'string' ? cell.label : cell.id));
+      question.cells.forEach((cell) => {
+        const labelDa = typeof cell.labelDa === 'string' ? cell.labelDa : undefined;
+        add(cell.id, typeof cell.label === 'string' ? cell.label : cell.id, labelDa);
+      });
       break;
   }
 
-  return labels;
+  return { byId, daByEnglish };
+}
+
+/**
+ * Adds the Danish label under a grader description when every part of the
+ * description is a question label we know. Descriptions contain submitted code
+ * and answer values too, so unknown text is kept exactly as the grader wrote it.
+ */
+function danishDescription(
+  description: string,
+  labels: LabelIndex,
+  matrix: boolean,
+): string | undefined {
+  const direct = labels.daByEnglish.get(description);
+  if (direct !== undefined) return direct;
+
+  const separator = matrix ? ': ' : ' → ';
+  const segments = description.split('; ');
+  let translated = false;
+  const localized = segments.map((segment) => {
+    const whole = labels.daByEnglish.get(segment);
+    if (whole !== undefined) {
+      translated = true;
+      return whole;
+    }
+    const splitAt = matrix ? segment.lastIndexOf(separator) : segment.indexOf(separator);
+    if (splitAt < 0) return segment;
+    const key = segment.slice(0, splitAt);
+    const value = segment.slice(splitAt + separator.length);
+    const keyDa = labels.daByEnglish.get(key);
+    const valueDa = labels.daByEnglish.get(value);
+    if (keyDa === undefined && valueDa === undefined) return segment;
+    translated = true;
+    return `${keyDa ?? key}${separator}${valueDa ?? value}`;
+  });
+
+  return translated ? localized.join('; ') : undefined;
+}
+
+function localesFor(labels: LabelIndex, id: string, humanize = false): LabelEntry {
+  return labels.byId.get(id) ?? { en: humanize ? humanizeLabel(id) : id };
+}
+
+function AnswerLabel({ labels, id }: { labels: LabelIndex; id: string }) {
+  const label = localesFor(labels, id);
+  return <Bilingual en={label.en} da={label.da} />;
 }
 
 function reviewStatus(feedback: QuestionGradeResult): { status: string; label: string } {
@@ -83,11 +156,11 @@ function reviewStatus(feedback: QuestionGradeResult): { status: string; label: s
 
 function RowDetail({
   row,
-  labelFor,
+  labels,
   matrix,
 }: {
   row: MatrixRowGrade;
-  labelFor: (id: string) => string;
+  labels: LabelIndex;
   matrix: boolean;
 }) {
   const status = row.graded
@@ -97,19 +170,28 @@ function RowDetail({
         : 'Incorrect'
       : 'Not answered'
     : 'Not graded — excluded from the score';
+  const expected = localesFor(labels, row.expected ?? '', matrix);
+  const submitted =
+    typeof row.submitted === 'string' ? localesFor(labels, row.submitted, matrix) : undefined;
   return (
     <li
       className="review-row"
       data-correct={row.graded && row.answered ? (row.correct ? 'true' : 'false') : undefined}
       data-ungraded={row.graded ? undefined : 'true'}
     >
-      <span className="review-key">{labelFor(row.rowId)}</span>
+      <span className="review-key">
+        <AnswerLabel labels={labels} id={row.rowId} />
+      </span>
       <span className="review-item-status">{status}</span>
       {row.graded && row.expected !== undefined ? (
-        <span className="review-expected">Expected: {matrix ? humanizeLabel(row.expected) : labelFor(row.expected)}</span>
+        <span className="review-expected">
+          Expected: <Bilingual en={expected.en} da={expected.da} />
+        </span>
       ) : null}
-      {typeof row.submitted === 'string' ? (
-        <span className="review-submitted">Your answer: {matrix ? humanizeLabel(row.submitted) : labelFor(row.submitted)}</span>
+      {submitted !== undefined ? (
+        <span className="review-submitted">
+          Your answer: <Bilingual en={submitted.en} da={submitted.da} />
+        </span>
       ) : null}
     </li>
   );
@@ -117,23 +199,29 @@ function RowDetail({
 
 function AssignmentDetail({
   assignment,
-  labelFor,
+  labels,
 }: {
   assignment: KeyedAssignmentGrade;
-  labelFor: (id: string) => string;
+  labels: LabelIndex;
 }) {
   return (
     <li
       className="review-assignment"
       data-correct={assignment.answered ? (assignment.correct ? 'true' : 'false') : undefined}
     >
-      <span className="review-key">{labelFor(assignment.keyId)}</span>
+      <span className="review-key">
+        <AnswerLabel labels={labels} id={assignment.keyId} />
+      </span>
       <span className="review-item-status">
         {assignment.answered ? (assignment.correct ? 'Correct' : 'Incorrect') : 'Not answered'}
       </span>
-      <span className="review-expected">Expected: {labelFor(assignment.expected)}</span>
+      <span className="review-expected">
+        Expected: <AnswerLabel labels={labels} id={assignment.expected} />
+      </span>
       {typeof assignment.submitted === 'string' ? (
-        <span className="review-submitted">Your answer: {labelFor(assignment.submitted)}</span>
+        <span className="review-submitted">
+          Your answer: <AnswerLabel labels={labels} id={assignment.submitted} />
+        </span>
       ) : null}
     </li>
   );
@@ -148,8 +236,16 @@ export function AnswerReview({
 }) {
   const status = reviewStatus(feedback);
   const labels = buildLabelIndex(question);
-  const labelFor = (id: string) => labels.get(id) ?? id;
   const matrix = question.type === 'matrix';
+  const acceptedDescriptions = feedback.acceptedDescriptions ?? [];
+  const acceptedHeading =
+    question.type === 'code-completion' && question.inputMode === 'typed'
+      ? 'Example solution'
+      : 'Accepted answer';
+  const submittedDa =
+    feedback.submittedDescription === undefined
+      ? undefined
+      : danishDescription(feedback.submittedDescription, labels, matrix);
 
   return (
     <section className="answer-review" aria-label="Answer review">
@@ -166,15 +262,26 @@ export function AnswerReview({
       <dl className="review-facts">
         <div className="review-fact">
           <dt>Your answer</dt>
-          <dd>{feedback.submittedDescription ?? 'No answer submitted.'}</dd>
+          <dd>
+            {feedback.submittedDescription === undefined ? (
+              'No answer submitted.'
+            ) : (
+              <Bilingual en={feedback.submittedDescription} da={submittedDa} />
+            )}
+          </dd>
         </div>
         <div className="review-fact">
-          <dt>Accepted answer</dt>
+          <dt>{acceptedHeading}</dt>
           <dd>
-            {feedback.acceptedDescriptions.length > 0 ? (
+            {acceptedDescriptions.length > 0 ? (
               <ul className="accepted-list">
-                {feedback.acceptedDescriptions.map((description, index) => (
-                  <li key={index}>{description}</li>
+                {acceptedDescriptions.map((description, index) => (
+                  <li key={index}>
+                    <Bilingual
+                      en={description}
+                      da={danishDescription(description, labels, matrix)}
+                    />
+                  </li>
                 ))}
               </ul>
             ) : (
@@ -206,7 +313,7 @@ export function AnswerReview({
           <h5>Rows</h5>
           <ul>
             {feedback.rows.map((row) => (
-              <RowDetail key={row.rowId} row={row} labelFor={labelFor} matrix={matrix} />
+              <RowDetail key={row.rowId} row={row} labels={labels} matrix={matrix} />
             ))}
           </ul>
         </div>
@@ -216,7 +323,7 @@ export function AnswerReview({
           <h5>Assignments</h5>
           <ul>
             {feedback.assignments.map((assignment) => (
-              <AssignmentDetail key={assignment.keyId} assignment={assignment} labelFor={labelFor} />
+              <AssignmentDetail key={assignment.keyId} assignment={assignment} labels={labels} />
             ))}
           </ul>
         </div>

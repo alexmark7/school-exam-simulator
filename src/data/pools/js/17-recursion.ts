@@ -15,8 +15,8 @@ export const pool: NotePool = {
       options: ['6', '3', '10', '0'],
       answer: 0,
       explanation: {
-        en: 'Each call adds its own number while the next call is still running; the additions complete as the calls return, giving 3 + 2 + 1 + 0.',
-        da: 'Hvert kald lægger sit eget tal til, mens det næste kald stadig kører; additionerne udføres, efterhånden som kaldene returnerer, så resultatet bliver 3 + 2 + 1 + 0.',
+        en: 'Each call keeps its own number on the stack until the recursive call returns, then adds it; the additions complete as the calls unwind, giving 3 + 2 + 1 + 0.',
+        da: 'Hvert kald beholder sit eget tal på stakken, indtil det rekursive kald returnerer, og lægger det så til; additionerne udføres, efterhånden som kaldene rulles tilbage, så resultatet bliver 3 + 2 + 1 + 0.',
       },
     }),
     b.output({

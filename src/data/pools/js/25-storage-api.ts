@@ -81,8 +81,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An origin is scheme, host and port, so pages under the same host share the storage area. That is also why descriptive or namespaced keys are a good idea.',
-        da: 'En origin er skema, vært og port, så sider under samme vært deler storage-området. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.',
+        en: 'An origin is scheme, host and effective port, so pages with the same scheme, host, and effective port share the storage area; paths do not count. That is also why descriptive or namespaced keys are a good idea.',
+        da: 'En origin er skema, vært og effektiv port, så sider med samme skema, vært og effektive port deler storage-området; stier tæller ikke. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.',
       },
     }),
     b.categorise({
@@ -151,7 +151,7 @@ export const pool: NotePool = {
         + 'if (sessionStorage.getItem("notes:theme") !== "dark") throw new Error("other entries must survive");',
       explanation: {
         en: 'removeItem deletes exactly the given key and leaves the other entries alone. Afterwards getItem returns null for the deleted key.',
-        da: 'removeItem sletter præcis den angivne nøgle og lader de andre indgange stå. Bagefter returnerer getItem null for den slettede nøgle.',
+        da: 'removeItem sletter præcis den angivne nøgle og lader de andre lagerposter stå. Bagefter returnerer getItem null for den slettede nøgle.',
       },
     }),
     b.single({
@@ -184,7 +184,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'clear() removes every entry in the area, including entries your page did not create.',
-          da: 'clear() fjerner alle indgange i området, også indgange din side ikke har oprettet.',
+          da: 'clear() fjerner alle lagerposter i området, også lagerposter din side ikke har oprettet.',
         },
         { en: 'length counts all keys in that storage area.', da: 'length tæller alle nøgler i det storage-område.' },
         {
@@ -193,13 +193,13 @@ export const pool: NotePool = {
         },
         {
           en: 'clear() only removes entries the current page created.',
-          da: 'clear() fjerner kun indgange, som den aktuelle side har oprettet.',
+          da: 'clear() fjerner kun lagerposter, som den aktuelle side har oprettet.',
         },
       ],
       answers: [0, 1, 2],
       explanation: {
         en: 'clear() empties the whole area, so it also deletes other pages’ entries on the same origin. Remove individual keys when that is the intended scope.',
-        da: 'clear() tømmer hele området, så den sletter også andre siders indgange på samme origin. Fjern enkelte nøgler, når det er det tilsigtede omfang.',
+        da: 'clear() tømmer hele området, så den sletter også andre siders lagerposter på samme origin. Fjern enkelte nøgler, når det er det tilsigtede omfang.',
       },
     }),
 
@@ -273,8 +273,8 @@ export const pool: NotePool = {
       options: ['dark', '[object Object]', 'undefined', 'null'],
       answer: 0,
       explanation: {
-        en: 'The object is saved as JSON text and parsed back into an object, so loaded?.theme is "dark". The optional chain is safe because loaded is checked for null first.',
-        da: 'Objektet gemmes som JSON-tekst og parses tilbage til et objekt, så loaded?.theme er "dark". Den valgfri kæde er sikker, fordi loaded først er kontrolleret for null.',
+        en: 'The object is saved as JSON text and parsed back into an object, so loaded?.theme is "dark". The conditional checks raw for null before parsing, and the optional chain handles a nullish loaded.',
+        da: 'Objektet gemmes som JSON-tekst og parses tilbage til et objekt, så loaded?.theme er "dark". Betingelsen kontrollerer raw for null, før den parser, og den valgfri kæde håndterer en nullish loaded.',
       },
     }),
     b.single({
@@ -495,8 +495,8 @@ export const pool: NotePool = {
         [{ code: 'event.oldValue' }, { en: 'The value before the change', da: 'Værdien før ændringen' }],
       ],
       explanation: {
-        en: 'key names the changed entry, newValue holds the new string and oldValue the previous one.',
-        da: 'key navngiver den ændrede indgang, newValue indeholder den nye streng, og oldValue den forrige.',
+        en: 'key names the storage entry that changed and is null for clear(). newValue is the new string, or null when the entry was removed or storage was cleared. oldValue is the previous string, or null when the entry is new.',
+        da: 'key navngiver den ændrede lagerpost og er null ved clear(). newValue er den nye streng eller null, når lagerposten blev fjernet eller storage blev tømt. oldValue er den forrige streng eller null, når lagerposten er ny.',
       },
     }),
 
@@ -530,7 +530,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'Any script on the same page can read the value, and the developer tools can show and edit the stored entries.',
-          da: 'Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte indgange.',
+          da: 'Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte lagerposter.',
         },
         {
           en: 'Browsers encrypt localStorage with the user’s password, so it is safe.',
@@ -548,7 +548,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Web Storage gives no protection against other scripts on the page or against someone inspecting the entries, so secrets must not be stored there.',
-        da: 'Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på indgangene, så hemmeligheder må ikke gemmes der.',
+        da: 'Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på lagerposterne, så hemmeligheder må ikke gemmes der.',
       },
     }),
     b.single({
@@ -556,7 +556,7 @@ export const pool: NotePool = {
       section: 'Visibility and security',
       prompt: {
         en: 'You want to see and edit the entries the app has saved. Where in the browser developer tools do you look?',
-        da: 'Du vil se og redigere de indgange, appen har gemt. Hvor i browserens udviklerværktøjer kigger du?',
+        da: 'Du vil se og redigere de lagerposter, appen har gemt. Hvor i browserens udviklerværktøjer kigger du?',
       },
       options: [
         { en: 'The Application (Storage) panel', da: 'Panelet Application (Storage)' },
@@ -567,7 +567,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The Application/Storage panel shows the stored entries and lets you edit them; the other panels cover network traffic, performance and audits.',
-        da: 'Panelet Application (Storage) viser de gemte indgange og lader dig redigere dem; de andre paneler dækker netværkstrafik, ydelse og revisioner.',
+        da: 'Panelet Application (Storage) viser de gemte lagerposter og lader dig redigere dem; de andre paneler dækker netværkstrafik, ydelse og revisioner.',
       },
     }),
   ],

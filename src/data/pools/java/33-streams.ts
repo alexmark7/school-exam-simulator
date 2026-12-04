@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.33-streams';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.streams']);
 
 export const pool: NotePool = {
@@ -754,7 +756,7 @@ export const pool: NotePool = {
         da: 'mapToInt udpakker hver Integer til en primitiv int og giver en IntStream, hvis sum() returnerer en int. Identitets-lambdaen number -> number giver hver værdi videre uændret.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'unboxing-facts',
       section: 'Counting and numeric summaries',
       prompt: {
@@ -770,6 +772,43 @@ export const pool: NotePool = {
       explanation: {
         en: 'mapToInt(number -> number) unboxes each Integer, so a null element fails during unboxing. Stream processing does not remove numeric range limits: an int sum can still overflow.',
         da: 'mapToInt(number -> number) udpakker hver Integer, så et null-element fejler under udpakningen. Stream-behandling fjerner ikke tallenes intervalgrænser: En int-sum kan stadig få overflow.',
+      },
+    })),
+    b.matrix({
+      slug: 'unboxing-facts-mapper',
+      section: 'Counting and numeric summaries',
+      prompt: {
+        en: 'Is each statement about mapToInt and numeric summaries true or false? Look at the mapper in each case.',
+        da: 'Er hvert udsagn om mapToInt og numeriske opsummeringer sandt eller falsk? Se på mapperen i hvert tilfælde.',
+      },
+      rows: [
+        [
+          {
+            en: 'In numbers.stream().mapToInt(n -> n).sum(), mapToInt unboxes each Integer into a primitive int.',
+            da: 'I numbers.stream().mapToInt(n -> n).sum() udpakker mapToInt hver Integer til en primitiv int.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'In numbers.stream().mapToInt(n -> n).sum(), a null element fails during the unboxing.',
+            da: 'I numbers.stream().mapToInt(n -> n).sum() udløser et null-element en NullPointerException, når lambdaen forsøger at konvertere det til int.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'In numbers.stream().mapToInt(n -> 0).sum(), a null element is accepted, because the mapper never unboxes it.',
+            da: 'I numbers.stream().mapToInt(n -> 0).sum() accepteres et null-element, fordi mapperen aldrig udpakker det.',
+          },
+          0,
+        ],
+        [{ en: 'An int sum can still overflow.', da: 'En int-sum kan stadig få overflow.' }, 0],
+        [{ en: 'Stream processing removes the numeric range limits.', da: 'Stream-behandling fjerner tallenes intervalgrænser.' }, 1],
+      ],
+      explanation: {
+        en: 'In numbers.stream().mapToInt(n -> n).sum(), mapToInt unboxes each Integer, so a null element fails during unboxing. A mapper such as n -> 0 never unboxes the element and accepts a null. Stream processing does not remove numeric range limits: an int sum can still overflow.',
+        da: 'I numbers.stream().mapToInt(n -> n).sum() udpakker mapToInt hver Integer, så et null-element fejler under udpakningen. En mapper som n -> 0 udpakker aldrig elementet og accepterer null. Stream-behandling fjerner ikke tallenes intervalgrænser: En int-sum kan stadig få overflow.',
       },
     }),
 

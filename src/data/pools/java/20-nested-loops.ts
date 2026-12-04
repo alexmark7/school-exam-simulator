@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.20-nested-loops';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s05']);
 
 export const pool: NotePool = {
@@ -35,7 +37,7 @@ export const pool: NotePool = {
         da: 'Den ydre løkke gentages tre gange, så der er tre rækker. For hver række udskriver den indre løkke fem #-tegn, og println efter den indre løkke afslutter rækken.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'for-loop-roles',
       section: 'Nested `for` Loops',
       prompt: {
@@ -64,6 +66,37 @@ export const pool: NotePool = {
       explanation: {
         en: 'The outer loop repeats the rows, and for each row the inner loop runs its full count from the start. The two bounds are independent, so they need not be equal.',
         da: 'Den ydre løkke gentager rækkerne, og for hver række kører den indre løkke hele sit antal fra starten. De to grænser er uafhængige, så de behøver ikke være ens.',
+      },
+    })),
+    b.matrix({
+      slug: 'for-loop-roles-grid',
+      section: 'Nested `for` Loops',
+      prompt: {
+        en: 'A grid program uses two for loops: the outer loop counts the rows and the inner loop counts the columns. The inner loop is written inside the outer loop, and neither loop contains a break or a continue. Is each statement about this program true or false?',
+        da: 'Et gridprogram bruger to for-løkker: den ydre løkke tæller rækkerne, og den indre løkke tæller kolonnerne. Den indre løkke er skrevet inde i den ydre, og ingen af løkkerne indeholder break eller continue. Er hvert udsagn om programmet sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The outer loop controls the rows.', da: 'Den ydre løkke styrer rækkerne.' }, 0],
+        [
+          {
+            en: 'The inner loop runs through all columns for every iteration of the outer loop.',
+            da: 'Den indre løkke gennemløber alle kolonner for hver iteration af den ydre løkke.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'The inner loop starts again from its initial value for each new outer iteration.',
+            da: 'Den indre løkke starter forfra ved sin startværdi for hver ny iteration af den ydre løkke.',
+          },
+          0,
+        ],
+        [{ en: 'The inner loop runs only once in total.', da: 'Den indre løkke kører kun én gang i alt.' }, 1],
+        [{ en: 'Both loops must count to the same value.', da: 'Begge løkker skal tælle til den samme værdi.' }, 1],
+      ],
+      explanation: {
+        en: 'The outer loop repeats the rows, and for each row the inner loop runs through all its columns from the start. The two bounds are independent, so they need not be equal.',
+        da: 'Den ydre løkke gentager rækkerne, og for hver række gennemløber den indre løkke alle kolonnerne fra starten. De to grænser er uafhængige, så de behøver ikke være ens.',
       },
     }),
     b.match({
@@ -96,7 +129,7 @@ export const pool: NotePool = {
         da: 'Et 4 gange 4-grid kræver begge grænser på 4, print inde i den indre løkke og én println efter den indre løkke pr. række. At tælle row nedad fjerner sig fra stopbetingelsen.',
       },
     }),
-    b.categorise({
+    retire(b.categorise({
       slug: 'nested-or-single-task',
       section: 'Nested `for` Loops',
       prompt: {
@@ -121,6 +154,33 @@ export const pool: NotePool = {
       explanation: {
         en: 'A task needs two loops when every item of one series must be combined with every item of another, as in a grid or a table. Walking through a single series only needs one loop.',
         da: 'En opgave kræver to løkker, når hvert element i én serie skal kombineres med hvert element i en anden, som i et grid eller en tabel. Gennemløb af én serie kræver kun én løkke.',
+      },
+    })),
+    b.categorise({
+      slug: 'nested-or-single-task-fit',
+      section: 'Nested `for` Loops',
+      prompt: {
+        en: 'Sort each task by whether nested loops fit it best, or one loop is enough.',
+        da: 'Sortér hver opgave efter, om indlejrede løkker passer bedst, eller om én løkke er nok.',
+      },
+      categories: [
+        { en: 'Fits well with nested loops', da: 'Passer godt til indlejrede løkker' },
+        { en: 'One loop is enough', da: 'Én løkke er nok' },
+      ],
+      items: [
+        [{ en: 'Print a 5 by 5 grid of stars', da: 'Udskriv et 5 gange 5-grid af stjerner' }, 0],
+        [{ en: 'Print the numbers 1 to 10 on one line', da: 'Udskriv tallene 1 til 10 på én linje' }, 1],
+        [{ en: 'Print a multiplication table from 1 to 10', da: 'Udskriv en multiplikationstabel fra 1 til 10' }, 0],
+        [{ en: 'Sum all the numbers in an array', da: 'Læg alle tallene i et array sammen' }, 1],
+        [
+          { en: 'Print every seat in a cinema with rows and seats per row', da: 'Udskriv hvert sæde i en biograf med rækker og sæder pr. række' },
+          0,
+        ],
+        [{ en: 'Print the even numbers from 2 to 20', da: 'Udskriv de lige tal fra 2 til 20' }, 1],
+      ],
+      explanation: {
+        en: 'A task fits two nested loops best when every item of one series must be combined with every item of another, as in a grid or a table. A single counter can flatten such a task with division and remainder, but two counters express it directly. Walking through a single series only needs one loop.',
+        da: 'En opgave passer bedst med to indlejrede løkker, når hvert element i én serie skal kombineres med hvert element i en anden, som i et grid eller en tabel. Én tæller kan fladtrykke sådan en opgave med division og rest, men to tællere udtrykker den direkte. Gennemløb af én serie kræver kun én løkke.',
       },
     }),
     b.output({
@@ -150,8 +210,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The loops are sequential, not nested, so each runs four times one after the other and all eight stars land on a single line. Nesting the second loop inside the first is what creates rows.',
-        da: 'Løkkerne er sekventielle, ikke indlejrede, så hver kører fire gange efter hinanden, og alle otte stjerner havner på én linje. Det er indlejringen af den anden løkke inde i den første, der skaber rækker.',
+        en: 'The loops are sequential, not nested, so each runs four times one after the other and all eight stars land on a single line. Put the column loop inside the row loop and call println() after each column loop, so that every row ends on its own line.',
+        da: 'Løkkerne er sekventielle, ikke indlejrede, så hver kører fire gange efter hinanden, og alle otte stjerner havner på én linje. Læg kolonneløkken inde i rækkeløkken, og kald `println()` efter hver kolonneløkke, så hver række afsluttes på sin egen linje.',
       },
     }),
     b.bug({
@@ -199,8 +259,8 @@ export const pool: NotePool = {
       options: ['111\n222\n333', '123\n123\n123', '123', '111222333'],
       answer: 0,
       explanation: {
-        en: 'The inner loop prints the current value of row three times, because the code prints row and not col. col is reset to 1 inside the outer loop, so every row gets three digits.',
-        da: 'Den indre løkke udskriver den aktuelle værdi af row tre gange, fordi koden udskriver row og ikke col. col nulstilles til 1 inde i den ydre løkke, så hver række får tre cifre.',
+        en: 'The inner loop prints the current value of row three times, because the code prints row and not col. col is declared inside the outer loop, so it starts at 1 for every row and every row gets three digits.',
+        da: 'Den indre løkke udskriver den aktuelle værdi af row tre gange, fordi koden udskriver row og ikke col. col deklareres inde i den ydre løkke, så den starter ved 1 for hver række, og hver række får tre cifre.',
       },
     }),
     b.bug({
@@ -249,7 +309,7 @@ export const pool: NotePool = {
         da: 'While-versionen udskriver 1234 to gange, én gang pr. ydre iteration. Den ækvivalente for-version har samme start, grænse og stigning for begge tællere; at udskrive row i stedet for col eller bytte om på grænserne ændrer udskriften.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'while-reset-and-nesting',
       section: 'Nested `while` Loops',
       prompt: {
@@ -290,6 +350,48 @@ export const pool: NotePool = {
         en: 'A while loop does not reset anything by itself, so the inner counter must be assigned inside the outer loop. If it is declared outside, it keeps its final value and the inner loop runs only during the first row.',
         da: 'En while-løkke nulstiller ikke noget af sig selv, så den indre tæller skal tildeles inde i den ydre løkke. Deklareres den udenfor, beholder den sin sidste værdi, og den indre løkke kører kun i den første række.',
       },
+    })),
+    b.matrix({
+      slug: 'while-reset-and-nesting-declared-outside',
+      section: 'Nested `while` Loops',
+      prompt: {
+        en: 'A grid program uses two nested while loops, and the outer loop counts the rows. Is each statement about the counters true or false?',
+        da: 'Et gridprogram bruger to indlejrede while-løkker, og den ydre løkke tæller rækkerne. Er hvert udsagn om tællerne sandt eller falsk?',
+      },
+      rows: [
+        [
+          {
+            en: 'The inner counter must be reset to its start value for every outer iteration.',
+            da: 'Den indre tæller skal nulstilles til sin startværdi for hver ydre iteration.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'Declaring the inner counter before the outer loop, without resetting it inside, works just as well.',
+            da: 'At deklarere den indre tæller før den ydre løkke, uden at sætte den til 1 indeni, fungerer lige så godt.',
+          },
+          1,
+        ],
+        [
+          {
+            en: 'The outer counter is reset automatically after each inner loop.',
+            da: 'Den ydre tæller nulstilles automatisk efter hver indre løkke.',
+          },
+          1,
+        ],
+        [
+          {
+            en: 'If the inner loop never stops, the outer loop never reaches its next iteration.',
+            da: 'Hvis den indre løkke aldrig stopper, kommer den ydre løkke aldrig videre til sin næste iteration.',
+          },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'A while loop does not reset anything by itself, so the inner counter must be assigned inside the outer loop. If it is declared outside and never reset, it keeps its final value and the inner loop runs only during the first row. Declaring it outside and assigning 1 to it again before each inner loop would work as well.',
+        da: 'En while-løkke nulstiller ikke noget af sig selv, så den indre tæller skal tildeles inde i den ydre løkke. Deklareres den udenfor og sættes aldrig til 1 igen, beholder den sin sidste værdi, og den indre løkke kører kun i den første række. Deklareres den udenfor og sættes til 1 igen før hver indre løkke, virker det også.',
+      },
     }),
 
     b.matrix({
@@ -300,15 +402,15 @@ export const pool: NotePool = {
         da: 'En ydre for-løkke kører 2 gange, og dens indre løkke kører 4 gange for hver iteration af den ydre løkke. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
-        [{ en: 'The inner loop body runs 8 times in total.', da: 'Den indre løkkes krop udføres 8 gange i alt.' }, 0],
-        [{ en: 'The inner loop body runs 6 times in total.', da: 'Den indre løkkes krop udføres 6 gange i alt.' }, 1],
+        [{ en: 'The inner loop body runs 8 times in total.', da: 'Den indre løkkes indhold udføres 8 gange i alt.' }, 0],
+        [{ en: 'The inner loop body runs 6 times in total.', da: 'Den indre løkkes indhold udføres 6 gange i alt.' }, 1],
         [{ en: 'The inner loop runs 4 times for each outer iteration.', da: 'Den indre løkke kører 4 gange for hver ydre iteration.' }, 0],
-        [{ en: 'The outer loop body runs 8 times in total.', da: 'Den ydre løkkes krop udføres 8 gange i alt.' }, 1],
+        [{ en: 'The outer loop body runs 8 times in total.', da: 'Den ydre løkkes indhold udføres 8 gange i alt.' }, 1],
         [{ en: 'The total count is the product 2 × 4.', da: 'Det samlede antal er produktet 2 × 4.' }, 0],
       ],
       explanation: {
         en: 'The outer loop runs twice and the inner loop runs four times per row, so the inner body executes 2 × 4 = 8 times. The outer body runs only once per outer iteration, so twice in total.',
-        da: 'Den ydre løkke kører to gange, og den indre løkke kører fire gange pr. række, så den indre krop udføres 2 × 4 = 8 gange. Den ydre krop kører kun én gang pr. ydre iteration, altså to gange i alt.',
+        da: 'Den ydre løkke kører to gange, og den indre løkke kører fire gange pr. række, så den indre løkkes indhold udføres 2 × 4 = 8 gange. Den ydre løkkes indhold kører kun én gang pr. ydre iteration, altså to gange i alt.',
       },
     }),
     b.bug({
@@ -333,7 +435,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The inner body adds row × col for (1,1), (1,2), (2,1), (2,2), (3,1) and (3,2): 1 + 2 + 2 + 4 + 3 + 6 = 18. total is declared before the loops, so it accumulates across all rows.',
-        da: 'Den indre krop lægger row × col sammen for (1,1), (1,2), (2,1), (2,2), (3,1) og (3,2): 1 + 2 + 2 + 4 + 3 + 6 = 18. total er deklareret før løkkerne, så den akkumulerer på tværs af alle rækker.',
+        da: 'Den indre løkkes indhold lægger row × col sammen for (1,1), (1,2), (2,1), (2,2), (3,1) og (3,2): 1 + 2 + 2 + 4 + 3 + 6 = 18. total er deklareret før løkkerne, så den akkumulerer på tværs af alle rækker.',
       },
     }),
     b.typed({
@@ -362,8 +464,8 @@ export const pool: NotePool = {
       slug: 'reset-inner-counter',
       section: 'Nested `while` Loops',
       prompt: {
-        en: 'Write the declaration that resets the inner counter to 1 at the start of every outer iteration. Use col as the name.',
-        da: 'Skriv deklarationen, der nulstiller den indre tæller til 1 i starten af hver ydre iteration. Brug col som navn.',
+        en: 'Write the declaration that starts the inner counter at 1 at the start of every outer iteration. Use col as the name.',
+        da: 'Skriv deklarationen, der starter den indre tæller ved 1 i starten af hver ydre iteration. Brug col som navn.',
       },
       code: 'int row = 1;\nwhile (row <= 3) {\n{{answer}}\n    while (col <= 3) {\n        System.out.print("*");\n        col++;\n    }\n    System.out.println();\n    row++;\n}',
       expected: 'int col = 1;',
@@ -397,7 +499,7 @@ export const pool: NotePool = {
       line: 5,
       explanation: {
         en: 'Line 5 sets col back to 1 at the start of every inner iteration, so col++ can never carry the loop past 3. The reset belongs before the inner loop, not inside its body.',
-        da: 'Linje 5 sætter col tilbage til 1 i starten af hver indre iteration, så col++ aldrig kan føre løkken forbi 3. Nulstillingen hører til før den indre løkke, ikke inde i dens krop.',
+        da: 'Linje 5 sætter col tilbage til 1 i starten af hver indre iteration, så col++ aldrig kan føre løkken forbi 3. Nulstillingen hører til før den indre løkke, ikke inde i dens indhold.',
       },
     }),
 
@@ -506,7 +608,7 @@ export const pool: NotePool = {
       answers: { bound: 0, start: 1, compare: 2 },
       explanation: {
         en: 'The counter j starts at 1 and the while loop repeats while j <= 3. The outer loop also runs three times, so the inner body executes nine times in total.',
-        da: 'Tælleren j starter ved 1, og while-løkken gentages, mens j <= 3. Den ydre løkke kører også tre gange, så den indre krop udføres ni gange i alt.',
+        da: 'Tælleren j starter ved 1, og while-løkken gentages, mens j <= 3. Den ydre løkke kører også tre gange, så den indre løkkes indhold udføres ni gange i alt.',
       },
     }),
     b.output({
@@ -521,8 +623,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'For i = 1 the while loop prints j = 1 and j = 2. j is then reset inside the for loop, so i = 2 produces the same two lines before the method ends.',
-        da: 'For i = 1 udskriver while-løkken j = 1 og j = 2. Derefter nulstilles j inde i for-løkken, så i = 2 giver de samme to linjer, før koden slutter.',
+        en: 'For i = 1 the while loop prints j = 1 and j = 2. j is then reset inside the for loop, so the next row prints the same two j values with i now equal to 2.',
+        da: 'For i = 1 udskriver while-løkken j = 1 og j = 2. Derefter nulstilles j inde i for-løkken, så næste række udskriver de samme to j-værdier, nu med i lig med 2.',
       },
     }),
     b.annotate({
@@ -570,7 +672,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The inner while condition j <= 3 is false immediately because j starts at 5, so the inner body never runs. The outer loop still completes and prints one Row line per iteration.',
-        da: 'Den indre while-betingelse j <= 3 er falsk med det samme, fordi j starter ved 5, så den indre krop kører aldrig. Den ydre løkke fuldføres stadig og udskriver én Row-linje pr. iteration.',
+        da: 'Den indre while-betingelse j <= 3 er falsk med det samme, fordi j starter ved 5, så den indre løkkes indhold aldrig kører. Den ydre løkke fuldføres stadig og udskriver én Row-linje pr. iteration.',
       },
     }),
     b.matrix({
@@ -589,7 +691,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'Any loop type can be nested inside any other loop type. The inner loop is just a statement inside the outer loop body, so mixing while and for is normal.',
-        da: 'Enhver løkketype kan indlejres i enhver anden løkketype. Den indre løkke er blot en sætning inde i den ydre løkkekrop, så blanding af while og for er helt normalt.',
+        da: 'Enhver løkketype kan indlejres i enhver anden løkketype. Den indre løkke er blot en sætning inde i den ydre løkkes indhold, så blanding af while og for er helt normalt.',
       },
     }),
     // Loop Control
@@ -615,7 +717,7 @@ export const pool: NotePool = {
         da: 'continue springer kun resten af den aktuelle indre iteration over, så col 2 udskrives ikke, men den indre løkke fortsætter med 3 og 4. Derefter kører den ydre løkke samme sekvens en gang mere.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'break-continue-rules',
       section: 'Loop Control',
       prompt: {
@@ -640,13 +742,39 @@ export const pool: NotePool = {
         en: 'An unlabelled break or continue affects only the innermost loop. The inner loop ends or skips one iteration, and the outer loop then continues normally.',
         da: 'Et break eller continue uden label påvirker kun den inderste løkke. Den indre løkke slutter eller springer én iteration over, og den ydre løkke fortsætter derefter normalt.',
       },
+    })),
+    b.multi({
+      slug: 'break-continue-rules-inner-scope',
+      section: 'Loop Control',
+      prompt: {
+        en: 'The code has a for loop with another loop inside it. Which statements about break and continue are true? Select all that apply.',
+        da: 'Koden har en for-løkke med en anden løkke indeni. Hvilke udsagn om break og continue er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'A break without a label exits only the innermost loop or switch statement.', da: 'Et break uden label forlader kun den inderste løkke eller switch-sætning.' },
+        {
+          en: 'A continue without a label skips the rest of the current iteration of the innermost loop.',
+          da: 'Et continue uden label springer resten af den aktuelle iteration i den inderste løkke over.',
+        },
+        {
+          en: 'After a break in the inner loop, execution continues after the inner loop, still inside the current iteration of the outer loop.',
+          da: 'Efter et break i den indre løkke fortsætter koden efter den indre løkke, stadig inde i den aktuelle iteration af den ydre løkke.',
+        },
+        { en: 'A break in the inner loop exits both loops at once.', da: 'Et break i den indre løkke forlader begge løkker på én gang.' },
+        { en: 'A continue in the inner loop stops the outer loop.', da: 'Et continue i den indre løkke stopper den ydre løkke.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'An unlabelled break or continue affects only the innermost loop; a break inside a switch statement leaves that switch. The inner loop ends or skips one iteration, and the outer loop continues normally afterwards.',
+        da: 'Et break eller continue uden label påvirker kun den inderste løkke; et break i en switch-sætning forlader denne switch. Den indre løkke slutter eller springer én iteration over, og den ydre løkke fortsætter normalt bagefter.',
+      },
     }),
     b.single({
       slug: 'total-inner-executions',
       section: 'Loop Control',
       prompt: {
         en: 'An outer loop runs 12 times, and its inner loop runs 12 times for every outer iteration. How many times is the body of the inner loop executed in total?',
-        da: 'En ydre løkke kører 12 gange, og dens indre løkke kører 12 gange for hver iteration af den ydre løkke. Hvor mange gange udføres kroppen af den indre løkke i alt?',
+        da: 'En ydre løkke kører 12 gange, og dens indre løkke kører 12 gange for hver iteration af den ydre løkke. Hvor mange gange udføres den indre løkkes indhold i alt?',
       },
       options: [
         { en: '144', da: '144' },
@@ -657,7 +785,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The inner body runs once for every combination of outer and inner iteration, so the total is 12 × 12 = 144. Adding the two counts (24) ignores that the inner loop restarts for every outer iteration, and 132 is 11 × 12, an off-by-one answer.',
-        da: 'Den indre krop kører én gang for hver kombination af ydre og indre iteration, så det samlede antal er 12 × 12 = 144. At lægge de to tal sammen (24) overser, at den indre løkke starter forfra for hver ydre iteration, og 132 er 11 × 12, et off-by-one-svar.',
+        da: 'Den indre løkkes indhold kører én gang for hver kombination af ydre og indre iteration, så det samlede antal er 12 × 12 = 144. At lægge de to tal sammen (24) overser, at den indre løkke starter forfra for hver ydre iteration, og 132 er 11 × 12, et off-by-one-svar.',
       },
     }),
     b.single({
@@ -675,7 +803,7 @@ export const pool: NotePool = {
         },
         { en: 'It prints three rows of three stars.', da: 'Den udskriver tre rækker med tre stjerner.' },
         { en: 'It prints one row of three stars and then stops.', da: 'Den udskriver én række med tre stjerner og stopper derefter.' },
-        { en: 'It does not compile because the inner loop has no increment.', da: 'Den kan ikke kompilere, fordi den indre løkke ikke har nogen stigning.' },
+        { en: 'It does not compile because the inner loop has no increment.', da: 'Koden kan ikke kompileres, fordi den indre løkke ikke har nogen opdatering af tælleren.' },
       ],
       answer: 0,
       explanation: {
@@ -718,8 +846,8 @@ export const pool: NotePool = {
       slug: 'nested-cost-growth',
       section: 'Loop Control',
       prompt: {
-        en: 'Both loops run n times. The program takes 2 seconds for n = 10. Roughly how does the run time grow when n doubles to 20?',
-        da: 'Begge løkker kører n gange. Programmet tager 2 sekunder for n = 10. Hvordan vokser køretiden cirka, når n fordobles til 20?',
+        en: 'Both loops run n times, and every iteration of the inner loop costs the same, and that cost dominates the run time. The program takes 2 seconds for n = 10. Roughly how does the run time grow when n doubles to 20?',
+        da: 'Begge løkker kører n gange, og hver gentagelse i den indre løkke koster det samme, og denne pris dominerer køretiden. Programmet tager 2 sekunder for n = 10. Hvordan vokser køretiden cirka, når n fordobles til 20?',
       },
       options: [
         { en: 'To about 4 times as long, because the work is n × n.', da: 'Til cirka 4 gange så lang tid, fordi arbejdet er n × n.' },
@@ -729,8 +857,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The inner body runs n × n times, so doubling n multiplies the work by 2 × 2 = 4. The inner loop is not unchanged: it now runs 20 times per row instead of 10.',
-        da: 'Den indre krop kører n × n gange, så en fordobling af n ganger arbejdet med 2 × 2 = 4. Den indre løkke er ikke uændret: den kører nu 20 gange pr. række i stedet for 10.',
+        en: 'The inner body runs n × n times, so doubling n multiplies the work by 2 × 2 = 4. The inner loop is not unchanged: it now runs 20 times per row instead of 10. Since each inner iteration costs the same and dominates the run time, the run time grows by about that factor too.',
+        da: 'Den indre løkkes indhold kører n × n gange, så en fordobling af n ganger arbejdet med 2 × 2 = 4. Den indre løkke er ikke uændret: den kører nu 20 gange pr. række i stedet for 10. Da hver indre gentagelse koster det samme og dominerer køretiden, vokser køretiden også omtrent med den faktor.',
       },
     }),
     b.single({

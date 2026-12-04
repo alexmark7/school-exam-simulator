@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.14-if-statements';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s03']);
 
 export const pool: NotePool = {
@@ -34,8 +36,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An if condition must be a boolean expression. isReady already is one; count = 1 is an int assignment, 1 is an int literal, and "true" is a String, so none of those is a boolean.',
-        da: 'En if-betingelse skal være et boolean-udtryk. isReady er allerede et; count = 1 er en int-tildeling, 1 er et heltalsliteral, og "true" er en String, så ingen af dem er en boolean.',
+        en: 'An if condition must produce a boolean value. isReady already is one; count = 1 is an int assignment, 1 is an int literal, and "true" is a String, so none of those produces a boolean. A Boolean object is also accepted, because it is unboxed into a boolean.',
+        da: 'En if-betingelse skal give en boolean-værdi. isReady er allerede en; count = 1 er en int-tildeling, 1 er et heltalsliteral, og "true" er en String, så ingen af dem giver en boolean. Et Boolean-objekt accepteres også, fordi det pakkes ud til en boolean.',
       },
     }),
     b.bug({
@@ -52,7 +54,7 @@ export const pool: NotePool = {
         da: 'Semikolonnet efter betingelsen afslutter if-sætningen, så klammeparenteserne nedenunder udgør en almindelig blok, der altid kører. Fjern semikolonnet, så println bliver selve indholdet af if-sætningen.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'cold-condition',
       section: '`if`',
       prompt: {
@@ -67,6 +69,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'Below 10 means strictly less than 10. Choosing <= 10 would wrongly make 10 itself cold, so the boundary is what matters.',
         da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret.',
+      },
+    })),
+    b.typed({
+      slug: 'cold-condition-equivalents',
+      section: '`if`',
+      prompt: {
+        en: 'Write the condition so the block runs only when temperature is below 10. Use the variable temperature. One comparison is enough.',
+        da: 'Skriv betingelsen, så blokken kun kører, når temperature er under 10. Brug variablen temperature. Én sammenligning er nok.',
+      },
+      code: 'static boolean isCold(int temperature) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
+      expected: 'temperature < 10',
+      alternatives: ['temperature <= 9', '10 > temperature', '9 >= temperature', '!(temperature >= 10)'],
+      codeCheck:
+        'public class Main {\n    static boolean isCold(int temperature) {\n        if ({{answer}}) {\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        if (!isCold(9)) throw new AssertionError("9 should be cold");\n        if (!isCold(-20)) throw new AssertionError("-20 should be cold");\n        if (isCold(10)) throw new AssertionError("10 must not be cold");\n        if (isCold(25)) throw new AssertionError("25 must not be cold");\n    }\n}',
+      explanation: {
+        en: 'Below 10 means strictly less than 10. Choosing <= 10 would wrongly make 10 itself cold, so the boundary is what matters. The negated form !(temperature >= 10) says the same thing for an int temperature.',
+        da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret. Den negationerede form !(temperature >= 10) siger det samme for en int-temperature.',
       },
     }),
 
@@ -102,8 +121,8 @@ export const pool: NotePool = {
       slug: 'if-else-branches',
       section: '`if` and `else`',
       prompt: {
-        en: 'Is each statement about if and else true or false?',
-        da: 'Er hvert udsagn om if og else sandt eller falsk?',
+        en: 'Is each statement about if and else true or false? The statements assume a condition that evaluates normally, without an exception.',
+        da: 'Er hvert udsagn om if og else sandt eller falsk? Udsagnene antager, at betingelsen evalueres normalt, uden en undtagelse.',
       },
       rows: [
         [{ en: 'Exactly one of the two blocks runs.', da: 'Præcis én af de to blokke kører.' }, 0],
@@ -112,11 +131,11 @@ export const pool: NotePool = {
         [{ en: 'An else block must follow every if.', da: 'En else-blok skal følge efter enhver if.' }, 1],
       ],
       explanation: {
-        en: 'if and else are two exclusive branches: else runs only when the condition is false. An if without else is perfectly legal, and the two blocks can never both run in one pass.',
-        da: 'if og else er to gensidigt udelukkende grene: else kører kun, når betingelsen er falsk. En if uden else er helt lovlig, og de to blokke kan aldrig begge køre i samme gennemløb.',
+        en: 'if and else are two exclusive branches: Java chooses one of them and runs only that one, and else runs only when the condition is false. An if without else is perfectly legal, and the two blocks can never both run in one pass.',
+        da: 'if og else er to gensidigt udelukkende grene: Java vælger én af dem og kører kun den, og else kører kun, når betingelsen er falsk. En if uden else er helt lovlig, og de to blokke kan aldrig begge køre i samme gennemløb.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'minor-or-adult',
       section: '`if` and `else`',
       prompt: {
@@ -134,8 +153,32 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static String category(int age) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (!"Minor".equals(category(17))) throw new AssertionError("17");\n        if (!"Minor".equals(category(0))) throw new AssertionError("0");\n        if (!"Adult".equals(category(18))) throw new AssertionError("18");\n        if (!"Adult".equals(category(65))) throw new AssertionError("65");\n    }\n}',
       explanation: {
-        en: 'The if branch returns "Minor" for ages below 18, and the else branch handles every other age, so 18 itself is "Adult". return ends the method, so only one branch can run.',
-        da: 'if-grenen returnerer "Minor" for alderen under 18, og else-grenen tager sig af alle andre aldre, så 18 selv er "Adult". return afslutter metoden, så kun én gren kan køre.',
+        en: 'The if branch returns "Minor" for ages below 18, and the else branch handles every other age, so 18 itself is "Adult". Java chooses one branch and runs only that one, whether or not the branch returns.',
+        da: 'if-grenen returnerer "Minor" for alderen under 18, og else-grenen tager sig af alle andre aldre, så 18 selv er "Adult". Java vælger én gren og kører kun den, uanset om grenen returnerer.',
+      },
+    })),
+    b.typed({
+      slug: 'minor-or-adult-forms',
+      section: '`if` and `else`',
+      prompt: {
+        en: 'Write an if-else that returns "Minor" when age is below 18 and "Adult" otherwise. Use return statements. The two branches may be written with or without braces.',
+        da: 'Skriv en if-else, der returnerer "Minor", når age er under 18, og "Adult" ellers. Brug return-sætninger. De to grene må skrives med eller uden klammeparenteser.',
+      },
+      code: 'static String category(int age) {\n{{answer}}\n}',
+      expected: 'if (age < 18) {\n    return "Minor";\n} else {\n    return "Adult";\n}',
+      alternatives: [
+        'if (age < 18) return "Minor"; else return "Adult";',
+        'if (age <= 17) {\n    return "Minor";\n} else {\n    return "Adult";\n}',
+        'if (18 > age) {\n    return "Minor";\n} else {\n    return "Adult";\n}',
+        'if (age >= 18) {\n    return "Adult";\n} else {\n    return "Minor";\n}',
+        'if (age >= 18) return "Adult"; else return "Minor";',
+        'if (age <= 17) return "Minor"; else return "Adult";',
+      ],
+      codeCheck:
+        'public class Main {\n    static String category(int age) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (!"Minor".equals(category(17))) throw new AssertionError("17");\n        if (!"Minor".equals(category(0))) throw new AssertionError("0");\n        if (!"Adult".equals(category(18))) throw new AssertionError("18");\n        if (!"Adult".equals(category(65))) throw new AssertionError("65");\n    }\n}',
+      explanation: {
+        en: 'The if branch returns "Minor" for ages below 18, and the else branch handles every other age, so 18 itself is "Adult". Java chooses one branch and runs only that one, whether or not the branch returns, and the braces around a single statement are optional.',
+        da: 'if-grenen returnerer "Minor" for alderen under 18, og else-grenen tager sig af alle andre aldre, så 18 selv er "Adult". Java vælger én gren og kører kun den, uanset om grenen returnerer, og klammeparenteserne omkring én sætning er valgfrie.',
       },
     }),
     b.bug({
@@ -197,7 +240,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: '49 fails both tests, so neither branch runs and control reaches the final else, which prints Low. The else needs no condition of its own.',
-        da: '49 fejler begge tests, så ingen af grenene kører, og udførelsen når den sidste else, som udskriver Low. else kræver ikke sin egen betingelse.',
+        da: 'Begge betingelser er falske for 49, så ingen af grenene kører, og udførelsen når den sidste else, som udskriver Low. else kræver ikke sin egen betingelse.',
       },
     }),
     b.matrix({
@@ -222,18 +265,18 @@ export const pool: NotePool = {
       slug: 'threshold-skips-grade',
       section: '`else if`',
       prompt: {
-        en: 'A score of 65 should print "Middle", but it prints "Low". Mark the line with the bug.',
-        da: 'En score på 65 skal udskrive "Middle", men den udskriver "Low". Markér linjen med fejlen.',
+        en: 'The Middle grade covers the scores from 60 to 89. A score of 65 should print "Middle", but it prints "Low". Mark the line with the bug.',
+        da: 'Middelkarakteren dækker scorerne fra 60 til 89. En score på 65 skal udskrive "Middle", men den udskriver "Low". Markér linjen med fejlen.',
       },
       code: 'static void grade(int score) {\n    if (score >= 90) {\n        System.out.println("Top");\n    } else if (score >= 70) {\n        System.out.println("Middle");\n    } else {\n        System.out.println("Low");\n    }\n}',
       line: 4,
       explanation: {
-        en: 'The middle threshold of 70 is too high: 65 fails it and falls through to else. Lower it so 65 passes, for example to 60, while 90 and above still prints Top.',
-        da: 'Den midterste grænse på 70 er for høj: 65 fejler den og falder igennem til else. Sænk den, så 65 består, for eksempel til 60, mens 90 og derover stadig udskriver Top.',
+        en: 'The middle threshold of 70 is too high: 65 fails it and falls through to else. The Middle range is 60 to 89, so lower the threshold to 60: then 65 prints Middle, while 90 and above still prints Top.',
+        da: 'Den midterste grænse på 70 er for høj: 65 fejler den og falder igennem til else. Middle-området er 60 til 89, så sænk grænsen til 60: så udskriver 65 Middle, mens 90 og derover stadig udskriver Top.',
       },
     }),
 
-    b.typed({
+    retire(b.typed({
       slug: 'middle-range-condition',
       section: '`else if`',
       prompt: {
@@ -248,6 +291,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'A condition with two bounds uses &&: at least 10 and below 100. Because the first branch already handled x < 10, x < 100 alone would also work here.',
         da: 'En betingelse med to grænser bruger &&: mindst 10 og under 100. Fordi den første gren allerede har taget x < 10, ville x < 100 alene også virke her.',
+      },
+    })),
+    b.typed({
+      slug: 'middle-range-condition-equivalents',
+      section: '`else if`',
+      prompt: {
+        en: 'The first branch handles values below 10 and the last branch handles 100 and above. Write the condition for the middle branch, so it covers 10 to 99. The lower bound does not have to be checked again.',
+        da: 'Den første gren tager værdier under 10, og den sidste gren tager 100 og derover. Skriv betingelsen til den midterste gren, så den dækker 10 til 99. Den nedre grænse behøver ikke tjekkes igen.',
+      },
+      code: 'static String size(int x) {\n    if (x < 10) {\n        return "Small";\n    } else if ({{answer}}) {\n        return "Medium";\n    } else {\n        return "Large";\n    }\n}',
+      expected: 'x >= 10 && x < 100',
+      alternatives: ['x < 100', 'x >= 10 && 100 > x', '10 <= x && x < 100', 'x > 9 && x < 100', 'x <= 99'],
+      codeCheck:
+        'public class Main {\n    static String size(int x) {\n        if (x < 10) {\n            return "Small";\n        } else if ({{answer}}) {\n            return "Medium";\n        } else {\n            return "Large";\n        }\n    }\n\n    public static void main(String[] args) {\n        if (!"Small".equals(size(9))) throw new AssertionError("9");\n        if (!"Medium".equals(size(10))) throw new AssertionError("10");\n        if (!"Medium".equals(size(99))) throw new AssertionError("99");\n        if (!"Large".equals(size(100))) throw new AssertionError("100");\n        if (!"Large".equals(size(500))) throw new AssertionError("500");\n    }\n}',
+      explanation: {
+        en: 'A condition with two bounds uses &&: at least 10 and below 100. Because the first branch already handled x < 10, the middle branch does not have to check the lower bound again, so x < 100 and x <= 99 work here as well.',
+        da: 'En betingelse med to grænser bruger &&: mindst 10 og under 100. Fordi den første gren allerede har taget x < 10, behøver den midterste gren ikke tjekke den nedre grænse igen, så x < 100 og x <= 99 også virker her.',
       },
     }),
 
@@ -299,8 +359,8 @@ export const pool: NotePool = {
       slug: 'negation-boundary',
       section: 'Logical Operators',
       prompt: {
-        en: 'Which condition is equivalent to !(age >= 18)?',
-        da: 'Hvilken betingelse svarer til !(age >= 18)?',
+        en: 'Which condition is equivalent to !(age >= 18)? age is an int.',
+        da: 'age er en int. Hvilken betingelse svarer til !(age >= 18)?',
       },
       options: [
         { en: 'age < 18', da: 'age < 18' },
@@ -310,8 +370,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '!(age >= 18) is true exactly when age is below 18. age <= 18 would still be true for 18, and age != 18 is true for 20 as well.',
-        da: '!(age >= 18) er sand præcis når age er under 18. age <= 18 ville stadig være sand for 18, og age != 18 er også sand for 20.',
+        en: '!(age >= 18) is true exactly when age is below 18. age <= 18 would still be true for 18, and age != 18 is true for 20 as well. This holds for an int age: for a floating-point NaN, !(age >= 18) is true while age < 18 is false.',
+        da: '!(age >= 18) er sand præcis når age er under 18. age <= 18 ville stadig være sand for 18, og age != 18 er også sand for 20. Det gælder for en int-age: for et flydende NaN er !(age >= 18) sand, mens age < 18 er falsk.',
       },
     }),
     b.multi({
@@ -338,8 +398,8 @@ export const pool: NotePool = {
       slug: 'operator-meanings',
       section: 'Logical Operators',
       prompt: {
-        en: 'Match each operator with the rule it applies to two conditions.',
-        da: 'Match hver operator med den regel, den anvender på to betingelser.',
+        en: 'Match each operator with the rule it applies to its operands.',
+        da: 'Match hver operator med den regel, den anvender på sine operander.',
       },
       pairs: [
         [{ code: '&&' }, { en: 'Both conditions must be true', da: 'Begge betingelser skal være sande' }],
@@ -355,17 +415,17 @@ export const pool: NotePool = {
       slug: 'or-lets-license-through',
       section: 'Logical Operators',
       prompt: {
-        en: 'canDrive(16, true) should be false, because 16-year-olds may not drive. Mark the line with the bug.',
-        da: 'canDrive(16, true) skal være false, fordi 16-årige ikke må køre bil. Markér linjen med fejlen.',
+        en: 'canDrive(16, true) should be false, because this program requires both an age of at least 18 and a license. Mark the line with the bug.',
+        da: 'canDrive(16, true) skal være false, fordi programmet kræver både en alder på mindst 18 og et kørekort. Markér linjen med fejlen.',
       },
       code: 'static boolean canDrive(int age, boolean hasLicense) {\n    if (age >= 18 || hasLicense) {\n        return true;\n    } else {\n        return false;\n    }\n}',
       line: 2,
       explanation: {
-        en: '|| accepts anyone who is either an adult or holds a license, so a 16-year-old with a license passes. The two requirements must both hold, which needs &&.',
-        da: '|| accepterer alle, der enten er voksne eller har kørekort, så en 16-årig med kørekort slipper igennem. Begge krav skal være opfyldt, og det kræver &&.',
+        en: '|| accepts anyone who is either an adult or holds a license, so a 16-year-old with a license passes. The program requires both an age of at least 18 and a license, which needs &&.',
+        da: '|| accepterer alle, der enten er voksne eller har kørekort, så en 16-årig med kørekort slipper igennem. Programmet kræver både en alder på mindst 18 og et kørekort, og det kræver &&.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'adult-with-license',
       section: 'Logical Operators',
       prompt: {
@@ -380,6 +440,28 @@ export const pool: NotePool = {
       explanation: {
         en: '&& requires both sides to be true, which is exactly the rule: adult and licensed. Using || would let a licensed child or an unlicensed adult through.',
         da: '&& kræver, at begge sider er sande, hvilket præcis er reglen: myndig og med kørekort. Med || ville et barn med kørekort eller en voksen uden kørekort slippe igennem.',
+      },
+    })),
+    b.typed({
+      slug: 'adult-with-license-equivalents',
+      section: 'Logical Operators',
+      prompt: {
+        en: 'Write the condition so the block runs only when age is at least 18 and hasLicense is true. The two parts may be written in either order.',
+        da: 'Skriv betingelsen, så blokken kun kører, når age er mindst 18, og hasLicense er true. De to dele må skrives i begge rækkefølger.',
+      },
+      code: 'static boolean mayDrive(int age, boolean hasLicense) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
+      expected: 'age >= 18 && hasLicense',
+      alternatives: [
+        'hasLicense && age >= 18',
+        '18 <= age && hasLicense',
+        'age > 17 && hasLicense',
+        'hasLicense && 18 <= age',
+      ],
+      codeCheck:
+        'public class Main {\n    static boolean mayDrive(int age, boolean hasLicense) {\n        if ({{answer}}) {\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        if (!mayDrive(18, true)) throw new AssertionError("18 with license");\n        if (!mayDrive(40, true)) throw new AssertionError("40 with license");\n        if (mayDrive(17, true)) throw new AssertionError("17 with license");\n        if (mayDrive(18, false)) throw new AssertionError("18 without license");\n        if (mayDrive(17, false)) throw new AssertionError("17 without license");\n    }\n}',
+      explanation: {
+        en: '&& requires both sides to be true, which is exactly the rule: adult and licensed. The two sides may be written in either order. Using || would let a licensed child or an unlicensed adult through.',
+        da: '&& kræver, at begge sider er sande, hvilket præcis er reglen: myndig og med kørekort. De to sider må skrives i begge rækkefølger. Med || ville et barn med kørekort eller en voksen uden kørekort slippe igennem.',
       },
     }),
     b.categorise({
@@ -422,8 +504,8 @@ export const pool: NotePool = {
       slug: 'compare-contents-with-equals',
       section: 'Strings in `if` Statements',
       prompt: {
-        en: 'Which expression correctly checks whether the String name has the same text as "Alex"?',
-        da: 'Hvilket udtryk kontrollerer korrekt, om String-variablen name har samme tekst som "Alex"?',
+        en: 'name is not null. Which expression correctly checks whether the String name has the same text as "Alex"?',
+        da: 'name er ikke null. Hvilket udtryk kontrollerer korrekt, om String-variablen name har samme tekst som "Alex"?',
       },
       options: [
         { en: 'name.equals("Alex")', da: 'name.equals("Alex")' },
@@ -473,8 +555,8 @@ export const pool: NotePool = {
       slug: 'role-check',
       section: 'Strings in `if` Statements',
       prompt: {
-        en: 'Write the condition so the block runs when role has the text "admin". Compare with equals.',
-        da: 'Skriv betingelsen, så blokken kører, når role har teksten "admin". Sammenlign med equals.',
+        en: 'role is not null. Write the condition so the block runs when role has the text "admin". Compare with equals.',
+        da: 'role er ikke null. Skriv betingelsen, så blokken kører, når role har teksten "admin". Sammenlign med equals.',
       },
       code: 'static boolean isAdmin(String role) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
       expected: 'role.equals("admin")',
@@ -502,8 +584,8 @@ export const pool: NotePool = {
       slug: 'weekend-or-condition',
       section: 'Strings in `if` Statements',
       prompt: {
-        en: 'Write the condition so the block runs when day is "Saturday" or day is "Sunday". Use equals.',
-        da: 'Skriv betingelsen, så blokken kører, når day er "Saturday", eller når day er "Sunday". Brug equals.',
+        en: 'day is not null. Write the condition so the block runs when day is "Saturday" or day is "Sunday". Use equals.',
+        da: 'day er ikke null. Skriv betingelsen, så blokken kører, når day er "Saturday", eller når day er "Sunday". Brug equals.',
       },
       code: 'static boolean isWeekend(String day) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
       expected: 'day.equals("Saturday") || day.equals("Sunday")',

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.24-records';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s07']);
 
 export const pool: NotePool = {
@@ -87,7 +89,7 @@ export const pool: NotePool = {
         da: 'Argumenterne sendes i den rækkefølge, komponenterne er deklareret, så true ender i age og 20 i isStudent. Kaldet skal være new Person("Mia", 20, true).',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'record-declaration-facts',
       section: 'Creating a Record',
       prompt: {
@@ -119,6 +121,43 @@ export const pool: NotePool = {
       explanation: {
         en: 'A record is a template, and every new ... creates a separate instance from it. The declaration itself stores no data, and the call follows the component order.',
         da: 'En record er en skabelon, og hvert new ... opretter en separat instans ud fra den. Selve deklarationen gemmer ingen data, og kaldet følger komponenternes rækkefølge.',
+      },
+    })),
+    b.matrix({
+      slug: 'record-declaration-facts-scope',
+      section: 'Creating a Record',
+      prompt: {
+        en: 'Book is declared as record Book(String title, String author, int year). Is each statement about where a record may be declared, and about creating records, true or false?',
+        da: 'Book er deklareret som record Book(String title, String author, int year). Er hvert udsagn om, hvor en record kan erklæres, og om at oprette records sandt eller falsk?',
+      },
+      rows: [
+        [
+          {
+            en: 'A record may be declared outside main(), for example as a type on the top level.',
+            da: 'En record kan erklæres uden for main(), for eksempel som en type på øverste niveau.',
+          },
+          0,
+        ],
+        [
+          { en: 'Each new Book(...) creates a new instance of Book.', da: 'Hvert new Book(...) opretter en ny instans af Book.' },
+          0,
+        ],
+        [
+          { en: 'The record declaration creates one shared object that every variable of that type refers to.', da: 'Record-deklarationen opretter ét fælles objekt, som alle variabler af den type peger på.' },
+          1,
+        ],
+        [
+          { en: 'new Book("The Hobbit", "J.R.R. Tolkien", 1937) passes the values in declaration order.', da: 'new Book("The Hobbit", "J.R.R. Tolkien", 1937) sender værdierne i deklarationens rækkefølge.' },
+          0,
+        ],
+        [
+          { en: 'A record may be declared in its own file instead of in the same file as main().', da: 'En record kan deklareres i sin egen fil i stedet for i samme fil som main().' },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'A record is a template, and every new ... creates a separate instance from it. The declaration itself stores no data, and the call follows the component order. A record can also be declared inside a method body, but then it is local to that method.',
+        da: 'En record er en skabelon, og hvert new ... opretter en separat instans ud fra den. Selve deklarationen gemmer ingen data, og kaldet følger komponenternes rækkefølge. En record kan også erklæres inde i en metoderump, men så er den lokal for den metode.',
       },
     }),
     b.annotate({
@@ -318,7 +357,7 @@ export const pool: NotePool = {
         da: 'Recorden gemmer en reference til den samme ArrayList, så ændringen via names kan ses gennem team.members(). Recordens uforanderlighed er altså ikke dyb.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'defensive-copy-purpose',
       section: 'Mutable Components',
       prompt: {
@@ -349,6 +388,38 @@ export const pool: NotePool = {
         en: 'List.copyOf makes a separate list that cannot be changed through team.members(). The list variable that was passed in is unchanged and still mutable.',
         da: 'List.copyOf laver en separat liste, som ikke kan ændres gennem team.members(). Den liste, der blev sendt ind, er uændret og stadig foranderlig.',
       },
+    })),
+    b.single({
+      slug: 'defensive-copy-purpose-unmodifiable-list',
+      section: 'Mutable Components',
+      prompt: {
+        en: 'A Team record has the constructor members = List.copyOf(members). The caller passes a mutable list that is not null and holds no null elements. What does this achieve?',
+        da: 'En Team-record har konstruktøren members = List.copyOf(members). Den kaldende kode sender en foranderlig liste ind, der ikke er null og ikke indeholder null-elementer. Hvad opnår det?',
+      },
+      code: 'record Team(List<String> members) {\n    Team {\n        members = List.copyOf(members);\n    }\n}',
+      options: [
+        {
+          en: 'The record keeps an unmodifiable list, so later changes to the original list are not visible.',
+          da: 'Recorden beholder en liste, der ikke kan ændres, så senere ændringer i den oprindelige liste ikke ses.',
+        },
+        {
+          en: 'The original list becomes unmodifiable for the code that created it.',
+          da: 'Den oprindelige liste bliver uforanderlig for den kode, der oprettede den.',
+        },
+        {
+          en: 'The caller can no longer add elements to the list variable it passed in.',
+          da: 'Den kaldende kode kan ikke længere tilføje elementer til den liste, den sendte ind.',
+        },
+        {
+          en: 'The list is printed without square brackets.',
+          da: 'Listen bliver udskrevet uden kantede parenteser.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'List.copyOf makes a separate list that cannot be changed through team.members(). The list variable that was passed in is unchanged and still mutable. The copy is shallow, so mutable elements inside the list are still shared with the original.',
+        da: 'List.copyOf laver en separat liste, som ikke kan ændres gennem team.members(). Den liste, der blev sendt ind, er uændret og stadig foranderlig. Kopien er overfladisk, så foranderlige elementer inde i listen deles stadig med originalen.',
+      },
     }),
     b.typed({
       slug: 'copy-of-in-constructor',
@@ -362,11 +433,11 @@ export const pool: NotePool = {
       codeCheck:
         'import java.util.*;\n\nrecord Team(List<String> members) {\n    Team {\n        {{answer}}\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add("Alice");\n        Team team = new Team(names);\n        names.add("Bob");\n        if (team.members().size() != 1) throw new AssertionError("copy not taken");\n        try {\n            team.members().add("Carol");\n            throw new AssertionError("list still modifiable");\n        } catch (UnsupportedOperationException e) {\n            // expected\n        }\n        Team other = new Team(List.of("A", "B"));\n        if (other.members().size() != 2) throw new AssertionError("other list");\n    }\n}',
       explanation: {
-        en: 'In this constructor block the component is assigned by name. List.copyOf gives an unmodifiable copy; without it the record keeps the caller\u2019s mutable list.',
-        da: 'I denne konstruktørblok tildeles komponenten ved navn. List.copyOf giver en uforanderlig kopi; uden den beholder recorden den liste, som den kaldende kode kan ændre.',
+        en: 'Reassign the parameter members. List.copyOf returns an unmodifiable list, and the compact constructor then initialises the field from that parameter; without the assignment the record keeps the caller\u2019s mutable list.',
+        da: 'Tildel parameteren members den nye liste. List.copyOf returnerer en uforanderlig liste, og den kompakte konstruktør bruger derefter parameteren til at initialisere feltet; uden tildelingen beholder recorden den liste, som den kaldende kode kan ændre.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'mutable-component-statements',
       section: 'Mutable Components',
       prompt: {
@@ -397,6 +468,41 @@ export const pool: NotePool = {
         en: 'A record is only shallowly immutable: copying the list protects the list itself, but mutable elements inside it still need their own copies.',
         da: 'En record er kun overfladisk uforanderlig: en kopi af listen beskytter listen selv, men foranderlige elementer inde i den skal stadig kopieres hver for sig.',
       },
+    })),
+    b.multi({
+      slug: 'mutable-component-statements-list-component',
+      section: 'Mutable Components',
+      prompt: {
+        en: 'A record Team has a List<String> component, and the caller passes an ArrayList<String> to the constructor. Which statements are true? Select all that apply.',
+        da: 'En record Team har en List<String>-komponent, og den kaldende kode sender en ArrayList<String> ind i konstruktøren. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      options: [
+        {
+          en: 'Changing the original list after construction can change what team.members() returns.',
+          da: 'Ændringer i den oprindelige liste efter oprettelsen kan ses gennem team.members().',
+        },
+        {
+          en: 'In the compact constructor, members = List.copyOf(members); assigns the copy to the component.',
+          da: 'I den kompakte konstruktør tildeler members = List.copyOf(members); kopien til komponenten.',
+        },
+        {
+          en: 'The record\u2019s List component can be assigned a new list after construction.',
+          da: 'Recordens List-komponent kan tildeles en ny liste efter oprettelsen.',
+        },
+        {
+          en: 'List.copyOf also protects against later changes to mutable objects inside the list.',
+          da: 'List.copyOf beskytter også mod senere ændringer af foranderlige objekter inde i listen.',
+        },
+        {
+          en: 'A record with a mutable component is deeply immutable.',
+          da: 'En record med en foranderlig komponent er dybt uforanderlig.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'A record is only shallowly immutable: copying the list protects the list itself, but mutable elements inside it still need their own copies. List.copyOf returns a new unmodifiable list; it is the assignment to members that stores it in the record.',
+        da: 'En record er kun overfladisk uforanderlig: en kopi af listen beskytter listen selv, men foranderlige elementer inde i den skal stadig kopieres hver for sig. List.copyOf returnerer en ny uforanderlig liste; det er tildelingen til members, der gemmer den i recorden.',
+      },
     }),
 
     b.bug({
@@ -409,8 +515,8 @@ export const pool: NotePool = {
       code: 'import java.util.List;\n\nrecord Team(List<String> members) {\n    Team {\n        List.copyOf(members);\n    }\n}',
       line: 5,
       explanation: {
-        en: 'List.copyOf creates a copy, but line 5 throws it away. The constructor block must assign it to the component: members = List.copyOf(members);',
-        da: 'List.copyOf opretter en kopi, men linje 5 kaster den væk. Konstruktørblokken skal tildele den til komponenten: members = List.copyOf(members);',
+        en: 'List.copyOf creates a copy, but line 5 throws it away. Reassign the parameter members: members = List.copyOf(members); The compact constructor then initialises the field from that parameter.',
+        da: 'List.copyOf opretter en kopi, men linje 5 kaster den væk. Tildel parameteren members den nye liste: members = List.copyOf(members); Den kompakte konstruktør bruger derefter parameteren til at initialisere feltet.',
       },
     }),
 
@@ -427,8 +533,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A record has a built-in readable output: the type name, then every component as name=value in square brackets, in declaration order.',
-        da: 'En record har en indbygget læsbar udskrift: typenavnet og derefter hver komponent som navn=værdi i kantede parenteser, i deklarationens rækkefølge.',
+        en: 'In the JDK, a record has a built-in readable output: the type name, then every component as name=value in square brackets, in declaration order. The exact format is a detail of the implementation.',
+        da: 'I JDK\u2019et har en record en indbygget læsbar udskrift: typenavnet og derefter hver komponent som navn=værdi i kantede parenteser, i deklarationens rækkefølge. Det præcise format er en detalje i implementeringen.',
       },
     }),
     b.match({
@@ -469,7 +575,7 @@ export const pool: NotePool = {
       },
     }),
 
-    b.multi({
+    retire(b.multi({
       slug: 'printed-form-contents',
       section: 'Printing Records',
       prompt: {
@@ -487,6 +593,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The built-in output is Type[first=value, second=value, ...] in declaration order, with every component shown. It does not print an address the way a plain class does.',
         da: 'Den indbyggede udskrift er Type[første=værdi, anden=værdi, ...] i deklarationens rækkefølge med alle komponenter. Den udskriver ikke en adresse, som en almindelig klasse gør.',
+      },
+    })),
+    b.multi({
+      slug: 'printed-form-contents-jdk',
+      section: 'Printing Records',
+      prompt: {
+        en: 'For this record, using the JDK-generated toString(), which statements describe the displayed output? Select all that apply.',
+        da: 'Hvilke udsagn beskriver udskriften for denne record med JDK\u2019ets genererede `toString()`? Vælg alle, der passer.',
+      },
+      code: 'record Book(String title, String author, int year) {}\n\npublic class Main {\n    public static void main(String[] args) {\n        Book book = new Book("The Hobbit", "J.R.R. Tolkien", 1937);\n        System.out.println(book);\n    }\n}',
+      options: [
+        { en: 'It starts with the record type name.', da: 'Den starter med record-typens navn.' },
+        { en: 'It lists each component as name=value.', da: 'Den viser hver komponent som navn=værdi.' },
+        { en: 'The components appear in declaration order.', da: 'Komponenterne står i deklarationens rækkefølge.' },
+        { en: 'It shows the object\u2019s memory address.', da: 'Den viser objektets hukommelsesadresse.' },
+        { en: 'It includes only the components that are not null.', da: 'Den medtager kun de komponenter, der ikke er null.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The generated toString() of this record prints the type name and each component as name=value in declaration order: Book[title=The Hobbit, author=J.R.R. Tolkien, year=1937]. The exact format is a detail of the JDK implementation, and a plain class prints an address instead.',
+        da: 'Den genererede toString() for denne record udskriver typenavnet og hver komponent som navn=værdi i deklarationens rækkefølge: Book[title=The Hobbit, author=J.R.R. Tolkien, year=1937]. Det præcise format er en detalje i JDK-implementeringen, og en almindelig klasse udskriver i stedet en adresse.',
       },
     }),
 
@@ -519,8 +646,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Two records are equal when all corresponding component values are equal. Order matters: Point(3, 7) is not the same as Point(7, 3), and two separately created records with the same values are equal.',
-        da: 'To records er ens, når alle tilsvarende komponentværdier er ens. Rækkefølgen betyder noget: Point(3, 7) er ikke det samme som Point(7, 3), og to separat oprettede records med samme værdier er ens.',
+        en: 'Two records of the same type are equal when all corresponding component values are equal. Order matters: Point(3, 7) is not the same as Point(7, 3), and two separately created records with the same values are equal.',
+        da: 'To records af samme type er ens, når alle tilsvarende komponentværdier er ens. Rækkefølgen betyder noget: Point(3, 7) er ikke det samme som Point(7, 3), og to separat oprettede records med samme værdier er ens.',
       },
     }),
 
@@ -557,8 +684,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Two records are equal only when every corresponding value is equal. Title and author match, but 1938 is not 1937, so the result is false.',
-        da: 'To records er kun ens, når alle tilsvarende værdier er ens. Title og author passer, men 1938 er ikke 1937, så resultatet er false.',
+        en: 'Two records of the same type are equal only when every corresponding value is equal. Title and author match, but 1938 is not 1937, so the result is false.',
+        da: 'To records af samme type er kun ens, når alle tilsvarende værdier er ens. Title og author passer, men 1938 er ikke 1937, så resultatet er false.',
       },
     }),
 
@@ -568,7 +695,7 @@ export const pool: NotePool = {
       section: 'Another Example',
       prompt: {
         en: 'With record Point(int x, int y) declared, the code creates Point start = new Point(3, 7) and prints start.x() and start.y(). Is each statement true or false?',
-        da: 'Med record Point(int x, int y) deklareret opretter koden Point start = new Point(3, 7) og udskriver start.x() og start.y(). Er hvert udsagn sandt eller falsk?',
+        da: 'Når `Point` er erklæret som record Point(int x, int y), opretter koden Point start = new Point(3, 7) og udskriver start.x() og start.y(). Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: 'start.x() returns the int 3.', da: 'start.x() returnerer int-værdien 3.' }, 0],

@@ -55,6 +55,8 @@ export interface MaterialBase {
   id: string;
   type: string;
   title?: string;
+  /** Danish display title; the English title and any content stay unchanged. */
+  titleDa?: string;
   description?: string;
 }
 
@@ -184,6 +186,8 @@ export interface LayoutCell {
   column: number;
   rowSpan?: number;
   columnSpan?: number;
+  /** Danish display label for the cell; the English label stays unchanged. */
+  labelDa?: string;
   [key: string]: JsonValue | undefined;
 }
 

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.28-uml-unified-modeling-language';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s13']);
 
 export const pool: NotePool = {
@@ -925,7 +927,7 @@ export const pool: NotePool = {
       },
       code: 'classDiagram\n    class Customer {\n        -String name\n        -String email\n        +placeOrder() Order\n    }\n    class Order {\n        -int orderNumber\n        -double total\n        +calculateTotal() double\n    }\n    class OrderLine {\n        -int quantity\n        -double unitPrice\n        +getSubtotal() double\n    }\n    class Product {\n        -String name\n        -double price\n        +getPrice() double\n    }\n    class PaymentMethod {\n        <<interface>>\n        +pay(amount: double) void\n    }\n    class CardPayment {\n        +pay(amount: double) void\n    }\n\n    Customer "1" --> "0..*" Order : places\n    Order "1" *-- "1..*" OrderLine : contains\n    OrderLine "0..*" --> "1" Product : references\n    Order ..> PaymentMethod : uses\n    PaymentMethod <|.. CardPayment',
       options: [
-        { en: 'One Customer can place zero or more Orders.', da: 'Én Customer kan placere nul eller flere Orders.' },
+        { en: 'One Customer can place zero or more Orders.', da: 'En kunde kan afgive nul eller flere ordrer.' },
         { en: 'An Order owns one or more OrderLines.', da: 'En Order ejer én eller flere OrderLines.' },
         { en: 'Each OrderLine references exactly one Product.', da: 'Hver OrderLine refererer til præcis én Product.' },
         { en: 'One Product can appear on at most one OrderLine.', da: 'Én Product kan højst optræde på én OrderLine.' },
@@ -1095,7 +1097,7 @@ export const pool: NotePool = {
         da: 'UML-synlighedssymboler bliver Java-modifikatorer, navn: Type bliver Type navn, og konstruktøren har ingen returtype i nogen af notationerne. En optrukket hul trekant betyder arv og skrives med extends.',
       },
     }),
-    b.categorise({
+    retire(b.categorise({
       slug: 'uml-or-java-notation',
       section: 'UML vs Java',
       prompt: {
@@ -1120,8 +1122,34 @@ export const pool: NotePool = {
         en: 'UML uses visibility symbols plus line and multiplicity notation. Java uses keywords such as extends, implements, private and public.',
         da: 'UML bruger synlighedssymboler samt linje- og multiplicitetsnotation. Java bruger nøgleord som extends, implements, private og public.',
       },
+    })),
+    b.categorise({
+      slug: 'uml-or-java-notation-mermaid',
+      section: 'UML vs Java',
+      prompt: {
+        en: 'The class diagram is written as Mermaid source. Sort each element by whether it belongs to that Mermaid class-diagram source or to Java code.',
+        da: 'Klassediagrammet er skrevet som Mermaid-kilde. Sortér hvert element efter, om det hører til denne Mermaid-kilde til klassediagrammet eller til Java-kode.',
+      },
+      categories: [
+        { en: 'Mermaid class diagram source', da: 'Mermaid-kilde til klassediagram' },
+        { en: 'Java code', da: 'Java-kode' },
+      ],
+      items: [
+        [{ en: '#', da: '#' }, 0],
+        [{ en: '~', da: '~' }, 0],
+        [{ en: '*--', da: '*--' }, 0],
+        [{ en: '1..*', da: '1..*' }, 0],
+        [{ en: 'extends', da: 'extends' }, 1],
+        [{ en: 'implements', da: 'implements' }, 1],
+        [{ en: 'private', da: 'private' }, 1],
+        [{ en: 'public', da: 'public' }, 1],
+      ],
+      explanation: {
+        en: 'In the Mermaid source of a class diagram, #, ~, *-- and 1..* belong to the diagram syntax: # and ~ are visibility symbols, *-- is a composition line and 1..* a multiplicity. Java uses keywords such as extends, implements, private and public; the ~ operator in Java is the bitwise complement and means something else entirely.',
+        da: 'I Mermaid-kilden til et klassediagram hører #, ~, *-- og 1..* til diagrammets notation: # og ~ er synlighedssymboler, *-- er en kompositionslinje, og 1..* en multiplicitet. Java bruger nøgleord som extends, implements, private og public; operatoren ~ i Java er den bitvise komplement og betyder noget helt andet.',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'uml-java-correspondence',
       section: 'UML vs Java',
       prompt: {
@@ -1138,6 +1166,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Inheritance and realization map to extends and implements, association to a reference field, and dependency to a parameter or temporary use. UML stops at the design and does not show method bodies.',
         da: 'Arv og realization svarer til extends og implements, association til et referencefelt og dependency til en parameter eller midlertidig brug. UML stopper ved designet og viser ikke metodekroppe.',
+      },
+    })),
+    b.matrix({
+      slug: 'uml-java-correspondence-class-diagram',
+      section: 'UML vs Java',
+      prompt: {
+        en: 'Is each statement about the correspondence between UML class diagrams and Java true or false?',
+        da: 'Er hvert udsagn om sammenhængen mellem UML-klassediagrammer og Java sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'A solid line with a hollow triangle corresponds to extends.', da: 'En optrukket linje med en hul trekant svarer til extends.' }, 0],
+        [{ en: 'A dashed line with a hollow triangle corresponds to implements.', da: 'En stiplet linje med en hul trekant svarer til implements.' }, 0],
+        [{ en: 'An association is often a field holding an object reference.', da: 'En association er ofte et felt, der gemmer en objektreference.' }, 0],
+        [{ en: 'A dependency is often a parameter or a temporary use.', da: 'En dependency er ofte en parameter eller en midlertidig brug.' }, 0],
+        [{ en: 'A UML class diagram shows the conditions inside a method body.', da: 'Et UML-klassediagram viser betingelserne inde i en metodekrop.' }, 1],
+      ],
+      explanation: {
+        en: 'Inheritance and realization map to extends and implements, association to a reference field, and dependency to a parameter or temporary use. A UML class diagram stops at the design and does not show method bodies; other kinds of UML, such as activity diagrams, do model behaviour.',
+        da: 'Arv og realization svarer til extends og implements, association til et referencefelt og dependency til en parameter eller midlertidig brug. Et UML-klassediagram stopper ved designet og viser ikke metodekroppe; andre UML-typer, som aktivitetsdiagrammer, modellerer derimod adfærd.',
       },
     }),
     b.multi({
@@ -1156,8 +1203,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'UML is a blueprint for planning, understanding and documenting a design. It is not executable and does not specify implementation details such as loops.',
-        da: 'UML er en blueprint til at planlægge, forstå og dokumentere et design. Det er ikke eksekverbart og angiver ikke implementeringsdetaljer som løkker.',
+        en: 'A UML class diagram is used to plan, understand and document the structure of classes. It is not executable and does not specify implementation details such as loops; other kinds of UML, such as activity diagrams, do model behaviour.',
+        da: 'Et UML-klassediagram bruges til at planlægge, forstå og dokumentere klassers struktur. Det er ikke eksekverbart og angiver ikke implementeringsdetaljer som løkker; andre UML-typer, som aktivitetsdiagrammer, modellerer derimod adfærd.',
       },
     }),
     b.bug({

@@ -52,8 +52,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Writing at index 3 of an empty array fills indexes 0-2 with empty slots, so the length becomes 4. When building a list, push() is the cleaner way to add.',
-        da: 'Skriver man på indeks 3 i et tomt array, opstår der tomme pladser på indeks 0-2, så længden bliver 4. Bygger man en liste, er push() den rette måde at tilføje på.',
+        en: 'Writing at index 3 of an empty array leaves indexes 0-2 as empty slots without assigned values, so the length becomes 4. When building a list, push() is the cleaner way to add.',
+        da: 'Skriver man på indeks 3 i et tomt array, forbliver indeks 0-2 tomme pladser uden værdier, så længden bliver 4. Bygger man en liste, er push() den rette måde at tilføje på.',
       },
     }),
 
@@ -238,7 +238,7 @@ export const pool: NotePool = {
         'const numbers = [5, 12, 30, 8];\nconst big = numbers.filter({{answer}});\nif (big.join(",") !== "12,30") throw new Error("big must be 12 and 30, got " + big);\nif (numbers.length !== 4) throw new Error("filter must not change numbers");',
       explanation: {
         en: 'filter() keeps elements whose callback result is truthy. Here the callback returns true for 12 and 30. The original array is unchanged.',
-        da: 'filter() beholder de elementer, hvor tilbagekaldsfunktionen returnerer true. number > 10 er kun sandt for 12 og 30, og det oprindelige array er uændret.',
+        da: 'filter() beholder de elementer, hvor tilbagekaldsfunktionen giver en truthy værdi. Her returnerer tilbagekaldet true for 12 og 30. Det oprindelige array er uændret.',
       },
     }),
 

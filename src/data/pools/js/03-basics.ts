@@ -99,8 +99,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Reserved words such as if, class and let cannot be variable names. The quotes and the value are irrelevant here.',
-        da: 'Reserverede ord som if, class og let kan ikke bruges som variabelnavne. Citationstegnene og værdien spiller ingen rolle her.',
+        en: 'Reserved words such as if and class cannot be variable names. let is contextual: in a sloppy classic script it can be an identifier, though using it that way is confusing. The quotes and the value are irrelevant here.',
+        da: 'Reserverede ord som if og class kan ikke bruges som variabelnavne. let er kontekstafhængigt: i et klassisk script uden strict mode kan det bruges som identifikator, men det er forvirrende. Citationstegnene og værdien spiller ingen rolle her.',
       },
     }),
     b.multi({
@@ -303,8 +303,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 4],
       explanation: {
-        en: 'prompt() gives a string or null, confirm() gives a boolean, and alert() gives nothing useful back — its point is to show a message. Digits arrive as text, so convert with Number() before arithmetic.',
-        da: 'prompt() giver en streng eller null, confirm() giver en boolesk værdi, og alert() giver intet nyttigt tilbage — dens opgave er at vise en besked. Cifre kommer som tekst, så konvertér med Number() før regning.',
+        en: 'prompt() gives a string or null, confirm() gives a boolean, and alert() shows a message and returns undefined. Digits arrive as text, so convert with Number() before arithmetic; real interfaces usually use form controls because dialogs block the page.',
+        da: 'prompt() giver en streng eller null, confirm() giver en boolesk værdi, og alert() viser en besked og returnerer undefined. Cifre kommer som tekst, så konvertér med Number() før regning; rigtige grænseflader bruger normalt formularfelter, fordi dialoger blokerer siden.',
       },
     }),
 

@@ -26,7 +26,7 @@ export const pool: NotePool = {
         ],
         [
           { en: 'navigator', da: 'navigator' },
-          { en: 'Browser capabilities such as clipboard and geolocation', da: 'Browserens evner som clipboard og geolocation' },
+          { en: 'Browser capabilities such as clipboard and geolocation', da: 'Browserens funktioner som clipboard og geolocation' },
         ],
         [
           { en: 'location', da: 'location' },
@@ -58,7 +58,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'navigator exposes browser capabilities: clipboard, geolocation, permissions and more.',
-        da: 'navigator giver adgang til browserens evner: clipboard, geolocation, permissions med flere.',
+        da: 'navigator giver adgang til browserens funktioner: clipboard, geolocation, permissions med flere.',
       },
     }),
     b.matrix({
@@ -263,7 +263,7 @@ export const pool: NotePool = {
         da: 'title og visibilityState er egenskaber, addEventListener() er en metode, og "visibilitychange" navngiver en hændelse.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'promise-vs-immediate',
       section: 'Properties, methods, and events',
       prompt: {
@@ -281,10 +281,29 @@ export const pool: NotePool = {
         en: 'Some browser methods return a result immediately; others, such as clipboard.writeText(), return a promise that reports success or failure later.',
         da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som clipboard.writeText(), returnerer et løfte (promise), som senere melder om succes eller fejl.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'promise-vs-immediate-write-text',
+      section: 'Properties, methods, and events',
+      prompt: {
+        en: 'Which expression returns a promise for the clipboard write, before the result is awaited?',
+        da: 'Hvilket udtryk returnerer et løfte for clipboard-skrivningen, før resultatet afventes?',
+      },
+      options: [
+        { en: 'navigator.clipboard.writeText("Hello")', da: 'navigator.clipboard.writeText("Hello")' },
+        { en: 'console.log(document.title)', da: 'console.log(document.title)' },
+        { en: 'new URL("https://example.com")', da: 'new URL("https://example.com")' },
+        { en: 'localStorage.getItem("theme")', da: 'localStorage.getItem("theme")' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Some browser methods return a result immediately; others, such as clipboard.writeText(), return a promise that reports success or failure later. Awaiting that promise gives the resolved value only after it settles.',
+        da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som clipboard.writeText(), returnerer et løfte (promise), som senere melder om succes eller fejl. Await på løftet giver først den opfyldte værdi, når det er afgjort.',
+      },
     }),
 
     // Permissions and secure contexts
-    b.single({
+    { ...b.single({
       slug: 'clipboard-denied',
       section: 'Permissions and secure contexts',
       prompt: {
@@ -314,6 +333,38 @@ export const pool: NotePool = {
         en: 'Availability is not success: a denied permission rejects the writeText promise, and the catch writes "Copy was not allowed".',
         da: 'At grænsefladen findes er ikke det samme som succes: nægtet tilladelse afviser writeText-løftet, og catch skriver "Copy was not allowed".',
       },
+    }), retired: true },
+    b.single({
+      slug: 'clipboard-denied-with-handler',
+      section: 'Permissions and secure contexts',
+      prompt: {
+        en: 'The page runs this copy button handler. navigator.clipboard exists, but the user has denied permission. What does the page show?',
+        da: 'Siden kører denne handler for kopiknappen. navigator.clipboard findes, men brugeren har nægtet tilladelse. Hvad viser siden?',
+      },
+      code: 'button.addEventListener("click", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = "Copy this text manually: Hello";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
+      options: [
+        {
+          en: '"Copy was not allowed" — the rejected promise lands in catch',
+          da: '"Copy was not allowed" — det afviste løfte ender i catch',
+        },
+        {
+          en: '"Copied" — permission is checked by the operating system only',
+          da: '"Copied" — tilladelsen tjekkes kun af operativsystemet',
+        },
+        {
+          en: 'The message stays empty, because writeText succeeds silently.',
+          da: 'Beskeden forbliver tom, fordi writeText lykkes i stilhed.',
+        },
+        {
+          en: 'The page shows the manual fallback, because the feature check fails when permission is denied.',
+          da: 'Siden viser den manuelle fallback, fordi funktionstjekket fejler, når tilladelsen nægtes.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The feature check passes because navigator.clipboard exists, so control reaches writeText. A denied permission rejects that promise, and the catch writes "Copy was not allowed".',
+        da: 'Funktionstjekket består, fordi navigator.clipboard findes, så kørslen når writeText. Nægtet tilladelse afviser løftet, og catch skriver "Copy was not allowed".',
+      },
     }),
     b.bug({
       slug: 'missing-await',
@@ -329,7 +380,7 @@ export const pool: NotePool = {
         da: 'Uden await fortsætter handleren, før løftet er afgjort, så "Copied" vises med det samme, og afvisningen fanges ikke; afvent writeText-kaldet.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'permission-facts',
       section: 'Permissions and secure contexts',
       prompt: {
@@ -364,6 +415,42 @@ export const pool: NotePool = {
         en: 'Secure context, user permission and sometimes a user action are all required; availability alone does not guarantee success.',
         da: 'Sikker kontekst, brugertilladelse og nogle gange en brugerhandling er alle nødvendige; at API\'et findes garanterer ikke succes.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'permission-facts-secure-context-apis',
+      section: 'Permissions and secure contexts',
+      prompt: {
+        en: 'Is each statement about secure-context browser APIs and their permissions true or false?',
+        da: 'Er hvert udsagn om browser-API’er i sikre kontekster og deres tilladelser sandt eller falsk?',
+      },
+      rows: [
+        [
+          {
+            en: 'Clipboard and navigator.geolocation may require HTTPS or a trustworthy local environment.',
+            da: 'Clipboard og navigator.geolocation kan kræve HTTPS eller et troværdigt lokalt miljø.',
+          },
+          0,
+        ],
+        [
+          { en: 'An API being available guarantees that a call will succeed.', da: 'At et API findes garanterer, at et kald lykkes.' },
+          1,
+        ],
+        [
+          {
+            en: 'Some capabilities also need a user action, such as a click.',
+            da: 'Nogle funktioner kræver også en brugerhandling, for eksempel et klik.',
+          },
+          0,
+        ],
+        [
+          { en: 'If navigator.clipboard exists, writeText can never fail.', da: 'Hvis navigator.clipboard findes, kan writeText aldrig fejle.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'A secure context, user permission and sometimes a user action are required; availability alone does not guarantee success. navigator.geolocation is the secure-context API here, not the location object that describes the current URL.',
+        da: 'En sikker kontekst, brugertilladelse og nogle gange en brugerhandling er nødvendige; at API\'et findes garanterer ikke succes. navigator.geolocation er secure-context-API\'et her, ikke location-objektet, der beskriver den aktuelle URL.',
+      },
     }),
     b.single({
       slug: 'user-action-supplier',
@@ -389,8 +476,8 @@ export const pool: NotePool = {
       slug: 'why-clipboard-fails',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'navigator.clipboard exists in the browser, yet clipboard.writeText can still fail. Why? Select all that apply.',
-        da: 'navigator.clipboard findes i browseren, men clipboard.writeText kan stadig fejle. Hvorfor? Vælg alle, der passer.',
+        en: 'A browser supports navigator.clipboard, yet clipboard access can still fail on a particular page. Why? Select all that apply.',
+        da: 'En browser understøtter navigator.clipboard, men clipboard-adgang kan stadig fejle på en bestemt side. Hvorfor? Vælg alle, der passer.',
       },
       options: [
         { en: 'The page is not in a secure context (no HTTPS).', da: 'Siden er ikke i en sikker kontekst (ingen HTTPS).' },
@@ -410,8 +497,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Secure context, permission and other browser rules can all reject the call; a catch block exists exactly for those rejections.',
-        da: 'Sikker kontekst, tilladelse og andre browserregler kan alle afvise kaldet; en catch-blok findes netop til den slags afvisninger.',
+        en: 'Secure context, permission and other browser rules can all reject the call; a catch block exists exactly for those rejections. Plain HTTP outside a potentially trustworthy origin such as localhost is not a secure context.',
+        da: 'Sikker kontekst, tilladelse og andre browserregler kan alle afvise kaldet; en catch-blok findes netop til den slags afvisninger. Almindelig HTTP uden for et potentielt troværdigt origin som localhost er ikke en sikker kontekst.',
       },
     }),
 
@@ -437,7 +524,7 @@ export const pool: NotePool = {
         'const navigator = { geolocation: {} };\nif ({{answer}}) {\n    console.log("available");\n} else {\n    throw new Error("geolocation was not detected");\n}',
       explanation: {
         en: 'Feature detection checks for the capability itself with "in"; it says nothing about permissions, which can still deny the call.',
-        da: 'Feature detection tjekker selve evnen med "in"; den siger intet om tilladelser, som stadig kan nægte kaldet.',
+        da: 'Feature detection tjekker selve funktionen med "in"; den siger intet om tilladelser, som stadig kan nægte kaldet.',
       },
     }),
     b.single({
@@ -450,7 +537,7 @@ export const pool: NotePool = {
       options: [
         {
           en: 'Check for the capability you need, for example "geolocation" in navigator.',
-          da: 'Tjek for den evne, du har brug for, for eksempel "geolocation" in navigator.',
+          da: 'Tjek for den funktion, du har brug for, for eksempel "geolocation" in navigator.',
         },
         {
           en: 'Read navigator.userAgent and compare version numbers.',
@@ -465,7 +552,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Check for the capability needed rather than assuming support from the browser name; user-agent sniffing is exactly that assumption.',
-        da: 'Tjek den evne, du har brug for, i stedet for at gætte ud fra browserens navn; user-agent-sniffing er netop det gæt.',
+        da: 'Tjek den funktion, du har brug for, i stedet for at gætte ud fra browserens navn; user-agent-sniffing er netop det gæt.',
       },
     }),
     b.multi({
@@ -473,7 +560,7 @@ export const pool: NotePool = {
       section: 'Feature detection',
       prompt: {
         en: 'When you use a browser API such as the clipboard, which moves belong to good feature detection and failure handling? Select all that apply.',
-        da: 'Når du bruger et browser-API som clipboard, hvilke træk hører til god feature detection og fejlhåndtering? Vælg alle, der passer.',
+        da: 'Når du bruger et browser-API som clipboard, hvilke fremgangsmåder hører til god feature detection og fejlhåndtering? Vælg alle, der passer.',
       },
       options: [
         { en: 'Check that the interface exists before using it.', da: 'Tjek at grænsefladen findes, før den bruges.' },

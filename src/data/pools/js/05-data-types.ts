@@ -43,16 +43,16 @@ export const pool: NotePool = {
       code: 'let greeting = "hi";\ngreeting.toUpperCase();\nconsole.log(greeting);',
       line: 2,
       explanation: {
-        en: 'Primitives are immutable: a string method returns a new string instead of changing the original. Line 2 throws the result away; it must assign it, for example greeting = greeting.toUpperCase();.',
-        da: 'Primitive værdier er uforanderlige: en strengmetode returnerer en ny streng i stedet for at ændre den oprindelige. Linje 2 smider resultatet væk; den skal tildele det, for eksempel greeting = greeting.toUpperCase();.',
+        en: 'Primitives are immutable: a string method returns a new string instead of changing the original. Line 2 throws the result away; store the return value in greeting, for example greeting = greeting.toUpperCase().',
+        da: 'Primitive værdier er uforanderlige: en strengmetode returnerer en ny streng i stedet for at ændre den oprindelige. Linje 2 smider resultatet væk; gem returværdien i greeting, for eksempel greeting = greeting.toUpperCase().',
       },
     }),
     b.single({
       slug: 'null-intentional-absence',
       section: 'Primitive types',
       prompt: {
-        en: 'A person record has an optional middle name. The program deliberately sets it to "no value". Which primitive type fits?',
-        da: 'En personpost har et valgfrit mellemnavn. Programmet sætter det bevidst til "ingen værdi". Hvilken primitiv type passer?',
+        en: 'A record for a person has an optional middle name. The program deliberately sets it to "no value". Which primitive type fits?',
+        da: 'En person har et valgfrit mellemnavn. Programmet sætter det bevidst til "ingen værdi". Hvilken primitiv type passer?',
       },
       options: [
         { en: 'null', da: 'null' },
@@ -62,8 +62,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'null is the intentional absence of a value. undefined often marks a value that is unassigned or missing, and NaN is a failed number.',
-        da: 'null er det bevidste fravær af en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er et mislykket tal.',
+        en: 'null is the intentional absence of a value. undefined often marks a value that is unassigned or missing, and NaN is a special number value meaning "not a number".',
+        da: 'null er det bevidste fravær af en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er en særlig talværdi, der betyder "not a number".',
       },
     }),
     b.single({
@@ -152,7 +152,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Objects group properties and can be mutable, so the property changes to Sam. The const binding still points at the same object; only reassigning person itself would fail.',
-        da: 'Objekter grupperer egenskaber og kan være foranderlige, så egenskaben ændres til Sam. const-bindingen peger stadig på samme objekt; kun at tildele person selv ville fejle.',
+        da: 'Objekter grupperer egenskaber og kan være foranderlige, så egenskaben ændres til Sam. const-bindingen peger stadig på samme objekt; du får kun en fejl, hvis du tildeler selve person en ny værdi.',
       },
     }),
 
@@ -300,8 +300,8 @@ export const pool: NotePool = {
         [{ en: '{}', da: '{}' }, 1],
       ],
       explanation: {
-        en: 'The falsy list is false, 0, -0, 0n, "", null, undefined and NaN. Everything else is truthy — including the strings "0" and "false" and the empty array and object.',
-        da: 'Falsy-listen er false, 0, -0, 0n, "", null, undefined og NaN. Alt andet er truthy — inklusive strengene "0" og "false" samt tomt array og tomt objekt.',
+        en: 'The falsy list is false, 0, -0, 0n, "", null, undefined and NaN. For ordinary values, everything else is truthy — including the strings "0" and "false" and the empty array and object.',
+        da: 'Falsy-listen er false, 0, -0, 0n, "", null, undefined og NaN. For almindelige værdier er alt andet truthy — inklusive strengene "0" og "false" samt tomt array og tomt objekt.',
       },
     }),
     b.output({

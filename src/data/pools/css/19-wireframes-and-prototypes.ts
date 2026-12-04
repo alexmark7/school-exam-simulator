@@ -211,8 +211,8 @@ export const pool: NotePool = {
       slug: 'two-outcomes-after-submit',
       section: 'Interaction Flows',
       prompt: {
-        en: "A sign-up prototype connects empty form → completed form → submit, and from the submit step it models two further states. Which two states follow the submit?",
-        da: "En tilmeldingsprototype forbinder tom formular → udfyldt formular → send, og fra trinnet 'send' modellerer den to tilstande mere. Hvilke to tilstande følger efter 'send'?",
+        en: 'The prototype branches immediately after submit into failure and success paths. Which two states illustrate those outcomes?',
+        da: 'Prototypen deler sig lige efter indsendelse i et fejlforløb og et succesforløb. Hvilke to tilstande illustrerer de udfald?',
       },
       options: [
         {

@@ -47,7 +47,7 @@ export const pool: NotePool = {
         da: 'Hver stack slutter med den generiske familie, der passer til formålet. Navne med mellemrum står i citationstegn, og systemfonte kræver ingen download.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'generic-family-during-loading',
       section: 'Font families and fallbacks',
       prompt: {
@@ -64,6 +64,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'A downloadable font needs a usable fallback while loading and when the requested font is unavailable. The generic family guarantees that some readable font can be used.',
         da: 'En downloadbar font kræver en brugbar fallback under indlæsningen og når den ønskede font ikke findes. Den generiske familie sikrer, at der altid kan bruges en læsbar font.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'fallback-family-loading-behaviour',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Why should a downloadable font be followed by a generic family in the stack? Consider both an unavailable font and the loading period.',
+        da: 'Hvorfor bør en downloadbar font efterfølges af en generisk familie i stacken? Overvej både en utilgængelig font og indlæsningsperioden.',
+      },
+      options: [
+        {
+          en: 'It gives the browser a usable fallback if the web font is unavailable, and during loading whenever fallback rendering is enabled.',
+          da: 'Det giver browseren en brugbar reservefont, hvis webfonten ikke er tilgængelig, og under indlæsningen når browseren viser reservefonten.',
+        },
+        { en: 'So the font file becomes smaller', da: 'Så fontfilen bliver mindre' },
+        { en: 'So the browser skips the download entirely', da: 'Så browseren springer downloadet helt over' },
+        { en: 'Because generic families support more weights', da: 'Fordi generiske familier understøtter flere vægte' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A generic family supplies a usable fallback when the web font is unavailable. While a web font loads, whether fallback text is shown depends on the font-display policy; for example, font-display: block can briefly hide text.',
+        da: 'En generisk familie giver en brugbar reservefont, når webfonten ikke findes. Mens en webfont indlæses, afhænger det af font-display-politikken, om teksten vises med reservefonten; font-display: block kan fx skjule teksten kortvarigt.',
       },
     }),
 
@@ -268,8 +290,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'text-transform changes presentation without rewriting the stored text, so the original casing remains in the document and in copied or accessed text.',
-        da: 'text-transform ændrer præsentationen uden at omskrive den gemte tekst, så den oprindelige skrivemåde bliver i dokumentet og i kopieret eller tilgået tekst.',
+        en: 'The document’s source and textContent still contain New arrivals. CSS transforms the rendered text, which some APIs or copy operations can expose.',
+        da: 'Dokumentets kilde og textContent indeholder stadig New arrivals. CSS ændrer den viste tekst, som nogle API’er og kopieringsfunktioner kan gengive.',
       },
     }),
     b.single({

@@ -70,7 +70,7 @@ export const pool: NotePool = {
       section: 'Methods',
       prompt: {
         en: 'A client wants the same headers a GET would return, but not the response body. Which method should it use?',
-        da: 'En klient vil have de samme headers, som en GET ville returnere, men ikke response-bodyen. Hvilken metode skal den bruge?',
+        da: 'En klient vil have de samme svarheadere, som en GET ville returnere, men ikke svarindholdet. Hvilken metode skal den bruge?',
       },
       options: [
         { en: 'HEAD', da: 'HEAD' },
@@ -81,7 +81,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'HEAD requests the headers that GET would supply, without the response body. OPTIONS is used for capabilities and preflight, not for a header-only GET.',
-        da: 'HEAD anmoder om de headers, som GET ville give, uden response-bodyen. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET uden body.',
+        da: 'HEAD anmoder om de svarheadere, som GET ville give, uden svarindholdet. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET uden body.',
       },
     }),
     b.matrix({
@@ -152,7 +152,7 @@ export const pool: NotePool = {
       section: 'Responses',
       prompt: {
         en: 'A DELETE succeeds and the server has nothing to return in the body. Which status code fits?',
-        da: 'En DELETE lykkes, og serveren har intet at returnere i bodyen. Hvilken statuskode passer?',
+        da: 'En DELETE lykkes, og serveren har intet at returnere i svarindholdet. Hvilken statuskode passer?',
       },
       options: [
         { en: '204 No Content', da: '204 No Content' },
@@ -331,18 +331,18 @@ export const pool: NotePool = {
       section: 'Headers',
       prompt: {
         en: 'A response says Content-Type: application/json and its body is {"name":"Alex"}. What must the client do before using name as a JavaScript property?',
-        da: 'Et svar siger Content-Type: application/json, og dets body er {"name":"Alex"}. Hvad skal klienten gøre, før name kan bruges som en JavaScript-egenskab?',
+        da: 'Et svar siger Content-Type: application/json, og dets svarindhold er {"name":"Alex"}. Hvad skal klienten gøre, før name kan bruges som en JavaScript-egenskab?',
       },
       options: [
-        { en: 'Parse the body text as JSON first.', da: 'Parse bodyteksten som JSON først.' },
-        { en: 'Nothing; the body is already a JavaScript object.', da: 'Intet; bodyen er allerede et JavaScript-objekt.' },
+        { en: 'Parse the body text as JSON first.', da: 'Parse svarindholdet som JSON først.' },
+        { en: 'Nothing; the body is already a JavaScript object.', da: 'Intet; svarindholdet er allerede et JavaScript-objekt.' },
         { en: 'Set the Accept header to application/json.', da: 'Sætte Accept-headeren til application/json.' },
         { en: 'Send the request again as a HEAD request.', da: 'Sende anmodningen igen som en HEAD-anmodning.' },
       ],
       answer: 0,
       explanation: {
         en: 'Content-Type describes the body format. A JSON body is text and must be parsed before its properties can be read as JavaScript data.',
-        da: 'Content-Type beskriver bodyformatet. En JSON-body er tekst og skal parses, før dens egenskaber kan læses som JavaScript-data.',
+        da: 'Content-Type beskriver formatet på svarindholdet. Et JSON-svarindhold er tekst og skal parses, før dens egenskaber kan læses som JavaScript-data.',
       },
     }),
 
@@ -416,15 +416,15 @@ export const pool: NotePool = {
         da: 'En udvikler sætter mode: "no-cors" for at læse et cross-origin API-svar uden tilladelse. Hvad sker der?',
       },
       options: [
-        { en: 'The script receives an opaque response whose body it cannot read.', da: 'Scriptet modtager et opaque svar, hvis body det ikke kan læse.' },
-        { en: 'The Same-Origin Policy is bypassed and the body is readable.', da: 'Same-Origin Policy omgås, og bodyen kan læses.' },
+        { en: 'The script receives an opaque response whose body it cannot read.', da: 'Scriptet modtager et opaque svar, hvis svarindhold det ikke kan læse.' },
+        { en: 'The Same-Origin Policy is bypassed and the body is readable.', da: 'Same-Origin Policy omgås, og svarindholdet kan læses.' },
         { en: 'The browser sends the request as a same-origin request.', da: 'Browseren sender anmodningen som en same-origin-anmodning.' },
         { en: 'The server automatically adds the required CORS headers.', da: 'Serveren tilføjer automatisk de krævede CORS-headers.' },
       ],
       answer: 0,
       explanation: {
         en: 'no-cors does not grant permission. It generally produces an opaque response, and the script cannot read the body.',
-        da: 'no-cors giver ikke tilladelse. Det giver normalt et opaque svar, og scriptet kan ikke læse bodyen.',
+        da: 'no-cors giver ikke tilladelse. Det giver normalt et opaque svar, og scriptet kan ikke læse svarindholdet.',
       },
     }),
     b.single({
@@ -454,7 +454,7 @@ export const pool: NotePool = {
         da: 'Hvordan tillader CORS et browser-script at læse et cross-origin-svar?',
       },
       options: [
-        { en: 'The server grants access through response headers.', da: 'Serveren giver adgang gennem response-headers.' },
+        { en: 'The server grants access through response headers.', da: 'Serveren giver adgang gennem svarheadere.' },
         { en: 'The browser disables the Same-Origin Policy for all requests.', da: 'Browseren deaktiverer Same-Origin Policy for alle anmodninger.' },
         { en: 'The client sends its cookies in the URL.', da: 'Klienten sender sine cookies i URL’en.' },
         { en: 'The response is converted to JSON automatically.', da: 'Svaret konverteres automatisk til JSON.' },
@@ -462,7 +462,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Browsers restrict scripts from reading many cross-origin responses, and CORS lets the server grant that access through response headers.',
-        da: 'Browsere begrænser scripts i at læse mange cross-origin-svar, og CORS lader serveren give den adgang gennem response-headers.',
+        da: 'Browsere begrænser scripts i at læse mange cross-origin-svar, og CORS lader serveren give den adgang gennem svarheadere.',
       },
     }),
 
@@ -510,17 +510,17 @@ export const pool: NotePool = {
       section: 'HTTPS and Secure Contexts',
       prompt: {
         en: 'Is each statement about secure contexts true or false?',
-        da: 'Er hvert udsagn om secure contexts sandt eller falsk?',
+        da: 'Er hvert udsagn om sikre kontekster sandt eller falsk?',
       },
       rows: [
-        [{ en: 'An HTTPS page is normally a secure context.', da: 'En HTTPS-side er normalt en secure context.' }, 0],
-        [{ en: 'A locally trusted development origin such as localhost can be a secure context.', da: 'Et lokalt betroet udviklingsorigin som localhost kan være en secure context.' }, 0],
-        [{ en: 'A plain HTTP page is always a secure context.', da: 'En almindelig HTTP-side er altid en secure context.' }, 1],
-        [{ en: 'Some browser APIs require a secure context.', da: 'Nogle browser-API’er kræver en secure context.' }, 0],
+        [{ en: 'An HTTPS page is normally a secure context.', da: 'En HTTPS-side er normalt en sikker kontekst.' }, 0],
+        [{ en: 'A locally trusted development origin such as localhost can be a secure context.', da: 'Et lokalt betroet udviklingsorigin som localhost kan være en sikker kontekst.' }, 0],
+        [{ en: 'A plain HTTP page is always a secure context.', da: 'En almindelig HTTP-side er altid en sikker kontekst.' }, 1],
+        [{ en: 'Some browser APIs require a secure context.', da: 'Nogle browser-API’er kræver en sikker kontekst.' }, 0],
       ],
       explanation: {
-        en: 'A secure context is normally an HTTPS page or a locally trusted development origin such as localhost. Some browser APIs require one, and plain HTTP is not secure.',
-        da: 'En secure context er normalt en HTTPS-side eller et lokalt betroet udviklingsorigin som localhost. Nogle browser-API’er kræver en, og almindelig HTTP er ikke sikker.',
+        en: 'A secure context is normally an HTTPS page or a locally trusted development origin such as localhost. Some browser APIs require one, and plain HTTP outside a potentially trustworthy origin such as localhost is not secure.',
+        da: 'En sikker kontekst er normalt en HTTPS-side eller et lokalt betroet udviklingsorigin som localhost. Nogle browser-API’er kræver en, og almindelig HTTP uden for et potentielt troværdigt origin som localhost er ikke sikker.',
       },
     }),
   ],

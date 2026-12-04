@@ -65,7 +65,7 @@ function scenarioGenerator(pageIndex: number, version: 1 | 2): QuestionGenerator
   };
 }
 
-const revisedPageIndexes = new Set([0, 1, 2, 3, 5, 7]);
+const revisedPageIndexes = new Set([0, 1, 2, 3, 5, 7, 9]);
 
 export const web1ScenarioGenerators = Array.from(
   { length: WEB1_MOCK_PAGE_COUNT },

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.04-variables';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s01']);
 
 export const pool: NotePool = {
@@ -23,8 +25,8 @@ export const pool: NotePool = {
         [{ code: 'String name = "Alice";' }, { en: 'A name such as Alice', da: 'Et navn som Alice' }],
       ],
       explanation: {
-        en: 'int holds whole numbers, long holds large whole numbers, char holds one character, boolean holds true or false, and String holds text.',
-        da: 'int gemmer heltal, long gemmer store heltal, char gemmer ét tegn, boolean gemmer true eller false, og String gemmer tekst.',
+        en: 'int holds whole numbers, long holds large whole numbers, char holds one UTF-16 code unit, boolean holds true or false, and String holds text.',
+        da: 'int gemmer heltal, long gemmer store heltal, char gemmer én UTF-16-kodeenhed, boolean gemmer true eller false, og String gemmer tekst.',
       },
     }),
     b.multi({
@@ -43,23 +45,23 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'int, double and boolean accept 20, 3.14 and true. A char needs single quotes around exactly one character, and "true" in quotes is a String, not a boolean.',
-        da: 'int, double og boolean accepterer 20, 3.14 og true. En char kræver enkelte anførselstegn om præcis ét tegn, og "true" i anførselstegn er en String, ikke en boolean.',
+        en: 'int, double and boolean accept 20, 3.14 and true. A character literal uses single quotes around exactly one character, and "true" in quotes is a String, not a boolean. A char can also get its value from another expression, such as a conversion.',
+        da: 'int, double og boolean accepterer 20, 3.14 og true. Et tegnliteral bruger enkelte anførselstegn om præcis ét tegn, og "true" i anførselstegn er en String, ikke en boolean. En char kan også få sin værdi fra et andet udtryk, for eksempel en konvertering.',
       },
     }),
     b.tokens({
       slug: 'long-literal-suffix',
       section: 'Common types',
       prompt: {
-        en: 'Complete the declaration so population holds the large whole number 8000000 as a long.',
-        da: 'Udfyld deklarationen, så population gemmer det store heltal 8000000 som en long.',
+        en: 'Complete the declaration so population holds the large whole number 8000000. The literal itself must be a long literal.',
+        da: 'Udfyld deklarationen, så population gemmer det store heltal 8000000. Selve literalet skal være et long-literal.',
       },
       code: 'static void showPopulation() {\n    long population = {{literal}};\n    System.out.println(population);\n}',
       tokens: ['8000000L', '8000000.0', '8000000f', '"8000000"'],
       answers: { literal: 0 },
       explanation: {
-        en: 'A long literal takes the L suffix: 8000000L. The variants with .0, f and quotes are a double, a float and a String, and none of them can be stored in a long.',
-        da: 'Et long-literal har suffikset L: 8000000L. Varianterne med .0, f og anførselstegn er en double, en float og en String, og ingen af dem kan gemmes i en long.',
+        en: 'A long literal takes the L suffix: 8000000L. The variants with .0, f and quotes are a double, a float and a String, and none of them can be assigned implicitly to a long. The unsuffixed 8000000 is an int literal, which a long can take by widening, but it is not a long literal.',
+        da: 'Et long-literal har suffikset L: 8000000L. Varianterne med .0, f og anførselstegn er en double, en float og en String, og ingen af dem kan tildeles en long implicit. 8000000 uden suffix er et int-literal, som en long kan tage ved udvidelse, men det er ikke et long-literal.',
       },
     }),
     b.output({
@@ -280,7 +282,7 @@ export const pool: NotePool = {
         da: 'En lokal variabel har ingen standardværdi, så compileren nægter at læse count før en tildeling. Felter får standardværdier, men count er lokal i metoden.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'declare-bonus-in-block',
       section: 'Scope and lifetime',
       prompt: {
@@ -294,6 +296,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'The declaration belongs inside the block, where total can still see it; bonus itself disappears when the block ends. The statement int bonus = 5; both declares and initialises the variable.',
         da: 'Deklarationen hører til inde i blokken, hvor total stadig kan se den; bonus forsvinder selv, når blokken slutter. Sætningen int bonus = 5; deklarerer og initialiserer variablen på én gang.',
+      },
+    })),
+    b.typed({
+      slug: 'declare-bonus-in-block-forms',
+      section: 'Scope and lifetime',
+      prompt: {
+        en: 'Inside the if block, declare an int variable named bonus and give it the value 5. Write one statement. A final variable and var are also accepted.',
+        da: 'Inde i if-blokken skal du deklarere en int-variabel med navnet bonus og give den værdien 5. Skriv én sætning. En final variabel og var accepteres også.',
+      },
+      code: 'static void applyBonus() {\n    int total = 0;\n    if (true) {\n{{answer}}\n        total += bonus;\n    }\n    System.out.println(total);\n}',
+      expected: 'int bonus = 5;',
+      alternatives: ['final int bonus = 5;', 'var bonus = 5;'],
+      codeCheck:
+        'public class Main {\n    static int applyBonus() {\n        int total = 0;\n        if (true) {\n            {{answer}}\n            total += bonus;\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        if (applyBonus() != 5) throw new AssertionError("bonus was not 5");\n        if (applyBonus() != 5) throw new AssertionError("second call");\n    }\n}',
+      explanation: {
+        en: 'Inside the if block, the update can use both total and bonus. After the block, only total is in scope. The statement int bonus = 5; both declares and initialises the variable, and final int bonus = 5; and var bonus = 5; do the same.',
+        da: 'Inde i if-blokken kan tildelingen bruge både total og bonus. Efter blokken er kun total inden for rækkevidde. Sætningen int bonus = 5; deklarerer og initialiserer variablen på én gang, og det gør final int bonus = 5; og var bonus = 5; også.',
       },
     }),
     b.annotate({

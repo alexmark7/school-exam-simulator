@@ -44,7 +44,7 @@ export const pool: NotePool = {
         da: 'Kun den første afgørelse har virkning. Det andet resolve()-kald ignoreres, men eksekveringsfunktionen fortsætter efter det første kald.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'wait-with-timeout',
       section: 'Creating a promise',
       prompt: {
@@ -63,6 +63,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'new Promise() wraps the timer, and resolve is called when the timer fires, so the promise stays pending until then. The executor returns the timer immediately, not the value.',
         da: 'new Promise() omslutter timeren, og resolve kaldes, når timeren udløser, så løftet er afventende indtil da. Eksekveringsfunktionen returnerer timeren med det samme, ikke værdien.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'wait-with-timeout-schedule',
+      section: 'Creating a promise',
+      prompt: {
+        en: 'Complete the timer call inside the promise executor so wait returns a promise that fulfills after milliseconds. Pass resolve itself as the timer callback; do not wrap it in another function.',
+        da: 'Fuldfør timer-kaldet inde i promise-eksekveringsfunktionen, så wait returnerer et løfte, der opfyldes efter milliseconds. Giv resolve selv som tilbagekald til timeren; pak den ikke ind i en anden funktion.',
+      },
+      code: 'function wait(milliseconds) {\n    return new Promise((resolve) => {\n        {{answer}}\n    });\n}',
+      expected: 'setTimeout(resolve, milliseconds);',
+      alternatives: ['setTimeout(resolve, milliseconds)'],
+      codeCheck:
+        'function wait(milliseconds) {\n  return new Promise((resolve) => {\n    {{answer}}\n  });\n}\n\nconst started = Date.now();\nconst promise = wait(30);\nif (!(promise instanceof Promise)) throw new Error("wait must return a promise");\nconst value = await promise;\nif (value !== undefined) throw new Error("the promise must fulfill without a value");\nif (Date.now() - started < 20) throw new Error("the promise fulfilled too early");',
+      explanation: {
+        en: 'The executor runs immediately and ignores whatever it returns. Here it schedules setTimeout(resolve, milliseconds), so the promise stays pending until the timer calls resolve. The promise is created and returned by wait, not by the executor.',
+        da: 'Eksekveringsfunktionen kører straks og ignorerer, hvad den returnerer. Her planlægger den setTimeout(resolve, milliseconds), så løftet er afventende, indtil timeren kalder resolve. Løftet oprettes og returneres af wait, ikke af eksekveringsfunktionen.',
       },
     }),
     b.matrix({

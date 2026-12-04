@@ -121,7 +121,7 @@ export const pool: NotePool = {
     }),
 
     // Creating a context
-    b.categorise({
+    { ...b.categorise({
       slug: 'context-creators',
       section: 'Creating a context',
       prompt: {
@@ -145,6 +145,38 @@ export const pool: NotePool = {
       explanation: {
         en: 'A positioned box needs a non-auto z-index to create a context, and a static box gains nothing from z-index. opacity below 1, transforms, filters, blend modes and isolation all create contexts.',
         da: 'En positioneret boks kræver en z-index forskellig fra auto for at skabe en kontekst, og en statisk boks får intet ud af z-index. Opacity under 1, transforms, filtre, blend modes og isolation skaber alle kontekster.',
+      },
+    }), retired: true },
+    b.categorise({
+      slug: 'context-creators-position-exceptions',
+      section: 'Creating a context',
+      prompt: {
+        en: 'Sort each declaration by whether it creates a stacking context, including positioned and static boxes.',
+        da: 'Sortér hver deklaration efter, om den skaber en stacking context, også for positionerede og statiske bokse.',
+      },
+      categories: [
+        { en: 'Creates a stacking context', da: 'Skaber en stacking context' },
+        { en: 'Does not, by itself', da: 'Gør det ikke i sig selv' },
+      ],
+      items: [
+        [{ en: 'opacity: 0.8', da: 'opacity: 0.8' }, 0],
+        [{ en: 'transform: translateY(4px)', da: 'transform: translateY(4px)' }, 0],
+        [{ en: 'isolation: isolate', da: 'isolation: isolate' }, 0],
+        [{ en: 'position: absolute; z-index: auto', da: 'position: absolute; z-index: auto' }, 1],
+        [{ en: 'position: relative; z-index: 0', da: 'position: relative; z-index: 0' }, 0],
+        [{ en: 'filter: blur(2px)', da: 'filter: blur(2px)' }, 0],
+        [{ en: 'mix-blend-mode: multiply', da: 'mix-blend-mode: multiply' }, 0],
+        [
+          {
+            en: 'position: static; z-index: 5 on an ordinary block that is not a flex or grid item',
+            da: 'position: static; z-index: 5 på en almindelig blok, som ikke er et flex- eller grid-element',
+          },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'Relative and absolute boxes establish a stacking context with non-auto z-index; fixed and sticky boxes do so even with auto. A static box normally gains nothing from z-index, but a static flex or grid item does create a context when its z-index is non-auto. opacity below 1, transforms, filters, blend modes and isolation all create contexts.',
+        da: 'Relativt og absolut positionerede bokse danner en stacking context, når z-index ikke er auto; fixed- og sticky-bokse gør det også med auto. En statisk boks får normalt intet ud af z-index, men et statisk flex- eller grid-element danner faktisk en kontekst, når dets z-index ikke er auto. Opacity under 1, transforms, filtre, blend modes og isolation skaber alle kontekster.',
       },
     }),
     b.single({
@@ -197,7 +229,7 @@ export const pool: NotePool = {
         da: 'En ny stacking context er ikke nødvendigvis også en ny containing block for positionering. Opacity stakker wrapperens indhold som én gruppe, men absolut positionering opløses stadig i forhold til den nærmeste positionerede forfader.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'context-snippets',
       section: 'Creating a context',
       prompt: {
@@ -234,6 +266,47 @@ export const pool: NotePool = {
       explanation: {
         en: 'Fixed and sticky always create a context; a relative box does so with any non-auto z-index, including 0. isolation: isolate adds a context purely for stacking, and z-index does nothing on a static box.',
         da: 'Fixed og sticky skaber altid en kontekst; en relative boks gør det med enhver z-index forskellig fra auto, også 0. isolation: isolate tilføjer en kontekst udelukkende til stacking, og z-index gør ingenting på en statisk boks.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'context-snippets-position-exceptions',
+      section: 'Creating a context',
+      prompt: {
+        en: 'Match each snippet to its effect on stacking, including static blocks.',
+        da: 'Match hvert kodestykke med dets effekt på stacking, også statiske blokke.',
+      },
+      pairs: [
+        [
+          { code: 'position: fixed;' },
+          {
+            en: 'Creates a stacking context — fixed and sticky boxes always do',
+            da: 'Skaber en stacking context — det gør fixed og sticky altid',
+          },
+        ],
+        [
+          { code: 'z-index: 0; /* on a relative box */' },
+          {
+            en: 'Creates a stacking context, unlike the auto it replaces',
+            da: 'Skaber en stacking context, i modsætning til den auto, den erstatter',
+          },
+        ],
+        [
+          { code: 'isolation: isolate;' },
+          {
+            en: 'Creates a local stacking context, which can also affect blending and painting',
+            da: 'Skaber en lokal stacking context, som også kan påvirke blending og tegning',
+          },
+        ],
+        [
+          {
+            code: 'z-index: 9999; /* on a static block that is not a flex or grid item */',
+          },
+          { en: 'Changes nothing about the ordinary block\'s stacking', da: 'Ændrer intet ved den almindelige bloks stacking' },
+        ],
+      ],
+      explanation: {
+        en: 'Fixed and sticky always create a context; a relative box does so with any non-auto z-index, including 0. isolation: isolate adds a context and can change blending or painting. z-index does nothing on a static box unless the box is a flex or grid item.',
+        da: 'Fixed og sticky skaber altid en kontekst; en relative boks gør det med enhver z-index forskellig fra auto, også 0. isolation: isolate tilføjer en kontekst og kan ændre blending eller tegning. z-index gør ingenting på en statisk boks, medmindre boksen er et flex- eller grid-element.',
       },
     }),
 

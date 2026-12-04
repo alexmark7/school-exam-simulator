@@ -135,8 +135,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An absolutely positioned box is placed against its nearest positioned ancestor. `position: relative` on the card supplies that ancestor without moving the card itself.',
-        da: 'En absolut positioneret boks placeres i forhold til sin nærmeste positionerede forfader. `position: relative` på kortet giver den forfader uden at flytte kortet selv.',
+        en: 'An absolutely positioned box is placed against the nearest ancestor that establishes its containing block. Here `position: relative` on the card supplies that ancestor without moving the card itself; a transformed ancestor can take precedence elsewhere.',
+        da: 'En absolut positioneret boks placeres i forhold til den nærmeste forfader, der etablerer dens containing block. Her giver `position: relative` på kortet den forfader uden at flytte kortet selv; en transformeret forfader kan have forrang andre steder.',
       },
     }),
     b.typed({

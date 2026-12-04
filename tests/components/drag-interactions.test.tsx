@@ -417,8 +417,73 @@ describe('code annotation interactions (synthetic fixture)', () => {
     expect(rendered.container.querySelector('.target-marker')?.textContent).toBe('1');
 
     const fallback = screen.getByRole('button', { name: 'Annotation target 3: The return statement' });
-    expect(fallback.textContent).toBe('Drop or place an annotation here');
+    expect(fallback.textContent).toContain('Drop or place an annotation here');
+    expect(fallback.textContent).toContain('Slip eller placer en annotation her');
     expect(screen.getByText('Target 3: The return statement')).toBeInTheDocument();
+  });
+
+  it('localizes generated line targets and annotation controls for ranged and fallback targets', async () => {
+    const question = {
+      ...annotationFixture,
+      targets: annotationFixture.targets.map((target) => ({
+        ...target,
+        label:
+          target.id === 'target-function-name'
+            ? 'Line 1'
+            : target.id === 'target-parameter'
+              ? 'Line 2'
+              : 'Line 3',
+      })),
+    };
+    const rendered = renderQuestion(question);
+    const rangedName = 'Annotation target 1: Line 1 / Mål 1: Linje 1';
+    const fallbackName = 'Annotation target 3: Line 3 / Mål 3: Linje 3';
+    const ranged = screen.getByRole('button', { name: rangedName });
+    const fallback = screen.getByRole('button', { name: fallbackName });
+
+    expect(ranged.textContent).toBe('greet');
+    expect(fallback.textContent).toContain('Drop or place an annotation here');
+    expect(fallback.textContent).toContain('Slip eller placer en annotation her');
+    expect(screen.getByText('Target 3: Line 3')).toBeInTheDocument();
+    expect(screen.getByText('Mål 3: Linje 3')).toBeInTheDocument();
+    expect(screen.getByText('Annotations')).toBeInTheDocument();
+    expect(screen.getByText('Annotationer')).toBeInTheDocument();
+    expect(screen.getByText('Each annotation labels one target.')).toBeInTheDocument();
+    expect(screen.getByText('Hver annotation mærker ét mål.')).toBeInTheDocument();
+
+    await selectAndPlace(rendered, 'Function name', rangedName);
+    expect(rendered.latestAnswer()).toEqual({ 'target-function-name': 'annotation-function-name' });
+
+    await selectAndPlace(rendered, 'Function name', fallbackName);
+    const remove = screen.getByRole('button', { name: 'Remove Function name from target 3' });
+    expect(remove.textContent).toContain('Remove');
+    expect(remove.textContent).toContain('Fjern');
+    expect(rendered.latestAnswer()).toEqual({ 'target-return': 'annotation-function-name' });
+  });
+
+  it('translates simple repeated authored target labels but leaves arbitrary labels unchanged', () => {
+    const rendered = renderQuestion({
+      ...annotationFixture,
+      targets: [
+        { id: 'target-field', label: 'the field' },
+        { id: 'target-unknown', label: 'custom phrase' },
+      ],
+      annotations: [{ id: 'annotation-field', label: 'Field' }],
+      grading: {
+        mode: 'annotation',
+        maxPoints: 1,
+        expected: { 'target-field': 'annotation-field' },
+      },
+    });
+
+    expect(
+      screen.getByRole('button', { name: 'Annotation target 1: the field / Mål 1: feltet' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Annotation target 2: custom phrase' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Mål 1: feltet')).toBeInTheDocument();
+    expect(rendered.latestAnswer()).toBeNull();
   });
 
   it('places, moves, and removes annotations through the stable-ID tile model', async () => {

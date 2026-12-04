@@ -149,8 +149,8 @@ export const pool: NotePool = {
       slug: 'which-technique',
       section: 'Think-Aloud',
       prompt: {
-        en: 'A participant clicks "Continue" without hesitating. Afterwards the team cannot tell whether the click was deliberate. Which technique would have helped?',
-        da: 'En deltager klikker på "Fortsæt" uden at tøve. Bagefter kan teamet ikke se, om klikket var bevidst. Hvilken teknik ville have hjulpet?',
+        en: 'Which technique lets the team hear what the participant expects the button to do while they attempt the task?',
+        da: 'Hvilken metode lader teamet høre, hvad deltageren forventer, at knappen gør, mens deltageren prøver at løse opgaven?',
       },
       options: [
         { en: 'A think-aloud test, where the participant describes expectations while working.', da: 'En think-aloud-test, hvor deltageren beskriver forventninger, mens de arbejder.' },
@@ -349,7 +349,7 @@ export const pool: NotePool = {
         da: 'En A/B-test sammenligner udfald på tværs af varianter, for eksempel to kasselayouts. Brugervenlighedstests observerer i stedet mennesker, der prøver opgaver af.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'ab-why-gap',
       section: 'A/B Testing',
       prompt: {
@@ -366,6 +366,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'An A/B test can measure which performs better, but does not necessarily explain why people struggled. That calls for observing participants.',
         da: 'En A/B-test kan måle, hvilken variant der klarer sig bedre, men forklarer ikke nødvendigvis, hvorfor folk havde det svært. Det kræver at observere deltagere.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'ab-outcome-not-cause',
+      section: 'A/B Testing',
+      prompt: {
+        en: 'Variant B led to more completed purchases than variant A. Which explanation can the A/B test itself not provide?',
+        da: 'Variant B gav flere fuldførte køb end variant A. Hvilken forklaring kan A/B-testen ikke selv give?',
+      },
+      options: [
+        { en: 'Why more customers completed a purchase with B than with A.', da: 'Hvorfor flere kunder gennemførte et køb med B end med A.' },
+        { en: 'Which variant performed better on completed purchases.', da: 'Hvilken variant klarede sig bedst på fuldførte køb.' },
+        { en: 'That the two layouts were compared across customers.', da: 'At de to layouts blev sammenlignet på tværs af kunder.' },
+        { en: 'That the difference showed on this measure.', da: 'At forskellen viste sig på dette mål.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An A/B test measures the difference in outcomes; it does not by itself explain why the difference occurred. Other research, such as usability testing or interviews, can suggest explanations.',
+        da: 'En A/B-test måler forskellen i udfald; den forklarer ikke i sig selv, hvorfor forskellen opstod. Anden research, fx brugervenlighedstest eller interviews, kan pege på forklaringer.',
       },
     }),
     b.matrix({

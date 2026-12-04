@@ -16,7 +16,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'greet was written in the outer scope, so its name resolves there and logs Alex. Scope is lexical, not based on which function happens to call greet.',
-        da: 'greet er skrevet i den ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.',
+        da: 'greet er skrevet i det ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.',
       },
     }),
     b.single({
@@ -44,8 +44,8 @@ export const pool: NotePool = {
       slug: 'scope-kinds',
       section: 'Global, module, function, and block scope',
       prompt: {
-        en: 'Match each declaration to the scope that contains it.',
-        da: 'Match hver deklaration med den scope, der indeholder den.',
+        en: 'Match each snippet to the scope that contains it.',
+        da: 'Match hvert kodestykke med det scope, der indeholder det.',
       },
       pairs: [
         [{ code: 'var total = 10; // inside a function body' }, { en: 'Function scope', da: 'Funktionsscope' }],
@@ -81,7 +81,7 @@ export const pool: NotePool = {
         [{ en: 'A var declared inside a block is visible later in the same function.', da: 'En var, der er deklareret inde i en blok, er synlig senere i samme funktion.' }, 0],
         [{ en: 'Top-level let in a classic script becomes a property of window.', da: 'Top-level let i et klassisk script bliver en egenskab på window.' }, 1],
         [{ en: 'Declarations at the top level of a module are module-scoped.', da: 'Deklarationer på topniveau i et modul er modulescoped.' }, 0],
-        [{ en: 'A function body can read names from its surrounding scope.', da: 'En funktionskrop kan læse navne fra sin omgivende scope.' }, 0],
+        [{ en: 'A function body can read names from its surrounding scope.', da: 'En funktionskrop kan læse navne fra sit omgivende scope.' }, 0],
       ],
       explanation: {
         en: 'let and const are block-scoped, var is function-scoped, module top level is not global, and outer bindings are readable from nested code. Classic-script let and const do not become window properties.',
@@ -104,7 +104,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'A module has its own scope, so the two limit declarations never meet. Another module sees a binding only through an explicit export and import.',
-        da: 'Et modul har sin egen scope, så de to limit-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.',
+        da: 'Et modul har sit eget scope, så de to limit-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.',
       },
     }),
     b.bug({

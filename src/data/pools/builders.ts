@@ -104,6 +104,8 @@ export interface OutputArgs extends Common {
   code: string;
   /** Possible outputs, exactly as printed. */
   options: string[];
+  /** Localized prose labels for options that describe output rather than quote it. */
+  optionLabelsDa?: Record<string, string>;
   answer: number;
   /** Extra context after "What is printed?". */
   prompt?: T;
@@ -370,12 +372,12 @@ export function poolBuilder(courseId: string, noteId: string, topicIds: string[]
         ? { en: 'What is logged?', da: 'Hvad bliver logget?' }
         : { en: 'What is printed?', da: 'Hvad bliver udskrevet?' };
       const prompt = args.prompt ? { en: `${ask.en} ${args.prompt.en}`, da: `${ask.da} ${args.prompt.da}` } : ask;
-      const { run, ...rest } = args;
+      const { run, optionLabelsDa, ...rest } = args;
       const question = single({
         ...rest,
         prompt,
         language,
-        options: args.options.map((output) => ({ en: output, da: output })),
+        options: args.options.map((output) => ({ en: output, da: optionLabelsDa?.[output] ?? output })),
       });
       outputRuns.set(question, { language, code: args.code, run, answer: args.options[args.answer] });
       return question;

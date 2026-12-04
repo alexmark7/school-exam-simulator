@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.32-lambda-expressions';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.lambdas']);
 
 export const pool: NotePool = {
@@ -33,6 +35,7 @@ export const pool: NotePool = {
       section: 'Anonymous class and lambda',
       code: 'import java.util.function.Consumer;\n\npublic class Main {\n    public static void main(String[] args) {\n        Consumer<String> anonymousPrinter = new Consumer<String>() {\n            @Override\n            public void accept(String name) {\n                System.out.println(name);\n            }\n        };\n\n        Consumer<String> lambdaPrinter = name -> System.out.println(name);\n\n        anonymousPrinter.accept("Alice");\n        lambdaPrinter.accept("Bob");\n    }\n}',
       options: ['Alice\nBob', 'Alice\nAlice', 'Bob\nAlice', 'Nothing'],
+      optionLabelsDa: { Nothing: 'Intet' },
       answer: 0,
       explanation: {
         en: 'Both implementations print the value passed to accept. The anonymous class is used for Alice and the lambda for Bob, so the output is Alice then Bob.',
@@ -68,6 +71,7 @@ export const pool: NotePool = {
       section: 'Anonymous class and lambda',
       code: 'import java.util.function.Consumer;\n\npublic class Main {\n    public static void main(String[] args) {\n        Consumer<String> printer = name -> System.out.println("Hello, " + name);\n        System.out.println("Handler ready");\n    }\n}',
       options: ['Handler ready', 'Hello, Handler ready', 'Hello, Alice', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Der udskrives intet' },
       answer: 0,
       explanation: {
         en: 'Creating a lambda does not execute its body. Since printer is never called, only Handler ready is printed.',
@@ -122,11 +126,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A functional interface has exactly one abstract method. B has two, so a lambda cannot implement it. Default methods and declarations matching public Object methods do not count as extra abstract methods.',
-        da: 'Et funktionelt interface har præcis én abstrakt metode. B har to, så en lambda kan ikke implementere den. Default-metoder og erklæringer, der matcher offentlige Object-metoder, tæller ikke som ekstra abstrakte metoder.',
+        en: 'A functional interface has one abstract method contract. B declares two unrelated methods, so a lambda cannot implement it. Default methods and declarations matching public Object methods do not count as extra abstract methods, and compatible inherited declarations that describe the same contract do not count twice.',
+        da: 'Et funktionelt interface har én abstrakt metodekontrakt. B erklærer to uforenelige metoder, så en lambda kan ikke implementere den. Default-metoder og erklæringer, der matcher offentlige Object-metoder, tæller ikke som ekstra abstrakte metoder, og kompatible nedarvede erklæringer, der beskriver samme kontrakt, tæller ikke to gange.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'annotation-and-inheritance',
       section: 'Functional interfaces',
       prompt: {
@@ -143,6 +147,37 @@ export const pool: NotePool = {
       explanation: {
         en: 'The annotation is optional; its only job is to make the compiler reject an interface that does not have exactly one abstract method. Inherited abstract methods count, so they can break the rule even when the interface declares none itself. Static, default and private methods add no abstract requirement.',
         da: 'Annotationen er valgfri; dens eneste opgave er at få compileren til at afvise et interface, der ikke har præcis én abstrakt metode. Nedarvede abstrakte metoder tæller med, så de kan bryde reglen, selv når interfacet ikke selv erklærer nogen. Statiske, default- og private metoder tilføjer intet abstrakt krav.',
+      },
+    })),
+    b.matrix({
+      slug: 'annotation-and-inheritance-contract',
+      section: 'Functional interfaces',
+      prompt: {
+        en: 'Are these statements about the @FunctionalInterface annotation and the one-abstract-method-contract rule true or false?',
+        da: 'Er disse udsagn om @FunctionalInterface-annotationen og reglen om én abstrakt metodekontrakt sande eller falske?',
+      },
+      rows: [
+        [{ en: '@FunctionalInterface is optional.', da: '@FunctionalInterface er valgfri.' }, 0],
+        [{ en: '@FunctionalInterface makes the compiler check the single-method rule.', da: '@FunctionalInterface får compileren til at kontrollere reglen om én abstrakt metode.' }, 0],
+        [
+          {
+            en: 'Inherited abstract methods count towards the one abstract method contract, unless they are compatible and describe the same contract.',
+            da: 'Nedarvede abstrakte metoder tæller med i den ene abstrakte metodekontrakt, medmindre de er kompatible og beskriver samme kontrakt.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'An interface with two unrelated abstract methods can be marked @FunctionalInterface.',
+            da: 'Et interface med to uforenelige abstrakte metoder kan markeres med @FunctionalInterface.',
+          },
+          1,
+        ],
+        [{ en: 'A static helper method on an interface adds an abstract requirement.', da: 'En statisk hjælpemetode på et interface tilføjer et abstrakt krav.' }, 1],
+      ],
+      explanation: {
+        en: 'The annotation is optional; its only job is to make the compiler reject an interface that does not have exactly one abstract method contract. Inherited abstract methods count, so unrelated ones can break the rule even when the interface declares none itself; compatible inherited declarations that describe the same contract do not. Static, default and private methods add no abstract requirement.',
+        da: 'Annotationen er valgfri; dens eneste opgave er at få compileren til at afvise et interface, der ikke har præcis én abstrakt metodekontrakt. Nedarvede abstrakte metoder tæller med, så uforenelige kan bryde reglen, selv når interfacet ikke selv erklærer nogen; kompatible nedarvede erklæringer, der beskriver samme kontrakt, gør ikke. Statiske, default- og private metoder tilføjer intet abstrakt krav.',
       },
     }),
     b.single({
@@ -343,6 +378,7 @@ export const pool: NotePool = {
       section: 'Anonymous class and lambda',
       code: 'import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = List.of("Alice", "Bob", "Charlie");\n        names.forEach(name -> System.out.println(name));\n    }\n}',
       options: ['Alice\nBob\nCharlie', 'Alice', 'Alice\nBob\nCharlie\nAlice\nBob\nCharlie', 'Nothing'],
+      optionLabelsDa: { Nothing: 'Intet' },
       answer: 0,
       explanation: {
         en: 'forEach calls the lambda once per element, in list order, so each name is printed once. The lambda body runs three times, not once at creation.',
@@ -353,8 +389,8 @@ export const pool: NotePool = {
       slug: 'throwing-path-no-return',
       section: 'Parameters and bodies',
       prompt: {
-        en: 'Function<String, Integer> must return an int. Why does this block body compile?',
-        da: 'Function<String, Integer> skal returnere en int. Hvorfor kompilerer denne blok-krop?',
+        en: 'Function<String, Integer> must return an Integer. Why does this block body compile?',
+        da: 'Function<String, Integer> skal returnere en Integer. Hvorfor kompilerer denne blok-krop?',
       },
       code: 'Function<String, Integer> parse = text -> {\n    if (text.isBlank()) {\n        throw new IllegalArgumentException("blank");\n    }\n    return Integer.parseInt(text);\n};',
       options: [
@@ -365,8 +401,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A value-returning block must return on every path that completes normally, but a path that throws is exempt because it leaves the method. The if branch throws, and the remaining path returns the parse result.',
-        da: 'En værdireturnerende blok skal returnere på alle forløb, der afsluttes normalt, men et forløb, der kaster en undtagelse, er undtaget, fordi det forlader metoden. If-grenen kaster, og det resterende forløb returnerer resultatet af parsingen.',
+        en: 'A value-returning block must return on every path that completes normally, but a path that throws is exempt because it leaves the method. The if branch throws, and the remaining path returns the parse result: Integer.parseInt returns an int, which Java boxes automatically into an Integer.',
+        da: 'En værdireturnerende blok skal returnere på alle forløb, der afsluttes normalt, men et forløb, der kaster en undtagelse, er undtaget, fordi det forlader metoden. If-grenen kaster, og det resterende forløb returnerer resultatet af parsingen: `Integer.parseInt` returnerer en `int`, som Java automatisk pakker i en `Integer`.',
       },
     }),
 
@@ -665,8 +701,8 @@ export const pool: NotePool = {
       slug: 'underscore-rules',
       section: 'Unnamed parameters',
       prompt: {
-        en: 'Are these statements about the unnamed parameter _ true or false?',
-        da: 'Er disse udsagn om den navnløse parameter _ sande eller falske?',
+        en: 'Are these statements about the unnamed parameter _ in Java 22 or later true or false?',
+        da: 'Er disse udsagn om den navnløse parameter _ i Java 22 eller nyere sande eller falske?',
       },
       rows: [
         [{ en: '_ marks a lambda parameter whose value is intentionally unused.', da: '_ markerer en lambda-parameter, hvis værdi bevidst ikke bruges.' }, 0],
@@ -675,8 +711,8 @@ export const pool: NotePool = {
         [{ en: 'A named parameter such as event works on Java versions without unnamed parameters.', da: 'En navngivet parameter som event virker på Java-versioner uden navnløse parametre.' }, 0],
       ],
       explanation: {
-        en: 'The underscore is a parameter name that declares the value unused. It cannot be read, and older Java versions need a normal name such as event.',
-        da: 'Underscore er et parameternavn, der erklærer værdien ubrugt. Det kan ikke læses, og ældre Java-versioner kræver et normalt navn som event.',
+        en: 'The underscore is a marker for an unnamed parameter that declares the value unused. It cannot be read, and Java versions before 22 need a normal name such as event.',
+        da: 'Underscore er en markør for en unavngiven parameter, der erklærer værdien ubrugt. Den kan ikke læses, og Java-versioner før 22 kræver et normalt navn som event.',
       },
     }),
     b.single({

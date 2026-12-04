@@ -1,14 +1,16 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.11-bitwise-and-boolean-operators';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s03']);
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // Short-circuit evaluation (the boolean operators of the note's opening)
-    b.match({
+    retire(b.match({
       slug: 'operator-meanings',
       section: 'Short-circuit evaluation',
       prompt: {
@@ -24,6 +26,24 @@ export const pool: NotePool = {
       explanation: {
         en: '&& is AND, || is OR, ! is NOT and ^ is XOR, which wants exactly one side to be true — two true sides give false.',
         da: '&& er AND, || er OR, ! er NOT, og ^ er XOR, som kræver, at præcis én side er true — to true-sider giver false.',
+      },
+    })),
+    b.match({
+      slug: 'operator-meanings-conditions',
+      section: 'Short-circuit evaluation',
+      prompt: {
+        en: 'Match each boolean operator with the condition for its result to be true. Every tile states a condition, including the one for !.',
+        da: 'Match hver boolean-operator med betingelsen for, at resultatet bliver true. Alle felter angiver en betingelse, også det for !.',
+      },
+      pairs: [
+        [{ code: '&&' }, { en: 'True only when both sides are true.', da: 'Sandt kun, når begge sider er true.' }],
+        [{ code: '||' }, { en: 'True when at least one side is true.', da: 'Sandt, når mindst én side er true.' }],
+        [{ code: '!' }, { en: 'True when its operand is false.', da: 'Giver true, når operanden er false.' }],
+        [{ code: '^' }, { en: 'True only when exactly one side is true.', da: 'Sandt kun, når præcis én side er true.' }],
+      ],
+      explanation: {
+        en: '&& is AND, || is OR, ! is NOT and ^ is XOR (exclusive OR), which wants exactly one side to be true — two true sides give false.',
+        da: '&& er AND, || er OR, ! er NOT, og ^ er XOR (eksklusiv OR), som kræver, at præcis én side er true — to true-sider giver false.',
       },
     }),
     b.output({
@@ -107,7 +127,7 @@ export const pool: NotePool = {
         da: '|| springer sin højre side over, når venstre side er true. Her er venstre side (name == null) true, så name.length() kører aldrig, og der opstår ingen undtagelse.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'guard-first-is-five',
       section: 'Short-circuit evaluation',
       prompt: {
@@ -128,6 +148,32 @@ export const pool: NotePool = {
         en: '&& skips its right side when the left side is false, so list[0] is only read when the array has at least one element. The reversed order would crash on an empty array.',
         da: '&& springer sin højre side over, når venstre side er false, så list[0] læses kun, når arrayet har mindst ét element. I omvendt rækkefølge ville udtrykket gå ned ved et tomt array.',
       },
+    })),
+    b.typed({
+      slug: 'guard-first-is-five-equivalents',
+      section: 'Short-circuit evaluation',
+      prompt: {
+        en: 'Write the return expression: true when the array is not empty and its first element is 5. The list is not null. Put the length check on the left of && so an empty array is safe. Use list.length.',
+        da: 'Skriv returudtrykket: true når arrayet list ikke er tomt, og dets første element er 5. Listet er ikke null. Sæt længdetjekket til venstre for &&, så et tomt array er sikkert. Brug list.length.',
+      },
+      code: 'static boolean firstIsFive(int[] list) {\n    return {{answer}};\n}',
+      expected: 'list.length > 0 && list[0] == 5',
+      alternatives: [
+        'list.length != 0 && list[0] == 5',
+        '0 < list.length && list[0] == 5',
+        'list.length >= 1 && list[0] == 5',
+        'list.length > 0 && 5 == list[0]',
+        'list.length != 0 && 5 == list[0]',
+        'list.length >= 1 && 5 == list[0]',
+        '0 < list.length && 5 == list[0]',
+        '(list.length > 0) && (list[0] == 5)',
+      ],
+      codeCheck:
+        'public class Main {\n    static boolean firstIsFive(int[] list) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!firstIsFive(new int[] {5})) throw new AssertionError("single 5");\n        if (!firstIsFive(new int[] {5, 9})) throw new AssertionError("first of two");\n        if (firstIsFive(new int[] {})) throw new AssertionError("empty list must be false");\n        if (firstIsFive(new int[] {4})) throw new AssertionError("wrong first value");\n    }\n}',
+      explanation: {
+        en: '&& skips its right side when the left side is false, so list[0] is only read when the array has at least one element. The reversed order would crash on an empty array. The length check and the element check can be written in either order, and the list is never null, so the length is safe to read.',
+        da: '&& springer sin højre side over, når venstre side er false, så list[0] læses kun, når arrayet har mindst ét element. I omvendt rækkefølge ville udtrykket gå ned ved et tomt array. Længdetjekket og elementtjekket kan skrives i begge rækkefølger, og listet er aldrig null, så længden kan læses sikkert.',
+      },
     }),
     b.bug({
       slug: 'single-ampersand-crash',
@@ -139,8 +185,8 @@ export const pool: NotePool = {
       code: 'static void checkFirst(int[] values) {\n    if (values.length > 0 & values[0] > 0) {\n        System.out.println("First value is positive");\n    }\n}',
       line: 2,
       explanation: {
-        en: 'Line 2 uses the single &. On booleans it gives the same result as &&, but it always evaluates both sides, so values[0] is read even when the array is empty. && skips its right side when the left side is false.',
-        da: 'Linje 2 bruger den enkelte &. På booleaner giver & samme resultat som &&, men den evaluerer altid begge sider, så values[0] læses, selv når arrayet er tomt. && springer sin højre side over, når venstre side er false.',
+        en: 'Line 2 uses the single &. On booleans it follows the same truth table as &&, but it evaluates its right operand after the left one instead of skipping it, so values[0] is read even when the array is empty. && skips its right side when the left side is false.',
+        da: 'Linje 2 bruger den enkelte &. På booleaner følger den samme sandhedstabel som &&, men den evaluerer sin højre operand efter den venstre i stedet for at springe den over, så values[0] læses, selv når arrayet er tomt. && springer sin højre side over, når venstre side er false.',
       },
     }),
     b.matrix({
@@ -206,7 +252,7 @@ export const pool: NotePool = {
         da: 'I begge tjek afgør venstre side, om højre side overhovedet evalueres: && kræver en true venstre side, || kræver en false.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'ampersand-same-result',
       section: 'Short-circuit evaluation',
       prompt: {
@@ -223,6 +269,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'On booleans, & and && give the same result. The difference is evaluation: && can skip its right side, while & always evaluates both sides, which can crash code that would otherwise be protected.',
         da: 'På booleaner giver & og && samme resultat. Forskellen er evalueringen: && kan springe sin højre side over, mens & altid evaluerer begge sider, hvilket kan få kode, der ellers ville være beskyttet, til at gå ned.',
+      },
+    })),
+    b.single({
+      slug: 'ampersand-same-truth-table',
+      section: 'Short-circuit evaluation',
+      prompt: {
+        en: 'For two boolean operands, what is the difference between & and &&? Consider the case where both operands return normally.',
+        da: 'For to boolean-operander, hvad er forskellen på & og &&? Tænk på tilfældet, hvor begge operander returnerer normalt.',
+      },
+      options: [
+        { en: 'The truth table is the same when both operands return normally, but & always evaluates both sides.', da: 'Sandhedstabellen er den samme, når begge operander returnerer normalt, men & evaluerer altid begge sider.' },
+        { en: '& gives a different result when the left side is false.', da: '& giver et andet resultat, når venstre side er false.' },
+        { en: '& cannot be used on booleans; it is only for integers.', da: '& kan ikke bruges på booleaner; den er kun til heltal.' },
+        { en: '&& always evaluates both sides, so it is the safer choice.', da: '&& evaluerer altid begge sider, så det er det sikre valg.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'On booleans, & and && follow the same truth table when both operands return normally. The difference is evaluation: & evaluates its right operand after the left one, while && can skip it, which can crash code that would otherwise be protected.',
+        da: 'På booleaner følger & og && samme sandhedstabel, når begge operander returnerer normalt. Forskellen er evalueringen: & evaluerer sin højre operand efter den venstre, mens && kan springe den over, hvilket kan få kode, der ellers ville være beskyttet, til at gå ned.',
       },
     }),
 
@@ -316,7 +381,7 @@ export const pool: NotePool = {
         da: '1100 & 1010 = 1000 (8), 1100 | 1010 = 1110 (14), 1100 ^ 1010 = 0110 (6), og 1000 & 0001 = 0000 (0), fordi de to tal ikke har nogen sat bit til fælles.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'read-flag-mask',
       section: 'Bitwise operators',
       prompt: {
@@ -337,6 +402,34 @@ export const pool: NotePool = {
       explanation: {
         en: 'flags & 0b0100 keeps only the READ bit; comparing it with != 0 turns that into a boolean: true when the bit is set, false when it is not. The parentheses make the order of operations clear.',
         da: 'flags & 0b0100 beholder kun READ-bitten; sammenligningen != 0 gør det til en boolean: true, når bitten er sat, og false, når den ikke er. Parenteserne gør rækkefølgen tydelig.',
+      },
+    })),
+    b.typed({
+      slug: 'read-flag-mask-equivalents',
+      section: 'Bitwise operators',
+      prompt: {
+        en: 'Complete hasRead so it returns true when the READ bit is set in flags, and false otherwise. The mask is the READ bit, 4 (0b0100). Use the bitwise & with the mask, and put the AND in parentheses.',
+        da: 'Udfyld hasRead, så den returnerer true, når READ-bitten er sat i flags, og ellers false. Masken er READ-bitten, 4 (0b0100). Brug den bitvise & med masken, og sæt AND-udtrykket i parenteser.',
+      },
+      code: 'static boolean hasRead(int flags) {\n    return {{answer}};\n}',
+      expected: '(flags & 0b0100) != 0',
+      alternatives: [
+        '(flags & 4) != 0',
+        '(flags & 0b0100) == 0b0100',
+        '(flags & 4) == 4',
+        '(0b0100 & flags) != 0',
+        '(flags & 0b0100) > 0',
+        '(0b0100 & flags) > 0',
+        '(0b0100 & flags) == 0b0100',
+        '(4 & flags) != 0',
+        '(4 & flags) > 0',
+        '(4 & flags) == 4',
+      ],
+      codeCheck:
+        'public class Main {\n    static boolean hasRead(int flags) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!hasRead(0b0100)) throw new AssertionError("only READ");\n        if (!hasRead(0b0110)) throw new AssertionError("READ among others");\n        if (hasRead(0b0000)) throw new AssertionError("no flags");\n        if (hasRead(0b1011)) throw new AssertionError("no READ bit");\n    }\n}',
+      explanation: {
+        en: 'flags & 0b0100 keeps only the READ bit; comparing it with != 0 turns that into a boolean: true when the bit is set, false when it is not. The parentheses make the order of operations clear. The mask can be written 4 or 0b0100, and the order of the two operands does not change the result.',
+        da: 'flags & 0b0100 beholder kun READ-bitten; sammenligningen != 0 gør det til en boolean: true, når bitten er sat, og false, når den ikke er. Parenteserne gør rækkefølgen tydelig. Masken kan skrives 4 eller 0b0100, og rækkefølgen af de to operander ændrer ikke resultatet.',
       },
     }),
     b.single({
@@ -382,7 +475,7 @@ export const pool: NotePool = {
       options: [
         { en: '&& can skip its right side, so unnecessary or failing code does not run.', da: '&& kan springe sin højre side over, så unødvendig eller fejlende kode ikke kører.' },
         { en: '& cannot be used on booleans.', da: '& kan ikke bruges på booleaner.' },
-        { en: '&& is shorter to write.', da: '&& er hurtigere at skrive.' },
+        { en: '&& is shorter to write.', da: '&& fylder færre tegn.' },
         { en: '&& always evaluates both sides, so nothing is missed.', da: '&& evaluerer altid begge sider, så intet bliver overset.' },
       ],
       answer: 0,
@@ -411,8 +504,8 @@ export const pool: NotePool = {
         [{ en: '8 | 1', da: '8 | 1' }, 1],
       ],
       explanation: {
-        en: 'The boolean operators &&, ||, ! and ^ on boolean values give a boolean. On integers, &, | and ^ work on the individual bits and give an int.',
-        da: 'Boolean-operatorerne &&, ||, ! og ^ på boolean-værdier giver en boolean. På heltal arbejder &, | og ^ på de enkelte bit og giver en int.',
+        en: 'The boolean operators &&, ||, ! and ^ on boolean values give a boolean. On integers, &, | and ^ work on the individual bits; the integer examples here give an int, while long operands would give a long after binary numeric promotion.',
+        da: 'Boolean-operatorerne &&, ||, ! og ^ på boolean-værdier giver en boolean. På heltal arbejder &, | og ^ på de enkelte bit; heltalseksemplerne her giver en int, mens long-operander ville give en long efter binær numerisk konvertering.',
       },
     }),
   ],

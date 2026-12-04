@@ -1,4 +1,5 @@
 import type { BrowserPreviewMaterial, Material } from '../../domain/types';
+import { Bilingual } from './answer-controls';
 import { browserTileStyle } from './drag-state';
 import { UmlDiagram } from './UmlDiagram';
 
@@ -56,7 +57,13 @@ export function BrowserPreview({
       data-material-id={idPrefix}
       style={material.viewport === undefined ? undefined : { maxWidth: `${material.viewport.width}px` }}
     >
-      <figcaption className="browser-caption">{material.title ?? 'Browser window'}</figcaption>
+      <figcaption className="browser-caption">
+        {material.title !== undefined ? (
+          <Bilingual en={material.title} da={material.titleDa} />
+        ) : (
+          <Bilingual en="Browser window" da="Browservindue" />
+        )}
+      </figcaption>
       <div className="browser-chrome" aria-hidden="true">
         <span />
         <span />

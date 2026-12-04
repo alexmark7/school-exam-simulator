@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.17-switch-cases';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s04']);
 
 export const pool: NotePool = {
@@ -26,8 +28,8 @@ export const pool: NotePool = {
         [{ en: 'A switch expression assigned to a variable', da: 'Et switch-udtryk, der tildeles en variabel' }, 1],
       ],
       explanation: {
-        en: 'if-else and the traditional switch statement run code, while the ternary operator and the switch expression return a value that can be stored.',
-        da: 'if-else og den traditionelle switch-sætning udfører kode, mens ternary-operatoren og switch-udtrykket returnerer en værdi, der kan gemmes.',
+        en: 'An if-else chain and the traditional switch statement select a branch and execute its statements; they do not have to return from the enclosing method. The ternary operator and the switch expression produce a value that can be stored.',
+        da: 'En if-else-kæde og den traditionelle switch-sætning vælger en gren og udfører dens sætninger; de behøver ikke returnere fra den omgivende metode. Ternary-operatoren og switch-udtrykket giver en værdi, der kan gemmes.',
       },
     }),
 
@@ -63,7 +65,7 @@ export const pool: NotePool = {
         da: 'Case 6 og case 7 står som to labels uden kode imellem, så de deler de samme sætninger. Dag 7 passer på case 7, udskriver Weekend, og break stopper switchen.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'switch-parts',
       section: 'Traditional Switch',
       prompt: {
@@ -79,6 +81,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'The value in switch (day) is compared against every case label; break ends the matching case, and default is the fallback when nothing matches.',
         da: 'Værdien i switch (day) sammenlignes med alle case-labels; break afslutter den matchende case, og default bruges, når intet passer.',
+      },
+    })),
+    b.match({
+      slug: 'switch-parts-roles',
+      section: 'Traditional Switch',
+      prompt: {
+        en: 'Match each part of the traditional switch to its role. One part can also be reached by falling through from the previous branch.',
+        da: 'Match hver del af den traditionelle switch med dens rolle. Én del kan også nås ved at falde videre fra den foregående gren.',
+      },
+      pairs: [
+        [{ code: 'switch (day)' }, { en: 'The selector expression that is checked', da: 'Det selektorudtryk, der kontrolleres' }],
+        [{ code: 'case 3:' }, { en: 'A possible value to match', da: 'En mulig værdi at matche' }],
+        [{ code: 'break;' }, { en: 'Exits the switch after the matching case', da: 'Forlader switchen efter den matchende case' }],
+        [{ code: 'default:' }, { en: 'The entry point when no case matches, like else', da: 'Indgangspunktet, når ingen case passer — ligesom else' }],
+      ],
+      explanation: {
+        en: 'The value in switch (day) is the selector expression, and it is compared against every case label; break exits the switch, and default is the entry point when no case matches. In the colon form the execution can also continue into default from the previous branch.',
+        da: 'Værdien i switch (day) er selektorudtrykket, og det sammenlignes med alle case-labels; break forlader switchen, og default er indgangspunktet, når ingen case passer. I kolon-formen kan udførelsen også fortsætte ind i default fra den foregående gren.',
       },
     }),
     b.tokens({
@@ -125,8 +145,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'No case label equals "Mango", so the default case runs and prints "Unknown fruit." — default works like else in a switch.',
-        da: 'Ingen case-label er lig med "Mango", så default-casen kører og udskriver "Unknown fruit." — default virker som else i en switch.',
+        en: 'No case label equals "Mango", so the default case runs and prints "Unknown fruit." — default works like else in a switch. This holds for the non-null string "Mango"; a null selector would throw a NullPointerException instead of reaching default.',
+        da: 'Ingen case-label er lig med "Mango", så default-casen kører og udskriver "Unknown fruit." — default virker som else i en switch. Det gælder for den ikke-null streng "Mango"; en null-selektor ville kaste en NullPointerException i stedet for at nå default.',
       },
     }),
 
@@ -169,7 +189,7 @@ export const pool: NotePool = {
         da: 'Pil-formen behøver ingen break: kun den matchende case kører. "stop" passer på den anden case, så de andre cases og default springes over.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'arrow-benefits',
       section: 'Modern Switch',
       prompt: {
@@ -188,13 +208,33 @@ export const pool: NotePool = {
         en: 'The arrow replaces both the colon and the break: no break is needed and there is no fall-through, which usually makes the switch shorter and easier to read. Printing and ordering are not rules.',
         da: 'Pilen erstatter både kolon og break: ingen break er nødvendig, og der er ingen fall-through, hvilket normalt gør switchen kortere og lettere at læse. Udskrivning og rækkefølge er ikke regler.',
       },
+    })),
+    b.multi({
+      slug: 'arrow-benefits-braces',
+      section: 'Modern Switch',
+      prompt: {
+        en: 'What is true of the arrow form ( case 3 -> ) compared with the traditional colon form? Select all that apply. One statement is about the code that follows the arrow.',
+        da: 'Hvad gælder for pil-formen ( case 3 -> ) sammenlignet med den traditionelle kolon-form? Vælg alle, der passer. Ét udsagn handler om koden efter pilen.',
+      },
+      options: [
+        { en: 'No break is needed after a case', da: 'Der skal ingen break til efter en case' },
+        { en: 'Execution cannot accidentally fall through to the next case', da: 'Udførelsen kan ikke ved et uheld falde videre til næste case' },
+        { en: 'A single method call can follow the arrow without braces', da: 'Ét metodekald kan stå efter pilen uden klammeparenteser' },
+        { en: 'Every case must print something', da: 'Enhver case skal udskrive noget' },
+        { en: 'The cases must be listed in increasing order', da: 'Casene skal stå i stigende rækkefølge' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The arrow replaces both the colon and the break: no break is needed and there is no fall-through. A single method call can follow the arrow without braces. Printing and ordering are not rules.',
+        da: 'Pilen erstatter både kolon og break: ingen break er nødvendig, og der er ingen fall-through. Ét metodekald kan stå efter pilen uden klammeparenteser. Udskrivning og rækkefølge er ikke regler.',
+      },
     }),
     b.typed({
       slug: 'arrow-rewrite',
       section: 'Modern Switch',
       prompt: {
-        en: 'Rewrite the case in arrow form so day 3 prints "Wednesday" without a break.',
-        da: 'Omskriv casen i pil-form, så dag 3 udskriver "Wednesday" uden en break.',
+        en: 'Add an arrow rule that uses System.out.println to print "Wednesday" for day 3.',
+        da: 'Tilføj en gren med ->, der udskriver "Wednesday" med System.out.println, når day er 3.',
       },
       code: 'switch (day) {\n{{answer}}\n}',
       expected: 'case 3 -> System.out.println("Wednesday");',
@@ -208,7 +248,7 @@ export const pool: NotePool = {
     }),
 
     // Multiple Cases
-    b.typed({
+    retire(b.typed({
       slug: 'shared-case-weekend',
       section: 'Multiple Cases',
       prompt: {
@@ -227,8 +267,29 @@ export const pool: NotePool = {
         en: 'Values separated by commas share one case: both 6 and 7 run the same arrow body, so no duplicate case is needed.',
         da: 'Værdier adskilt af kommaer deler én case: både 6 og 7 kører samme krop efter ->, så der skal ikke en ekstra case til.',
       },
+    })),
+    b.typed({
+      slug: 'shared-case-weekend-combinations',
+      section: 'Multiple Cases',
+      prompt: {
+        en: 'Complete the switch so both Saturday (6) and Sunday (7) print "Weekend" from one arrow case. The order of the labels and the braces around the body are both free.',
+        da: 'Udfyld switchen, så både lørdag (6) og søndag (7) udskriver "Weekend" fra én case med pil. Rækkefølgen af labels og klammerne omkring kroppen er begge fri.',
+      },
+      code: 'switch (day) {\n    case 1, 2, 3, 4, 5 -> System.out.println("Weekday");\n    {{answer}}\n    default -> System.out.println("Invalid day");\n}',
+      expected: 'case 6, 7 -> System.out.println("Weekend");',
+      alternatives: [
+        'case 7, 6 -> System.out.println("Weekend");',
+        'case 6, 7 -> { System.out.println("Weekend"); }',
+        'case 7, 6 -> { System.out.println("Weekend"); }',
+      ],
+      codeCheck:
+        'public class Main {\n    static void print(int day) {\n        switch (day) {\n            case 1, 2, 3, 4, 5 -> System.out.println("Weekday");\n            {{answer}}\n            default -> System.out.println("Invalid day");\n        }\n    }\n\n    static String captured(int day) {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        try {\n            print(day);\n        } finally {\n            System.setOut(original);\n        }\n        return buffer.toString();\n    }\n\n    public static void main(String[] args) {\n        if (!captured(1).equals("Weekday\\n")) throw new AssertionError("day 1 must print Weekday");\n        if (!captured(6).equals("Weekend\\n")) throw new AssertionError("day 6 must print Weekend");\n        if (!captured(7).equals("Weekend\\n")) throw new AssertionError("day 7 must print Weekend");\n        if (!captured(9).equals("Invalid day\\n")) throw new AssertionError("day 9 must print Invalid day");\n    }\n}',
+      explanation: {
+        en: 'Values separated by commas share one case: both 6 and 7 run the same arrow body, so no duplicate case is needed. The labels may be written in either order, and the body may stand on its own or in braces.',
+        da: 'Værdier adskilt af kommaer deler én case: både 6 og 7 kører samme krop efter ->, så der skal ikke en ekstra case til. Labels kan stå i begge rækkefølger, og kroppen kan stå alene eller i klammeparenteser.',
+      },
     }),
-    b.annotate({
+    retire(b.annotate({
       slug: 'season-cases',
       section: 'Multiple Cases',
       prompt: {
@@ -253,6 +314,32 @@ export const pool: NotePool = {
         en: 'Comma-separated values share one arrow case, so each season needs only one line, and with -> no break is needed.',
         da: 'Kommaseparerede værdier deler én case i pil-form, så hver årstid kun kræver én linje, og med -> skal der ingen break til.',
       },
+    })),
+    b.annotate({
+      slug: 'season-cases-arrow-body',
+      section: 'Multiple Cases',
+      prompt: {
+        en: 'Label each marked part of the switch. The first mark covers the arrow between a case label and its body.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af switchen. Det første mærke dækker pilen mellem et case-label og dets krop.',
+      },
+      code: 'switch (month) {\n    case 12, 1, 2 -> System.out.println("Winter");\n    case 3, 4, 5 -> System.out.println("Spring");\n    case 6, 7, 8 -> System.out.println("Summer");\n    case 9, 10, 11 -> System.out.println("Autumn");\n}',
+      targets: [
+        { text: '->', label: 'the arrow' },
+        { text: '12, 1, 2', label: 'the winter months' },
+        { text: '3, 4, 5', label: 'the spring months' },
+        { text: '9, 10, 11', label: 'the autumn months' },
+      ],
+      annotations: [
+        { en: 'Introduces the case body. No break is needed', da: 'Indleder grenens kode. Der er ikke brug for break' },
+        { en: 'December, January and February share this case', da: 'December, januar og februar deler denne case' },
+        { en: 'March, April and May share this case', da: 'Marts, april og maj deler denne case' },
+        { en: 'September, October and November share this case', da: 'September, oktober og november deler denne case' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: 'Comma-separated values share one arrow case, so each season needs only one line. The arrow introduces the body of the case, and no break is needed.',
+        da: 'Kommaseparerede værdier deler én gren med ->, så hver årstid kun kræver én linje. Pilen indleder grenens kode, og der er ikke brug for break.',
+      },
     }),
 
     // Switch Expressions
@@ -267,7 +354,7 @@ export const pool: NotePool = {
         da: 'Et switch-udtryk giver en værdi: når day er 6, giver den matchende case "Weekend", som gemmes i dayType og derefter udskrives.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'return-switch-expression',
       section: 'Switch Expressions',
       prompt: {
@@ -281,6 +368,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'The switch expression itself is the value being returned: each arrow case hands back a String, and the whole expression ends with a semicolon after the closing brace.',
         da: 'Switch-udtrykket er selv den værdi, der returneres: hver case i pil-form giver en String tilbage, og hele udtrykket slutter med et semikolon efter den afsluttende klamme.',
+      },
+    })),
+    b.typed({
+      slug: 'return-switch-expression-equivalents',
+      section: 'Switch Expressions',
+      prompt: {
+        en: 'Write the return statement with a switch expression: days 1 to 5 give "Weekday", days 6 and 7 give "Weekend", anything else gives "Invalid". The order of the rules and the form of their bodies are both free.',
+        da: 'Skriv return-sætningen med et switch-udtryk: dag 1 til 5 giver "Weekday", dag 6 og 7 giver "Weekend", alt andet giver "Invalid". Rækkefølgen af reglerne og formen af deres kroppe er begge fri.',
+      },
+      code: 'static String dayType(int day) {\n{{answer}}\n}',
+      expected: 'return switch (day) { case 1, 2, 3, 4, 5 -> "Weekday"; case 6, 7 -> "Weekend"; default -> "Invalid"; };',
+      alternatives: [
+        'return switch (day) { case 6, 7 -> "Weekend"; case 1, 2, 3, 4, 5 -> "Weekday"; default -> "Invalid"; };',
+        'return switch (day) { case 1, 2, 3, 4, 5 -> { yield "Weekday"; } case 6, 7 -> { yield "Weekend"; } default -> { yield "Invalid"; } };',
+      ],
+      codeCheck:
+        'public class Main {\n    static String dayType(int day) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (!dayType(1).equals("Weekday")) throw new AssertionError("day 1 must be Weekday");\n        if (!dayType(5).equals("Weekday")) throw new AssertionError("day 5 must be Weekday");\n        if (!dayType(6).equals("Weekend")) throw new AssertionError("day 6 must be Weekend");\n        if (!dayType(7).equals("Weekend")) throw new AssertionError("day 7 must be Weekend");\n        if (!dayType(9).equals("Invalid")) throw new AssertionError("day 9 must be Invalid");\n    }\n}',
+      explanation: {
+        en: 'The switch expression itself is the value being returned: each rule hands back a String, either directly after the arrow or with yield inside a block. The rules may also be written in another order, and the whole expression ends with a semicolon after the closing brace — that semicolon belongs to the return statement.',
+        da: 'Switch-udtrykket er selv den værdi, der returneres: hver regel giver en String tilbage, enten direkte efter pilen eller med yield inde i en blok. Reglerne må også skrives i en anden rækkefølge, og hele udtrykket slutter med et semikolon efter den afsluttende klamme — det semikolon hører til return-sætningen.',
       },
     }),
     b.single({
@@ -298,8 +405,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A switch expression returns a value, like the ternary operator does, and the variable receives it. break and printing belong to the statement form.',
-        da: 'Et switch-udtryk returnerer en værdi ligesom ternary-operatoren, og variablen modtager den. break og udskrivning hører til sætnings-formen.',
+        en: 'A switch expression produces a value, like the ternary operator does, and the variable receives it. A block rule may also print before it yields its result, so printing is not exclusive to the statement form. break belongs to the statement form.',
+        da: 'Et switch-udtryk giver en værdi ligesom ternary-operatoren, og variablen modtager den. En blokregel kan også udskrive, før den yield’er sit resultat, så udskrivning hører ikke kun til sætningsformen. break hører til sætningsformen.',
       },
     }),
 
@@ -352,8 +459,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A switch compares one value against specific options, while a compound condition like score >= 50 && score <= 100 belongs in an if.',
-        da: 'En switch sammenligner én værdi med specifikke muligheder, mens en sammensat betingelse som score >= 50 && score <= 100 hører hjemme i en if.',
+        en: 'For the simple numeric ranges taught here, a switch compares one value against specific options, while a compound condition like score >= 50 && score <= 100 belongs in an if. Recent Java versions add pattern matching and guards to switch, so this is the introductory idiom rather than a permanent limit of the language.',
+        da: 'Til de simple talintervaller, der læres her, sammenligner en switch én værdi med specifikke muligheder, mens en sammensat betingelse som score >= 50 && score <= 100 hører hjemme i en if. Nyere Java-versioner føjer mønstermatching og guards til switch, så dette er den indførende idi og ikke en permanent begrænsning af sproget.',
       },
     }),
     b.match({
@@ -369,8 +476,8 @@ export const pool: NotePool = {
         [{ en: 'Produce a "Weekday"/"Weekend" text and store it in a variable', da: 'Fremstille en "Weekday"/"Weekend"-tekst og gemme den i en variabel' }, { en: 'switch expression', da: 'switch-udtryk' }],
       ],
       explanation: {
-        en: 'switch suits one value compared against specific options, if suits flexible conditions, and a switch expression produces a value to store.',
-        da: 'switch egner sig til én værdi, der sammenlignes med specifikke muligheder, if til fleksible betingelser, og et switch-udtryk fremstiller en værdi at gemme.',
+        en: 'For the simple options taught here, switch suits one value compared against specific options, if suits flexible conditions, and a switch expression produces a value to store. Recent Java versions add pattern matching and guards to switch, so this division of work is the introductory one.',
+        da: 'Til de simple muligheder, der læres her, egner switch sig til én værdi, der sammenlignes med specifikke muligheder, if til fleksible betingelser, og et switch-udtryk fremstiller en værdi at gemme. Nyere Java-versioner føjer mønstermatching og guards til switch, så denne opdeling er den indførende.',
       },
     }),
   ],

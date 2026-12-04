@@ -118,8 +118,8 @@ export const pool: NotePool = {
       code: 'const title = document.getElementById("#title");\ntitle.textContent = "Details";',
       line: 1,
       explanation: {
-        en: 'getElementById takes the bare id "title", without #. With "#title" it finds nothing, returns null, and line 2 fails when it reads textContent.',
-        da: 'getElementById tager det rene id "title" uden #. Med "#title" finder den intet, returnerer null, og linje 2 fejler, når den læser textContent.',
+        en: 'getElementById takes the bare id "title", without #. With "#title" it finds nothing, returns null, and line 2 fails when it tries to write textContent on null.',
+        da: 'getElementById tager det rene id "title" uden #. Med "#title" finder den intet, returnerer null, og linje 2 fejler, når den forsøger at skrive textContent på null.',
       },
     }),
 
@@ -227,8 +227,8 @@ export const pool: NotePool = {
       codeCheck:
         'const attributes = {};\nconst link = {\n  setAttribute: (name, value) => { attributes[name] = value; },\n  getAttribute: (name) => attributes[name] ?? null,\n};\n{{answer}}\nif (attributes.href !== "/details") throw new Error("href attribute not set");',
       explanation: {
-        en: 'setAttribute writes an attribute with a name and a string value. Assigning link.href would set a property and resolve a full URL instead.',
-        da: 'setAttribute skriver en attribut med et navn og en strengværdi. At tildele link.href ville sætte en egenskab og udregne en fuld URL i stedet.',
+        en: 'setAttribute writes an attribute with a name and a string value. Assigning link.href would also reflect the content attribute, but the property resolves to an absolute URL; setAttribute keeps the value exactly as written.',
+        da: 'setAttribute skriver en attribut med et navn og en strengværdi. At tildele link.href ville også afspejle indholdsattributten, men egenskaben udregner en absolut URL; setAttribute beholder værdien præcis som skrevet.',
       },
     }),
     b.matrix({

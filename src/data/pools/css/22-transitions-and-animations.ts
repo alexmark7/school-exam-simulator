@@ -108,8 +108,8 @@ export const pool: NotePool = {
       slug: 'transition-all-pitfall',
       section: 'Transition syntax',
       prompt: {
-        en: 'Why is naming properties better than writing transition: all?',
-        da: 'Hvorfor er det bedre at navngive egenskaberne end at skrive transition: all?',
+        en: 'Why prefer `transition: opacity 200ms` to `transition: all 200ms` when only opacity should transition?',
+        da: 'Hvorfor foretrække `transition: opacity 200ms` frem for `transition: all 200ms`, når kun `opacity` skal have en overgang?',
       },
       options: [
         {
@@ -131,8 +131,8 @@ export const pool: NotePool = {
       ],
       answer: 1,
       explanation: {
-        en: 'transition: all animates every changed property, including unrelated ones. Naming the intended properties keeps the effect under control.',
-        da: 'transition: all animerer enhver ændret egenskab, også ændringer, der ikke vedrører overgangen. Navngivning af de tilsigtede egenskaber holder effekten under kontrol.',
+        en: 'all can also start transitions on other eligible properties, including unrelated later changes. Naming the intended property keeps the effect under control. Properties that cannot transition are still unaffected, and a shorthand without a duration would not animate at all.',
+        da: 'all kan også starte overgange på andre egenskaber, der understøtter dem, også senere ændringer, der ikke vedrører overgangen. Navngivning af den tilsigtede egenskab holder effekten under kontrol. Egenskaber, der ikke kan have overgange, påvirkes stadig ikke, og et shorthand uden varighed animerer slet ikke.',
       },
     }),
     b.matrix({
@@ -177,7 +177,7 @@ export const pool: NotePool = {
         da: 'Shorthandet tager egenskab, varighed, timing-funktion og valgfri forsinkelse, og kommaer adskiller flere overgange. transition: all animerer også ændringer af egenskaber, der ikke er nævnt.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-transition',
       section: 'Transition syntax',
       prompt: {
@@ -194,6 +194,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'Name the property, give the duration with a unit and the timing function: transition: background-color 180ms ease. Naming the property avoids animating unrelated changes.',
         da: 'Navngiv egenskaben, angiv varigheden med en enhed og timing-funktionen: transition: background-color 180ms ease. Navngivningen forhindrer, at urelaterede ændringer animeres.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'background-transition-duration',
+      section: 'Transition syntax',
+      prompt: {
+        en: 'Fill in the duration for this background-color transition. It should last 180 milliseconds.',
+        da: 'Udfyld varigheden af denne overgang for background-color. Den skal vare 180 millisekunder.',
+      },
+      code: '.action {\n    background-color: #1d4ed8;\n    transition: background-color {{answer}} ease;\n}',
+      expected: '180ms',
+      alternatives: ['.18s', '0.18s', '.180s', '0.180s'],
+      language: 'css',
+      explanation: {
+        en: '180ms is 0.18 seconds. The time value includes a unit, and the property name and ease timing function are already in place.',
+        da: '180ms er 0,18 sekunder. Tidsværdien har en enhed, og egenskabsnavnet og timing-funktionen ease står allerede i reglen.',
       },
     }),
     b.tokens({
@@ -256,8 +272,8 @@ export const pool: NotePool = {
       slug: 'delay-plus-duration',
       section: 'Timing and interpolation',
       prompt: {
-        en: 'The class changes at time zero. When has the transition finished?',
-        da: 'Klassen ændres ved tid nul. Hvornår er overgangen færdig?',
+        en: 'At time zero a class change sets the already rendered panel’s opacity from 1 to 0. It stays at 0. When does the transition finish?',
+        da: 'Ved tidspunkt nul ændrer et klasseskift opaciteten på det allerede viste panel fra 1 til 0. Den forbliver 0. Hvornår slutter overgangen?',
       },
       code: '.panel {\n    transition: opacity 300ms linear 100ms;\n}',
       language: 'css',
@@ -376,7 +392,7 @@ export const pool: NotePool = {
         da: 'Uden fill mode gælder elementets almindelige stil efter afslutningen. animation-fill-mode: forwards ville i stedet beholde keyframe-slutværdien.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-keyframes',
       section: 'Keyframes',
       prompt: {
@@ -394,6 +410,37 @@ export const pool: NotePool = {
       explanation: {
         en: 'The @keyframes rule names the sequence, and from and to describe the start and end values. The animation property then applies the sequence to an element.',
         da: '@keyframes-reglen navngiver sekvensen, og from og to beskriver start- og slutværdien. Derefter anvender animation-egenskaben sekvensen på et element.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'valid-keyframes-rule',
+      section: 'Keyframes',
+      prompt: {
+        en: 'Which rules correctly define @keyframes appear to animate opacity from 0 to 1? Select all that apply.',
+        da: 'Hvilke regler definerer korrekt @keyframes appear, så opaciteten animeres fra 0 til 1? Vælg alle, der passer.',
+      },
+      options: [
+        {
+          en: '@keyframes appear { from { opacity: 0; } to { opacity: 1; } }',
+          da: '@keyframes appear { from { opacity: 0; } to { opacity: 1; } }',
+        },
+        {
+          en: '@keyframes appear { 0% { opacity: 0; } 100% { opacity: 1; } }',
+          da: '@keyframes appear { 0% { opacity: 0; } 100% { opacity: 1; } }',
+        },
+        {
+          en: '@keyframes Appear { from { opacity: 0; } to { opacity: 1; } }',
+          da: '@keyframes Appear { from { opacity: 0; } to { opacity: 1; } }',
+        },
+        {
+          en: '@keyframes appear { from { opacity: 1; } to { opacity: 0; } }',
+          da: '@keyframes appear { from { opacity: 1; } to { opacity: 0; } }',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'Keyframe names are case-sensitive, so animation: appear 2s does not find @keyframes Appear. from and to are equivalent to 0% and 100%, and either endpoint notation is valid as long as opacity runs from 0 to 1.',
+        da: 'Keyframe-navne skelner mellem store og små bogstaver, så animation: appear 2s finder ikke @keyframes Appear. from og to svarer til 0% og 100%, og begge notationer er gyldige, så længe opaciteten går fra 0 til 1.',
       },
     }),
     b.bug({
@@ -493,7 +540,7 @@ export const pool: NotePool = {
     }),
 
     // Class changes from JavaScript
-    b.single({
+    { ...b.single({
       slug: 'toggle-is-not-synchronous',
       section: 'Class changes from JavaScript',
       prompt: {
@@ -525,6 +572,39 @@ export const pool: NotePool = {
         en: 'JavaScript changes the state at once, but adding a class does not synchronously finish the transition. CSS animates the change over its duration.',
         da: 'JavaScript ændrer tilstanden med det samme, men tilføjelsen af en klasse afslutter ikke overgangen synkront. CSS animerer ændringen over dens varighed.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'toggle-transition-not-synchronous',
+      section: 'Class changes from JavaScript',
+      prompt: {
+        en: 'The panel has the CSS shown. Right after `panel.classList.toggle("is-shifted")` runs, what is true?',
+        da: 'Panelet har den viste CSS. Hvad er sandt lige efter, at `panel.classList.toggle("is-shifted")` er kørt?',
+      },
+      code: '.panel {\n    transform: translateX(0);\n    transition: transform 200ms ease;\n}\n\n.panel.is-shifted {\n    transform: translateX(1rem);\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'The class has changed immediately, and the browser then processes the style change and animates the transition over time.',
+          da: 'Klassen er ændret med det samme, og browseren behandler derefter stilændringen og animerer overgangen over tid.',
+        },
+        {
+          en: 'The class has changed, and the transition has already finished synchronously.',
+          da: 'Klassen er ændret, og overgangen er allerede færdig synkront.',
+        },
+        {
+          en: 'The class changes first when the transition ends.',
+          da: 'Klassen ændres først, når overgangen slutter.',
+        },
+        {
+          en: 'The transition runs only if the element is inline-styled.',
+          da: 'Overgangen kører kun, hvis elementet har inline style.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'classList.toggle changes the class synchronously. The browser may recalculate style after the call, then animates the transform change over the transition’s 200ms duration. The class itself does not wait for the animation.',
+        da: 'classList.toggle ændrer klassen synkront. Browseren kan genberegne stilen efter kaldet og animerer derefter transform-ændringen over overgangens 200ms. Klassen selv venter ikke på animationen.',
+      },
     }),
     b.single({
       slug: 'per-frame-movement',
@@ -545,7 +625,7 @@ export const pool: NotePool = {
         da: 'requestAnimationFrame passer til bevægelse, der afledes af den forløbne tid eller pegepindens position, fordi den følger browserens frames. Et interval garanterer ikke en præcis framerate.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-shifted-rule',
       section: 'Class changes from JavaScript',
       prompt: {
@@ -559,6 +639,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The class only supplies a different transform value; the transition already declared on .panel animates the movement in both directions.',
         da: 'Klassen leverer kun en anden transform-værdi; overgangen, der allerede er erklæret på .panel, animerer bevægelsen i begge retninger.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'shifted-panel-distance',
+      section: 'Class changes from JavaScript',
+      prompt: {
+        en: 'Fill in the horizontal translation distance that moves the panel 1rem to the right.',
+        da: 'Udfyld den vandrette forskydning, så panelet flyttes 1rem til højre.',
+      },
+      code: '.panel {\n    transform: translateX(0);\n    transition: transform 200ms ease;\n}\n\n.panel.is-shifted {\n    transform: translateX({{answer}});\n}',
+      expected: '1rem',
+      language: 'css',
+      explanation: {
+        en: 'translateX takes a length. 1rem moves the panel 1rem to the right, and the transition already declared on .panel animates the movement in both directions.',
+        da: 'translateX tager en længde. 1rem flytter panelet 1rem til højre, og overgangen, der allerede er erklæret på .panel, animerer bevægelsen i begge retninger.',
       },
     }),
     b.matrix({
@@ -655,7 +750,7 @@ export const pool: NotePool = {
         da: 'En animation bør ikke være den eneste måde, en gemt tilstand eller fejl formidles på. Med reduceret bevægelse kan animationen blive fjernet, og bekræftelsen forsvinder med den.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'write-reduced-motion-query',
       section: 'Reduced motion',
       prompt: {
@@ -672,6 +767,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The media query uses the feature prefers-reduced-motion with the value reduce. Inside it, transitions and animations can be turned off while the states and content remain available.',
         da: 'Media queryen bruger featuren prefers-reduced-motion med værdien reduce. Indeni kan overgange og animationer slås fra, mens tilstande og indhold stadig er tilgængeligt.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'reduced-motion-feature-value',
+      section: 'Reduced motion',
+      prompt: {
+        en: 'Fill in the media feature value for a user who prefers reduced motion.',
+        da: 'Udfyld værdien for en bruger, der foretrækker reduceret bevægelse.',
+      },
+      code: '@media (prefers-reduced-motion: {{answer}}) {\n    .action,\n    .panel {\n        transition: none;\n    }\n\n    .notice {\n        animation: none;\n    }\n}',
+      expected: 'reduce',
+      language: 'css',
+      explanation: {
+        en: 'The feature prefers-reduced-motion takes the value reduce when the user asks for less motion. The @media prelude is already in place, and the rules inside turn off transitions and animations.',
+        da: 'Featuren prefers-reduced-motion har værdien reduce, når brugeren ønsker mindre bevægelse. @media-forspændingen står allerede der, og reglerne indeni slår overgange og animationer fra.',
       },
     }),
     b.multi({

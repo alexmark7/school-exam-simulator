@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.23-arrays';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s06']);
 
 export const pool: NotePool = {
@@ -77,7 +79,7 @@ export const pool: NotePool = {
         da: 'Et array har fast størrelse: det kan hverken vokse eller skrumpe, når det først er oprettet, så der skal et nyt, større array til. (En ArrayList, der kan vokse, kommer senere på holdet.)',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'creation-forms',
       section: 'Creating and Initializing Arrays',
       prompt: {
@@ -94,8 +96,26 @@ export const pool: NotePool = {
         en: 'Empty with a size, values directly in { }, new together with values, or an empty array filled through its indexes — all create arrays, but they fill them differently.',
         da: 'Tomt med en størrelse, værdier direkte i { }, new sammen med værdier, eller et tomt array, der fyldes gennem sine indekser — alle opretter arrays, men de fyldes forskelligt.',
       },
-    }),
+    })),
     b.match({
+      slug: 'creation-forms-default-values',
+      section: 'Creating and Initializing Arrays',
+      prompt: {
+        en: 'Match each piece of code with the array it produces and how that array is filled.',
+        da: 'Match hvert stykke kode med det array, det giver, og hvordan arrayet fyldes.',
+      },
+      pairs: [
+        [{ code: 'int[] a = new int[3];' }, { en: 'Three elements, all with the default value 0', da: 'Tre elementer, alle med standardværdien 0' }],
+        [{ code: 'int[] a = {85, 92, 78};' }, { en: 'Three elements; the size follows from the values', da: 'Tre elementer; størrelsen følger af værdierne' }],
+        [{ code: 'int[] a = new int[]{18, 25, 30};' }, { en: 'The same contents as {18, 25, 30}', da: 'Samme indhold som {18, 25, 30}' }],
+        [{ code: 'int[] a = new int[4];\na[0] = 90;' }, { en: 'Created with the default values, then filled element by element', da: 'Oprettet med standardværdier og derefter fyldt ét element ad gangen' }],
+      ],
+      explanation: {
+        en: 'A size with default values, values directly in { }, new together with values, or an array with default values that is filled through its indexes — all create arrays, but they fill them differently.',
+        da: 'En størrelse med standardværdier, værdier direkte i { }, new sammen med værdier, eller et array med standardværdier, der fyldes gennem sine indekser — alle opretter arrays, men de fyldes forskelligt.',
+      },
+    }),
+    retire(b.match({
       slug: 'default-values',
       section: 'Creating and Initializing Arrays',
       prompt: {
@@ -112,6 +132,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Number types get 0 (or 0.0), boolean gets false, char gets the character \\u0000, and objects such as String get null — not an empty String.',
         da: 'Taltyper får 0 (eller 0.0), boolean får false, char får tegnet \\u0000, og objekter som String får null — ikke en tom streng.',
+      },
+    })),
+    b.match({
+      slug: 'default-values-reference-types',
+      section: 'Creating and Initializing Arrays',
+      prompt: {
+        en: 'Java fills a new array with default values. Match each element type with the default value its elements get.',
+        da: 'Java fylder et nyt array med standardværdier. Match hver elementtype med den standardværdi, dens elementer får.',
+      },
+      pairs: [
+        [{ en: '`int[]`', da: '`int[]`' }, { en: '`0`', da: '`0`' }],
+        [{ en: '`double[]`', da: '`double[]`' }, { en: '`0.0`', da: '`0.0`' }],
+        [{ en: '`boolean[]`', da: '`boolean[]`' }, { en: '`false`', da: '`false`' }],
+        [{ en: '`String[]`', da: '`String[]`' }, { en: '`null` — the default for elements of reference types', da: '`null` — standardværdien for elementer af referencetyper' }],
+        [{ en: '`char[]`', da: '`char[]`' }, { en: `'\\u0000'`, da: `'\\u0000'` }],
+      ],
+      explanation: {
+        en: 'Number types get 0 (or 0.0), boolean gets false, char gets the character \\u0000, and elements of reference types such as String get null — not an empty String.',
+        da: 'Taltyper får 0 (eller 0.0), boolean får false, char får tegnet \\u0000, og elementer af referencetyper som String får null — ikke en tom streng.',
       },
     }),
 
@@ -208,7 +247,7 @@ export const pool: NotePool = {
         da: 'Et array har et length-felt uden parenteser: numbers.length. Strenge bruger metoden text.length(), og den vane gør ()-udgaven fristende — men den findes ikke for arrays.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'length-facts',
       section: 'Array Length',
       prompt: {
@@ -224,6 +263,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'length counts the elements and stays the same for the array\u2019s whole life; on arrays it has no parentheses. Assigning new values never changes the size.',
         da: 'length tæller elementerne og er det samme i arrayets hele levetid; på arrays skrives den uden parenteser. Nye værdier ændrer aldrig størrelsen.',
+      },
+    })),
+    b.matrix({
+      slug: 'length-facts-non-empty',
+      section: 'Array Length',
+      prompt: {
+        en: 'Is each statement about `numbers.length` true or false? Some of them only hold for an array that has elements.',
+        da: 'Er hvert udsagn om `numbers.length` sandt eller falsk? Nogle af dem gælder kun et array, der har elementer.',
+      },
+      rows: [
+        [{ en: '`numbers.length` is the number of elements in the array.', da: '`numbers.length` er antallet af elementer i arrayet.' }, 0],
+        [
+          {
+            en: 'For a non-empty array, the last valid index is `numbers.length - 1`.',
+            da: 'For et array, der ikke er tomt, er det sidste gyldige indeks `numbers.length - 1`.',
+          },
+          0,
+        ],
+        [{ en: '`numbers.length` changes when elements are assigned new values.', da: '`numbers.length` ændrer sig, når elementer får nye værdier.' }, 1],
+        [{ en: '`.length` on an array is written with parentheses, like a String\u2019s `.length()`.', da: '`.length` på et array skrives med parenteser, ligesom en strengs `.length()`.' }, 1],
+      ],
+      explanation: {
+        en: 'length counts the elements and stays the same for the array\u2019s whole life; on arrays it has no parentheses. Assigning new values never changes the size. An empty array has length 0 and no valid index at all.',
+        da: 'length tæller elementerne og er det samme i arrayets hele levetid; på arrays skrives den uden parenteser. Nye værdier ændrer aldrig størrelsen. Et tomt array har længden 0 og intet gyldigt indeks.',
       },
     }),
     b.typed({
@@ -358,7 +421,7 @@ export const pool: NotePool = {
         da: 'Alle elementer skal passe til arrayets type: int i `int[]`, String i `String[]`, double i `double[]`. En "true" med citattegn er en String, ikke en boolean.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'one-type-scenario',
       section: 'Arrays Have One Type',
       prompt: {
@@ -375,6 +438,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'An array stores multiple values of one type, so name and grades go in two different arrays (or, later, in a record or an ArrayList of objects).',
         da: 'Et array gemmer flere værdier af én type, så navn og karakterer lægges i to forskellige arrays (eller senere i en record eller en ArrayList af objekter).',
+      },
+    })),
+    b.single({
+      slug: 'one-type-scenario-string-and-int',
+      section: 'Arrays Have One Type',
+      prompt: {
+        en: 'Can a `String[]` or an `int[]` hold both a student\u2019s name and their integer grades while keeping the type of each?',
+        da: 'Kan et `String[]` eller et `int[]` rumme både en students navn og deres heltalskarakterer med de oprindelige typer?',
+      },
+      options: [
+        {
+          en: 'No. An array holds one element type, so the name and the grades go in separate arrays (or, later, in a record).',
+          da: 'Nej. Et array har én elementtype, så navnet og karaktererne lægges i to forskellige arrays (eller senere i en record).',
+        },
+        { en: 'Yes. A `String[]` can hold the name and the grades as text.', da: 'Ja. Et `String[]` kan rumme navnet og karaktererne som tekst.' },
+        { en: 'Yes. An `int[]` can hold the grades and the name as a number.', da: 'Ja. Et `int[]` kan rumme karaktererne og navnet som et tal.' },
+        { en: 'Yes. An `Object[]` can hold both without changing the types.', da: 'Ja. Et `Object[]` kan rumme begge dele uden at ændre typerne.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An array holds one element type, so a `String[]` cannot hold grades and an `int[]` cannot hold a name. The name and the grades go in separate arrays (or, later, in a record or an ArrayList of objects). An `Object[]` can hold all of them, but then the element type is `Object`, and every value has to be cast back before it is used.',
+        da: 'Et array har én elementtype, så et `String[]` ikke kan rumme karakterer, og et `int[]` ikke kan rumme et navn. Navnet og karaktererne lægges i to forskellige arrays (eller senere i en record eller en ArrayList af objekter). Et `Object[]` kan rumme alle værdier, men så er elementtypen `Object`, og hver værdi skal castes tilbage, før den bruges.',
       },
     }),
 
@@ -401,8 +486,8 @@ export const pool: NotePool = {
       options: ['20', '10', '30', '0'],
       answer: 0,
       explanation: {
-        en: 'The loop fills index 0 with 10, index 1 with 20 and index 2 with 30, so `numbers[1]` is 20. The array started empty, but every element was assigned in the loop.',
-        da: 'Løkken fylder indeks 0 med 10, indeks 1 med 20 og indeks 2 med 30, så `numbers[1]` er 20. Arrayet startede tomt, men alle elementer blev tildelt i løkken.',
+        en: 'The loop fills index 0 with 10, index 1 with 20 and index 2 with 30, so `numbers[1]` is 20. The array started with 0 on every slot, but every element was assigned in the loop.',
+        da: 'Løkken fylder indeks 0 med 10, indeks 1 med 20 og indeks 2 med 30, så `numbers[1]` er 20. Arrayet startede med 0 på alle pladser, men alle elementer blev tildelt i løkken.',
       },
     }),
     b.single({
@@ -460,7 +545,7 @@ export const pool: NotePool = {
         da: 'countA starter på 0 og stiger med én, hver gang løkken møder et \'A\'. Der er tre A\u2019er, så den udskriver 3.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'numbering-needs-index',
       section: 'Enhanced For-Loop / For-Each',
       prompt: {
@@ -477,6 +562,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'A for-each loop gives only the values, so there is no counter to print. A regular for loop has the index i, which gives both the numbering (i + 1) and the element (scores[i]).',
         da: 'En for-each-løkke giver kun værdierne, så der er ingen tæller at udskrive. En almindelig for-løkke har indekset i, som giver både nummereringen (i + 1) og elementet (scores[i]).',
+      },
+    })),
+    b.single({
+      slug: 'numbering-needs-index-counter',
+      section: 'Enhanced For-Loop / For-Each',
+      prompt: {
+        en: 'You must print each score with its number, like "Score 1: 85", "Score 2: 92". Which loop fits best, and why?',
+        da: 'Du skal udskrive hver score med dens nummer, som "Score 1: 85", "Score 2: 92". Hvilken løkke passer bedst, og hvorfor?',
+      },
+      options: [
+        { en: 'A regular for loop, because the index gives the numbering and the element together.', da: 'En almindelig for-løkke, fordi indekset giver både nummereringen og elementet samlet.' },
+        { en: 'A for-each loop, because the numbering comes automatically.', da: 'En for-each-løkke, fordi nummereringen kommer automatisk.' },
+        { en: 'A for-each loop, because it can print Strings.', da: 'En for-each-løkke, fordi den kan udskrive strenge.' },
+        { en: 'A regular for loop, because for-each cannot read int arrays.', da: 'En almindelig for-løkke, fordi for-each ikke kan læse int-arrays.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A for-each loop gives only the values, so the number would have to come from a separate counter. A regular for loop has the index i, which gives both the numbering (i + 1) and the element (scores[i]).',
+        da: 'En for-each-løkke giver kun værdierne, så tallet skulle komme fra en separat tæller. En almindelig for-løkke har indekset i, som giver både nummereringen (i + 1) og elementet (scores[i]).',
       },
     }),
     b.bug({
@@ -509,7 +613,7 @@ export const pool: NotePool = {
         da: 'Et for-each-hoved læses "for hver number i numbers": elementtypen, et variabelnavn, et kolon og derefter arrayet. Kolonet kan læses som "i".',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'for-vs-foreach',
       section: 'Enhanced For-Loop / For-Each',
       prompt: {
@@ -530,6 +634,35 @@ export const pool: NotePool = {
       explanation: {
         en: 'For-each fits when only the values matter: reading, sums and counts. A regular for loop is needed to modify elements, to go backwards, or when neighbours and indexes are involved.',
         da: 'For-each passer, når kun værdierne betyder noget: læsning, summer og optælling. En almindelig for-løkke skal bruges til at ændre elementer, gå baglæns, eller når naboer og indekser er involveret.',
+      },
+    })),
+    b.matrix({
+      slug: 'for-vs-foreach-next-element',
+      section: 'Enhanced For-Loop / For-Each',
+      prompt: {
+        en: 'Which loop fits each job? Think about which element the job needs besides the current one.',
+        da: 'Hvilken løkke passer til hver opgave? Tænk på, hvilket element opgaven har brug for ud over det aktuelle.',
+      },
+      rows: [
+        [{ en: 'Only the values are needed, not their indexes.', da: 'Kun værdierne skal bruges, ikke deres indekser.' }, 0],
+        [{ en: 'Every element must be given a new value.', da: 'Alle elementer skal have en ny værdi.' }, 1],
+        [{ en: 'A sum over all elements is being calculated.', da: 'Der beregnes en sum over alle elementer.' }, 0],
+        [{ en: 'The elements must be visited from last to first.', da: 'Elementerne skal besøges fra sidste til første.' }, 1],
+        [
+          {
+            en: 'Each element must be compared with the element that follows it.',
+            da: 'Hvert element skal sammenlignes med det element, der følger det.',
+          },
+          1,
+        ],
+      ],
+      columns: [
+        { en: 'For-each loop', da: 'For-each-løkke' },
+        { en: 'Regular `for` loop', da: 'Almindelig `for`-løkke' },
+      ],
+      explanation: {
+        en: 'For-each fits when only the values matter: reading, sums and counts. A regular for loop is needed to modify elements, to go backwards, or to find the element that follows the current one. Comparing each element with the one before it is also possible in a for-each loop, if you remember the previous value.',
+        da: 'For-each passer, når kun værdierne betyder noget: læsning, summer og optælling. En almindelig for-løkke skal bruges til at ændre elementer, gå baglæns, eller til at finde det element, der følger det aktuelle. At sammenligne hvert element med det foregående kan også lade sig gøre i en for-each-løkke, hvis du husker den forrige værdi.',
       },
     }),
     b.annotate({
@@ -556,7 +689,7 @@ export const pool: NotePool = {
         da: 'Hovedet læses "for each number in numbers": typen og den midlertidige variabel kommer først, kolonet læses som "i", og arrayet, der løbes igennem, kommer til sidst.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'foreach-facts',
       section: 'Enhanced For-Loop / For-Each',
       prompt: {
@@ -575,10 +708,30 @@ export const pool: NotePool = {
         en: 'The loop visits every element once and is made for reading values, for example for sums. The variable is a copy of the element — not the index — so changing it never changes the array.',
         da: 'Løkken besøger hvert element én gang og er lavet til at læse værdier, for eksempel til summer. Variablen er en kopi af elementet — ikke indekset — så ændres den, ændres arrayet ikke.',
       },
+    })),
+    b.multi({
+      slug: 'foreach-facts-loop-variable',
+      section: 'Enhanced For-Loop / For-Each',
+      prompt: {
+        en: 'Which statements about the for-each loop and its loop variable are true? Select all that apply.',
+        da: 'Hvilke udsagn om for-each-løkken og dens løkkevariabel er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'Each iteration copies the value or the reference into the loop variable.', da: 'For hver iteration kopieres værdien eller referencen til løkkevariablen.' },
+        { en: 'Changing the loop variable changes the array.', da: 'Ændres løkkevariablen, ændres arrayet.' },
+        { en: 'The loop runs once for every element in the array, if it completes normally.', da: 'Løkken kører én gang for hvert element i arrayet, hvis den kører til ende.' },
+        { en: 'The loop variable holds the element\u2019s index.', da: 'Løkkevariablen indeholder elementets indeks.' },
+        { en: 'Calculating a sum over all elements is a natural for-each job.', da: 'At beregne en sum over alle elementer er en naturlig opgave for for-each.' },
+      ],
+      answers: [0, 2, 4],
+      explanation: {
+        en: 'The loop visits every element once if it completes normally, and it is made for reading values, for example for sums. Each iteration copies the value or the reference into the loop variable — not the index — so a new assignment to the loop variable leaves the array slot alone.',
+        da: 'Løkken besøger hvert element én gang, hvis den kører til ende, og den er lavet til at læse værdier, for eksempel til summer. For hver iteration kopieres værdien eller referencen til løkkevariablen — ikke indekset — så en ny tildeling til løkkevariablen ændrer ikke elementet på den tilsvarende plads i arrayet.',
+      },
     }),
 
     // Printing Arrays
-    b.single({
+    retire(b.single({
       slug: 'direct-print',
       section: 'Printing Arrays',
       prompt: {
@@ -596,6 +749,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Printing the array variable directly does not show the contents — you get the internal type and id, something like [I@1b6d3586. To print the values nicely, use Arrays.toString(numbers).',
         da: 'Udskriver man array-variablen direkte, vises indholdet ikke — man får den interne type og et id, noget som [I@1b6d3586. Skal værdierne udskrives pænt, bruges Arrays.toString(numbers).',
+      },
+    })),
+    b.single({
+      slug: 'direct-print-hash-code',
+      section: 'Printing Arrays',
+      prompt: {
+        en: 'What does printing an array variable directly print?',
+        da: 'Hvad udskriver det at udskrive en array-variabel direkte?',
+      },
+      code: 'int[] numbers = {1, 2, 3, 4, 5};\n\nSystem.out.println(numbers);',
+      options: [
+        { en: 'Something like [I@1b6d3586 — the type and a hexadecimal hash code, not the values', da: 'Noget som [I@1b6d3586 — typen og en hashkode i hexadecimal form, ikke værdierne' },
+        { en: '[1, 2, 3, 4, 5]', da: '[1, 2, 3, 4, 5]' },
+        { en: '12345', da: '12345' },
+        { en: '1 2 3 4 5', da: '1 2 3 4 5' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Printing the array variable directly does not show the contents — you get the internal type and a hexadecimal hash code, something like [I@1b6d3586. To print the values nicely, use Arrays.toString(numbers).',
+        da: 'Udskriver man array-variablen direkte, vises indholdet ikke — man får den interne type og en hashkode i hexadecimal form, noget som [I@1b6d3586. Skal værdierne udskrives pænt, bruges Arrays.toString(numbers).',
       },
     }),
     b.output({
@@ -700,7 +873,7 @@ export const pool: NotePool = {
         da: 'Rækkerne har forskellige længder, så den indre grænse skal være `numbers[row].length`. Med numbers[0].length klippes rækken med 3 elementer af, og numbers[2][1] kaster en ArrayIndexOutOfBoundsException.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: '2d-facts',
       section: 'Multi-Dimensional Arrays',
       prompt: {
@@ -718,6 +891,37 @@ export const pool: NotePool = {
         en: 'A 2D array is an array of arrays: matrix.length counts the rows, matrix[0].length the elements of the first row, and all indexes start at 0. In a jagged array the rows have different lengths.',
         da: 'Et 2D-array er et array af arrays: matrix.length tæller rækkerne og matrix[0].length elementerne i første række, og alle indekser starter på 0. I et jagged array har rækkerne forskellige længder.',
       },
+    })),
+    b.matrix({
+      slug: '2d-facts-row-length',
+      section: 'Multi-Dimensional Arrays',
+      prompt: {
+        en: 'Is each statement about 2D arrays true or false? Remember that a row can be null.',
+        da: 'Er hvert udsagn om 2D-arrays sandt eller falsk? Husk, at en række kan være null.',
+      },
+      rows: [
+        [{ en: '`matrix.length` gives the number of rows.', da: '`matrix.length` giver antallet af rækker.' }, 0],
+        [
+          {
+            en: '`matrix[0].length` gives the number of elements in the first row, if that row is not null.',
+            da: '`matrix[0].length` giver antallet af elementer i første række, hvis den række ikke er null.',
+          },
+          0,
+        ],
+        [{ en: 'Both indexes in `numbers[row][col]` start at 0.', da: 'Begge indekser i `numbers[row][col]` starter på 0.' }, 0],
+        [
+          {
+            en: 'In an array whose rows have different lengths, every row has the same length.',
+            da: 'I et array med rækker af forskellig længde har alle rækker samme længde.',
+          },
+          1,
+        ],
+        [{ en: 'A 2D array is really an array of arrays.', da: 'Et 2D-array er i virkeligheden et array af arrays.' }, 0],
+      ],
+      explanation: {
+        en: 'A 2D array is an array of arrays: matrix.length counts the rows, matrix[0].length the elements of the first row as long as that row is not null, and all indexes start at 0. In an array whose rows have different lengths, the rows do not have the same length.',
+        da: 'Et 2D-array er et array af arrays: matrix.length tæller rækkerne, matrix[0].length elementerne i første række, så længe den række ikke er null, og alle indekser starter på 0. I et array med rækker af forskellig længde har rækkerne ikke samme længde.',
+      },
     }),
     b.output({
       slug: 'deeptostring',
@@ -726,8 +930,8 @@ export const pool: NotePool = {
       options: ['[[1, 2, 3], [4, 5, 6], [7, 8, 9]]', '[1, 2, 3, 4, 5, 6, 7, 8, 9]', '1 2 3 4 5 6 7 8 9', '[I@1b6d3586'],
       answer: 0,
       explanation: {
-        en: 'Arrays.deepToString() is the multi-dimensional version of Arrays.toString(): one bracketed list per row, inside an outer pair of brackets. Arrays.toString() alone would show the row ids, not the values.',
-        da: 'Arrays.deepToString() er den flerdimensionelle udgave af Arrays.toString(): én liste i klammer pr. række, inde i en ydre par klammer. Arrays.toString() alene ville vise rækkerne som id\u2019er, ikke værdierne.',
+        en: 'Arrays.deepToString() is the multi-dimensional version of Arrays.toString(): one bracketed list per row, inside an outer pair of square brackets. Arrays.toString() alone would show the row hash codes, not the values.',
+        da: 'Arrays.deepToString() er den flerdimensionelle udgave af Arrays.toString(): én liste i klammer pr. række, inde i et ydre par kantede parenteser. Arrays.toString() alene ville vise rækkerne som hashkoder i hexadecimal form, ikke værdierne.',
       },
     }),
     b.output({

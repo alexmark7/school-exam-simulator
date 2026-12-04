@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.13-string-methods';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s02']);
 
 export const pool: NotePool = {
@@ -15,8 +17,8 @@ export const pool: NotePool = {
       options: ['5', '4', '6', 'Hello'],
       answer: 0,
       explanation: {
-        en: 'length() counts the characters of the String: "Hello" holds 5. The method returns an int, so 5 is printed, not the text itself.',
-        da: 'length() tæller tegnene i strengen: "Hello" indeholder 5. Metoden returnerer et int, så der udskrives 5 og ikke selve teksten.',
+        en: 'length() counts the UTF-16 code units of the String, and each letter in "Hello" takes one, so "Hello" holds 5. The method returns an int, so 5 is printed, not the text itself.',
+        da: 'length() tæller strengens UTF-16-kodeenheder, og hvert bogstav i "Hello" fylder én, så "Hello" indeholder 5. Metoden returnerer et int, så der udskrives 5 og ikke selve teksten.',
       },
     }),
     b.single({
@@ -57,8 +59,8 @@ export const pool: NotePool = {
       options: ['Alice', 'ALICE', 'alice', 'null'],
       answer: 0,
       explanation: {
-        en: 'Strings are immutable: toUpperCase() returns a new String without changing the original, and here the result is discarded, so name still holds "Alice". To keep the change, write name = name.toUpperCase().',
-        da: 'Strenge er immutable (uforanderlige): toUpperCase() returnerer en ny String uden at ændre originalen, og her bliver resultatet kasseret, så name indeholder stadig "Alice". Vil man gemme resultatet, skal der stå name = name.toUpperCase().',
+        en: 'Strings are immutable: toUpperCase() returns a String that contains the uppercase text and leaves the original unchanged, and here the result is discarded, so name still holds "Alice". To keep the change, write name = name.toUpperCase().',
+        da: 'Strenge er immutable (uforanderlige): toUpperCase() returnerer en String med den store tekst og efterlader originalen uændret, og her bliver resultatet kasseret, så name indeholder stadig "Alice". Vil man gemme resultatet, skal der stå name = name.toUpperCase().',
       },
     }),
     b.single({
@@ -66,7 +68,7 @@ export const pool: NotePool = {
       section: '`toUpperCase()`',
       prompt: {
         en: 'Assume the default locale is English. Which statement makes name hold "ALICE"?',
-        da: 'Antag, at standardsproget er engelsk. Hvilken sætning får name til at indeholde "ALICE"?',
+        da: 'Antag, at standardlokaliteten er engelsk. Hvilken sætning får name til at indeholde "ALICE"?',
       },
       code: 'String name = "alice";',
       options: [
@@ -87,8 +89,8 @@ export const pool: NotePool = {
       slug: 'lowercase-accepts-any-case',
       section: '`toLowerCase()`',
       prompt: {
-        en: 'Complete the method so "YES", "yes" and "Yes" all count as yes. The answer is one method call.',
-        da: 'Færdiggør metoden, så "YES", "yes" og "Yes" alle tæller som ja. Svaret er ét metodekald.',
+        en: 'Complete the method so "YES", "yes" and "Yes" all count as yes. The answer is one call to toLowerCase() with no arguments. The input is not null.',
+        da: 'Færdiggør metoden, så "YES", "yes" og "Yes" alle tæller som ja. Svaret er ét kald til toLowerCase() uden argumenter. Inputtet er ikke null.',
       },
       code: 'static boolean isYes(String input) {\n    return input.{{answer}}.equals("yes");\n}',
       expected: 'toLowerCase()',
@@ -106,8 +108,8 @@ export const pool: NotePool = {
       options: ['alex@example.dk', 'ALEX@EXAMPLE.DK', 'Alex@example.dk', 'Alex@Example.dk'],
       answer: 0,
       explanation: {
-        en: 'toLowerCase() turns every letter into its lowercase form and leaves @, the dot and the rest of the domain alone. Only the letters change.',
-        da: 'toLowerCase() gør alle bogstaver små og lader @, punktum og resten af domænet stå urørt. Kun bogstaverne ændres.',
+        en: 'toLowerCase() turns every letter into its lowercase form, so the capital A and the capital E of the domain become lowercase too. Punctuation such as @ and the dot is unchanged.',
+        da: 'toLowerCase() gør alle bogstaver små, så det store A og domænets store E også bliver små. Tegnsætning som @ og punktum ændres ikke.',
       },
     }),
 
@@ -219,16 +221,16 @@ export const pool: NotePool = {
       slug: 'charat-last-character',
       section: '`charAt()`',
       prompt: {
-        en: 'Complete the index expression so last becomes the last character of text, no matter how long text is.',
-        da: 'Færdiggør indeksudtrykket, så last bliver det sidste tegn i text, uanset hvor lang den er.',
+        en: 'Complete the index expression so last becomes the last UTF-16 code unit of text, no matter how long text is. The text is not empty.',
+        da: 'Færdiggør indeksudtrykket, så last bliver den sidste UTF-16-kodeenhed i text, uanset hvor lang den er. Strengen text er ikke tom.',
       },
       code: 'String text = "Hello";\nchar last = text.charAt({{answer}});',
       expected: 'text.length() - 1',
       codeCheck:
         'public class Main {\n    public static void main(String[] args) {\n        String text = "Hello";\n        char last = text.charAt({{answer}});\n        if (last != \'o\') throw new AssertionError("last of Hello: " + last);\n        text = "AB";\n        if (text.charAt({{answer}}) != \'B\') throw new AssertionError("last of AB");\n    }\n}',
       explanation: {
-        en: 'The last character sits one below the length: for "Hello" length() is 5 and the last index is 4. charAt(text.length()) would fall outside the String and crash.',
-        da: 'Det sidste tegn ligger én under længden: for "Hello" er length() 5, og det sidste indeks er 4. charAt(text.length()) ville falde uden for strengen og give en fejl.',
+        en: 'The last code unit sits one below the length: for "Hello" length() is 5 and the last index is 4. charAt(text.length()) would fall outside the String and crash. An empty String has no last index, and some characters take two code units.',
+        da: 'Den sidste kodeenhed ligger én under længden: for "Hello" er length() 5, og det sidste indeks er 4. charAt(text.length()) ville falde uden for strengen og give en fejl. En tom streng har intet sidste indeks, og nogle tegn fylder to kodeenheder.',
       },
     }),
 
@@ -244,7 +246,7 @@ export const pool: NotePool = {
         da: 'substring(1, 4) starter på indeks 1 (medregnet) og stopper før indeks 4 (ikke medregnet), så der kommer e, l, l. Med indeks 4 med ville resultatet være "ello".',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'substring-first-name',
       section: '`substring()`',
       prompt: {
@@ -259,6 +261,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'The start index is included and the end index is not, so the letters at indexes 0-3 are kept: "Anna". substring returns a new String and leaves fullName alone.',
         da: 'Startindekset er medregnet, og slutindekset er ikke, så bogstaverne på indeks 0-3 beholdes: "Anna". substring returnerer en ny String og efterlader fullName uændret.',
+      },
+    })),
+    b.typed({
+      slug: 'substring-first-name-equivalents',
+      section: '`substring()`',
+      prompt: {
+        en: 'Complete the call so firstName becomes "Anna" while fullName stays unchanged. The two indices may also be found with indexOf or lastIndexOf.',
+        da: 'Færdiggør kaldet, så firstName bliver "Anna", mens fullName forbliver uændret. De to indeks kan også findes med indexOf eller lastIndexOf.',
+      },
+      code: 'String fullName = "Anna Jensen";\nString firstName = fullName.substring({{answer}});',
+      expected: '0, 4',
+      alternatives: ['0, fullName.indexOf(" ")', '0, fullName.lastIndexOf(" ")'],
+      codeCheck:
+        'public class Main {\n    public static void main(String[] args) {\n        String fullName = "Anna Jensen";\n        String firstName = fullName.substring({{answer}});\n        if (!"Anna".equals(firstName)) throw new AssertionError("firstName: " + firstName);\n        if (!fullName.equals("Anna Jensen")) throw new AssertionError("fullName changed: " + fullName);\n    }\n}',
+      explanation: {
+        en: 'The start index is included and the end index is not, so the letters at indexes 0-3 are kept: "Anna". The end index can also be found with indexOf(" ") or lastIndexOf(" "), because this name has only one space. substring returns a new String and leaves fullName alone.',
+        da: 'Startindekset er medregnet, og slutindekset er ikke, så bogstaverne på indeks 0-3 beholdes: "Anna". Slutindekset kan også findes med indexOf(" ") eller lastIndexOf(" "), fordi navnet kun har ét mellemrum. substring returnerer en ny String og efterlader fullName uændret.',
       },
     }),
     b.bug({
@@ -324,8 +343,8 @@ export const pool: NotePool = {
       slug: 'indexof-presence-test',
       section: '`indexOf()`',
       prompt: {
-        en: 'Which condition is true exactly when text contains the word "java" somewhere?',
-        da: 'Hvilken betingelse er sand, netop når text indeholder ordet "java" et vilkårligt sted?',
+        en: 'Which condition is true exactly when text contains the substring "java" somewhere?',
+        da: 'Hvilken betingelse er sand, netop når text indeholder delstrengen "java" et vilkårligt sted?',
       },
       options: [
         { en: 'text.indexOf("java") != -1', da: 'text.indexOf("java") != -1' },
@@ -335,8 +354,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A hit gives its index, and -1 means "not found", so != -1 is true exactly when the word is present. > 0 misses the word at index 0, == 0 only accepts the very first position, and != 0 is also true when the word is missing (-1 is not 0).',
-        da: 'Et hit giver sit indeks, og -1 betyder "ikke fundet", så != -1 er sand, netop når ordet er der. > 0 misser ordet på indeks 0, == 0 accepterer kun den allerførste position, og != 0 er også sand, når ordet mangler (-1 er ikke 0).',
+        en: 'A hit gives its index, and -1 means "not found", so != -1 is true exactly when the substring is present. The search is case-sensitive, and it also matches inside "javascript". > 0 misses the text at index 0, == 0 only accepts the very first position, and != 0 is also true when the text is missing (-1 is not 0).',
+        da: 'Et hit giver sit indeks, og -1 betyder "ikke fundet", så != -1 er sand, netop når delstrengen er der. Søgningen skelner mellem store og små bogstaver, og den rammer også inde i "javascript". > 0 misser teksten på indeks 0, == 0 accepterer kun den allerførste position, og != 0 er også sand, når teksten mangler (-1 er ikke 0).',
       },
     }),
 
@@ -359,8 +378,8 @@ export const pool: NotePool = {
       options: ['Hello', 'Helly', 'null', 'Helo'],
       answer: 0,
       explanation: {
-        en: 'No character matches "z", so replace() has nothing to change and returns the original String. The result is never null.',
-        da: 'Ingen tegn passer med "z", så replace() har intet at ændre og returnerer den oprindelige String. Resultatet er aldrig null.',
+        en: 'No character matches "z", so replace() has nothing to change: it returns a String with the same content as the original. The result is never null.',
+        da: 'Ingen tegn passer med "z", så replace() har intet at ændre: den returnerer en String med samme indhold som originalen. Resultatet er aldrig null.',
       },
     }),
     b.bug({
@@ -397,8 +416,8 @@ export const pool: NotePool = {
       options: ['[Hi  there]', '[Hi there]', '[Hi  there ]', '[Hi there ]'],
       answer: 0,
       explanation: {
-        en: 'trim() removes everything at or below the space at the ends, so the tab and the line break disappear too. The two spaces inside are kept.',
-        da: 'trim() fjerner alt på eller under mellemrum i enderne, så tabulatoren og linjeskiftet forsvinder også. De to mellemrum indeni bliver.',
+        en: 'trim() removes the leading and trailing code units at or below U+0020, so the space, the tab and the line break disappear too. The two spaces inside are kept, and trim() does not remove every kind of Unicode whitespace.',
+        da: 'trim() fjerner de ledende og afsluttende kodeenheder på eller under U+0020, så mellemrummet, tabulatoren og linjeskiftet forsvinder også. De to mellemrum indeni bliver, og trim() fjerner ikke al slags Unicode-hvidrum.',
       },
     }),
 

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.07-casting';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s02']);
 
 export const pool: NotePool = {
@@ -77,8 +79,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'int to double is exact, but widening is not always: a long too large for a double to represent exactly loses precision. The conversion produces a new double value; myInt keeps the type int.',
-        da: 'int til double er præcis, men widening er ikke altid: en long, der er for stor til, at en double kan repræsentere den præcist, mister præcision. Konverteringen laver en ny double-værdi; myInt beholder typen int.',
+        en: 'int to double is exact, but widening is not always: 9_007_199_254_740_993L converts to the double 9_007_199_254_740_992.0, because a double can only hold values that are far enough apart at that size. The issue is the spacing between the representable values, not the range of double. The conversion produces a new double value; myInt keeps the type int.',
+        da: 'int til double er præcis, men widening er ikke altid: 9_007_199_254_740_993L konverteres til double-tallet 9_007_199_254_740_992.0, fordi en double kun kan gemme værdier, der ligger langt nok fra hinanden ved den størrelse. Det handler om afstanden mellem de repræsenterbare værdier, ikke om doubles interval. Konverteringen laver en ny double-værdi; myInt beholder typen int.',
       },
     }),
     b.categorise({
@@ -103,7 +105,7 @@ export const pool: NotePool = {
         da: 'Widening-konverteringer, som int → double og long → double, sker automatisk. Narrowing-konverteringer, som double → int og long → int, kræver en eksplicit cast, fordi information kan gå tabt.',
       },
     }),
-    b.annotate({
+    retire(b.annotate({
       slug: 'widening-parts',
       section: 'Widening primitive conversions',
       prompt: {
@@ -126,6 +128,30 @@ export const pool: NotePool = {
         en: 'myInt holds a whole number, the assignment widens it to a double without any cast, and println shows the double as 5.0.',
         da: 'myInt indeholder et heltal, tildelingen udvider den til en double uden cast, og println viser double-tallet som 5.0.',
       },
+    })),
+    b.annotate({
+      slug: 'widening-parts-declaration-and-value',
+      section: 'Widening primitive conversions',
+      prompt: {
+        en: 'Label each marked part of the code. The second mark covers the declaration and the initialization together, and the third covers a call.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af koden. Det andet mærke dækker deklarationen og initialiseringen sammen, og det tredje dækker et kald.',
+      },
+      code: 'int myInt = 5;\ndouble myDouble = myInt;\nSystem.out.println(myDouble);',
+      targets: [
+        { text: 'int myInt = 5', label: 'the declaration' },
+        { text: 'double myDouble = myInt', label: 'the declaration and initialization' },
+        { text: 'println(myDouble)', label: 'the print call' },
+      ],
+      annotations: [
+        { en: 'Declares a variable that holds whole numbers', da: 'Erklærer en variabel, der kan indeholde heltal' },
+        { en: 'Converts the value of myInt to a double automatically — no cast needed', da: 'Konverterer automatisk værdien af myInt til en double — uden cast' },
+        { en: 'Prints the value as 5.0, with a decimal point', da: 'Udskriver værdien som 5.0 med et decimaltegn' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'myInt holds a whole number, the declaration and initialization convert the value of myInt to a double without any cast, and the print call shows the double as 5.0. The variable myInt keeps the type int.',
+        da: 'myInt indeholder et heltal, deklarationen og initialiseringen konverterer værdien af myInt til en double uden cast, og udskriftskaldet viser double-tallet som 5.0. Variablen myInt beholder typen int.',
+      },
     }),
 
     // Narrowing primitive conversions
@@ -136,8 +162,8 @@ export const pool: NotePool = {
       options: ['19', '20', '19.99', '19.0'],
       answer: 0,
       explanation: {
-        en: 'The cast (int) truncates toward zero: the fraction is dropped, so 19.99 becomes 19. It does not round (that would give 20), and whole is an int, so nothing like 19.0 is printed.',
-        da: 'Casten (int) trunkerer mod nul: decimalen droppes, så 19.99 bliver til 19. Den runder ikke (det ville give 20), og whole er en int, så der udskrives ikke noget i stil med 19.0.',
+        en: 'The cast (int) truncates toward zero: the fraction is removed, so 19.99 becomes 19. It does not round (that would give 20), and whole is an int, so nothing like 19.0 is printed.',
+        da: 'Casten (int) trunkerer mod nul: brøkdelen fjernes, så 19.99 bliver til 19. Den runder ikke (det ville give 20), og whole er en int, så der udskrives ikke noget i stil med 19.0.',
       },
     }),
     b.single({
@@ -185,8 +211,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static int wholePart(double measurement) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (wholePart(7.9) != 7) throw new AssertionError("positive value");\n        if (wholePart(-2.9) != -2) throw new AssertionError("negative value");\n        if (wholePart(4.0) != 4) throw new AssertionError("whole number");\n    }\n}',
       explanation: {
-        en: 'The cast (int) measurement truncates toward zero: 7.9 becomes 7 and -2.9 becomes -2. Rounding would give -3.',
-        da: 'Casten (int) measurement trunkerer mod nul: 7.9 bliver til 7, og -2.9 bliver til -2. Afrunding ville give -3.',
+        en: 'The cast (int) measurement truncates toward zero: 7.9 becomes 7 and -2.9 becomes -2. These examples assume finite values whose integer part is inside the int range; a value outside that range is saturated to the nearest limit, and NaN becomes 0. Rounding to the nearest integer would give -3 for -2.9.',
+        da: 'Casten (int) measurement trunkerer mod nul: 7.9 bliver til 7, og -2.9 bliver til -2. Eksemplerne antager endelige værdier, hvis heltalsdel ligger inden for int-intervallet; en værdi uden for intervallet mættes til nærmeste grænse, og NaN bliver 0. Afrunding til nærmeste heltal ville give -3 for -2.9.',
       },
     }),
     b.match({
@@ -203,8 +229,8 @@ export const pool: NotePool = {
         [{ code: '(int) 100.9' }, { en: '100', da: '100' }],
       ],
       explanation: {
-        en: 'Casting a double to an int truncates toward zero, so the fraction is dropped in both directions: -5.7 gives -5 (not -6), and 0.5 gives 0 (not 1).',
-        da: 'Caster man en double til en int, trunkerer den mod nul, så decimalen droppes i begge retninger: -5.7 giver -5 (ikke -6), og 0.5 giver 0 (ikke 1).',
+        en: 'Casting a double to an int truncates toward zero, so the fraction is removed in both directions: -5.7 gives -5 (not -6), and 0.5 gives 0 (not 1). These examples assume finite values whose integer part is inside the int range; a value outside that range is saturated to the nearest limit, and NaN becomes 0.',
+        da: 'Caster man en double til en int, trunkerer den mod nul, så brøkdelen fjernes i begge retninger: -5.7 giver -5 (ikke -6), og 0.5 giver 0 (ikke 1). Eksemplerne antager endelige værdier, hvis heltalsdel ligger inden for int-intervallet; en værdi uden for intervallet mættes til nærmeste grænse, og NaN bliver 0.',
       },
     }),
     b.single({
@@ -234,8 +260,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A double to int cast always succeeds, however extreme the value; casting is not a safe way to validate. Use a real comparison against the limits instead.',
-        da: 'En cast fra double til int lykkes altid, uanset hvor ekstrem værdien er; at caste er ikke en sikker måde at validere på. Brug i stedet en rigtig sammenligning med grænserne.',
+        en: 'A double to int cast always succeeds, however extreme the value: 1.0E30 becomes Integer.MAX_VALUE. Casting is not a safe way to validate. Compare the value with the limits and check that it is finite, because NaN passes a two-sided comparison against the limits.',
+        da: 'En cast fra double til int lykkes altid, uanset hvor ekstrem værdien er: 1.0E30 bliver Integer.MAX_VALUE. At caste er ikke en sikker måde at validere på. Sammenlign værdien med grænserne, og tjek at den er endelig, fordi NaN passerer en tosidig sammenligning med grænserne.',
       },
     }),
     b.bug({
@@ -326,8 +352,8 @@ export const pool: NotePool = {
       slug: 'downcast-expression',
       section: 'Object casting',
       prompt: {
-        en: 'makeItFetch receives an Animal that is actually a Dog. Write the downcast expression that makes d a Dog, so fetch() can be called.',
-        da: 'makeItFetch modtager et Animal, der i virkeligheden er en Dog. Skriv downcast-udtrykket, der gør d til en Dog, så fetch() kan kaldes.',
+        en: 'makeItFetch receives an Animal that is actually a Dog. Write the downcast expression that gives d the type Dog, so fetch() can be called.',
+        da: 'makeItFetch modtager et Animal, der i virkeligheden er en Dog. Skriv downcast-udtrykket, der giver d typen Dog, så fetch() kan kaldes.',
       },
       code: 'class Animal { }\nclass Dog extends Animal {\n    void fetch() { }\n}\n\nstatic void makeItFetch(Animal animal) {\n    Dog d = {{answer}};\n    d.fetch();\n}',
       expected: '(Dog) animal',
@@ -352,8 +378,8 @@ export const pool: NotePool = {
         [{ code: 'a instanceof Dog' }, { en: 'Checks whether the object is a Dog before casting', da: 'Tjekker, om objektet er en Dog, før der castes' }],
       ],
       explanation: {
-        en: 'A subclass object can be stored in a superclass variable automatically; going back to the subclass type needs the cast, and instanceof checks compatibility first.',
-        da: 'Et subklasse-objekt kan gemmes i en superklasse-variabel automatisk; tilbage til subklasse-typen kræver casten, og instanceof tjekker først, om typen passer.',
+        en: 'A subclass object can be stored in a superclass variable automatically; going back to the subclass type needs the cast, and instanceof checks compatibility first. The variable a stores a reference to the object, so the cast gives the reference the type Dog without changing the object.',
+        da: 'Et subklasse-objekt kan gemmes i en superklasse-variabel automatisk; tilbage til subklasse-typen kræver casten, og instanceof tjekker først, om typen passer. Variablen a gemmer en reference til objektet, så casten giver referencen typen Dog uden at ændre objektet.',
       },
     }),
     b.single({
@@ -398,8 +424,8 @@ export const pool: NotePool = {
       code: 'class Animal { }\nclass Dog extends Animal {\n    void fetch() { System.out.println("Fetching"); }\n}\n\nstatic void handle(Animal animal) {\n    Dog dog = (Dog) animal;\n    dog.fetch();\n}',
       line: 7,
       explanation: {
-        en: 'Line 7 casts before checking anything, so a non-Dog animal crashes there. Check first with instanceof: if (animal instanceof Dog) { Dog dog = (Dog) animal; ... }.',
-        da: 'Linje 7 caster, før der tjekkes noget, så et dyr, der ikke er en Dog, giver en nedbrud dér. Tjek først med instanceof: if (animal instanceof Dog) { Dog dog = (Dog) animal; ... }.',
+        en: 'Line 7 casts before checking anything, so a non-Dog animal throws a ClassCastException there. Check first with instanceof: if (animal instanceof Dog) { Dog dog = (Dog) animal; ... }.',
+        da: 'Linje 7 caster, før der tjekkes noget, så et dyr, der ikke er en Dog, udløser en ClassCastException dér. Tjek først med instanceof: if (animal instanceof Dog) { Dog dog = (Dog) animal; ... }.',
       },
     }),
     b.multi({
@@ -418,8 +444,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'animal really holds a Dog: the automatic upcast to Animal is safe, and the explicit downcast to Dog works. The cast to Cat compiles but throws at runtime, and Cat c = animal; does not even compile, because a downcast must be explicit.',
-        da: 'animal indeholder i virkeligheden en Dog: den automatiske upcast til Animal er sikker, og den eksplicitte downcast til Dog virker. Casten til Cat kompilerer, men kaster ved kørsel, og Cat c = animal; kompilerer ikke engang, fordi en downcast skal være eksplicit.',
+        en: 'animal really holds a Dog, so the explicit downcast to Dog works. The line Animal a = animal; copies the reference between two variables that are already typed Animal, so it is not an upcast. The cast to Cat compiles but throws a ClassCastException at runtime, and Cat c = animal; does not even compile, because a downcast must be explicit.',
+        da: 'animal indeholder i virkeligheden en Dog, så den eksplicitte downcast til Dog virker. Linjen Animal a = animal; kopierer referencen mellem to variabler, der allerede er typet Animal, så den er ikke en upcast. Casten til Cat kompilerer, men kaster en ClassCastException ved kørsel, og Cat c = animal; kompilerer ikke engang, fordi en downcast skal være eksplicit.',
       },
     }),
   ],

@@ -192,7 +192,7 @@ export const pool: NotePool = {
       section: 'Timestamps and elapsed time',
       prompt: {
         en: 'A stopwatch measures how long an animation takes, and the system clock may be adjusted during the measurement. Which clock should it use?',
-        da: 'Et stopur måler, hvor lang tid en animation tager, og systemuret kan blive justeret under målingen. Hvilket ur skal det bruge?',
+        da: 'Et stopur måler, hvor lang tid en animation tager, og systemets klokkeslæt kan blive justeret under målingen. Hvilket ur skal det bruge?',
       },
       options: [
         { en: 'performance.now()', da: 'performance.now()' },
@@ -203,7 +203,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'performance.now() is monotonic and suited to short durations. Date timestamps follow the wall clock, so a clock adjustment could make the measurement wrong.',
-        da: 'performance.now() er monotonisk og velegnet til korte varigheder. Date-tidsstempler følger væguret, så en justering af uret kan gøre målingen forkert.',
+        da: 'performance.now() er monoton og velegnet til korte varigheder. Date-tidsstempler følger systemets klokkeslæt, så en justering af uret kan gøre målingen forkert.',
       },
     }),
     b.typed({
@@ -274,8 +274,8 @@ export const pool: NotePool = {
       code: 'function addOneDay(date) {\n    return new Date(date.getTime() + 86_400_000);\n}',
       line: 2,
       explanation: {
-        en: 'Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead. A skipped or ambiguous target time is still normalized by JavaScript.',
-        da: 'Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1). JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.',
+        en: 'Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition. If addOneDay should return a new Date without changing its argument, clone the date, call setDate(date.getDate() + 1) on the clone, and return the clone. A skipped or ambiguous target time is still normalized by JavaScript.',
+        da: 'Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang. Hvis addOneDay skal returnere en ny Date uden at ændre sit argument, klon datoen, kald setDate(date.getDate() + 1) på klonen, og returnér klonen. JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.',
       },
     }),
     b.match({

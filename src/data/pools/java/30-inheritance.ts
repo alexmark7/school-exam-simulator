@@ -360,7 +360,7 @@ export const pool: NotePool = {
         da: 'public- og protected-medlemmer når subklasser i andre pakker. Pakke-private medlemmer stopper ved pakkegrænsen, og private medlemmer er kun tilgængelige inde i deres egen klasse. Protected adgang på tværs af pakker har desuden ekstra begrænsninger for, hvilke objektreferencer der må bruges.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'protected-access',
       section: 'Access Modifiers in Inheritance',
       prompt: {
@@ -378,6 +378,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'protected sits between package-private and public: same package plus subclasses anywhere. It is less restrictive than private, not more, and unrelated classes in other packages cannot use it.',
         da: 'protected ligger mellem package-private og public: samme pakke plus subklasser overalt. Det er mindre restriktivt end private, ikke mere, og uafhængige klasser i andre pakker kan ikke bruge det.',
+      },
+    })),
+    b.multi({
+      slug: 'protected-access-receiver-restriction',
+      section: 'Access Modifiers in Inheritance',
+      prompt: {
+        en: 'Which statements about the protected modifier are true? Select all that apply. Remember the extra rule for access from another package.',
+        da: 'Hvilke udsagn om protected er sande? Vælg alle, der passer. Husk den ekstra regel for adgang fra en anden pakke.',
+      },
+      options: [
+        { en: 'It allows access inside the declaring class itself.', da: 'Det giver adgang inde i den klasse, der erklærer medlemmet.' },
+        { en: 'It allows access from other classes in the same package.', da: 'Det giver adgang fra andre klasser i samme pakke.' },
+        {
+          en: 'It allows access from subclasses, including subclasses in other packages, where the reference used must have the subclass type or a subtype of it.',
+          da: 'Det giver adgang fra subklasser, også subklasser i andre pakker, hvor den reference, der bruges, skal have subklassens type eller en subtype af den.',
+        },
+        { en: 'It allows access from unrelated classes in other packages.', da: 'Det giver adgang fra uafhængige klasser i andre pakker.' },
+        { en: 'It is more restrictive than private.', da: 'Det er mere restriktivt end private.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'protected sits between package-private and public: same package plus subclasses anywhere. Across packages, a subclass may only use the member through a reference whose type is the subclass or a subtype of it (JLS §6.6.2.1). It is less restrictive than private, not more, and unrelated classes in other packages cannot use it.',
+        da: 'protected ligger mellem package-private og public: samme pakke plus subklasser overalt. På tværs af pakker må en subklasse kun bruge medlemmet gennem en reference, hvis type er subklassen eller en subtype af den (JLS §6.6.2.1). Det er mindre restriktivt end private, ikke mere, og uafhængige klasser i andre pakker kan ikke bruge det.',
       },
     }),
     b.single({
@@ -569,7 +592,7 @@ export const pool: NotePool = {
         [{ en: 'The method must have the same name and parameter types.', da: 'Metoden skal have samme navn og samme parametertyper.' }, 0],
         [{ en: 'The return type must be exactly the same, even for reference types.', da: 'Returtypen skal være præcis den samme, også for referencetyper.' }, 1],
         [{ en: 'The override may not become less visible than the original.', da: 'Overskrivningen må ikke blive mindre synlig end den oprindelige.' }, 0],
-        [{ en: 'A private method can be overridden by a subclass.', da: 'En private metode kan overskrives af en subklasse.' }, 1],
+        [{ en: 'A private method can be overridden by a subclass.', da: 'En privat metode kan overskrives af en subklasse.' }, 1],
         [{ en: 'A static method is hidden rather than overridden.', da: 'En static-metode skjules i stedet for at blive overskrevet.' }, 0],
       ],
       explanation: {
@@ -700,7 +723,7 @@ export const pool: NotePool = {
         da: '@Override er en kontrol ved kompilering, ikke et krav. Med den bliver et fejlstavet navn som makeSond() en kompileringsfejl i stedet for en tavs ny metode.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'overload-vs-override-resolution',
       section: 'Method Overriding',
       prompt: {
@@ -717,6 +740,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The compiler picks an overload from the argument types written in the call. An overridden instance method is picked later, from the actual object the reference points to.',
         da: 'Compileren vælger en overload ud fra de argumenttyper, der står i kaldet. En overskrevet instansmetode vælges senere ud fra det faktiske objekt, referencen peger på.',
+      },
+    })),
+    b.single({
+      slug: 'overload-vs-override-resolution-compile-time',
+      section: 'Method Overriding',
+      prompt: {
+        en: 'Which pair correctly describes when each method is chosen?',
+        da: 'Hvilket par beskriver korrekt, hvornår hver metode vælges?',
+      },
+      options: [
+        {
+          en: 'Overloading: at compile time, using the receiver and argument types. Overriding: at runtime, from the object the reference points to.',
+          da: 'Overloading: ved kompilering ud fra modtagerens og argumenternes typer. Overskrivning: ved kørsel ud fra det objekt, referencen peger på.',
+        },
+        { en: 'Overloading: at runtime from the object type. Overriding: at compile time from the parameter types.', da: 'Overloading: ved kørsel ud fra objekttypen. Overskrivning: ved kompilering ud fra parametertyperne.' },
+        { en: 'Both are chosen at compile time from the reference type.', da: 'Begge vælges ved kompilering ud fra referencetypen.' },
+        { en: 'Both are chosen at runtime from the object type.', da: 'Begge vælges ved kørsel ud fra objekttypen.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The compiler picks an overload from the receiver and argument types written in the call. An overridden instance method is picked later, from the actual object the reference points to.',
+        da: 'Compileren vælger en overload ud fra modtagerens og argumenternes typer i kaldet. En overskrevet instansmetode vælges senere ud fra det faktiske objekt, referencen peger på.',
       },
     }),
     b.bug({
@@ -1121,6 +1166,7 @@ export const pool: NotePool = {
       section: 'Interfaces vs Abstract Classes',
       code: 'interface Drawable {\n    void draw();\n}\n\nclass Circle implements Drawable {\n    @Override\n    public void draw() {\n        System.out.println("Drawing a circle");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Drawable shape = new Circle();\n        shape.draw();\n    }\n}',
       options: ['Drawing a circle', 'Drawing a Circle', 'Circle', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Der udskrives intet' },
       answer: 0,
       explanation: {
         en: 'An interface can be used as a reference type just like a superclass. The Circle object is assigned to a Drawable variable, and the call reaches Circle’s implementation.',

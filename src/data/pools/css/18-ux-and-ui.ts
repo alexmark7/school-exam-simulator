@@ -111,8 +111,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The sequence and the information are sound, so the UX side is reasonable. Hard-to-see text and controls are a UI presentation problem.',
-        da: 'Rækkefølgen og informationen er fornuftig, så UX-siden er rimelig. Tekst og kontroller, der er svære at se, er et UI-præsentationsproblem.',
+        en: 'The flow and requested information are sensible. Hard-to-see labels and errors are a UI presentation problem that harms the user experience.',
+        da: 'Forløbet og de efterspurgte oplysninger er fornuftige. Labels og fejlbeskeder, der er svære at se, er et problem i brugerfladen og gør brugeroplevelsen dårligere.',
       },
     }),
     b.single({

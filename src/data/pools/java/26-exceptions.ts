@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.26-exceptions';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s09']);
 
 export const pool: NotePool = {
@@ -101,7 +103,7 @@ export const pool: NotePool = {
       section: 'Stack Traces',
       prompt: {
         en: 'Read the stack trace. Where did the exception occur?',
-        da: 'Læs stack tracen. Hvor opstod undtagelsen?',
+        da: 'Læs staksporet (stack trace). Hvor opstod undtagelsen?',
       },
       code: 'java.lang.ArithmeticException: / by zero\n    at Calculator.divide(Calculator.java:6)\n    at MathHelper.average(MathHelper.java:10)\n    at Main.main(Main.java:7)',
       language: 'java',
@@ -117,7 +119,7 @@ export const pool: NotePool = {
         da: 'Den øverste linje under beskeden viser, hvor undtagelsen blev kastet. Linjerne nedenunder viser kaldene, der førte dertil: main kaldte average, som kaldte divide.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'trace-contents',
       section: 'Stack Traces',
       prompt: {
@@ -135,6 +137,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'A stack trace shows what went wrong, the message, where it happened and the call chain. It does not show variable values or how to fix the problem.',
         da: 'En stack trace viser, hvad der gik galt, beskeden, hvor det skete, og kaldkæden. Den viser ikke variablernes værdier eller hvordan problemet rettes.',
+      },
+    })),
+    b.multi({
+      slug: 'trace-contents-message',
+      section: 'Stack Traces',
+      prompt: {
+        en: 'Which pieces of information can you read in the displayed stack trace? Select all that apply.',
+        da: 'Hvilke oplysninger kan du læse i den viste stack trace? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'The type of exception', da: 'Undtagelsens type' },
+        { en: 'The exception message, if present', da: 'Undtagelsens meddelelse, hvis den findes' },
+        { en: 'The chain of method calls that led to it', da: 'Kæden af metodekald, der førte til den' },
+        { en: 'The values of the local variables', da: 'De lokale variablers værdier' },
+        { en: 'The fix for the bug', da: 'Rettelsen af fejlen' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'A stack trace shows the exception type, the message if the exception has one, where it happened and the call chain. It does not show variable values or how to fix the problem.',
+        da: 'En stack trace viser undtagelsens type, meddelelsen hvis undtagelsen har en, hvor det skete, og kaldkæden. Den viser ikke variablernes værdier eller hvordan problemet rettes.',
       },
     }),
 
@@ -205,7 +227,7 @@ export const pool: NotePool = {
         da: 'Mere specifikke undtagelser skal stå før mere generelle. Står den bredeste catch først, kan den senere, smallere catch aldrig nås, og det giver en kompileringsfejl.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'catch-block-jobs',
       section: 'Multiple Catch Blocks',
       prompt: {
@@ -220,6 +242,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'The narrower FileNotFoundException is caught first, IOException catches the remaining I/O problems, and finally runs whether or not an exception occurred.',
         da: 'Den smallere FileNotFoundException fanges først, IOException fanger de øvrige I/O-problemer, og finally kører, uanset om der opstod en undtagelse.',
+      },
+    })),
+    b.match({
+      slug: 'catch-block-jobs-finally-scope',
+      section: 'Multiple Catch Blocks',
+      prompt: {
+        en: 'Match each block to its job. Assume the helper methods exist, and that the try block may throw an IOException.',
+        da: 'Match hver blok med dens opgave. Antag, at hjælpemetoderne findes, og at try-blokken kan kaste en IOException.',
+      },
+      pairs: [
+        [{ code: 'catch (FileNotFoundException e) {\n    openExample();\n}' }, { en: 'Falls back to an example file', da: 'Åbner en eksempelfil i stedet' }],
+        [{ code: 'catch (IOException e) {\n    log(e);\n}' }, { en: 'Logs any other I/O failure', da: 'Logger enhver anden I/O-fejl' }],
+        [
+          { code: 'finally {\n    closeReader();\n}' },
+          {
+            en: 'Cleans up when control leaves this try or catch, normally or because of an exception',
+            da: 'Rydder op, når kontrollen forlader denne try eller catch, normalt eller på grund af en undtagelse',
+          },
+        ],
+      ],
+      explanation: {
+        en: 'The narrower FileNotFoundException is caught first, IOException catches the remaining I/O problems, and finally runs when control leaves this try or catch, normally or because of an exception.',
+        da: 'Den smallere FileNotFoundException fanges først, IOException fanger de øvrige I/O-problemer, og finally kører, når kontrollen forlader denne try eller catch, normalt eller på grund af en undtagelse.',
       },
     }),
     b.tokens({
@@ -246,8 +291,8 @@ export const pool: NotePool = {
       options: ['ACF', 'ABCF', 'AF', 'AC'],
       answer: 0,
       explanation: {
-        en: 'parseInt throws, so B is skipped. The catch prints C, and finally prints F on every path.',
-        da: 'parseInt kaster en undtagelse, så B springes over. catch udskriver C, og finally udskriver F i alle forløb.',
+        en: 'parseInt throws, so B is skipped. The catch prints C, and finally prints F when control leaves this try or catch, normally or because of an exception.',
+        da: 'parseInt kaster en undtagelse, så B springes over. catch udskriver C, og finally udskriver F, når kontrollen forlader denne try eller catch, normalt eller på grund af en undtagelse.',
       },
     }),
     b.matrix({
@@ -272,7 +317,7 @@ export const pool: NotePool = {
         da: 'finally kører efter normal afslutning, efter en catch og endda efter return. Stoppes JVM’en med System.exit, kører den ikke.',
       },
     }),
-    b.annotate({
+    retire(b.annotate({
       slug: 'try-with-resources-parts',
       section: '`finally`',
       prompt: {
@@ -294,6 +339,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'A resource declared in try ( ) is closed automatically. The catch handles the missing file, and finally runs whether or not it was found.',
         da: 'En ressource, der erklæres i try ( ), lukkes automatisk. catch håndterer den manglende fil, og finally kører, uanset om filen blev fundet.',
+      },
+    })),
+    b.annotate({
+      slug: 'try-with-resources-parts-catch',
+      section: '`finally`',
+      prompt: {
+        en: 'Label each marked part of the try-with-resources code.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af try-with-resources-koden.',
+      },
+      code: 'try (var scanner = new Scanner(new File("data.txt"))) {\n    System.out.println(scanner.nextLine());\n} catch (FileNotFoundException e) {\n    System.out.println("File not found.");\n} finally {\n    System.out.println("Done.");\n}',
+      targets: [
+        { text: 'var scanner = new Scanner(new File("data.txt"))', label: 'the resource' },
+        { text: 'catch (FileNotFoundException e)', label: 'the catch' },
+        { text: 'finally', label: 'the finally' },
+      ],
+      annotations: [
+        { en: 'Closed automatically when the block ends', da: 'Lukkes automatisk, når blokken slutter' },
+        { en: 'Handles FileNotFoundException if the file cannot be opened', da: 'Håndterer FileNotFoundException, hvis filen ikke kan åbnes' },
+        { en: 'Runs on both paths', da: 'Kører i begge forløb' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'A resource declared in try ( ) is closed automatically. The catch handles the file that cannot be opened, and finally runs whether or not the file was found.',
+        da: 'En ressource, der erklæres i try ( ), lukkes automatisk. catch håndterer den fil, der ikke kan åbnes, og finally kører, uanset om filen blev fundet.',
       },
     }),
 
@@ -370,7 +439,7 @@ export const pool: NotePool = {
         'import java.io.IOException;\n\npublic class Main {\n    static void load() throws IOException {\n        throw new IOException("disk");\n    }\n\n    static void read() {{answer}} {\n        load();\n    }\n\n    public static void main(String[] args) {\n        try {\n            read();\n            throw new AssertionError("IOException did not reach the caller");\n        } catch (IOException e) {\n            // expected\n        }\n    }\n}',
       explanation: {
         en: 'throws in the method header declares that the checked exception may leave the method. throw is the statement that actually throws one.',
-        da: 'throws i metodehovedet erklærer, at den checked undtagelse kan forlade metoden. throw er sætningen, der rent faktisk kaster en.',
+        da: 'throws i metodehovedet erklærer, at den kontrollerede undtagelse kan forlade metoden. throw er sætningen, der rent faktisk kaster en.',
       },
     }),
     b.match({
@@ -421,8 +490,8 @@ export const pool: NotePool = {
       slug: 'uncaught-ending',
       section: 'Exception Propagation',
       prompt: {
-        en: 'An unchecked exception is thrown, and no method on the call stack catches it. What happens?',
-        da: 'En unchecked undtagelse bliver kastet, og ingen metode på kaldstakken fanger den. Hvad sker der?',
+        en: 'An unchecked exception is thrown, and no method on the call stack catches it. Assume only main is running and Java uses its default exception handler. What happens?',
+        da: 'En unchecked undtagelse bliver kastet, og ingen metode på kaldstakken fanger den. Antag, at kun hovedtråden kører, og at Java bruger sin standardhåndtering af undtagelser. Hvad sker der?',
       },
       options: [
         { en: 'The program terminates and prints a stack trace.', da: 'Programmet stopper og udskriver en stack trace.' },
@@ -432,8 +501,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Java walks back through the call stack looking for a matching catch. If none is found, the program stops and prints the stack trace.',
-        da: 'Java går baglæns gennem kaldstakken og leder efter en passende catch. Findes der ingen, stopper programmet og udskriver stack tracen.',
+        en: 'Java walks back through the call stack looking for a matching catch. If none is found, the current thread ends and the default handler reports the exception with a stack trace. Other non-daemon threads would keep the JVM alive.',
+        da: 'Java går baglæns gennem kaldstakken og leder efter en passende catch. Findes der ingen, slutter den aktuelle tråd, og standardhåndteringen rapporterer undtagelsen med en stack trace. Andre tråde, der ikke er daemon-tråde, ville holde JVM’en i live.',
       },
     }),
 

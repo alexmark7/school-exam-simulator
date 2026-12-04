@@ -274,8 +274,8 @@ export const pool: NotePool = {
       slug: 'start-both-together',
       section: 'Sequential and concurrent operations',
       prompt: {
-        en: 'Complete the return so both loads start at the same time, and loadPage() waits for both.',
-        da: 'Udfyld return-sætningen, så begge indlæsninger starter på samme tid, og loadPage() venter på begge.',
+        en: 'Complete the return so both loads start without waiting for the first, and loadPage() waits for both.',
+        da: 'Udfyld return-sætningen, så begge indlæsninger starter uden at vente på den første, og loadPage() venter på begge.',
       },
       code: 'async function loadPage() {\n    return {{answer}};\n}',
       expected: 'await Promise.all([loadUser(), loadPosts()])',
@@ -298,8 +298,8 @@ export const pool: NotePool = {
         + 'const result = await pending;\n'
         + 'if (!Array.isArray(result) || result[0] !== "U" || result[1] !== "P") throw new Error(`result: ${JSON.stringify(result)}`);',
       explanation: {
-        en: 'Starting both promises and awaiting Promise.all() lets them run together; sequential awaits would start the second only after the first finished.',
-        da: 'At starte begge løfter og afvente Promise.all() lader dem køre sammen; sekventielle awaits ville først starte den anden, når den første var færdig.',
+        en: 'The calls are evaluated in order, and their asynchronous work can overlap. Promise.all() waits for both on the success path and can reject early if one fails; sequential awaits would start the second only after the first finished.',
+        da: 'Kaldene evalueres i rækkefølge, og deres asynkrone arbejde kan overlappe. Promise.all() venter på begge, når det lykkes, og kan afvise tidligt, hvis ét fejler; sekventielle awaits ville først starte den anden, når den første var færdig.',
       },
     }),
 
@@ -345,8 +345,8 @@ export const pool: NotePool = {
       slug: 'map-all-concurrent',
       section: 'Awaiting inside loops',
       prompt: {
-        en: 'Complete the return so every item starts loading at the same time, and loadAll() waits for all of them.',
-        da: 'Udfyld return-sætningen, så alle elementer begynder at blive indlæst på samme tid, og loadAll() venter på alle.',
+        en: 'Complete the return so every item starts loading without waiting for the previous one, and loadAll() waits for all of them.',
+        da: 'Udfyld return-sætningen, så alle elementer begynder at blive indlæst uden at vente på det forrige, og loadAll() venter på alle.',
       },
       code: 'async function loadAll(ids) {\n    return {{answer}};\n}',
       expected: 'await Promise.all(ids.map((id) => loadItem(id)))',
@@ -369,8 +369,8 @@ export const pool: NotePool = {
         + 'const items = await pending;\n'
         + 'if (items.join(",") !== "item-1,item-2") throw new Error(`items: ${JSON.stringify(items)}`);',
       explanation: {
-        en: 'map() calls loadItem for every id immediately and collects the promises; Promise.all() then waits for all of them at once.',
-        da: 'map() kalder loadItem for hvert id med det samme og samler løfterne; Promise.all() venter derefter på alle på én gang.',
+        en: 'map() calls loadItem for every id immediately and collects the promises, so their work can overlap; Promise.all() waits for all of them at once and rejects early if one fails.',
+        da: 'map() kalder loadItem for hvert id med det samme og samler løfterne, så deres arbejde kan overlappe; Promise.all() venter på alle på én gang og afviser tidligt, hvis ét fejler.',
       },
     }),
 

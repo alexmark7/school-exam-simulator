@@ -2460,13 +2460,15 @@
               "id": "cell-heading",
               "row": 0,
               "column": 0,
-              "label": "Heading"
+              "label": "Heading",
+              "labelDa": "Overskrift"
             },
             {
               "id": "cell-paragraph",
               "row": 1,
               "column": 0,
-              "label": "Paragraph"
+              "label": "Paragraph",
+              "labelDa": "Afsnit"
             }
           ],
           "explanation": "The script sets the heading text to \"WEB1 Exam\" without touching its colour, so the heading shows \"WEB1 Exam\" in black at heading size. It sets the paragraph text to \"Ready\" and its colour to red, so the paragraph shows \"Ready\" in red at paragraph size.",
@@ -5791,6 +5793,50 @@
             "expected": {
               "answer": ".button:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.23-design-systems.focus-ring-outline-value",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-design-ux"
+          ],
+          "prompt": "The selector and offset are already correct. Fill in the outline value for a solid 3px focus ring in #0f172a.",
+          "promptDa": "Selektoren og forskydningen er allerede korrekte. Udfyld outline-værdien for en ubrudt fokusramme på 3px i #0f172a.",
+          "explanation": "outline is a shorthand for width, style and colour, and those three parts may appear in any order. The rule targets .button itself with :focus-visible and moves the ring 3px away with outline-offset.",
+          "explanationDa": "outline er et shorthand for bredde, stil og farve, og de tre dele må stå i vilkårlig rækkefølge. Reglen rammer .button selv med :focus-visible og flytter rammen 3px væk med outline-offset.",
+          "noteId": "web.css.23-design-systems",
+          "noteSection": "Components and States",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/23 Web Design Systems.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".button:focus-visible {\n    outline: {{answer}};\n    outline-offset: 3px;\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                "3px #0f172a solid",
+                "solid 3px #0f172a",
+                "solid #0f172a 3px",
+                "#0f172a 3px solid",
+                "#0f172a solid 3px"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "3px solid #0f172a"
+            }
           }
         },
         {
@@ -6849,8 +6895,8 @@
           "topics": [
             "web1.web-design-ux"
           ],
-          "prompt": "A participant clicks \"Continue\" without hesitating. Afterwards the team cannot tell whether the click was deliberate. Which technique would have helped?",
-          "promptDa": "En deltager klikker på \"Fortsæt\" uden at tøve. Bagefter kan teamet ikke se, om klikket var bevidst. Hvilken teknik ville have hjulpet?",
+          "prompt": "Which technique lets the team hear what the participant expects the button to do while they attempt the task?",
+          "promptDa": "Hvilken metode lader teamet høre, hvad deltageren forventer, at knappen gør, mens deltageren prøver at løse opgaven?",
           "explanation": "Think-aloud captures what the participant expects and looks for, which separates an accidental click from a misunderstanding. An A/B test measures outcomes, not this reasoning.",
           "explanationDa": "Think-aloud fanger, hvad deltageren forventer og leder efter, og det adskiller et tilfældigt klik fra en misforståelse. En A/B-test måler udfald, ikke denne tankegang.",
           "noteId": "web.css.25-usability-testing",
@@ -7418,6 +7464,55 @@
               "id": "option-1",
               "label": "Why customers struggled with variant A.",
               "labelDa": "Hvorfor kunderne havde det svært med variant A."
+            },
+            {
+              "id": "option-2",
+              "label": "Which variant performed better on completed purchases.",
+              "labelDa": "Hvilken variant klarede sig bedst på fuldførte køb."
+            },
+            {
+              "id": "option-3",
+              "label": "That the two layouts were compared across customers.",
+              "labelDa": "At de to layouts blev sammenlignet på tværs af kunder."
+            },
+            {
+              "id": "option-4",
+              "label": "That the difference showed on this measure.",
+              "labelDa": "At forskellen viste sig på dette mål."
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.25-usability-testing.ab-outcome-not-cause",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-design-ux"
+          ],
+          "prompt": "Variant B led to more completed purchases than variant A. Which explanation can the A/B test itself not provide?",
+          "promptDa": "Variant B gav flere fuldførte køb end variant A. Hvilken forklaring kan A/B-testen ikke selv give?",
+          "explanation": "An A/B test measures the difference in outcomes; it does not by itself explain why the difference occurred. Other research, such as usability testing or interviews, can suggest explanations.",
+          "explanationDa": "En A/B-test måler forskellen i udfald; den forklarer ikke i sig selv, hvorfor forskellen opstod. Anden research, fx brugervenlighedstest eller interviews, kan pege på forklaringer.",
+          "noteId": "web.css.25-usability-testing",
+          "noteSection": "A/B Testing",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/25 Web Usability Testing.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Why more customers completed a purchase with B than with A.",
+              "labelDa": "Hvorfor flere kunder gennemførte et køb med B end med A."
             },
             {
               "id": "option-2",
@@ -11499,6 +11594,55 @@
             "mode": "exact",
             "maxPoints": 1,
             "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.08-typography.fallback-family-loading-behaviour",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Why should a downloadable font be followed by a generic family in the stack? Consider both an unavailable font and the loading period.",
+          "promptDa": "Hvorfor bør en downloadbar font efterfølges af en generisk familie i stacken? Overvej både en utilgængelig font og indlæsningsperioden.",
+          "explanation": "A generic family supplies a usable fallback when the web font is unavailable. While a web font loads, whether fallback text is shown depends on the font-display policy; for example, font-display: block can briefly hide text.",
+          "explanationDa": "En generisk familie giver en brugbar reservefont, når webfonten ikke findes. Mens en webfont indlæses, afhænger det af font-display-politikken, om teksten vises med reservefonten; font-display: block kan fx skjule teksten kortvarigt.",
+          "noteId": "web.css.08-typography",
+          "noteSection": "Font families and fallbacks",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/08 CSS Typography.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "It gives the browser a usable fallback if the web font is unavailable, and during loading whenever fallback rendering is enabled.",
+              "labelDa": "Det giver browseren en brugbar reservefont, hvis webfonten ikke er tilgængelig, og under indlæsningen når browseren viser reservefonten."
+            },
+            {
+              "id": "option-2",
+              "label": "So the font file becomes smaller",
+              "labelDa": "Så fontfilen bliver mindre"
+            },
+            {
+              "id": "option-3",
+              "label": "So the browser skips the download entirely",
+              "labelDa": "Så browseren springer downloadet helt over"
+            },
+            {
+              "id": "option-4",
+              "label": "Because generic families support more weights",
+              "labelDa": "Fordi generiske familier understøtter flere vægte"
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
           }
         },
         {
@@ -11986,8 +12130,8 @@
           ],
           "prompt": "The text in the markup is \"New arrivals\", and CSS applies text-transform: uppercase. What is stored in the document?",
           "promptDa": "Teksten i markupen er \"New arrivals\", og CSS anvender text-transform: uppercase. Hvad står der i dokumentet?",
-          "explanation": "text-transform changes presentation without rewriting the stored text, so the original casing remains in the document and in copied or accessed text.",
-          "explanationDa": "text-transform ændrer præsentationen uden at omskrive den gemte tekst, så den oprindelige skrivemåde bliver i dokumentet og i kopieret eller tilgået tekst.",
+          "explanation": "The document’s source and textContent still contain New arrivals. CSS transforms the rendered text, which some APIs or copy operations can expose.",
+          "explanationDa": "Dokumentets kilde og textContent indeholder stadig New arrivals. CSS ændrer den viste tekst, som nogle API’er og kopieringsfunktioner kan gengive.",
           "noteId": "web.css.08-typography",
           "noteSection": "Weight, style, and decoration",
           "provenance": {
@@ -16574,8 +16718,8 @@
           ],
           "prompt": "Why add `position: relative` to `.card` when the badge inside is absolutely positioned?",
           "promptDa": "Hvorfor tilføje `position: relative` til `.card`, når badge-elementet indeni er absolut positioneret?",
-          "explanation": "An absolutely positioned box is placed against its nearest positioned ancestor. `position: relative` on the card supplies that ancestor without moving the card itself.",
-          "explanationDa": "En absolut positioneret boks placeres i forhold til sin nærmeste positionerede forfader. `position: relative` på kortet giver den forfader uden at flytte kortet selv.",
+          "explanation": "An absolutely positioned box is placed against the nearest ancestor that establishes its containing block. Here `position: relative` on the card supplies that ancestor without moving the card itself; a transformed ancestor can take precedence elsewhere.",
+          "explanationDa": "En absolut positioneret boks placeres i forhold til den nærmeste forfader, der etablerer dens containing block. Her giver `position: relative` på kortet den forfader uden at flytte kortet selv; en transformeret forfader kan have forrang andre steder.",
           "noteId": "web.css.12-positioning",
           "noteSection": "`relative`",
           "provenance": {
@@ -18171,6 +18315,98 @@
               "item-7": "category-1",
               "item-8": "category-2"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.13-stacking-context.context-creators-position-exceptions",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Sort each declaration by whether it creates a stacking context, including positioned and static boxes.",
+          "promptDa": "Sortér hver deklaration efter, om den skaber en stacking context, også for positionerede og statiske bokse.",
+          "explanation": "Relative and absolute boxes establish a stacking context with non-auto z-index; fixed and sticky boxes do so even with auto. A static box normally gains nothing from z-index, but a static flex or grid item does create a context when its z-index is non-auto. opacity below 1, transforms, filters, blend modes and isolation all create contexts.",
+          "explanationDa": "Relativt og absolut positionerede bokse danner en stacking context, når z-index ikke er auto; fixed- og sticky-bokse gør det også med auto. En statisk boks får normalt intet ud af z-index, men et statisk flex- eller grid-element danner faktisk en kontekst, når dets z-index ikke er auto. Opacity under 1, transforms, filtre, blend modes og isolation skaber alle kontekster.",
+          "noteId": "web.css.13-stacking-context",
+          "noteSection": "Creating a context",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/13 CSS Stacking Context.md"
+            ]
+          },
+          "type": "categorisation",
+          "categories": [
+            {
+              "id": "category-1",
+              "label": "Creates a stacking context",
+              "labelDa": "Skaber en stacking context"
+            },
+            {
+              "id": "category-2",
+              "label": "Does not, by itself",
+              "labelDa": "Gør det ikke i sig selv"
+            }
+          ],
+          "tiles": [
+            {
+              "id": "item-1",
+              "label": "opacity: 0.8",
+              "labelDa": "opacity: 0.8"
+            },
+            {
+              "id": "item-2",
+              "label": "transform: translateY(4px)",
+              "labelDa": "transform: translateY(4px)"
+            },
+            {
+              "id": "item-3",
+              "label": "isolation: isolate",
+              "labelDa": "isolation: isolate"
+            },
+            {
+              "id": "item-4",
+              "label": "position: absolute; z-index: auto",
+              "labelDa": "position: absolute; z-index: auto"
+            },
+            {
+              "id": "item-5",
+              "label": "position: relative; z-index: 0",
+              "labelDa": "position: relative; z-index: 0"
+            },
+            {
+              "id": "item-6",
+              "label": "filter: blur(2px)",
+              "labelDa": "filter: blur(2px)"
+            },
+            {
+              "id": "item-7",
+              "label": "mix-blend-mode: multiply",
+              "labelDa": "mix-blend-mode: multiply"
+            },
+            {
+              "id": "item-8",
+              "label": "position: static; z-index: 5 on an ordinary block that is not a flex or grid item",
+              "labelDa": "position: static; z-index: 5 på en almindelig blok, som ikke er et flex- eller grid-element"
+            }
+          ],
+          "allowReuse": true,
+          "grading": {
+            "mode": "categorisation",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "item-1": "category-1",
+              "item-2": "category-1",
+              "item-3": "category-1",
+              "item-4": "category-2",
+              "item-5": "category-1",
+              "item-6": "category-1",
+              "item-7": "category-1",
+              "item-8": "category-2"
+            }
           }
         },
         {
@@ -18326,6 +18562,84 @@
               "id": "target-4",
               "label": "Changes nothing about the static box's stacking",
               "labelDa": "Ændrer intet ved den statiske boks' stacking"
+            },
+            {
+              "id": "target-1",
+              "label": "Creates a stacking context — fixed and sticky boxes always do",
+              "labelDa": "Skaber en stacking context — det gør fixed og sticky altid"
+            }
+          ],
+          "oneToOne": true,
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "fragment-1": "target-1",
+              "fragment-2": "target-2",
+              "fragment-3": "target-3",
+              "fragment-4": "target-4"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.13-stacking-context.context-snippets-position-exceptions",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Match each snippet to its effect on stacking, including static blocks.",
+          "promptDa": "Match hvert kodestykke med dets effekt på stacking, også statiske blokke.",
+          "explanation": "Fixed and sticky always create a context; a relative box does so with any non-auto z-index, including 0. isolation: isolate adds a context and can change blending or painting. z-index does nothing on a static box unless the box is a flex or grid item.",
+          "explanationDa": "Fixed og sticky skaber altid en kontekst; en relative boks gør det med enhver z-index forskellig fra auto, også 0. isolation: isolate tilføjer en kontekst og kan ændre blending eller tegning. z-index gør ingenting på en statisk boks, medmindre boksen er et flex- eller grid-element.",
+          "noteId": "web.css.13-stacking-context",
+          "noteSection": "Creating a context",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/13 CSS Stacking Context.md"
+            ]
+          },
+          "type": "matching",
+          "fragments": [
+            {
+              "id": "fragment-1",
+              "label": "position: fixed;",
+              "code": true
+            },
+            {
+              "id": "fragment-2",
+              "label": "z-index: 0; /* on a relative box */",
+              "code": true
+            },
+            {
+              "id": "fragment-3",
+              "label": "isolation: isolate;",
+              "code": true
+            },
+            {
+              "id": "fragment-4",
+              "label": "z-index: 9999; /* on a static block that is not a flex or grid item */",
+              "code": true
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-2",
+              "label": "Creates a stacking context, unlike the auto it replaces",
+              "labelDa": "Skaber en stacking context, i modsætning til den auto, den erstatter"
+            },
+            {
+              "id": "target-3",
+              "label": "Creates a local stacking context, which can also affect blending and painting",
+              "labelDa": "Skaber en lokal stacking context, som også kan påvirke blending og tegning"
+            },
+            {
+              "id": "target-4",
+              "label": "Changes nothing about the ordinary block's stacking",
+              "labelDa": "Ændrer intet ved den almindelige bloks stacking"
             },
             {
               "id": "target-1",
@@ -22679,6 +22993,85 @@
               "item-4": "category-2",
               "item-5": "category-3"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.17-design-introduction.reading-order-submission-stages",
+          "courseId": "web1",
+          "topics": [
+            "web1.web-design-ux"
+          ],
+          "prompt": "A form follows the arrangement heading → explanation → labelled fields → primary action → feedback. Sort each part into the stage before submission, the submit action, or the system response.",
+          "promptDa": "En formular følger opstillingen overskrift → forklaring → felter med labels → primær handling → feedback. Sortér hver del i fasen før indsendelse, selve indsendelsen eller systemets svar.",
+          "explanation": "The reading order runs from information and fields before submission, through the submit action, to the system response. The fields are edited during the task, but they belong before the submission event.",
+          "explanationDa": "Læserækkefølgen går fra information og felter før indsendelse, gennem indsendelseshandlingen, til systemets svar. Felterne redigeres under opgaven, men hører til før selve indsendelsen.",
+          "noteId": "web.css.17-design-introduction",
+          "noteSection": "Visual Hierarchy",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/17 Web Design Introduction.md"
+            ]
+          },
+          "type": "categorisation",
+          "categories": [
+            {
+              "id": "category-1",
+              "label": "Before submission",
+              "labelDa": "Før indsendelse"
+            },
+            {
+              "id": "category-2",
+              "label": "Submit action",
+              "labelDa": "Indsendelse"
+            },
+            {
+              "id": "category-3",
+              "label": "The system's response",
+              "labelDa": "Systemets svar"
+            }
+          ],
+          "tiles": [
+            {
+              "id": "item-1",
+              "label": "The heading",
+              "labelDa": "Overskriften"
+            },
+            {
+              "id": "item-2",
+              "label": "The explanation",
+              "labelDa": "Forklaringen"
+            },
+            {
+              "id": "item-3",
+              "label": "The labelled fields",
+              "labelDa": "Felterne med labels"
+            },
+            {
+              "id": "item-4",
+              "label": "The primary action",
+              "labelDa": "Den primære handling"
+            },
+            {
+              "id": "item-5",
+              "label": "The feedback",
+              "labelDa": "Feedbacken"
+            }
+          ],
+          "allowReuse": true,
+          "grading": {
+            "mode": "categorisation",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "item-1": "category-1",
+              "item-2": "category-1",
+              "item-3": "category-1",
+              "item-4": "category-2",
+              "item-5": "category-3"
+            }
           }
         },
         {
@@ -23523,8 +23916,8 @@
           ],
           "prompt": "An account form asks only for the necessary information in a sensible order, but its labels are small and grey on white, and the error text is easy to miss. What is the main problem?",
           "promptDa": "En kontoformular beder kun om de nødvendige oplysninger i en fornuftig rækkefølge, men labels er små og grå på hvid, og fejlteksten er let at overse. Hvad er hovedproblemet?",
-          "explanation": "The sequence and the information are sound, so the UX side is reasonable. Hard-to-see text and controls are a UI presentation problem.",
-          "explanationDa": "Rækkefølgen og informationen er fornuftig, så UX-siden er rimelig. Tekst og kontroller, der er svære at se, er et UI-præsentationsproblem.",
+          "explanation": "The flow and requested information are sensible. Hard-to-see labels and errors are a UI presentation problem that harms the user experience.",
+          "explanationDa": "Forløbet og de efterspurgte oplysninger er fornuftige. Labels og fejlbeskeder, der er svære at se, er et problem i brugerfladen og gør brugeroplevelsen dårligere.",
           "noteId": "web.css.18-ux-and-ui",
           "noteSection": "User Needs and Research",
           "provenance": {
@@ -24996,8 +25389,8 @@
           "topics": [
             "web1.web-design-ux"
           ],
-          "prompt": "A sign-up prototype connects empty form → completed form → submit, and from the submit step it models two further states. Which two states follow the submit?",
-          "promptDa": "En tilmeldingsprototype forbinder tom formular → udfyldt formular → send, og fra trinnet 'send' modellerer den to tilstande mere. Hvilke to tilstande følger efter 'send'?",
+          "prompt": "The prototype branches immediately after submit into failure and success paths. Which two states illustrate those outcomes?",
+          "promptDa": "Prototypen deler sig lige efter indsendelse i et fejlforløb og et succesforløb. Hvilke to tilstande illustrerer de udfald?",
           "explanation": "The flow branches from the submit step: one path reaches an error and then a corrected form, the other reaches the confirmation.",
           "explanationDa": "Flowet deler sig fra 'send': én vej når en fejl og derefter en rettet formular, den anden når bekræftelsen.",
           "noteId": "web.css.19-wireframes-and-prototypes",
@@ -25905,6 +26298,75 @@
               "row-4": "True",
               "row-5": "False"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.20-navigation-bar.list-display-marker-claims",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Are these statements about list markers and the navigation layout true or false?",
+          "promptDa": "Er disse udsagn om listemarkører og navigationslayoutet sande eller falske?",
+          "explanation": "Marker boxes are generated by display: list-item, so changing the items to block removes them; not every display change does. Flexbox changes the layout, not the HTML: it remains a list. Wrapping, centring and the reset behave as described in the other rows.",
+          "explanationDa": "Markørbokse genereres af display: list-item, så en ændring af elementerne til block fjerner dem; ikke enhver display-ændring gør det. Flexbox ændrer layoutet, ikke HTML’en: den forbliver en liste. Wrapping, centrering og nulstilling virker som beskrevet i de øvrige rækker.",
+          "noteId": "web.css.20-navigation-bar",
+          "noteSection": "List layout",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/20 CSS Navigation Bar.md"
+            ]
+          },
+          "type": "matrix",
+          "columns": [
+            "True",
+            "False"
+          ],
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ],
+          "rows": [
+            {
+              "id": "row-1",
+              "label": "flex-wrap: wrap allows another line when the links do not fit.",
+              "labelDa": "flex-wrap: wrap tillader en ny linje, når linkene ikke har plads."
+            },
+            {
+              "id": "row-2",
+              "label": "margin: 0, padding: 0 and list-style: none remove the browser’s usual list spacing and markers.",
+              "labelDa": "margin: 0, padding: 0 og list-style: none fjerner browserens sædvanlige listafstand og markører."
+            },
+            {
+              "id": "row-3",
+              "label": "justify-content: center centres the group when the row has spare space.",
+              "labelDa": "justify-content: center centrerer gruppen, når rækken har plads til overs."
+            },
+            {
+              "id": "row-4",
+              "label": "Changing the list items from display: list-item to display: block removes their marker boxes.",
+              "labelDa": "Hvis listeelementernes display ændres fra list-item til block, fjernes deres markørbokse."
+            },
+            {
+              "id": "row-5",
+              "label": "display: flex changes the HTML from a list into div elements.",
+              "labelDa": "display: flex ændrer HTML’en fra en liste til div-elementer."
+            }
+          ],
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "row-1": "True",
+              "row-2": "True",
+              "row-3": "True",
+              "row-4": "True",
+              "row-5": "False"
+            }
           }
         },
         {
@@ -26377,6 +26839,84 @@
               "id": "target-2",
               "label": "The link has keyboard focus and shows an outline.",
               "labelDa": "Linket har tastaturfokus og viser en ramme."
+            },
+            {
+              "id": "target-3",
+              "label": "The link points to the page being viewed.",
+              "labelDa": "Linket peger på den side, der vises."
+            },
+            {
+              "id": "target-4",
+              "label": "The link is being activated.",
+              "labelDa": "Linket bliver aktiveret."
+            },
+            {
+              "id": "target-1",
+              "label": "A pointer is over the link.",
+              "labelDa": "En pegepind er over linket."
+            }
+          ],
+          "oneToOne": true,
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "fragment-1": "target-1",
+              "fragment-2": "target-2",
+              "fragment-3": "target-3",
+              "fragment-4": "target-4"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.20-navigation-bar.state-selectors-focus-visible",
+          "courseId": "web1",
+          "topics": [
+            "web1.responsive-design"
+          ],
+          "prompt": "Match each selector with the state it describes, including the browser’s focus-visible heuristic.",
+          "promptDa": "Match hver selektor med den tilstand, den beskriver, også browserens focus-visible-vurdering.",
+          "explanation": "Hover, focus, activation and the current page are four different states. :focus-visible matches when the browser judges a visible focus indicator appropriate; the indicator need not be an outline. :active describes activation, not the page currently open.",
+          "explanationDa": "Hover, fokus, aktivering og den aktuelle side er fire forskellige tilstande. :focus-visible matcher, når browseren vurderer, at en synlig fokusindikator er passende; indikatoren behøver ikke være en ramme. :active beskriver aktivering, ikke den side, der er åben.",
+          "noteId": "web.css.20-navigation-bar",
+          "noteSection": "Hover, focus, and the current page",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/20 CSS Navigation Bar.md"
+            ]
+          },
+          "type": "matching",
+          "fragments": [
+            {
+              "id": "fragment-1",
+              "label": "nav a:hover",
+              "code": true
+            },
+            {
+              "id": "fragment-2",
+              "label": "nav a:focus-visible",
+              "code": true
+            },
+            {
+              "id": "fragment-3",
+              "label": "nav a[aria-current=\"page\"]",
+              "code": true
+            },
+            {
+              "id": "fragment-4",
+              "label": "nav a:active",
+              "code": true
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-2",
+              "label": "The link has focus and the browser determines that a visible focus indicator is appropriate.",
+              "labelDa": "Linket har fokus, og browseren vurderer, at det bør have en synlig fokusindikator."
             },
             {
               "id": "target-3",
@@ -27600,6 +28140,43 @@
             "expected": {
               "answer": "placeholder-shown"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.21-form-styling.placeholder-shown-text-input",
+          "courseId": "web1",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "prompt": "Complete the selector for text inputs with a placeholder. Apply the red border only when an input is invalid and its placeholder is hidden.",
+          "promptDa": "Fuldfør selektoren for tekstfelter med en placeholder. Vis kun den røde kant, når feltet er ugyldigt, og dets placeholder er skjult.",
+          "explanation": "input[placeholder] restricts the rule to fields that have a placeholder. :placeholder-shown matches while that placeholder is visible, so :not(:placeholder-shown) marks a field the user has changed; :invalid then adds the red border.",
+          "explanationDa": "input[placeholder] begrænser reglen til felter, der har en placeholder. :placeholder-shown matcher, mens pladsholderen er synlig, så :not(:placeholder-shown) markerer et felt, som brugeren har ændret; :invalid tilføjer derefter den røde kant.",
+          "noteId": "web.css.21-form-styling",
+          "noteSection": "Validation states",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/21 CSS Form Styling.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": "input[placeholder]:not(:{{answer}}):invalid {\n    border-color: #b91c1c;\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "placeholder-shown"
+            }
           }
         },
         {
@@ -27770,6 +28347,131 @@
             "expected": {
               "line-8": "bug"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.21-form-styling.hard-coded-column-span",
+          "courseId": "web1",
+          "topics": [
+            "web1.html-forms"
+          ],
+          "prompt": "The form starts in one column, and the address block should span the whole row. Instead it creates an unwanted extra column. Mark the line with the bug.",
+          "promptDa": "Formularen starter med én kolonne, og adresseblokken skal spænde over hele rækken. I stedet skaber den en uønsket ekstra kolonne. Markér linjen med fejlen.",
+          "explanation": "The base grid explicitly defines one column, so 1 / 3 reaches beyond the last explicit line and creates an unwanted implicit column. Use 1 / -1 to span from the first to the last line of the explicit grid at both widths.",
+          "explanationDa": "Grundgridet definerer eksplicit én kolonne, så 1 / 3 rækker ud over den sidste eksplicitte linje og skaber en uønsket implicit kolonne. Brug 1 / -1 til at spænde fra den første til den sidste linje i det eksplicitte grid ved begge bredder.",
+          "noteId": "web.css.21-form-styling",
+          "noteSection": "Grouping and responsive layout",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/21 CSS Form Styling.md"
+            ]
+          },
+          "type": "code-annotation",
+          "language": "css",
+          "code": ".signup {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr);\n    gap: 1rem;\n    width: min(100%, 40rem);\n}\n\n.signup .address {\n    grid-column: 1 / 3;\n}\n\n@media (min-width: 40rem) {\n    .signup {\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n    }\n}",
+          "targets": [
+            {
+              "id": "line-1",
+              "label": "Line 1",
+              "start": 0,
+              "end": 9
+            },
+            {
+              "id": "line-2",
+              "label": "Line 2",
+              "start": 14,
+              "end": 28
+            },
+            {
+              "id": "line-3",
+              "label": "Line 3",
+              "start": 33,
+              "end": 71
+            },
+            {
+              "id": "line-4",
+              "label": "Line 4",
+              "start": 76,
+              "end": 86
+            },
+            {
+              "id": "line-5",
+              "label": "Line 5",
+              "start": 91,
+              "end": 115
+            },
+            {
+              "id": "line-6",
+              "label": "Line 6",
+              "start": 116,
+              "end": 117
+            },
+            {
+              "id": "line-8",
+              "label": "Line 8",
+              "start": 119,
+              "end": 137
+            },
+            {
+              "id": "line-9",
+              "label": "Line 9",
+              "start": 142,
+              "end": 161
+            },
+            {
+              "id": "line-10",
+              "label": "Line 10",
+              "start": 162,
+              "end": 163
+            },
+            {
+              "id": "line-12",
+              "label": "Line 12",
+              "start": 165,
+              "end": 192
+            },
+            {
+              "id": "line-13",
+              "label": "Line 13",
+              "start": 197,
+              "end": 206
+            },
+            {
+              "id": "line-14",
+              "label": "Line 14",
+              "start": 215,
+              "end": 264
+            },
+            {
+              "id": "line-15",
+              "label": "Line 15",
+              "start": 269,
+              "end": 270
+            },
+            {
+              "id": "line-16",
+              "label": "Line 16",
+              "start": 271,
+              "end": 272
+            }
+          ],
+          "annotations": [
+            {
+              "id": "bug",
+              "label": "The bug is here",
+              "labelDa": "Fejlen er her"
+            }
+          ],
+          "grading": {
+            "mode": "annotation",
+            "maxPoints": 1,
+            "partialCredit": false,
+            "expected": {
+              "line-9": "bug"
+            }
           }
         },
         {
@@ -27778,10 +28480,10 @@
           "topics": [
             "web1.html-forms"
           ],
-          "prompt": "Which value makes the row span the form's explicit columns, whether there are one or two?",
-          "promptDa": "Hvilken værdi får rækken til at spænde over formularens eksplicitte kolonner, uanset om der er én eller to?",
-          "explanation": "1 / -1 spans from the first to the last explicit column in both layouts; 1 / 3 hard-codes two columns, span 2 would force an implicit column in the one-column layout, and auto spans nothing.",
-          "explanationDa": "1 / -1 spænder fra første til sidste eksplicitte kolonne i begge layouts; 1 / 3 hårdkoder to kolonner, span 2 ville tvinge en implicit kolonne frem i layoutet med én kolonne, og auto spænder ikke over noget.",
+          "prompt": "The grid explicitly defines one column at narrow widths and two at wider widths. Which value spans all its explicit columns at both widths?",
+          "promptDa": "Gridet definerer eksplicit én kolonne ved smalle bredder og to ved større bredder. Hvilken værdi spænder over alle de eksplicitte kolonner ved begge bredder?",
+          "explanation": "1 / -1 spans from the first to the last explicit column in both layouts. 1 / 3 hard-codes two columns, span 2 would force an implicit column in the one-column layout, and auto normally spans one column.",
+          "explanationDa": "1 / -1 spænder fra første til sidste eksplicitte kolonne i begge layouts. 1 / 3 hårdkoder to kolonner, span 2 ville tvinge en implicit kolonne frem i layoutet med én kolonne, og auto spænder normalt over én kolonne.",
           "noteId": "web.css.21-form-styling",
           "noteSection": "Grouping and responsive layout",
           "provenance": {
@@ -28627,10 +29329,10 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "Why is naming properties better than writing transition: all?",
-          "promptDa": "Hvorfor er det bedre at navngive egenskaberne end at skrive transition: all?",
-          "explanation": "transition: all animates every changed property, including unrelated ones. Naming the intended properties keeps the effect under control.",
-          "explanationDa": "transition: all animerer enhver ændret egenskab, også ændringer, der ikke vedrører overgangen. Navngivning af de tilsigtede egenskaber holder effekten under kontrol.",
+          "prompt": "Why prefer `transition: opacity 200ms` to `transition: all 200ms` when only opacity should transition?",
+          "promptDa": "Hvorfor foretrække `transition: opacity 200ms` frem for `transition: all 200ms`, når kun `opacity` skal have en overgang?",
+          "explanation": "all can also start transitions on other eligible properties, including unrelated later changes. Naming the intended property keeps the effect under control. Properties that cannot transition are still unaffected, and a shorthand without a duration would not animate at all.",
+          "explanationDa": "all kan også starte overgange på andre egenskaber, der understøtter dem, også senere ændringer, der ikke vedrører overgangen. Navngivning af den tilsigtede egenskab holder effekten under kontrol. Egenskaber, der ikke kan have overgange, påvirkes stadig ikke, og et shorthand uden varighed animerer slet ikke.",
           "noteId": "web.css.22-transitions-and-animations",
           "noteSection": "Transition syntax",
           "provenance": {
@@ -28768,6 +29470,49 @@
             "maxPoints": 1,
             "expected": {
               "answer": "transition: background-color 180ms ease;"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.22-transitions-and-animations.background-transition-duration",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Fill in the duration for this background-color transition. It should last 180 milliseconds.",
+          "promptDa": "Udfyld varigheden af denne overgang for background-color. Den skal vare 180 millisekunder.",
+          "explanation": "180ms is 0.18 seconds. The time value includes a unit, and the property name and ease timing function are already in place.",
+          "explanationDa": "180ms er 0,18 sekunder. Tidsværdien har en enhed, og egenskabsnavnet og timing-funktionen ease står allerede i reglen.",
+          "noteId": "web.css.22-transitions-and-animations",
+          "noteSection": "Transition syntax",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/22 CSS Transitions and Animations.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".action {\n    background-color: #1d4ed8;\n    transition: background-color {{answer}} ease;\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                ".18s",
+                "0.18s",
+                ".180s",
+                "0.180s"
+              ]
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "180ms"
             }
           }
         },
@@ -28939,8 +29684,8 @@
           "topics": [
             "web1.css-fundamentals"
           ],
-          "prompt": "The class changes at time zero. When has the transition finished?",
-          "promptDa": "Klassen ændres ved tid nul. Hvornår er overgangen færdig?",
+          "prompt": "At time zero a class change sets the already rendered panel’s opacity from 1 to 0. It stays at 0. When does the transition finish?",
+          "promptDa": "Ved tidspunkt nul ændrer et klasseskift opaciteten på det allerede viste panel fra 1 til 0. Den forbliver 0. Hvornår slutter overgangen?",
           "explanation": "The 100ms delay comes before the 300ms active transition, so the whole effect takes 400ms.",
           "explanationDa": "Forsinkelsen på 100ms kommer før selve overgangen på 300ms, så hele effekten tager 400ms.",
           "noteId": "web.css.22-transitions-and-animations",
@@ -29238,6 +29983,58 @@
             "expected": {
               "answer": "@keyframes appear {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.22-transitions-and-animations.valid-keyframes-rule",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Which rules correctly define @keyframes appear to animate opacity from 0 to 1? Select all that apply.",
+          "promptDa": "Hvilke regler definerer korrekt @keyframes appear, så opaciteten animeres fra 0 til 1? Vælg alle, der passer.",
+          "explanation": "Keyframe names are case-sensitive, so animation: appear 2s does not find @keyframes Appear. from and to are equivalent to 0% and 100%, and either endpoint notation is valid as long as opacity runs from 0 to 1.",
+          "explanationDa": "Keyframe-navne skelner mellem store og små bogstaver, så animation: appear 2s finder ikke @keyframes Appear. from og to svarer til 0% og 100%, og begge notationer er gyldige, så længe opaciteten går fra 0 til 1.",
+          "noteId": "web.css.22-transitions-and-animations",
+          "noteSection": "Keyframes",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/22 CSS Transitions and Animations.md"
+            ]
+          },
+          "type": "multi-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "@keyframes appear { from { opacity: 0; } to { opacity: 1; } }",
+              "labelDa": "@keyframes appear { from { opacity: 0; } to { opacity: 1; } }"
+            },
+            {
+              "id": "option-2",
+              "label": "@keyframes appear { 0% { opacity: 0; } 100% { opacity: 1; } }",
+              "labelDa": "@keyframes appear { 0% { opacity: 0; } 100% { opacity: 1; } }"
+            },
+            {
+              "id": "option-3",
+              "label": "@keyframes Appear { from { opacity: 0; } to { opacity: 1; } }",
+              "labelDa": "@keyframes Appear { from { opacity: 0; } to { opacity: 1; } }"
+            },
+            {
+              "id": "option-4",
+              "label": "@keyframes appear { from { opacity: 1; } to { opacity: 0; } }",
+              "labelDa": "@keyframes appear { from { opacity: 1; } to { opacity: 0; } }"
+            }
+          ],
+          "grading": {
+            "mode": "all",
+            "maxPoints": 1,
+            "expected": [
+              "option-1",
+              "option-2"
+            ]
           }
         },
         {
@@ -29500,6 +30297,61 @@
             "mode": "exact",
             "maxPoints": 1,
             "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.22-transitions-and-animations.toggle-transition-not-synchronous",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "The panel has the CSS shown. Right after `panel.classList.toggle(\"is-shifted\")` runs, what is true?",
+          "promptDa": "Panelet har den viste CSS. Hvad er sandt lige efter, at `panel.classList.toggle(\"is-shifted\")` er kørt?",
+          "explanation": "classList.toggle changes the class synchronously. The browser may recalculate style after the call, then animates the transform change over the transition’s 200ms duration. The class itself does not wait for the animation.",
+          "explanationDa": "classList.toggle ændrer klassen synkront. Browseren kan genberegne stilen efter kaldet og animerer derefter transform-ændringen over overgangens 200ms. Klassen selv venter ikke på animationen.",
+          "noteId": "web.css.22-transitions-and-animations",
+          "noteSection": "Class changes from JavaScript",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/22 CSS Transitions and Animations.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "The class has changed immediately, and the browser then processes the style change and animates the transition over time.",
+              "labelDa": "Klassen er ændret med det samme, og browseren behandler derefter stilændringen og animerer overgangen over tid."
+            },
+            {
+              "id": "option-2",
+              "label": "The class has changed, and the transition has already finished synchronously.",
+              "labelDa": "Klassen er ændret, og overgangen er allerede færdig synkront."
+            },
+            {
+              "id": "option-3",
+              "label": "The class changes first when the transition ends.",
+              "labelDa": "Klassen ændres først, når overgangen slutter."
+            },
+            {
+              "id": "option-4",
+              "label": "The transition runs only if the element is inline-styled.",
+              "labelDa": "Overgangen kører kun, hvis elementet har inline style."
+            }
+          ],
+          "material": {
+            "id": "web1.web.css.22-transitions-and-animations.toggle-transition-not-synchronous.code",
+            "type": "code",
+            "language": "css",
+            "content": ".panel {\n    transform: translateX(0);\n    transition: transform 200ms ease;\n}\n\n.panel.is-shifted {\n    transform: translateX(1rem);\n}"
+          },
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
           }
         },
         {
@@ -29588,6 +30440,43 @@
             "maxPoints": 1,
             "expected": {
               "answer": "transform: translateX(1rem);"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.22-transitions-and-animations.shifted-panel-distance",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Fill in the horizontal translation distance that moves the panel 1rem to the right.",
+          "promptDa": "Udfyld den vandrette forskydning, så panelet flyttes 1rem til højre.",
+          "explanation": "translateX takes a length. 1rem moves the panel 1rem to the right, and the transition already declared on .panel animates the movement in both directions.",
+          "explanationDa": "translateX tager en længde. 1rem flytter panelet 1rem til højre, og overgangen, der allerede er erklæret på .panel, animerer bevægelsen i begge retninger.",
+          "noteId": "web.css.22-transitions-and-animations",
+          "noteSection": "Class changes from JavaScript",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/22 CSS Transitions and Animations.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": ".panel {\n    transform: translateX(0);\n    transition: transform 200ms ease;\n}\n\n.panel.is-shifted {\n    transform: translateX({{answer}});\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "1rem"
             }
           }
         },
@@ -29786,6 +30675,43 @@
             "maxPoints": 1,
             "expected": {
               "answer": "@media (prefers-reduced-motion: reduce)"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.22-transitions-and-animations.reduced-motion-feature-value",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Fill in the media feature value for a user who prefers reduced motion.",
+          "promptDa": "Udfyld værdien for en bruger, der foretrækker reduceret bevægelse.",
+          "explanation": "The feature prefers-reduced-motion takes the value reduce when the user asks for less motion. The @media prelude is already in place, and the rules inside turn off transitions and animations.",
+          "explanationDa": "Featuren prefers-reduced-motion har værdien reduce, når brugeren ønsker mindre bevægelse. @media-forspændingen står allerede der, og reglerne indeni slår overgange og animationer fra.",
+          "noteId": "web.css.22-transitions-and-animations",
+          "noteSection": "Reduced motion",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/22 CSS Transitions and Animations.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "css",
+          "code": "@media (prefers-reduced-motion: {{answer}}) {\n    .action,\n    .panel {\n        transition: none;\n    }\n\n    .notice {\n        animation: none;\n    }\n}",
+          "slots": [
+            {
+              "id": "answer"
+            }
+          ],
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "reduce"
             }
           }
         },
@@ -57296,7 +58222,7 @@
           "prompt": "The paragraph stays \"Waiting\". Why does the script fail to change it?",
           "promptDa": "Afsnittet bliver ved med at stå \"Waiting\". Hvorfor ændrer scriptet det ikke?",
           "explanation": "An inline script runs where it stands in the HTML. Placed above the paragraph, it runs before the paragraph is parsed, so #message does not exist yet. Put the script after the element it needs.",
-          "explanationDa": "Et inline-script kører, der hvor det står i HTML'en. Står det over afsnittet, kører det, før afsnittet er fortolket, så findes #message endnu ikke. Placér scriptet efter det element, det skal bruge.",
+          "explanationDa": "Et inline-script kører, der hvor det står i HTML'en. Står det over afsnittet, kører det, før afsnittet er fortolket, så #message endnu ikke findes. Placér scriptet efter det element, det skal bruge.",
           "noteId": "web.js.01-introduction",
           "noteSection": "Inline scripts",
           "provenance": {
@@ -57669,8 +58595,8 @@
           ],
           "prompt": "Two external scripts both need the finished DOM, and scriptB.js must never run before scriptA.js. How should they be loaded?",
           "promptDa": "To eksterne scripts skal begge bruge den færdige DOM, og scriptB.js må aldrig køre før scriptA.js. Hvordan skal de indlæses?",
-          "explanation": "defer scripts need the DOM (they run after parsing) and keep document order, so both with defer satisfies both requirements. async gives no order guarantee, and without an attribute parsing pauses.",
-          "explanationDa": "Scripts med defer skal bruge DOM'en (de kører efter parsingen) og følger dokumentrækkefølgen, så begge med defer opfylder begge krav. async giver ingen rækkefølgegaranti, og uden attribut standser parsingen.",
+          "explanation": "Scripts with defer run after parsing, which suits code that needs the parsed DOM, and they keep document order; so both with defer satisfies both requirements. async gives no order guarantee, and without an attribute parsing pauses.",
+          "explanationDa": "Scripts med defer kører efter parsingen, hvilket passer til kode, der skal bruge den færdige DOM, og de følger dokumentrækkefølgen; så begge med defer opfylder begge krav. async giver ingen rækkefølgegaranti, og uden attribut standser parsingen.",
           "noteId": "web.js.01-introduction",
           "noteSection": "`defer` and `async`",
           "provenance": {
@@ -58418,8 +59344,8 @@
           ],
           "prompt": "Are these statements about the Styles panel true or false?",
           "promptDa": "Er disse udsagn om Styles-panelet sande eller falske?",
-          "explanation": "The panel edits the live page only, so refreshing discards them. A crossed-out declaration was overridden by a rule that won the cascade.",
-          "explanationDa": "Panelet ændrer kun den aktuelle side, så genindlæsning kaster ændringerne væk. En deklaration, der er streget over, blev overskrevet af en regel, der vandt i cascaden.",
+          "explanation": "The panel edits the live page only, so refreshing discards them. A crossed-out declaration may have been overridden by a rule that won the cascade, or it may be invalid or inactive.",
+          "explanationDa": "Panelet ændrer kun den aktuelle side, så genindlæsning kaster ændringerne væk. En deklaration, der er streget over, kan være blevet overskrevet af en regel, der vandt i cascaden, eller den kan være ugyldig eller inaktiv.",
           "noteId": "web.js.02-browser-developer-tools",
           "noteSection": "Elements and Styles",
           "provenance": {
@@ -58965,7 +59891,7 @@
           "prompt": "Which details does the Network panel record for a request? Select all that apply.",
           "promptDa": "Hvilke oplysninger registrerer Network-panelet for en anmodning? Vælg alle, der passer.",
           "explanation": "Network records requests with their URLs, status codes, headers, bodies, and timing. Box dimensions and local variables live in other panels.",
-          "explanationDa": "Network registrerer anmodninger med URL, statuskode, headere, body og timing. Boxmål og lokale variabler findes i andre paneler.",
+          "explanationDa": "Network registrerer anmodninger med URL, statuskode, headere, svarindhold og timing. Boxmål og lokale variabler findes i andre paneler.",
           "noteId": "web.js.02-browser-developer-tools",
           "noteSection": "Network",
           "provenance": {
@@ -58990,7 +59916,7 @@
             {
               "id": "option-3",
               "label": "Its response body",
-              "labelDa": "Dens response body"
+              "labelDa": "Dens svarindhold"
             },
             {
               "id": "option-4",
@@ -59475,8 +60401,8 @@
           ],
           "prompt": "This line is rejected. Why?",
           "promptDa": "Denne linje afvises. Hvorfor?",
-          "explanation": "Reserved words such as if, class and let cannot be variable names. The quotes and the value are irrelevant here.",
-          "explanationDa": "Reserverede ord som if, class og let kan ikke bruges som variabelnavne. Citationstegnene og værdien spiller ingen rolle her.",
+          "explanation": "Reserved words such as if and class cannot be variable names. let is contextual: in a sloppy classic script it can be an identifier, though using it that way is confusing. The quotes and the value are irrelevant here.",
+          "explanationDa": "Reserverede ord som if og class kan ikke bruges som variabelnavne. let er kontekstafhængigt: i et klassisk script uden strict mode kan det bruges som identifikator, men det er forvirrende. Citationstegnene og værdien spiller ingen rolle her.",
           "noteId": "web.js.03-basics",
           "noteSection": "Names",
           "provenance": {
@@ -60120,8 +61046,8 @@
           ],
           "prompt": "Which statements about the browser dialogs are correct? Select all that apply.",
           "promptDa": "Hvilke udsagn om browserens dialoger er korrekte? Vælg alle, der passer.",
-          "explanation": "prompt() gives a string or null, confirm() gives a boolean, and alert() gives nothing useful back — its point is to show a message. Digits arrive as text, so convert with Number() before arithmetic.",
-          "explanationDa": "prompt() giver en streng eller null, confirm() giver en boolesk værdi, og alert() giver intet nyttigt tilbage — dens opgave er at vise en besked. Cifre kommer som tekst, så konvertér med Number() før regning.",
+          "explanation": "prompt() gives a string or null, confirm() gives a boolean, and alert() shows a message and returns undefined. Digits arrive as text, so convert with Number() before arithmetic; real interfaces usually use form controls because dialogs block the page.",
+          "explanationDa": "prompt() giver en streng eller null, confirm() giver en boolesk værdi, og alert() viser en besked og returnerer undefined. Cifre kommer som tekst, så konvertér med Number() før regning; rigtige grænseflader bruger normalt formularfelter, fordi dialoger blokerer siden.",
           "noteId": "web.js.03-basics",
           "noteSection": "Console output and browser dialogs",
           "provenance": {
@@ -60711,8 +61637,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Why does the commented line fail?",
-          "promptDa": "Hvorfor fejler den kommenterede linje?",
+          "prompt": "Why does the line console.log(bonus) fail?",
+          "promptDa": "Hvorfor fejler linjen console.log(bonus)?",
           "explanation": "Both let and const are block-scoped, so bonus is gone once the if block ends. It was declared, just in a narrower scope.",
           "explanationDa": "Både let og const har blokscope, så bonus forsvinder, når if-blokken slutter. Den blev deklareret, blot i et smallere scope.",
           "noteId": "web.js.04-variables",
@@ -61122,8 +62048,8 @@
           ],
           "prompt": "Which statements about global bindings are true? Select all that apply.",
           "promptDa": "Hvilke udsagn om globale bindinger er sande? Vælg alle, der passer.",
-          "explanation": "Only top-level var in a classic script becomes a window property. Module declarations stay local to the module, and an undeclared assignment throws in strict mode and modules.",
-          "explanationDa": "Kun var på topniveau i et klassisk script bliver en window-egenskab. Deklarationer i et modul forbliver lokale i modulet, og tildeling til et udeklareret navn kaster en fejl i strict mode og moduler.",
+          "explanation": "Of the declarations compared here, a top-level var in a classic script normally becomes a window property, while let and const do not. Module declarations stay local to the module, and an undeclared assignment throws in strict mode and modules.",
+          "explanationDa": "Af de deklarationer, der sammenlignes her, bliver en var på topniveau i et klassisk script normalt en window-egenskab, mens let og const ikke gør. Deklarationer i et modul forbliver lokale i modulet, og tildeling til et udeklareret navn kaster en fejl i strict mode og moduler.",
           "noteId": "web.js.04-variables",
           "noteSection": "Global bindings",
           "provenance": {
@@ -61172,8 +62098,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "In a classic non-strict browser script, sort each declaration by whether it creates a window property.",
-          "promptDa": "I et klassisk browserscript uden strict mode, sortér hver deklaration efter, om den opretter en window-egenskab.",
+          "prompt": "Sort each snippet by whether it creates a window property in the context its comment states. Assume a classic non-strict browser script unless the comment says otherwise.",
+          "promptDa": "Sortér hvert kodestykke efter, om det opretter en window-egenskab i den kontekst, kommentaren angiver. Antag et klassisk browserscript uden strict mode, medmindre kommentaren siger andet.",
           "explanation": "In a non-strict classic script, var and an undeclared assignment create window properties, while let and const do not. A module keeps its declarations in module scope.",
           "explanationDa": "I et klassisk script uden strict mode opretter var og en tildeling uden deklaration window-egenskaber, mens let og const ikke gør. Et modul holder sine deklarationer i modulscope.",
           "noteId": "web.js.04-variables",
@@ -61332,8 +62258,8 @@
           ],
           "prompt": "The code should log HI, but it logs hi. Mark the line with the bug.",
           "promptDa": "Koden skal logge HI, men den logger hi. Markér linjen med fejlen.",
-          "explanation": "Primitives are immutable: a string method returns a new string instead of changing the original. Line 2 throws the result away; it must assign it, for example greeting = greeting.toUpperCase();.",
-          "explanationDa": "Primitive værdier er uforanderlige: en strengmetode returnerer en ny streng i stedet for at ændre den oprindelige. Linje 2 smider resultatet væk; den skal tildele det, for eksempel greeting = greeting.toUpperCase();.",
+          "explanation": "Primitives are immutable: a string method returns a new string instead of changing the original. Line 2 throws the result away; store the return value in greeting, for example greeting = greeting.toUpperCase().",
+          "explanationDa": "Primitive værdier er uforanderlige: en strengmetode returnerer en ny streng i stedet for at ændre den oprindelige. Linje 2 smider resultatet væk; gem returværdien i greeting, for eksempel greeting = greeting.toUpperCase().",
           "noteId": "web.js.05-data-types",
           "noteSection": "Primitive types",
           "provenance": {
@@ -61388,10 +62314,10 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "A person record has an optional middle name. The program deliberately sets it to \"no value\". Which primitive type fits?",
-          "promptDa": "En personpost har et valgfrit mellemnavn. Programmet sætter det bevidst til \"ingen værdi\". Hvilken primitiv type passer?",
-          "explanation": "null is the intentional absence of a value. undefined often marks a value that is unassigned or missing, and NaN is a failed number.",
-          "explanationDa": "null er det bevidste fravær af en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er et mislykket tal.",
+          "prompt": "A record for a person has an optional middle name. The program deliberately sets it to \"no value\". Which primitive type fits?",
+          "promptDa": "En person har et valgfrit mellemnavn. Programmet sætter det bevidst til \"ingen værdi\". Hvilken primitiv type passer?",
+          "explanation": "null is the intentional absence of a value. undefined often marks a value that is unassigned or missing, and NaN is a special number value meaning \"not a number\".",
+          "explanationDa": "null er det bevidste fravær af en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er en særlig talværdi, der betyder \"not a number\".",
           "noteId": "web.js.05-data-types",
           "noteSection": "Primitive types",
           "provenance": {
@@ -61664,7 +62590,7 @@
           "prompt": "What happens when this code runs?",
           "promptDa": "Hvad sker der, når denne kode kører?",
           "explanation": "Objects group properties and can be mutable, so the property changes to Sam. The const binding still points at the same object; only reassigning person itself would fail.",
-          "explanationDa": "Objekter grupperer egenskaber og kan være foranderlige, så egenskaben ændres til Sam. const-bindingen peger stadig på samme objekt; kun at tildele person selv ville fejle.",
+          "explanationDa": "Objekter grupperer egenskaber og kan være foranderlige, så egenskaben ændres til Sam. const-bindingen peger stadig på samme objekt; du får kun en fejl, hvis du tildeler selve person en ny værdi.",
           "noteId": "web.js.05-data-types",
           "noteSection": "Objects and arrays",
           "provenance": {
@@ -62098,8 +63024,8 @@
           ],
           "prompt": "Sort each value into falsy or truthy.",
           "promptDa": "Sortér hver værdi som falsy eller truthy.",
-          "explanation": "The falsy list is false, 0, -0, 0n, \"\", null, undefined and NaN. Everything else is truthy — including the strings \"0\" and \"false\" and the empty array and object.",
-          "explanationDa": "Falsy-listen er false, 0, -0, 0n, \"\", null, undefined og NaN. Alt andet er truthy — inklusive strengene \"0\" og \"false\" samt tomt array og tomt objekt.",
+          "explanation": "The falsy list is false, 0, -0, 0n, \"\", null, undefined and NaN. For ordinary values, everything else is truthy — including the strings \"0\" and \"false\" and the empty array and object.",
+          "explanationDa": "Falsy-listen er false, 0, -0, 0n, \"\", null, undefined og NaN. For almindelige værdier er alt andet truthy — inklusive strengene \"0\" og \"false\" samt tomt array og tomt objekt.",
           "noteId": "web.js.05-data-types",
           "noteSection": "Truthy and falsy values",
           "provenance": {
@@ -63189,8 +64115,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Compare the two expressions. Which result does each produce?",
-          "promptDa": "Sammenlign de to udtryk. Hvilket resultat giver hvert af dem?",
+          "prompt": "Compare the four expressions. Which result does each produce?",
+          "promptDa": "Sammenlign de fire udtryk. Hvilket resultat giver hvert af dem?",
           "explanation": "Strict equality says NaN is unequal to itself and treats 0 and -0 as equal. Object.is reverses both of those special cases.",
           "explanationDa": "Strict equality siger, at NaN ikke er lig sig selv, og behandler 0 og -0 som ens. Object.is vender begge disse særtilfælde om.",
           "noteId": "web.js.06-equality",
@@ -63349,8 +64275,8 @@
           ],
           "prompt": "Sort each expression under its result.",
           "promptDa": "Sortér hvert udtryk efter dets resultat.",
-          "explanation": "Loose equality makes false, the empty string, and null/undefined pairs equal, but null does not equal 0. Strict comparison of different types and NaN with itself are false.",
-          "explanationDa": "Loose equality gør false, den tomme streng og null/undefined-parret ens, men null er ikke lig 0. Strict sammenligning af forskellige typer og NaN med sig selv er falsk.",
+          "explanation": "Loose equality converts a string or boolean to a number when comparing it with a number, so false == 0 and \"\" == 0 are true. null == undefined is a special case where both are treated as equal, while null == 0 is false. Strict comparison of different types and NaN with itself are false.",
+          "explanationDa": "Løs sammenligning konverterer en streng eller boolean til et tal, når den sammenlignes med et tal, så false == 0 og \"\" == 0 er sande. null == undefined er et særtilfælde, hvor begge behandles som ens, mens null == 0 er falsk. Streng sammenligning af forskellige typer og NaN med sig selv er falsk.",
           "noteId": "web.js.06-equality",
           "noteSection": "Loose equality: `==` and `!=`",
           "provenance": {
@@ -64143,8 +65069,8 @@
           ],
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
-          "explanation": "|| stops at the first truthy operand and returns it. \"\" is falsy, so the result is \"Guest\"; only the operands' values come back, not true or false.",
-          "explanationDa": "|| stopper ved den første truthy operand og returnerer den. \"\" er falsy, så resultatet er \"Guest\"; kun operandernes værdier kommer tilbage, ikke true eller false.",
+          "explanation": "|| stops at the first truthy operand and returns it. \"\" is falsy, so the result is \"Guest\". If none is truthy, || returns the last operand. The result is an operand value, not necessarily a boolean, so it can be true or false when that is the chosen operand.",
+          "explanationDa": "|| stopper ved den første truthy operand og returnerer den. \"\" er falsy, så resultatet er \"Guest\". Hvis ingen er truthy, returnerer || den sidste operand. Resultatet er en operandværdi, ikke nødvendigvis en boolesk værdi, så det kan være true eller false, når det er den valgte operand.",
           "noteId": "web.js.07-conditionals",
           "noteSection": "Logical operators",
           "provenance": {
@@ -64937,8 +65863,8 @@
           ],
           "prompt": "Write the body of the arrow so makeUser() returns a new object with active set to true. Use an arrow with an expression body.",
           "promptDa": "Skriv kroppen af arrow-funktionen, så makeUser() returnerer et nyt objekt med active sat til true. Brug en arrow med udtrykskrop.",
-          "explanation": "An expression body that starts with { is read as a block, so the object literal needs parentheses. Without them the label active is not returned at all.",
-          "explanationDa": "En udtrykskrop, der starter med {, læses som en blok, så objektliteralen skal have parenteser. Uden dem returneres labelen active slet ikke.",
+          "explanation": "An expression body that starts with { is read as a block, so the object literal needs parentheses. Without them active: becomes a label and the function returns undefined, not the object.",
+          "explanationDa": "En udtrykskrop, der starter med {, læses som en blok, så objektliteralet skal have parenteser. Uden dem bliver active: en label, og funktionen returnerer undefined, ikke objektet.",
           "noteId": "web.js.08-functions",
           "noteSection": "Declarations, expressions, and arrows",
           "provenance": {
@@ -65171,8 +66097,8 @@
           ],
           "prompt": "The function should add any number of arguments, but the script throws a SyntaxError. Mark the line with the bug.",
           "promptDa": "Funktionen skal lægge et vilkårligt antal argumenter sammen, men scriptet kaster en SyntaxError. Markér linjen med fejlen.",
-          "explanation": "A rest parameter must be last, because it captures all remaining arguments. Line 1 must be total(...numbers) or put extra before the rest parameter.",
-          "explanationDa": "En rest-parameter skal være sidst, fordi den opsamler alle resterende argumenter. Linje 1 skal være total(...numbers) eller sætte extra før rest-parameteren.",
+          "explanation": "A rest parameter must be last, because it captures all remaining arguments. Drop extra and keep total(...numbers); moving extra before the rest parameter would parse, but the first input would then be ignored.",
+          "explanationDa": "En rest-parameter skal være sidst, fordi den opsamler alle resterende argumenter. Fjern extra, og behold total(...numbers); at flytte extra før rest-parameteren ville godt kunne parses, men så ville det første input blive ignoreret.",
           "noteId": "web.js.08-functions",
           "noteSection": "Default and rest parameters",
           "provenance": {
@@ -66097,8 +67023,8 @@
           ],
           "prompt": "The list is empty when the code runs. What is logged?",
           "promptDa": "Listen er tom, når koden kører. Hvad bliver logget?",
-          "explanation": "Writing at index 3 of an empty array fills indexes 0-2 with empty slots, so the length becomes 4. When building a list, push() is the cleaner way to add.",
-          "explanationDa": "Skriver man på indeks 3 i et tomt array, opstår der tomme pladser på indeks 0-2, så længden bliver 4. Bygger man en liste, er push() den rette måde at tilføje på.",
+          "explanation": "Writing at index 3 of an empty array leaves indexes 0-2 as empty slots without assigned values, so the length becomes 4. When building a list, push() is the cleaner way to add.",
+          "explanationDa": "Skriver man på indeks 3 i et tomt array, forbliver indeks 0-2 tomme pladser uden værdier, så længden bliver 4. Bygger man en liste, er push() den rette måde at tilføje på.",
           "noteId": "web.js.09-arrays",
           "noteSection": "Accessing and changing elements",
           "provenance": {
@@ -66715,7 +67641,7 @@
           "prompt": "Use an arrow function with an expression body so big contains only numbers greater than 10. Name the parameter number.",
           "promptDa": "Brug en arrow-funktion med et udtryk som funktionskrop, så big kun indeholder tal større end 10. Kald parameteren number.",
           "explanation": "filter() keeps elements whose callback result is truthy. Here the callback returns true for 12 and 30. The original array is unchanged.",
-          "explanationDa": "filter() beholder de elementer, hvor tilbagekaldsfunktionen returnerer true. number > 10 er kun sandt for 12 og 30, og det oprindelige array er uændret.",
+          "explanationDa": "filter() beholder de elementer, hvor tilbagekaldsfunktionen giver en truthy værdi. Her returnerer tilbagekaldet true for 12 og 30. Det oprindelige array er uændret.",
           "noteId": "web.js.09-arrays",
           "noteSection": "Iterating and transforming",
           "provenance": {
@@ -67400,8 +68326,8 @@
           ],
           "prompt": "person is { name: \"Alex\", age: 20 }. What does console.log(person.age) print after delete person.age?",
           "promptDa": "person er { name: \"Alex\", age: 20 }. Hvad udskriver console.log(person.age), efter delete person.age er kørt?",
-          "explanation": "delete removes the age property from the object. Reading a property that no longer exists gives undefined; it is not set to null, and deleting an existing own property does not throw.",
-          "explanationDa": "delete fjerner egenskaben age fra objektet. Læsning af en egenskab, der ikke længere findes, giver undefined; den sættes ikke til null, og sletning af en eksisterende egen egenskab kaster ikke en fejl.",
+          "explanation": "delete removes the age property from the object. Reading a property that no longer exists gives undefined; it is not set to null. Deleting an ordinary configurable own property such as age does not throw, but non-configurable properties can fail or throw in strict mode.",
+          "explanationDa": "delete fjerner egenskaben age fra objektet. Læsning af en egenskab, der ikke længere findes, giver undefined; den sættes ikke til null. Sletning af en almindelig konfigurerbar egen egenskab som age kaster ikke en fejl, men ikke-konfigurerbare egenskaber kan fejle eller kaste en fejl i strict mode.",
           "noteId": "web.js.10-objects",
           "noteSection": "Dot and bracket access",
           "provenance": {
@@ -67562,7 +68488,7 @@
             {
               "id": "option-1",
               "label": "An arrow function has no this of its own; it uses this from the surrounding scope.",
-              "labelDa": "En arrow-funktion har ikke sin egen this; den bruger this fra den omgivende scope."
+              "labelDa": "En arrow-funktion har ikke sin egen this; den bruger this fra det omgivende scope."
             },
             {
               "id": "option-2",
@@ -67647,7 +68573,7 @@
             "web1.js-functions"
           ],
           "prompt": "Complete the object literal so it gets a property named by the value of field, with the value 20.",
-          "promptDa": "Udfyld objektliteralen, så den får en egenskab opkaldt efter værdien af field, med værdien 20.",
+          "promptDa": "Udfyld objektliteralet, så den får en egenskab opkaldt efter værdien af field, med værdien 20.",
           "explanation": "Square brackets around the key expression make it computed: the value of field, age, becomes the property name. Without them the property would literally be called field.",
           "explanationDa": "Klammer omkring nøgleudtrykket gør det beregnet: værdien af field, age, bliver egenskabsnavnet. Uden klammer ville egenskaben bogstaveligt hedde field.",
           "noteId": "web.js.10-objects",
@@ -68189,10 +69115,10 @@
           "topics": [
             "web1.js-functions"
           ],
-          "prompt": "Write the expression that returns an array of the own enumerable property names of person.",
-          "promptDa": "Skriv udtrykket, der returnerer et array med personens egne enumerable egenskabsnavne.",
-          "explanation": "Object.keys returns the own enumerable string-keyed property names as an array. Object.values would return the values instead.",
-          "explanationDa": "Object.keys returnerer de egne enumerable egenskabsnavne som et array. Object.values ville returnere værdierne i stedet.",
+          "prompt": "Write the expression that returns an array of the own enumerable string-keyed property names of person.",
+          "promptDa": "Skriv udtrykket, der returnerer et array med personens egne enumerable egenskabsnavne med strengnøgler.",
+          "explanation": "Object.keys returns the own enumerable string-keyed property names as an array; symbol-keyed properties are excluded. Object.values would return the values instead.",
+          "explanationDa": "Object.keys returnerer de egne enumerable egenskabsnavne med strengnøgler som et array; egenskaber med symbolnøgler udelades. Object.values ville returnere værdierne i stedet.",
           "noteId": "web.js.10-objects",
           "noteSection": "Keys, values, and entries",
           "provenance": {
@@ -68484,8 +69410,8 @@
           ],
           "prompt": "Match each part of for (let i = 0; i < 3; i++) to when it runs.",
           "promptDa": "Match hver del af for (let i = 0; i < 3; i++) med, hvornår den kører.",
-          "explanation": "The initialization runs once, the condition is checked before each iteration, and the update runs after each pass through the body.",
-          "explanationDa": "Initialiseringen kører én gang, betingelsen kontrolleres før hver iteration, og opdateringen kører efter hvert gennemløb af kroppen.",
+          "explanation": "The initialization runs once, the condition is checked before the body can run, including the final check that fails and ends the loop, and the update runs after each pass through the body.",
+          "explanationDa": "Initialiseringen kører én gang, betingelsen kontrolleres, før løkkens krop kan køre, inklusive den sidste kontrol, der fejler og afslutter løkken, og opdateringen kører efter hvert gennemløb af løkkens krop.",
           "noteId": "web.js.11-loops",
           "noteSection": "`for`",
           "provenance": {
@@ -69450,7 +70376,7 @@
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
           "explanation": "greet was written in the outer scope, so its name resolves there and logs Alex. Scope is lexical, not based on which function happens to call greet.",
-          "explanationDa": "greet er skrevet i den ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.",
+          "explanationDa": "greet er skrevet i det ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.",
           "noteId": "web.js.12-scope",
           "noteSection": "The scope chain",
           "provenance": {
@@ -69549,8 +70475,8 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Match each declaration to the scope that contains it.",
-          "promptDa": "Match hver deklaration med den scope, der indeholder den.",
+          "prompt": "Match each snippet to the scope that contains it.",
+          "promptDa": "Match hvert kodestykke med det scope, der indeholder det.",
           "explanation": "var belongs to the nearest function, let and const belong to the nearest block, module declarations stay in the module, and a property set on window lives in the global environment.",
           "explanationDa": "var hører til den nærmeste funktion, let og const hører til den nærmeste blok, moduldeklarationer bliver i modulet, og en egenskab sat på window ligger i det globale miljø.",
           "noteId": "web.js.12-scope",
@@ -69726,7 +70652,7 @@
             {
               "id": "row-5",
               "label": "A function body can read names from its surrounding scope.",
-              "labelDa": "En funktionskrop kan læse navne fra sin omgivende scope."
+              "labelDa": "En funktionskrop kan læse navne fra sit omgivende scope."
             }
           ],
           "grading": {
@@ -69751,7 +70677,7 @@
           "prompt": "Two modules each declare const limit = 10 at the top level. What is true?",
           "promptDa": "To moduler deklarerer hver især const limit = 10 på topniveau. Hvad er rigtigt?",
           "explanation": "A module has its own scope, so the two limit declarations never meet. Another module sees a binding only through an explicit export and import.",
-          "explanationDa": "Et modul har sin egen scope, så de to limit-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.",
+          "explanationDa": "Et modul har sit eget scope, så de to limit-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.",
           "noteId": "web.js.12-scope",
           "noteSection": "Global, module, function, and block scope",
           "provenance": {
@@ -71202,7 +72128,7 @@
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
           "explanation": "|| replaces every falsy value, so 0 becomes \"none\". ?? only replaces null and undefined, so it keeps 0.",
-          "explanationDa": "|| erstatter alle falske værdier, så 0 bliver \"none\". ?? erstatter kun null og undefined, så den beholder 0.",
+          "explanationDa": "|| erstatter alle falsy værdier, så 0 bliver \"none\". ?? erstatter kun null og undefined, så den beholder 0.",
           "noteId": "web.js.13-null-and-undefined",
           "noteSection": "Nullish coalescing: `??`",
           "provenance": {
@@ -71404,10 +72330,10 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "Complete the chain so city is the customer's city, and undefined instead of an error when there is no customer.",
-          "promptDa": "Udfyld kæden, så city er kundens by, og undefined i stedet for en fejl, når der ikke er nogen kunde.",
-          "explanation": "?. reads city only when customer exists; without a customer the whole read is undefined instead of an error.",
-          "explanationDa": "?. læser city, kun når customer findes; uden en kunde giver hele læsningen undefined i stedet for en fejl.",
+          "prompt": "Complete the chain so city is the customer's city, and undefined instead of an error when customer is null or undefined.",
+          "promptDa": "Udfyld kæden, så city er kundens by, og undefined i stedet for en fejl, når customer er null eller undefined.",
+          "explanation": "?. reads city only when customer is neither null nor undefined; otherwise the whole read is undefined instead of an error.",
+          "explanationDa": "?. læser city, kun når customer hverken er null eller undefined; ellers giver hele læsningen undefined i stedet for en fejl.",
           "noteId": "web.js.13-null-and-undefined",
           "noteSection": "Optional chaining: `?.`",
           "provenance": {
@@ -72121,8 +73047,8 @@
           ],
           "prompt": "Why is if (text.indexOf(\"Hi\")) a bug when text may start with \"Hi\"?",
           "promptDa": "Hvorfor er if (text.indexOf(\"Hi\")) en fejl, når text kan starte med \"Hi\"?",
-          "explanation": "A match at position 0 gives 0, so the condition takes the false branch. Compare with !== -1, or use includes().",
-          "explanationDa": "Et match på position 0 giver 0, så betingelsen vælger den falske gren. Sammenlign med !== -1, eller brug includes().",
+          "explanation": "A match at position 0 gives 0, which is falsy, so the condition takes the false branch. A missing substring gives -1, which is truthy, so it takes the true branch. Compare with !== -1, or use includes().",
+          "explanationDa": "Et match på position 0 giver 0, som bliver til false, så betingelsen vælger den falske gren. En manglende delstreng giver -1, som er truthy, så den vælger den sande gren. Sammenlign med !== -1, eller brug includes().",
           "noteId": "web.js.14-strings",
           "noteSection": "Searching",
           "provenance": {
@@ -72137,7 +73063,7 @@
             {
               "id": "option-1",
               "label": "indexOf returns 0 for a match at the start, and 0 is falsy.",
-              "labelDa": "indexOf returnerer 0 for et match i starten, og 0 er falsk."
+              "labelDa": "indexOf returnerer 0 for et match i starten, og 0 bliver til false i en betingelse."
             },
             {
               "id": "option-2",
@@ -72226,8 +73152,8 @@
           ],
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
-          "explanation": "slice(0, 4) and slice(-6) both give Java and Script. substring(4, 10) gives Script, and substring swaps its arguments when start is greater, so substring(10, 4) gives Script too.",
-          "explanationDa": "slice(0, 4) og slice(-6) giver begge Java og Script. substring(4, 10) giver Script, og substring bytter argumenterne, når start er størst, så substring(10, 4) også giver Script.",
+          "explanation": "slice(0, 4) gives Java, and slice(-6) gives Script. substring(4, 10) gives Script, and substring swaps its arguments when start is greater, so substring(10, 4) gives Script too.",
+          "explanationDa": "slice(0, 4) giver Java, og slice(-6) giver Script. substring(4, 10) giver Script, og substring bytter argumenterne, når start er størst, så substring(10, 4) også giver Script.",
           "noteId": "web.js.14-strings",
           "noteSection": "`slice()` and `substring()`",
           "provenance": {
@@ -73847,10 +74773,10 @@
           "topics": [
             "web1.js-variables-scope"
           ],
-          "prompt": "An id counter goes past 9007199254740991 and the values are no longer exact. What should the program use instead?",
-          "promptDa": "En id-tæller kommer forbi 9007199254740991, og værdierne er ikke længere nøjagtige. Hvad bør programmet bruge i stedet?",
-          "explanation": "Integers are exact only within the safe range up to 9007199254740991. Beyond it, use BigInt, which cannot be mixed with ordinary numbers in one expression.",
-          "explanationDa": "Heltal er kun nøjagtige inden for det sikre område op til 9007199254740991. Derover bruges BigInt, som ikke kan blandes med almindelige tal i ét udtryk.",
+          "prompt": "An id counter goes past 9007199254740991 and consecutive values begin to collide. What should the program use instead?",
+          "promptDa": "En id-tæller kommer forbi 9007199254740991, og på hinanden følgende værdier begynder at kollidere. Hvad bør programmet bruge i stedet?",
+          "explanation": "Some integers beyond the safe range can still be represented exactly, but consecutive integers can collide once values exceed 9007199254740991. Use BigInt; bigint and number values cannot be mixed in arithmetic, though comparisons between them are allowed.",
+          "explanationDa": "Nogle heltal ud over det sikre område kan stadig repræsenteres præcist, men på hinanden følgende heltal kan kollidere, når værdierne overstiger 9007199254740991. Brug BigInt; bigint og number kan ikke blandes i aritmetik, men sammenligninger mellem dem er tilladt.",
           "noteId": "web.js.15-numbers-and-math",
           "noteSection": "Floating-point precision",
           "provenance": {
@@ -74596,8 +75522,8 @@
           ],
           "prompt": "What does the debugger; statement do?",
           "promptDa": "Hvad gør sætningen debugger;?",
-          "explanation": "debugger; asks the developer tools to pause there, like a breakpoint set in the source. Without open tools it has no effect.",
-          "explanationDa": "debugger; beder udviklerværktøjerne om at pausere der, som et breakpoint sat i kilden. Uden åbne værktøjer har den ingen effekt.",
+          "explanation": "debugger; asks an active debugger to pause there, like a breakpoint set in the source. If no debugger is active, it has no effect.",
+          "explanationDa": "debugger; beder en aktiv debugger om at pausere der, som et breakpoint sat i kilden. Hvis ingen debugger er aktiv, har den ingen effekt.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Breakpoints",
           "provenance": {
@@ -74768,7 +75694,7 @@
             "web1.web-foundations"
           ],
           "prompt": "You are paused deep inside nested calls. How do you inspect the variables of the function that called the current one?",
-          "promptDa": "Du er pauseret dybt inde i indlejrede kald. Hvordan undersøger du variablerne i den funktion, der kaldte den aktuelle?",
+          "promptDa": "Kørslen er sat på pause dybt inde i indlejrede kald. Hvordan undersøger du variablerne i den funktion, der kaldte den aktuelle?",
           "explanation": "The call stack lists the active calls. Selecting a frame shows the local scope of that function, so a caller frame reveals the values it passed or holds.",
           "explanationDa": "Kaldstakken viser de aktive kald. Når du vælger en frame, vises den funktions lokale scope, så en frame for den kaldende funktion afslører de værdier, den sendte med eller selv har.",
           "noteId": "web.js.16-debugging",
@@ -74864,7 +75790,7 @@
             "web1.web-foundations"
           ],
           "prompt": "You are paused on the line const total = calculate(10, 3); and want to inspect the local variables inside calculate. Which debugger action do you use?",
-          "promptDa": "Du er pauseret på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?",
+          "promptDa": "Kørslen er sat på pause på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?",
           "explanation": "Step into enters the function called on the current line. Step over would run calculate as one statement, and step out is for leaving the current function.",
           "explanationDa": "Step into går ind i funktionen, der kaldes på den aktuelle linje. Step over ville køre calculate som én sætning, og step out bruges til at forlade den aktuelle funktion.",
           "noteId": "web.js.16-debugging",
@@ -75352,7 +76278,7 @@
           "prompt": "In loadData, why should await response.json() sit inside the try block?",
           "promptDa": "Hvorfor bør await response.json() ligge inde i try-blokken i loadData?",
           "explanation": "response.json() returns a promise that can reject when the body is not valid JSON. Awaiting it inside try lets the same catch report the parse failure.",
-          "explanationDa": "response.json() returnerer et løfte, der kan afvises, når kroppen ikke er gyldig JSON. At afvente det inde i try lader den samme catch rapportere parsefejlen.",
+          "explanationDa": "response.json() returnerer et løfte, der kan afvises, når svarindholdet ikke er gyldig JSON. At afvente det inde i try lader den samme catch rapportere parsefejlen.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Asynchronous errors",
           "provenance": {
@@ -75584,7 +76510,7 @@
           "prompt": "The page shows stale data. Which Network panel detail best helps separate a failed request from a wrong field in a successful response?",
           "promptDa": "Siden viser forældede data. Hvilken detalje i Network-panelet hjælper bedst med at skelne en mislykket anmodning fra et forkert felt i et vellykket svar?",
           "explanation": "The Network panel shows the request URL, status, headers and body. A 200 with an unexpected body points to a field or parsing problem; a 404 or 500 points to the request itself.",
-          "explanationDa": "Network-panelet viser anmodningens URL, status, headers og krop. Et 200 med en uventet krop peger på et felt- eller parseproblem; et 404 eller 500 peger på selve anmodningen.",
+          "explanationDa": "Network-panelet viser anmodningens URL, status, svarheadere og svarindhold. Et 200 med et uventet svarindhold peger på et felt- eller parseproblem; et 404 eller 500 peger på selve anmodningen.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Network responses",
           "provenance": {
@@ -75599,7 +76525,7 @@
             {
               "id": "option-1",
               "label": "The status code and the response body",
-              "labelDa": "Statuskoden og svar-kroppen"
+              "labelDa": "Statuskoden og svarindholdet"
             },
             {
               "id": "option-2",
@@ -75632,7 +76558,7 @@
           "prompt": "Is each statement about fetch and HTTP errors true or false?",
           "promptDa": "Er hvert udsagn om fetch og HTTP-fejl sandt eller falsk?",
           "explanation": "fetch resolves for HTTP error statuses, so code checks response.ok. The Network panel distinguishes status, body and parsing problems, which are different failures.",
-          "explanationDa": "fetch fuldføres for HTTP-fejlstatusser, så koden kontrollerer response.ok. Network-panelet skelner mellem status-, krop- og parseproblemer, som er forskellige fejl.",
+          "explanationDa": "fetch fuldføres for HTTP-fejlstatusser, så koden kontrollerer response.ok. Network-panelet skelner mellem status-, svarindholds- og parseproblemer, som er forskellige fejl.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Network responses",
           "provenance": {
@@ -75665,12 +76591,12 @@
             {
               "id": "row-3",
               "label": "The Network panel can show the response body of a request.",
-              "labelDa": "Network-panelet kan vise svar-kroppen for en anmodning."
+              "labelDa": "Network-panelet kan vise svarindholdet for en anmodning."
             },
             {
               "id": "row-4",
               "label": "A malformed JSON body is the same problem as a 500 status.",
-              "labelDa": "En ugyldig JSON-krop er det samme problem som en 500-status."
+              "labelDa": "Et ugyldigt JSON-svarindhold er det samme problem som en 500-status."
             }
           ],
           "grading": {
@@ -75694,7 +76620,7 @@
           "prompt": "The Network panel shows status 200, but response.json() rejects. What is the most likely explanation?",
           "promptDa": "Network-panelet viser status 200, men response.json() afvises. Hvad er den mest sandsynlige forklaring?",
           "explanation": "A successful status says the request worked, not that the body has the expected format. If the body is HTML or plain text, json() rejects with a parse error.",
-          "explanationDa": "En successtatus siger, at anmodningen virkede, ikke at kroppen har det forventede format. Hvis kroppen er HTML eller ren tekst, afvises json() med en parsefejl.",
+          "explanationDa": "En successtatus siger, at anmodningen virkede, ikke at svarindholdet har det forventede format. Hvis svarindholdet er HTML eller ren tekst, afvises json() med en parsefejl.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Network responses",
           "provenance": {
@@ -75709,12 +76635,12 @@
             {
               "id": "option-1",
               "label": "The response body is not valid JSON, even though the request succeeded.",
-              "labelDa": "Svar-kroppen er ikke gyldig JSON, selv om anmodningen lykkedes."
+              "labelDa": "Svarindholdet er ikke gyldig JSON, selv om anmodningen lykkedes."
             },
             {
               "id": "option-2",
               "label": "A 200 status always means the body is valid JSON.",
-              "labelDa": "En 200-status betyder altid, at kroppen er gyldig JSON."
+              "labelDa": "En 200-status betyder altid, at svarindholdet er gyldig JSON."
             },
             {
               "id": "option-3",
@@ -75742,7 +76668,7 @@
           "prompt": "Label each marked part of this debugging code.",
           "promptDa": "Sæt den rigtige forklaring på hver markeret del af koden.",
           "explanation": "response.ok guards the HTTP status, response.json() parses the body asynchronously, and console.error records the failure instead of hiding it.",
-          "explanationDa": "response.ok kontrollerer HTTP-statusen, response.json() parser kroppen asynkront, og console.error registrerer fejlen i stedet for at skjule den.",
+          "explanationDa": "response.ok kontrollerer HTTP-statusen, response.json() parser svarindholdet asynkront, og console.error registrerer fejlen i stedet for at skjule den.",
           "noteId": "web.js.16-debugging",
           "noteSection": "Network responses",
           "provenance": {
@@ -75784,7 +76710,7 @@
             {
               "id": "annotation-2",
               "label": "Reads the body and can reject on invalid JSON",
-              "labelDa": "Læser kroppen og kan afvises ved ugyldig JSON"
+              "labelDa": "Læser svarindholdet og kan afvises ved ugyldig JSON"
             },
             {
               "id": "annotation-3",
@@ -75811,8 +76737,8 @@
           ],
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
-          "explanation": "Each call adds its own number while the next call is still running; the additions complete as the calls return, giving 3 + 2 + 1 + 0.",
-          "explanationDa": "Hvert kald lægger sit eget tal til, mens det næste kald stadig kører; additionerne udføres, efterhånden som kaldene returnerer, så resultatet bliver 3 + 2 + 1 + 0.",
+          "explanation": "Each call keeps its own number on the stack until the recursive call returns, then adds it; the additions complete as the calls unwind, giving 3 + 2 + 1 + 0.",
+          "explanationDa": "Hvert kald beholder sit eget tal på stakken, indtil det rekursive kald returnerer, og lægger det så til; additionerne udføres, efterhånden som kaldene rulles tilbage, så resultatet bliver 3 + 2 + 1 + 0.",
           "noteId": "web.js.17-recursion",
           "noteSection": "The call stack",
           "provenance": {
@@ -77559,9 +78485,9 @@
             "web1.js-dates-regex-timers"
           ],
           "prompt": "A stopwatch measures how long an animation takes, and the system clock may be adjusted during the measurement. Which clock should it use?",
-          "promptDa": "Et stopur måler, hvor lang tid en animation tager, og systemuret kan blive justeret under målingen. Hvilket ur skal det bruge?",
+          "promptDa": "Et stopur måler, hvor lang tid en animation tager, og systemets klokkeslæt kan blive justeret under målingen. Hvilket ur skal det bruge?",
           "explanation": "performance.now() is monotonic and suited to short durations. Date timestamps follow the wall clock, so a clock adjustment could make the measurement wrong.",
-          "explanationDa": "performance.now() er monotonisk og velegnet til korte varigheder. Date-tidsstempler følger væguret, så en justering af uret kan gøre målingen forkert.",
+          "explanationDa": "performance.now() er monoton og velegnet til korte varigheder. Date-tidsstempler følger systemets klokkeslæt, så en justering af uret kan gøre målingen forkert.",
           "noteId": "web.js.18-dates",
           "noteSection": "Timestamps and elapsed time",
           "provenance": {
@@ -77744,8 +78670,8 @@
           ],
           "prompt": "addOneDay should return the same local clock time on the following calendar day. It can be one hour off around daylight-saving transitions. Mark the line with the bug.",
           "promptDa": "addOneDay skal returnere samme lokale klokkeslæt på den næste kalenderdag. Omkring overgangen til eller fra sommertid kan klokkeslættet afvige med en time. Markér linjen med fejlen.",
-          "explanation": "Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition, so use setDate(date.getDate() + 1) instead. A skipped or ambiguous target time is still normalized by JavaScript.",
-          "explanationDa": "Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang, så brug i stedet setDate(date.getDate() + 1). JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.",
+          "explanation": "Line 2 adds exactly 24 hours. A local calendar day can be 23 or 25 hours around a daylight-saving transition. If addOneDay should return a new Date without changing its argument, clone the date, call setDate(date.getDate() + 1) on the clone, and return the clone. A skipped or ambiguous target time is still normalized by JavaScript.",
+          "explanationDa": "Linje 2 lægger præcis 24 timer til. Et lokalt døgn kan være 23 eller 25 timer omkring en sommertidsovergang. Hvis addOneDay skal returnere en ny Date uden at ændre sit argument, klon datoen, kald setDate(date.getDate() + 1) på klonen, og returnér klonen. JavaScript normaliserer stadig et klokkeslæt, der springes over eller er tvetydigt.",
           "noteId": "web.js.18-dates",
           "noteSection": "Calendar days and daylight saving",
           "provenance": {
@@ -78730,8 +79656,8 @@
           ],
           "prompt": "Is each statement about anchors and boundaries true or false?",
           "promptDa": "Er hvert udsagn om forankring og grænser sandt eller falsk?",
-          "explanation": "^ and $ anchor to input or line boundaries with m; \\b and \\B are zero-width assertions, so they test a boundary but consume nothing.",
-          "explanationDa": "^ og $ forankrer til input- eller linjegrænser med m; \\b og \\B er assertioner uden bredde, så de tester en grænse, men bruger ingen tegn.",
+          "explanation": "^ and $ anchor to input or line boundaries with m. \\b and \\B are zero-width assertions: \\b succeeds at a word boundary, and \\B succeeds where no word boundary is present; neither consumes characters.",
+          "explanationDa": "^ og $ forankrer til input- eller linjegrænser med m. \\b og \\B er assertioner uden bredde: \\b lykkes ved en ordgrænse, og \\B lykkes, hvor der ikke er nogen ordgrænse; ingen af dem bruger tegn.",
           "noteId": "web.js.19-regular-expressions",
           "noteSection": "Anchors and boundaries",
           "provenance": {
@@ -78934,8 +79860,8 @@
           ],
           "prompt": "In /<.+?>/, what does the ? after the + do?",
           "promptDa": "I /<.+?>/, hvad gør ? efter +?",
-          "explanation": "A trailing ? turns the greedy + into a lazy one, so the match stops at the first > instead of the last.",
-          "explanationDa": "Et afsluttende ? gør den grådige + doven, så matchet stopper ved det første > i stedet for det sidste.",
+          "explanation": "A trailing ? makes + lazy: it prefers the shortest match that still lets the rest of the pattern match. Because + must consume at least one character, a > immediately after < cannot end the match, but the first later > can. For example, /<.+?>/.exec(\"<>text>\") returns \"<>text>\".",
+          "explanationDa": "Et afsluttende ? gør + doven: den foretrækker det korteste match, hvor resten af mønsteret stadig kan matche. Fordi + mindst skal forbruge ét tegn, kan et > umiddelbart efter < ikke afslutte matchet, men det første senere > kan. For eksempel giver /<.+?>/.exec(\"<>text>\") \"<>text>\".",
           "noteId": "web.js.19-regular-expressions",
           "noteSection": "Quantifiers",
           "provenance": {
@@ -81203,7 +82129,7 @@
             {
               "id": "target-3",
               "label": "Browser capabilities such as clipboard and geolocation",
-              "labelDa": "Browserens evner som clipboard og geolocation"
+              "labelDa": "Browserens funktioner som clipboard og geolocation"
             },
             {
               "id": "target-4",
@@ -81244,7 +82170,7 @@
           "prompt": "You need the clipboard, geolocation and permission status in a page script. Which global object holds them?",
           "promptDa": "Du skal bruge clipboard, geolocation og tilladelser i et script på siden. Hvilket globalt objekt rummer dem?",
           "explanation": "navigator exposes browser capabilities: clipboard, geolocation, permissions and more.",
-          "explanationDa": "navigator giver adgang til browserens evner: clipboard, geolocation, permissions med flere.",
+          "explanationDa": "navigator giver adgang til browserens funktioner: clipboard, geolocation, permissions med flere.",
           "noteId": "web.js.21-browser-apis-overview",
           "noteSection": "Global entry points",
           "provenance": {
@@ -81842,6 +82768,55 @@
             "mode": "exact",
             "maxPoints": 1,
             "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.21-browser-apis-overview.promise-vs-immediate-write-text",
+          "courseId": "web1",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "prompt": "Which expression returns a promise for the clipboard write, before the result is awaited?",
+          "promptDa": "Hvilket udtryk returnerer et løfte for clipboard-skrivningen, før resultatet afventes?",
+          "explanation": "Some browser methods return a result immediately; others, such as clipboard.writeText(), return a promise that reports success or failure later. Awaiting that promise gives the resolved value only after it settles.",
+          "explanationDa": "Nogle browser-metoder returnerer resultatet med det samme; andre, som clipboard.writeText(), returnerer et løfte (promise), som senere melder om succes eller fejl. Await på løftet giver først den opfyldte værdi, når det er afgjort.",
+          "noteId": "web.js.21-browser-apis-overview",
+          "noteSection": "Properties, methods, and events",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/21 Browser APIs Overview.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "navigator.clipboard.writeText(\"Hello\")",
+              "labelDa": "navigator.clipboard.writeText(\"Hello\")"
+            },
+            {
+              "id": "option-2",
+              "label": "console.log(document.title)",
+              "labelDa": "console.log(document.title)"
+            },
+            {
+              "id": "option-3",
+              "label": "new URL(\"https://example.com\")",
+              "labelDa": "new URL(\"https://example.com\")"
+            },
+            {
+              "id": "option-4",
+              "label": "localStorage.getItem(\"theme\")",
+              "labelDa": "localStorage.getItem(\"theme\")"
+            }
+          ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
           }
         },
         {
@@ -81886,6 +82861,61 @@
               "labelDa": "Siden viser den manuelle fallback, fordi funktionstjekket fejler, når tilladelsen nægtes."
             }
           ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.21-browser-apis-overview.clipboard-denied-with-handler",
+          "courseId": "web1",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "prompt": "The page runs this copy button handler. navigator.clipboard exists, but the user has denied permission. What does the page show?",
+          "promptDa": "Siden kører denne handler for kopiknappen. navigator.clipboard findes, men brugeren har nægtet tilladelse. Hvad viser siden?",
+          "explanation": "The feature check passes because navigator.clipboard exists, so control reaches writeText. A denied permission rejects that promise, and the catch writes \"Copy was not allowed\".",
+          "explanationDa": "Funktionstjekket består, fordi navigator.clipboard findes, så kørslen når writeText. Nægtet tilladelse afviser løftet, og catch skriver \"Copy was not allowed\".",
+          "noteId": "web.js.21-browser-apis-overview",
+          "noteSection": "Permissions and secure contexts",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/21 Browser APIs Overview.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "\"Copy was not allowed\" — the rejected promise lands in catch",
+              "labelDa": "\"Copy was not allowed\" — det afviste løfte ender i catch"
+            },
+            {
+              "id": "option-2",
+              "label": "\"Copied\" — permission is checked by the operating system only",
+              "labelDa": "\"Copied\" — tilladelsen tjekkes kun af operativsystemet"
+            },
+            {
+              "id": "option-3",
+              "label": "The message stays empty, because writeText succeeds silently.",
+              "labelDa": "Beskeden forbliver tom, fordi writeText lykkes i stilhed."
+            },
+            {
+              "id": "option-4",
+              "label": "The page shows the manual fallback, because the feature check fails when permission is denied.",
+              "labelDa": "Siden viser den manuelle fallback, fordi funktionstjekket fejler, når tilladelsen nægtes."
+            }
+          ],
+          "material": {
+            "id": "web1.web.js.21-browser-apis-overview.clipboard-denied-with-handler.code",
+            "type": "code",
+            "language": "javascript",
+            "content": "button.addEventListener(\"click\", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = \"Copy this text manually: Hello\";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText(\"Hello\");\n        message.textContent = \"Copied\";\n    } catch {\n        message.textContent = \"Copy was not allowed\";\n    }\n});"
+          },
           "grading": {
             "mode": "exact",
             "maxPoints": 1,
@@ -82040,6 +83070,69 @@
               "row-3": "True",
               "row-4": "False"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.21-browser-apis-overview.permission-facts-secure-context-apis",
+          "courseId": "web1",
+          "topics": [
+            "web1.dom-manipulation"
+          ],
+          "prompt": "Is each statement about secure-context browser APIs and their permissions true or false?",
+          "promptDa": "Er hvert udsagn om browser-API’er i sikre kontekster og deres tilladelser sandt eller falsk?",
+          "explanation": "A secure context, user permission and sometimes a user action are required; availability alone does not guarantee success. navigator.geolocation is the secure-context API here, not the location object that describes the current URL.",
+          "explanationDa": "En sikker kontekst, brugertilladelse og nogle gange en brugerhandling er nødvendige; at API'et findes garanterer ikke succes. navigator.geolocation er secure-context-API'et her, ikke location-objektet, der beskriver den aktuelle URL.",
+          "noteId": "web.js.21-browser-apis-overview",
+          "noteSection": "Permissions and secure contexts",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/21 Browser APIs Overview.md"
+            ]
+          },
+          "type": "matrix",
+          "columns": [
+            "True",
+            "False"
+          ],
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ],
+          "rows": [
+            {
+              "id": "row-1",
+              "label": "Clipboard and navigator.geolocation may require HTTPS or a trustworthy local environment.",
+              "labelDa": "Clipboard og navigator.geolocation kan kræve HTTPS eller et troværdigt lokalt miljø."
+            },
+            {
+              "id": "row-2",
+              "label": "An API being available guarantees that a call will succeed.",
+              "labelDa": "At et API findes garanterer, at et kald lykkes."
+            },
+            {
+              "id": "row-3",
+              "label": "Some capabilities also need a user action, such as a click.",
+              "labelDa": "Nogle funktioner kræver også en brugerhandling, for eksempel et klik."
+            },
+            {
+              "id": "row-4",
+              "label": "If navigator.clipboard exists, writeText can never fail.",
+              "labelDa": "Hvis navigator.clipboard findes, kan writeText aldrig fejle."
+            }
+          ],
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "row-1": "True",
+              "row-2": "False",
+              "row-3": "True",
+              "row-4": "False"
+            }
           }
         },
         {
@@ -82102,10 +83195,10 @@
           "topics": [
             "web1.dom-manipulation"
           ],
-          "prompt": "navigator.clipboard exists in the browser, yet clipboard.writeText can still fail. Why? Select all that apply.",
-          "promptDa": "navigator.clipboard findes i browseren, men clipboard.writeText kan stadig fejle. Hvorfor? Vælg alle, der passer.",
-          "explanation": "Secure context, permission and other browser rules can all reject the call; a catch block exists exactly for those rejections.",
-          "explanationDa": "Sikker kontekst, tilladelse og andre browserregler kan alle afvise kaldet; en catch-blok findes netop til den slags afvisninger.",
+          "prompt": "A browser supports navigator.clipboard, yet clipboard access can still fail on a particular page. Why? Select all that apply.",
+          "promptDa": "En browser understøtter navigator.clipboard, men clipboard-adgang kan stadig fejle på en bestemt side. Hvorfor? Vælg alle, der passer.",
+          "explanation": "Secure context, permission and other browser rules can all reject the call; a catch block exists exactly for those rejections. Plain HTTP outside a potentially trustworthy origin such as localhost is not a secure context.",
+          "explanationDa": "Sikker kontekst, tilladelse og andre browserregler kan alle afvise kaldet; en catch-blok findes netop til den slags afvisninger. Almindelig HTTP uden for et potentielt troværdigt origin som localhost er ikke en sikker kontekst.",
           "noteId": "web.js.21-browser-apis-overview",
           "noteSection": "Permissions and secure contexts",
           "provenance": {
@@ -82162,7 +83255,7 @@
           "prompt": "Write the condition that checks whether the geolocation interface exists on navigator.",
           "promptDa": "Skriv betingelsen, der tjekker, om geolocation-grænsefladen findes på navigator.",
           "explanation": "Feature detection checks for the capability itself with \"in\"; it says nothing about permissions, which can still deny the call.",
-          "explanationDa": "Feature detection tjekker selve evnen med \"in\"; den siger intet om tilladelser, som stadig kan nægte kaldet.",
+          "explanationDa": "Feature detection tjekker selve funktionen med \"in\"; den siger intet om tilladelser, som stadig kan nægte kaldet.",
           "noteId": "web.js.21-browser-apis-overview",
           "noteSection": "Feature detection",
           "provenance": {
@@ -82210,7 +83303,7 @@
           "prompt": "Your teacher says: do not decide features from the browser name. What should you do instead?",
           "promptDa": "Din lærer siger: afgør ikke understøttelse ud fra browserens navn. Hvad skal du gøre i stedet?",
           "explanation": "Check for the capability needed rather than assuming support from the browser name; user-agent sniffing is exactly that assumption.",
-          "explanationDa": "Tjek den evne, du har brug for, i stedet for at gætte ud fra browserens navn; user-agent-sniffing er netop det gæt.",
+          "explanationDa": "Tjek den funktion, du har brug for, i stedet for at gætte ud fra browserens navn; user-agent-sniffing er netop det gæt.",
           "noteId": "web.js.21-browser-apis-overview",
           "noteSection": "Feature detection",
           "provenance": {
@@ -82225,7 +83318,7 @@
             {
               "id": "option-1",
               "label": "Check for the capability you need, for example \"geolocation\" in navigator.",
-              "labelDa": "Tjek for den evne, du har brug for, for eksempel \"geolocation\" in navigator."
+              "labelDa": "Tjek for den funktion, du har brug for, for eksempel \"geolocation\" in navigator."
             },
             {
               "id": "option-2",
@@ -82256,7 +83349,7 @@
             "web1.dom-manipulation"
           ],
           "prompt": "When you use a browser API such as the clipboard, which moves belong to good feature detection and failure handling? Select all that apply.",
-          "promptDa": "Når du bruger et browser-API som clipboard, hvilke træk hører til god feature detection og fejlhåndtering? Vælg alle, der passer.",
+          "promptDa": "Når du bruger et browser-API som clipboard, hvilke fremgangsmåder hører til god feature detection og fejlhåndtering? Vælg alle, der passer.",
           "explanation": "Check, fall back and catch — and read the documentation, because secure-context and permission requirements are part of using the interface.",
           "explanationDa": "Tjek, brug fallback og fang fejlen — og læs dokumentationen, for krav om sikker kontekst og tilladelser er en del af at bruge grænsefladen.",
           "noteId": "web.js.21-browser-apis-overview",
@@ -82580,8 +83673,8 @@
           ],
           "prompt": "The paragraph exists, but the code throws a TypeError. Mark the line with the bug.",
           "promptDa": "Afsnittet findes, men koden kaster en TypeError. Markér linjen med fejlen.",
-          "explanation": "getElementById takes the bare id \"title\", without #. With \"#title\" it finds nothing, returns null, and line 2 fails when it reads textContent.",
-          "explanationDa": "getElementById tager det rene id \"title\" uden #. Med \"#title\" finder den intet, returnerer null, og linje 2 fejler, når den læser textContent.",
+          "explanation": "getElementById takes the bare id \"title\", without #. With \"#title\" it finds nothing, returns null, and line 2 fails when it tries to write textContent on null.",
+          "explanationDa": "getElementById tager det rene id \"title\" uden #. Med \"#title\" finder den intet, returnerer null, og linje 2 fejler, når den forsøger at skrive textContent på null.",
           "noteId": "web.js.22-dom",
           "noteSection": "Selecting elements",
           "provenance": {
@@ -82878,8 +83971,8 @@
           ],
           "prompt": "Write the statement that sets the href attribute of link to \"/details\". Use setAttribute.",
           "promptDa": "Skriv sætningen, der sætter href-attributten på link til \"/details\". Brug setAttribute.",
-          "explanation": "setAttribute writes an attribute with a name and a string value. Assigning link.href would set a property and resolve a full URL instead.",
-          "explanationDa": "setAttribute skriver en attribut med et navn og en strengværdi. At tildele link.href ville sætte en egenskab og udregne en fuld URL i stedet.",
+          "explanation": "setAttribute writes an attribute with a name and a string value. Assigning link.href would also reflect the content attribute, but the property resolves to an absolute URL; setAttribute keeps the value exactly as written.",
+          "explanationDa": "setAttribute skriver en attribut med et navn og en strengværdi. At tildele link.href ville også afspejle indholdsattributten, men egenskaben udregner en absolut URL; setAttribute beholder værdien præcis som skrevet.",
           "noteId": "web.js.22-dom",
           "noteSection": "Attributes and properties",
           "provenance": {
@@ -83892,7 +84985,7 @@
           "prompt": "Is each statement about registering listeners true or false?",
           "promptDa": "Er hvert udsagn om registrering af lyttere sandt eller falsk?",
           "explanation": "addEventListener stacks listeners; the onclick property holds only one handler and replaces it, and the options are optional.",
-          "explanationDa": "addEventListener stabler lyttere; onclick-egenskaben rummer kun én handler og udskifter den, og options er valgfrie.",
+          "explanationDa": "addEventListener stabler lyttere; onclick-egenskaben rummer kun én handler og udskifter den, og indstillingerne er valgfrie.",
           "noteId": "web.js.23-events",
           "noteSection": "Registering listeners",
           "provenance": {
@@ -83930,7 +85023,7 @@
             {
               "id": "row-4",
               "label": "The options object is a required third argument.",
-              "labelDa": "Options-objektet er et påkrævet tredje argument."
+              "labelDa": "Indstillingsobjektet er et påkrævet tredje argument."
             }
           ],
           "grading": {
@@ -84498,8 +85591,8 @@
           ],
           "prompt": "Code submits the form with form.requestSubmit() without a button click. Which event should the form listen for?",
           "promptDa": "Koden indsender formularen med form.requestSubmit() uden et knapklik. Hvilken hændelse skal formularen lytte efter?",
-          "explanation": "requestSubmit() runs the form submission process and fires submit; a button click listener does not cover this call.",
-          "explanationDa": "requestSubmit() gennemfører formularindsendelsen og udløser submit; en click-lytter på knappen dækker ikke dette kald.",
+          "explanation": "requestSubmit() runs the form submission process when constraint validation passes and fires submit; a button click listener does not cover this call.",
+          "explanationDa": "requestSubmit() gennemfører formularindsendelsen, når valideringen af felterne består, og udløser submit; en click-lytter på knappen dækker ikke dette kald.",
           "noteId": "web.js.23-events",
           "noteSection": "Default actions and forms",
           "provenance": {
@@ -84988,8 +86081,8 @@
           ],
           "prompt": "A listener was added with button.addEventListener(\"click\", greet, { capture: true }). Which removeEventListener call removes it?",
           "promptDa": "En lytter blev tilføjet med button.addEventListener(\"click\", greet, { capture: true }). Hvilket removeEventListener-kald fjerner den?",
-          "explanation": "Removal needs the same function reference and matching capture setting; without { capture: true } nothing is removed.",
-          "explanationDa": "Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden { capture: true } fjernes intet.",
+          "explanation": "Removal needs the same function reference and matching capture setting; without { capture: true } nothing is removed. The boolean third argument true is the older spelling for the same capture setting.",
+          "explanationDa": "Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden { capture: true } fjernes intet. Det booleske tredje argument true er den ældre stavemåde for den samme capture-indstilling.",
           "noteId": "web.js.23-events",
           "noteSection": "Removing listeners and options",
           "provenance": {
@@ -85179,9 +86272,9 @@
             "web1.fetch-api"
           ],
           "prompt": "A client wants the same headers a GET would return, but not the response body. Which method should it use?",
-          "promptDa": "En klient vil have de samme headers, som en GET ville returnere, men ikke response-bodyen. Hvilken metode skal den bruge?",
+          "promptDa": "En klient vil have de samme svarheadere, som en GET ville returnere, men ikke svarindholdet. Hvilken metode skal den bruge?",
           "explanation": "HEAD requests the headers that GET would supply, without the response body. OPTIONS is used for capabilities and preflight, not for a header-only GET.",
-          "explanationDa": "HEAD anmoder om de headers, som GET ville give, uden response-bodyen. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET uden body.",
+          "explanationDa": "HEAD anmoder om de svarheadere, som GET ville give, uden svarindholdet. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET uden body.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "Methods",
           "provenance": {
@@ -85416,7 +86509,7 @@
             "web1.fetch-api"
           ],
           "prompt": "A DELETE succeeds and the server has nothing to return in the body. Which status code fits?",
-          "promptDa": "En DELETE lykkes, og serveren har intet at returnere i bodyen. Hvilken statuskode passer?",
+          "promptDa": "En DELETE lykkes, og serveren har intet at returnere i svarindholdet. Hvilken statuskode passer?",
           "explanation": "204 means success with no response content, which suits a completed DELETE. 404 would mean the resource was not found.",
           "explanationDa": "204 betyder succes uden response-indhold, hvilket passer til en gennemført DELETE. 404 ville betyde, at ressourcen ikke blev fundet.",
           "noteId": "web.js.24-http-basics",
@@ -85919,9 +87012,9 @@
             "web1.fetch-api"
           ],
           "prompt": "A response says Content-Type: application/json and its body is {\"name\":\"Alex\"}. What must the client do before using name as a JavaScript property?",
-          "promptDa": "Et svar siger Content-Type: application/json, og dets body er {\"name\":\"Alex\"}. Hvad skal klienten gøre, før name kan bruges som en JavaScript-egenskab?",
+          "promptDa": "Et svar siger Content-Type: application/json, og dets svarindhold er {\"name\":\"Alex\"}. Hvad skal klienten gøre, før name kan bruges som en JavaScript-egenskab?",
           "explanation": "Content-Type describes the body format. A JSON body is text and must be parsed before its properties can be read as JavaScript data.",
-          "explanationDa": "Content-Type beskriver bodyformatet. En JSON-body er tekst og skal parses, før dens egenskaber kan læses som JavaScript-data.",
+          "explanationDa": "Content-Type beskriver formatet på svarindholdet. Et JSON-svarindhold er tekst og skal parses, før dens egenskaber kan læses som JavaScript-data.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "Headers",
           "provenance": {
@@ -85936,12 +87029,12 @@
             {
               "id": "option-1",
               "label": "Parse the body text as JSON first.",
-              "labelDa": "Parse bodyteksten som JSON først."
+              "labelDa": "Parse svarindholdet som JSON først."
             },
             {
               "id": "option-2",
               "label": "Nothing; the body is already a JavaScript object.",
-              "labelDa": "Intet; bodyen er allerede et JavaScript-objekt."
+              "labelDa": "Intet; svarindholdet er allerede et JavaScript-objekt."
             },
             {
               "id": "option-3",
@@ -86136,7 +87229,7 @@
           "prompt": "A developer sets mode: \"no-cors\" to read a cross-origin API response without permission. What happens?",
           "promptDa": "En udvikler sætter mode: \"no-cors\" for at læse et cross-origin API-svar uden tilladelse. Hvad sker der?",
           "explanation": "no-cors does not grant permission. It generally produces an opaque response, and the script cannot read the body.",
-          "explanationDa": "no-cors giver ikke tilladelse. Det giver normalt et opaque svar, og scriptet kan ikke læse bodyen.",
+          "explanationDa": "no-cors giver ikke tilladelse. Det giver normalt et opaque svar, og scriptet kan ikke læse svarindholdet.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "CORS and the Same-Origin Policy",
           "provenance": {
@@ -86151,12 +87244,12 @@
             {
               "id": "option-1",
               "label": "The script receives an opaque response whose body it cannot read.",
-              "labelDa": "Scriptet modtager et opaque svar, hvis body det ikke kan læse."
+              "labelDa": "Scriptet modtager et opaque svar, hvis svarindhold det ikke kan læse."
             },
             {
               "id": "option-2",
               "label": "The Same-Origin Policy is bypassed and the body is readable.",
-              "labelDa": "Same-Origin Policy omgås, og bodyen kan læses."
+              "labelDa": "Same-Origin Policy omgås, og svarindholdet kan læses."
             },
             {
               "id": "option-3",
@@ -86232,7 +87325,7 @@
           "prompt": "How does CORS allow a browser script to read a cross-origin response?",
           "promptDa": "Hvordan tillader CORS et browser-script at læse et cross-origin-svar?",
           "explanation": "Browsers restrict scripts from reading many cross-origin responses, and CORS lets the server grant that access through response headers.",
-          "explanationDa": "Browsere begrænser scripts i at læse mange cross-origin-svar, og CORS lader serveren give den adgang gennem response-headers.",
+          "explanationDa": "Browsere begrænser scripts i at læse mange cross-origin-svar, og CORS lader serveren give den adgang gennem svarheadere.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "CORS and the Same-Origin Policy",
           "provenance": {
@@ -86247,7 +87340,7 @@
             {
               "id": "option-1",
               "label": "The server grants access through response headers.",
-              "labelDa": "Serveren giver adgang gennem response-headers."
+              "labelDa": "Serveren giver adgang gennem svarheadere."
             },
             {
               "id": "option-2",
@@ -86374,9 +87467,9 @@
             "web1.fetch-api"
           ],
           "prompt": "Is each statement about secure contexts true or false?",
-          "promptDa": "Er hvert udsagn om secure contexts sandt eller falsk?",
-          "explanation": "A secure context is normally an HTTPS page or a locally trusted development origin such as localhost. Some browser APIs require one, and plain HTTP is not secure.",
-          "explanationDa": "En secure context er normalt en HTTPS-side eller et lokalt betroet udviklingsorigin som localhost. Nogle browser-API’er kræver en, og almindelig HTTP er ikke sikker.",
+          "promptDa": "Er hvert udsagn om sikre kontekster sandt eller falsk?",
+          "explanation": "A secure context is normally an HTTPS page or a locally trusted development origin such as localhost. Some browser APIs require one, and plain HTTP outside a potentially trustworthy origin such as localhost is not secure.",
+          "explanationDa": "En sikker kontekst er normalt en HTTPS-side eller et lokalt betroet udviklingsorigin som localhost. Nogle browser-API’er kræver en, og almindelig HTTP uden for et potentielt troværdigt origin som localhost er ikke sikker.",
           "noteId": "web.js.24-http-basics",
           "noteSection": "HTTPS and Secure Contexts",
           "provenance": {
@@ -86399,22 +87492,22 @@
             {
               "id": "row-1",
               "label": "An HTTPS page is normally a secure context.",
-              "labelDa": "En HTTPS-side er normalt en secure context."
+              "labelDa": "En HTTPS-side er normalt en sikker kontekst."
             },
             {
               "id": "row-2",
               "label": "A locally trusted development origin such as localhost can be a secure context.",
-              "labelDa": "Et lokalt betroet udviklingsorigin som localhost kan være en secure context."
+              "labelDa": "Et lokalt betroet udviklingsorigin som localhost kan være en sikker kontekst."
             },
             {
               "id": "row-3",
               "label": "A plain HTTP page is always a secure context.",
-              "labelDa": "En almindelig HTTP-side er altid en secure context."
+              "labelDa": "En almindelig HTTP-side er altid en sikker kontekst."
             },
             {
               "id": "row-4",
               "label": "Some browser APIs require a secure context.",
-              "labelDa": "Nogle browser-API’er kræver en secure context."
+              "labelDa": "Nogle browser-API’er kræver en sikker kontekst."
             }
           ],
           "grading": {
@@ -86579,6 +87672,50 @@
             "maxPoints": 1,
             "expected": {
               "answer": "return new Promise((resolve) => {\n        setTimeout(resolve, milliseconds);\n    });"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.26-promises.wait-with-timeout-schedule",
+          "courseId": "web1",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "prompt": "Complete the timer call inside the promise executor so wait returns a promise that fulfills after milliseconds. Pass resolve itself as the timer callback; do not wrap it in another function.",
+          "promptDa": "Fuldfør timer-kaldet inde i promise-eksekveringsfunktionen, så wait returnerer et løfte, der opfyldes efter milliseconds. Giv resolve selv som tilbagekald til timeren; pak den ikke ind i en anden funktion.",
+          "explanation": "The executor runs immediately and ignores whatever it returns. Here it schedules setTimeout(resolve, milliseconds), so the promise stays pending until the timer calls resolve. The promise is created and returned by wait, not by the executor.",
+          "explanationDa": "Eksekveringsfunktionen kører straks og ignorerer, hvad den returnerer. Her planlægger den setTimeout(resolve, milliseconds), så løftet er afventende, indtil timeren kalder resolve. Løftet oprettes og returneres af wait, ikke af eksekveringsfunktionen.",
+          "noteId": "web.js.26-promises",
+          "noteSection": "Creating a promise",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/26 JavaScript Promises.md"
+            ]
+          },
+          "type": "code-completion",
+          "inputMode": "typed",
+          "language": "javascript",
+          "code": "function wait(milliseconds) {\n    return new Promise((resolve) => {\n        {{answer}}\n    });\n}",
+          "slots": [
+            {
+              "id": "answer",
+              "acceptedAlternatives": [
+                "setTimeout(resolve, milliseconds)"
+              ]
+            }
+          ],
+          "codeCheck": {
+            "language": "javascript",
+            "harness": "function wait(milliseconds) {\n  return new Promise((resolve) => {\n    {{answer}}\n  });\n}\n\nconst started = Date.now();\nconst promise = wait(30);\nif (!(promise instanceof Promise)) throw new Error(\"wait must return a promise\");\nconst value = await promise;\nif (value !== undefined) throw new Error(\"the promise must fulfill without a value\");\nif (Date.now() - started < 20) throw new Error(\"the promise fulfilled too early\");"
+          },
+          "grading": {
+            "mode": "code-slots",
+            "maxPoints": 1,
+            "expected": {
+              "answer": "setTimeout(resolve, milliseconds);"
             }
           }
         },
@@ -87809,9 +88946,9 @@
             "web1.fetch-api"
           ],
           "prompt": "The server answers with status 200 and a JSON body. Is each statement about the Response true or false?",
-          "promptDa": "Serveren svarer med status 200 og en JSON-body. Er hvert udsagn om Response-objektet sandt eller falsk?",
+          "promptDa": "Serveren svarer med status 200 og et JSON-svarindhold. Er hvert udsagn om Response-objektet sandt eller falsk?",
           "explanation": "ok is true for 200–299 and status is the numeric code. json() returns a promise, so it must be awaited. url is the final URL after redirects.",
-          "explanationDa": "ok er true for 200–299, og status er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.",
+          "explanationDa": "ok er true for 200–299, og statuskoden er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "The `Response` object",
           "provenance": {
@@ -87871,7 +89008,7 @@
             "web1.fetch-api"
           ],
           "prompt": "The code reads the body twice. What is the problem?",
-          "promptDa": "Koden læser bodyen to gange. Hvad er problemet?",
+          "promptDa": "Koden læser svarindholdet to gange. Hvad er problemet?",
           "explanation": "Retired: response.text() consumes the body, so response.json() rejects on the second read; it does not return an empty body.",
           "explanationDa": "Udgået: response.text() forbruger bodyen, så response.json() afvises ved den anden læsning; den returnerer ikke en tom body.",
           "noteId": "web.js.28-fetch-api",
@@ -87888,7 +89025,7 @@
             {
               "id": "option-1",
               "label": "The body stream is normally consumed once, so the second read fails or is empty.",
-              "labelDa": "Body-streamen forbruges normalt kun én gang, så den anden læsning fejler eller er tom."
+              "labelDa": "Svarindholdsstrømmen forbruges normalt kun én gang, så den anden læsning fejler eller er tom."
             },
             {
               "id": "option-2",
@@ -87926,9 +89063,9 @@
             "web1.fetch-api"
           ],
           "prompt": "response.text() has consumed the response body. What happens when response.json() is called next?",
-          "promptDa": "response.text() har forbrugt response-bodyen. Hvad sker der, når response.json() kaldes bagefter?",
+          "promptDa": "response.text() har forbrugt svarindholdet. Hvad sker der, når response.json() kaldes bagefter?",
           "explanation": "A Response body is a single-use stream. Choose one reader, parse the text yourself, or clone the response before consuming it twice.",
-          "explanationDa": "En Response-body er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.",
+          "explanationDa": "Et Response-objekts svarindhold er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "The `Response` object",
           "provenance": {
@@ -87943,7 +89080,7 @@
             {
               "id": "option-1",
               "label": "Its promise rejects with a TypeError because the body has already been consumed.",
-              "labelDa": "Dens promise afvises med en TypeError, fordi bodyen allerede er forbrugt."
+              "labelDa": "Dens promise afvises med en TypeError, fordi svarindholdet allerede er forbrugt."
             },
             {
               "id": "option-2",
@@ -87953,12 +89090,12 @@
             {
               "id": "option-3",
               "label": "It reads the cached body again and parses it.",
-              "labelDa": "Den læser den cachede body igen og parser den."
+              "labelDa": "Den læser det cachede svarindhold igen og parser det."
             },
             {
               "id": "option-4",
               "label": "It rejects with a JSON syntax error before reading the body.",
-              "labelDa": "Den afvises med en JSON-syntaksfejl, før den læser bodyen."
+              "labelDa": "Den afvises med en JSON-syntaksfejl, før den læser svarindholdet."
             }
           ],
           "material": {
@@ -87982,7 +89119,7 @@
           "prompt": "Match each Response member to what it gives you.",
           "promptDa": "Match hvert Response-medlem med det, det giver dig.",
           "explanation": "text(), json() and blob() each return a promise for a different body format. headers is the header collection, not a body reader.",
-          "explanationDa": "text(), json() og blob() returnerer hver et løfte om et forskelligt body-format. headers er header-samlingen, ikke en body-læser.",
+          "explanationDa": "text(), json() og blob() returnerer hver et løfte om et forskelligt svarindholdsformat. headers er header-samlingen, ikke en svarindholdslæser.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "The `Response` object",
           "provenance": {
@@ -88019,12 +89156,12 @@
             {
               "id": "target-2",
               "label": "A promise for the body parsed as JSON",
-              "labelDa": "Et løfte om bodyen parset som JSON"
+              "labelDa": "Et løfte om svarindholdet parset som JSON"
             },
             {
               "id": "target-3",
               "label": "A promise for binary body data",
-              "labelDa": "Et løfte om binære body-data"
+              "labelDa": "Et løfte om binært svarindhold"
             },
             {
               "id": "target-4",
@@ -88034,7 +89171,7 @@
             {
               "id": "target-1",
               "label": "A promise for the body as text",
-              "labelDa": "Et løfte om bodyen som tekst"
+              "labelDa": "Et løfte om svarindholdet som tekst"
             }
           ],
           "oneToOne": true,
@@ -88127,7 +89264,7 @@
             {
               "id": "option-2",
               "label": "The body as text",
-              "labelDa": "Bodyen som tekst"
+              "labelDa": "Svarindholdet som tekst"
             },
             {
               "id": "option-3",
@@ -88208,8 +89345,8 @@
           ],
           "prompt": "Sort each situation by how fetch normally reports it.",
           "promptDa": "Sortér hver situation efter, hvordan fetch normalt rapporterer den.",
-          "explanation": "HTTP error statuses still produce a Response, so the promise resolves and the code inspects ok or status. Network failures, CORS blocks and aborts reject the promise.",
-          "explanationDa": "HTTP-fejlstatusser giver stadig et Response, så løftet opfyldes, og koden undersøger ok eller status. Netværksfejl, CORS-blokeringer og annulleringer afviser løftet.",
+          "explanation": "HTTP error statuses still produce a Response, so the promise resolves and the code inspects ok or status. Network failures, CORS blocks and aborts reject the promise. An abort before the fetch promise fulfills rejects that promise; an abort during body consumption rejects the body read instead.",
+          "explanationDa": "HTTP-fejlstatusser giver stadig et Response-objekt, så løftet opfyldes, og koden undersøger ok eller statuskoden. Netværksfejl, CORS-blokeringer og annulleringer afviser løftet. En annullering, før fetch-løftet opfyldes, afviser dette løfte; en annullering under læsningen af svarindholdet afviser i stedet læsningen.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "HTTP errors and rejected requests",
           "provenance": {
@@ -88282,7 +89419,7 @@
           "prompt": "A DELETE request receives 204 No Content, and the call fails while parsing. Mark the line with the bug.",
           "promptDa": "En DELETE-anmodning modtager 204 No Content, og kaldet fejler under parsingen. Markér linjen med fejlen.",
           "explanation": "204 No Content has an empty body, so json() fails. A successful status alone does not guarantee a body; return nothing or check the status first.",
-          "explanationDa": "204 No Content har en tom body, så json() fejler. En vellykket status garanterer ikke en body; returnér intet, eller kontrollér status først.",
+          "explanationDa": "204 No Content har et tomt svarindhold, så json() fejler. En vellykket status garanterer ikke et svarindhold; returnér intet, eller kontrollér status først.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "HTTP errors and rejected requests",
           "provenance": {
@@ -88352,7 +89489,7 @@
           "prompt": "Write the guard that turns an unsuccessful HTTP status into an Error with the message HTTP and the status, for example \"HTTP 404\". Name the response response.",
           "promptDa": "Skriv kontrollen, der gør en ikke-vellykket HTTP-status til en Error med beskeden HTTP og statussen, for eksempel \"HTTP 404\". Kald svaret response.",
           "explanation": "fetch resolves even for 500, so the helper checks response.ok and throws its own error. Without the guard, response.json() would try to parse the error body as if it were data.",
-          "explanationDa": "fetch opfyldes også for 500, så hjælpemetoden kontrollerer response.ok og kaster sin egen fejl. Uden kontrollen ville response.json() forsøge at parse fejlbodyen som data.",
+          "explanationDa": "fetch opfyldes også for 500, så hjælpemetoden kontrollerer response.ok og kaster sin egen fejl. Uden kontrollen ville response.json() forsøge at parse fejlsvarindholdet som data.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "HTTP errors and rejected requests",
           "provenance": {
@@ -88397,7 +89534,7 @@
           "prompt": "Is each statement about HTTP errors and fetch true or false?",
           "promptDa": "Er hvert udsagn om HTTP-fejl og fetch sandt eller falsk?",
           "explanation": "HTTP errors resolve with a Response; only failures such as network errors, CORS blocks and aborts reject. A 2xx status says nothing about body shape, and 204 has no body to parse.",
-          "explanationDa": "HTTP-fejl opfyldes med et Response; kun fejl som netværksfejl, CORS-blokeringer og annulleringer afviser. En 2xx-status siger intet om bodyens form, og 204 har ingen body at parse.",
+          "explanationDa": "HTTP-fejl opfyldes med et Response-objekt; kun fejl som netværksfejl, CORS-blokeringer og annulleringer afviser. En 2xx-status siger intet om svarindholdets form, og 204 har intet svarindhold at parse.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "HTTP errors and rejected requests",
           "provenance": {
@@ -88430,12 +89567,12 @@
             {
               "id": "row-3",
               "label": "A successful status guarantees a valid JSON body.",
-              "labelDa": "En vellykket status garanterer en gyldig JSON-body."
+              "labelDa": "En vellykket status garanterer et gyldigt JSON-svarindhold."
             },
             {
               "id": "row-4",
               "label": "An empty 204 body makes json() fail.",
-              "labelDa": "En tom 204-body får json() til at fejle."
+              "labelDa": "Et tomt 204-svarindhold får json() til at fejle."
             }
           ],
           "grading": {
@@ -88513,7 +89650,7 @@
           "prompt": "Which async/await version performs the same steps as the chain below?",
           "promptDa": "Hvilken async/await-version udfører de samme trin som kæden nedenfor?",
           "explanation": "The chain performs two asynchronous steps: the request and then reading the body. Both need await in the async version. The fetch promise itself has no .json() method; the Response you receive after awaiting it does.",
-          "explanationDa": "Kæden udfører to asynkrone trin: anmodningen og derefter læsningen af bodyen. Begge skal afventes i async-versionen. Fetch-løftet selv har ingen .json()-metode; det Response, man modtager efter afventningen, har.",
+          "explanationDa": "Kæden udfører to asynkrone trin: anmodningen og derefter læsningen af svarindholdet. Begge skal afventes i async-versionen. Fetch-løftet selv har ingen .json()-metode; det Response-objekt, man modtager efter afventningen, har.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "Promise-chain syntax",
           "provenance": {
@@ -88733,8 +89870,8 @@
           ],
           "prompt": "Which request is well formed?",
           "promptDa": "Hvilken anmodning er korrekt sammensat?",
-          "explanation": "A body belongs with methods such as POST. GET and HEAD request content and should not carry a body.",
-          "explanationDa": "En body hører til metoder som POST. GET og HEAD anmoder om indhold og bør ikke have en body.",
+          "explanation": "A body belongs with methods such as POST. GET and HEAD request content and cannot carry a request body; fetch throws a TypeError if one is supplied.",
+          "explanationDa": "Et request-body hører til metoder som POST. GET og HEAD anmoder om indhold og kan ikke have et request-body; fetch kaster en TypeError, hvis man sender et med.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "Sending JSON",
           "provenance": {
@@ -89094,7 +90231,7 @@
             {
               "id": "row-1",
               "label": "Aborting rejects pending work, including body consumption.",
-              "labelDa": "Annullering afviser afventende arbejde, også læsning af bodyen."
+              "labelDa": "Annullering afviser afventende arbejde, også læsning af svarindholdet."
             },
             {
               "id": "row-2",
@@ -89110,6 +90247,69 @@
               "id": "row-4",
               "label": "The rejection from an abort has the name AbortError.",
               "labelDa": "Afvisningen fra en annullering har navnet AbortError."
+            }
+          ],
+          "grading": {
+            "mode": "per-row",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "row-1": "True",
+              "row-2": "False",
+              "row-3": "False",
+              "row-4": "True"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.28-fetch-api.abort-claims-default-reason",
+          "courseId": "web1",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "prompt": "Is each statement about aborting a request with an AbortController true or false?",
+          "promptDa": "Er hvert udsagn om annullering af en anmodning med en AbortController sandt eller falsk?",
+          "explanation": "Aborting stops the client-side work but cannot undo a request already sent. Calling abort() without a reason uses an AbortError by default; abort(reason) can supply another reason. A controller that has aborted is done, so create a new one for the next request.",
+          "explanationDa": "Annullering stopper arbejdet på klientsiden, men kan ikke fortryde en anmodning, der allerede er sendt. Et kald til abort() uden en årsag bruger en AbortError som standard; abort(reason) kan angive en anden årsag. En controller, der er annulleret, er brugt op, så opret en ny til næste anmodning.",
+          "noteId": "web.js.28-fetch-api",
+          "noteSection": "Canceling a request",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/28 JavaScript Fetch API.md"
+            ]
+          },
+          "type": "matrix",
+          "columns": [
+            "True",
+            "False"
+          ],
+          "columnsDa": [
+            "Sandt",
+            "Falsk"
+          ],
+          "rows": [
+            {
+              "id": "row-1",
+              "label": "Aborting rejects pending work, including body consumption.",
+              "labelDa": "Annullering afviser afventende arbejde, også læsning af svarindholdet."
+            },
+            {
+              "id": "row-2",
+              "label": "Aborting guarantees the server never received the request.",
+              "labelDa": "Annullering garanterer, at serveren aldrig modtog anmodningen."
+            },
+            {
+              "id": "row-3",
+              "label": "The same controller can be reused for a new request after abort.",
+              "labelDa": "Den samme controller kan genbruges til en ny anmodning efter annullering."
+            },
+            {
+              "id": "row-4",
+              "label": "Calling abort() without a reason rejects with an AbortError.",
+              "labelDa": "Et kald til abort() uden en årsag afviser med en AbortError."
             }
           ],
           "grading": {
@@ -89299,7 +90499,7 @@
           "prompt": "A cross-origin API fails from the page. A teammate suggests mode: \"no-cors\". What happens?",
           "promptDa": "En cross-origin-API fejler fra siden. En kollega foreslår mode: \"no-cors\". Hvad sker der?",
           "explanation": "mode: \"no-cors\" is not a bypass. It produces an opaque response whose status and body the script cannot read; cross-origin access must be allowed by the server through CORS headers.",
-          "explanationDa": "mode: \"no-cors\" er ingen omvej. Det giver et uigennemsigtigt svar, hvis status og body scriptet ikke kan læse; cross-origin-adgang skal tillades af serveren via CORS-headere.",
+          "explanationDa": "mode: \"no-cors\" er ingen omvej. Det giver et uigennemsigtigt svar, hvis statuskode og svarindhold scriptet ikke kan læse; cross-origin-adgang skal tillades af serveren via CORS-headere.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "CORS",
           "provenance": {
@@ -89314,7 +90514,7 @@
             {
               "id": "option-1",
               "label": "The response becomes opaque, so the script cannot read its status or body.",
-              "labelDa": "Svaret bliver uigennemsigtigt, så scriptet ikke kan læse status eller body."
+              "labelDa": "Svaret bliver uigennemsigtigt, så scriptet ikke kan læse statuskoden eller svarindholdet."
             },
             {
               "id": "option-2",
@@ -89347,7 +90547,7 @@
           "prompt": "Sort each statement by whether it concerns CORS or something else.",
           "promptDa": "Sortér hvert udsagn efter, om det handler om CORS eller noget andet.",
           "explanation": "CORS is the server’s permission for cross-origin browser reads, sometimes with a preflight. Aborting and parsing the body are separate mechanisms.",
-          "explanationDa": "CORS er serverens tilladelse til cross-origin-læsning i browseren, undertiden med en preflight. Annullering og parsing af bodyen er separate mekanismer.",
+          "explanationDa": "CORS er serverens tilladelse til cross-origin-læsning i browseren, undertiden med en preflight. Annullering og parsing af svarindholdet er separate mekanismer.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "CORS",
           "provenance": {
@@ -89394,7 +90594,7 @@
             {
               "id": "item-5",
               "label": "Response.json() parses the body after the request succeeds.",
-              "labelDa": "Response.json() parser bodyen, efter anmodningen lykkes."
+              "labelDa": "Response.json() parser svarindholdet, efter anmodningen lykkes."
             }
           ],
           "allowReuse": true,
@@ -89468,7 +90668,7 @@
           "prompt": "A page loads data with fetch and disables the search button while the request runs. Which statements about what the page should show are true? Select all that apply.",
           "promptDa": "En side indlæser data med fetch og deaktiverer søgeknappen, mens anmodningen kører. Hvilke udsagn om, hvad siden bør vise, er sande? Vælg alle, der passer.",
           "explanation": "The page shows loading, then the result or an error, and finally restores the controls; an empty success such as 204 is its own outcome. HTTP errors resolve instead of rejecting, and the body still has to be read asynchronously.",
-          "explanationDa": "Siden viser indlæsning og derefter resultatet eller en fejl, og finally gendanner kontrolelementerne; et tomt vellykket svar som 204 er sit eget udfald. HTTP-fejl opfyldes i stedet for at afvises, og bodyen skal stadig læses asynkront.",
+          "explanationDa": "Siden viser indlæsning og derefter resultatet eller en fejl, og finally gendanner kontrolelementerne; et tomt vellykket svar som 204 er sit eget udfald. HTTP-fejl opfyldes i stedet for at afvises, og svarindholdet skal stadig læses asynkront.",
           "noteId": "web.js.28-fetch-api",
           "noteSection": "Loading and displayed results",
           "provenance": {
@@ -89503,7 +90703,7 @@
             {
               "id": "option-5",
               "label": "Skip the body reading, because a resolved fetch already has the data.",
-              "labelDa": "Spring body-læsningen over, fordi et opfyldt fetch allerede har dataene."
+              "labelDa": "Spring læsningen af svarindholdet over, fordi et opfyldt fetch allerede har dataene."
             }
           ],
           "grading": {
@@ -90145,7 +91345,7 @@
             {
               "id": "option-1",
               "label": "Assign it to an existing image’s src and set useful alternative text; the image can still fail to load.",
-              "labelDa": "Sæt den på en eksisterende billedes src, og giv det nyttig alternativ tekst; billedet kan stadig fejle med at indlæse."
+              "labelDa": "Sæt den på en eksisterende billedes src, og giv det nyttig alternativ tekst; indlæsningen af billedet kan stadig mislykkes."
             },
             {
               "id": "option-2",
@@ -90283,8 +91483,8 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "Write the statement that sets the query parameter page to 2 while keeping category. Start from url.",
-          "promptDa": "Skriv sætningen, der sætter query-parameteren page til 2 og beholder category. Tag udgangspunkt i url.",
+          "prompt": "Write the statement that sets the query parameter page to 2 while keeping category. Start from url, use searchParams.set, use double quotes around both string values, and end with a semicolon.",
+          "promptDa": "Skriv sætningen, der sætter query-parameteren page til 2 og beholder category. Tag udgangspunkt i url, brug searchParams.set, brug dobbelte anførselstegn om begge strengværdier, og afslut med et semikolon.",
           "explanation": "searchParams.set adds page and leaves the existing category in place. Building the query through URLSearchParams encodes the values and avoids malformed separators.",
           "explanationDa": "searchParams.set tilføjer page og lader den eksisterende category være. Opbygning af queryen via URLSearchParams koder værdierne og undgår fejlbehæftede separatorer.",
           "noteId": "web.js.30-consuming-web-apis",
@@ -90661,8 +91861,8 @@
           ],
           "prompt": "Which statements about API keys in browser code are true? Select all that apply.",
           "promptDa": "Hvilke udsagn om API-nøgler i browserkode er sande? Vælg alle, der passer.",
-          "explanation": "Browser code is public, so only public or restricted keys belong there and private keys stay on a server. There is no universal key field, and storage is readable by the user.",
-          "explanationDa": "Browserkode er offentlig, så kun offentlige eller begrænsede nøgler hører der, og private nøgler bliver på en server. Der findes ikke et universelt nøglefelt, og storage kan læses af brugeren.",
+          "explanation": "Browser code is public, so only public or restricted keys belong there and private keys stay on a server. A restricted key is still a credential: it must be limited to what the provider explicitly allows in browsers. There is no universal key field, and storage is readable by the user.",
+          "explanationDa": "Browserkode er offentlig, så kun offentlige eller begrænsede nøgler hører der, og private nøgler bliver på en server. En begrænset nøgle er stadig en credential: den skal være begrænset til det, udbyderen udtrykkeligt tillader i browsere. Der findes ikke et universelt nøglefelt, og storage kan læses af brugeren.",
           "noteId": "web.js.30-consuming-web-apis",
           "noteSection": "Authentication and keys",
           "provenance": {
@@ -90716,10 +91916,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "Sort each key by where it may be used.",
-          "promptDa": "Sortér hver nøgle efter, hvor den må bruges.",
-          "explanation": "Keys shipped to the browser must be public or narrowly restricted. Write access or full account access makes a key private and requires a server.",
-          "explanationDa": "Nøgler, der sendes til browseren, skal være offentlige eller snævert begrænsede. Skriveadgang eller fuld kontoadgang gør en nøgle privat og kræver en server.",
+          "prompt": "Sort each key by where it may be used. Assume each restricted key is explicitly permitted for browser use by its provider.",
+          "promptDa": "Sortér hver nøgle efter, hvor den må bruges. Antag, at hver begrænset nøgle udtrykkeligt er tilladt til brug i browseren af udbyderen.",
+          "explanation": "Keys shipped to the browser must be public or narrowly restricted. Limiting a key to one public endpoint does not make it safe to disclose unless the provider explicitly permits browser use. Write access or full account access makes a key private and requires a server.",
+          "explanationDa": "Nøgler, der sendes til browseren, skal være offentlige eller snævert begrænsede. At begrænse en nøgle til ét offentligt endpoint gør den ikke sikker at offentliggøre, medmindre udbyderen udtrykkeligt tillader brug i browseren. Skriveadgang eller fuld kontoadgang gør en nøgle privat og kræver en server.",
           "noteId": "web.js.30-consuming-web-apis",
           "noteSection": "Authentication and keys",
           "provenance": {
@@ -90895,7 +92095,7 @@
             {
               "id": "option-1",
               "label": "Too many requests; wait before trying again, for example as Retry-After says.",
-              "labelDa": "For mange anmodninger; vent før et nyt forsøg, for eksempel som Retry-After angiver."
+              "labelDa": "For mange anmodninger; vent længere før næste forsøg, for eksempel som Retry-After angiver."
             },
             {
               "id": "option-2",
@@ -90958,7 +92158,7 @@
             {
               "id": "option-4",
               "label": "Wait and back off after a 429.",
-              "labelDa": "Vent og bak af efter en 429."
+              "labelDa": "Vent længere før næste forsøg efter en 429."
             },
             {
               "id": "option-5",
@@ -91046,8 +92246,8 @@
           ],
           "prompt": "What is logged? The server responds with HTTP 200 and the body {\"items\":[]}.",
           "promptDa": "Hvad bliver logget? Serveren svarer med HTTP 200 og indholdet {\"items\":[]}.",
-          "explanation": "The request succeeds, and items is an array with length 0, so the code logs No results. A missing or invalid items value would take the same branch through the Array.isArray check.",
-          "explanationDa": "Anmodningen lykkes, og items er et array med længden 0, så koden udskriver No results. Hvis items mangler eller ikke er et array, fører Array.isArray-kontrollen til samme gren.",
+          "explanation": "The request succeeds, and items is an array with length 0, so the length check sends it to No results. A missing or invalid items value is a separate case handled by the Array.isArray check.",
+          "explanationDa": "Anmodningen lykkes, og items er et array med længden 0, så længdekontrollen sender den til No results. Hvis items mangler eller ikke er et array, er det et separat tilfælde, som Array.isArray-kontrollen håndterer.",
           "noteId": "web.js.30-consuming-web-apis",
           "noteSection": "Response handling",
           "provenance": {
@@ -91543,6 +92743,74 @@
               "item-3": "category-2",
               "item-4": "category-2"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.30-consuming-web-apis.proves-browser-access-complete-cors",
+          "courseId": "web1",
+          "topics": [
+            "web1.fetch-api"
+          ],
+          "prompt": "Sort each observation by whether it proves this page can read the API response.",
+          "promptDa": "Sortér hver observation efter, om den beviser, at denne side kan læse API-svaret.",
+          "explanation": "Readable browser access requires the browser’s complete CORS check to pass; an origin-allowing header alone does not cover credentials or a failed preflight. A command-line request bypasses CORS, and an opaque no-cors response exposes neither status nor body.",
+          "explanationDa": "Læsbar browseradgang kræver, at browserens fuldstændige CORS-kontrol består; en header, der tillader origin, dækker ikke alene credentials eller en mislykket preflight. En kommandolinjeanmodning omgår CORS, og et uigennemsigtigt no-cors-svar viser hverken status eller svarindhold.",
+          "noteId": "web.js.30-consuming-web-apis",
+          "noteSection": "Browser access and CORS",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/30 Consuming Web APIs.md"
+            ]
+          },
+          "type": "categorisation",
+          "categories": [
+            {
+              "id": "category-1",
+              "label": "Proves readable access from the page",
+              "labelDa": "Beviser læsbar adgang fra siden"
+            },
+            {
+              "id": "category-2",
+              "label": "Does not prove it",
+              "labelDa": "Beviser det ikke"
+            }
+          ],
+          "tiles": [
+            {
+              "id": "item-1",
+              "label": "The browser’s complete CORS check, including credentials and preflight rules, passes for the request",
+              "labelDa": "Browserens fuldstændige CORS-kontrol, inklusive regler for credentials og preflight, består for anmodningen"
+            },
+            {
+              "id": "item-2",
+              "label": "A script on the page reads the body with response.json() and gets the data",
+              "labelDa": "Et script på siden læser svarindholdet med response.json() og får dataene"
+            },
+            {
+              "id": "item-3",
+              "label": "curl receives 200 with the JSON body",
+              "labelDa": "curl modtager 200 med JSON-svarindholdet"
+            },
+            {
+              "id": "item-4",
+              "label": "The request used mode: \"no-cors\" and produced an opaque response",
+              "labelDa": "Anmodningen brugte mode: \"no-cors\" og gav et uigennemsigtigt svar"
+            }
+          ],
+          "allowReuse": true,
+          "grading": {
+            "mode": "categorisation",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "item-1": "category-1",
+              "item-2": "category-1",
+              "item-3": "category-2",
+              "item-4": "category-2"
+            }
           }
         },
         {
@@ -91669,8 +92937,8 @@
           ],
           "prompt": "Page A is at https://notes.example.com/app/index.html and page B at https://notes.example.com/admin/index.html. Page A runs localStorage.setItem(\"notes:theme\", \"dark\"). What can page B read?",
           "promptDa": "Side A ligger på https://notes.example.com/app/index.html og side B på https://notes.example.com/admin/index.html. Side A udfører localStorage.setItem(\"notes:theme\", \"dark\"). Hvad kan side B læse?",
-          "explanation": "An origin is scheme, host and port, so pages under the same host share the storage area. That is also why descriptive or namespaced keys are a good idea.",
-          "explanationDa": "En origin er skema, vært og port, så sider under samme vært deler storage-området. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.",
+          "explanation": "An origin is scheme, host and effective port, so pages with the same scheme, host, and effective port share the storage area; paths do not count. That is also why descriptive or namespaced keys are a good idea.",
+          "explanationDa": "En origin er skema, vært og effektiv port, så sider med samme skema, vært og effektive port deler storage-området; stier tæller ikke. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Local and session storage",
           "provenance": {
@@ -91839,7 +93107,7 @@
           "prompt": "The draft was saved, and now it must be removed again. Write the statement that deletes the \"notes:draft\" key from sessionStorage.",
           "promptDa": "Kladden er gemt, og nu skal den fjernes igen. Skriv sætningen, der sletter nøglen \"notes:draft\" fra sessionStorage.",
           "explanation": "removeItem deletes exactly the given key and leaves the other entries alone. Afterwards getItem returns null for the deleted key.",
-          "explanationDa": "removeItem sletter præcis den angivne nøgle og lader de andre indgange stå. Bagefter returnerer getItem null for den slettede nøgle.",
+          "explanationDa": "removeItem sletter præcis den angivne nøgle og lader de andre lagerposter stå. Bagefter returnerer getItem null for den slettede nøgle.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Storage methods",
           "provenance": {
@@ -91938,7 +93206,7 @@
           "prompt": "Which statements about the storage methods are true? Select all that apply.",
           "promptDa": "Hvilke udsagn om storage-metoderne er sande? Vælg alle, der passer.",
           "explanation": "clear() empties the whole area, so it also deletes other pages’ entries on the same origin. Remove individual keys when that is the intended scope.",
-          "explanationDa": "clear() tømmer hele området, så den sletter også andre siders indgange på samme origin. Fjern enkelte nøgler, når det er det tilsigtede omfang.",
+          "explanationDa": "clear() tømmer hele området, så den sletter også andre siders lagerposter på samme origin. Fjern enkelte nøgler, når det er det tilsigtede omfang.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Storage methods",
           "provenance": {
@@ -91953,7 +93221,7 @@
             {
               "id": "option-1",
               "label": "clear() removes every entry in the area, including entries your page did not create.",
-              "labelDa": "clear() fjerner alle indgange i området, også indgange din side ikke har oprettet."
+              "labelDa": "clear() fjerner alle lagerposter i området, også lagerposter din side ikke har oprettet."
             },
             {
               "id": "option-2",
@@ -91968,7 +93236,7 @@
             {
               "id": "option-4",
               "label": "clear() only removes entries the current page created.",
-              "labelDa": "clear() fjerner kun indgange, som den aktuelle side har oprettet."
+              "labelDa": "clear() fjerner kun lagerposter, som den aktuelle side har oprettet."
             }
           ],
           "grading": {
@@ -92140,8 +93408,8 @@
           ],
           "prompt": "What is logged?",
           "promptDa": "Hvad bliver logget?",
-          "explanation": "The object is saved as JSON text and parsed back into an object, so loaded?.theme is \"dark\". The optional chain is safe because loaded is checked for null first.",
-          "explanationDa": "Objektet gemmes som JSON-tekst og parses tilbage til et objekt, så loaded?.theme er \"dark\". Den valgfri kæde er sikker, fordi loaded først er kontrolleret for null.",
+          "explanation": "The object is saved as JSON text and parsed back into an object, so loaded?.theme is \"dark\". The conditional checks raw for null before parsing, and the optional chain handles a nullish loaded.",
+          "explanationDa": "Objektet gemmes som JSON-tekst og parses tilbage til et objekt, så loaded?.theme er \"dark\". Betingelsen kontrollerer raw for null, før den parser, og den valgfri kæde håndterer en nullish loaded.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Objects and arrays",
           "provenance": {
@@ -92664,8 +93932,8 @@
           ],
           "prompt": "In a \"storage\" listener, match each property to what it tells you.",
           "promptDa": "I en \"storage\"-lytter, match hver egenskab med, hvad den fortæller dig.",
-          "explanation": "key names the changed entry, newValue holds the new string and oldValue the previous one.",
-          "explanationDa": "key navngiver den ændrede indgang, newValue indeholder den nye streng, og oldValue den forrige.",
+          "explanation": "key names the storage entry that changed and is null for clear(). newValue is the new string, or null when the entry was removed or storage was cleared. oldValue is the previous string, or null when the entry is new.",
+          "explanationDa": "key navngiver den ændrede lagerpost og er null ved clear(). newValue er den nye streng eller null, når lagerposten blev fjernet eller storage blev tømt. oldValue er den forrige streng eller null, når lagerposten er ny.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "The `storage` event",
           "provenance": {
@@ -92783,7 +94051,7 @@
           "prompt": "A classmate suggests saving the user’s password in localStorage so the login form can fill it in again. Why is that a bad idea?",
           "promptDa": "En medstuderende foreslår at gemme brugerens adgangskode i localStorage, så login-formularen kan udfylde den igen. Hvorfor er det en dårlig idé?",
           "explanation": "Web Storage gives no protection against other scripts on the page or against someone inspecting the entries, so secrets must not be stored there.",
-          "explanationDa": "Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på indgangene, så hemmeligheder må ikke gemmes der.",
+          "explanationDa": "Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på lagerposterne, så hemmeligheder må ikke gemmes der.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Visibility and security",
           "provenance": {
@@ -92798,7 +94066,7 @@
             {
               "id": "option-1",
               "label": "Any script on the same page can read the value, and the developer tools can show and edit the stored entries.",
-              "labelDa": "Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte indgange."
+              "labelDa": "Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte lagerposter."
             },
             {
               "id": "option-2",
@@ -92829,9 +94097,9 @@
             "web1.json"
           ],
           "prompt": "You want to see and edit the entries the app has saved. Where in the browser developer tools do you look?",
-          "promptDa": "Du vil se og redigere de indgange, appen har gemt. Hvor i browserens udviklerværktøjer kigger du?",
+          "promptDa": "Du vil se og redigere de lagerposter, appen har gemt. Hvor i browserens udviklerværktøjer kigger du?",
           "explanation": "The Application/Storage panel shows the stored entries and lets you edit them; the other panels cover network traffic, performance and audits.",
-          "explanationDa": "Panelet Application (Storage) viser de gemte indgange og lader dig redigere dem; de andre paneler dækker netværkstrafik, ydelse og revisioner.",
+          "explanationDa": "Panelet Application (Storage) viser de gemte lagerposter og lader dig redigere dem; de andre paneler dækker netværkstrafik, ydelse og revisioner.",
           "noteId": "web.js.25-storage-api",
           "noteSection": "Visibility and security",
           "provenance": {
@@ -93562,10 +94830,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "Complete the return so both loads start at the same time, and loadPage() waits for both.",
-          "promptDa": "Udfyld return-sætningen, så begge indlæsninger starter på samme tid, og loadPage() venter på begge.",
-          "explanation": "Starting both promises and awaiting Promise.all() lets them run together; sequential awaits would start the second only after the first finished.",
-          "explanationDa": "At starte begge løfter og afvente Promise.all() lader dem køre sammen; sekventielle awaits ville først starte den anden, når den første var færdig.",
+          "prompt": "Complete the return so both loads start without waiting for the first, and loadPage() waits for both.",
+          "promptDa": "Udfyld return-sætningen, så begge indlæsninger starter uden at vente på den første, og loadPage() venter på begge.",
+          "explanation": "The calls are evaluated in order, and their asynchronous work can overlap. Promise.all() waits for both on the success path and can reject early if one fails; sequential awaits would start the second only after the first finished.",
+          "explanationDa": "Kaldene evalueres i rækkefølge, og deres asynkrone arbejde kan overlappe. Promise.all() venter på begge, når det lykkes, og kan afvise tidligt, hvis ét fejler; sekventielle awaits ville først starte den anden, når den første var færdig.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Sequential and concurrent operations",
           "provenance": {
@@ -93713,10 +94981,10 @@
           "topics": [
             "web1.fetch-api"
           ],
-          "prompt": "Complete the return so every item starts loading at the same time, and loadAll() waits for all of them.",
-          "promptDa": "Udfyld return-sætningen, så alle elementer begynder at blive indlæst på samme tid, og loadAll() venter på alle.",
-          "explanation": "map() calls loadItem for every id immediately and collects the promises; Promise.all() then waits for all of them at once.",
-          "explanationDa": "map() kalder loadItem for hvert id med det samme og samler løfterne; Promise.all() venter derefter på alle på én gang.",
+          "prompt": "Complete the return so every item starts loading without waiting for the previous one, and loadAll() waits for all of them.",
+          "promptDa": "Udfyld return-sætningen, så alle elementer begynder at blive indlæst uden at vente på det forrige, og loadAll() venter på alle.",
+          "explanation": "map() calls loadItem for every id immediately and collects the promises, so their work can overlap; Promise.all() waits for all of them at once and rejects early if one fails.",
+          "explanationDa": "map() kalder loadItem for hvert id med det samme og samler løfterne, så deres arbejde kan overlappe; Promise.all() venter på alle på én gang og afviser tidligt, hvis ét fejler.",
           "noteId": "web.js.27-async-and-await",
           "noteSection": "Awaiting inside loops",
           "provenance": {
@@ -95255,10 +96523,10 @@
           "topics": [
             "web1.js-dates-regex-timers"
           ],
-          "prompt": "stopPolling() should prevent every future poll. As written, polling continues forever after it is called. Mark the line with the bug.",
-          "promptDa": "stopPolling() skal forhindre enhver fremtidig polling. Som skrevet fortsætter pollingen for altid, efter den er kaldt. Markér linjen med fejlen.",
-          "explanation": "The finally block schedules the next poll without checking stopped, so a new timer replaces the cleared one. Guard it: if (!stopped) timerId = setTimeout(poll, 5000);",
-          "explanationDa": "Finally-blokken planlægger den næste poll uden at kontrollere stopped, så en ny timer erstatter den annullerede. Sæt en betingelse: if (!stopped) timerId = setTimeout(poll, 5000);",
+          "prompt": "stopPolling() is called while a request is in flight. Polling then continues forever. Mark the line with the bug.",
+          "promptDa": "stopPolling() kaldes, mens en anmodning er undervejs. Pollingen fortsætter derefter for altid. Markér linjen med fejlen.",
+          "explanation": "The finally block schedules the next poll without checking stopped, so even a stop during the request is followed by a new timer. Guard it: if (!stopped) timerId = setTimeout(poll, 5000);",
+          "explanationDa": "Finally-blokken planlægger den næste poll uden at kontrollere stopped, så selv en stop under anmodningen følges op af en ny timer. Sæt en betingelse: if (!stopped) timerId = setTimeout(poll, 5000);",
           "noteId": "web.js.29-timing-functions",
           "noteSection": "Asynchronous polling",
           "provenance": {
@@ -95441,8 +96709,8 @@
           ],
           "prompt": "Match each scheduling line to its behaviour in a polling loop.",
           "promptDa": "Match hver planlægningslinje med dens adfærd i en polling-løkke.",
-          "explanation": "Scheduling the next timeout after completion prevents overlap; a plain interval keeps its spacing even during slow requests; clearTimeout cancels the pending timer.",
-          "explanationDa": "At planlægge den næste timeout efter fuldførelse forhindrer overlap; et almindeligt interval beholder sin rytme, selv under langsomme anmodninger; clearTimeout annullerer den ventende timer.",
+          "explanation": "Scheduling the next timeout after completion prevents overlap; an interval schedules callbacks periodically without waiting for the request, so its spacing is not guaranteed; clearTimeout cancels the pending timer.",
+          "explanationDa": "At planlægge den næste timeout efter fuldførelse forhindrer overlap; et almindeligt interval planlægger tilbagekald periodisk uden at vente på anmodningen, så afstanden mellem dem er ikke garanteret; clearTimeout annullerer den ventende timer.",
           "noteId": "web.js.29-timing-functions",
           "noteSection": "Asynchronous polling",
           "provenance": {
@@ -95484,7 +96752,7 @@
             {
               "id": "target-1",
               "label": "The next poll starts only after the current one settles",
-              "labelDa": "Næste poll starter først, efter den aktuelle er opgjort"
+              "labelDa": "Næste poll starter først, når anmodningen er afsluttet"
             }
           ],
           "oneToOne": true,
@@ -97410,6 +98678,59 @@
               "id": "option-4",
               "label": "The href is resolved relative to the HTML document’s URL.",
               "labelDa": "href fortolkes i forhold til HTML-dokumentets URL."
+            }
+          ],
+          "grading": {
+            "mode": "all",
+            "maxPoints": 1,
+            "expected": [
+              "option-1",
+              "option-2",
+              "option-4"
+            ]
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.01-basics.external-href-base-url",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "Which statements about an external stylesheet and its link URLs are true? Select all that apply.",
+          "promptDa": "Hvilke udsagn om et eksternt stylesheet og dets link-URL’er passer? Vælg alle, der passer.",
+          "explanation": "The .css file contains rules, not a <style> element; sharing and caching are the point of the external file. A relative href resolves against the document’s base URL, which is its own URL unless a <base href> changes it.",
+          "explanationDa": ".css-filen indeholder regler, ikke et <style>-element; deling og caching er netop meningen med den eksterne fil. En relativ href opløses ud fra dokumentets base-URL, som er dokumentets egen URL, medmindre et <base href> ændrer den.",
+          "noteId": "web.css.01-basics",
+          "noteSection": "External stylesheets",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/01 CSS Basics.md"
+            ]
+          },
+          "type": "multi-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Several pages can share the same file.",
+              "labelDa": "Flere sider kan dele samme fil."
+            },
+            {
+              "id": "option-2",
+              "label": "The browser can cache the stylesheet between pages.",
+              "labelDa": "Browseren kan cache stylesheetet på tværs af sider."
+            },
+            {
+              "id": "option-3",
+              "label": "The .css file must wrap its rules in a <style> element.",
+              "labelDa": ".css-filen skal pakke sine regler ind i et <style>-element."
+            },
+            {
+              "id": "option-4",
+              "label": "Without a <base href>, a relative href resolves against the document’s URL.",
+              "labelDa": "Uden <base href> opløses en relativ href ud fra dokumentets URL."
             }
           ],
           "grading": {
@@ -102254,6 +103575,7 @@
               "id": "web1.p10.mat.preview",
               "type": "browser-preview",
               "title": "Browser window before JavaScript",
+              "titleDa": "Browservindue før JavaScript",
               "tiles": [
                 {
                   "id": "web1.p10.preview.heading",

@@ -1,8 +1,96 @@
-import { poolBuilder } from '../builders';
+import { poolBuilder, type AnnotateArgs, type CategoriseArgs, type TypedArgs } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.18-while-loops';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s05']);
+
+const positiveNumberCondition = {
+  slug: 'positive-number-condition',
+  section: 'Do-While Loop',
+  prompt: {
+    en: 'Complete the condition so the user is asked again until a positive number is entered. Zero and negative numbers must repeat the loop.',
+    da: 'Fuldfør betingelsen, så brugeren bliver spurgt igen, indtil et positivt tal indtastes. Nul og negative tal skal gentage løkken.',
+  },
+  code: 'int number;\ndo {\n    number = Integer.parseInt(IO.readln("Enter a positive number: "));\n} while ({{answer}});',
+  expected: 'number <= 0',
+  alternatives: ['number < 1', '0 >= number', '1 > number'],
+  codeCheck:
+    'public class Main {\n    static int ask(int[] values) {\n        int index = 0;\n        int number;\n        do {\n            number = values[index];\n            index++;\n            if (index > values.length) throw new AssertionError("runaway");\n        } while ({{answer}});\n        return number;\n    }\n\n    public static void main(String[] args) {\n        if (ask(new int[] {7}) != 7) throw new AssertionError("positive first");\n        if (ask(new int[] {-1, 0, 4}) != 4) throw new AssertionError("negative and zero");\n        if (ask(new int[] {0, 0, 2}) != 2) throw new AssertionError("zeroes");\n    }\n}',
+  explanation: {
+    en: 'The loop must repeat while the value is not positive, which is the same as number <= 0. That covers both zero and negative values; number < 0 would accept zero.',
+    da: 'Løkken skal gentages, så længe værdien ikke er positiv, hvilket er det samme som number <= 0. Det dækker både nul og negative værdier; number < 0 ville acceptere nul.',
+  },
+} satisfies TypedArgs;
+
+const evenNumbersSkipped = {
+  slug: 'even-numbers-skipped',
+  section: 'Continue',
+  prompt: {
+    en: 'Complete the condition so the loop adds only the odd numbers from 1 to 10 and skips the even ones. sum starts at 0.',
+    da: 'Fuldfør betingelsen, så løkken kun lægger de ulige tal fra 1 til 10 sammen og springer de lige tal over. sum starter på 0.',
+  },
+  code: 'int sum = 0;\nfor (int i = 1; i <= 10; i++) {\n    if ({{answer}}) {\n        continue;\n    }\n    sum += i;\n}',
+  expected: 'i % 2 == 0',
+  alternatives: ['0 == i % 2', 'i % 2 != 1', 'i % 2 < 1'],
+  codeCheck:
+    'public class Main {\n    static int oddSum() {\n        int sum = 0;\n        for (int i = 1; i <= 10; i++) {\n            if ({{answer}}) {\n                continue;\n            }\n            sum += i;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        if (oddSum() != 25) throw new AssertionError("odd sum " + oddSum());\n    }\n}',
+  explanation: {
+    en: 'An even number has remainder 0 when divided by 2, so i % 2 == 0 identifies the values to skip. continue then leaves that iteration, and the sum becomes 1 + 3 + 5 + 7 + 9 = 25.',
+    da: 'Et lige tal har resten 0 ved division med 2, så i % 2 == 0 udpeger de værdier, der skal springes over. continue forlader derefter gennemløbet, og summen bliver 1 + 3 + 5 + 7 + 9 = 25.',
+  },
+} satisfies TypedArgs;
+
+const sortBreakContinue: CategoriseArgs = {
+  slug: 'sort-break-continue',
+  section: '`break` vs `continue`',
+  prompt: {
+    en: 'Sort each description under the keyword it describes.',
+    da: 'Sortér hver beskrivelse under det nøgleord, den beskriver.',
+  },
+  categories: [
+    { en: 'break', da: 'break' },
+    { en: 'continue', da: 'continue' },
+  ],
+  items: [
+    [{ en: 'Exits the loop completely', da: 'Forlader løkken helt' }, 0],
+    [{ en: 'Skips the rest of the current iteration', da: 'Springer resten af det aktuelle gennemløb over' }, 1],
+    [{ en: 'Ends an intentional while (true) loop', da: 'Afslutter en bevidst while (true)-løkke' }, 0],
+    [{ en: 'Jumps back to the condition in a while loop', da: 'Springer tilbage til betingelsen i en while-løkke' }, 1],
+    [{ en: 'The loop keeps running with the next iteration', da: 'Løkken fortsætter med det næste gennemløb' }, 1],
+    [{ en: 'The code after the loop runs next', da: 'Koden efter løkken kører derefter' }, 0],
+  ],
+  explanation: {
+    en: 'break leaves the loop, so the first statement after it runs next. continue only ends the current pass and returns to the loop condition, so the loop keeps going.',
+    da: 'break forlader løkken, så den første sætning efter den kører derefter. continue afslutter kun det aktuelle gennemløb og vender tilbage til løkkens betingelse, så løkken fortsætter.',
+  },
+};
+
+const rolesInValidationLoop: AnnotateArgs = {
+  slug: 'roles-in-validation-loop',
+  section: '`break` vs `continue`',
+  prompt: {
+    en: 'Label the role of each marked part of this input-validation loop.',
+    da: 'Sæt den rigtige rolle på hver markeret del af denne valideringsløkke.',
+  },
+  code: 'int attempts = 0;\n\nwhile (attempts < 5) {\n    attempts++;\n\n    int number = Integer.parseInt(IO.readln("Enter a number between 1 and 100: "));\n\n    if (number < 1 || number > 100) {\n        IO.println("Invalid input.");\n        continue;\n    }\n\n    IO.println("Valid number: " + number);\n    break;\n}',
+  targets: [
+    { text: 'attempts++', label: 'the counter update' },
+    { text: 'continue', label: 'invalid input' },
+    { text: 'break', label: 'valid input' },
+  ],
+  annotations: [
+    { en: 'Counts the attempt before any checks', da: 'Tæller forsøget, før der kontrolleres noget' },
+    { en: 'Skips an invalid value and starts the next pass', da: 'Springer en ugyldig værdi over og starter næste gennemløb' },
+    { en: 'Ends the loop as soon as the input is valid', da: 'Afslutter løkken, så snart indtastningen er gyldig' },
+  ],
+  answers: [0, 1, 2],
+  explanation: {
+    en: 'The counter is updated first so no attempt is missed. continue rejects only the invalid value and the loop keeps asking, while break ends the loop once a valid number has been printed.',
+    da: 'Tælleren opdateres først, så intet forsøg går tabt. continue afviser kun den ugyldige værdi, og løkken bliver ved med at spørge, mens break afslutter løkken, når et gyldigt tal er udskrevet.',
+  },
+};
 
 export const pool: NotePool = {
   noteId,
@@ -66,16 +154,16 @@ export const pool: NotePool = {
       code: 'int i = 1;\nwhile (i <= 5) {\n    System.out.println(i);\n    i--;\n}',
       line: 4,
       explanation: {
-        en: 'i-- counts down. The condition stays true until i falls below Integer.MIN_VALUE and wraps around. Use i++ to count up, so the loop stops when i reaches 6.',
-        da: 'i-- tæller ned. Betingelsen bliver først falsk, når i når Integer.MIN_VALUE og næste nedtælling får værdien til at springe til Integer.MAX_VALUE. Brug i++ for at tælle op, så løkken stopper, når i bliver 6.',
+        en: 'i-- counts down, so the loop prints 1, 0, -1, … After Integer.MIN_VALUE, i-- wraps to Integer.MAX_VALUE and the condition i <= 5 becomes false. Use i++ to count up, so the loop stops when i reaches 6.',
+        da: 'i-- tæller ned, så løkken udskriver 1, 0, -1, … Efter Integer.MIN_VALUE springer i-- til Integer.MAX_VALUE, og betingelsen i <= 5 bliver falsk. Brug i++ for at tælle op, så løkken stopper, når i bliver 6.',
       },
     }),
     b.single({
       slug: 'hello-world-case-sensitive',
       section: 'While with User Input',
       prompt: {
-        en: 'The user types hello world in lowercase. What happens in this loop?',
-        da: 'Brugeren skriver hello world med små bogstaver. Hvad sker der i denne løkke?',
+        en: 'The user types hello world in lowercase, and each read returns a non-null String. What happens in this loop?',
+        da: 'Brugeren skriver hello world med små bogstaver, og hver læsning returnerer en ikke-null String. Hvad sker der i denne løkke?',
       },
       code: 'boolean keepGoing = true;\n\nwhile (keepGoing) {\n    String input = IO.readln("Enter \'Hello World\': ");\n\n    if (input.equals("Hello World")) {\n        keepGoing = false;\n    } else {\n        IO.println("Incorrect input, try again.");\n    }\n}',
       options: [
@@ -86,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'String.equals compares the characters exactly, including case. Only the exact text Hello World sets keepGoing to false; other input takes the else branch and repeats.',
-        da: 'String.equals sammenligner tegnene præcist, også store og små bogstaver. Kun den præcise tekst Hello World sætter keepGoing til false; enhver anden indtastning tager else-grenen og gentages.',
+        en: 'String.equals compares the characters exactly, including case. Only the exact text Hello World sets keepGoing to false; other input takes the else branch and repeats. Each read here returns a non-null String; at the end of the input IO.readln can return null, and then input.equals would throw a NullPointerException.',
+        da: 'String.equals sammenligner tegnene præcist, også store og små bogstaver. Kun den præcise tekst Hello World sætter keepGoing til false; enhver anden indtastning tager else-grenen og gentages. Hver læsning giver her en ikke-null String; ved slutningen af inputtet kan IO.readln returnere null, og så ville input.equals kaste en NullPointerException.',
       },
     }),
     b.match({
@@ -103,11 +191,11 @@ export const pool: NotePool = {
         [{ code: 'i++' }, { en: 'Update: moves i towards the end of the loop', da: 'Opdatering: flytter i mod slutningen af løkken' }],
       ],
       explanation: {
-        en: 'A while loop needs the same three parts as a for loop: an initialization before the loop, a condition in the header and an update that eventually makes the condition false.',
-        da: 'En while-løkke har brug for de samme tre dele som en for-løkke: en initialisering før løkken, en betingelse i hovedet og en opdatering, som til sidst gør betingelsen falsk.',
+        en: 'The shown counting loop has the same three parts as a for loop: an initialization before the loop, a condition in the header and an update that eventually makes the condition false. In general the initialization and the update are optional, and the loop can also end with a break, a return or an exception.',
+        da: 'Den viste tælleløkke har de samme tre dele som en for-løkke: en initialisering før løkken, en betingelse i hovedet og en opdatering, som til sidst gør betingelsen falsk. Generelt er initialiseringen og opdateringen valgfrie, og løkken kan også slutte med en break, en return eller en undtagelse.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'while-semantics',
       section: 'While with User Input',
       prompt: {
@@ -123,6 +211,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'The condition is tested first, so a while loop may run zero times; only a do-while guarantees one pass. If nothing changes the condition, it stays true and the loop never ends.',
         da: 'Betingelsen testes først, så en while-løkke kan køre nul gange; kun en do-while garanterer ét gennemløb. Hvis intet ændrer betingelsen, forbliver den sand, og løkken slutter aldrig.',
+      },
+    })),
+    b.matrix({
+      slug: 'while-semantics-condition-check',
+      section: 'While with User Input',
+      prompt: {
+        en: 'Which statements about when a while loop runs or ends are true?',
+        da: 'Hvilke udsagn om, hvornår en while-løkke kører eller slutter, er sande?',
+      },
+      rows: [
+        [{ en: 'The condition is checked before the body runs.', da: 'Betingelsen kontrolleres, før løkkeblokken kører.' }, 0],
+        [{ en: 'The loop ends if the condition evaluates to false.', da: 'Løkken slutter, hvis betingelsen evalueres til false.' }, 0],
+        [{ en: 'A while loop always runs its body at least once.', da: 'En while-løkke kører altid sin løkkeblok mindst én gang.' }, 1],
+        [{ en: 'Without anything changing the condition, the loop can run forever.', da: 'Uden at noget ændrer betingelsen, kan løkken køre for evigt.' }, 0],
+      ],
+      explanation: {
+        en: 'The condition is tested first, so the body may run zero times. A false condition ends the loop at the next check. If the condition remains true and nothing else exits the loop, it keeps running.',
+        da: 'Betingelsen testes først, så løkkeblokken kan køre nul gange. Hvis betingelsen er falsk ved næste kontrol, stopper løkken. Hvis betingelsen forbliver sand, og intet andet afslutter løkken, fortsætter den.',
       },
     }),
     b.bug({
@@ -189,8 +295,8 @@ export const pool: NotePool = {
       slug: 'break-facts',
       section: '`break`',
       prompt: {
-        en: 'Which statements about break are correct? Select all that apply.',
-        da: 'Hvilke udsagn om break er korrekte? Vælg alle, der passer.',
+        en: 'Which statements describe an unlabeled break directly inside a loop, with no switch around it? Select all that apply.',
+        da: 'Hvilke udsagn beskriver en break uden label direkte i en løkke, hvor den ikke står i en switch? Vælg alle, der passer.',
       },
       options: [
         { en: 'It exits the loop immediately, even when the condition is still true.', da: 'Den forlader løkken med det samme, også når betingelsen stadig er sand.' },
@@ -201,16 +307,16 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'break leaves the nearest loop at once, which is how an intentional infinite loop is ended and how a search stops early. Skipping one iteration is continue, and break does not end the program.',
-        da: 'break forlader den nærmeste løkke med det samme, og det er både måden en bevidst uendelig løkke afsluttes på, og måden en søgning stopper tidligt. At springe ét gennemløb over er continue, og break afslutter ikke programmet.',
+        en: 'break leaves the nearest loop or switch statement at once, which is how an intentional infinite loop is ended and how a search stops early. Skipping one iteration is continue, and break does not end the program.',
+        da: 'break forlader den nærmeste løkke eller switch-sætning med det samme, og det er både måden en bevidst uendelig løkke afsluttes på, og måden en søgning stopper tidligt. At springe ét gennemløb over er continue, og break afslutter ikke programmet.',
       },
     }),
     b.typed({
       slug: 'break-at-hundred',
       section: '`break`',
       prompt: {
-        en: 'Write the statement that leaves the loop once total has reached 100, so the program prints 100. Use braces.',
-        da: 'Skriv sætningen, der forlader løkken, når total er nået op på 100, så programmet udskriver 100. Brug klammer.',
+        en: 'Write the statement that leaves the loop once total has reached 100, so the program prints 100.',
+        da: 'Skriv sætningen, der forlader løkken, når total er nået op på 100, så programmet udskriver 100.',
       },
       code: 'int total = 0;\nwhile (true) {\n    total += 25;\n{{answer}}\n}\nSystem.out.println(total);',
       expected: 'if (total >= 100) { break; }',
@@ -226,8 +332,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static int run() {\n        int total = 0;\n        while (true) {\n            total += 25;\n            if (total > 500) throw new AssertionError("runaway");\n            {{answer}}\n        }\n        return total;\n    }\n\n    public static void main(String[] args) {\n        if (run() != 100) throw new AssertionError("total " + run());\n    }\n}',
       explanation: {
-        en: 'The loop adds 25 each pass, so total is 100 on the fourth pass. Testing total >= 100 and breaking then stops the loop at exactly 100; testing after the next addition would overshoot.',
-        da: 'Løkken lægger 25 til i hvert gennemløb, så total er 100 i det fjerde gennemløb. Testen total >= 100 og derefter break stopper løkken præcis ved 100; en test efter den næste tilføjelse ville skyde over.',
+        en: 'The loop adds 25 each pass, so total is 100 on the fourth pass. Testing total >= 100 and breaking then stops the loop at exactly 100; testing after the next addition would overshoot. Because the increment is 25, total == 100 works just as well here.',
+        da: 'Løkken lægger 25 til i hvert gennemløb, så total er 100 i det fjerde gennemløb. Testen total >= 100 og derefter break stopper løkken præcis ved 100; en test efter den næste tilføjelse ville skyde over. Fordi incrementet er 25, virker total == 100 lige så godt her.',
       },
     }),
     b.output({
@@ -245,8 +351,8 @@ export const pool: NotePool = {
       slug: 'break-on-valid-input',
       section: '`break`',
       prompt: {
-        en: 'This loop asks for a number between 1 and 100, at most five times. Why is break used after the valid number is printed?',
-        da: 'Denne løkke spørger efter et tal mellem 1 og 100, højst fem gange. Hvorfor bruges break, efter det gyldige tal er udskrevet?',
+        en: 'Assume every input line can be parsed as an int. This loop asks for a number between 1 and 100 at most five times. Why is break used after the valid number is printed?',
+        da: 'Antag, at hver indtastet linje kan læses som en int. Løkken beder højst fem gange om et tal mellem 1 og 100. Hvorfor bruges break, efter at det gyldige tal er udskrevet?',
       },
       code: 'int attempts = 0;\n\nwhile (attempts < 5) {\n    attempts++;\n    int number = Integer.parseInt(IO.readln("Enter a number between 1 and 100: "));\n\n    if (number < 1 || number > 100) {\n        IO.println("Invalid input.");\n        continue;\n    }\n\n    IO.println("Valid number: " + number);\n    break;\n}',
       options: [
@@ -307,29 +413,22 @@ export const pool: NotePool = {
         da: 'En do-while slutter med et semikolon efter betingelsen: } while (i <= 3); Uden det forventer compileren mere kode, så programmet kompilerer ikke.',
       },
     }),
+    retire(b.typed(positiveNumberCondition)),
     b.typed({
-      slug: 'positive-number-condition',
-      section: 'Do-While Loop',
+      ...positiveNumberCondition,
+      slug: 'positive-number-condition-equivalents',
       prompt: {
-        en: 'Complete the condition so the user is asked again until a positive number is entered. Zero and negative numbers must repeat the loop.',
-        da: 'Fuldfør betingelsen, så brugeren bliver spurgt igen, indtil et positivt tal indtastes. Nul og negative tal skal gentage løkken.',
+        en: 'Assume every input line can be parsed as an int. Complete the condition so that zero and negative values make the loop ask again and positive values end the loop.',
+        da: 'Antag, at hver indtastet linje kan læses som en int. Fuldfør betingelsen, så løkken spørger igen ved nul og negative tal, men stopper ved positive tal.',
       },
-      code: 'int number;\ndo {\n    number = Integer.parseInt(IO.readln("Enter a positive number: "));\n} while ({{answer}});',
-      expected: 'number <= 0',
-      alternatives: ['number < 1', '0 >= number', '1 > number'],
-      codeCheck:
-        'public class Main {\n    static int ask(int[] values) {\n        int index = 0;\n        int number;\n        do {\n            number = values[index];\n            index++;\n            if (index > values.length) throw new AssertionError("runaway");\n        } while ({{answer}});\n        return number;\n    }\n\n    public static void main(String[] args) {\n        if (ask(new int[] {7}) != 7) throw new AssertionError("positive first");\n        if (ask(new int[] {-1, 0, 4}) != 4) throw new AssertionError("negative and zero");\n        if (ask(new int[] {0, 0, 2}) != 2) throw new AssertionError("zeroes");\n    }\n}',
-      explanation: {
-        en: 'The loop must repeat while the value is not positive, which is the same as number <= 0. That covers both zero and negative values; number < 0 would accept zero.',
-        da: 'Løkken skal gentages, så længe værdien ikke er positiv, hvilket er det samme som number <= 0. Det dækker både nul og negative værdier; number < 0 ville acceptere nul.',
-      },
+      alternatives: [...positiveNumberCondition.alternatives, '!(number > 0)'],
     }),
     b.match({
       slug: 'validation-steps',
       section: 'Do-While Loop',
       prompt: {
-        en: 'Match each part of this validation loop with what it does.',
-        da: 'Match hver del af denne valideringsløkke med det, den gør.',
+        en: 'Assume every input line can be parsed as an int. Match each part of the loop with its role.',
+        da: 'Antag, at hver indtastet linje kan læses som en int. Match hver del af løkken med dens rolle.',
       },
       pairs: [
         [{ code: 'do {' }, { en: 'The body runs before the condition is checked', da: 'Kroppen kører, før betingelsen kontrolleres' }],
@@ -341,7 +440,7 @@ export const pool: NotePool = {
         da: 'Do-while spørger mindst én gang, læser en ny værdi i hvert gennemløb og gentages, så længe værdien er ugyldig. Semikolonet efter betingelsen er en del af do-while-syntaksen.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'while-vs-do-while',
       section: 'Do-While Loop',
       prompt: {
@@ -363,6 +462,29 @@ export const pool: NotePool = {
         en: 'A while loop tests first, so it can run zero times and is the common choice. A do-while runs first and tests afterwards, so it always runs at least once, and its header ends with a semicolon.',
         da: 'En while-løkke tester først, så den kan køre nul gange, og den er det almindelige valg. En do-while kører først og tester bagefter, så den kører altid mindst én gang, og dens hoved slutter med et semikolon.',
       },
+    })),
+    b.matrix({
+      slug: 'while-vs-do-while-condition-placement',
+      section: 'Do-While Loop',
+      prompt: {
+        en: 'Match each property with while or do-while.',
+        da: 'Match hver egenskab med while eller do-while.',
+      },
+      rows: [
+        [{ en: 'Checks the condition before the body runs', da: 'Kontrollerer betingelsen, før løkkeblokken kører' }, 0],
+        [{ en: 'Enters the body at least once', da: 'Går ind i løkkeblokken mindst én gang' }, 1],
+        [{ en: 'Requires a semicolon after the condition’s closing parenthesis', da: 'Kræver et semikolon efter betingelsens afsluttende parentes' }, 1],
+        [{ en: 'Checks the condition after the body completes normally', da: 'Kontrollerer betingelsen, efter at løkkeblokken er kørt færdig' }, 1],
+        [{ en: 'Can skip the body entirely if the condition starts false', da: 'Kan springe løkkeblokken helt over, hvis betingelsen er falsk fra starten' }, 0],
+      ],
+      columns: [
+        { en: 'while', da: 'while' },
+        { en: 'do-while', da: 'do-while' },
+      ],
+      explanation: {
+        en: 'A while loop checks the condition before entering the body, so it may run zero times. A do-while enters the body first and checks the condition after the body runs normally or reaches a continue for that loop.',
+        da: 'En while-løkke kontrollerer betingelsen, før løkkeblokken kører, så den kan køre nul gange. En do-while går først ind i løkkeblokken og kontrollerer betingelsen bagefter, når blokken er kørt færdig, eller en continue for den løkke nås.',
+      },
     }),
     b.single({
       slug: 'not-equals-keeps-asking',
@@ -380,8 +502,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The condition is true while the input is not Hello World, so Hi repeats the loop. After the correct text the condition becomes false, the loop ends and Success! is printed.',
-        da: 'Betingelsen er sand, så længe indtastningen ikke er Hello World, så Hi gentager løkken. Efter den korrekte tekst bliver betingelsen falsk, løkken slutter, og Success! udskrives.',
+        en: 'The condition is true for Hi, so the loop asks again. For Hello World it is false, so the loop ends and prints Success! Both reads return strings here; if IO.readln returned null at end of input, input.equals would throw a NullPointerException.',
+        da: 'For Hi er betingelsen sand, så løkken spørger igen. For Hello World er den falsk, så løkken stopper og udskriver Success! Begge indlæsninger giver her en streng. Hvis IO.readln returnerede null ved inputtets afslutning, ville input.equals udløse en NullPointerException.',
       },
     }),
 
@@ -417,22 +539,15 @@ export const pool: NotePool = {
         da: 'continue springer kun det negative tal over, så løkken læser stadig alle fire værdier. Summen er 5 + 4 + 2 = 11; 8 ville betyde, at det negative tal blev trukket fra, og 5 ville betyde, at løkken var stoppet ved det.',
       },
     }),
+    retire(b.typed(evenNumbersSkipped)),
     b.typed({
-      slug: 'even-numbers-skipped',
-      section: 'Continue',
+      ...evenNumbersSkipped,
+      slug: 'even-numbers-skipped-equivalents',
       prompt: {
-        en: 'Complete the condition so the loop adds only the odd numbers from 1 to 10 and skips the even ones. sum starts at 0.',
-        da: 'Fuldfør betingelsen, så løkken kun lægger de ulige tal fra 1 til 10 sammen og springer de lige tal over. sum starter på 0.',
+        en: 'Fill in a condition that detects even values of i, so only the odd integers from 1 through 10 are added to sum.',
+        da: 'Skriv en betingelse, der genkender lige værdier af i, så kun de ulige heltal fra 1 til og med 10 lægges til sum.',
       },
-      code: 'int sum = 0;\nfor (int i = 1; i <= 10; i++) {\n    if ({{answer}}) {\n        continue;\n    }\n    sum += i;\n}',
-      expected: 'i % 2 == 0',
-      alternatives: ['0 == i % 2', 'i % 2 != 1', 'i % 2 < 1'],
-      codeCheck:
-        'public class Main {\n    static int oddSum() {\n        int sum = 0;\n        for (int i = 1; i <= 10; i++) {\n            if ({{answer}}) {\n                continue;\n            }\n            sum += i;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        if (oddSum() != 25) throw new AssertionError("odd sum " + oddSum());\n    }\n}',
-      explanation: {
-        en: 'An even number has remainder 0 when divided by 2, so i % 2 == 0 identifies the values to skip. continue then leaves that iteration, and the sum becomes 1 + 3 + 5 + 7 + 9 = 25.',
-        da: 'Et lige tal har resten 0 ved division med 2, så i % 2 == 0 udpeger de værdier, der skal springes over. continue forlader derefter gennemløbet, og summen bliver 1 + 3 + 5 + 7 + 9 = 25.',
-      },
+      alternatives: [...evenNumbersSkipped.alternatives, '!(i % 2 == 1)'],
     }),
     b.output({
       slug: 'continue-still-steps',
@@ -499,28 +614,25 @@ export const pool: NotePool = {
     }),
 
     // `break` vs `continue`
+    retire(b.categorise(sortBreakContinue)),
     b.categorise({
-      slug: 'sort-break-continue',
-      section: '`break` vs `continue`',
+      ...sortBreakContinue,
+      slug: 'sort-break-continue-condition-check',
       prompt: {
-        en: 'Sort each description under the keyword it describes.',
-        da: 'Sortér hver beskrivelse under det nøgleord, den beskriver.',
+        en: 'In a while loop, which descriptions fit break and which fit continue?',
+        da: 'Hvilke beskrivelser passer til break, og hvilke passer til continue i en while-løkke?',
       },
-      categories: [
-        { en: 'break', da: 'break' },
-        { en: 'continue', da: 'continue' },
-      ],
       items: [
         [{ en: 'Exits the loop completely', da: 'Forlader løkken helt' }, 0],
         [{ en: 'Skips the rest of the current iteration', da: 'Springer resten af det aktuelle gennemløb over' }, 1],
         [{ en: 'Ends an intentional while (true) loop', da: 'Afslutter en bevidst while (true)-løkke' }, 0],
         [{ en: 'Jumps back to the condition in a while loop', da: 'Springer tilbage til betingelsen i en while-løkke' }, 1],
-        [{ en: 'The loop keeps running with the next iteration', da: 'Løkken fortsætter med det næste gennemløb' }, 1],
+        [{ en: 'Starts the next iteration only if the condition is true at the next check', da: 'Starter kun næste gennemløb, hvis betingelsen er sand, når den kontrolleres igen' }, 1],
         [{ en: 'The code after the loop runs next', da: 'Koden efter løkken kører derefter' }, 0],
       ],
       explanation: {
-        en: 'break leaves the loop, so the first statement after it runs next. continue only ends the current pass and returns to the loop condition, so the loop keeps going.',
-        da: 'break forlader løkken, så den første sætning efter den kører derefter. continue afslutter kun det aktuelle gennemløb og vender tilbage til løkkens betingelse, så løkken fortsætter.',
+        en: 'break exits the loop directly. continue ends the current iteration and returns to the while condition. Another iteration starts only if that check returns true.',
+        da: 'break forlader løkken med det samme. continue afslutter det aktuelle gennemløb og vender tilbage til while-betingelsen. Et nyt gennemløb starter kun, hvis betingelsen stadig er sand.',
       },
     }),
     b.output({
@@ -538,8 +650,8 @@ export const pool: NotePool = {
       slug: 'stop-at-first-negative',
       section: '`break` vs `continue`',
       prompt: {
-        en: 'The loop should stop completely at the first negative number, so no later values are added. Which keyword belongs in the slot?',
-        da: 'Løkken skal stoppe helt ved det første negative tal, så ingen senere værdier lægges til. Hvilket nøgleord hører i pladsen?',
+        en: 'Stop the loop at the first negative number, then continue execution after the loop in the same method. Which keyword belongs in the blank?',
+        da: 'Stop løkken ved det første negative tal, og fortsæt derefter efter løkken i samme metode. Hvilket nøgleord skal stå i feltet?',
       },
       code: 'int[] numbers = {4, 7, -2, 9};\nint sum = 0;\nfor (int i = 0; i < numbers.length; i++) {\n    if (numbers[i] < 0) {\n        {{keyword}}\n    }\n    sum += numbers[i];\n}',
       tokens: ['break', 'continue', 'return', 'skip'],
@@ -559,32 +671,26 @@ export const pool: NotePool = {
       code: 'int number = 1;\nwhile (true) {\n    if (number % 7 == 0) {\n        System.out.println("Found: " + number);\n        continue;\n    }\n    number++;\n}\nSystem.out.println("Loop ended");',
       line: 5,
       explanation: {
-        en: 'continue only skips the rest of this pass, and because the condition is while (true) the search continues. The statement must be break to leave the loop and print Loop ended.',
-        da: 'continue springer kun resten af dette gennemløb over, og fordi betingelsen er while (true), fortsætter søgningen. Sætningen skal være break for at forlade løkken og udskrive Loop ended.',
+        en: 'continue skips number++, so number stays at 7 and the next iteration prints the same line. Replace continue with break to leave the loop and print Loop ended.',
+        da: 'continue springer number++ over, så number forbliver 7, og næste gennemløb udskriver den samme linje. Erstat continue med break for at forlade løkken og udskrive Loop ended.',
       },
     }),
+    retire(b.annotate(rolesInValidationLoop)),
     b.annotate({
-      slug: 'roles-in-validation-loop',
-      section: '`break` vs `continue`',
+      ...rolesInValidationLoop,
+      slug: 'roles-in-validation-loop-attempt-limit',
       prompt: {
-        en: 'Label the role of each marked part of this input-validation loop.',
-        da: 'Sæt den rigtige rolle på hver markeret del af denne valideringsløkke.',
+        en: 'Assume every input line can be parsed as an int. Label the marked parts of this range-checking loop.',
+        da: 'Antag, at hver indtastet linje kan læses som en int. Angiv, hvad hver markeret del gør i løkken, der kontrollerer tallets interval.',
       },
-      code: 'int attempts = 0;\n\nwhile (attempts < 5) {\n    attempts++;\n\n    int number = Integer.parseInt(IO.readln("Enter a number between 1 and 100: "));\n\n    if (number < 1 || number > 100) {\n        IO.println("Invalid input.");\n        continue;\n    }\n\n    IO.println("Valid number: " + number);\n    break;\n}',
-      targets: [
-        { text: 'attempts++', label: 'the counter update' },
-        { text: 'continue', label: 'invalid input' },
-        { text: 'break', label: 'valid input' },
-      ],
       annotations: [
         { en: 'Counts the attempt before any checks', da: 'Tæller forsøget, før der kontrolleres noget' },
-        { en: 'Skips an invalid value and starts the next pass', da: 'Springer en ugyldig værdi over og starter næste gennemløb' },
+        { en: 'Skips the rest of this iteration and checks whether any attempts remain', da: 'Springer resten af gennemløbet over og kontrollerer, om der er flere forsøg tilbage' },
         { en: 'Ends the loop as soon as the input is valid', da: 'Afslutter løkken, så snart indtastningen er gyldig' },
       ],
-      answers: [0, 1, 2],
       explanation: {
-        en: 'The counter is updated first so no attempt is missed. continue rejects only the invalid value and the loop keeps asking, while break ends the loop once a valid number has been printed.',
-        da: 'Tælleren opdateres først, så intet forsøg går tabt. continue afviser kun den ugyldige værdi, og løkken bliver ved med at spørge, mens break afslutter løkken, når et gyldigt tal er udskrevet.',
+        en: 'The counter increments before each read. continue returns to the loop condition, so the loop asks again only if attempts remain. break ends the loop after a valid number has been printed.',
+        da: 'Tælleren øges før hver indlæsning. continue vender tilbage til løkkens betingelse, så løkken kun spørger igen, hvis der er flere forsøg tilbage. break afslutter løkken, efter at et gyldigt tal er udskrevet.',
       },
     }),
   ],

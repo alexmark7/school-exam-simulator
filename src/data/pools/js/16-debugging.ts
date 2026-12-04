@@ -94,8 +94,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'debugger; asks the developer tools to pause there, like a breakpoint set in the source. Without open tools it has no effect.',
-        da: 'debugger; beder udviklerværktøjerne om at pausere der, som et breakpoint sat i kilden. Uden åbne værktøjer har den ingen effekt.',
+        en: 'debugger; asks an active debugger to pause there, like a breakpoint set in the source. If no debugger is active, it has no effect.',
+        da: 'debugger; beder en aktiv debugger om at pausere der, som et breakpoint sat i kilden. Hvis ingen debugger er aktiv, har den ingen effekt.',
       },
     }),
     b.single({
@@ -142,7 +142,7 @@ export const pool: NotePool = {
       section: 'Stepping and the call stack',
       prompt: {
         en: 'You are paused deep inside nested calls. How do you inspect the variables of the function that called the current one?',
-        da: 'Du er pauseret dybt inde i indlejrede kald. Hvordan undersøger du variablerne i den funktion, der kaldte den aktuelle?',
+        da: 'Kørslen er sat på pause dybt inde i indlejrede kald. Hvordan undersøger du variablerne i den funktion, der kaldte den aktuelle?',
       },
       options: [
         { en: 'Select the caller frame in the call stack and inspect its local scope.', da: 'Vælg den kaldende funktions frame i kaldstakken, og undersøg dens lokale scope.' },
@@ -180,7 +180,7 @@ export const pool: NotePool = {
       section: 'Stepping and the call stack',
       prompt: {
         en: 'You are paused on the line const total = calculate(10, 3); and want to inspect the local variables inside calculate. Which debugger action do you use?',
-        da: 'Du er pauseret på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?',
+        da: 'Kørslen er sat på pause på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?',
       },
       code: 'const total = calculate(10, 3);',
       options: [
@@ -361,7 +361,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'response.json() returns a promise that can reject when the body is not valid JSON. Awaiting it inside try lets the same catch report the parse failure.',
-        da: 'response.json() returnerer et løfte, der kan afvises, når kroppen ikke er gyldig JSON. At afvente det inde i try lader den samme catch rapportere parsefejlen.',
+        da: 'response.json() returnerer et løfte, der kan afvises, når svarindholdet ikke er gyldig JSON. At afvente det inde i try lader den samme catch rapportere parsefejlen.',
       },
     }),
     b.single({
@@ -427,7 +427,7 @@ export const pool: NotePool = {
         da: 'Siden viser forældede data. Hvilken detalje i Network-panelet hjælper bedst med at skelne en mislykket anmodning fra et forkert felt i et vellykket svar?',
       },
       options: [
-        { en: 'The status code and the response body', da: 'Statuskoden og svar-kroppen' },
+        { en: 'The status code and the response body', da: 'Statuskoden og svarindholdet' },
         { en: 'The CSS selector of the element', da: 'Elementets CSS-selektor' },
         { en: 'The number of breakpoints in Sources', da: 'Antallet af breakpoints i Sources' },
         { en: 'The console log level filter', da: 'Konsollens logniveau-filter' },
@@ -435,7 +435,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The Network panel shows the request URL, status, headers and body. A 200 with an unexpected body points to a field or parsing problem; a 404 or 500 points to the request itself.',
-        da: 'Network-panelet viser anmodningens URL, status, headers og krop. Et 200 med en uventet krop peger på et felt- eller parseproblem; et 404 eller 500 peger på selve anmodningen.',
+        da: 'Network-panelet viser anmodningens URL, status, svarheadere og svarindhold. Et 200 med et uventet svarindhold peger på et felt- eller parseproblem; et 404 eller 500 peger på selve anmodningen.',
       },
     }),
     b.matrix({
@@ -448,12 +448,12 @@ export const pool: NotePool = {
       rows: [
         [{ en: 'fetch() rejects automatically when the response has status 404.', da: 'fetch() afviser automatisk, når svaret har status 404.' }, 1],
         [{ en: 'response.ok is true for status codes in the 200 range.', da: 'response.ok er true for statuskoder i 200-området.' }, 0],
-        [{ en: 'The Network panel can show the response body of a request.', da: 'Network-panelet kan vise svar-kroppen for en anmodning.' }, 0],
-        [{ en: 'A malformed JSON body is the same problem as a 500 status.', da: 'En ugyldig JSON-krop er det samme problem som en 500-status.' }, 1],
+        [{ en: 'The Network panel can show the response body of a request.', da: 'Network-panelet kan vise svarindholdet for en anmodning.' }, 0],
+        [{ en: 'A malformed JSON body is the same problem as a 500 status.', da: 'Et ugyldigt JSON-svarindhold er det samme problem som en 500-status.' }, 1],
       ],
       explanation: {
         en: 'fetch resolves for HTTP error statuses, so code checks response.ok. The Network panel distinguishes status, body and parsing problems, which are different failures.',
-        da: 'fetch fuldføres for HTTP-fejlstatusser, så koden kontrollerer response.ok. Network-panelet skelner mellem status-, krop- og parseproblemer, som er forskellige fejl.',
+        da: 'fetch fuldføres for HTTP-fejlstatusser, så koden kontrollerer response.ok. Network-panelet skelner mellem status-, svarindholds- og parseproblemer, som er forskellige fejl.',
       },
     }),
     b.single({
@@ -464,15 +464,15 @@ export const pool: NotePool = {
         da: 'Network-panelet viser status 200, men response.json() afvises. Hvad er den mest sandsynlige forklaring?',
       },
       options: [
-        { en: 'The response body is not valid JSON, even though the request succeeded.', da: 'Svar-kroppen er ikke gyldig JSON, selv om anmodningen lykkedes.' },
-        { en: 'A 200 status always means the body is valid JSON.', da: 'En 200-status betyder altid, at kroppen er gyldig JSON.' },
+        { en: 'The response body is not valid JSON, even though the request succeeded.', da: 'Svarindholdet er ikke gyldig JSON, selv om anmodningen lykkedes.' },
+        { en: 'A 200 status always means the body is valid JSON.', da: 'En 200-status betyder altid, at svarindholdet er gyldig JSON.' },
         { en: 'fetch rejects every response that is not HTML.', da: 'fetch afviser hvert svar, der ikke er HTML.' },
         { en: 'The server did not send any headers.', da: 'Serveren sendte ingen headers.' },
       ],
       answer: 0,
       explanation: {
         en: 'A successful status says the request worked, not that the body has the expected format. If the body is HTML or plain text, json() rejects with a parse error.',
-        da: 'En successtatus siger, at anmodningen virkede, ikke at kroppen har det forventede format. Hvis kroppen er HTML eller ren tekst, afvises json() med en parsefejl.',
+        da: 'En successtatus siger, at anmodningen virkede, ikke at svarindholdet har det forventede format. Hvis svarindholdet er HTML eller ren tekst, afvises json() med en parsefejl.',
       },
     }),
     b.annotate({
@@ -490,13 +490,13 @@ export const pool: NotePool = {
       ],
       annotations: [
         { en: 'Handles HTTP error statuses that fetch does not reject', da: 'Håndterer HTTP-fejlstatusser, som fetch ikke afviser' },
-        { en: 'Reads the body and can reject on invalid JSON', da: 'Læser kroppen og kan afvises ved ugyldig JSON' },
+        { en: 'Reads the body and can reject on invalid JSON', da: 'Læser svarindholdet og kan afvises ved ugyldig JSON' },
         { en: 'Reports the failure with its details', da: 'Rapporterer fejlen med sine detaljer' },
       ],
       answers: [0, 1, 2],
       explanation: {
         en: 'response.ok guards the HTTP status, response.json() parses the body asynchronously, and console.error records the failure instead of hiding it.',
-        da: 'response.ok kontrollerer HTTP-statusen, response.json() parser kroppen asynkront, og console.error registrerer fejlen i stedet for at skjule den.',
+        da: 'response.ok kontrollerer HTTP-statusen, response.json() parser svarindholdet asynkront, og console.error registrerer fejlen i stedet for at skjule den.',
       },
     }),
   ],

@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.09-equality-operators';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s03']);
 
 export const pool: NotePool = {
@@ -23,11 +25,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An equality comparison always gives a boolean — true or false — so it must be stored in a boolean. An int, a double or a String cannot hold it, so those declarations do not compile.',
-        da: 'En lighedssammenligning giver altid en boolean — true eller false — så den skal gemmes i en boolean. En int, en double eller en String kan ikke rumme den, så de deklarationer kan ikke kompilere.',
+        en: 'An equality comparison always gives a boolean — true or false — so it must be stored in a boolean, or boxed into a Boolean. Of the listed declarations only the boolean one compiles: an int, a double or a String cannot hold it.',
+        da: 'En lighedssammenligning giver altid en boolean — true eller false — så den skal gemmes i en boolean, eller pakkes i en Boolean. Af de viste deklarationer kompilerer kun den med boolean: en int, en double eller en String kan ikke rumme den.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'equality-facts',
       section: 'Simple Types',
       prompt: {
@@ -44,6 +46,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'The equality operators each compare two values and give a boolean: == is true when the values are equal, != when they differ. The parentheses around a comparison are optional.',
         da: 'Lighedsoperatorerne sammenligner hver to værdier og giver en boolean: == er true, når værdierne er ens, != når de er forskellige. Parenteserne omkring en sammenligning er valgfrie.',
+      },
+    })),
+    b.matrix({
+      slug: 'equality-facts-standalone-condition',
+      section: 'Simple Types',
+      prompt: {
+        en: 'Is each statement about the equality operators true or false? The last statement is about a condition that stands on its own.',
+        da: 'Er hvert udsagn om lighedsoperatorerne sandt eller falsk? Det sidste udsagn handler om en betingelse, der står alene.',
+      },
+      rows: [
+        [{ en: 'The result of 5 == 5 is true.', da: 'Resultatet af 5 == 5 er true.' }, 0],
+        [{ en: 'The result of 5 != 10 is false.', da: 'Resultatet af 5 != 10 er false.' }, 1],
+        [{ en: 'Both == and != give a boolean result.', da: 'Både == og != giver et resultat af typen boolean.' }, 0],
+        [{ en: 'The equality operators compare three values at a time.', da: 'Lighedsoperatorerne sammenligner tre værdier ad gangen.' }, 1],
+        [{ en: 'A standalone condition can be written (a == b) or a == b.', da: 'En betingelse for sig selv kan skrives (a == b) eller a == b.' }, 0],
+      ],
+      explanation: {
+        en: 'The equality operators each compare two values and give a boolean: == is true when the values are equal, != when they differ. The parentheses around a standalone condition are optional; inside a larger expression they can change the meaning or cause a compile error, as "Passed: " + (points == 100) shows.',
+        da: 'Lighedsoperatorerne sammenligner hver to værdier og giver en boolean: == er true, når værdierne er ens, != når de er forskellige. Parenteserne omkring en betingelse for sig selv er valgfrie; i et større udtryk kan de ændre betydningen eller give en kompileringsfejl, som "Passed: " + (points == 100) viser.',
       },
     }),
     b.output({
@@ -92,7 +113,7 @@ export const pool: NotePool = {
         da: '== giver true, når de to værdier er ens, og != giver true, når de er forskellige. Det virker på samme måde for int-, double- og char-værdier.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'typed-equals-condition',
       section: 'Simple Types',
       prompt: {
@@ -108,8 +129,25 @@ export const pool: NotePool = {
         en: '== compares the two values and gives the boolean the if needs. A single = would assign 100 to score instead of comparing.',
         da: '== sammenligner de to værdier og giver den boolean, som if skal bruge. Et enkelt = ville tildele 100 til score i stedet for at sammenligne.',
       },
-    }),
+    })),
     b.typed({
+      slug: 'typed-equals-condition-comparison',
+      section: 'Simple Types',
+      prompt: {
+        en: 'The method should report whether the score is exactly 100. Write the condition of the if statement with one comparison using the == operator.',
+        da: 'Metoden skal fortælle, om score er præcis 100. Skriv betingelsen i if-sætningen med én sammenligning, der bruger ==-operatoren.',
+      },
+      code: 'static boolean isPerfect(int score) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
+      expected: 'score == 100',
+      alternatives: ['(score == 100)', '100 == score', '(100 == score)'],
+      codeCheck:
+        'public class Main {\n    static boolean isPerfect(int score) {\n        if ({{answer}}) {\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        if (!isPerfect(100)) throw new AssertionError("100 should be perfect");\n        if (isPerfect(99)) throw new AssertionError("99 should not be perfect");\n        if (isPerfect(-100)) throw new AssertionError("-100 should not be perfect");\n    }\n}',
+      explanation: {
+        en: '== compares the two values and gives the boolean the if needs. A single = would assign 100 to score instead of comparing. The two values may be written in either order, with or without parentheses.',
+        da: '== sammenligner de to værdier og giver den boolean, som if skal bruge. Et enkelt = ville tildele 100 til score i stedet for at sammenligne. De to værdier kan skrives i begge rækkefølger, med eller uden parenteser.',
+      },
+    }),
+    retire(b.typed({
       slug: 'typed-not-equal-guard',
       section: 'Simple Types',
       prompt: {
@@ -124,6 +162,23 @@ export const pool: NotePool = {
       explanation: {
         en: '!= gives true when the two values differ, so the method returns true exactly when the guess is not the secret number.',
         da: '!= giver true, når de to værdier er forskellige, så metoden returnerer true præcis når gættet ikke er det hemmelige tal.',
+      },
+    })),
+    b.typed({
+      slug: 'typed-not-equal-guard-comparison',
+      section: 'Simple Types',
+      prompt: {
+        en: 'The method should report whether the guess differs from the secret number. Write the condition of the if statement with one comparison using the != operator.',
+        da: 'Metoden skal fortælle, om gættet afviger fra det hemmelige tal. Skriv betingelsen i if-sætningen med én sammenligning, der bruger !=-operatoren.',
+      },
+      code: 'static boolean isWrong(int guess, int secret) {\n    if ({{answer}}) {\n        return true;\n    }\n    return false;\n}',
+      expected: 'guess != secret',
+      alternatives: ['(guess != secret)', 'secret != guess', '(secret != guess)'],
+      codeCheck:
+        'public class Main {\n    static boolean isWrong(int guess, int secret) {\n        if ({{answer}}) {\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        if (!isWrong(3, 7)) throw new AssertionError("3 against 7 is wrong");\n        if (isWrong(7, 7)) throw new AssertionError("equal values are not wrong");\n    }\n}',
+      explanation: {
+        en: '!= gives true when the two values differ, so the method returns true exactly when the guess is not the secret number. The two values may be written in either order, with or without parentheses.',
+        da: '!= giver true, når de to værdier er forskellige, så metoden returnerer true præcis når gættet ikke er det hemmelige tal. De to værdier kan skrives i begge rækkefølger, med eller uden parenteser.',
       },
     }),
     b.output({
@@ -178,8 +233,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2, 3],
       explanation: {
-        en: '== is for the primitive types: int, double, char and boolean. String is an object type, so string contents are compared with .equals() instead.',
-        da: '== bruges til de primitive typer: int, double, char og boolean. String er en objekttype, så strenge sammenlignes med .equals() i stedet.',
+        en: 'For the primitive types int, double, char and boolean, == compares the values. With two references of a compatible type, == compares the references instead: it is true when they point to the same object. String is an object type, so string contents are compared with .equals() instead.',
+        da: 'For de primitive typer int, double, char og boolean sammenligner == værdierne. Med to referencer af en kompatibel type sammenligner == referencerne i stedet: resultatet er true, når de peger på det samme objekt. String er en objekttype, så strenge sammenlignes med .equals() i stedet.',
       },
     }),
     b.annotate({
@@ -223,8 +278,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'String is not a primitive type but an object type, so == does not compare the contents. .equals() checks whether two strings have the same content.',
-        da: 'String er ikke en primitiv type, men en objekttype, så == sammenligner ikke indholdet. .equals() undersøger, om to strenge har samme indhold.',
+        en: 'String is not a primitive type but an object type, so == does not compare the contents; it compares the references, and it is true only when both variables point to the same object. .equals() checks whether two strings have the same content.',
+        da: 'String er ikke en primitiv type, men en objekttype, så == sammenligner ikke indholdet; den sammenligner referencerne, og resultatet er true kun, når begge variabler peger på det samme objekt. .equals() undersøger, om to strenge har samme indhold.',
       },
     }),
     b.output({
@@ -253,8 +308,8 @@ export const pool: NotePool = {
       slug: 'typed-string-equals',
       section: 'Strings',
       prompt: {
-        en: 'The method should report whether the entered password matches the saved one. Write the return expression.',
-        da: 'Metoden skal fortælle, om det indtastede kodeord matcher det gemte. Skriv return-udtrykket.',
+        en: 'The method should report whether the entered password matches the saved one. Both strings are non-null. Write one direct String.equals call as the return expression.',
+        da: 'Metoden skal fortælle, om det indtastede kodeord matcher det gemte. Begge strenge er ikke null. Skriv ét direkte String.equals-kald som return-udtrykket.',
       },
       code: 'static boolean isCorrect(String entered, String saved) {\n    return {{answer}};\n}',
       expected: 'entered.equals(saved)',
@@ -262,8 +317,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static boolean isCorrect(String entered, String saved) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!isCorrect("open sesame", "open sesame")) throw new AssertionError("same content should pass");\n        if (isCorrect("open sesame", "Open Sesame")) throw new AssertionError("capital letters differ");\n        if (isCorrect("hi", "hello")) throw new AssertionError("different text should fail");\n    }\n}',
       explanation: {
-        en: '.equals() compares the contents of the two strings, so the method returns true exactly when entered and saved hold the same text.',
-        da: '.equals() sammenligner de to strenges indhold, så metoden returnerer true præcis når entered og saved indeholder samme tekst.',
+        en: '.equals() compares the contents of the two strings, so the method returns true exactly when entered and saved hold the same text. Because both strings are non-null, either direction is safe here.',
+        da: '.equals() sammenligner de to strenges indhold, så metoden returnerer true præcis når entered og saved indeholder samme tekst. Fordi begge strenge er ikke null, er begge rækkefølger sikre her.',
       },
     }),
     b.bug({
@@ -276,8 +331,8 @@ export const pool: NotePool = {
       code: 'String saved = new String("Anna");\nString entered = "Anna";\nif (saved == entered) {\n    System.out.println("Welcome, Anna");\n}',
       line: 3,
       explanation: {
-        en: 'Line 3 compares the two String objects with ==, which does not compare the contents: saved and entered hold two different objects, so the comparison is false even though the text is the same. Use saved.equals(entered).',
-        da: 'Linje 3 sammenligner de to String-objekter med ==, som ikke sammenligner indholdet: saved og entered rummer to forskellige objekter, så sammenligningen er false, selv om teksten er den samme. Brug saved.equals(entered).',
+        en: 'Line 3 compares the two String objects with ==, which does not compare the contents: == compares the references, so saved and entered must point to the same object. Here they refer to two different objects, so the comparison is false even though the text is the same. Use saved.equals(entered).',
+        da: 'Linje 3 sammenligner de to String-objekter med ==, som ikke sammenligner indholdet: == sammenligner referencerne, så saved og entered skal pege på det samme objekt. Her henviser de til hver sit objekt, så sammenligningen er false, selv om teksten er den samme. Brug saved.equals(entered).',
       },
     }),
     b.match({
@@ -302,8 +357,8 @@ export const pool: NotePool = {
       slug: 'multi-string-content-checks',
       section: 'Strings',
       prompt: {
-        en: 'str1 and str2 are two String variables. Which lines check whether they have the same content? Select all that apply.',
-        da: 'str1 og str2 er to String-variabler. Hvilke linjer undersøger, om de har samme indhold? Vælg alle, der passer.',
+        en: 'str1 and str2 are two String variables, and both are non-null. Which lines check whether they have the same content? Select all that apply.',
+        da: 'str1 og str2 er to String-variabler, og begge er ikke null. Hvilke linjer undersøger, om de har samme indhold? Vælg alle, der passer.',
       },
       options: [
         { en: 'str1.equals(str2)', da: 'str1.equals(str2)' },
@@ -314,8 +369,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: '.equals() is called on one string with the other as argument, in either order. ==, != and a call like equals(str1, str2) do not compare the contents.',
-        da: '.equals() kaldes på den ene streng med den anden som argument, i vilkårlig rækkefølge. ==, != og et kald som equals(str1, str2) sammenligner ikke indholdet.',
+        en: '.equals() is called on one string with the other as argument, in either order; with two non-null strings both are safe. ==, != and a call like equals(str1, str2) do not compare the contents.',
+        da: '.equals() kaldes på den ene streng med den anden som argument, i vilkårlig rækkefølge; med to strenge, der ikke er null, er begge rækkefølger sikre. ==, != og et kald som equals(str1, str2) sammenligner ikke indholdet.',
       },
     }),
   ],

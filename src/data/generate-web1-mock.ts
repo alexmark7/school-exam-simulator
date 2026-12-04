@@ -1174,7 +1174,7 @@ next();`,
  * Page 10 - DOM Manipulation
  * ------------------------------------------------------------------ */
 
-function page10(rng: Rng): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
+function page10(rng: Rng, version: 1 | 2): { materials: Material[]; questions: GeneratedQuestionSpec[] } {
   const oldHeading = rng.pick(['Welcome', 'Hello there', 'Good day']);
   const newHeading = rng.pick(['WEB1 Practice', 'Exam Day', 'Chapter Two']);
   const oldStatus = rng.pick(['Not started', 'Waiting', 'Standby']);
@@ -1209,6 +1209,7 @@ status.textContent = "${newStatus}";`,
     id: 'web1.gen.p10.mat.preview',
     type: 'browser-preview',
     title: 'Browser window before JavaScript',
+    ...(version === 2 ? { titleDa: 'Browservindue før JavaScript' } : {}),
     tiles: [
       { id: 'web1.gen.p10.preview.heading', text: oldHeading, color: 'black', size: 'large' },
       { id: 'web1.gen.p10.preview.paragraph', text: oldStatus, color: 'black', size: 'small' },
@@ -1244,8 +1245,20 @@ status.textContent = "${newStatus}";`,
             provenance: PLACEHOLDER,
             tiles: rng.shuffle(domTiles),
             cells: [
-              { id: 'cell-heading', row: 0, column: 0, label: 'Heading' },
-              { id: 'cell-paragraph', row: 1, column: 0, label: 'Paragraph' },
+              {
+                id: 'cell-heading',
+                row: 0,
+                column: 0,
+                label: 'Heading',
+                ...(version === 2 ? { labelDa: 'Overskrift' } : {}),
+              },
+              {
+                id: 'cell-paragraph',
+                row: 1,
+                column: 0,
+                label: 'Paragraph',
+                ...(version === 2 ? { labelDa: 'Afsnit' } : {}),
+              },
             ],
             grading: {
               mode: 'visual-completion',

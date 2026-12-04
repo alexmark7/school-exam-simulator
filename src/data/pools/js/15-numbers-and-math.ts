@@ -202,8 +202,8 @@ export const pool: NotePool = {
       slug: 'big-int-for-large-ids',
       section: 'Floating-point precision',
       prompt: {
-        en: 'An id counter goes past 9007199254740991 and the values are no longer exact. What should the program use instead?',
-        da: 'En id-tæller kommer forbi 9007199254740991, og værdierne er ikke længere nøjagtige. Hvad bør programmet bruge i stedet?',
+        en: 'An id counter goes past 9007199254740991 and consecutive values begin to collide. What should the program use instead?',
+        da: 'En id-tæller kommer forbi 9007199254740991, og på hinanden følgende værdier begynder at kollidere. Hvad bør programmet bruge i stedet?',
       },
       options: [
         { en: 'BigInt — ordinary arithmetic cannot mix bigint and number directly', da: 'BigInt — almindelig aritmetik kan ikke blande bigint og number direkte' },
@@ -213,8 +213,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Integers are exact only within the safe range up to 9007199254740991. Beyond it, use BigInt, which cannot be mixed with ordinary numbers in one expression.',
-        da: 'Heltal er kun nøjagtige inden for det sikre område op til 9007199254740991. Derover bruges BigInt, som ikke kan blandes med almindelige tal i ét udtryk.',
+        en: 'Some integers beyond the safe range can still be represented exactly, but consecutive integers can collide once values exceed 9007199254740991. Use BigInt; bigint and number values cannot be mixed in arithmetic, though comparisons between them are allowed.',
+        da: 'Nogle heltal ud over det sikre område kan stadig repræsenteres præcist, men på hinanden følgende heltal kan kollidere, når værdierne overstiger 9007199254740991. Brug BigInt; bigint og number kan ikke blandes i aritmetik, men sammenligninger mellem dem er tilladt.',
       },
     }),
 

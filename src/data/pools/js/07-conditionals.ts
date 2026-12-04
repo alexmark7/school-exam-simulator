@@ -203,8 +203,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '|| stops at the first truthy operand and returns it. "" is falsy, so the result is "Guest"; only the operands\' values come back, not true or false.',
-        da: '|| stopper ved den første truthy operand og returnerer den. "" er falsy, så resultatet er "Guest"; kun operandernes værdier kommer tilbage, ikke true eller false.',
+        en: '|| stops at the first truthy operand and returns it. "" is falsy, so the result is "Guest". If none is truthy, || returns the last operand. The result is an operand value, not necessarily a boolean, so it can be true or false when that is the chosen operand.',
+        da: '|| stopper ved den første truthy operand og returnerer den. "" er falsy, så resultatet er "Guest". Hvis ingen er truthy, returnerer || den sidste operand. Resultatet er en operandværdi, ikke nødvendigvis en boolesk værdi, så det kan være true eller false, når det er den valgte operand.',
       },
     }),
     b.output({

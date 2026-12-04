@@ -72,13 +72,13 @@ export const pool: NotePool = {
           0,
         ],
         [
-          { en: 'The options object is a required third argument.', da: 'Options-objektet er et påkrævet tredje argument.' },
+          { en: 'The options object is a required third argument.', da: 'Indstillingsobjektet er et påkrævet tredje argument.' },
           1,
         ],
       ],
       explanation: {
         en: 'addEventListener stacks listeners; the onclick property holds only one handler and replaces it, and the options are optional.',
-        da: 'addEventListener stabler lyttere; onclick-egenskaben rummer kun én handler og udskifter den, og options er valgfrie.',
+        da: 'addEventListener stabler lyttere; onclick-egenskaben rummer kun én handler og udskifter den, og indstillingerne er valgfrie.',
       },
     }),
 
@@ -335,8 +335,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'requestSubmit() runs the form submission process and fires submit; a button click listener does not cover this call.',
-        da: 'requestSubmit() gennemfører formularindsendelsen og udløser submit; en click-lytter på knappen dækker ikke dette kald.',
+        en: 'requestSubmit() runs the form submission process when constraint validation passes and fires submit; a button click listener does not cover this call.',
+        da: 'requestSubmit() gennemfører formularindsendelsen, når valideringen af felterne består, og udløser submit; en click-lytter på knappen dækker ikke dette kald.',
       },
     }),
     b.bug({
@@ -540,8 +540,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Removal needs the same function reference and matching capture setting; without { capture: true } nothing is removed.',
-        da: 'Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden { capture: true } fjernes intet.',
+        en: 'Removal needs the same function reference and matching capture setting; without { capture: true } nothing is removed. The boolean third argument true is the older spelling for the same capture setting.',
+        da: 'Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden { capture: true } fjernes intet. Det booleske tredje argument true er den ældre stavemåde for den samme capture-indstilling.',
       },
     }),
   ],

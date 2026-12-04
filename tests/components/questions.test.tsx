@@ -14,6 +14,7 @@ import {
   type QuestionRendererProps,
 } from '../../src/components/questions/renderer-registry';
 import { MaterialView } from '../../src/components/questions/CodeBlock';
+import { pool as jsDomPool } from '../../src/data/pools/js/22-dom';
 import {
   annotationFixture,
   correctAnswerFor,
@@ -31,6 +32,12 @@ const completionQ = findWeb1Question('web1.p01.q04', 'code-completion');
 const visualChoiceQ = findWeb1Question('web1.p04.q01', 'visual-choice');
 const visualCompletionQ = findWeb1Question('web1.p10.q01', 'visual-completion');
 const jsMaterialQ = findWeb1Question('web1.p08.q02', 'single-select');
+
+function findJsDomQuestion(slug: string): Question {
+  const question = jsDomPool.questions.find((entry) => entry.id.endsWith(`.${slug}`));
+  if (question === undefined) throw new Error(`Missing JS DOM practice question ${slug}`);
+  return question;
+}
 
 describe('question renderer registry', () => {
   it('registers a renderer for every supported question type', () => {
@@ -455,6 +462,60 @@ describe('review mode feedback from QuestionGradeResult', () => {
     expect(rendered.container.textContent).not.toContain('Points:');
     expect(rendered.container.textContent).not.toContain('one stylesheet is reused across multiple pages');
     expect(rendered.container.textContent).not.toContain('Reconstructed');
+  });
+
+  it('shows the English and Danish answer labels together in review', () => {
+    const question = findJsDomQuestion('untrusted-text-property');
+    const answer = 'option-1';
+    const feedback = gradeQuestion(question, answer);
+    expect(feedback.correct).toBe(true);
+
+    const rendered = renderQuestion(question, { answer, mode: 'review', feedback });
+    const review = rendered.container.querySelector('.answer-review') as HTMLElement;
+
+    expect(within(review).getAllByText('Set textContent to the comment text.').length).toBeGreaterThan(0);
+    expect(
+      within(review).getAllByText('Sæt textContent til kommentarens tekst.').length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('shows Danish row and column labels in per-row review detail', () => {
+    const question = findJsDomQuestion('node-tree-facts');
+    const answer = question.grading.expected as Record<string, string>;
+    const feedback = gradeQuestion(question, answer);
+
+    const rendered = renderQuestion(question, { answer, mode: 'review', feedback });
+    const reviewRows = rendered.container.querySelector('.review-rows') as HTMLElement;
+
+    expect(within(reviewRows).getByText('Afsnittet er en elementnode.')).toBeInTheDocument();
+    expect(within(reviewRows).getAllByText('Sandt').length).toBeGreaterThan(0);
+    expect(within(reviewRows).getAllByText('Falsk').length).toBeGreaterThan(0);
+  });
+
+  it('shows Danish target labels in per-assignment review detail', () => {
+    const question = findJsDomQuestion('insertion-methods');
+    const answer = question.grading.expected as Record<string, string>;
+    const feedback = gradeQuestion(question, answer);
+
+    const rendered = renderQuestion(question, { answer, mode: 'review', feedback });
+    const reviewAssignments = rendered.container.querySelector('.review-assignments') as HTMLElement;
+
+    expect(within(reviewAssignments).getAllByText('Som det første barn').length).toBeGreaterThan(0);
+  });
+
+  it('calls a typed question key an example solution rather than an exhaustive accepted answer', () => {
+    const question = findJsDomQuestion('select-title-by-id');
+    const answer = { answer: 'document.getElementById("title")' };
+    const feedback = gradeQuestion(question, answer);
+    expect(feedback.correct).toBe(true);
+
+    const rendered = renderQuestion(question, { answer, mode: 'review', feedback });
+    const review = rendered.container.querySelector('.answer-review') as HTMLElement;
+
+    const accepted = review.querySelector('.accepted-list') as HTMLElement;
+    expect(within(review).getByText('Example solution')).toBeInTheDocument();
+    expect(within(review).queryByText('Accepted answer')).not.toBeInTheDocument();
+    expect(within(accepted).getByText(/document\.querySelector\("#title"\)/)).toBeInTheDocument();
   });
 });
 

@@ -13,7 +13,7 @@ export const pool: NotePool = {
       section: 'The `Response` object',
       prompt: {
         en: 'The server answers with status 200 and a JSON body. Is each statement about the Response true or false?',
-        da: 'Serveren svarer med status 200 og en JSON-body. Er hvert udsagn om Response-objektet sandt eller falsk?',
+        da: 'Serveren svarer med status 200 og et JSON-svarindhold. Er hvert udsagn om Response-objektet sandt eller falsk?',
       },
       rows: [
         [{ en: 'response.ok is true.', da: 'response.ok er true.' }, 0],
@@ -23,7 +23,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'ok is true for 200–299 and status is the numeric code. json() returns a promise, so it must be awaited. url is the final URL after redirects.',
-        da: 'ok er true for 200–299, og status er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.',
+        da: 'ok er true for 200–299, og statuskoden er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.',
       },
     }),
     {
@@ -33,10 +33,10 @@ export const pool: NotePool = {
         code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
         prompt: {
           en: 'The code reads the body twice. What is the problem?',
-          da: 'Koden læser bodyen to gange. Hvad er problemet?',
+          da: 'Koden læser svarindholdet to gange. Hvad er problemet?',
         },
         options: [
-          { en: 'The body stream is normally consumed once, so the second read fails or is empty.', da: 'Body-streamen forbruges normalt kun én gang, så den anden læsning fejler eller er tom.' },
+          { en: 'The body stream is normally consumed once, so the second read fails or is empty.', da: 'Svarindholdsstrømmen forbruges normalt kun én gang, så den anden læsning fejler eller er tom.' },
           { en: 'json() automatically clears text() and starts over.', da: 'json() rydder automatisk text() og starter forfra.' },
           { en: 'Both reads work because Response caches every format.', da: 'Begge læsninger virker, fordi Response cacherer hvert format.' },
           { en: 'json() must be called before text(), otherwise it throws a syntax error.', da: 'json() skal kaldes før text(), ellers giver det en syntaksfejl.' },
@@ -55,18 +55,18 @@ export const pool: NotePool = {
       code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
       prompt: {
         en: 'response.text() has consumed the response body. What happens when response.json() is called next?',
-        da: 'response.text() har forbrugt response-bodyen. Hvad sker der, når response.json() kaldes bagefter?',
+        da: 'response.text() har forbrugt svarindholdet. Hvad sker der, når response.json() kaldes bagefter?',
       },
       options: [
-        { en: 'Its promise rejects with a TypeError because the body has already been consumed.', da: 'Dens promise afvises med en TypeError, fordi bodyen allerede er forbrugt.' },
+        { en: 'Its promise rejects with a TypeError because the body has already been consumed.', da: 'Dens promise afvises med en TypeError, fordi svarindholdet allerede er forbrugt.' },
         { en: 'It resolves with null.', da: 'Den opfyldes med null.' },
-        { en: 'It reads the cached body again and parses it.', da: 'Den læser den cachede body igen og parser den.' },
-        { en: 'It rejects with a JSON syntax error before reading the body.', da: 'Den afvises med en JSON-syntaksfejl, før den læser bodyen.' },
+        { en: 'It reads the cached body again and parses it.', da: 'Den læser det cachede svarindhold igen og parser det.' },
+        { en: 'It rejects with a JSON syntax error before reading the body.', da: 'Den afvises med en JSON-syntaksfejl, før den læser svarindholdet.' },
       ],
       answer: 0,
       explanation: {
         en: 'A Response body is a single-use stream. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
-        da: 'En Response-body er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
+        da: 'Et Response-objekts svarindhold er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
       },
     }),
     b.match({
@@ -77,14 +77,14 @@ export const pool: NotePool = {
         da: 'Match hvert Response-medlem med det, det giver dig.',
       },
       pairs: [
-        [{ code: 'response.text()' }, { en: 'A promise for the body as text', da: 'Et løfte om bodyen som tekst' }],
-        [{ code: 'response.json()' }, { en: 'A promise for the body parsed as JSON', da: 'Et løfte om bodyen parset som JSON' }],
-        [{ code: 'response.blob()' }, { en: 'A promise for binary body data', da: 'Et løfte om binære body-data' }],
+        [{ code: 'response.text()' }, { en: 'A promise for the body as text', da: 'Et løfte om svarindholdet som tekst' }],
+        [{ code: 'response.json()' }, { en: 'A promise for the body parsed as JSON', da: 'Et løfte om svarindholdet parset som JSON' }],
+        [{ code: 'response.blob()' }, { en: 'A promise for binary body data', da: 'Et løfte om binært svarindhold' }],
         [{ code: 'response.headers' }, { en: 'The response headers exposed to the script', da: 'De svarshoveder, der er synlige for scriptet' }],
       ],
       explanation: {
         en: 'text(), json() and blob() each return a promise for a different body format. headers is the header collection, not a body reader.',
-        da: 'text(), json() og blob() returnerer hver et løfte om et forskelligt body-format. headers er header-samlingen, ikke en body-læser.',
+        da: 'text(), json() og blob() returnerer hver et løfte om et forskelligt svarindholdsformat. headers er header-samlingen, ikke en svarindholdslæser.',
       },
     }),
     b.single({
@@ -115,7 +115,7 @@ export const pool: NotePool = {
       },
       options: [
         { en: 'The status text, which can be empty', da: 'Statusteksten, som kan være tom' },
-        { en: 'The body as text', da: 'Bodyen som tekst' },
+        { en: 'The body as text', da: 'Svarindholdet som tekst' },
         { en: 'The numeric status code', da: 'Den numeriske statuskode' },
         { en: 'The final URL after redirects', da: 'Den endelige URL efter omdirigeringer' },
       ],
@@ -166,8 +166,8 @@ export const pool: NotePool = {
         [{ en: 'The request is aborted with an AbortSignal', da: 'Anmodningen annulleres med et AbortSignal' }, 1],
       ],
       explanation: {
-        en: 'HTTP error statuses still produce a Response, so the promise resolves and the code inspects ok or status. Network failures, CORS blocks and aborts reject the promise.',
-        da: 'HTTP-fejlstatusser giver stadig et Response, så løftet opfyldes, og koden undersøger ok eller status. Netværksfejl, CORS-blokeringer og annulleringer afviser løftet.',
+        en: 'HTTP error statuses still produce a Response, so the promise resolves and the code inspects ok or status. Network failures, CORS blocks and aborts reject the promise. An abort before the fetch promise fulfills rejects that promise; an abort during body consumption rejects the body read instead.',
+        da: 'HTTP-fejlstatusser giver stadig et Response-objekt, så løftet opfyldes, og koden undersøger ok eller statuskoden. Netværksfejl, CORS-blokeringer og annulleringer afviser løftet. En annullering, før fetch-løftet opfyldes, afviser dette løfte; en annullering under læsningen af svarindholdet afviser i stedet læsningen.',
       },
     }),
     b.bug({
@@ -181,7 +181,7 @@ export const pool: NotePool = {
       line: 4,
       explanation: {
         en: '204 No Content has an empty body, so json() fails. A successful status alone does not guarantee a body; return nothing or check the status first.',
-        da: '204 No Content har en tom body, så json() fejler. En vellykket status garanterer ikke en body; returnér intet, eller kontrollér status først.',
+        da: '204 No Content har et tomt svarindhold, så json() fejler. En vellykket status garanterer ikke et svarindhold; returnér intet, eller kontrollér status først.',
       },
     }),
     b.typed({
@@ -202,7 +202,7 @@ export const pool: NotePool = {
         'const originalFetch = globalThis.fetch;\nconst respond = (body, status) => () => Promise.resolve({\n    ok: status >= 200 && status <= 299,\n    status,\n    json: () => Promise.resolve(body),\n});\n\nasync function getJSON(url) {\n    const response = await fetch(url);\n{{answer}}\n    return await response.json();\n}\n\nglobalThis.fetch = respond({ value: 7 }, 200);\nif ((await getJSON("/ok")).value !== 7) throw new Error("successful response");\n\nglobalThis.fetch = respond({}, 404);\ntry {\n    await getJSON("/missing");\n    throw new Error("404 must throw");\n} catch (error) {\n    if (error.message !== "HTTP 404") throw new Error("wrong message: " + error.message);\n}\n\nglobalThis.fetch = respond({}, 500);\ntry {\n    await getJSON("/broken");\n    throw new Error("500 must throw");\n} catch (error) {\n    if (error.message !== "HTTP 500") throw new Error("wrong message: " + error.message);\n}\n\nglobalThis.fetch = originalFetch;',
       explanation: {
         en: 'fetch resolves even for 500, so the helper checks response.ok and throws its own error. Without the guard, response.json() would try to parse the error body as if it were data.',
-        da: 'fetch opfyldes også for 500, så hjælpemetoden kontrollerer response.ok og kaster sin egen fejl. Uden kontrollen ville response.json() forsøge at parse fejlbodyen som data.',
+        da: 'fetch opfyldes også for 500, så hjælpemetoden kontrollerer response.ok og kaster sin egen fejl. Uden kontrollen ville response.json() forsøge at parse fejlsvarindholdet som data.',
       },
     }),
     b.matrix({
@@ -215,12 +215,12 @@ export const pool: NotePool = {
       rows: [
         [{ en: 'A 500 response rejects the fetch promise.', da: 'Et 500-svar afviser fetch-løftet.' }, 1],
         [{ en: 'A blocked CORS request rejects the fetch promise.', da: 'En blokeret CORS-anmodning afviser fetch-løftet.' }, 0],
-        [{ en: 'A successful status guarantees a valid JSON body.', da: 'En vellykket status garanterer en gyldig JSON-body.' }, 1],
-        [{ en: 'An empty 204 body makes json() fail.', da: 'En tom 204-body får json() til at fejle.' }, 0],
+        [{ en: 'A successful status guarantees a valid JSON body.', da: 'En vellykket status garanterer et gyldigt JSON-svarindhold.' }, 1],
+        [{ en: 'An empty 204 body makes json() fail.', da: 'Et tomt 204-svarindhold får json() til at fejle.' }, 0],
       ],
       explanation: {
         en: 'HTTP errors resolve with a Response; only failures such as network errors, CORS blocks and aborts reject. A 2xx status says nothing about body shape, and 204 has no body to parse.',
-        da: 'HTTP-fejl opfyldes med et Response; kun fejl som netværksfejl, CORS-blokeringer og annulleringer afviser. En 2xx-status siger intet om bodyens form, og 204 har ingen body at parse.',
+        da: 'HTTP-fejl opfyldes med et Response-objekt; kun fejl som netværksfejl, CORS-blokeringer og annulleringer afviser. En 2xx-status siger intet om svarindholdets form, og 204 har intet svarindhold at parse.',
       },
     }),
 
@@ -258,7 +258,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The chain performs two asynchronous steps: the request and then reading the body. Both need await in the async version. The fetch promise itself has no .json() method; the Response you receive after awaiting it does.',
-        da: 'Kæden udfører to asynkrone trin: anmodningen og derefter læsningen af bodyen. Begge skal afventes i async-versionen. Fetch-løftet selv har ingen .json()-metode; det Response, man modtager efter afventningen, har.',
+        da: 'Kæden udfører to asynkrone trin: anmodningen og derefter læsningen af svarindholdet. Begge skal afventes i async-versionen. Fetch-løftet selv har ingen .json()-metode; det Response-objekt, man modtager efter afventningen, har.',
       },
     }),
     b.bug({
@@ -329,8 +329,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A body belongs with methods such as POST. GET and HEAD request content and should not carry a body.',
-        da: 'En body hører til metoder som POST. GET og HEAD anmoder om indhold og bør ikke have en body.',
+        en: 'A body belongs with methods such as POST. GET and HEAD request content and cannot carry a request body; fetch throws a TypeError if one is supplied.',
+        da: 'Et request-body hører til metoder som POST. GET og HEAD anmoder om indhold og kan ikke have et request-body; fetch kaster en TypeError, hvis man sender et med.',
       },
     }),
 
@@ -423,7 +423,7 @@ export const pool: NotePool = {
         da: 'En annulleret anmodning afvises med en fejl, hvis navn er AbortError. Håndteringen kontrollerer navnet og logger ignored i stedet for at behandle den forventede annullering som en fejl.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'abort-claims',
       section: 'Canceling a request',
       prompt: {
@@ -431,7 +431,7 @@ export const pool: NotePool = {
         da: 'Er hvert udsagn om annullering af en anmodning sandt eller falsk?',
       },
       rows: [
-        [{ en: 'Aborting rejects pending work, including body consumption.', da: 'Annullering afviser afventende arbejde, også læsning af bodyen.' }, 0],
+        [{ en: 'Aborting rejects pending work, including body consumption.', da: 'Annullering afviser afventende arbejde, også læsning af svarindholdet.' }, 0],
         [{ en: 'Aborting guarantees the server never received the request.', da: 'Annullering garanterer, at serveren aldrig modtog anmodningen.' }, 1],
         [{ en: 'The same controller can be reused for a new request after abort.', da: 'Den samme controller kan genbruges til en ny anmodning efter annullering.' }, 1],
         [{ en: 'The rejection from an abort has the name AbortError.', da: 'Afvisningen fra en annullering har navnet AbortError.' }, 0],
@@ -439,6 +439,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'Aborting stops the client-side work but cannot undo a request already sent. A controller that has aborted is done, so create a new one for the next request.',
         da: 'Annullering stopper arbejdet på klientsiden, men kan ikke fortryde en anmodning, der allerede er sendt. En controller, der er annulleret, er brugt op, så opret en ny til næste anmodning.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'abort-claims-default-reason',
+      section: 'Canceling a request',
+      prompt: {
+        en: 'Is each statement about aborting a request with an AbortController true or false?',
+        da: 'Er hvert udsagn om annullering af en anmodning med en AbortController sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'Aborting rejects pending work, including body consumption.', da: 'Annullering afviser afventende arbejde, også læsning af svarindholdet.' }, 0],
+        [{ en: 'Aborting guarantees the server never received the request.', da: 'Annullering garanterer, at serveren aldrig modtog anmodningen.' }, 1],
+        [{ en: 'The same controller can be reused for a new request after abort.', da: 'Den samme controller kan genbruges til en ny anmodning efter annullering.' }, 1],
+        [{ en: 'Calling abort() without a reason rejects with an AbortError.', da: 'Et kald til abort() uden en årsag afviser med en AbortError.' }, 0],
+      ],
+      explanation: {
+        en: 'Aborting stops the client-side work but cannot undo a request already sent. Calling abort() without a reason uses an AbortError by default; abort(reason) can supply another reason. A controller that has aborted is done, so create a new one for the next request.',
+        da: 'Annullering stopper arbejdet på klientsiden, men kan ikke fortryde en anmodning, der allerede er sendt. Et kald til abort() uden en årsag bruger en AbortError som standard; abort(reason) kan angive en anden årsag. En controller, der er annulleret, er brugt op, så opret en ny til næste anmodning.',
       },
     }),
 
@@ -505,7 +523,7 @@ export const pool: NotePool = {
         da: 'En cross-origin-API fejler fra siden. En kollega foreslår mode: "no-cors". Hvad sker der?',
       },
       options: [
-        { en: 'The response becomes opaque, so the script cannot read its status or body.', da: 'Svaret bliver uigennemsigtigt, så scriptet ikke kan læse status eller body.' },
+        { en: 'The response becomes opaque, so the script cannot read its status or body.', da: 'Svaret bliver uigennemsigtigt, så scriptet ikke kan læse statuskoden eller svarindholdet.' },
         { en: 'CORS is disabled and the JSON can be read normally.', da: 'CORS deaktiveres, og JSON’en kan læses normalt.' },
         { en: 'The browser asks the user for permission.', da: 'Browseren spørger brugeren om tilladelse.' },
         { en: 'The request is sent as a same-origin request.', da: 'Anmodningen sendes som en same-origin-anmodning.' },
@@ -513,7 +531,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'mode: "no-cors" is not a bypass. It produces an opaque response whose status and body the script cannot read; cross-origin access must be allowed by the server through CORS headers.',
-        da: 'mode: "no-cors" er ingen omvej. Det giver et uigennemsigtigt svar, hvis status og body scriptet ikke kan læse; cross-origin-adgang skal tillades af serveren via CORS-headere.',
+        da: 'mode: "no-cors" er ingen omvej. Det giver et uigennemsigtigt svar, hvis statuskode og svarindhold scriptet ikke kan læse; cross-origin-adgang skal tillades af serveren via CORS-headere.',
       },
     }),
     b.categorise({
@@ -532,11 +550,11 @@ export const pool: NotePool = {
         [{ en: 'Sending JSON or custom headers can require a preflight request.', da: 'Afsendelse af JSON eller egne headere kan kræve en preflight-anmodning.' }, 0],
         [{ en: 'A controller.abort() cancels a pending request.', da: 'controller.abort() annullerer en afventende anmodning.' }, 1],
         [{ en: 'mode: "no-cors" gives an opaque response.', da: 'mode: "no-cors" giver et uigennemsigtigt svar.' }, 0],
-        [{ en: 'Response.json() parses the body after the request succeeds.', da: 'Response.json() parser bodyen, efter anmodningen lykkes.' }, 1],
+        [{ en: 'Response.json() parses the body after the request succeeds.', da: 'Response.json() parser svarindholdet, efter anmodningen lykkes.' }, 1],
       ],
       explanation: {
         en: 'CORS is the server’s permission for cross-origin browser reads, sometimes with a preflight. Aborting and parsing the body are separate mechanisms.',
-        da: 'CORS er serverens tilladelse til cross-origin-læsning i browseren, undertiden med en preflight. Annullering og parsing af bodyen er separate mekanismer.',
+        da: 'CORS er serverens tilladelse til cross-origin-læsning i browseren, undertiden med en preflight. Annullering og parsing af svarindholdet er separate mekanismer.',
       },
     }),
     b.single({
@@ -572,12 +590,12 @@ export const pool: NotePool = {
         { en: 'Restore disabled controls in finally, after success and after failure.', da: 'Gendan deaktiverede kontrolelementer i finally, efter både succes og fejl.' },
         { en: 'Treat a successful but empty response, such as 204 No Content, as its own outcome.', da: 'Behandl et vellykket men tomt svar, for eksempel 204 No Content, som sit eget udfald.' },
         { en: 'Show every HTTP error as a rejection, because fetch rejects on 404 and 500.', da: 'Vis hver HTTP-fejl som en afvisning, fordi fetch afviser ved 404 og 500.' },
-        { en: 'Skip the body reading, because a resolved fetch already has the data.', da: 'Spring body-læsningen over, fordi et opfyldt fetch allerede har dataene.' },
+        { en: 'Skip the body reading, because a resolved fetch already has the data.', da: 'Spring læsningen af svarindholdet over, fordi et opfyldt fetch allerede har dataene.' },
       ],
       answers: [0, 1, 2],
       explanation: {
         en: 'The page shows loading, then the result or an error, and finally restores the controls; an empty success such as 204 is its own outcome. HTTP errors resolve instead of rejecting, and the body still has to be read asynchronously.',
-        da: 'Siden viser indlæsning og derefter resultatet eller en fejl, og finally gendanner kontrolelementerne; et tomt vellykket svar som 204 er sit eget udfald. HTTP-fejl opfyldes i stedet for at afvises, og bodyen skal stadig læses asynkront.',
+        da: 'Siden viser indlæsning og derefter resultatet eller en fejl, og finally gendanner kontrolelementerne; et tomt vellykket svar som 204 er sit eget udfald. HTTP-fejl opfyldes i stedet for at afvises, og svarindholdet skal stadig læses asynkront.',
       },
     }),
     b.single({

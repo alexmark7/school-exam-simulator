@@ -141,7 +141,7 @@ export const pool: NotePool = {
         da: 'API’en har returneret en billed-URL. Hvad er den korrekte måde at vise den på, og hvad kan stadig fejle?',
       },
       options: [
-        { en: 'Assign it to an existing image’s src and set useful alternative text; the image can still fail to load.', da: 'Sæt den på en eksisterende billedes src, og giv det nyttig alternativ tekst; billedet kan stadig fejle med at indlæse.' },
+        { en: 'Assign it to an existing image’s src and set useful alternative text; the image can still fail to load.', da: 'Sæt den på en eksisterende billedes src, og giv det nyttig alternativ tekst; indlæsningen af billedet kan stadig mislykkes.' },
         { en: 'Insert it with innerHTML as an img tag; image loading then cannot fail.', da: 'Indsæt den med innerHTML som et img-tag; så kan billedindlæsningen ikke fejle.' },
         { en: 'Log the URL to the console; the browser displays image URLs automatically.', da: 'Log URL’en i konsollen; browseren viser billed-URL’er automatisk.' },
         { en: 'Set document.body.textContent to the URL so the image appears.', da: 'Sæt document.body.textContent til URL’en, så billedet vises.' },
@@ -194,8 +194,8 @@ export const pool: NotePool = {
       slug: 'set-page-parameter',
       section: 'Query parameters with `URL`',
       prompt: {
-        en: 'Write the statement that sets the query parameter page to 2 while keeping category. Start from url.',
-        da: 'Skriv sætningen, der sætter query-parameteren page til 2 og beholder category. Tag udgangspunkt i url.',
+        en: 'Write the statement that sets the query parameter page to 2 while keeping category. Start from url, use searchParams.set, use double quotes around both string values, and end with a semicolon.',
+        da: 'Skriv sætningen, der sætter query-parameteren page til 2 og beholder category. Tag udgangspunkt i url, brug searchParams.set, brug dobbelte anførselstegn om begge strengværdier, og afslut med et semikolon.',
       },
       code: 'const url = new URL("https://api.example.com/v1/items");\nurl.searchParams.set("category", "books");\n{{answer}}\nconsole.log(url.toString());',
       expected: 'url.searchParams.set("page", "2");',
@@ -333,16 +333,16 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'Browser code is public, so only public or restricted keys belong there and private keys stay on a server. There is no universal key field, and storage is readable by the user.',
-        da: 'Browserkode er offentlig, så kun offentlige eller begrænsede nøgler hører der, og private nøgler bliver på en server. Der findes ikke et universelt nøglefelt, og storage kan læses af brugeren.',
+        en: 'Browser code is public, so only public or restricted keys belong there and private keys stay on a server. A restricted key is still a credential: it must be limited to what the provider explicitly allows in browsers. There is no universal key field, and storage is readable by the user.',
+        da: 'Browserkode er offentlig, så kun offentlige eller begrænsede nøgler hører der, og private nøgler bliver på en server. En begrænset nøgle er stadig en credential: den skal være begrænset til det, udbyderen udtrykkeligt tillader i browsere. Der findes ikke et universelt nøglefelt, og storage kan læses af brugeren.',
       },
     }),
     b.categorise({
       slug: 'browser-or-server-key',
       section: 'Authentication and keys',
       prompt: {
-        en: 'Sort each key by where it may be used.',
-        da: 'Sortér hver nøgle efter, hvor den må bruges.',
+        en: 'Sort each key by where it may be used. Assume each restricted key is explicitly permitted for browser use by its provider.',
+        da: 'Sortér hver nøgle efter, hvor den må bruges. Antag, at hver begrænset nøgle udtrykkeligt er tilladt til brug i browseren af udbyderen.',
       },
       categories: [
         { en: 'May be used in browser JavaScript', da: 'Må bruges i browserens JavaScript' },
@@ -355,8 +355,8 @@ export const pool: NotePool = {
         [{ en: 'A key with full access to the account', da: 'En nøgle med fuld adgang til kontoen' }, 1],
       ],
       explanation: {
-        en: 'Keys shipped to the browser must be public or narrowly restricted. Write access or full account access makes a key private and requires a server.',
-        da: 'Nøgler, der sendes til browseren, skal være offentlige eller snævert begrænsede. Skriveadgang eller fuld kontoadgang gør en nøgle privat og kræver en server.',
+        en: 'Keys shipped to the browser must be public or narrowly restricted. Limiting a key to one public endpoint does not make it safe to disclose unless the provider explicitly permits browser use. Write access or full account access makes a key private and requires a server.',
+        da: 'Nøgler, der sendes til browseren, skal være offentlige eller snævert begrænsede. At begrænse en nøgle til ét offentligt endpoint gør den ikke sikker at offentliggøre, medmindre udbyderen udtrykkeligt tillader brug i browseren. Skriveadgang eller fuld kontoadgang gør en nøgle privat og kræver en server.',
       },
     }),
     b.bug({
@@ -383,7 +383,7 @@ export const pool: NotePool = {
         da: 'Et svar har status 429 og en Retry-After-header. Hvad betyder det?',
       },
       options: [
-        { en: 'Too many requests; wait before trying again, for example as Retry-After says.', da: 'For mange anmodninger; vent før et nyt forsøg, for eksempel som Retry-After angiver.' },
+        { en: 'Too many requests; wait before trying again, for example as Retry-After says.', da: 'For mange anmodninger; vent længere før næste forsøg, for eksempel som Retry-After angiver.' },
         { en: 'The API key is missing from the request.', da: 'API-nøglen mangler i anmodningen.' },
         { en: 'The request body was too large for the server.', da: 'Anmodningens body var for stor til serveren.' },
         { en: 'The endpoint has moved permanently.', da: 'Endpointet er flyttet permanent.' },
@@ -405,7 +405,7 @@ export const pool: NotePool = {
         { en: 'Cache reusable results.', da: 'Cache genanvendelige resultater.' },
         { en: 'Debounce input that changes on every keystroke.', da: 'Debounce input, der ændrer sig ved hvert tastetryk.' },
         { en: 'Retry immediately in a tight loop until it succeeds.', da: 'Prøv igen med det samme i en tæt løkke, indtil det lykkes.' },
-        { en: 'Wait and back off after a 429.', da: 'Vent og bak af efter en 429.' },
+        { en: 'Wait and back off after a 429.', da: 'Vent længere før næste forsøg efter en 429.' },
         { en: 'Request on every keystroke to keep results fresh.', da: 'Send en anmodning ved hvert tastetryk for at holde resultaterne friske.' },
       ],
       answers: [0, 1, 3],
@@ -446,8 +446,8 @@ export const pool: NotePool = {
       answer: 0,
       run: 'const fetch = () => Promise.resolve({\n    ok: true,\n    status: 200,\n    json: () => Promise.resolve({ items: [] }),\n});\n\nconst response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       explanation: {
-        en: 'The request succeeds, and items is an array with length 0, so the code logs No results. A missing or invalid items value would take the same branch through the Array.isArray check.',
-        da: 'Anmodningen lykkes, og items er et array med længden 0, så koden udskriver No results. Hvis items mangler eller ikke er et array, fører Array.isArray-kontrollen til samme gren.',
+        en: 'The request succeeds, and items is an array with length 0, so the length check sends it to No results. A missing or invalid items value is a separate case handled by the Array.isArray check.',
+        da: 'Anmodningen lykkes, og items er et array med længden 0, så længdekontrollen sender den til No results. Hvis items mangler eller ikke er et array, er det et separat tilfælde, som Array.isArray-kontrollen håndterer.',
       },
     }),
     b.single({
@@ -585,7 +585,7 @@ export const pool: NotePool = {
         da: 'Network-panelet hjælper med at undersøge anmodningen og en eventuel preflight, og Console rapporterer CORS-fejlen. Browserens værktøjer viser muligvis ikke alle svardetaljer.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'proves-browser-access',
       section: 'Browser access and CORS',
       prompt: {
@@ -605,6 +605,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Browser access is proven by readable responses allowed for the page’s origin. A command-line request bypasses CORS, and an opaque no-cors response exposes neither status nor body.',
         da: 'Browseradgang bevises af læsbare svar, der er tilladt for sidens origin. En kommandolinjeanmodning omgår CORS, og et uigennemsigtigt no-cors-svar viser hverken status eller body.',
+      },
+    }), retired: true },
+    b.categorise({
+      slug: 'proves-browser-access-complete-cors',
+      section: 'Browser access and CORS',
+      prompt: {
+        en: 'Sort each observation by whether it proves this page can read the API response.',
+        da: 'Sortér hver observation efter, om den beviser, at denne side kan læse API-svaret.',
+      },
+      categories: [
+        { en: 'Proves readable access from the page', da: 'Beviser læsbar adgang fra siden' },
+        { en: 'Does not prove it', da: 'Beviser det ikke' },
+      ],
+      items: [
+        [{ en: 'The browser’s complete CORS check, including credentials and preflight rules, passes for the request', da: 'Browserens fuldstændige CORS-kontrol, inklusive regler for credentials og preflight, består for anmodningen' }, 0],
+        [{ en: 'A script on the page reads the body with response.json() and gets the data', da: 'Et script på siden læser svarindholdet med response.json() og får dataene' }, 0],
+        [{ en: 'curl receives 200 with the JSON body', da: 'curl modtager 200 med JSON-svarindholdet' }, 1],
+        [{ en: 'The request used mode: "no-cors" and produced an opaque response', da: 'Anmodningen brugte mode: "no-cors" og gav et uigennemsigtigt svar' }, 1],
+      ],
+      explanation: {
+        en: 'Readable browser access requires the browser’s complete CORS check to pass; an origin-allowing header alone does not cover credentials or a failed preflight. A command-line request bypasses CORS, and an opaque no-cors response exposes neither status nor body.',
+        da: 'Læsbar browseradgang kræver, at browserens fuldstændige CORS-kontrol består; en header, der tillader origin, dækker ikke alene credentials eller en mislykket preflight. En kommandolinjeanmodning omgår CORS, og et uigennemsigtigt no-cors-svar viser hverken status eller svarindhold.',
       },
     }),
   ],

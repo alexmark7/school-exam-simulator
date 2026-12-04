@@ -155,8 +155,8 @@ export const pool: NotePool = {
       slug: 'bonus-outside-scope',
       section: 'Block scope',
       prompt: {
-        en: 'Why does the commented line fail?',
-        da: 'Hvorfor fejler den kommenterede linje?',
+        en: 'Why does the line console.log(bonus) fail?',
+        da: 'Hvorfor fejler linjen console.log(bonus)?',
       },
       code: 'let total = 10;\n\nif (true) {\n    const bonus = 5;\n    total += bonus;\n}\n\nconsole.log(total);\nconsole.log(bonus); // ReferenceError',
       options: [
@@ -319,16 +319,16 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Only top-level var in a classic script becomes a window property. Module declarations stay local to the module, and an undeclared assignment throws in strict mode and modules.',
-        da: 'Kun var på topniveau i et klassisk script bliver en window-egenskab. Deklarationer i et modul forbliver lokale i modulet, og tildeling til et udeklareret navn kaster en fejl i strict mode og moduler.',
+        en: 'Of the declarations compared here, a top-level var in a classic script normally becomes a window property, while let and const do not. Module declarations stay local to the module, and an undeclared assignment throws in strict mode and modules.',
+        da: 'Af de deklarationer, der sammenlignes her, bliver en var på topniveau i et klassisk script normalt en window-egenskab, mens let og const ikke gør. Deklarationer i et modul forbliver lokale i modulet, og tildeling til et udeklareret navn kaster en fejl i strict mode og moduler.',
       },
     }),
     b.categorise({
       slug: 'window-property-items',
       section: 'Global bindings',
       prompt: {
-        en: 'In a classic non-strict browser script, sort each declaration by whether it creates a window property.',
-        da: 'I et klassisk browserscript uden strict mode, sortér hver deklaration efter, om den opretter en window-egenskab.',
+        en: 'Sort each snippet by whether it creates a window property in the context its comment states. Assume a classic non-strict browser script unless the comment says otherwise.',
+        da: 'Sortér hvert kodestykke efter, om det opretter en window-egenskab i den kontekst, kommentaren angiver. Antag et klassisk browserscript uden strict mode, medmindre kommentaren siger andet.',
       },
       categories: [
         { en: 'Creates a window property', da: 'Opretter en window-egenskab' },

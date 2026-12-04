@@ -14,8 +14,8 @@ export const pool: NotePool = {
       slug: 'only-declared-constants',
       section: 'Using an Enum',
       prompt: {
-        en: 'A method takes a parameter of type Day. Which argument can be passed to the method?',
-        da: 'En metode tager en parameter af typen Day. Hvilket argument kan sendes til metoden?',
+        en: 'A method takes a parameter of type Day. The method is written outside the enum, without a static import. Which argument can be passed to the method?',
+        da: 'En metode tager en parameter af typen Day. Metoden er skrevet uden for enum’en og uden statisk import. Hvilket argument kan sendes til metoden?',
       },
       code: 'enum Day {\n    MONDAY,\n    TUESDAY,\n    WEDNESDAY,\n    THURSDAY,\n    FRIDAY,\n    SATURDAY,\n    SUNDAY\n}',
       options: [
@@ -26,8 +26,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A variable of enum type can only hold one of the declared constants, and a constant is written with the enum name: Day.MONDAY. A String is a different type, a bare MONDAY is not declared, and enum constants are not created with new.',
-        da: 'En variabel af enum-typen kan kun indeholde en af de erklærede konstanter, og en konstant skrives med enum-navnet: Day.MONDAY. En String er en anden type, et bart MONDAY er ikke erklæret, og enum-konstanter oprettes ikke med new.',
+        en: 'A variable of enum type can hold one of the declared constants, or null. Without a static import, calling code outside Day writes the constant as Day.MONDAY. A String is a different type, a bare MONDAY is declared but out of scope in such code, and enum constants are not created with new.',
+        da: 'En variabel af enum-typen kan indeholde en af de erklærede konstanter eller null. Uden en statisk import skriver kaldende kode uden for Day konstanten som Day.MONDAY. En String er en anden type, et bart MONDAY er erklæret, men uden for scope i sådan kode, og enum-konstanter oprettes ikke med new.',
       },
     }),
     b.output({
@@ -37,8 +37,8 @@ export const pool: NotePool = {
       options: ['FRIDAY', 'Day.FRIDAY', 'Friday', '5'],
       answer: 0,
       explanation: {
-        en: 'Printing an enum constant writes its name, so FRIDAY is printed. The type name Day. is not part of the output, and ordinal() would give the number 4 rather than the name.',
-        da: 'Udskrivning af en enum-konstant skriver dens navn, så FRIDAY udskrives. Typenavnet Day. er ikke en del af output, og ordinal() ville give tallet 4 i stedet for navnet.',
+        en: 'For this enum, toString() gives the name of the constant, so FRIDAY is printed. An enum can override toString(), but this one does not. The type name Day. is not part of the output, and ordinal() would give the number 4 rather than the name.',
+        da: 'For denne enum giver toString() konstantens navn, så FRIDAY udskrives. En enum kan overskrive toString(), men denne gør ikke. Typenavnet Day. er ikke en del af output, og ordinal() ville give tallet 4 i stedet for navnet.',
       },
     }),
     b.annotate({
@@ -69,15 +69,15 @@ export const pool: NotePool = {
       slug: 'complete-enum-variable',
       section: 'Using an Enum',
       prompt: {
-        en: 'Complete the variable declaration so today holds the FRIDAY constant. The enum is declared above it.',
-        da: 'Fuldfør variabeldeklarationen, så today indeholder konstanten FRIDAY. Enum’en er erklæret ovenover.',
+        en: 'Complete the variable declaration so today holds the FRIDAY constant. The enum is declared above it, and the code is outside the enum without a static import.',
+        da: 'Fuldfør variabeldeklarationen, så today indeholder konstanten FRIDAY. Enum’en er erklæret ovenover, og koden er skrevet uden for enum’en uden statisk import.',
       },
       code: 'enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n{{type}} today = {{value}};',
       tokens: ['Day', 'Day.FRIDAY', 'String', '"FRIDAY"', 'FRIDAY'],
       answers: { type: 0, value: 1 },
       explanation: {
-        en: 'The variable type is the enum name Day, and the constant is written with the enum name in front: Day.FRIDAY. A bare FRIDAY is not declared, and "FRIDAY" is a String.',
-        da: 'Variablens type er enum-navnet Day, og konstanten skrives med enum-navnet foran: Day.FRIDAY. Et bart FRIDAY er ikke erklæret, og "FRIDAY" er en String.',
+        en: 'The variable type is the enum name Day, and the constant is written with the enum name in front: Day.FRIDAY. A bare FRIDAY is declared, but out of scope in code outside Day without a static import, and "FRIDAY" is a String.',
+        da: 'Variablens type er enum-navnet Day, og konstanten skrives med enum-navnet foran: Day.FRIDAY. Et bart FRIDAY er erklæret, men uden for scope i kode uden for Day uden statisk import, og "FRIDAY" er en String.',
       },
     }),
     b.bug({
@@ -100,19 +100,19 @@ export const pool: NotePool = {
       slug: 'own-file-concatenation',
       section: 'Enum in Its Own File',
       prompt: {
-        en: 'The enum Day is declared in its own file, Day.java. The program file contains the code below. What is printed?',
-        da: 'Enum’en Day er erklæret i sin egen fil, Day.java. Programmets fil indeholder koden nedenfor. Hvad bliver udskrevet?',
+        en: 'The enum Day is declared in its own file, Day.java. The program file contains the code below. Both files are in the same package, and the example uses Java 25. What is printed?',
+        da: 'Enum’en Day er erklæret i sin egen fil, Day.java. Programmets fil indeholder koden nedenfor. Begge filer er i samme pakke, og eksemplet bruger Java 25. Hvad bliver udskrevet?',
       },
       code: 'void main() {\n    Day today = Day.MONDAY;\n\n    IO.println("Today is: " + today);\n}',
       run: 'enum Day {\n    MONDAY,\n    TUESDAY,\n    WEDNESDAY\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Day today = Day.MONDAY;\n        System.out.println("Today is: " + today);\n    }\n}',
       options: ['Today is: MONDAY', 'Today is: Day.MONDAY', 'Today is: 0', 'Today is: today'],
       answer: 0,
       explanation: {
-        en: 'String concatenation uses the enum constant’s text form, which is its name, so the line prints Today is: MONDAY. The type name and the ordinal are not used.',
-        da: 'Strengsammenkædning bruger enum-konstantens tekstform, som er dens navn, så linjen udskriver Today is: MONDAY. Typenavnet og ordinalet bruges ikke.',
+        en: 'String concatenation uses the enum constant’s text form. For this enum, toString() gives the name of the constant, so the line prints Today is: MONDAY. The type name and the ordinal are not used.',
+        da: 'Strengsammenkædning bruger enum-konstantens tekstform. For denne enum giver toString() konstantens navn, så linjen udskriver Today is: MONDAY. Typenavnet og ordinalet bruges ikke.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'own-file-statements',
       section: 'Enum in Its Own File',
       prompt: {
@@ -130,6 +130,25 @@ export const pool: NotePool = {
         en: 'An enum often lives in its own file named after the type, and other files in the project can then use Day.MONDAY. It does not need to sit inside the class that uses it, and constants are normally uppercase.',
         da: 'En enum ligger ofte i sin egen fil opkaldt efter typen, og andre filer i projektet kan derefter bruge Day.MONDAY. Den behøver ikke ligge inde i klassen, der bruger den, og konstanterne skrives normalt med store bogstaver.',
       },
+    })),
+    b.matrix({
+      slug: 'own-file-statements-same-package',
+      section: 'Enum in Its Own File',
+      prompt: {
+        en: 'Day is an enum saved in its own file, Day.java. Is each statement true or false?',
+        da: 'Day er en enum, der er gemt i sin egen fil, Day.java. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The file is normally named Day.java.', da: 'Filen hedder normalt Day.java.' }, 0],
+        [{ en: 'Another source file in the same package can declare a variable of type Day.', da: 'En anden kildefil i samme pakke kan erklære en variabel af typen Day.' }, 0],
+        [{ en: 'The enum must be written inside the class that uses it.', da: 'Enum’en skal skrives inde i den klasse, der bruger den.' }, 1],
+        [{ en: 'The constants are normally written in uppercase.', da: 'Konstanterne skrives normalt med store bogstaver.' }, 0],
+        [{ en: 'The enum can only be used by the main method in the same file as the enum.', da: 'Enum’en kan kun bruges af main-metoden i samme fil som enum’en.' }, 1],
+      ],
+      explanation: {
+        en: 'An enum often lives in its own file named after the type, and another source file in the same package can then use Day.MONDAY. Belonging to the same project is not enough on its own: the file has to be in the same package. The enum does not need to sit inside the class that uses it, and constants are normally uppercase.',
+        da: 'En enum ligger ofte i sin egen fil opkaldt efter typen, og en anden kildefil i samme pakke kan derefter bruge Day.MONDAY. At høre til samme projekt er ikke nok i sig selv: filen skal være i samme pakke. Enum’en behøver ikke ligge inde i klassen, der bruger den, og konstanterne skrives normalt med store bogstaver.',
+      },
     }),
 
     // Why Use Enums?
@@ -137,8 +156,8 @@ export const pool: NotePool = {
       slug: 'typo-caught-at-compile-time',
       section: 'Why Use Enums?',
       prompt: {
-        en: 'The String below compiles even though Mondya is misspelled. What would happen if the programmer tried to write the same value as the enum constant Day.Mondya?',
-        da: 'String’en nedenfor kompilerer, selv om Mondya er stavet forkert. Hvad ville der ske, hvis programmøren forsøgte at skrive den samme værdi som enum-konstanten Day.Mondya?',
+        en: 'The String below compiles even though Mondya is misspelled. The code is written outside the enum, without a static import. What would happen if the programmer tried to write the same value as the enum constant Day.Mondya?',
+        da: 'String’en nedenfor kompilerer, selv om Mondya er stavet forkert. Koden er skrevet uden for enum’en og uden statisk import. Hvad ville der ske, hvis programmøren forsøgte at skrive den samme værdi som enum-konstanten Day.Mondya?',
       },
       code: 'enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY }\n\npublic class Main {\n    public static void main(String[] args) {\n        String day = "Mondya"; // compiles, Java cannot see the mistake\n        System.out.println(day);\n    }\n}',
       options: [
@@ -149,8 +168,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An enum restricts a variable to its declared constants, so a misspelled constant is a compile error. valueOf only matters when converting a String at runtime, which this declaration does not do.',
-        da: 'En enum begrænser en variabel til de erklærede konstanter, så en fejlstavet konstant giver en kompileringsfejl. valueOf er kun relevant ved konvertering af en String under kørsel, hvilket denne deklaration ikke gør.',
+        en: 'An enum restricts a variable to its declared constants, or null, so a misspelled constant is a compile error. The bare name Mondya is also out of scope in this caller, which is outside Day and has no static import. valueOf only matters when converting a String at runtime, which this declaration does not do.',
+        da: 'En enum begrænser en variabel til de erklærede konstanter eller null, så en fejlstavet konstant giver en kompileringsfejl. Det bare navn Mondya er også uden for scope i denne kaldende kode, som ligger uden for Day og uden statisk import. valueOf er kun relevant ved konvertering af en String under kørsel, hvilket denne deklaration ikke gør.',
       },
     }),
     b.multi({
@@ -199,16 +218,16 @@ export const pool: NotePool = {
       slug: 'valueof-lookup',
       section: 'String to Enum — `valueOf()`',
       prompt: {
-        en: 'Complete the method so it converts the String text to a Day. The text must match a constant exactly.',
-        da: 'Fuldfør metoden, så den konverterer String’en text til en Day. Teksten skal matche en konstant præcist.',
+        en: 'Complete the method so it converts the String text to a Day. Use Day.valueOf. The text is not null and must match a constant exactly.',
+        da: 'Fuldfør metoden, så den konverterer String’en text til en Day. Brug Day.valueOf. Teksten er ikke null og skal matche en konstant præcist.',
       },
       code: 'static Day parse(String text) {\n    return {{answer}};\n}',
       expected: 'Day.valueOf(text)',
       codeCheck:
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static Day parse(String text) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (parse("MONDAY") != Day.MONDAY) throw new AssertionError("MONDAY");\n        if (parse("SUNDAY") != Day.SUNDAY) throw new AssertionError("SUNDAY");\n        boolean threw = false;\n        try {\n            parse("monday");\n        } catch (IllegalArgumentException e) {\n            threw = true;\n        }\n        if (!threw) throw new AssertionError("lowercase was accepted");\n    }\n}',
       explanation: {
-        en: 'valueOf looks up the constant whose name equals the String. A name that differs in case or spelling throws IllegalArgumentException.',
-        da: 'valueOf slår konstanten op, hvis navn er lig med String’en. Et navn, der afviger i store og små bogstaver eller stavning, kaster IllegalArgumentException.',
+        en: 'valueOf looks up the constant whose name equals the String. A name that differs in case or spelling throws IllegalArgumentException. The equivalent call Enum.valueOf(Day.class, text) does the same, but this exercise asks for Day.valueOf.',
+        da: 'valueOf slår konstanten op, hvis navn er lig med String’en. Et navn, der afviger i store og små bogstaver eller stavning, kaster IllegalArgumentException. Det tilsvarende kald Enum.valueOf(Day.class, text) gør det samme, men dette spørgsmål beder om Day.valueOf.',
       },
     }),
     b.output({
@@ -242,8 +261,8 @@ export const pool: NotePool = {
       slug: 'valueof-uppercased-input-locale-root',
       section: 'String to Enum — `valueOf()`',
       prompt: {
-        en: 'Complete the method so input in any case, such as "friday", becomes a Day even when the default locale is Turkish. Do not trim the text.',
-        da: 'Fuldfør metoden, så input med vilkårlig bogstavstørrelse, for eksempel "friday", bliver til en Day, også når standardsproget er tyrkisk. Teksten skal ikke trimmes.',
+        en: 'Complete the method so input in any case, such as "friday", becomes a Day even when the default locale is Turkish. Use the toUpperCase overload that takes java.util.Locale.ROOT. The input is a day name that is not null, uses only ASCII letters, and can be written in any case. Do not trim the text.',
+        da: 'Fuldfør metoden, så input med uanset brugen af store og små bogstaver, for eksempel "friday", bliver til en Day, også når standardlokaliteten er tyrkisk. Brug den toUpperCase-overload, der tager java.util.Locale.ROOT. Inputtet er et dagnavn, der ikke er null, kun består af ASCII-bogstaver og kan skrives med vilkårlig store og små bogstaver. Teksten skal ikke trimmes.',
       },
       code: 'static Day parseInput(String input) {\n    return {{answer}};\n}',
       expected: 'Day.valueOf(input.toUpperCase(java.util.Locale.ROOT))',
@@ -251,7 +270,7 @@ export const pool: NotePool = {
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static Day parseInput(String input) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        java.util.Locale original = java.util.Locale.getDefault();\n        java.util.Locale.setDefault(java.util.Locale.forLanguageTag("tr-TR"));\n        try {\n            if (parseInput("friday") != Day.FRIDAY) throw new AssertionError("friday");\n            if (parseInput("MONDAY") != Day.MONDAY) throw new AssertionError("MONDAY");\n            if (parseInput("Wednesday") != Day.WEDNESDAY) throw new AssertionError("Wednesday");\n        } finally {\n            java.util.Locale.setDefault(original);\n        }\n    }\n}',
       explanation: {
         en: 'valueOf needs an exact match, so normalize input with toUpperCase(java.util.Locale.ROOT). ROOT makes the conversion independent of the computer’s default locale, including locales where lowercase i uppercases differently.',
-        da: 'valueOf kræver et præcist match, så normalisér input med toUpperCase(java.util.Locale.ROOT). ROOT gør konverteringen uafhængig af computerens standardsprog, også hvor lille i bliver til et andet stort bogstav.',
+        da: 'valueOf kræver et præcist match, så normalisér input med toUpperCase(java.util.Locale.ROOT). ROOT gør konverteringen uafhængig af computerens standardlokalitet, også hvor lille i bliver til et andet stort bogstav.',
       },
     }),
     b.single({
@@ -270,8 +289,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'valueOf throws IllegalArgumentException when the text matches no constant, so the caller must catch it to recover. valueOf never returns null for an unknown name, and == cannot compare a String with an enum constant.',
-        da: 'valueOf kaster IllegalArgumentException, når teksten ikke matcher nogen konstant, så den kaldende kode skal fange den for at komme videre. valueOf returnerer aldrig null for et ukendt navn, og == kan ikke sammenligne en String med en enum-konstant.',
+        en: 'valueOf throws IllegalArgumentException when the text matches no constant, so catching it and asking again or using a default keeps the program running. Validating the text against the constants before calling valueOf is another way to recover from an unknown name. valueOf never returns null for an unknown name, and == cannot compare a String with an enum constant.',
+        da: 'valueOf kaster IllegalArgumentException, når teksten ikke matcher nogen konstant, så den kaldende kode kan fange den og spørge igen eller bruge en standardværdi. At validere teksten mod konstanterne, før valueOf kaldes, er en anden måde at komme videre fra et ukendt navn. valueOf returnerer aldrig null for et ukendt navn, og == kan ikke sammenligne en String med en enum-konstant.',
       },
     }),
 
@@ -369,29 +388,29 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The valid indexes are 0 to 6, so index 7 is outside the array and Java throws an exception when the line runs. The compiler cannot know the index in advance.',
-        da: 'De gyldige indeks er 0 til 6, så indeks 7 ligger uden for arrayet, og Java kaster en undtagelse, når linjen kører. Compileren kan ikke kende indekset på forhånd.',
+        en: 'The valid indexes are 0 to 6, so index 7 is outside the array and Java throws an ArrayIndexOutOfBoundsException when the line runs. Java checks array bounds at runtime, also when the index is a literal.',
+        da: 'De gyldige indeks er 0 til 6, så indeks 7 ligger uden for arrayet, og Java kaster en ArrayIndexOutOfBoundsException, når linjen kører. Java tjekker arrayets grænser under kørsel, også når indekset er et literal.',
       },
     }),
     b.typed({
       slug: 'values-index-lookup',
       section: 'Integer to Enum — `values()`',
       prompt: {
-        en: 'Complete the method so it returns the Day constant at position index, using the array of all constants.',
-        da: 'Fuldfør metoden, så den returnerer Day-konstanten på pladsen index ved hjælp af arrayet med alle konstanter.',
+        en: 'Complete the method so it returns the Day constant at position index, using the array of all constants. The index must be between 0 and Day.values().length - 1.',
+        da: 'Fuldfør metoden, så den returnerer Day-konstanten på pladsen index ved hjælp af arrayet med alle konstanter. Indekset skal ligge mellem 0 og Day.values().length - 1.',
       },
       code: 'static Day fromIndex(int index) {\n    return {{answer}};\n}',
       expected: 'Day.values()[index]',
       codeCheck:
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static Day fromIndex(int index) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (fromIndex(0) != Day.MONDAY) throw new AssertionError("0");\n        if (fromIndex(2) != Day.WEDNESDAY) throw new AssertionError("2");\n        if (fromIndex(6) != Day.SUNDAY) throw new AssertionError("6");\n        boolean threw = false;\n        try {\n            fromIndex(7);\n        } catch (ArrayIndexOutOfBoundsException e) {\n            threw = true;\n        }\n        if (!threw) throw new AssertionError("out of range");\n    }\n}',
       explanation: {
-        en: 'values() returns all constants in declaration order, and the index selects one. The indexes start at 0, so index 2 is WEDNESDAY.',
-        da: 'values() returnerer alle konstanter i deklarationsrækkefølge, og indekset vælger én. Indeksene starter ved 0, så indeks 2 er WEDNESDAY.',
+        en: 'values() returns all constants in declaration order, and the index selects one. The indexes start at 0, so index 2 is WEDNESDAY. This lookup needs an index between 0 and Day.values().length - 1; outside that range it throws ArrayIndexOutOfBoundsException.',
+        da: 'values() returnerer alle konstanter i deklarationsrækkefølge, og indekset vælger én. Indeksene starter ved 0, så indeks 2 er WEDNESDAY. Dette opslag kræver et indeks mellem 0 og Day.values().length - 1; uden for det interval kaster det en ArrayIndexOutOfBoundsException.',
       },
     }),
 
     // `ordinal()` vs `values()`
-    b.match({
+    retire(b.match({
       slug: 'conversion-directions',
       section: '`ordinal()` vs `values()`',
       prompt: {
@@ -406,6 +425,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'ordinal() gives the position as an int, while values()[index] goes the other way and picks a constant from a position. valueOf is the String lookup.',
         da: 'ordinal() giver pladsen som en int, mens values()[index] går den anden vej og vælger en konstant ud fra en plads. valueOf er opslaget fra en String.',
+      },
+    })),
+    b.match({
+      slug: 'conversion-directions-lookups',
+      section: '`ordinal()` vs `values()`',
+      prompt: {
+        en: 'Match each expression with the conversion it performs, including what each one needs to work.',
+        da: 'Match hvert udtryk med den konvertering, det udfører, og hvad det kræver for at virke.',
+      },
+      pairs: [
+        [{ code: 'day.ordinal()' }, { en: 'Enum constant to its declaration position (int)', da: 'Enum-konstant til sin deklarationsplads (int)' }],
+        [{ code: 'Day.values()[index]' }, { en: 'Index to enum constant (lookup)', da: 'Indeks til enum-konstant (opslag)' }],
+        [{ code: 'Day.valueOf(text)' }, { en: 'Exact name to enum constant (lookup)', da: 'Præcis navn til enum-konstant (opslag)' }],
+      ],
+      explanation: {
+        en: 'ordinal() gives the declaration position as an int, while values()[index] goes the other way and looks up a constant from a position between 0 and Day.values().length - 1. valueOf is the lookup that needs a text matching an enum name exactly.',
+        da: 'ordinal() giver deklarationspladsen som en int, mens values()[index] går den anden vej og slår en konstant op ud fra en plads mellem 0 og Day.values().length - 1. valueOf er opslaget, der kræver en tekst, der matcher et enum-navn præcist.',
       },
     }),
     b.bug({
@@ -453,8 +489,8 @@ export const pool: NotePool = {
       slug: 'switch-weekend-case',
       section: 'Enums with `switch`',
       prompt: {
-        en: 'Complete the switch so Saturday and Sunday give "Weekend". Every other day must reach default.',
-        da: 'Fuldfør switch’en, så lørdag og søndag giver "Weekend". Alle andre dage skal nå default.',
+        en: 'Complete the switch so Saturday and Sunday give "Weekend". Write one case label with the constants SATURDAY and SUNDAY in that order, without the type name. The day is not null, and every other day must reach default.',
+        da: 'Fuldfør switch’en, så lørdag og søndag giver "Weekend". Skriv ét case-label med konstanterne SATURDAY og SUNDAY i den rækkefølge, uden typenavnet. day er ikke null, og alle andre dage skal nå default.',
       },
       code: 'static String typeOf(Day day) {\n    return switch (day) {\n        {{answer}}\n        default -> "Weekday";\n    };\n}',
       expected: 'case SATURDAY, SUNDAY -> "Weekend";',
@@ -462,8 +498,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static String typeOf(Day day) {\n        return switch (day) {\n            {{answer}}\n            default -> "Weekday";\n        };\n    }\n\n    public static void main(String[] args) {\n        if (!"Weekend".equals(typeOf(Day.SATURDAY))) throw new AssertionError("SATURDAY");\n        if (!"Weekend".equals(typeOf(Day.SUNDAY))) throw new AssertionError("SUNDAY");\n        if (!"Weekday".equals(typeOf(Day.WEDNESDAY))) throw new AssertionError("WEDNESDAY");\n        if (!"Weekday".equals(typeOf(Day.MONDAY))) throw new AssertionError("MONDAY");\n    }\n}',
       explanation: {
-        en: 'One case can list several constants separated by commas, and the arrow gives the value for all of them. default covers the remaining weekdays.',
-        da: 'Én case kan liste flere konstanter adskilt af kommaer, og pilen giver værdien for dem alle. default dækker de resterende hverdage.',
+        en: 'One case can list several constants separated by commas, and the arrow gives the value for all of them. default covers the remaining weekdays. Java 21 and later also accept the constants in the other order or written as Day.SATURDAY, but this exercise asks for the plain form.',
+        da: 'Én case kan liste flere konstanter adskilt af kommaer, og pilen giver værdien for dem alle. default dækker de resterende hverdage. Java 21 og nyere accepterer også konstanterne i modsat rækkefølge eller skrevet som Day.SATURDAY, men dette spørgsmål beder om den rene form.',
       },
     }),
 

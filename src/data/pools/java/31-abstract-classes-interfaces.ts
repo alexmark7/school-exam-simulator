@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.31-abstract-classes-interfaces';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s14']);
 
 export const pool: NotePool = {
@@ -441,7 +443,7 @@ export const pool: NotePool = {
         da: 'En nedarvet public instansmetode kan opfylde et interfacekrav uden at blive skrevet igen i subklassen.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'interface-facts',
       section: 'Interfaces',
       prompt: {
@@ -459,6 +461,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'Interfaces have no constructors or instance fields and cannot be instantiated; a variable of the type refers to an implementing object. Static and private members belong to the interface itself and are not inherited.',
         da: 'Interfaces har hverken konstruktører eller instansfelter og kan ikke instansieres; en variabel af typen refererer til et objekt fra en implementerende klasse. Static- og private-medlemmer hører til interfacet selv og nedarves ikke.',
+      },
+    })),
+    b.multi({
+      slug: 'interface-facts-null-reference',
+      section: 'Interfaces',
+      prompt: {
+        en: 'Which statements about interfaces and interface references are true? Select all that apply.',
+        da: 'Hvilke udsagn om interfaces og interfacereferencer er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'An interface has no constructors and no instance fields.', da: 'Et interface har hverken konstruktører eller instansfelter.' },
+        {
+          en: 'A non-null interface reference can refer to an object that implements the interface.',
+          da: 'En interfacereference, der ikke er null, kan pege på et objekt, der implementerer interfacet.',
+        },
+        { en: 'Static and private interface methods are not inherited by implementing classes.', da: 'Static- og private-metoder i et interface nedarves ikke til de implementerende klasser.' },
+        { en: 'new Drawable() creates an object of the interface itself.', da: 'new Drawable() opretter et objekt af interfacet selv.' },
+        { en: 'Every method in an interface must have a body.', da: 'Alle metoder i et interface skal have en krop.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Interfaces have no constructors or instance fields and cannot be instantiated; a non-null reference of the interface type points to an object that implements it. Static and private members belong to the interface itself and are not inherited.',
+        da: 'Interfaces har hverken konstruktører eller instansfelter og kan ikke instansieres; en reference af interface-typen, der ikke er null, peger på et objekt, der implementerer interfacet. Static- og private-medlemmer hører til interfacet selv og nedarves ikke.',
       },
     }),
     b.match({
@@ -756,7 +781,7 @@ export const pool: NotePool = {
         da: 'At tilføje en ny konkret type behøver ikke at ændre kaldende kode, der allerede afhænger af den fælles type; polymorfi sender kaldene rigtigt.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'contract-change-ripples',
       section: 'Choosing between an abstract class and an interface',
       prompt: {
@@ -773,6 +798,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Changing an abstract method\'s contract can require changes to existing implementations; the guarantee is that concrete classes supply an implementation, not that old code keeps matching.',
         da: 'At ændre en abstrakt metodes kontrakt kan kræve ændringer i eksisterende implementeringer; garantien er, at konkrete klasser leverer en implementering, ikke at gammel kode bliver ved med at passe.',
+      },
+    })),
+    b.single({
+      slug: 'contract-change-ripples-inheritance-chain',
+      section: 'Choosing between an abstract class and an interface',
+      prompt: {
+        en: 'Shape declares `public abstract double getArea();`. You change it to `public abstract double getArea(double scale);`. Which classes have to change?',
+        da: 'Shape erklærer `public abstract double getArea();`. Du ændrer den til `public abstract double getArea(double scale);`. Hvilke klasser skal ændres?',
+      },
+      options: [
+        {
+          en: 'Every concrete class must end up with a compatible implementation of getArea(double) somewhere in its inheritance chain; only the class that implemented the old signature has to change.',
+          da: 'Hver konkret klasse skal ende med en kompatibel implementering af getArea(double) et sted i sin arvegang; kun klassen, der implementerede den gamle signatur, skal ændres.',
+        },
+        { en: 'Nothing: abstract declarations may change freely at runtime.', da: 'Intet: abstrakte erklæringer kan ændres frit ved kørsel.' },
+        { en: 'Only new subclasses need the new signature.', da: 'Kun nye subklasser behøver den nye signatur.' },
+        { en: 'The subclasses keep their old implementations; Java adapts them automatically.', da: 'Subklasserne beholder deres gamle implementeringer; Java tilpasser dem automatisk.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Changing an abstract method\u2019s contract can require changes to existing implementations; the guarantee is that each concrete class supplies a compatible implementation somewhere in its inheritance chain, not that every concrete class edits its own code.',
+        da: 'At ændre en abstrakt metodes kontrakt kan kræve ændringer i eksisterende implementeringer; garantien er, at hver konkret klasse leverer en kompatibel implementering et sted i sin arvegang, ikke at hver konkret klasse ændrer sin egen kode.',
       },
     }),
 

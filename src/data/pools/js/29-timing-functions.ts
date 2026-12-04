@@ -432,14 +432,14 @@ export const pool: NotePool = {
       slug: 'poll-ignores-stopped',
       section: 'Asynchronous polling',
       prompt: {
-        en: 'stopPolling() should prevent every future poll. As written, polling continues forever after it is called. Mark the line with the bug.',
-        da: 'stopPolling() skal forhindre enhver fremtidig polling. Som skrevet fortsætter pollingen for altid, efter den er kaldt. Markér linjen med fejlen.',
+        en: 'stopPolling() is called while a request is in flight. Polling then continues forever. Mark the line with the bug.',
+        da: 'stopPolling() kaldes, mens en anmodning er undervejs. Pollingen fortsætter derefter for altid. Markér linjen med fejlen.',
       },
       code: 'let stopped = false;\nlet timerId;\n\nasync function poll() {\n    try {\n        const response = await fetch("/status.json");\n        console.log(await response.json());\n    } catch (error) {\n        console.error(error);\n    } finally {\n        timerId = setTimeout(poll, 5000);\n    }\n}\n\nfunction stopPolling() {\n    stopped = true;\n    clearTimeout(timerId);\n}',
       line: 11,
       explanation: {
-        en: 'The finally block schedules the next poll without checking stopped, so a new timer replaces the cleared one. Guard it: if (!stopped) timerId = setTimeout(poll, 5000);',
-        da: 'Finally-blokken planlægger den næste poll uden at kontrollere stopped, så en ny timer erstatter den annullerede. Sæt en betingelse: if (!stopped) timerId = setTimeout(poll, 5000);',
+        en: 'The finally block schedules the next poll without checking stopped, so even a stop during the request is followed by a new timer. Guard it: if (!stopped) timerId = setTimeout(poll, 5000);',
+        da: 'Finally-blokken planlægger den næste poll uden at kontrollere stopped, så selv en stop under anmodningen følges op af en ny timer. Sæt en betingelse: if (!stopped) timerId = setTimeout(poll, 5000);',
       },
     }),
     b.single({
@@ -477,7 +477,7 @@ export const pool: NotePool = {
       pairs: [
         [
           { code: 'finally { timerId = setTimeout(poll, 5000); }' },
-          { en: 'The next poll starts only after the current one settles', da: 'Næste poll starter først, efter den aktuelle er opgjort' },
+          { en: 'The next poll starts only after the current one settles', da: 'Næste poll starter først, når anmodningen er afsluttet' },
         ],
         [
           { code: 'setInterval(poll, 5000);' },
@@ -489,8 +489,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Scheduling the next timeout after completion prevents overlap; a plain interval keeps its spacing even during slow requests; clearTimeout cancels the pending timer.',
-        da: 'At planlægge den næste timeout efter fuldførelse forhindrer overlap; et almindeligt interval beholder sin rytme, selv under langsomme anmodninger; clearTimeout annullerer den ventende timer.',
+        en: 'Scheduling the next timeout after completion prevents overlap; an interval schedules callbacks periodically without waiting for the request, so its spacing is not guaranteed; clearTimeout cancels the pending timer.',
+        da: 'At planlægge den næste timeout efter fuldførelse forhindrer overlap; et almindeligt interval planlægger tilbagekald periodisk uden at vente på anmodningen, så afstanden mellem dem er ikke garanteret; clearTimeout annullerer den ventende timer.',
       },
     }),
 

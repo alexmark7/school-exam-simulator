@@ -187,8 +187,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'The panel edits the live page only, so refreshing discards them. A crossed-out declaration was overridden by a rule that won the cascade.',
-        da: 'Panelet ændrer kun den aktuelle side, så genindlæsning kaster ændringerne væk. En deklaration, der er streget over, blev overskrevet af en regel, der vandt i cascaden.',
+        en: 'The panel edits the live page only, so refreshing discards them. A crossed-out declaration may have been overridden by a rule that won the cascade, or it may be invalid or inactive.',
+        da: 'Panelet ændrer kun den aktuelle side, så genindlæsning kaster ændringerne væk. En deklaration, der er streget over, kan være blevet overskrevet af en regel, der vandt i cascaden, eller den kan være ugyldig eller inaktiv.',
       },
     }),
     b.match({
@@ -431,14 +431,14 @@ export const pool: NotePool = {
       options: [
         { en: 'Its URL', da: 'Dens URL' },
         { en: 'Its status code', da: 'Dens statuskode' },
-        { en: 'Its response body', da: 'Dens response body' },
+        { en: 'Its response body', da: 'Dens svarindhold' },
         { en: 'The CSS box model of the page', da: 'Sidens CSS-boxmodel' },
         { en: 'The local variable values in the script', da: 'De lokale variabelværdier i scriptet' },
       ],
       answers: [0, 1, 2],
       explanation: {
         en: 'Network records requests with their URLs, status codes, headers, bodies, and timing. Box dimensions and local variables live in other panels.',
-        da: 'Network registrerer anmodninger med URL, statuskode, headere, body og timing. Boxmål og lokale variabler findes i andre paneler.',
+        da: 'Network registrerer anmodninger med URL, statuskode, headere, svarindhold og timing. Boxmål og lokale variabler findes i andre paneler.',
       },
     }),
     b.categorise({

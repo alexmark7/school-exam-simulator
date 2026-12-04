@@ -320,7 +320,7 @@ export const pool: NotePool = {
         da: ':user-invalid udskyder stylingen, til browseren finder det passende; tidspunktet er ingen garanti ved hvert tastetryk eller fokus, og CSS udfører aldrig selve valideringen.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'placeholder-shown-selector',
       section: 'Validation states',
       prompt: {
@@ -333,6 +333,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The :placeholder-shown alternative marks invalid fields once they are no longer empty; it needs a placeholder and a control that supports it.',
         da: 'Alternativet :placeholder-shown markerer ugyldige felter, så snart de ikke længere er tomme; det kræver en placeholder og en kontrol, der understøtter det.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'placeholder-shown-text-input',
+      section: 'Validation states',
+      prompt: {
+        en: 'Complete the selector for text inputs with a placeholder. Apply the red border only when an input is invalid and its placeholder is hidden.',
+        da: 'Fuldfør selektoren for tekstfelter med en placeholder. Vis kun den røde kant, når feltet er ugyldigt, og dets placeholder er skjult.',
+      },
+      code: 'input[placeholder]:not(:{{answer}}):invalid {\n    border-color: #b91c1c;\n}',
+      language: 'css',
+      expected: 'placeholder-shown',
+      explanation: {
+        en: 'input[placeholder] restricts the rule to fields that have a placeholder. :placeholder-shown matches while that placeholder is visible, so :not(:placeholder-shown) marks a field the user has changed; :invalid then adds the red border.',
+        da: 'input[placeholder] begrænser reglen til felter, der har en placeholder. :placeholder-shown matcher, mens pladsholderen er synlig, så :not(:placeholder-shown) markerer et felt, som brugeren har ændret; :invalid tilføjer derefter den røde kant.',
       },
     }),
     b.multi({
@@ -368,7 +383,7 @@ export const pool: NotePool = {
     }),
 
     // Grouping and responsive layout
-    b.bug({
+    { ...b.bug({
       slug: 'hard-coded-column-line',
       section: 'Grouping and responsive layout',
       prompt: {
@@ -382,21 +397,36 @@ export const pool: NotePool = {
         en: 'Hard-coding 1 / 3 assumes two columns; in the one-column layout it creates an unwanted implicit column. grid-column: 1 / -1 spans the explicit columns at either size.',
         da: 'En hårdkodet 1 / 3 antager to kolonner; i layoutet med én kolonne skaber den en uønsket implicit kolonne. grid-column: 1 / -1 spænder over de eksplicitte kolonner i begge størrelser.',
       },
+    }), retired: true },
+    b.bug({
+      slug: 'hard-coded-column-span',
+      section: 'Grouping and responsive layout',
+      prompt: {
+        en: 'The form starts in one column, and the address block should span the whole row. Instead it creates an unwanted extra column. Mark the line with the bug.',
+        da: 'Formularen starter med én kolonne, og adresseblokken skal spænde over hele rækken. I stedet skaber den en uønsket ekstra kolonne. Markér linjen med fejlen.',
+      },
+      code: '.signup {\n    display: grid;\n    grid-template-columns: minmax(0, 1fr);\n    gap: 1rem;\n    width: min(100%, 40rem);\n}\n\n.signup .address {\n    grid-column: 1 / 3;\n}\n\n@media (min-width: 40rem) {\n    .signup {\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n    }\n}',
+      language: 'css',
+      line: 9,
+      explanation: {
+        en: 'The base grid explicitly defines one column, so 1 / 3 reaches beyond the last explicit line and creates an unwanted implicit column. Use 1 / -1 to span from the first to the last line of the explicit grid at both widths.',
+        da: 'Grundgridet definerer eksplicit én kolonne, så 1 / 3 rækker ud over den sidste eksplicitte linje og skaber en uønsket implicit kolonne. Brug 1 / -1 til at spænde fra den første til den sidste linje i det eksplicitte grid ved begge bredder.',
+      },
     }),
     b.tokens({
       slug: 'full-width-value',
       section: 'Grouping and responsive layout',
       prompt: {
-        en: 'Which value makes the row span the form\'s explicit columns, whether there are one or two?',
-        da: 'Hvilken værdi får rækken til at spænde over formularens eksplicitte kolonner, uanset om der er én eller to?',
+        en: 'The grid explicitly defines one column at narrow widths and two at wider widths. Which value spans all its explicit columns at both widths?',
+        da: 'Gridet definerer eksplicit én kolonne ved smalle bredder og to ved større bredder. Hvilken værdi spænder over alle de eksplicitte kolonner ved begge bredder?',
       },
       code: '.signup .full-width {\n    grid-column: {{answer}};\n}',
       language: 'css',
       tokens: ['1 / -1', '1 / 3', 'span 2', 'auto'],
       answers: { answer: 0 },
       explanation: {
-        en: '1 / -1 spans from the first to the last explicit column in both layouts; 1 / 3 hard-codes two columns, span 2 would force an implicit column in the one-column layout, and auto spans nothing.',
-        da: '1 / -1 spænder fra første til sidste eksplicitte kolonne i begge layouts; 1 / 3 hårdkoder to kolonner, span 2 ville tvinge en implicit kolonne frem i layoutet med én kolonne, og auto spænder ikke over noget.',
+        en: '1 / -1 spans from the first to the last explicit column in both layouts. 1 / 3 hard-codes two columns, span 2 would force an implicit column in the one-column layout, and auto normally spans one column.',
+        da: '1 / -1 spænder fra første til sidste eksplicitte kolonne i begge layouts. 1 / 3 hårdkoder to kolonner, span 2 ville tvinge en implicit kolonne frem i layoutet med én kolonne, og auto spænder normalt over én kolonne.',
       },
     }),
     b.single({

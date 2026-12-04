@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.29-relationships';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s12', 'pro1.s13']);
 
 export const pool: NotePool = {
@@ -72,7 +74,7 @@ export const pool: NotePool = {
         da: 'En-til-en betyder én reference; en-til-mange er normalt en ArrayList, der holder referencerne. Et enkelt ArrayList-felt kan rumme et vilkårligt antal spillere.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'multiplicity-vs-type',
       section: 'One-to-One and One-to-Many',
       topics: ['pro1.s12'],
@@ -102,6 +104,38 @@ export const pool: NotePool = {
       explanation: {
         en: 'Both one-to-one and one-to-many can be associations, aggregations or compositions. The number of related objects does not fix the relationship type.',
         da: 'Både en-til-en og en-til-mange kan være associationer, aggregationer eller kompositioner. Antallet af relaterede objekter afgør ikke relationstypen.',
+      },
+    })),
+    b.single({
+      slug: 'multiplicity-vs-type-plain-association',
+      section: 'One-to-One and One-to-Many',
+      topics: ['pro1.s12'],
+      prompt: {
+        en: 'A Person references exactly one Address through a plain association. A House references many Rooms through a composition. What does this show about multiplicity and relationship type?',
+        da: 'En Person refererer til præcis én Address gennem en almindelig association. Et House refererer til mange Rooms gennem en komposition. Hvad viser det om multiplicitet og relationstype?',
+      },
+      options: [
+        {
+          en: 'Multiplicity (how many) and relationship type (how strongly connected) are separate concepts.',
+          da: 'Multiplicitet (hvor mange) og relationstype (hvor stærkt forbundet) er to adskilte begreber.',
+        },
+        {
+          en: 'A one-to-many relationship can only be a composition.',
+          da: 'En en-til-mange-relation kan kun være en komposition.',
+        },
+        {
+          en: 'A one-to-one relationship cannot be an aggregation.',
+          da: 'En en-til-en-relation kan ikke være en aggregation.',
+        },
+        {
+          en: 'Every one-to-one relationship is a plain association.',
+          da: 'Hver en-til-en-relation er en almindelig association.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Both one-to-one and one-to-many can be plain associations, aggregations or compositions. Aggregation and composition are specialised associations, so a plain association is only one of the kinds. The number of related objects does not fix the relationship type.',
+        da: 'Både en-til-en og en-til-mange kan være almindelige associationer, aggregationer eller kompositioner. Aggregation og komposition er specialiseringer af association, så en almindelig association kun er én af slagsene. Antallet af relaterede objekter afgør ikke relationstypen.',
       },
     }),
 
@@ -159,7 +193,7 @@ export const pool: NotePool = {
         da: 'Multipliciteten ved Order-enden (0..*) tæller ordrerne pr. kunde; 1’en ved Customer-enden tæller kunden pr. ordre.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'omitted-multiplicity',
       section: 'Multiplicity in UML',
       topics: ['pro1.s12'],
@@ -189,6 +223,38 @@ export const pool: NotePool = {
       explanation: {
         en: 'In simple examples the 1 is often left out, but strictly speaking an omitted multiplicity is unspecified rather than automatically one.',
         da: 'I enkle eksempler udelades 1’en ofte, men strengt taget er en udeladt multiplicitet uspecificeret og ikke automatisk én.',
+      },
+    })),
+    b.single({
+      slug: 'omitted-multiplicity-no-basis',
+      section: 'Multiplicity in UML',
+      topics: ['pro1.s12'],
+      prompt: {
+        en: 'In a strict UML class diagram, a relationship end has no multiplicity written. What can you conclude about the multiplicity?',
+        da: 'I et strengt UML-klassediagram er der ikke skrevet en multiplicitet ved et relationsende. Hvad kan du slutte om multipliciteten?',
+      },
+      options: [
+        {
+          en: 'The diagram gives no basis to infer the multiplicity in the model; it is unspecified rather than automatically 1.',
+          da: 'Diagrammet alene viser ikke, hvilken multiplicitet modellen angiver; den er uspecificeret og ikke automatisk 1.',
+        },
+        {
+          en: 'It means exactly one, as in simple one-to-one examples.',
+          da: 'Det betyder præcis én, som i enkle en-til-en-eksempler.',
+        },
+        {
+          en: 'It means zero or more.',
+          da: 'Det betyder nul eller flere.',
+        },
+        {
+          en: 'The diagram is invalid and cannot be drawn.',
+          da: 'Diagrammet er ugyldigt og kan ikke tegnes.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'In simple examples the 1 is often left out, but strictly speaking an omitted multiplicity is unspecified rather than automatically one (OMG UML §11.5.4).',
+        da: 'I enkle eksempler udelades 1 ofte, men strengt taget er en udeladt multiplicitet uspecificeret og ikke automatisk 1 (OMG UML §11.5.4).',
       },
     }),
     b.single({
@@ -998,7 +1064,7 @@ export const pool: NotePool = {
         da: 'Foranderlige interne objekter skal kopieres så dybt, som det er nødvendigt. Deler man window, kan kode udefra stadig ændre det oprindelige rum gennem den.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'safe-to-share',
       section: 'Shallow vs Deep Copy',
       topics: ['pro1.s13'],
@@ -1028,6 +1094,38 @@ export const pool: NotePool = {
       explanation: {
         en: 'Immutable Strings and primitive values can be shared freely; sharing mutable objects or collections lets one side change the other’s data.',
         da: 'Immutable Strings og primitive værdier kan deles frit; deler man foranderlige objekter eller samlinger, kan den ene side ændre den andens data.',
+      },
+    })),
+    b.multi({
+      slug: 'safe-to-share-immutable-vs-copy',
+      section: 'Shallow vs Deep Copy',
+      topics: ['pro1.s13'],
+      prompt: {
+        en: 'An object is being copied. Which of these can the original and the copy share without trouble? Select all that apply. Think about what is copied by value and what can be shared.',
+        da: 'Et objekt bliver kopieret. Hvilke af disse kan originalen og kopien dele uden problemer? Vælg alle, der passer. Tænk på, hvad der kopieres som værdi, og hvad der kan deles.',
+      },
+      options: [
+        {
+          en: 'A String field, because Strings are immutable and can be shared.',
+          da: 'Et String-felt, fordi Strings er immutable og kan deles.',
+        },
+        {
+          en: 'A primitive field such as double area, whose value is copied rather than shared.',
+          da: 'Et primitivt felt som double area, hvis værdi kopieres frem for at deles.',
+        },
+        {
+          en: 'A mutable Window object stored in a field.',
+          da: 'Et foranderligt Window-objekt gemt i et felt.',
+        },
+        {
+          en: 'An ArrayList of mutable Room objects.',
+          da: 'En ArrayList med foranderlige Room-objekter.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'A primitive value is copied, so the copy has its own value, and immutable Strings can be shared because nobody can change them. Sharing mutable objects or collections lets one side change the other\u2019s data.',
+        da: 'En primitiv værdi kopieres, så kopien har sin egen værdi, og immutable Strings kan deles, fordi ingen kan ændre dem. Deler man foranderlige objekter eller samlinger, kan den ene side ændre den andens data.',
       },
     }),
     b.categorise({

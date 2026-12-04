@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { orderableIds } from '../../domain/question-order';
-import type { CourseRegistration, Question, QuestionGenerator } from '../../domain/types';
+import type { CourseRegistration, LayoutCell, Question, QuestionGenerator } from '../../domain/types';
 
 /**
  * Content fingerprints freeze what a shipped question means, so stored
@@ -41,6 +41,15 @@ function legacyMeaning(question: Question): Record<string, unknown> {
 const withoutDanishLabels = <T extends { labelDa?: string }>(items: readonly T[]) =>
   items.map((item) => ({ ...item, labelDa: undefined }));
 
+/** Display titles and cell labels are Danish presentation; they never change meaning. */
+const withoutDanishTitles = <Item extends { titleDa?: string }>(material: Item): Item => ({
+  ...material,
+  titleDa: undefined,
+});
+
+const withoutDanishCellLabels = (cells: readonly LayoutCell[]): LayoutCell[] =>
+  cells.map((cell) => ({ ...cell, labelDa: undefined }));
+
 function answerContent(question: Question): Record<string, unknown> {
   switch (question.type) {
     case 'single-select':
@@ -69,7 +78,7 @@ function answerContent(question: Question): Record<string, unknown> {
     case 'visual-choice':
       return { choices: withoutDanishLabels(question.choices), layout: question.layout };
     case 'visual-completion':
-      return { tiles: withoutDanishLabels(question.tiles), cells: question.cells };
+      return { tiles: withoutDanishLabels(question.tiles), cells: withoutDanishCellLabels(question.cells) };
   }
 }
 
@@ -80,8 +89,8 @@ function meaning(question: Question, version: FingerprintVersion): Record<string
   if (version === 1) return legacy;
   return {
     ...legacy,
-    material: question.material,
-    materials: question.materials,
+    material: question.material === undefined ? undefined : withoutDanishTitles(question.material),
+    materials: question.materials === undefined ? undefined : question.materials.map(withoutDanishTitles),
     fixedOrder: question.fixedOrder,
     ...answerContent(question),
   };
@@ -104,7 +113,7 @@ export function fingerprintGenerator(generator: QuestionGenerator, version: Fing
           options: question.options.map(({ id, label }) => ({ id, label })),
         } : {}),
       })),
-      materials: instance.materials ?? [],
+      materials: (instance.materials ?? []).map(withoutDanishTitles),
       ...(version === 2 ? { title: instance.title } : {}),
       ...(instance.verify ? { output: instance.verify.expectedOutput } : {}),
     };

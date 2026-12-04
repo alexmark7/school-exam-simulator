@@ -1,5 +1,5 @@
 import { Fragment, useId } from 'react';
-import type { DragEvent } from 'react';
+import type { DragEvent, ReactNode } from 'react';
 import type { AnnotationTarget, CodeAnnotationQuestion as CodeAnnotationModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import {
@@ -44,6 +44,37 @@ interface AnnotationSegments {
 
 function targetLabel(target: AnnotationTarget): string {
   return target.label ?? target.id;
+}
+
+/**
+ * Danish for target labels the question data can carry. Only exact known
+ * generated labels and a small set of repeated authored phrases are mapped;
+ * arbitrary labels keep their source text instead of being machine-guessed.
+ */
+const TARGET_LABELS_DA: Readonly<Record<string, string>> = {
+  'the field': 'feltet',
+  'the constructor': 'konstruktøren',
+  'the parameter': 'parameteren',
+  'the method': 'metoden',
+  'the declaration': 'deklarationen',
+  'the class name': 'klassenavnet',
+  'the assignment': 'tildelingen',
+  'the abstract method': 'den abstrakte metode',
+};
+
+function targetLabelDa(target: AnnotationTarget): string | undefined {
+  const label = target.label?.trim();
+  if (label === undefined || label === '') return undefined;
+  const line = /^Line (\d+)$/.exec(label);
+  if (line !== null) return `Linje ${line[1]}`;
+  return TARGET_LABELS_DA[label];
+}
+
+/** English-first accessible name, with the Danish target label when one is known. */
+function targetName(marker: number, target: AnnotationTarget): string {
+  const en = `Annotation target ${marker}: ${targetLabel(target)}`;
+  const da = targetLabelDa(target);
+  return da === undefined ? en : `${en} / Mål ${marker}: ${da}`;
 }
 
 function buildAnnotationSegments(code: string, targets: readonly AnnotationTarget[]): AnnotationSegments {
@@ -166,12 +197,14 @@ export function CodeAnnotationQuestion({
     return assignment.correct ? 'correct' : assignment.answered ? 'incorrect' : 'unanswered';
   };
 
-  const placedContent = (placedId: string | undefined, descriptionId: string, placeholder: string) => {
+  const placedContent = (placedId: string | undefined, descriptionId: string, placeholder: ReactNode) => {
     if (placedId === undefined) return placeholder;
     const annotation = annotationById.get(placedId);
     return (
       <span id={descriptionId}>
-        {annotation === undefined ? 'Previously placed annotation' : (
+        {annotation === undefined ? (
+          <Bilingual en="Previously placed annotation" da="Tidligere placeret annotation" />
+        ) : (
           <Bilingual en={annotation.label} da={annotation.labelDa} />
         )}
       </span>
@@ -205,7 +238,7 @@ export function CodeAnnotationQuestion({
                 >
                   <ZoneButton
                     zoneId={segment.entry.target.id}
-                    name={`Annotation target ${segment.entry.marker}: ${targetLabel(segment.entry.target)}`}
+                    name={targetName(segment.entry.marker, segment.entry.target)}
                     describedBy={placedId === undefined ? undefined : descriptionId}
                     occupied={placedId !== undefined}
                     hasSelection={selection.selectedItemId !== null}
@@ -238,14 +271,18 @@ export function CodeAnnotationQuestion({
           {fallback.map((entry) => {
             const placedId = record[entry.target.id];
             const descriptionId = `${descriptionPrefix}-placed-${entry.marker}`;
+            const targetDa = targetLabelDa(entry.target);
             return (
               <li key={entry.target.id} className="fallback-target" data-target-id={entry.target.id}>
                 <span className="zone-label">
-                  {`Target ${entry.marker}: ${targetLabel(entry.target)}`}
+                  <Bilingual
+                    en={`Target ${entry.marker}: ${targetLabel(entry.target)}`}
+                    da={targetDa === undefined ? undefined : `Mål ${entry.marker}: ${targetDa}`}
+                  />
                 </span>
                 <ZoneButton
                   zoneId={entry.target.id}
-                  name={`Annotation target ${entry.marker}: ${targetLabel(entry.target)}`}
+                  name={targetName(entry.marker, entry.target)}
                   describedBy={placedId === undefined ? undefined : descriptionId}
                   occupied={placedId !== undefined}
                   hasSelection={selection.selectedItemId !== null}
@@ -261,14 +298,21 @@ export function CodeAnnotationQuestion({
                   onEmptyClick={() => selection.announce('Select an annotation first.')}
                   reviewState={reviewStateFor(entry.target.id)}
                 >
-                  {placedContent(placedId, descriptionId, 'Drop or place an annotation here')}
+                  {placedContent(
+                    placedId,
+                    descriptionId,
+                    <Bilingual
+                      en="Drop or place an annotation here"
+                      da="Slip eller placer en annotation her"
+                    />,
+                  )}
                 </ZoneButton>
                 {placedId !== undefined ? (
                   <RemoveButton
                     name={`Remove ${annotationById.get(placedId)?.label ?? 'previously placed annotation'} from target ${entry.marker}`}
                     onRemove={() => remove(entry.target.id)}
                   >
-                    Remove
+                    <Bilingual en="Remove" da="Fjern" />
                   </RemoveButton>
                 ) : null}
               </li>
@@ -277,7 +321,9 @@ export function CodeAnnotationQuestion({
         </ul>
       ) : null}
       <div className="tile-bank">
-        <p className="bank-title">Annotations</p>
+        <p className="bank-title">
+          <Bilingual en="Annotations" da="Annotationer" />
+        </p>
         <ul className="tile-list">
           {question.annotations.map((annotation) => {
             const used = findKeyForValue(record, annotation.id) !== undefined;
@@ -300,7 +346,12 @@ export function CodeAnnotationQuestion({
             );
           })}
         </ul>
-        <p className="bank-hint">Each annotation labels one target.</p>
+        <p className="bank-hint">
+          <Bilingual
+            en="Each annotation labels one target."
+            da="Hver annotation mærker ét mål."
+          />
+        </p>
       </div>
       <Announcer message={selection.announcement} />
     </div>

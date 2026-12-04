@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.05-naming';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s01']);
 
 export const pool: NotePool = {
@@ -77,8 +79,8 @@ export const pool: NotePool = {
       slug: 'variable-names-valid',
       section: 'Variable Names',
       prompt: {
-        en: 'Which of these variable names follow the convention for variable names? Select all that apply.',
-        da: 'Hvilke af disse variabelnavne følger konventionen for variabelnavne? Vælg alle, der passer.',
+        en: 'This team uses camelCase for local variables. Which of these variable names follow that convention? Select all that apply.',
+        da: 'Dette team bruger camelCase til lokale variabler. Hvilke af disse variabelnavne følger den konvention? Vælg alle, der passer.',
       },
       options: [
         { en: 'totalPrice', da: 'totalPrice' },
@@ -88,11 +90,11 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Variable names use camelCase: the first word starts with a lowercase letter, each following word with a capital letter, and there are no underscores. TotalPrice is PascalCase — the class style — and total_price uses an underscore.',
-        da: 'Variabelnavne bruger camelCase: første ord starter med et lille bogstav, hvert følgende ord med et stort, og der er ingen understreger. TotalPrice er PascalCase — klassestilen — og total_price bruger en understreg.',
+        en: 'This team uses camelCase for local variables: the first word starts with a lowercase letter, each following word with a capital letter, and there are no underscores. TotalPrice is PascalCase — the class style — and total_price uses an underscore. Constant names follow a different convention of their own.',
+        da: 'Dette team bruger camelCase til lokale variabler: første ord starter med et lille bogstav, hvert følgende ord med et stort, og der er ingen understreger. TotalPrice er PascalCase — klassestilen — og total_price bruger en understreg. Konstante navne følger en anden konvention.',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'declare-student-count',
       section: 'Variable Names',
       prompt: {
@@ -108,6 +110,23 @@ export const pool: NotePool = {
         en: 'The declaration gives the variable the camelCase name studentCount and the value 24, so the println below can use it. Spelling it StudentCount would not compile, because the rest of the program spells the name with a lowercase s.',
         da: 'Erklæringen giver variablen camelCase-navnet studentCount og værdien 24, så println nedenunder kan bruge den. Staver man navnet StudentCount med stort S, kan resten af programmet, der bruger studentCount, ikke kompilere.',
       },
+    })),
+    b.typed({
+      slug: 'declare-student-count-reassignable',
+      section: 'Variable Names',
+      prompt: {
+        en: 'The program should print how many students are registered. Write the missing declaration on the marked line: an int variable named studentCount with the value 24. It must be possible to reassign it later.',
+        da: 'Programmet skal udskrive, hvor mange studerende der er tilmeldt. Skriv den manglende deklaration på den markerede linje: en int-variabel, der hedder studentCount, med værdien 24. Den skal kunne tildeles en ny værdi senere.',
+      },
+      code: 'public class Register {\n    public static void main(String[] args) {\n        {{answer}}\n        System.out.println("Students: " + studentCount);\n    }\n}',
+      expected: 'int studentCount = 24;',
+      alternatives: ['var studentCount = 24;'],
+      codeCheck:
+        'public class Main {\n    public static void main(String[] args) {\n        {{answer}}\n        if (studentCount != 24) throw new AssertionError("wrong value");\n        studentCount = 0;\n        if (studentCount != 0) throw new AssertionError("not a variable");\n        System.out.println("ok");\n    }\n}',
+      explanation: {
+        en: 'The declaration gives the variable the camelCase name studentCount and the value 24, so the println below can use it. Spelling it StudentCount would not compile, because the rest of the program spells the name with a lowercase s. The variable is not final, because it must be possible to reassign it later.',
+        da: 'Erklæringen giver variablen camelCase-navnet studentCount og værdien 24, så println nedenunder kan bruge den. Staver man navnet StudentCount med stort S, kan resten af programmet, der bruger studentCount, ikke kompilere. Variablen er ikke final, fordi den skal kunne tildeles en ny værdi senere.',
+      },
     }),
     b.output({
       slug: 'variable-case-two-names',
@@ -120,8 +139,8 @@ export const pool: NotePool = {
       options: ['16', '8', '12', '4'],
       answer: 0,
       explanation: {
-        en: 'Names are case-sensitive: totalGuests and totalguests are two different variables holding 12 and 4, so the sum is 16. Counting on them being one name gives 8 — and written with the same name twice, the code would not compile.',
-        da: 'Navne skelner mellem store og små bogstaver: totalGuests og totalguests er to forskellige variabler med henholdsvis 12 og 4, så summen er 16. Regner man med, at det er samme navn, får man 8 — og stod samme navn to gange, kunne koden slet ikke kompilere.',
+        en: 'Names are case-sensitive: totalGuests and totalguests are two different variables holding 12 and 4, so the sum is 16. If both declarations had been spelled the same way, the code would not compile.',
+        da: 'Navne skelner mellem store og små bogstaver: totalGuests og totalguests er to forskellige variabler med henholdsvis 12 og 4, så summen er 16. Hvis begge deklarationer havde været stavet ens, kunne koden slet ikke kompilere.',
       },
     }),
     b.bug({
@@ -134,8 +153,8 @@ export const pool: NotePool = {
       code: 'public class Order {\n    public static void main(String[] args) {\n        int itemCount = 3;\n        double TotalPrice = 49.5;\n        System.out.println(itemCount + " items ordered");\n    }\n}',
       line: 4,
       explanation: {
-        en: 'Line 4 declares TotalPrice in PascalCase — the style reserved for class names. Variables must use camelCase, so the name should be totalPrice.',
-        da: 'Linje 4 erklærer TotalPrice i PascalCase — den stil, der er reserveret til klassenavne. Variabler skal bruge camelCase, så navnet skulle være totalPrice.',
+        en: 'Line 4 declares TotalPrice in PascalCase — the style this team reserves for class names. This team uses camelCase for local variables, so the name should be totalPrice.',
+        da: 'Linje 4 deklarerer TotalPrice i PascalCase — den stil, som dette team reserverer til klassenavne. Dette team bruger camelCase til lokale variabler, så navnet skulle være totalPrice.',
       },
     }),
 
@@ -145,7 +164,7 @@ export const pool: NotePool = {
       section: 'Package Names',
       prompt: {
         en: 'Which package declaration follows the convention for package names?',
-        da: 'Hvilken package-erklæring følger konventionen for pakkenavne?',
+        da: 'Hvilken pakkedeklaration følger konventionen for pakkenavne?',
       },
       options: [
         { en: 'package com.example.myapp;', da: 'package com.example.myapp;' },
@@ -155,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Package names are written in all lowercase with dots between the parts: com.example.myapp. Capital letters or underscores break the convention.',
-        da: 'Pakkenavne skrives udelukkende med små bogstaver og med punkter mellem delene: com.example.myapp. Store bogstaver eller understreger bryder konventionen.',
+        en: 'This example writes the package name as lowercase segments separated by dots: com.example.myapp. A capital letter breaks that style, and so does an underscore.',
+        da: 'Dette eksempel skriver pakkenavnet som segmenter med små bogstaver adskilt af punkter: com.example.myapp. Et stort bogstav bryder den stil, og det gør en understreg også.',
       },
     }),
     b.tokens({
@@ -164,14 +183,14 @@ export const pool: NotePool = {
       section: 'Package Names',
       prompt: {
         en: 'Fill in the package name so the declaration follows the convention.',
-        da: 'Udfyld pakkenavnet, så erklæringen følger konventionen.',
+        da: 'Udfyld pakkenavnet, så deklarationen følger konventionen.',
       },
       code: 'package {{pkg}};\n\npublic class App {\n}',
       tokens: ['com.example.myapp', 'com.Example.myapp', 'com.example.myApp', 'Com.example.myapp'],
       answers: { pkg: 0 },
       explanation: {
-        en: 'Package names consist only of lowercase letters with dots between the parts: com.example.myapp. A single capital letter anywhere breaks the convention.',
-        da: 'Pakkenavne består kun af små bogstaver med punkter mellem delene: com.example.myapp. Ét stort bogstav bryder konventionen.',
+        en: 'This example writes the package name as lowercase segments separated by dots: com.example.myapp. A single capital letter anywhere breaks that style. Digits are allowed inside a segment, and names that follow a reverse-domain order sometimes contain underscores.',
+        da: 'Dette eksempel skriver pakkenavnet som segmenter med små bogstaver adskilt af punkter: com.example.myapp. Ét stort bogstav bryder den stil. Tal er tilladt i et segment, og navne i omvendt domæneorden indeholder nogle gange understreger.',
       },
     }),
 
@@ -181,7 +200,7 @@ export const pool: NotePool = {
       section: 'Method Names',
       prompt: {
         en: 'You are writing a method that prints an invoice total. Which name follows the convention for method names?',
-        da: 'Du skal skrive en metode, der udskriver en fakturas total. Hvilket navn følger konventionen for metodenavne?',
+        da: 'Du skal skrive en metode, der udskriver det samlede beløb på en faktura. Hvilket navn følger konventionen for metodenavne?',
       },
       options: [
         { en: 'printInvoiceTotal', da: 'printInvoiceTotal' },
@@ -207,8 +226,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static void {{answer}}() {\n        System.out.println("Hello, World!");\n    }\n\n    public static void main(String[] args) {\n        printHelloWorld();\n    }\n}',
       explanation: {
-        en: 'The first word starts with a lowercase letter and each following word with a capital letter: printHelloWorld. The call printHelloWorld() in main only works when the header spells the name the same way.',
-        da: 'Første ord starter med et lille bogstav, og hvert følgende ord med et stort: printHelloWorld. Kaldet printHelloWorld() i main virker kun, når metodehovedet staver navnet på samme måde.',
+        en: 'The first word starts with a lowercase letter and each following word with a capital letter: printHelloWorld.',
+        da: 'Første ord starter med et lille bogstav, og hvert følgende ord med et stort: printHelloWorld.',
       },
     }),
     b.bug({

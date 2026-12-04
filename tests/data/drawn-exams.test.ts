@@ -144,7 +144,7 @@ describe('drawn WEB1 mock', () => {
       expect(exam.generated?.filter(({ generatorId }) => generatorId.startsWith('web1.scenario.')).map((ref) => ref.generatorId)).toEqual(
         WEB1_COUNTS.map((_, index) => {
           const nn = String(index + 1).padStart(2, '0');
-          const version = ['01', '02', '03', '04', '06', '08'].includes(nn) ? 2 : 1;
+          const version = ['01', '02', '03', '04', '06', '08', '10'].includes(nn) ? 2 : 1;
           return `web1.scenario.page-${nn}@${version}`;
         }),
       );

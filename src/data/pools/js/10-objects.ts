@@ -67,8 +67,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'delete removes the age property from the object. Reading a property that no longer exists gives undefined; it is not set to null, and deleting an existing own property does not throw.',
-        da: 'delete fjerner egenskaben age fra objektet. Læsning af en egenskab, der ikke længere findes, giver undefined; den sættes ikke til null, og sletning af en eksisterende egen egenskab kaster ikke en fejl.',
+        en: 'delete removes the age property from the object. Reading a property that no longer exists gives undefined; it is not set to null. Deleting an ordinary configurable own property such as age does not throw, but non-configurable properties can fail or throw in strict mode.',
+        da: 'delete fjerner egenskaben age fra objektet. Læsning af en egenskab, der ikke længere findes, giver undefined; den sættes ikke til null. Sletning af en almindelig konfigurerbar egen egenskab som age kaster ikke en fejl, men ikke-konfigurerbare egenskaber kan fejle eller kaste en fejl i strict mode.',
       },
     }),
 
@@ -118,7 +118,7 @@ export const pool: NotePool = {
         da: 'Hvorfor bør en arrow-funktion ikke erstatte en metode, der bruger this?',
       },
       options: [
-        { en: 'An arrow function has no this of its own; it uses this from the surrounding scope.', da: 'En arrow-funktion har ikke sin egen this; den bruger this fra den omgivende scope.' },
+        { en: 'An arrow function has no this of its own; it uses this from the surrounding scope.', da: 'En arrow-funktion har ikke sin egen this; den bruger this fra det omgivende scope.' },
         { en: 'An arrow function cannot be stored as an object property.', da: 'En arrow-funktion kan ikke gemmes som en egenskab på et objekt.' },
         { en: 'An arrow function cannot return a template literal.', da: 'En arrow-funktion kan ikke returnere en template literal.' },
         { en: 'An arrow function always binds this to the object that calls it.', da: 'En arrow-funktion binder altid this til det objekt, der kalder den.' },
@@ -147,7 +147,7 @@ export const pool: NotePool = {
       section: 'Shorthand and computed keys',
       prompt: {
         en: 'Complete the object literal so it gets a property named by the value of field, with the value 20.',
-        da: 'Udfyld objektliteralen, så den får en egenskab opkaldt efter værdien af field, med værdien 20.',
+        da: 'Udfyld objektliteralet, så den får en egenskab opkaldt efter værdien af field, med værdien 20.',
       },
       code: 'const field = "age";\nconst person = { name: "Alex", {{answer}} };',
       expected: '[field]: 20',
@@ -315,16 +315,16 @@ export const pool: NotePool = {
       slug: 'own-keys-expression',
       section: 'Keys, values, and entries',
       prompt: {
-        en: 'Write the expression that returns an array of the own enumerable property names of person.',
-        da: 'Skriv udtrykket, der returnerer et array med personens egne enumerable egenskabsnavne.',
+        en: 'Write the expression that returns an array of the own enumerable string-keyed property names of person.',
+        da: 'Skriv udtrykket, der returnerer et array med personens egne enumerable egenskabsnavne med strengnøgler.',
       },
       code: 'const names = {{answer}};',
       expected: 'Object.keys(person)',
       codeCheck:
         'const person = { name: "Alex", age: 20 };\nconst names = {{answer}};\nif (!Array.isArray(names) || names.join(",") !== "name,age") throw new Error("own property names");',
       explanation: {
-        en: 'Object.keys returns the own enumerable string-keyed property names as an array. Object.values would return the values instead.',
-        da: 'Object.keys returnerer de egne enumerable egenskabsnavne som et array. Object.values ville returnere værdierne i stedet.',
+        en: 'Object.keys returns the own enumerable string-keyed property names as an array; symbol-keyed properties are excluded. Object.values would return the values instead.',
+        da: 'Object.keys returnerer de egne enumerable egenskabsnavne med strengnøgler som et array; egenskaber med symbolnøgler udelades. Object.values ville returnere værdierne i stedet.',
       },
     }),
 

@@ -34,6 +34,7 @@ const provenanceSchema = z
 const materialBaseSchema = z.object({
   id: nonEmptyId,
   title: z.string().optional(),
+  titleDa: z.string().optional(),
   description: z.string().optional(),
 });
 
@@ -114,6 +115,7 @@ const layoutCellSchema = z
     column: z.number().int().nonnegative(),
     rowSpan: z.number().int().positive().optional(),
     columnSpan: z.number().int().positive().optional(),
+    labelDa: z.string().optional(),
   })
   .catchall(jsonValueSchema);
 

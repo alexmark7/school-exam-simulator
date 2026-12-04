@@ -17,7 +17,7 @@ import {
   useDragSelection,
   writeAnswerRecord,
 } from './drag-state';
-import { Announcer, BrowserTileContent, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+import { Announcer, Bilingual, BrowserTileContent, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 
 /**
  * Visual completion renderer: a browser-window layout whose labelled cells are
@@ -48,6 +48,11 @@ function isUsableCell(cell: LayoutCell): boolean {
 
 function cellLabel(cell: LayoutCell): string {
   return typeof cell.label === 'string' && cell.label !== '' ? cell.label : cell.id;
+}
+
+/** Danish for a cell's English display label, when the payload carries it. */
+function cellLabelDa(cell: LayoutCell): string | undefined {
+  return typeof cell.labelDa === 'string' && cell.labelDa.trim() !== '' ? cell.labelDa : undefined;
 }
 
 export function VisualCompletionQuestion({
@@ -143,7 +148,9 @@ export function VisualCompletionQuestion({
                   gridColumn: `${cell.column + 1} / span ${isUsableSpan(cell.columnSpan) ? cell.columnSpan : 1}`,
                 }}
               >
-                <span className="cell-label">{label}</span>
+                <span className="cell-label">
+                  <Bilingual en={label} da={cellLabelDa(cell)} />
+                </span>
                 <ZoneButton
                   zoneId={cell.id}
                   name={`${label} area`}

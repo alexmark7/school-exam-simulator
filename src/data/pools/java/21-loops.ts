@@ -59,7 +59,7 @@ export const pool: NotePool = {
         da: 'for bruges til et kendt antal gentagelser, while kører, så længe dens betingelse holder, do-while, når løkken skal køre mindst én gang, og for-each én gang pr. element i et array eller en samling.',
       },
     }),
-    b.categorise({
+    retire(b.categorise({
       slug: 'pick-the-loop',
       section: 'Loops',
       prompt: {
@@ -77,6 +77,31 @@ export const pool: NotePool = {
         [{ en: 'Keep asking for input until the user writes "stop"', da: 'Blive ved med at bede om input, indtil brugeren skriver "stop"' }, 2],
         [{ en: 'Add up all the numbers in an int[]', da: 'Lægge alle tallene i et int[] sammen' }, 1],
         [{ en: 'Repeat an animation step exactly 60 times per second', da: 'Gentage et animationstrin præcis 60 gange i sekundet' }, 0],
+        [{ en: 'Wait until a file appears in a folder', da: 'Vente, til en fil dukker op i en mappe' }, 2],
+      ],
+      explanation: {
+        en: 'Fixed counts belong to for, jobs over every element belong to for-each, and open-ended waiting or repeating belongs to while (or do-while when the first run must happen).',
+        da: 'Faste antal gentagelser hører til for, opgaver over alle elementer hører til for-each, og åbne betingelser — vent eller gentag — hører til while (eller do-while, når løkken skal køre mindst én gang).',
+      },
+    })),
+    b.categorise({
+      slug: 'pick-the-loop-fixed-counts',
+      section: 'Loops',
+      prompt: {
+        en: 'Each job below goes into a new program. Sort them under the loop type that fits best: a fixed number of repetitions, every element of a collection, or an open-ended condition.',
+        da: 'Hvert job nedenfor skal ind i et nyt program. Sortér dem under den løkketype, der passer bedst: et fast antal gentagelser, hvert element i en samling eller en åben betingelse.',
+      },
+      categories: [
+        { en: 'for — a known number of repetitions', da: 'for — et kendt antal gentagelser' },
+        { en: 'for-each — one run per element', da: 'for-each — ét gennemløb pr. element' },
+        { en: 'while or do-while — as long as a condition holds', da: 'while eller do-while — mens en betingelse holder' },
+      ],
+      items: [
+        [{ en: 'Print the numbers 1 to 10', da: 'Udskrive tallene 1 til 10' }, 0],
+        [{ en: 'Print every name in a String[] array', da: 'Udskrive hvert navn i et String[]-array' }, 1],
+        [{ en: 'Keep asking for input until the user writes "stop"', da: 'Blive ved med at bede om input, indtil brugeren skriver "stop"' }, 2],
+        [{ en: 'Add up all the numbers in an int[]', da: 'Lægge alle tallene i et int[] sammen' }, 1],
+        [{ en: 'Repeat an animation step exactly 60 times', da: 'Gentage et animationstrin præcis 60 gange' }, 0],
         [{ en: 'Wait until a file appears in a folder', da: 'Vente, til en fil dukker op i en mappe' }, 2],
       ],
       explanation: {
@@ -103,7 +128,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'i starts at 0 and the body runs while i < 3, so i takes the values 0, 1 and 2 — three prints. After the third run i is 3 and the condition is false.',
-        da: 'i starter på 0, og kroppen kører, mens i < 3, så i antager værdierne 0, 1 og 2 — tre udskrivninger. Efter tredje gennemløb er i 3, og betingelsen er falsk.',
+        da: 'i starter på 0, og løkkens indhold kører, mens i < 3, så i antager værdierne 0, 1 og 2 — tre udskrivninger. Efter tredje gennemløb er i 3, og betingelsen er falsk.',
       },
     }),
     retire(b.multi({
@@ -140,8 +165,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'A while loop stops only when its condition becomes false. In the first two loops the counter moves towards the limit; in the third i never changes, and the fourth condition is always true.',
-        da: 'En while-løkke stopper først, når betingelsen bliver falsk. I de to første løkker bevæger tælleren sig mod grænsen; i den tredje ændres i aldrig, og den fjerde betingelse er altid sand.',
+        en: 'In these four snippets the only way out is a condition that becomes false. In the first two loops the counter moves towards the limit; in the third i never changes, and the fourth condition is always true.',
+        da: 'I disse fire kodestykker er det kun en betingelse, der bliver falsk, der kan afslutte løkken. I de to første bevæger tælleren sig mod grænsen; i den tredje ændres i aldrig, og den fjerde betingelse er altid sand.',
       },
     }),
     b.bug({
@@ -168,7 +193,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'A do-while runs its body once before it checks the condition, so 100 is printed even though count < 100 is already false. A while loop with the same condition would print only done.',
-        da: 'En do-while kører sin krop én gang, før den tjekker betingelsen, så 100 bliver udskrevet, selv om count < 100 allerede er falsk. En while-løkke med samme betingelse ville kun udskrive done.',
+        da: 'En do-while kører sit indhold én gang, før den tjekker betingelsen, så 100 bliver udskrevet, selv om count < 100 allerede er falsk. En while-løkke med samme betingelse ville kun udskrive done.',
       },
     }),
     b.typed({
@@ -184,8 +209,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static int[] picks = {1, 3, 4};\n    static int at = 0;\n\n    static int readChoice() {\n        return picks[at++];\n    }\n\n    public static void main(String[] args) {\n        int runs = 0;\n        int choice;\n        do {\n            choice = readChoice();\n            runs++;\n        } while ({{answer}});\n        if (runs != 3) throw new AssertionError("runs=" + runs);\n        if (choice != 4) throw new AssertionError("stopped on choice " + choice);\n    }\n}',
       explanation: {
-        en: 'The loop must continue while the choice is anything other than the quit number: choice != 4. A condition such as choice == 4 would quit after the first choice.',
-        da: 'Løkken skal fortsætte, mens valget er noget andet end afslutningstallet: choice != 4. En betingelse som choice == 4 ville stoppe efter det første valg.',
+        en: 'The loop must continue while the choice is anything other than the menu point for quitting: choice != 4. A condition such as choice == 4 would stop the loop at once, even before the user has chosen to quit. The code prints nothing itself, so readChoice() must be the one that shows the menu.',
+        da: 'Løkken skal fortsætte, mens valget er noget andet end menupunktet for at afslutte: choice != 4. En betingelse som choice == 4 ville stoppe løkken med det samme, selv før brugeren har valgt at afslutte. Koden udskriver intet selv, så det er readChoice(), der viser menuen.',
       },
     }),
 
@@ -245,7 +270,7 @@ export const pool: NotePool = {
     }),
 
     // Loop facts
-    b.matrix({
+    retire(b.matrix({
       slug: 'loop-facts',
       section: 'Loops',
       prompt: {
@@ -277,6 +302,43 @@ export const pool: NotePool = {
       explanation: {
         en: 'while checks the condition first, so the body can be skipped entirely, and it re-checks after every run; do-while runs the body first and checks afterwards. for-each handles the elements for you — the counter to update is the job of the ordinary for loop.',
         da: 'while tjekker betingelsen først, så kroppen kan blive sprunget helt over, og den tjekker igen efter hvert gennemløb; do-while kører kroppen først og tjekker bagefter. for-each håndterer elementerne for dig — tælleren, der skal opdateres, er den almindelige for-løkkes opgave.',
+      },
+    })),
+    b.matrix({
+      slug: 'loop-facts-condition-recheck',
+      section: 'Loops',
+      prompt: {
+        en: 'Is each statement about Java loops true or false? The statements describe loops that run to their normal end.',
+        da: 'Er hvert udsagn om Javas løkker sandt eller falsk? Udsagnene beskriver løkker, der kører til deres normale slutning.',
+      },
+      rows: [
+        [
+          { en: 'A while loop can end up running zero times.', da: 'En while-løkke kan ende med at køre nul gange.' },
+          0,
+        ],
+        [
+          { en: 'A do-while loop checks its condition before the body runs the first time.', da: 'En do-while-løkke tjekker sin betingelse, før løkken kører første gang.' },
+          1,
+        ],
+        [
+          { en: 'A for-each loop needs a counter variable that you update yourself.', da: 'En for-each-løkke kræver en tællevariabel, du selv skal opdatere.' },
+          1,
+        ],
+        [
+          {
+            en: 'In a while loop, the condition is re-checked after each run of the body, unless the loop is left early with break, return or an exception.',
+            da: 'I en while-løkke tjekkes betingelsen igen efter hvert gennemløb af løkkens indhold, medmindre løkken forlades tidligere med break, return eller en undtagelse.',
+          },
+          0,
+        ],
+        [
+          { en: 'A loop placed inside another loop is called a nested loop.', da: 'En løkke, der står inde i en anden løkke, kaldes en indlejret løkke (nested loop).' },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'while checks the condition first, so the body can be skipped entirely, and it re-checks after every run unless the loop is left early; do-while runs the body first and checks afterwards. for-each handles the elements for you — the counter to update is the job of the ordinary for loop.',
+        da: 'while tjekker betingelsen først, så løkkens indhold kan blive sprunget helt over, og den tjekker igen efter hvert gennemløb, medmindre løkken forlades tidligere; do-while kører løkkens indhold først og tjekker bagefter. for-each håndterer elementerne for dig — tælleren, der skal opdateres, er den almindelige for-løkkes opgave.',
       },
     }),
   ],

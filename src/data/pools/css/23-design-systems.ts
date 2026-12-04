@@ -8,7 +8,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Components and States
-    b.typed({
+    { ...b.typed({
       slug: 'button-focus-rule',
       section: 'Components and States',
       prompt: {
@@ -28,6 +28,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The focus state needs its own definition; :focus-visible uses the browser’s heuristics to show the indicator when appropriate, including during keyboard navigation, and outline-offset moves the ring 3px away from the button edge.',
         da: 'Fokustilstanden kræver sin egen definition; :focus-visible bruger browserens vurdering af, hvornår fokus skal markeres, blandt andet ved tastaturnavigation, og outline-offset flytter rammen 3px væk fra knappens kant.',
+      },
+    }), retired: true },
+    b.typed({
+      slug: 'focus-ring-outline-value',
+      section: 'Components and States',
+      prompt: {
+        en: 'The selector and offset are already correct. Fill in the outline value for a solid 3px focus ring in #0f172a.',
+        da: 'Selektoren og forskydningen er allerede korrekte. Udfyld outline-værdien for en ubrudt fokusramme på 3px i #0f172a.',
+      },
+      language: 'css',
+      code: '.button:focus-visible {\n    outline: {{answer}};\n    outline-offset: 3px;\n}',
+      expected: '3px solid #0f172a',
+      alternatives: [
+        '3px #0f172a solid',
+        'solid 3px #0f172a',
+        'solid #0f172a 3px',
+        '#0f172a 3px solid',
+        '#0f172a solid 3px',
+      ],
+      explanation: {
+        en: 'outline is a shorthand for width, style and colour, and those three parts may appear in any order. The rule targets .button itself with :focus-visible and moves the ring 3px away with outline-offset.',
+        da: 'outline er et shorthand for bredde, stil og farve, og de tre dele må stå i vilkårlig rækkefølge. Reglen rammer .button selv med :focus-visible og flytter rammen 3px væk med outline-offset.',
       },
     }),
     b.tokens({

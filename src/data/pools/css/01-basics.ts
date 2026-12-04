@@ -103,7 +103,7 @@ export const pool: NotePool = {
         da: 'Et <link> med rel="stylesheet" i head henter .css-filen. <style> har ingen src-attribut og indeholder inline-CSS; <a> er til navigation.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'external-benefits',
       section: 'External stylesheets',
       prompt: {
@@ -126,6 +126,31 @@ export const pool: NotePool = {
       explanation: {
         en: 'The .css file contains rules, not a <style> element; sharing and caching are the point of the external file, and href resolves against the document\u2019s URL.',
         da: '.css-filen indeholder regler, ikke et <style>-element; deling og caching er netop meningen med den eksterne fil, og href fortolkes ud fra dokumentets URL.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'external-href-base-url',
+      section: 'External stylesheets',
+      prompt: {
+        en: 'Which statements about an external stylesheet and its link URLs are true? Select all that apply.',
+        da: 'Hvilke udsagn om et eksternt stylesheet og dets link-URL’er passer? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'Several pages can share the same file.', da: 'Flere sider kan dele samme fil.' },
+        { en: 'The browser can cache the stylesheet between pages.', da: 'Browseren kan cache stylesheetet på tværs af sider.' },
+        {
+          en: 'The .css file must wrap its rules in a <style> element.',
+          da: '.css-filen skal pakke sine regler ind i et <style>-element.',
+        },
+        {
+          en: 'Without a <base href>, a relative href resolves against the document\u2019s URL.',
+          da: 'Uden <base href> opløses en relativ href ud fra dokumentets URL.',
+        },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'The .css file contains rules, not a <style> element; sharing and caching are the point of the external file. A relative href resolves against the document\u2019s base URL, which is its own URL unless a <base href> changes it.',
+        da: '.css-filen indeholder regler, ikke et <style>-element; deling og caching er netop meningen med den eksterne fil. En relativ href opløses ud fra dokumentets base-URL, som er dokumentets egen URL, medmindre et <base href> ændrer den.',
       },
     }),
     b.typed({

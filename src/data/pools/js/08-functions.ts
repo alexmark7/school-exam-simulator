@@ -81,8 +81,8 @@ export const pool: NotePool = {
       codeCheck:
         'const makeUser = () => {{answer}};\n\nconst user = makeUser();\nif (user.active !== true) throw new Error("active is not true");\nif (Object.keys(user).length !== 1) throw new Error("wrong shape");',
       explanation: {
-        en: 'An expression body that starts with { is read as a block, so the object literal needs parentheses. Without them the label active is not returned at all.',
-        da: 'En udtrykskrop, der starter med {, læses som en blok, så objektliteralen skal have parenteser. Uden dem returneres labelen active slet ikke.',
+        en: 'An expression body that starts with { is read as a block, so the object literal needs parentheses. Without them active: becomes a label and the function returns undefined, not the object.',
+        da: 'En udtrykskrop, der starter med {, læses som en blok, så objektliteralet skal have parenteser. Uden dem bliver active: en label, og funktionen returnerer undefined, ikke objektet.',
       },
     }),
 
@@ -152,8 +152,8 @@ export const pool: NotePool = {
       code: 'function total(...numbers, extra) {\n    return numbers.reduce((sum, number) => sum + number, 0);\n}\n\nconsole.log(total(2, 3, 4));',
       line: 1,
       explanation: {
-        en: 'A rest parameter must be last, because it captures all remaining arguments. Line 1 must be total(...numbers) or put extra before the rest parameter.',
-        da: 'En rest-parameter skal være sidst, fordi den opsamler alle resterende argumenter. Linje 1 skal være total(...numbers) eller sætte extra før rest-parameteren.',
+        en: 'A rest parameter must be last, because it captures all remaining arguments. Drop extra and keep total(...numbers); moving extra before the rest parameter would parse, but the first input would then be ignored.',
+        da: 'En rest-parameter skal være sidst, fordi den opsamler alle resterende argumenter. Fjern extra, og behold total(...numbers); at flytte extra før rest-parameteren ville godt kunne parses, men så ville det første input blive ignoreret.',
       },
     }),
 

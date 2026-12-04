@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.06-numbers';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s02']);
 
 export const pool: NotePool = {
@@ -56,12 +58,12 @@ export const pool: NotePool = {
       line: 2,
       explanation: {
         en: 'The literal on line 2 is an int literal, and 8000000000 is too large for an int. Write 8000000000L so the literal itself is a long.',
-        da: 'Literalen på linje 2 er en int-literale, og 8000000000 er for stor til en int. Skriv 8000000000L, så literalen selv er en long.',
+        da: 'Heltalsliteralen på linje 2 har typen int, og 8000000000 er for stor til en int. Skriv 8000000000L, så literalen selv er en long.',
       },
     }),
 
     // Decimal Numbers
-    b.typed({
+    retire(b.typed({
       slug: 'declare-float-price',
       section: 'Decimal Numbers',
       prompt: {
@@ -76,6 +78,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'A decimal literal such as 3.14 is a double by default, so the f suffix makes it a float. Without the suffix, float price = 3.14 would not compile.',
         da: 'En kommatal-literale som 3.14 er som standard en double, så suffikset f gør den til en float. Uden suffikset kan float price = 3.14 ikke kompilere.',
+      },
+    })),
+    b.typed({
+      slug: 'declare-float-price-literal-syntax',
+      section: 'Decimal Numbers',
+      prompt: {
+        en: 'Declare a float variable named price and initialise it to 3.14. Use the explicit type float and the f suffix on the literal, and leave the variable open for a new value.',
+        da: 'Deklarér en float-variabel med navnet price, og initialisér den til 3.14. Brug den eksplicitte type float og suffikset f på literalet, og lad variablen være åben for en ny værdi.',
+      },
+      code: 'static void printPrice() {\n{{answer}}\n    System.out.println(price);\n}',
+      expected: 'float price = 3.14f;',
+      alternatives: ['float price = 3.14F;'],
+      codeCheck:
+        'public class Main {\n    static void takeFloat(float value) {\n        if (value != 3.14f) throw new AssertionError("price");\n    }\n\n    static void printPrice() {\n        {{answer}}\n        takeFloat(price);\n        price = 0f;\n        if (price != 0f) throw new AssertionError("not a variable");\n    }\n\n    public static void main(String[] args) {\n        printPrice();\n    }\n}',
+      explanation: {
+        en: 'A decimal literal such as 3.14 is a double by default, so the f suffix makes it a float. The float holds the value nearest to 3.14 that a float can represent, because binary floating point does not store 3.14 exactly. The variable is declared with the explicit type float and without final, so it can be given a new value later.',
+        da: 'En kommatal-literale som 3.14 er som standard en double, så suffikset f gør den til en float. Float-værdien er det nærmeste til 3.14, som en float kan repræsentere, fordi binære flydende tal ikke gemmer 3.14 præcist. Variablen deklareres med den eksplicitte type float og uden final, så den kan få en ny værdi senere.',
       },
     }),
     b.matrix({
@@ -92,8 +111,8 @@ export const pool: NotePool = {
         [{ en: 'A double can store a decimal number such as 3.14.', da: 'En double kan gemme et kommatal som 3.14.' }, 0],
       ],
       explanation: {
-        en: 'double is the 64-bit and more precise decimal type, while float is 32-bit and less precise. Both store decimal numbers.',
-        da: 'double er den 64-bit store og mere præcise kommataltype, mens float er 32-bit og mindre præcis. Begge gemmer kommatal.',
+        en: 'double is the 64-bit and more precise decimal type, while float is 32-bit and less precise. Both store a decimal number as an approximation, so neither of them stores 3.14 exactly.',
+        da: 'double er den 64-bit store og mere præcise kommataltype, mens float er 32-bit og mindre præcis. Begge gemmer et kommatal som en tilnærmelse, så ingen af dem gemmer 3.14 præcist.',
       },
     }),
 
@@ -113,8 +132,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A boolean holds only the lowercase literals true and false, without quotes. "true" is a String, 1 is an int, and True is not a Java keyword.',
-        da: 'En boolean indeholder kun de små bogstaver i literalerne true og false, uden anførselstegn. "true" er en String, 1 er en int, og True er ikke et Java-nøgleord.',
+        en: 'A boolean holds one of two values, true and false. The literals that spell those values are written in lowercase and without quotes. "true" is a String, 1 is an int, and True is an identifier: true and false are literals, and neither of them is a keyword.',
+        da: 'En boolean kan have værdien true eller false. De to literaler skrives med små bogstaver og uden anførselstegn. "true" er en String, 1 er en int, og True er et navn på en variabel: true og false er literaler, og ingen af dem er nøgleord.',
       },
     }),
     b.output({
@@ -130,7 +149,7 @@ export const pool: NotePool = {
     }),
 
     // Characters
-    b.typed({
+    retire(b.typed({
       slug: 'declare-char-grade',
       section: 'Characters',
       prompt: {
@@ -144,6 +163,22 @@ export const pool: NotePool = {
       explanation: {
         en: 'A char stores exactly one character, written in single quotes. The declaration needs the type char, the name and the value.',
         da: 'En char gemmer præcis ét tegn, skrevet i enkelte anførselstegn. Deklarationen kræver typen char, navnet og værdien.',
+      },
+    })),
+    b.typed({
+      slug: 'declare-char-grade-explicit',
+      section: 'Characters',
+      prompt: {
+        en: "Declare a char variable named grade and initialise it to the character literal 'A'. Use the explicit type char, and leave the variable open for a new value.",
+        da: "Deklarér en char-variabel med navnet grade, og initialisér den til tegnliteralet 'A'. Brug den eksplicitte type char, og lad variablen være åben for en ny værdi.",
+      },
+      code: 'static void printGrade() {\n{{answer}}\n    System.out.println(grade);\n}',
+      expected: "char grade = 'A';",
+      codeCheck:
+        "public class Main {\n    static void printGrade() {\n        {{answer}}\n        if (grade != 'A') throw new AssertionError(\"grade\");\n        grade = 'B';\n        if (grade != 'B') throw new AssertionError(\"not a variable\");\n    }\n\n    public static void main(String[] args) {\n        printGrade();\n    }\n}",
+      explanation: {
+        en: "The character literal 'A' represents one UTF-16 code unit. The declaration needs the explicit type char, the name and the value, and without final the variable can be given a new character later.",
+        da: "Tegnliteralet 'A' repræsenterer én UTF-16-kodeenhed. Deklarationen kræver den eksplicitte type char, navnet og værdien, og uden final kan variablen få et nyt tegn senere.",
       },
     }),
     b.single({
@@ -162,8 +197,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A char stores a single 16-bit code unit, so a two-character literal is rejected. AB would need a String with double quotes.',
-        da: 'En char gemmer én 16-bit-kodeenhed, så en literale med to tegn afvises. AB kræver en String med dobbelte anførselstegn.',
+        en: 'A character literal represents one UTF-16 code unit, so the literal \'AB\' with two characters is rejected. AB would need a String with double quotes.',
+        da: 'Et tegnliteral repræsenterer én UTF-16-kodeenhed, så literalet \'AB\' med to tegn afvises. AB kræver en String med dobbelte anførselstegn.',
       },
     }),
     b.single({
@@ -289,27 +324,27 @@ export const pool: NotePool = {
       options: ['-2147483648', '2147483648', '-2147483647', '0'],
       answer: 0,
       explanation: {
-        en: 'An int wraps around when it exceeds its range, so Integer.MAX_VALUE + 1 becomes Integer.MIN_VALUE, -2147483648. It does not grow into a long.',
-        da: 'En int vikler rundt, når den overskrider sit interval, så Integer.MAX_VALUE + 1 bliver Integer.MIN_VALUE, -2147483648. Den vokser ikke til en long.',
+        en: 'An int calculation that exceeds its range continues with the next values, so Integer.MAX_VALUE + 1 becomes Integer.MIN_VALUE, -2147483648. It does not grow into a long.',
+        da: 'Når man lægger 1 til den største int-værdi, bliver resultatet den mindste int-værdi, -2147483648. En int-beregning, der overskrider sit interval, fortsætter med de næste værdier, så den vokser ikke til en long.',
       },
     }),
     b.single({
       slug: 'add-exact-overflow',
       section: 'Overflow and division by zero',
       prompt: {
-        en: 'What does Math.addExact(a, b) do when a + b is too large for an int?',
-        da: 'Hvad gør Math.addExact(a, b), når a + b er for stor til en int?',
+        en: 'The variables a and b are both int. What does Math.addExact(a, b) do when a + b is too large for an int?',
+        da: 'Variablerne a og b er begge int. Hvad gør Math.addExact(a, b), når a + b er for stor til en int?',
       },
       options: [
-        { en: 'It throws an exception instead of returning a wrapped value.', da: 'Den kaster en undtagelse i stedet for at returnere en viklet værdi.' },
-        { en: 'It returns the wrapped negative value, just like +.', da: 'Den returnerer den viklede negative værdi, ligesom +.' },
+        { en: 'It throws an exception instead of returning a wrapped value.', da: 'Den kaster en undtagelse i stedet for at returnere en værdi, der fortsætter med de næste værdier.' },
+        { en: 'It returns the wrapped negative value, just like +.', da: 'Den returnerer den negative værdi, som + giver, når intervallet overskrides.' },
         { en: 'It converts the result to a long and returns it.', da: 'Den konverterer resultatet til en long og returnerer det.' },
         { en: 'It returns 0 and prints a warning.', da: 'Den returnerer 0 og udskriver en advarsel.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Math.addExact reports an overflow by throwing an exception, so the error is not silently hidden. Plain + would wrap around instead.',
-        da: 'Math.addExact rapporterer en overflow ved at kaste en undtagelse, så fejlen ikke skjules stille. Almindelig + ville i stedet vikle rundt.',
+        en: 'Math.addExact reports an overflow by throwing an ArithmeticException, so the error is not silently hidden. Plain + would continue with the next values inside the 32 bits instead.',
+        da: 'Math.addExact melder en overflow ved at kaste en ArithmeticException, så fejlen ikke skjules stille. Almindelig + ville fortsætte med de næste værdier inden for de 32 bit i stedet.',
       },
     }),
     b.single({
@@ -340,15 +375,15 @@ export const pool: NotePool = {
         da: 'Er hvert udsagn om overflow sandt eller falsk?',
       },
       rows: [
-        [{ en: 'An int calculation that exceeds its range wraps around.', da: 'En int-beregning, der overskrider sit interval, vikler rundt.' }, 0],
+        [{ en: 'An int calculation that exceeds its range wraps around.', da: 'En int-beregning, der overskrider sit interval, fortsætter med de næste værdier.' }, 0],
         [{ en: 'Integer.MAX_VALUE + 1 becomes -2147483648.', da: 'Integer.MAX_VALUE + 1 bliver -2147483648.' }, 0],
         [{ en: 'An overflowing int calculation automatically becomes a long.', da: 'En int-beregning med overflow bliver automatisk en long.' }, 1],
         [{ en: 'Math.addExact throws an exception on overflow.', da: 'Math.addExact kaster en undtagelse ved overflow.' }, 0],
         [{ en: 'A long has a larger range than an int.', da: 'En long har et større interval end en int.' }, 0],
       ],
       explanation: {
-        en: 'An overflowing int wraps around inside its 32 bits; it does not become a long. long has a wider range, and Math.addExact is the variant that throws on overflow.',
-        da: 'En int med overflow vikler rundt inden for sine 32 bit; den bliver ikke en long. long har et bredere interval, og Math.addExact er varianten, der kaster en undtagelse ved overflow.',
+        en: 'An overflowing int continues with the next values inside its 32 bits; it does not become a long. long has a wider range, and Math.addExact is the variant that throws an ArithmeticException on overflow.',
+        da: 'En int med overflow fortsætter med de næste værdier inden for sine 32 bit; den bliver ikke en long. long har et bredere interval, og Math.addExact er varianten, der kaster en ArithmeticException ved overflow.',
       },
     }),
   ],

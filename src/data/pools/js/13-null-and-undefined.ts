@@ -223,7 +223,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: '|| replaces every falsy value, so 0 becomes "none". ?? only replaces null and undefined, so it keeps 0.',
-        da: '|| erstatter alle falske værdier, så 0 bliver "none". ?? erstatter kun null og undefined, så den beholder 0.',
+        da: '|| erstatter alle falsy værdier, så 0 bliver "none". ?? erstatter kun null og undefined, så den beholder 0.',
       },
     }),
     b.typed({
@@ -285,16 +285,16 @@ export const pool: NotePool = {
       slug: 'optional-chain-city',
       section: 'Optional chaining: `?.`',
       prompt: {
-        en: 'Complete the chain so city is the customer\'s city, and undefined instead of an error when there is no customer.',
-        da: 'Udfyld kæden, så city er kundens by, og undefined i stedet for en fejl, når der ikke er nogen kunde.',
+        en: 'Complete the chain so city is the customer\'s city, and undefined instead of an error when customer is null or undefined.',
+        da: 'Udfyld kæden, så city er kundens by, og undefined i stedet for en fejl, når customer er null eller undefined.',
       },
       code: 'const order = { customer: { city: "Aarhus" } };\nconst city = order.{{answer}};',
       expected: 'customer?.city',
       codeCheck:
         'function cityOf(order) {\n  const city = order.{{answer}};\n  if (order.customer) {\n    if (city !== order.customer.city) throw new Error("wrong city, got " + city);\n  } else if (city !== undefined) {\n    throw new Error("must be undefined without a customer, got " + city);\n  }\n  return city;\n}\nif (cityOf({ customer: { city: "Aarhus" } }) !== "Aarhus") throw new Error("city");\nif (cityOf({}) !== undefined) throw new Error("no customer");',
       explanation: {
-        en: '?. reads city only when customer exists; without a customer the whole read is undefined instead of an error.',
-        da: '?. læser city, kun når customer findes; uden en kunde giver hele læsningen undefined i stedet for en fejl.',
+        en: '?. reads city only when customer is neither null nor undefined; otherwise the whole read is undefined instead of an error.',
+        da: '?. læser city, kun når customer hverken er null eller undefined; ellers giver hele læsningen undefined i stedet for en fejl.',
       },
     }),
 

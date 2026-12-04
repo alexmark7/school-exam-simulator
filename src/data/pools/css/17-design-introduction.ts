@@ -130,7 +130,7 @@ export const pool: NotePool = {
         da: 'Sammen kommunikerer de fire værktøjer, hvilket indhold der betyder mest, og skaber en forudsigelig læsevej.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'reading-order-stages',
       section: 'Visual Hierarchy',
       prompt: {
@@ -152,6 +152,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'The arrangement gives the form a clear reading order: information first, then the action, then the response that tells the user what happened.',
         da: 'Opstillingen giver formularen en klar læserækkefølge: først informationen, så handlingen, og til sidst svaret, der fortæller brugeren, hvad der skete.',
+      },
+    }), retired: true },
+    b.categorise({
+      slug: 'reading-order-submission-stages',
+      section: 'Visual Hierarchy',
+      prompt: {
+        en: 'A form follows the arrangement heading → explanation → labelled fields → primary action → feedback. Sort each part into the stage before submission, the submit action, or the system response.',
+        da: 'En formular følger opstillingen overskrift → forklaring → felter med labels → primær handling → feedback. Sortér hver del i fasen før indsendelse, selve indsendelsen eller systemets svar.',
+      },
+      categories: [
+        { en: 'Before submission', da: 'Før indsendelse' },
+        { en: 'Submit action', da: 'Indsendelse' },
+        { en: "The system's response", da: 'Systemets svar' },
+      ],
+      items: [
+        [{ en: 'The heading', da: 'Overskriften' }, 0],
+        [{ en: 'The explanation', da: 'Forklaringen' }, 0],
+        [{ en: 'The labelled fields', da: 'Felterne med labels' }, 0],
+        [{ en: 'The primary action', da: 'Den primære handling' }, 1],
+        [{ en: 'The feedback', da: 'Feedbacken' }, 2],
+      ],
+      explanation: {
+        en: 'The reading order runs from information and fields before submission, through the submit action, to the system response. The fields are edited during the task, but they belong before the submission event.',
+        da: 'Læserækkefølgen går fra information og felter før indsendelse, gennem indsendelseshandlingen, til systemets svar. Felterne redigeres under opgaven, men hører til før selve indsendelsen.',
       },
     }),
 

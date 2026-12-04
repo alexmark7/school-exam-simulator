@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'java.15-ternary-operator';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('pro1', noteId, ['pro1.s03']);
 
 export const pool: NotePool = {
@@ -15,8 +17,8 @@ export const pool: NotePool = {
       options: ['Even', 'Odd', 'true', 'false'],
       answer: 0,
       explanation: {
-        en: '10 % 2 == 0 is true, so the ternary gives the value right after the ?, "Even". The value after the : is only used when the condition is false.',
-        da: '10 % 2 == 0 er sandt, så ternary-operatoren giver værdien lige efter ?, "Even". Værdien efter : bruges kun, når betingelsen er falsk.',
+        en: '10 % 2 == 0 is true, so the conditional operator (`?:`), also called the ternary operator, gives the value right after the ?, "Even". The value after the : is only used when the condition is false.',
+        da: '10 % 2 == 0 er sandt, så den betingede operator `?:` giver værdien lige efter ?, "Even". Værdien efter : bruges kun, når betingelsen er falsk.',
       },
     }),
     b.output({
@@ -27,7 +29,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'isLoggedIn is false, so the ternary gives "Logged out", which is stored in status and printed. A boolean variable can be the condition on its own — it is already true or false.',
-        da: 'isLoggedIn er falsk, så ternary-operatoren giver "Logged out", som gemmes i status og udskrives. En boolean-variabel kan stå alene som betingelse — den er allerede sand eller falsk.',
+        da: 'isLoggedIn er falsk, så den betingede operator `?:` giver "Logged out", som gemmes i status og udskrives. En boolean-variabel kan stå alene som betingelse — den er allerede sand eller falsk.',
       },
     }),
     b.bug({
@@ -55,15 +57,15 @@ export const pool: NotePool = {
       line: 2,
       explanation: {
         en: 'A ternary always has a value on both sides of the :. The value for the false case cannot be left out, so the line must end with ? "Cold" : "Mild".',
-        da: 'En ternary har altid en værdi på begge sider af :. Værdien for det falske tilfælde kan ikke udelades, så linjen skal slutte med ? "Cold" : "Mild".',
+        da: 'Den betingede operator `?:` har altid en værdi på begge sider af :. Værdien for det falske tilfælde kan ikke udelades, så linjen skal slutte med ? "Cold" : "Mild".',
       },
     }),
-    b.typed({
+    retire(b.typed({
       slug: 'typed-adult-minor',
       section: 'When to Use It',
       prompt: {
         en: 'Write one return statement that uses the ternary operator: the method must return "Adult" when age is 18 or more, and "Minor" otherwise.',
-        da: 'Skriv én return-sætning, der bruger ternary-operatoren: metoden skal returnere "Adult", når age er 18 eller derover, og "Minor" ellers.',
+        da: 'Skriv én return-sætning, der bruger den betingede operator `?:`: metoden skal returnere "Adult", når age er 18 eller derover, og "Minor" ellers.',
       },
       code: 'static String status(int age) {\n{{answer}}\n}',
       expected: 'return age >= 18 ? "Adult" : "Minor";',
@@ -77,13 +79,34 @@ export const pool: NotePool = {
         en: 'The condition age >= 18 is true from 18 upwards, so "Adult" stands right after the ?. The false case, "Minor", stands after the :.',
         da: 'Betingelsen age >= 18 er sand fra 18 og op, så "Adult" står lige efter ?. Det falske tilfælde, "Minor", står efter :.',
       },
-    }),
+    })),
     b.typed({
+      slug: 'typed-adult-minor-equivalents',
+      section: 'When to Use It',
+      prompt: {
+        en: 'Write one return statement that uses the ternary operator: the method must return "Adult" when age is 18 or more, and "Minor" otherwise. The two branches may also be the other way round.',
+        da: 'Skriv én return-sætning, der bruger den betingede operator `?:`: metoden skal returnere "Adult", når age er 18 eller derover, og "Minor" ellers. De to grene må også være byttet om.',
+      },
+      code: 'static String status(int age) {\n{{answer}}\n}',
+      expected: 'return age >= 18 ? "Adult" : "Minor";',
+      alternatives: [
+        'return (age >= 18) ? "Adult" : "Minor";',
+        'return 18 <= age ? "Adult" : "Minor";',
+        'return age < 18 ? "Minor" : "Adult";',
+      ],
+      codeCheck:
+        'public class Main {\n    static String status(int age) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (!"Adult".equals(status(20))) throw new AssertionError("20 should be Adult");\n        if (!"Adult".equals(status(18))) throw new AssertionError("18 should be Adult");\n        if (!"Minor".equals(status(17))) throw new AssertionError("17 should be Minor");\n    }\n}',
+      explanation: {
+        en: 'The condition age >= 18 is true from 18 upwards, so "Adult" stands right after the ?. The false case, "Minor", stands after the :. The reversed form says the same thing: age < 18 gives "Minor" and every other age gives "Adult".',
+        da: 'Betingelsen age >= 18 er sand fra 18 og op, så "Adult" står lige efter ?. Det falske tilfælde, "Minor", står efter :. Den omvendte form siger det samme: age < 18 giver "Minor", og alle andre aldre giver "Adult".',
+      },
+    }),
+    retire(b.typed({
       slug: 'typed-max-of-two',
       section: 'When to Use It',
       prompt: {
         en: 'Write one return statement that uses the ternary operator so maxOf returns the larger of the two numbers a and b.',
-        da: 'Skriv én return-sætning, der bruger ternary-operatoren, så maxOf returnerer det største af de to tal a og b.',
+        da: 'Skriv én return-sætning, der bruger den betingede operator `?:`, så maxOf returnerer det største af de to tal a og b.',
       },
       code: 'static int maxOf(int a, int b) {\n{{answer}}\n}',
       expected: 'return a > b ? a : b;',
@@ -98,7 +121,32 @@ export const pool: NotePool = {
         'public class Main {\n    static int maxOf(int a, int b) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (maxOf(3, 7) != 7) throw new AssertionError("maxOf(3, 7)");\n        if (maxOf(9, 2) != 9) throw new AssertionError("maxOf(9, 2)");\n        if (maxOf(5, 5) != 5) throw new AssertionError("maxOf(5, 5)");\n        if (maxOf(-4, -9) != -4) throw new AssertionError("maxOf(-4, -9)");\n    }\n}',
       explanation: {
         en: 'The condition a > b picks a when a is the larger; otherwise the ternary gives b. Both values already have the int type the method returns.',
-        da: 'Betingelsen a > b vælger a, når a er det største; ellers giver ternary-operatoren b. Begge værdier har allerede den int-type, metoden returnerer.',
+        da: 'Betingelsen a > b vælger a, når a er det største; ellers giver den betingede operator `?:` b. Begge værdier har allerede den int-type, metoden returnerer.',
+      },
+    })),
+    b.typed({
+      slug: 'typed-max-of-two-equivalents',
+      section: 'When to Use It',
+      prompt: {
+        en: 'Write one return statement that uses the ternary operator so maxOf returns the maximum of the two numbers a and b. The two branches may also be the other way round.',
+        da: 'Skriv én return-sætning, der bruger den betingede operator `?:`, så maxOf returnerer maksimum af de to tal a og b. De to grene må også være byttet om.',
+      },
+      code: 'static int maxOf(int a, int b) {\n{{answer}}\n}',
+      expected: 'return a > b ? a : b;',
+      alternatives: [
+        'return b > a ? b : a;',
+        'return a >= b ? a : b;',
+        'return b >= a ? b : a;',
+        'return (a > b) ? a : b;',
+        'return b < a ? a : b;',
+        'return a <= b ? b : a;',
+        'return (a <= b) ? b : a;',
+      ],
+      codeCheck:
+        'public class Main {\n    static int maxOf(int a, int b) {\n        {{answer}}\n    }\n\n    public static void main(String[] args) {\n        if (maxOf(3, 7) != 7) throw new AssertionError("maxOf(3, 7)");\n        if (maxOf(9, 2) != 9) throw new AssertionError("maxOf(9, 2)");\n        if (maxOf(5, 5) != 5) throw new AssertionError("maxOf(5, 5)");\n        if (maxOf(-4, -9) != -4) throw new AssertionError("maxOf(-4, -9)");\n    }\n}',
+      explanation: {
+        en: 'The condition a > b picks a when a is the larger; otherwise the ternary gives b. The reversed form a <= b ? b : a says the same thing, and equal values give the same number either way. Both values already have the int type the method returns.',
+        da: 'Betingelsen a > b vælger a, når a er det største; ellers giver den betingede operator `?:` b. Den omvendte form a <= b ? b : a siger det samme, og ens værdier giver det samme tal på begge måder. Begge værdier har allerede den int-type, metoden returnerer.',
       },
     }),
     b.tokens({
@@ -106,14 +154,14 @@ export const pool: NotePool = {
       section: 'When to Use It',
       prompt: {
         en: 'Fill in the condition so the ternary checks whether number is even.',
-        da: 'Udfyld betingelsen, så ternary-operatoren undersøger, om number er et lige tal.',
+        da: 'Udfyld betingelsen, så den betingede operator `?:` undersøger, om number er et lige tal. number er et heltal.',
       },
       code: 'String label = {{cond}} ? "Even" : "Odd";',
       tokens: ['number % 2 == 0', 'number % 2 = 0', '"number % 2 == 0"', 'number / 2 == 0'],
       answers: { cond: 0 },
       explanation: {
-        en: 'The condition must be a comparison that gives true or false. number % 2 == 0 is the comparison used for even numbers; number % 2 = 0 uses a single = and is not a valid comparison here, and the quoted version is just a text.',
-        da: 'Betingelsen skal være en sammenligning, der giver sandt eller falsk. number % 2 == 0 er sammenligningen, der bruges til lige tal; number % 2 = 0 bruger et enkelt = og er ikke en gyldig sammenligning her, og versionen med anførselstegn er bare en tekst.',
+        en: 'The condition must be a boolean expression, and number is an integer, so a comparison is the right token here: number % 2 == 0 is the comparison used for even numbers. number % 2 = 0 does not compile, because the remainder expression is not something you can assign to, and the quoted version is a String rather than a condition.',
+        da: 'Betingelsen skal være et boolean-udtryk, og number er et heltal, så her er en sammenligning det rette token: number % 2 == 0 er sammenligningen, der bruges til lige tal. number % 2 = 0 kan ikke kompilere, fordi rest-udtrykket ikke er noget, man kan tildele til, og versionen med anførselstegn er en String og ikke en betingelse.',
       },
     }),
     b.single({
@@ -133,10 +181,10 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The ternary assignment is this if-else written in one line: the condition true assigns "Passed", false assigns "Failed". Swapping the two assignments, or > instead of >=, changes the result.',
-        da: 'Ternary-tildelingen er denne if-else skrevet på én linje: betingelsen sand tildeler "Passed", falsk tildeler "Failed". Bytter man de to tildelinger, eller bruger > i stedet for >=, ændres resultatet.',
+        da: 'Tildelingen med den betingede operator `?:` er denne if-else skrevet på én linje: betingelsen sand tildeler "Passed", falsk tildeler "Failed". Bytter man de to tildelinger, eller bruger > i stedet for >=, ændres resultatet.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'single-two-values-only',
       section: 'When to Use It',
       prompt: {
@@ -154,13 +202,32 @@ export const pool: NotePool = {
         en: 'A ternary has one condition and two possible values, so a single ternary covers two cases. Three outcomes need a normal if-else instead.',
         da: 'En ternary har én betingelse og to mulige værdier, så én ternary dækker to tilfælde. Tre udfald kræver i stedet en almindelig if-else.',
       },
+    })),
+    b.single({
+      slug: 'single-two-values-only-fixed-messages',
+      section: 'When to Use It',
+      prompt: {
+        en: 'A program must show exactly one of three messages depending on a score: "High", "Medium" or "Low". Why can one ?: with a fixed message in each branch not do this?',
+        da: 'Et program skal vise præcis én af tre beskeder afhængig af en score: "High", "Medium" eller "Low". Hvorfor kan den betingede operator `?:` ikke klare det med én fast besked i hver gren?',
+      },
+      options: [
+        { en: 'One conditional operator selects one of two expressions, so a single ?: can give only two of the three messages.', da: 'Den betingede operator `?:` vælger ét af to udtryk, så én ?: kan give kun to af de tre beskeder.' },
+        { en: 'A conditional operator cannot be used with numbers.', da: 'Den betingede operator `?:` kan ikke bruges sammen med tal.' },
+        { en: 'The result of a conditional operator cannot be stored in a variable.', da: 'Resultatet af den betingede operator `?:` kan ikke gemmes i en variabel.' },
+        { en: 'A conditional operator only works when it is written inside a println.', da: 'Den betingede operator `?:` virker kun, når den skrives inde i en println.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The conditional operator (`?:`) has one condition and two branches, so a single ?: covers two cases when each branch holds a fixed message. This task needs three fixed messages, one for each score range, so it is written as an if-else chain. A nested ?: or a switch expression can also represent three outcomes.',
+        da: 'Den betingede operator `?:` har én betingelse og to grene, så én ?: dækker to tilfælde, når hver gren indeholder en fast besked. Denne opgave kræver tre faste beskeder, én for hvert scoreinterval, så den skrives som en if-else-kæde. En indlejret ?: eller et switch-udtryk kan også give tre udfald.',
+      },
     }),
     b.multi({
       slug: 'multi-correct-usage',
       section: 'When to Use It',
       prompt: {
         en: 'In which of these lines is the ternary operator used correctly? Select all that apply.',
-        da: 'I hvilke af disse linjer bruges ternary-operatoren korrekt? Vælg alle, der passer.',
+        da: 'I hvilke af disse linjer bruges den betingede operator `?:` korrekt? Vælg alle, der passer.',
       },
       options: [
         { en: 'int max = a > b ? a : b;', da: 'int max = a > b ? a : b;' },
@@ -172,10 +239,10 @@ export const pool: NotePool = {
       answers: [0, 1],
       explanation: {
         en: 'The first two lines store one of two values of a type that fits the variable. A ternary is an expression of its own, not something written after an if; it needs a value on both sides of the :; and String values cannot be stored in an int.',
-        da: 'De to første linjer gemmer én af to værdier af en type, der passer til variablen. En ternary er et udtryk i sig selv, ikke noget, der skrives efter en if; den skal have en værdi på begge sider af :; og String-værdier kan ikke gemmes i en int.',
+        da: 'De to første linjer gemmer én af to værdier af en type, der passer til variablen. Den betingede operator `?:` er et udtryk i sig selv, ikke noget, der skrives efter en if; den skal have en værdi på begge sider af :; og String-værdier kan ikke gemmes i en int.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'matrix-ternary-facts',
       section: 'When to Use It',
       prompt: {
@@ -207,16 +274,49 @@ export const pool: NotePool = {
         en: 'The ternary yields one of two values: the ?-value for a true condition, the :-value for false. It only fits simple choices — complicated conditions or several statements still need an if-else.',
         da: 'Ternary-operatoren giver én af to værdier: værdien efter ? ved en sand betingelse, værdien efter : ved falsk. Den passer kun til simple valg — komplicerede betingelser eller flere sætninger kræver stadig en if-else.',
       },
+    })),
+    b.matrix({
+      slug: 'matrix-ternary-facts-expressions',
+      section: 'When to Use It',
+      prompt: {
+        en: 'Is each statement about the conditional operator (`?:`) true or false?',
+        da: 'Er hvert udsagn om den betingede operator `?:` sandt eller falsk?',
+      },
+      rows: [
+        [
+          {
+            en: 'The conditional operator (`?:`) gives a value that can be stored in a variable or returned.',
+            da: 'Den betingede operator `?:` giver en værdi, der kan gemmes i en variabel eller returneres.',
+          },
+          0,
+        ],
+        [
+          { en: 'A conditional operator can replace any if-else, however complicated.', da: 'Den betingede operator `?:` kan erstatte enhver if-else, uanset hvor kompliceret den er.' },
+          1,
+        ],
+        [
+          { en: 'The part before the ? must be something that is true or false.', da: 'Delen før ? skal være noget, der er sandt eller falsk.' },
+          0,
+        ],
+        [
+          { en: 'The value written between ? and : is used when the condition is false.', da: 'Værdien, der står mellem ? og :, bruges, når betingelsen er falsk.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'The conditional operator (`?:`) selects one of two expressions: the ?-value for a true condition, the :-value for false. Each of the two expressions can itself produce a varying value, so more than two outcomes are possible with a nested ?: or a switch expression.',
+        da: 'Den betingede operator `?:` vælger ét af to udtryk: værdien efter ? ved en sand betingelse, værdien efter : ved falsk. Hvert af de to udtryk kan selv være en værdi, der varierer, så flere end to udfald kan skrives med en indlejret ?: eller et switch-udtryk.',
+      },
     }),
     b.categorise({
       slug: 'categorise-ternary-or-if-else',
       section: 'When to Use It',
       prompt: {
         en: 'Sort each task: does it fit the ternary operator, or is a normal if-else the better choice?',
-        da: 'Sortér hver opgave: passer den til ternary-operatoren, eller er en almindelig if-else det bedre valg?',
+        da: 'Sortér hver opgave: passer den til den betingede operator `?:`, eller er en almindelig if-else det bedre valg?',
       },
       categories: [
-        { en: 'Fits a ternary', da: 'Passer til en ternary' },
+        { en: 'Fits a ternary', da: 'Passer til den betingede operator `?:`' },
         { en: 'Better with if-else', da: 'Bedre med if-else' },
       ],
       items: [
@@ -239,7 +339,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'The ternary is for simple decisions that pick one of two values to store. Several statements or a complicated condition are easier to read as a normal if-else.',
-        da: 'Ternary-operatoren er til simple valg, der udvælger én af to værdier at gemme. Flere sætninger eller en kompliceret betingelse er lettere at læse som en almindelig if-else.',
+        da: 'Den betingede operator `?:` er til simple valg, der udvælger ét af to udtryk at gemme. Flere sætninger eller en kompliceret betingelse er lettere at læse som en almindelig if-else.',
       },
     }),
     b.match({
@@ -247,7 +347,7 @@ export const pool: NotePool = {
       section: 'When to Use It',
       prompt: {
         en: 'Match each part of the ternary with what it does.',
-        da: 'Match hver del af ternary-operatoren med, hvad den gør.',
+        da: 'Match hver del af den betingede operator `?:` med, hvad den gør.',
       },
       pairs: [
         [{ code: 'age >= 18 ? "Adult" : "Minor"' }, { en: 'The whole expression: one of the two values', da: 'Hele udtrykket: én af de to værdier' }],

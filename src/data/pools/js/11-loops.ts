@@ -70,8 +70,8 @@ export const pool: NotePool = {
         [{ code: 'console.log(i)' }, { en: 'Inside the body, once per iteration', da: 'Inde i kroppen, én gang pr. iteration' }],
       ],
       explanation: {
-        en: 'The initialization runs once, the condition is checked before each iteration, and the update runs after each pass through the body.',
-        da: 'Initialiseringen kører én gang, betingelsen kontrolleres før hver iteration, og opdateringen kører efter hvert gennemløb af kroppen.',
+        en: 'The initialization runs once, the condition is checked before the body can run, including the final check that fails and ends the loop, and the update runs after each pass through the body.',
+        da: 'Initialiseringen kører én gang, betingelsen kontrolleres, før løkkens krop kan køre, inklusive den sidste kontrol, der fejler og afslutter løkken, og opdateringen kører efter hvert gennemløb af løkkens krop.',
       },
     }),
 
