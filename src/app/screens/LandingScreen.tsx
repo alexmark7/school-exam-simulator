@@ -1,5 +1,6 @@
 import { CourseSelector } from '../components/CourseSelector';
 import type { AppStore, AppState } from '../state/app-store';
+import { Bilingual } from '../../components/questions/answer-controls';
 
 /**
  * The course-first landing screen: pick a course before anything else.
@@ -15,26 +16,28 @@ export function LandingScreen({ store, state }: { store: AppStore; state: AppSta
   return (
     <>
       <header className="app-header">
-        <p className="eyebrow">Local-first practice</p>
-        <h1>School Exam Simulator</h1>
+        <h1><Bilingual en="School Exam Simulator" da="Eksamenssimulator" /></h1>
         <p className="intro">
-          Practise course exams and review your progress in your browser.
+          <Bilingual en="Choose a course" da="Vælg et fag" />
         </p>
       </header>
 
       {courses.length === 0 ? (
         <section className="registry-panel" aria-labelledby="empty-registry-title">
           <div>
-            <p className="eyebrow">Course registry</p>
-            <h2 id="empty-registry-title">No courses are registered yet.</h2>
+            <h2 id="empty-registry-title">
+              <Bilingual en="No courses are registered yet." da="Der er endnu ingen fag." />
+            </h2>
           </div>
         </section>
       ) : (
         <>
           {totalAttempts > 0 ? (
             <p className="overall-progress">
-              {totalAttempts} submitted {totalAttempts === 1 ? 'attempt' : 'attempts'} across all
-              registered courses.
+              <Bilingual
+                en={`${totalAttempts} submitted ${totalAttempts === 1 ? 'attempt' : 'attempts'} in total`}
+                da={`${totalAttempts} ${totalAttempts === 1 ? 'afleveret forsøg' : 'afleverede forsøg'} i alt`}
+              />
             </p>
           ) : null}
           <CourseSelector

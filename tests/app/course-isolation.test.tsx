@@ -140,7 +140,7 @@ describe('course isolation: topics and practice', () => {
     const offered = screen.getAllByRole('checkbox', { name: /^Select (topic|note): / });
     expect(offered.length).toBeGreaterThan(0);
     offered.forEach((checkbox) =>
-      expect(checkbox.closest('label')).toHaveTextContent(/\d+ questions?$/),
+      expect(checkbox.closest('label')).toHaveTextContent(/\d+ questions? \d+ spørgsmål$/),
     );
   });
 });

@@ -28,9 +28,12 @@ describe('navigation: course selection comes before exams', () => {
     const { store } = createAppHarness();
     renderApp(store);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'School Exam Simulator' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'WEB1 Web Development' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /School Exam Simulator/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /WEB1 Web Development/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Synthetic Java Fundamentals' })).toBeInTheDocument();
+    expect(screen.getByText('Vælg et fag')).toHaveAttribute('lang', 'da');
+    expect(screen.getByText('WEB1 Webudvikling')).toHaveAttribute('lang', 'da');
+    expect(screen.queryByText(/Local-first practice|photographed WISEflow/i)).not.toBeInTheDocument();
     // No exam content is offered before a course is selected.
     expect(screen.queryByRole('button', { name: /Start exam/ })).not.toBeInTheDocument();
   });
@@ -60,7 +63,10 @@ describe('navigation: course selection comes before exams', () => {
 
     await user.click(screen.getByRole('link', { name: 'Open course: WEB1 Web Development' }));
 
-    expect(screen.getByRole('heading', { name: 'WEB1 Web Development' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /WEB1 Web Development/ })).toBeInTheDocument();
+    expect(screen.getByText('Træn efter emne')).toHaveAttribute('lang', 'da');
+    expect(screen.getAllByText('Start prøve')).toHaveLength(2);
+    expect(screen.queryByText(/photographed WISEflow/i)).not.toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }),
     ).toBeInTheDocument();
@@ -78,7 +84,7 @@ describe('navigation: course selection comes before exams', () => {
 
     await user.click(screen.getByRole('link', { name: 'Back to course selection' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'School Exam Simulator' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /School Exam Simulator/ })).toBeInTheDocument();
   });
 });
 
@@ -87,12 +93,13 @@ describe('navigation: per-course blueprints and content', () => {
     const { store } = createAppHarness({ hash: '#/course/web1' });
     renderApp(store);
 
-    expect(screen.getByText('Reconstructed with repairs')).toBeInTheDocument();
-    expect(screen.getByText('40 questions · 12 pages · 60-minute practice target')).toBeInTheDocument();
     expect(
-      screen.getByText('40 questions · 12 pages · new questions each attempt · 60-minute practice target'),
+      screen.getByText('40 questions · 12 pages · same questions each time · aim for 60 minutes'),
     ).toBeInTheDocument();
-    expect(screen.getByText('Generated practice content')).toBeInTheDocument();
+    expect(
+      screen.getByText('40 questions · 12 pages · new questions each time · aim for 60 minutes'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/40 spørgsmål.*nye spørgsmål hver gang/)).toHaveAttribute('lang', 'da');
     // The synthetic Java exam never leaks into WEB1.
     expect(screen.queryByText('15 minutes')).not.toBeInTheDocument();
     expect(screen.queryByText(/Java quick check/)).not.toBeInTheDocument();
@@ -103,7 +110,9 @@ describe('navigation: per-course blueprints and content', () => {
     renderApp(store);
 
     expect(screen.getByRole('button', { name: 'Start exam: Java quick check' })).toBeInTheDocument();
-    expect(screen.getByText('2 questions · 1 page · 15-minute practice target')).toBeInTheDocument();
+    expect(
+      screen.getByText('2 questions · 1 page · same questions each time · aim for 15 minutes'),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Start exam: WEB1/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/45 minutes|60 minutes/)).not.toBeInTheDocument();
   });

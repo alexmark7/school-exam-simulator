@@ -60,7 +60,7 @@ describe('course dashboard: drill picker', () => {
     renderApp(store);
 
     expect(screen.queryByLabelText('Practice source exam')).not.toBeInTheDocument();
-    expect(screen.getByText('Each start draws new questions from the chosen topics.')).toBeInTheDocument();
+    expect(screen.getByText('Get new questions from the topics you choose.')).toBeInTheDocument();
     const size = screen.getByRole('combobox', { name: 'Questions per drill' });
     expect(size).toHaveValue('10');
     await user.selectOptions(size, '5');
@@ -82,7 +82,7 @@ describe('course dashboard: drill picker', () => {
 
     await user.click(screen.getAllByText('Choose notes')[1]);
     expect(screen.getByRole('checkbox', { name: 'Select note: Loops' }).closest('label')).toHaveTextContent(
-      /Loops\d+ questions?$/,
+      /Loops\d+ questions? \d+ spørgsmål$/,
     );
     await user.click(screen.getByRole('checkbox', { name: 'Select note: Loops' }));
     expect(screen.getByRole('checkbox', { name: 'Select topic: Control flow' })).toBeChecked();
@@ -99,7 +99,7 @@ describe('course dashboard: drill picker', () => {
   it('describes drawn exams by their blueprint', () => {
     const { store } = createAppHarness({ courses: javaWithDraws(), hash: `#/course/${JAVA}` });
     renderApp(store);
-    expect(screen.getByText(/2 questions · 1 page · new questions each attempt/)).toBeInTheDocument();
+    expect(screen.getByText(/2 questions · 1 page · new questions each time/)).toBeInTheDocument();
   });
 });
 

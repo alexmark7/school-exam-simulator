@@ -10,7 +10,7 @@ test('runs the PRO1 mock and keeps its progress within PRO1', async ({ page }) =
   await page.goto('/');
   await page.getByRole('link', { name: 'Open course: PRO1 Programming 1 (Java)' }).click();
   await expect(
-    page.getByText('40 questions · 12 pages · new questions each attempt · 60-minute practice target'),
+    page.getByText('40 questions · 12 pages · new questions each time · aim for 60 minutes'),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Start exam: PRO1 Java mock exam' }).click();
   await page.getByRole('button', { name: 'Exam overview' }).click();

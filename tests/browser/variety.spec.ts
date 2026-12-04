@@ -83,7 +83,7 @@ test('shows the available drill size before starting an undersupplied selection'
   await page.goto('/#/course/pro1');
   await page.getByRole('checkbox', { name: 'Select topic: 12 · Relationships and multiplicity' }).check();
   await page.getByRole('combobox', { name: 'Questions per drill' }).selectOption('20');
-  await expect(page.getByRole('status')).toHaveText('11 of the requested 20 questions are available. This drill will contain 11 questions.');
+  await expect(page.getByRole('status')).toContainText('11 of the requested 20 questions are available. This drill will contain 11 questions.');
   await page.getByRole('button', { name: 'Start topic practice' }).click();
   await expect(page.getByRole('heading', { name: '12 · Relationships and multiplicity · practice' })).toBeVisible();
   expect(await currentQuestionIds(page)).toHaveLength(11);

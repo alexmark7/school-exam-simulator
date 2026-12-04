@@ -15,12 +15,14 @@ export function AppLink({
   children,
   className,
   ariaLabel,
+  ariaDescribedBy,
 }: {
   to: AppRoute;
   store: AppStore;
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  ariaDescribedBy?: string;
 }) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -42,6 +44,7 @@ export function AppLink({
       href={hashFor(to)}
       className={className ?? 'app-link'}
       aria-label={ariaLabel}
+      aria-describedby={ariaDescribedBy}
       onClick={handleClick}
     >
       {children}

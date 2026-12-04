@@ -1,28 +1,15 @@
 import { useState } from 'react';
 import { AppLink } from '../components/AppLink';
+import { courseMenuCopy, examTitlesDa } from '../components/course-menu-copy';
+import { Bilingual } from '../../components/questions/answer-controls';
 import { createDrill, drawableCounts, drillCapacity } from '../../core/exams/draw';
-import { resolveExamQuestions } from '../../core/exams/exam-selection';
 import type {
   Attempt,
   CourseRegistration,
   Exam,
-  ProvenanceSource,
 } from '../../domain/types';
 import type { AppStore, CourseSession } from '../state/app-store';
 import { formatPoints } from '../state/format';
-
-/** One provenance tally turned into an honest card label. */
-function provenanceSummary(sources: ProvenanceSource[]): string {
-  const unique = [...new Set(sources)];
-  if (unique.length <= 1) {
-    const only = unique[0] ?? 'reconstructed';
-    if (only === 'reconstructed') return 'Reconstructed content';
-    if (only === 'repaired') return 'Repaired content';
-    return 'Generated practice content';
-  }
-  if (unique.includes('generated')) return 'Mixed content';
-  return 'Reconstructed with repairs';
-}
 
 function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -62,6 +49,8 @@ function attemptBannerTitle(attempt: Attempt): string {
   return attempt.examSnapshot?.title ?? attempt.examId;
 }
 
+type MenuMessage = { en: string; da: string };
+
 /**
  * One course's dashboard.
  *
@@ -83,9 +72,11 @@ export function CourseDashboard({
   const assessments = orderedExams(course);
   const exams = assessments.filter((exam) => !exam.practiceOnly);
   const notes = course.notes ?? [];
+  const copy = courseMenuCopy.get(courseId);
+  const description = copy?.description ?? course.description;
 
-  const [conflict, setConflict] = useState<string | null>(null);
-  const [practiceError, setPracticeError] = useState<string | null>(null);
+  const [conflict, setConflict] = useState<MenuMessage | null>(null);
+  const [practiceError, setPracticeError] = useState<MenuMessage | null>(null);
   const [practiceTopics, setPracticeTopics] = useState<string[]>([]);
   const [practiceNotes, setPracticeNotes] = useState<string[]>([]);
   const [drillSize, setDrillSize] = useState<number>(10);
@@ -93,7 +84,12 @@ export function CourseDashboard({
   const startExam = (exam: Exam): void => {
     const result = store.startExam(courseId, exam);
     if (result.status === 'started') return;
-    setConflict(result.message);
+    setConflict({
+      en: result.message,
+      da: result.status === 'blocked'
+        ? 'Fortsæt og aflever din igangværende prøve, før du starter en ny.'
+        : 'Prøven kunne ikke startes.',
+    });
   };
 
   // Only topics and notes with questions are offered, so a drill never starts empty.
@@ -138,27 +134,37 @@ export function CourseDashboard({
 
   const startTopicPractice = (): void => {
     if (practiceTopics.length === 0) {
-      setPracticeError('Select at least one topic to practise.');
+      setPracticeError({
+        en: 'Select at least one topic to practise.',
+        da: 'Vælg mindst ét emne at øve dig i.',
+      });
       return;
     }
+    setPracticeError(null);
     try {
       startExam(createDrill(course, practiceTopics, noteIds, drillSize));
     } catch (error) {
-      setPracticeError(messageOf(error));
+      setPracticeError({ en: messageOf(error), da: 'Øvelsen kunne ikke startes.' });
     }
   };
 
   return (
     <>
       <header className="screen-header">
-        <p className="eyebrow">Course</p>
-        <h2>{course.title}</h2>
+        <h2><Bilingual en={course.title} da={copy?.titleDa} /></h2>
         {course.isSynthetic ? (
-          <p className="badge is-synthetic">Synthetic demonstration course</p>
+          <p className="badge is-synthetic">
+            <Bilingual en="Synthetic demonstration course" da="Demofag med fiktive opgaver" />
+          </p>
         ) : null}
-        {course.description ? <p className="muted">{course.description}</p> : null}
-        <AppLink to={{ name: 'landing' }} store={store}>
-          Back to course selection
+        {description ? <p className="muted"><Bilingual en={description} da={copy?.descriptionDa} /></p> : null}
+        <AppLink
+          to={{ name: 'landing' }}
+          store={store}
+          ariaLabel="Back to course selection"
+          ariaDescribedBy="course-selection-da"
+        >
+          <Bilingual en="Back to course selection" da="Tilbage til fagvalg" daId="course-selection-da" />
         </AppLink>
       </header>
 
@@ -166,7 +172,7 @@ export function CourseDashboard({
         <div role="alert" className="notice notice-warning">
           <p>{session.warning}</p>
           <button type="button" className="app-button is-quiet" onClick={() => store.dismissWarning(courseId)}>
-            Dismiss this notice
+            <Bilingual en="Dismiss this notice" da="Skjul besked" />
           </button>
         </div>
       ) : null}
@@ -174,76 +180,81 @@ export function CourseDashboard({
         <div role="alert" className="notice notice-error">
           <p>{session.error}</p>
           <button type="button" className="app-button is-quiet" onClick={() => store.clearError(courseId)}>
-            Clear this notice
+            <Bilingual en="Clear this notice" da="Skjul besked" />
           </button>
         </div>
       ) : null}
       {conflict ? (
         <div role="alert" className="notice notice-conflict">
-          <p>{conflict}</p>
+          <p><Bilingual {...conflict} /></p>
         </div>
       ) : null}
 
       {session.attempt ? (
         <section className="current-attempt" aria-label="Current attempt">
           <p>
-            Exam in progress: {attemptBannerTitle(session.attempt)}.
+            <Bilingual
+              en={`Exam in progress: ${attemptBannerTitle(session.attempt)}.`}
+              da={`Prøve i gang: ${examTitlesDa.get(session.attempt.examId) ?? attemptBannerTitle(session.attempt)}.`}
+            />
           </p>
           <p className="muted">
-            One exam at a time per course: resume and submit this attempt before starting another.
+            <Bilingual
+              en="Resume and submit this attempt before starting another."
+              da="Fortsæt og aflever dette forsøg, før du starter et nyt."
+            />
           </p>
           <AppLink
             to={{ name: 'exam', courseId }}
             store={store}
             ariaLabel="Resume exam in progress"
+            ariaDescribedBy="resume-exam-da"
             className="app-link is-button-link"
           >
-            Resume exam
+            <Bilingual en="Resume exam" da="Fortsæt prøve" daId="resume-exam-da" />
           </AppLink>
         </section>
       ) : null}
 
       <section className="dashboard-section" aria-labelledby="exams-title">
-        <h3 id="exams-title">Exams</h3>
+        <h3 id="exams-title"><Bilingual en="Practice exams" da="Prøveeksamener" /></h3>
         {exams.length === 0 ? (
-          <p className="empty-note">No exams are registered for this course yet.</p>
+          <p className="empty-note">
+            <Bilingual en="No exams are registered for this course yet." da="Der er endnu ingen prøver i dette fag." />
+          </p>
         ) : (
           <div className="exam-grid">
             {exams.map((exam) => {
-              const provenanceLabel = (() => {
-                if (exam.draw) return provenanceSummary(['generated']);
-                try {
-                  return provenanceSummary(
-                    resolveExamQuestions(exam, course.questionBanks, course.generators).map(
-                      (question) => question.provenance.source,
-                    ),
-                  );
-                } catch {
-                  return 'Registered content';
-                }
-              })();
               const shape = examShape(course, exam);
               const blueprint = course.blueprints.find((entry) => entry.id === exam.blueprintId);
               const metaParts = [
-                `${shape.questions} questions`,
+                countLabel(shape.questions),
                 `${shape.pages} ${shape.pages === 1 ? 'page' : 'pages'}`,
+                shape.drawn ? 'new questions each time' : 'same questions each time',
               ];
-              if (shape.drawn) metaParts.push('new questions each attempt');
+              const metaPartsDa = [
+                `${shape.questions} spørgsmål`,
+                `${shape.pages} ${shape.pages === 1 ? 'side' : 'sider'}`,
+                shape.drawn ? 'nye spørgsmål hver gang' : 'samme spørgsmål hver gang',
+              ];
               if (blueprint?.durationMinutes !== undefined) {
-                metaParts.push(`${blueprint.durationMinutes}-minute practice target`);
+                metaParts.push(`aim for ${blueprint.durationMinutes} minutes`);
+                metaPartsDa.push(`sigt efter ${blueprint.durationMinutes} minutter`);
               }
               return (
                 <article key={exam.id} className="exam-card">
-                  <h4>{exam.title}</h4>
-                  <p className="provenance-label">{provenanceLabel}</p>
-                  <p className="exam-meta">{metaParts.join(' · ')}</p>
+                  <h4><Bilingual en={exam.title} da={examTitlesDa.get(exam.id)} /></h4>
+                  <p className="exam-meta">
+                    <Bilingual en={metaParts.join(' · ')} da={metaPartsDa.join(' · ')} />
+                  </p>
                   <button
                     type="button"
                     className="app-button"
                     aria-label={`Start exam: ${exam.title}`}
+                    aria-describedby={`${exam.id}-start-da`}
                     onClick={() => startExam(exam)}
                   >
-                    Start exam
+                    <Bilingual en="Start exam" da="Start prøve" daId={`${exam.id}-start-da`} />
                   </button>
                 </article>
               );
@@ -253,16 +264,27 @@ export function CourseDashboard({
       </section>
 
       <section className="dashboard-section" aria-labelledby="practice-title">
-        <h3 id="practice-title">Topic practice</h3>
+        <h3 id="practice-title"><Bilingual en="Topic practice" da="Træn efter emne" /></h3>
         {course.topics.length === 0 ? (
-          <p className="empty-note">No topics are registered for this course yet.</p>
+          <p className="empty-note">
+            <Bilingual en="No topics are registered for this course yet." da="Der er endnu ingen emner i dette fag." />
+          </p>
         ) : practiceTopicList.length === 0 ? (
-          <p className="empty-note">No practice questions are available for this course yet.</p>
+          <p className="empty-note">
+            <Bilingual en="No practice questions are available for this course yet." da="Der er endnu ingen øvespørgsmål i dette fag." />
+          </p>
         ) : (
           <form className="practice-form" onSubmit={(event) => event.preventDefault()}>
-            <p className="muted">Each start draws new questions from the chosen topics.</p>
-            <fieldset className="topic-fieldset">
-              <legend>Select topics</legend>
+            <p className="muted">
+              <Bilingual
+                en="Get new questions from the topics you choose."
+                da="Få nye spørgsmål fra de emner, du vælger."
+              />
+            </p>
+            <fieldset className="topic-fieldset" aria-labelledby="topics-legend-en" aria-describedby="topics-legend-da">
+              <legend>
+                <Bilingual en="Select topics" da="Vælg emner" enId="topics-legend-en" daId="topics-legend-da" />
+              </legend>
               <div className="topic-options">
                 {practiceTopicList.map((topic) => {
                   const topicNotes = notesOf(topic.id);
@@ -276,11 +298,15 @@ export function CourseDashboard({
                           onChange={() => togglePracticeTopic(topic.id)}
                         />
                         <span>{topic.title}</span>
-                        <span className="topic-count">{countLabel(counts.topics.get(topic.id))}</span>
+                        <Bilingual
+                          className="topic-count"
+                          en={countLabel(counts.topics.get(topic.id))}
+                          da={`${counts.topics.get(topic.id) ?? 0} spørgsmål`}
+                        />
                       </label>
                       {topicNotes.length > 0 ? (
                         <details className="topic-notes">
-                          <summary>Choose notes</summary>
+                          <summary><Bilingual en="Choose notes" da="Vælg noter" /></summary>
                           <div className="topic-note-options">
                             {topicNotes.map((note) => (
                               <label key={note.id} className="topic-option is-note">
@@ -291,7 +317,11 @@ export function CourseDashboard({
                                   onChange={() => togglePracticeNote(topic.id, note.id)}
                                 />
                                 <span>{note.title}</span>
-                                <span className="topic-count">{countLabel(counts.notes.get(note.id))}</span>
+                                <Bilingual
+                                  className="topic-count"
+                                  en={countLabel(counts.notes.get(note.id))}
+                                  da={`${counts.notes.get(note.id) ?? 0} spørgsmål`}
+                                />
                               </label>
                             ))}
                           </div>
@@ -303,8 +333,13 @@ export function CourseDashboard({
               </div>
             </fieldset>
             <label className="practice-size">
-              Questions per drill
-              <select value={String(drillSize)} onChange={(event) => setDrillSize(Number(event.target.value))}>
+              <Bilingual en="Questions per drill" da="Spørgsmål pr. øvelse" enId="practice-size-en" daId="practice-size-da" />
+              <select
+                aria-labelledby="practice-size-en"
+                aria-describedby="practice-size-da"
+                value={String(drillSize)}
+                onChange={(event) => setDrillSize(Number(event.target.value))}
+              >
                 {DRILL_SIZES.map((size) => (
                   <option key={size} value={size}>
                     {size}
@@ -315,39 +350,48 @@ export function CourseDashboard({
             <div role="status">
               {practiceTopics.length > 0 && available < drillSize ? (
                 <p className="muted">
-                  {available} of the requested {drillSize} questions are available. This drill will contain {countLabel(available)}.
+                  <Bilingual
+                    en={`${available} of the requested ${drillSize} questions are available. This drill will contain ${countLabel(available)}.`}
+                    da={`Der er ${available} af de ${drillSize} ønskede spørgsmål. Øvelsen indeholder ${available} spørgsmål.`}
+                  />
                 </p>
               ) : null}
             </div>
-            {practiceError ? (
-              <div role="alert" className="notice notice-warning">
-                <p>{practiceError}</p>
+              {practiceError ? (
+                <div role="alert" className="notice notice-warning">
+                  <p><Bilingual {...practiceError} /></p>
               </div>
             ) : null}
             <button
               type="button"
               className="app-button"
               aria-label="Start topic practice"
+              aria-describedby="start-practice-da"
               onClick={startTopicPractice}
             >
-              Start topic practice
+              <Bilingual en="Start topic practice" da="Start emneøvelse" daId="start-practice-da" />
             </button>
           </form>
         )}
       </section>
 
       <section className="dashboard-section" aria-labelledby="progress-title">
-        <h3 id="progress-title">Course progress</h3>
+        <h3 id="progress-title"><Bilingual en="Course progress" da="Dine resultater" /></h3>
         <ul className="progress-lines">
           {exams.length === 0 ? (
-            <li>No progress to show yet: this course has no registered exams.</li>
+            <li><Bilingual en="No exams yet." da="Endnu ingen prøver." /></li>
           ) : (
             exams.map((exam) => {
               const forExam = summaries.filter(
                 (summary) => summary.examId === exam.id && (summary.examVersion ?? 1) === exam.version,
               );
+              const titleDa = examTitlesDa.get(exam.id) ?? exam.title;
               if (forExam.length === 0) {
-                return <li key={exam.id}>{exam.title} — no attempts yet</li>;
+                return (
+                  <li key={exam.id}>
+                    <Bilingual en={`${exam.title} — no attempts yet`} da={`${titleDa} — ingen forsøg endnu`} />
+                  </li>
+                );
               }
               let best = forExam[0];
               forExam.forEach((summary) => {
@@ -359,32 +403,45 @@ export function CourseDashboard({
               });
               return (
                 <li key={exam.id}>
-                  {exam.title} — best {formatPoints(best.points)} of {formatPoints(best.maxPoints)}{' '}
-                  points across {forExam.length} {forExam.length === 1 ? 'attempt' : 'attempts'}
+                  <Bilingual
+                    en={`${exam.title} — best ${formatPoints(best.points)} of ${formatPoints(best.maxPoints)} points across ${forExam.length} ${forExam.length === 1 ? 'attempt' : 'attempts'}`}
+                    da={`${titleDa} — bedste resultat: ${formatPoints(best.points)} af ${formatPoints(best.maxPoints)} point (${forExam.length} forsøg)`}
+                  />
                 </li>
               );
             })
           )}
           {session.attempt ? (
-            <li>An attempt is in progress for {attemptBannerTitle(session.attempt)}.</li>
+            <li>
+              <Bilingual
+                en={`An attempt is in progress for ${attemptBannerTitle(session.attempt)}.`}
+                da={`Et forsøg er i gang: ${examTitlesDa.get(session.attempt.examId) ?? attemptBannerTitle(session.attempt)}.`}
+              />
+            </li>
           ) : null}
         </ul>
       </section>
 
       <section className="dashboard-section" aria-labelledby="history-title">
-        <h3 id="history-title">Past attempts</h3>
+        <h3 id="history-title"><Bilingual en="Past attempts" da="Tidligere forsøg" /></h3>
         <p>
-          {summaries.length === 0
-            ? 'No submitted attempts yet.'
-            : `${summaries.length} submitted ${summaries.length === 1 ? 'attempt' : 'attempts'}`}
+          <Bilingual
+            en={summaries.length === 0
+              ? 'No submitted attempts yet.'
+              : `${summaries.length} submitted ${summaries.length === 1 ? 'attempt' : 'attempts'}`}
+            da={summaries.length === 0
+              ? 'Ingen afleverede forsøg endnu.'
+              : `${summaries.length} ${summaries.length === 1 ? 'afleveret forsøg' : 'afleverede forsøg'}`}
+          />
         </p>
         <AppLink
           to={{ name: 'history', courseId }}
           store={store}
           ariaLabel="View attempt history"
+          ariaDescribedBy="attempt-history-da"
           className="app-link is-button-link"
         >
-          View attempt history
+          <Bilingual en="View attempt history" da="Se tidligere forsøg" daId="attempt-history-da" />
         </AppLink>
       </section>
     </>

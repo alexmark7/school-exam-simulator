@@ -11,9 +11,9 @@ describe('application shell', () => {
     });
 
     expect(document.title).toBe('School Exam Simulator');
-    expect(screen.getByRole('heading', { name: 'School Exam Simulator' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'WEB1 Web Development' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'PRO1 Programming 1 (Java)' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /School Exam Simulator/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /WEB1 Web Development/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /PRO1 Programming 1 \(Java\)/ })).toBeInTheDocument();
     expect(screen.queryAllByText('Synthetic demonstration course')).toHaveLength(0);
   });
 });

@@ -46,7 +46,18 @@ button {
 
 .app-header {
   max-width: 45rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.app-header h1 .bi-da {
+  font-size: 0.62em;
+  letter-spacing: -0.02em;
 }
 
 .eyebrow {
@@ -1302,9 +1313,10 @@ div.bi {
   box-shadow: 0 1rem 2.5rem rgb(42 67 48 / 7%);
 }
 
-.course-card h3 {
+.course-card h2 {
   margin: 0;
   font-size: 1.2rem;
+  letter-spacing: normal;
 }
 
 .course-card .badge {
@@ -1326,6 +1338,11 @@ div.bi {
 
 .course-card .app-link {
   margin-top: auto;
+}
+
+.app-button .bi-da,
+.app-link.is-button-link .bi-da {
+  color: inherit;
 }
 
 /* Course dashboard */
@@ -1377,15 +1394,6 @@ div.bi {
   margin: 0;
   font-size: 1.02rem;
   line-height: 1.35;
-}
-
-.provenance-label {
-  margin: 0;
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .exam-meta {
