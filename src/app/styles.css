@@ -966,6 +966,10 @@ div.bi {
   background: transparent;
 }
 
+.review-controls .annotation-line-target:not([data-occupied]) {
+  border-color: transparent;
+}
+
 .target-marker {
   margin-left: 0.15rem;
   color: #ffd98a;
@@ -1184,10 +1188,10 @@ div.bi {
 /* Answer review */
 
 .answer-review {
+  container-type: inline-size;
   margin-top: 1.25rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
   border-radius: 0.9rem;
   background: #f5f8fd;
 }
@@ -1200,6 +1204,7 @@ div.bi {
 
 .review-summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   margin: 0 0 0.5rem;
@@ -1251,28 +1256,31 @@ div.bi {
 .review-facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
-  margin: 0;
+  gap: 1rem 1.25rem;
+  margin: 0.9rem 0 0;
 }
 
-.review-fact {
-  display: grid;
-  grid-template-columns: minmax(7rem, auto) minmax(0, 1fr);
-  gap: 0.5rem;
-}
-
-@media (max-width: 40rem) {
-  .review-fact {
-    grid-template-columns: minmax(0, 1fr);
+@container (min-width: 36rem) {
+  .review-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+.review-fact {
+  min-width: 0;
+}
+
+.review-explanation-fact {
+  grid-column: 1 / -1;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
 .review-fact dt {
-  color: var(--muted);
-  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
+  color: var(--ink);
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .review-fact dd {
@@ -1295,6 +1303,22 @@ div.bi {
 
 .accepted-code-list .code-frame {
   margin: 0.35rem 0 0;
+}
+
+.review-lines li + li {
+  margin-top: 0.65rem;
+}
+
+.review-code {
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #111d2e;
+  white-space: pre-wrap;
+}
+
+.review-explanation {
+  max-width: 72ch;
 }
 
 .review-explanation p {

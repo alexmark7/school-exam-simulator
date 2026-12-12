@@ -101,8 +101,8 @@ export const pool: NotePool = {
       line: 2,
       language: 'html',
       explanation: {
-        en: 'On line 2, change `alt=""` to `alt="Opening hours"`. The link gets its accessible name from the image’s alternative text. A separate option is to name the link directly with `aria-label` on `<a>`.',
-        da: 'På linje 2 ændres `alt=""` til `alt="Opening hours"`. Linket får sit tilgængelige navn fra billedets alternative tekst. Du kan også navngive linket direkte med `aria-label` på `<a>`.',
+        en: 'The image is the link’s only content. With `alt=""`, it gives the link no accessible name. Set `alt="Opening hours"` on the image so a screen reader can tell users where the link goes.',
+        da: 'Billedet er linkets eneste indhold. Med `alt=""` får linket intet tilgængeligt navn. Sæt `alt="Opening hours"` på billedet, så en skærmlæser kan fortælle, hvor linket fører hen.',
       },
     }),
 

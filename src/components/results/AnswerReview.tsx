@@ -1,23 +1,16 @@
-import type { CodeCompletionQuestion, JsonValue, Question } from '../../domain/types';
+import type { AnswerValue, CodeCompletionQuestion, JsonValue, Question } from '../../domain/types';
 import type { KeyedAssignmentGrade, MatrixRowGrade, QuestionGradeResult } from '../../core/grading/result-types';
 import { Bilingual } from '../questions/answer-controls';
 import { annotationLineDa, layoutAnnotationLines } from '../questions/annotation-layout';
 import { describeBrowserTile, humanizeLabel } from '../questions/drag-state';
-import { CodeBlock } from '../questions/CodeBlock';
+import { CodeBlock, CodeText } from '../questions/CodeBlock';
+import { highlightCode } from '../questions/code-syntax';
 import { FormattedText } from '../questions/FormattedText';
 import { danish } from '../questions/danish';
 
 /**
- * Review-mode answer feedback, built exclusively from the Task 4
- * `QuestionGradeResult`.
- *
- * This component is rendered only in review mode (the `QuestionRenderer`
- * shell gates it), where revealing the accepted answer is the point. It shows
- * points, a correctness status, the submitted and accepted answer
- * descriptions, the explanation, and per-row /
- * per-assignment detail including ungraded-row messaging. It never reads the
- * question's own grading rule - everything scored comes from the feedback
- * payload; the question is consulted only for display labels.
+ * The score and accepted answers come from the review feedback. The question
+ * and submitted answer provide display context, such as the annotated code.
  */
 
 interface LabelEntry {
@@ -173,6 +166,38 @@ function completeExample(question: CodeCompletionQuestion, answer: JsonValue | u
   return filled && !incomplete ? code : undefined;
 }
 
+function singleLineReview(question: Question, answer: AnswerValue, feedback: QuestionGradeResult) {
+  if (question.type !== 'code-annotation' || question.annotations.length !== 1) return undefined;
+  const layout = layoutAnnotationLines(question);
+  if (!layout || !feedback.acceptedAnswers?.length) return undefined;
+
+  const markerId = question.annotations[0].id;
+  const findLine = (placement: unknown) => {
+    if (!placement || typeof placement !== 'object' || Array.isArray(placement)) return undefined;
+    const entries = Object.entries(placement);
+    if (entries.length !== 1 || entries[0][1] !== markerId) return undefined;
+    const line = layout.lines.find(({ entry }) => entry?.target.id === entries[0][0]);
+    return line?.entry && { label: line.entry.target.label, code: line.text.trimStart() };
+  };
+
+  const submitted = findLine(answer);
+  if (feedback.answered && !submitted) return undefined;
+  const accepted = feedback.acceptedAnswers.map(findLine).filter((line) => line !== undefined);
+  if (accepted.length !== feedback.acceptedAnswers.length) return undefined;
+  return { submitted, accepted };
+}
+
+function ReviewedLine({ label, code, language }: { label?: string; code: string; language?: string }) {
+  return (
+    <>
+      {label !== undefined ? <Bilingual en={label} da={annotationLineDa(label)} /> : null}
+      <pre className="code-pre review-code">
+        <code><CodeText code={code} tokens={highlightCode(code, language)} /></code>
+      </pre>
+    </>
+  );
+}
+
 function reviewStatus(feedback: QuestionGradeResult): { status: string; label: string } {
   if (feedback.mode === 'ungraded') {
     return { status: 'ungraded', label: 'Not graded' };
@@ -264,12 +289,15 @@ function AssignmentDetail({
 
 export function AnswerReview({
   question,
+  answer,
   feedback,
 }: {
   question: Question;
+  answer: AnswerValue;
   feedback: QuestionGradeResult;
 }) {
   const status = reviewStatus(feedback);
+  const lineReview = singleLineReview(question, answer, feedback);
   const labels = buildLabelIndex(question);
   const matrix = question.type === 'matrix';
   const acceptedDescriptions = feedback.acceptedDescriptions ?? [];
@@ -313,13 +341,15 @@ export function AnswerReview({
           Points: {feedback.points} of {feedback.maxPoints}
         </span>
       </p>
-      {feedback.note !== undefined ? <p className="review-note">{feedback.note}</p> : null}
+      {!lineReview && feedback.note !== undefined ? <p className="review-note">{feedback.note}</p> : null}
       <dl className="review-facts">
         <div className="review-fact">
           <dt>Your answer</dt>
           <dd>
-            {submittedDescription === undefined ? (
-              'No answer submitted.'
+            {lineReview?.submitted ? (
+              <ReviewedLine {...lineReview.submitted} language={reviewLanguage} />
+            ) : submittedDescription === undefined ? (
+              <Bilingual en="No answer submitted." da="Intet svar afleveret." />
             ) : (
               <Bilingual en={submittedDescription} da={submittedDa} />
             )}
@@ -328,7 +358,13 @@ export function AnswerReview({
         <div className="review-fact">
           <dt>{acceptedHeading}</dt>
           <dd>
-            {canShowExample && acceptedDescriptions.length > 1 ? (
+            {lineReview ? (
+              <ul className="accepted-list accepted-code-list review-lines">
+                {lineReview.accepted.map((line, index) => (
+                  <li key={index}><ReviewedLine {...line} language={reviewLanguage} /></li>
+                ))}
+              </ul>
+            ) : canShowExample && acceptedDescriptions.length > 1 ? (
               <>
                 <ul className="accepted-list accepted-code-list">{solution(acceptedDescriptions[0], 0)}</ul>
                 <details className="accepted-alternatives">
@@ -348,7 +384,7 @@ export function AnswerReview({
           </dd>
         </div>
         {explanation !== undefined ? (
-          <div className="review-fact">
+          <div className="review-fact review-explanation-fact">
             <dt>Explanation</dt>
             <dd>
               <div className="review-explanation">
@@ -369,7 +405,7 @@ export function AnswerReview({
           </ul>
         </div>
       ) : null}
-      {feedback.assignments !== undefined && feedback.assignments.length > 0 ? (
+      {!lineReview && feedback.assignments !== undefined && feedback.assignments.length > 0 ? (
         <div className="review-assignments">
           <h5>Assignments</h5>
           <ul>

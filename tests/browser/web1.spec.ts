@@ -176,6 +176,16 @@ test.describe('on a phone', () => {
     const review = page.getByRole('region', { name: 'Answer review', exact: true });
     await expect(review.getByText('Incorrect', { exact: true })).toBeVisible();
     await expect(review.getByText('Points: 0 of 1', { exact: true })).toBeVisible();
+    const submitted = review.getByRole('definition').nth(0);
+    const accepted = review.getByRole('definition').nth(1);
+    await expect(submitted).toContainText('Line 1');
+    await expect(submitted.getByText('<a href="hours.html">', { exact: true })).toBeVisible();
+    await expect(accepted).toContainText('Line 2');
+    await expect(accepted).toContainText('Linje 2');
+    await expect(accepted.locator('code')).toContainText('<img src="images/clock.svg" alt=""');
+    await expect(review.getByRole('definition').nth(2).locator('code').filter({ hasText: 'alt="Opening hours"' })).toHaveCount(2);
+    await expect(review.getByText('Assignments', { exact: true })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
 
   test('answers True/False and places and clears an HTML tag by tapping', async ({ page }) => {

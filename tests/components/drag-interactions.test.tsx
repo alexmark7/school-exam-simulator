@@ -588,8 +588,11 @@ it('shows each table cell on its own line and grades the same row after marking 
   rendered.unmount();
   renderQuestion(bug, { answer: { 'line-3': 'bug' }, mode: 'review', feedback });
   const review = screen.getByRole('region', { name: 'Answer review' });
-  expect(within(review).getAllByText('Lines 7–11 → The bug is here')).toHaveLength(2);
-  expect(within(review).queryByText('Line 3 → The bug is here')).not.toBeInTheDocument();
+  const [submitted, accepted] = within(review).getAllByRole('definition');
+  for (const entry of [submitted, accepted]) {
+    expect(within(entry).getByText('Lines 7–11')).toBeInTheDocument();
+    expect(entry.querySelector('code')?.textContent).toBe(expectedCode.trimStart());
+  }
 });
 
 describe('visual completion interactions', () => {

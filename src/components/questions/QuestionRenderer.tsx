@@ -67,7 +67,7 @@ export function QuestionRenderer({
         </fieldset>
       ) : interaction}
       {mode === 'review' && feedback !== undefined ? (
-        <AnswerReview question={question} feedback={feedback} />
+        <AnswerReview question={question} answer={answer} feedback={feedback} />
       ) : null}
     </article>
   );
