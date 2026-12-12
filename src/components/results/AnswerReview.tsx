@@ -168,8 +168,10 @@ function completeExample(question: CodeCompletionQuestion, answer: JsonValue | u
 
 function singleLineReview(question: Question, answer: AnswerValue, feedback: QuestionGradeResult) {
   if (question.type !== 'code-annotation' || question.annotations.length !== 1) return undefined;
+  const { acceptedAnswers, maxPoints } = feedback;
+  if (maxPoints <= 0 || !Array.isArray(acceptedAnswers) || acceptedAnswers.length === 0) return undefined;
   const layout = layoutAnnotationLines(question);
-  if (!layout || !feedback.acceptedAnswers?.length) return undefined;
+  if (!layout) return undefined;
 
   const markerId = question.annotations[0].id;
   const findLine = (placement: unknown) => {
@@ -182,8 +184,8 @@ function singleLineReview(question: Question, answer: AnswerValue, feedback: Que
 
   const submitted = findLine(answer);
   if (feedback.answered && !submitted) return undefined;
-  const accepted = feedback.acceptedAnswers.map(findLine).filter((line) => line !== undefined);
-  if (accepted.length !== feedback.acceptedAnswers.length) return undefined;
+  const accepted = acceptedAnswers.map(findLine).filter((line) => line !== undefined);
+  if (accepted.length !== acceptedAnswers.length) return undefined;
   return { submitted, accepted };
 }
 

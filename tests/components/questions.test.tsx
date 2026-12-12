@@ -15,6 +15,7 @@ import {
 } from '../../src/components/questions/renderer-registry';
 import { MaterialView } from '../../src/components/questions/CodeBlock';
 import { pool as htmlListsPool } from '../../src/data/pools/html/08-lists';
+import { pool as htmlImagesPool } from '../../src/data/pools/html/10-images';
 import { pool as jsDomPool } from '../../src/data/pools/js/22-dom';
 import {
   annotationFixture,
@@ -428,6 +429,32 @@ describe('strict exam mode leaks nothing before submission', () => {
 });
 
 describe('review mode feedback from QuestionGradeResult', () => {
+  const iconLink = htmlImagesPool.questions.find(({ id }) => id.endsWith('.unnamed-icon-link'))!;
+
+  it('renders saved line feedback when the raw accepted answer field is malformed', () => {
+    const answer = correctAnswerFor(iconLink);
+    const feedback = gradeQuestion(iconLink, answer);
+    Object.assign(feedback, { acceptedAnswers: 'legacy answer data' });
+    renderQuestion(iconLink, { answer, mode: 'review', feedback });
+
+    const review = screen.getByRole('region', { name: 'Answer review' });
+    expect(within(review).getAllByRole('definition')[1]).toHaveTextContent('Line 2');
+    expect(within(review).getByText('Points: 1 of 1')).toBeInTheDocument();
+  });
+
+  it('shows the grading diagnostic when an imported annotation has no primary key', () => {
+    const answer = correctAnswerFor(iconLink);
+    const question = questionSchema.parse({
+      ...iconLink,
+      grading: { ...iconLink.grading, expected: undefined, acceptedAlternatives: [answer] },
+    });
+    const feedback = gradeQuestion(question, answer);
+    renderQuestion(question, { answer, mode: 'review', feedback });
+
+    const review = screen.getByRole('region', { name: 'Answer review' });
+    expect(within(review).getByText('The answer key is missing or malformed; the question cannot be graded.')).toBeInTheDocument();
+  });
+
   it('keeps the WEB1 return statement intact in the Danish answer summary', () => {
     const question = findWeb1Question('web1.p09.q03.v2', 'code-annotation');
     const answer = correctAnswerFor(question);
