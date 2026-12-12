@@ -497,7 +497,7 @@ export const pool: NotePool = {
         da: 'At kalde en statisk metode på en anden klasse er en af de typiske årsager til afhængighed; der behøves ikke noget objekt af klassen. En afhængighed kræver ingen gemt reference.',
       },
     }),
-    b.annotate({
+    retire(b.annotate({
       slug: 'order-service-parts',
       section: 'Dependency',
       topics: ['pro1.s13'],
@@ -525,6 +525,40 @@ export const pool: NotePool = {
       explanation: {
         en: 'The field keeps a lasting connection, so it is an association. The parameter and the local variable are only used while the method runs: dependencies.',
         da: 'Feltet gemmer en varig forbindelse og er derfor en association. Parameteren og den lokale variabel bruges kun, mens metoden kører: afhængigheder.',
+      },
+    })),
+    b.annotate({
+      slug: 'order-service-parts-distinct-roles',
+      section: 'Dependency',
+      topics: ['pro1.s13'],
+      prompt: {
+        en: 'Match each marked part of the code with how it uses another class.',
+        da: 'Match hver markeret del af koden med, hvordan den bruger en anden klasse.',
+      },
+      code: 'public class OrderService {\n    private DiscountPolicy policy;\n\n    public double priceFor(Order order) {\n        TaxTable tax = new TaxTable();\n        return order.total() + tax.on(order) - policy.discountFor(order);\n    }\n}',
+      targets: [
+        { text: 'private DiscountPolicy policy', label: 'the field' },
+        { text: 'Order order', label: 'the parameter' },
+        { text: 'TaxTable tax = new TaxTable()', label: 'the local variable' },
+      ],
+      annotations: [
+        {
+          en: 'Keeps an object reference in a field (association)',
+          da: 'Gemmer en reference til et objekt i et felt (association)',
+        },
+        {
+          en: 'Receives an object as a method argument (dependency)',
+          da: 'Modtager et objekt som argument til metoden (afhængighed)',
+        },
+        {
+          en: 'Creates an object and keeps its reference in a local variable (dependency)',
+          da: 'Opretter et objekt og gemmer referencen i en lokal variabel (afhængighed)',
+        },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '`policy` is an instance field that can hold a reference to a `DiscountPolicy`. That models an association. `Order` is used through a method parameter and `TaxTable` is created in the method. Both are dependencies.',
+        da: '`policy` er et instansfelt, der kan gemme en reference til en `DiscountPolicy`. Det modellerer en association. `Order` bruges via en metodeparameter, og `TaxTable` oprettes i metoden. Begge er afhængigheder.',
       },
     }),
 

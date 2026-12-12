@@ -6,8 +6,7 @@ import type { AnswerValue, Question } from '../../domain/types';
  * Derives an honest per-question status from the stored answer value and the
  * question's public structure only. Grading rules and expected answers are
  * never consulted, so nothing about the answer key can leak into exam-mode
- * UI: the "complete" state means "every answerable slot of this question has
- * a value", not "the answer is right".
+ * UI. The "complete" state means the required responses are present.
  */
 
 export type AnswerProgress = 'unanswered' | 'partial' | 'complete';
@@ -24,10 +23,10 @@ function isFilled(value: unknown): boolean {
     (typeof value !== 'string' || value.trim().length > 0);
 }
 
-/** Record progress across answerable keys: none, some, or all filled. */
-function recordProgress(answer: AnswerValue, keys: readonly string[]): AnswerProgress {
+/** Record progress across the given keys up to the required number of responses. */
+function recordProgress(answer: AnswerValue, keys: readonly string[], required = keys.length): AnswerProgress {
   if (answer === null || typeof answer !== 'object' || Array.isArray(answer)) {
-    return keys.length === 0 ? 'complete' : 'unanswered';
+    return required === 0 ? 'complete' : 'unanswered';
   }
   const record = answer as Record<string, unknown>;
   let filled = 0;
@@ -35,7 +34,7 @@ function recordProgress(answer: AnswerValue, keys: readonly string[]): AnswerPro
     if (isFilled(record[key])) filled += 1;
   });
   if (filled === 0) return 'unanswered';
-  return filled === keys.length ? 'complete' : 'partial';
+  return filled >= required ? 'complete' : 'partial';
 }
 
 /** The question's answer progress from its stored answer. */
@@ -55,7 +54,12 @@ export function answerProgress(question: Question, answer: AnswerValue): AnswerP
     case 'code-completion':
       return recordProgress(answer, question.slots.map((slot) => slot.id));
     case 'code-annotation':
-      return recordProgress(answer, question.targets.map((target) => target.id));
+      // Each marker can be placed once. Extra targets are choices of where to place it.
+      return recordProgress(
+        answer,
+        question.targets.map((target) => target.id),
+        Math.min(question.targets.length, question.annotations.length),
+      );
     case 'visual-completion':
       return recordProgress(answer, question.cells.map((cell) => cell.id));
     case 'single-select':

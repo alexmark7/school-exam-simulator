@@ -42,6 +42,15 @@ function expectFullMarks(question: Question) {
 const liveQuestions = (course: CourseRegistration) =>
   course.questionBanks.flatMap((bank) => bank.questions).filter((question) => !question.retired);
 
+it.each([['WEB1', web1], ['PRO1', pro1]] as const)('%s annotation keys use each draggable marker at most once', (_, course) => {
+  for (const question of liveQuestions(course())) {
+    if (question.type !== 'code-annotation') continue;
+    const placements = Object.values(question.grading.expected as Record<string, string>);
+    expect(new Set(placements).size, question.id).toBe(placements.length);
+    expect(placements, question.id).toHaveLength(Math.min(question.targets.length, question.annotations.length));
+  }
+});
+
 describe('drawn PRO1 mock', () => {
   it('is a version 4 definition drawn from its blueprint', () => {
     const mock = examOf(pro1(), 'pro1.mock.exam');

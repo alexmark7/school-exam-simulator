@@ -129,12 +129,53 @@ test.describe('on a phone', () => {
     const argument = question.getByRole('button', { name: 'Annotation target 5: 5', exact: true });
     await question.getByRole('button', { name: 'Function call', exact: true }).tap();
     await call.tap();
+    await expect(question.getByText('Partly answered', { exact: true })).toBeVisible();
     await question.getByRole('button', { name: 'Argument', exact: true }).tap();
     await argument.tap();
     await expect(call).toHaveAccessibleDescription(/Function call/);
     await expect(argument).toHaveAccessibleDescription(/Argument/);
     await expect(question.locator('[data-target-id="frag-argument-5"]')).toContainText('5');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  });
+
+  test('counts a single bug marker as answered even when placed on the wrong line', async ({ page }) => {
+    await page.goto('/#/course/web1');
+    await page.getByRole('checkbox', { name: 'Select topic: HTML Fundamentals' }).check();
+    await page.getByRole('button', { name: 'Start topic practice' }).tap();
+    await page.waitForURL('**/practice');
+    await page.evaluate(() => {
+      const key = 'ses:attempts:v1:web1';
+      const state = JSON.parse(localStorage.getItem(key)!);
+      state.practice.examSnapshot.pages[0].questionIds = ['web1.web.html.10-images.unnamed-icon-link'];
+      delete state.practice.examSnapshot.order;
+      delete state.practice.examSnapshot.generated;
+      localStorage.setItem(key, JSON.stringify(state));
+    });
+    await page.reload();
+
+    const question = page.getByRole('region', { name: 'Question 1', exact: true });
+    const marker = question.getByRole('button', { name: 'The bug is here', exact: true });
+    const wrongLine = question.getByRole('button', { name: /Annotation target 1: Line 1/ });
+    await expect(question.getByText('Unanswered', { exact: true })).toBeVisible();
+    await marker.tap();
+    await wrongLine.tap();
+    await expect(question.getByText('Answered', { exact: true })).toBeVisible();
+    await expect(question.locator('[data-correct]')).toHaveCount(0);
+    await page.reload();
+    await expect(question.getByText('Answered', { exact: true })).toBeVisible();
+
+    await wrongLine.tap();
+    await expect(question.getByText('Unanswered', { exact: true })).toBeVisible();
+    await marker.tap();
+    await wrongLine.tap();
+    await page.locator('header').getByRole('button', { name: 'Finish practice', exact: true }).tap();
+    const dialog = page.getByRole('dialog', { name: 'Finish this practice round' });
+    await expect(dialog.getByText('Every question has an answer.')).toBeVisible();
+    await expect(dialog.getByText('No question is partly answered.')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Finish practice now' }).tap();
+    const review = page.getByRole('region', { name: 'Answer review', exact: true });
+    await expect(review.getByText('Incorrect', { exact: true })).toBeVisible();
+    await expect(review.getByText('Points: 0 of 1', { exact: true })).toBeVisible();
   });
 
   test('answers True/False and places and clears an HTML tag by tapping', async ({ page }) => {

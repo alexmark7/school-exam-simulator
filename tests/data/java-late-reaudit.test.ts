@@ -110,6 +110,7 @@ const REPLACED: Array<[string, string]> = [
   ['pro1.java.29-relationships.omitted-multiplicity', 'pro1.java.29-relationships.omitted-multiplicity-no-basis'],
   ['pro1.java.28-uml-unified-modeling-language.abstract-method-with-body', 'pro1.java.28-uml-unified-modeling-language.abstract-method-with-body-in-abstract-class'],
   ['pro1.java.29-relationships.safe-to-share', 'pro1.java.29-relationships.safe-to-share-immutable-vs-copy'],
+  ['pro1.java.29-relationships.order-service-parts', 'pro1.java.29-relationships.order-service-parts-distinct-roles'],
   ['pro1.java.30-inheritance.single-inheritance-rules', 'pro1.java.30-inheritance.single-inheritance-rules-constructors'],
   ['pro1.java.30-inheritance.protected-access', 'pro1.java.30-inheritance.protected-access-receiver-restriction'],
   ['pro1.java.30-inheritance.overload-vs-override-resolution', 'pro1.java.30-inheritance.overload-vs-override-resolution-compile-time'],

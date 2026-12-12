@@ -845,6 +845,7 @@
     "pro1.java.29-relationships.one-way-association": "6eb1198e9ca3b35f87e15717ccab58fd04bdbdc9cfc0fedf77387597488fba8d",
     "pro1.java.29-relationships.opposite-end-count": "c93fc4a252978ea9d69ffc0d264a35be4a8e864a25b758378119b3683292a4fc",
     "pro1.java.29-relationships.order-service-parts": "168cc05bb2e3f8d5bdc491350eb33e22bafd0f055c4443a5b481b7889e1ac88c",
+    "pro1.java.29-relationships.order-service-parts-distinct-roles": "4ff918844a795ad819bf5673c1d78374fbce272ddcd2a99efaa15a5f722597c2",
     "pro1.java.29-relationships.relationship-meanings": "9fa2bc34902b704e8f3a41d0364b32c9bcd1faf80c39e762bcaa2a8b88446046",
     "pro1.java.29-relationships.safe-to-share": "ba6961eaf9b0e3d0cb35a1ba6534b96dcb2e6f21282c1e43a260d9629f652695",
     "pro1.java.29-relationships.safe-to-share-immutable-vs-copy": "e2f15dc5cb3ce4b599e39f556891ce95d24b7f5d2c4d21765c421b941254ce78",
