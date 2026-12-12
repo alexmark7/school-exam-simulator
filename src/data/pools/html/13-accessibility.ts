@@ -155,7 +155,7 @@ export const pool: NotePool = {
       section: 'Semantic Structure',
       prompt: {
         en: 'A screen-reader user opens the page below. Which structures can they navigate by? Select all that apply.',
-        da: 'En skærmlæserbruger åbner siden nedenfor. Hvilke strukturer kan de navigere efter? Vælg alle, der passer.',
+        da: 'En skærmlæserbruger åbner siden nedenfor. Hvilke strukturer kan brugeren navigere efter? Vælg alle, der passer.',
       },
       code: '<header>\n    <h1>City Library</h1>\n    <nav><a href="/hours">Opening hours</a></nav>\n</header>\n<main>\n    <h2>Borrowing</h2>\n    <p style="font-size: 2rem">Renewals are free.</p>\n    <div style="font-weight: bold; text-align: center">Late fees</div>\n</main>',
       language: 'html',
@@ -293,7 +293,7 @@ export const pool: NotePool = {
       section: 'Different Ways of Using a Page',
       prompt: {
         en: 'Match each user to what helps them use the page.',
-        da: 'Sæt hver bruger sammen med det, der hjælper dem med at bruge siden.',
+        da: 'Sæt hver bruger sammen med det, der hjælper brugeren med at bruge siden.',
       },
       pairs: [
         [
@@ -385,8 +385,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The label supplies the accessible name, and native elements bring the button semantics and keyboard behaviour that assistive technology expects. autocomplete only helps autofill, type controls validation, and the button does not make the field required.',
-        da: 'Labelen giver feltet det tilgængelige navn, og native elementer bringer den knapsemantik og tastaturadfærd, som hjælpemidler forventer. autocomplete hjælper kun med autofill, type styrer validering, og knappen gør ikke feltet påkrævet.',
+        en: 'The label supplies the accessible name, and native elements bring the button semantics and keyboard behaviour that assistive technology expects. autocomplete only helps autofill, the type attribute controls validation, and the button does not make the field required.',
+        da: 'Labelen giver feltet det tilgængelige navn, og native elementer bringer den knapsemantik og tastaturadfærd, som hjælpemidler forventer. autocomplete hjælper kun med autofill, type-attributten styrer validering, og knappen gør ikke feltet påkrævet.',
       },
     }),
 
@@ -402,8 +402,8 @@ export const pool: NotePool = {
       expected: 'prefers-reduced-motion: reduce',
       language: 'css',
       explanation: {
-        en: 'The feature prefers-reduced-motion: reduce matches users who asked for reduced motion; inside the block the nonessential animation is switched off.',
-        da: 'Media-featuren prefers-reduced-motion: reduce matcher brugere, der har bedt om reduceret bevægelse; inde i blokken slås den ikke-nødvendige animation fra.',
+        en: 'The feature `prefers-reduced-motion: reduce` matches users who asked for reduced motion; inside the block the nonessential animation is switched off.',
+        da: 'Media-featuren `prefers-reduced-motion: reduce` matcher brugere, der har bedt om reduceret bevægelse; inde i blokken slås den ikke-nødvendige animation fra.',
       },
     }),
     b.single({
@@ -429,15 +429,15 @@ export const pool: NotePool = {
       slug: 'reduced-motion-opposite',
       section: 'Reflow and Motion',
       prompt: {
-        en: 'The team wants the .notice animation removed for users who ask for reduced motion, but the rule does the opposite. Mark the line with the bug.',
-        da: 'Holdet vil fjerne .notice-animationen for brugere, der beder om reduceret bevægelse, men reglen gør det modsatte. Markér linjen med fejlen.',
+        en: 'The team wants the `.notice` animation removed for users who ask for reduced motion, but the rule does the opposite. Mark the line with the bug.',
+        da: 'Holdet vil fjerne `.notice`-animationen for brugere, der beder om reduceret bevægelse, men reglen gør det modsatte. Markér linjen med fejlen.',
       },
       code: '@media (prefers-reduced-motion: reduce) {\n    .notice {\n        animation: 2s linear infinite;\n    }\n}',
       language: 'css',
       line: 3,
       explanation: {
-        en: 'Line 3 sets a new animation. To remove the effect the declaration must be animation: none; the information must still be available without it.',
-        da: 'Linje 3 sætter en ny animation. For at fjerne effekten skal erklæringen være animation: none; informationen skal stadig være tilgængelig uden den.',
+        en: 'Line 3 sets a new animation. To remove the effect the declaration must be `animation: none`; the information must still be available without it.',
+        da: 'Linje 3 sætter en ny animation. For at fjerne effekten skal erklæringen være `animation: none`; informationen skal stadig være tilgængelig uden den.',
       },
     }),
     { ...b.matrix({
@@ -549,13 +549,13 @@ export const pool: NotePool = {
       slug: 'automated-score',
       section: 'Conformance Levels',
       prompt: {
-        en: 'An accessibility tool reports a perfect automated score for a page. What does that prove?',
-        da: 'Et tilgængelighedsværktøj rapporterer en perfekt automatisk score for en side. Hvad beviser det?',
+        en: 'An accessibility tool gives a page the highest possible automated score. What can you conclude about whether the page meets WCAG?',
+        da: 'Et tilgængelighedsværktøj giver en side den højest mulige automatiske score. Hvad kan du konkludere om, hvorvidt siden opfylder WCAG?',
       },
       options: [
         {
           en: 'Nothing about conformance — tools cannot reliably judge every description, keyboard interaction or user task.',
-          da: 'Intet om overholdelse — værktøjer kan ikke pålideligt vurdere hver beskrivelse, tastaturinteraktion eller brugeropgave.',
+          da: 'Scoren kan ikke afgøre, om siden opfylder WCAG. Værktøjerne kan ikke pålideligt vurdere alle beskrivelser, tastaturinteraktioner eller brugeropgaver.',
         },
         { en: 'The page conforms to WCAG level AAA.', da: 'Siden overholder WCAG-niveau AAA.' },
         { en: 'The page needs no manual testing.', da: 'Siden behøver ingen manuel testning.' },

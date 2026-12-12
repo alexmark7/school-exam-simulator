@@ -17,7 +17,7 @@ import {
 import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 import { annotationLineDa, layoutAnnotationLines } from './annotation-layout';
 import { CodeText } from './CodeBlock';
-import { highlightCode } from './code-syntax';
+import { displayedCodeLanguage, highlightCode } from './code-syntax';
 
 /**
  * Code annotation renderer: annotation targets anchored into the code and a
@@ -151,21 +151,26 @@ export function CodeAnnotationQuestion({
 
   const annotationById = new Map(question.annotations.map((annotation) => [annotation.id, annotation]));
   const { code, language, targets } = question;
+  const displayLanguage = displayedCodeLanguage(code, language);
   const { segments, fallback } = useMemo(() => buildAnnotationSegments(code, targets), [code, targets]);
-  const lineLayout = useMemo(() => layoutAnnotationLines({ code, language, targets }), [code, language, targets]);
+  const lineLayout = useMemo(
+    () => layoutAnnotationLines({ code, language: displayLanguage, targets }),
+    [code, displayLanguage, targets],
+  );
   const displayCode = lineLayout?.code ?? code;
-  const tokens = useMemo(() => highlightCode(displayCode, language), [displayCode, language]);
-  const languageLabel = question.language ?? 'code';
+  const tokens = useMemo(() => highlightCode(displayCode, displayLanguage), [displayCode, displayLanguage]);
+  const languageLabel = displayLanguage ?? 'code';
 
   const annotationLabel = (annotationId: string) =>
     annotationById.get(annotationId)?.label ?? annotationId;
 
-  const place = (targetId: string, annotationId: string) => {
+  const place = (targetId: string, annotationId: string, from?: string) => {
     const result = assignPlacement(
       record,
       { direction: 'zone-keyed', reuseAllowed: false },
       targetId,
       annotationId,
+      from,
     );
     onChange(writeAnswerRecord(result.record));
     selection.announce(
@@ -188,7 +193,7 @@ export function CodeAnnotationQuestion({
       return;
     }
     event.preventDefault();
-    place(targetId, annotationId);
+    place(targetId, annotationId, sourceId || undefined);
   };
 
   const remove = (targetId: string) => {

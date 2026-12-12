@@ -241,8 +241,8 @@ export const pool: NotePool = {
       code: 'boolean keepGoing = true;\nwhile (keepGoing) {\n    String input = IO.readln("Enter \'Hello World\': ");\n    if (input.equals("Hello World")) {\n        keepGoing = true;\n    } else {\n        IO.println("Incorrect input, try again.");\n    }\n}\nIO.println("Success!");',
       line: 5,
       explanation: {
-        en: 'The if branch runs on the correct input, but it sets the flag to true, so the condition never becomes false. The assignment must be keepGoing = false;.',
-        da: 'If-grenen kører ved den korrekte indtastning, men den sætter flaget til true, så betingelsen aldrig bliver falsk. Tildelingen skal være keepGoing = false;.',
+        en: 'The if branch runs on the correct input, but it sets the flag to true, so the condition never becomes false. The assignment must be `keepGoing = false;`.',
+        da: 'If-grenen kører ved den korrekte indtastning, men den sætter flaget til true, så betingelsen aldrig bliver falsk. Tildelingen skal være `keepGoing = false;`.',
       },
     }),
     b.single({
@@ -409,12 +409,12 @@ export const pool: NotePool = {
       code: 'int i = 1;\ndo {\n    System.out.println(i);\n    i++;\n} while (i <= 3)',
       line: 5,
       explanation: {
-        en: 'A do-while ends with a semicolon after the condition: } while (i <= 3); Without it the compiler expects more code, so the program does not compile.',
-        da: 'En do-while slutter med et semikolon efter betingelsen: } while (i <= 3); Uden det forventer compileren mere kode, så programmet kompilerer ikke.',
+        en: 'A do-while ends with a semicolon after the condition: `} while (i <= 3);`. Without it the compiler expects more code, so the program does not compile.',
+        da: 'En do-while slutter med et semikolon efter betingelsen: `} while (i <= 3);`. Uden det forventer compileren mere kode, så programmet kompilerer ikke.',
       },
     }),
     retire(b.typed(positiveNumberCondition)),
-    b.typed({
+    ...b.revisedTyped({
       ...positiveNumberCondition,
       slug: 'positive-number-condition-equivalents',
       prompt: {
@@ -422,13 +422,16 @@ export const pool: NotePool = {
         da: 'Antag, at hver indtastet linje kan læses som en int. Fuldfør betingelsen, så løkken spørger igen ved nul og negative tal, men stopper ved positive tal.',
       },
       alternatives: [...positiveNumberCondition.alternatives, '!(number > 0)'],
-    }),
+    }, {
+      en: 'Fill in the loop condition so it accepts the first positive integer. An input of zero or any negative integer must cause another prompt.',
+      da: 'Udfyld løkkebetingelsen, så løkken accepterer det første positive heltal. Ved nul eller negative heltal skal den spørge igen.',
+    }, ['number < 0 || number == 0', 'number == 0 || number < 0']),
     b.match({
       slug: 'validation-steps',
       section: 'Do-While Loop',
       prompt: {
-        en: 'Assume every input line can be parsed as an int. Match each part of the loop with its role.',
-        da: 'Antag, at hver indtastet linje kan læses som en int. Match hver del af løkken med dens rolle.',
+        en: 'Assume every input line can be parsed as an int. In the code tile, `...` stands for the prompt text passed to `IO.readln`. Match each part of the loop with its role.',
+        da: 'Antag, at hver indtastet linje kan læses som en int. I kodebrikken står `...` for den tekst, der sendes til `IO.readln`. Match hver del af løkken med dens rolle.',
       },
       pairs: [
         [{ code: 'do {' }, { en: 'The body runs before the condition is checked', da: 'Kroppen kører, før betingelsen kontrolleres' }],

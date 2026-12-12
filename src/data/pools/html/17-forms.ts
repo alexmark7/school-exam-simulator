@@ -68,8 +68,8 @@ export const pool: NotePool = {
       slug: 'default-method',
       section: '`form` attributes',
       prompt: {
-        en: 'A form sets only action="/search". Which method does the browser use?',
-        da: 'En formular sætter kun action="/search". Hvilken method bruger browseren?',
+        en: 'A form sets only `action="/search"`. Which method does the browser use?',
+        da: 'En formular sætter kun `action="/search"`. Hvilken method bruger browseren?',
       },
       options: [
         {
@@ -259,8 +259,8 @@ export const pool: NotePool = {
       slug: 'unique-ids',
       section: '`id`, `name`, and labels',
       prompt: {
-        en: 'Two inputs on the same page both use id="email". What is the problem?',
-        da: 'To inputfelter på samme side bruger begge id="email". Hvad er problemet?',
+        en: 'Two inputs on the same page both use `id="email"`. What is the problem?',
+        da: 'To inputfelter på samme side bruger begge `id="email"`. Hvad er problemet?',
       },
       code: '<label for="email">Work email</label>\n<input type="email" id="email" name="workEmail">\n<label for="email">Personal email</label>\n<input type="email" id="email" name="personalEmail">',
       language: 'html',
@@ -515,8 +515,8 @@ export const pool: NotePool = {
       slug: 'which-buttons-submit',
       section: 'Buttons and form ownership',
       prompt: {
-        en: 'A form has id="checkout". Which of these controls submit that form when clicked? Select all that apply.',
-        da: 'En formular har id="checkout". Hvilke af disse kontroller indsender formularen ved klik? Vælg alle, der passer.',
+        en: 'A form has `id="checkout"`. Which of these controls submit that form when clicked? Select all that apply.',
+        da: 'En formular har `id="checkout"`. Hvilke af disse kontroller indsender formularen ved klik? Vælg alle, der passer.',
       },
       options: [
         {
@@ -546,8 +546,8 @@ export const pool: NotePool = {
       slug: 'which-buttons-submit.v2',
       section: 'Buttons and form ownership',
       prompt: {
-        en: 'The form below has id="checkout". Which of these controls submit it when clicked? Select all that apply.',
-        da: 'Formularen nedenfor har id="checkout". Hvilke af disse kontroller indsender den ved klik? Vælg alle, der passer.',
+        en: 'The form below has `id="checkout"`. Which of these controls submit it when clicked? Select all that apply.',
+        da: 'Formularen nedenfor har `id="checkout"`. Hvilke af disse kontroller indsender den ved klik? Vælg alle, der passer.',
       },
       code: '<form id="checkout" action="/checkout" method="post">\n    <button type="submit">Pay</button>\n    <button type="button">Cancel</button>\n</form>\n<button form="checkout">Confirm order</button>\n<div class="button">Place order</div>',
       language: 'html',
@@ -921,7 +921,7 @@ export const pool: NotePool = {
         [
           {
             en: 'A clear focus indicator helps a keyboard user see where they are.',
-            da: 'En tydelig fokusindikator hjælper en tastaturbruger med at se, hvor de er.',
+            da: 'En tydelig fokusindikator hjælper en tastaturbruger med at se, hvor brugeren er.',
           },
           0,
         ],
@@ -963,7 +963,7 @@ export const pool: NotePool = {
         [
           {
             en: 'The visible focus ring helps a keyboard user see where they are.',
-            da: 'Den synlige fokusring hjælper en tastaturbruger med at se, hvor de er.',
+            da: 'Den synlige fokusring hjælper en tastaturbruger med at se, hvor brugeren er.',
           },
           0,
         ],

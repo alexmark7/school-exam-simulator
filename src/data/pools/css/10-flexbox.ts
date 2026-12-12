@@ -137,7 +137,7 @@ export const pool: NotePool = {
       section: 'Wrapping and gaps',
       prompt: {
         en: 'A flex row uses `flex-wrap: nowrap`. The cards are too wide at their starting sizes, but they can shrink to fit. What happens?',
-        da: 'En flex-række bruger `flex-wrap: nowrap`. Kortene er for brede i deres udgangsstørrelse, men kan blive smalle nok til at være der. Hvad sker der?',
+        da: 'En flex-række bruger `flex-wrap: nowrap`. Kortene er for brede i deres udgangsstørrelse, men kan krympe, så de passer. Hvad sker der?',
       },
       options: [
         {
@@ -504,8 +504,8 @@ export const pool: NotePool = {
       alternatives: ['min-width: 0', 'min-width: 0px;', 'min-width: 0px'],
       language: 'css',
       explanation: {
-        en: 'This retired question put overflow: hidden on the flex item itself, so its automatic minimum width was already zero. The active example puts the title inside the flex item, where min-width: 0 on the outer item makes a difference.',
-        da: 'Dette udgåede spørgsmål satte overflow: hidden på selve flex-elementet, så dets automatiske minimumsbredde allerede var nul. Det aktive eksempel placerer titlen inde i flex-elementet, hvor min-width: 0 på det ydre element gør en forskel.',
+        en: 'Because `overflow: hidden` is on the flex item itself, its automatic minimum width is already zero, so `min-width: 0` is redundant here. When the title sits inside the flex item, the outer item needs `min-width: 0` to let the inner title truncate.',
+        da: 'Fordi `overflow: hidden` står på selve flex-elementet, er dets automatiske minimumsbredde allerede nul, så `min-width: 0` er overflødigt her. Når titlen ligger inde i flex-elementet, har det ydre element brug for `min-width: 0` for at lade den indre titel forkorte.',
       },
     }), retired: true },
     b.typed({
@@ -553,8 +553,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'css',
       explanation: {
-        en: 'This retired question marked a valid line as a bug. Because overflow: hidden is on the flex item itself, min-width: auto already allows it to shrink below its content width.',
-        da: 'Dette udgåede spørgsmål markerede en gyldig linje som en fejl. Fordi overflow: hidden står på selve flex-elementet, kan min-width: auto allerede lade elementet blive smallere end indholdet.',
+        en: 'The stored key for this item points to line 3, but `min-width: auto` is valid here: because `overflow: hidden` is on the flex item itself, the automatic minimum already allows it to shrink below the content width. Saved attempts keep their original score.',
+        da: 'Det gemte facit for dette spørgsmål peger på linje 3, men `min-width: auto` er gyldig her: fordi `overflow: hidden` står på selve flex-elementet, tillader det automatiske minimum allerede, at det bliver smallere end indholdets bredde. Gemte forsøg beholder deres oprindelige score.',
       },
     }), retired: true },
     b.bug({

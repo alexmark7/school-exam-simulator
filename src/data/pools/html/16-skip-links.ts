@@ -53,8 +53,8 @@ export const pool: NotePool = {
       slug: 'reveal-on-focus-declaration',
       section: 'Showing It on Focus',
       prompt: {
-        en: 'The skip link is moved out of view with transform: translateY(-200%). Write the declaration in .skip-link:focus that moves it back into view.',
-        da: 'Skip linket er flyttet ud af syne med transform: translateY(-200%). Skriv deklarationen i .skip-link:focus, der flytter det tilbage i syne.',
+        en: 'The skip link is moved out of view with `transform: translateY(-200%)`. Write the declaration in `.skip-link:focus` that moves it back into view.',
+        da: 'Skip linket er flyttet ud af syne med `transform: translateY(-200%)`. Skriv deklarationen i `.skip-link:focus`, der flytter det tilbage i syne.',
       },
       code: '.skip-link {\n    position: absolute;\n    transform: translateY(-200%);\n}\n\n.skip-link:focus {\n    {{answer}}\n}',
       language: 'css',
@@ -76,8 +76,8 @@ export const pool: NotePool = {
       language: 'css',
       line: 3,
       explanation: {
-        en: 'display: none removes the link from the page entirely, so it cannot receive focus and the :focus rule never applies. Move it off-screen instead, for example with transform: translateY(-200%), so it stays focusable.',
-        da: 'display: none fjerner linket helt fra siden, så det ikke kan få fokus, og :focus-reglen aldrig slår til. Flyt det i stedet ud af skærmen, for eksempel med transform: translateY(-200%), så det forbliver fokuserbart.',
+        en: '`display: none` removes the link from the page entirely, so it cannot receive focus and the `:focus` rule never applies. Move it off-screen instead, for example with `transform: translateY(-200%)`, so it stays focusable.',
+        da: '`display: none` fjerner linket helt fra siden, så det ikke kan få fokus, og `:focus`-reglen aldrig slår til. Flyt det i stedet ud af skærmen, for eksempel med `transform: translateY(-200%)`, så det forbliver fokuserbart.',
       },
     }),
     { ...b.matrix({

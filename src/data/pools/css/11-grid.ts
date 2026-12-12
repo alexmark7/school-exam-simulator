@@ -269,8 +269,8 @@ export const pool: NotePool = {
         [{ en: '`auto-fill` would collapse the empty tracks the same way.', da: '`auto-fill` ville kollapse de tomme tracks på samme måde.' }, 1],
       ],
       explanation: {
-        en: '`auto-fit` fits four 12rem tracks, then collapses the empty ones; the two cards’ tracks expand into the freed space. `auto-fill` keeps the empty tracks, so the cards stay at their minimum and the empty space remains. That is the difference the last statement gets wrong.',
-        da: '`auto-fit` indpasser fire tracks på 12rem og kollapser derefter de tomme; de to korts tracks udvider sig i den frigjorte plads. `auto-fill` beholder de tomme tracks, så kortene bliver på deres minimum, og den tomme plads bliver tilbage. Det er forskellen, som det sidste udsagn tager fejl af.',
+        en: 'Four columns fit at the `12rem` minimum. `auto-fit` collapses the two empty columns, so each occupied column gets `27rem`. `auto-fill` keeps all four columns and all three gaps. The columns share the available space and get `13rem` each, even if they are empty.',
+        da: 'Fire kolonner kan være der ved minimumsbredden på `12rem`. `auto-fit` kollapser de to tomme kolonner, så hver kolonne med et kort får `27rem`. `auto-fill` beholder alle fire kolonner og alle tre mellemrum. Kolonnerne deler pladsen og får `13rem` hver, også de tomme.',
       },
     }),
 

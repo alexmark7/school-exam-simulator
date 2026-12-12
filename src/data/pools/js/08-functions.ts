@@ -81,8 +81,8 @@ export const pool: NotePool = {
       codeCheck:
         'const makeUser = () => {{answer}};\n\nconst user = makeUser();\nif (user.active !== true) throw new Error("active is not true");\nif (Object.keys(user).length !== 1) throw new Error("wrong shape");',
       explanation: {
-        en: 'Wrap the object in parentheses: ({ active: true }). Without them JavaScript reads { active: true } as a block with a label, and the function returns undefined.',
-        da: 'Sæt parenteser om objektet: ({ active: true }). Uden parenteserne læser JavaScript { active: true } som en blok med et mærke, og funktionen returnerer undefined.',
+        en: 'Wrap the object in parentheses: `({ active: true })`. Without them JavaScript reads `{ active: true }` as a block with a label, and the function returns `undefined`.',
+        da: 'Sæt parenteser om objektet: `({ active: true })`. Uden parenteserne læser JavaScript `{ active: true }` som en blok med et mærke, og funktionen returnerer `undefined`.',
       },
     }),
 
@@ -346,8 +346,8 @@ export const pool: NotePool = {
       options: ['Hello, Alex', 'Hello, undefined', 'Hello, person', 'Hello, null'],
       answer: 0,
       explanation: {
-        en: 'The method is called on person, so this refers to person and this.name is "Alex". An ordinary function gets this from how it is called.',
-        da: 'Metoden kaldes på person, så this refererer til person, og this.name er "Alex". En almindelig funktion får this fra måden, den kaldes på.',
+        en: 'The call `person.greet()` sets `this` to `person`, so `this.name` is `"Alex"`. An ordinary function gets its `this` value from how it is called.',
+        da: 'Kaldet `person.greet()` sætter `this` til `person`, så `this.name` er `"Alex"`. Værdien af `this` i en almindelig funktion afhænger af, hvordan funktionen kaldes.',
       },
     }),
     b.output({
@@ -357,28 +357,28 @@ export const pool: NotePool = {
       options: ['Hello, Sam', 'Hello, Alex', 'Hello, person', 'Hello, undefined'],
       answer: 0,
       explanation: {
-        en: 'The same function is called with other as the receiver, so this is other and this.name is "Sam". this is not tied to the object where the function was written.',
-        da: 'Den samme funktion kaldes med other som modtager, så this er other, og this.name er "Sam". this er ikke bundet til det objekt, hvor funktionen blev skrevet.',
+        en: 'The call `other.greet()` sets `this` to `other`, so `this.name` is `"Sam"`. The call determines `this`; the object where the function was written does not.',
+        da: 'Kaldet `other.greet()` sætter `this` til `other`, så `this.name` er `"Sam"`. Kaldet bestemmer `this`, uanset hvilket objekt funktionen er skrevet i.',
       },
     }),
     b.single({
       slug: 'arrow-as-method',
       section: 'Methods and `this`',
       prompt: {
-        en: 'Why is an arrow function a poor choice for greet in this object?',
-        da: 'Hvorfor er en arrow-funktion et dårligt valg til greet i dette objekt?',
+        en: 'Why is an arrow function a poor choice for `greet` in this object?',
+        da: 'Hvorfor er en arrow-funktion et dårligt valg til `greet` i dette objekt?',
       },
       code: 'const person = {\n    name: "Alex",\n    greet: () => `Hello, ${this.name}`,\n};',
       options: [
-        { en: 'The arrow inherits this from the surrounding context instead of receiving person', da: 'Arrow-funktionen arver this fra den omgivende kontekst i stedet for at modtage person' },
+        { en: 'The arrow inherits this from the surrounding context instead of receiving person', da: 'Arrow-funktionen arver `this` fra den omgivende kontekst i stedet for at modtage `person`' },
         { en: 'Arrow functions cannot contain template literals', da: 'Arrow-funktioner kan ikke indeholde template literals' },
         { en: 'An arrow cannot be stored as an object property', da: 'En arrow kan ikke gemmes som en egenskab på et objekt' },
-        { en: 'The arrow would return the object person instead of a string', da: 'Arrow-funktionen ville returnere objektet person i stedet for en streng' },
+        { en: 'The arrow would return the object person instead of a string', da: 'Arrow-funktionen ville returnere objektet `person` i stedet for en streng' },
       ],
       answer: 0,
       explanation: {
-        en: 'Arrow functions do not get this from the call site; they inherit it from where they are defined. For a method that needs its receiver, write an ordinary function or the method shorthand.',
-        da: 'Arrow-funktioner får ikke this fra kaldestedet; de arver det fra stedet, hvor de er defineret. Til en metode, der har brug for sin modtager, skriv en almindelig funktion eller metode-shorthand.',
+        en: 'An arrow function inherits `this` from its enclosing scope. If a method needs the object it was called on, use an ordinary function or method shorthand.',
+        da: 'En arrow-funktion arver `this` fra det omgivende scope. Hvis en metode har brug for det objekt, den kaldes på, skal du bruge en almindelig funktion eller den korte metodesyntaks.',
       },
     }),
     { ...b.matrix({
@@ -420,16 +420,16 @@ export const pool: NotePool = {
       },
       code: 'const person = {\n    name: "Alex",\n    greet() {\n        return `Hello, ${this.name}`;\n    },\n};\n\nconst other = { name: "Sam", greet: person.greet };',
       options: [
-        { en: 'person.greet() returns "Hello, Alex".', da: 'person.greet() returnerer "Hello, Alex".' },
-        { en: 'other.greet() returns "Hello, Sam".', da: 'other.greet() returnerer "Hello, Sam".' },
+        { en: 'person.greet() returns "Hello, Alex".', da: '`person.greet()` returnerer `"Hello, Alex"`.' },
+        { en: 'other.greet() returns "Hello, Sam".', da: '`other.greet()` returnerer `"Hello, Sam"`.' },
         { en: 'The same function can produce different names depending on the receiver.', da: 'Den samme funktion kan give forskellige navne afhængigt af modtageren.' },
-        { en: 'this is fixed where the function is defined.', da: 'this er fastlagt der, hvor funktionen defineres.' },
-        { en: 'An arrow function stored as person.greet would still use person as this.', da: 'En arrow-funktion gemt som person.greet ville stadig bruge person som this.' },
+        { en: 'this is fixed where the function is defined.', da: '`this` er fastlagt der, hvor funktionen defineres.' },
+        { en: 'An arrow function stored as person.greet would still use person as this.', da: 'En arrow-funktion gemt som `person.greet` ville stadig bruge `person` som `this`.' },
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'The first two calls use different receivers, so this is person and then other. this is set by the call site, not by where the function was written. An arrow function inherits this from the surrounding scope, so it would not receive person this way.',
-        da: 'De to første kald bruger forskellige modtagere, så this er person og derefter other. this bestemmes af kaldestedet, ikke af hvor funktionen blev skrevet. En arrow-funktion arver this fra det omgivende scope, så den ville ikke modtage person på denne måde.',
+        en: '`person.greet()` sets `this` to `person`, and `other.greet()` sets it to `other`. An arrow function would inherit `this` from its enclosing scope instead of getting a receiver from the call.',
+        da: '`person.greet()` sætter `this` til `person`, og `other.greet()` sætter det til `other`. En arrow-funktion ville i stedet arve `this` fra det omgivende scope.',
       },
     }),
   ],

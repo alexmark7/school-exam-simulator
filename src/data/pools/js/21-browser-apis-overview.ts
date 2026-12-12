@@ -40,8 +40,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'window is the page’s browser window and global environment; document is the current HTML document; navigator exposes browser capabilities such as clipboard and geolocation; location is the current URL and navigation; history navigates the session history. All are available without imports in page scripts; workers have a different global environment.',
-        da: 'window er sidens browservindue og globale miljø; document er det aktuelle HTML-dokument; navigator giver browserens funktioner som clipboard og geolocation; location er den aktuelle URL og navigation; history navigerer i sessionshistorikken. Alle kan bruges uden import i script på siden; workers har et andet globalt miljø.',
+        en: '`window` is the page’s browser window and global environment; `document` is the current HTML document; `navigator` exposes browser capabilities such as clipboard and geolocation; `location` is the current URL and navigation; `history` navigates the session history. All are available without imports in page scripts; workers have a different global environment.',
+        da: '`window` er sidens browservindue og det globale miljø; `document` er det aktuelle HTML-dokument; `navigator` giver browserens funktioner som clipboard og geolocation; `location` er den aktuelle URL og navigation; `history` navigerer i sessionshistorikken. Alle kan bruges uden import i et script på siden; workers har et andet globalt miljø.',
       },
     }),
     b.single({
@@ -89,8 +89,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Page scripts get the browser globals without any import statement. A variable declared at the top level of a module is local to that module, not global. Workers run without window and without the DOM document. localStorage and sessionStorage store every value as a string.',
-        da: 'Scripts på siden får de globale browser-objekter uden nogen import-sætning. En variabel, der erklæres på øverste niveau i et modul, er lokal for det modul og ikke global. Workers kører uden window og uden DOM-dokumentet. localStorage og sessionStorage gemmer hver værdi som en streng.',
+        en: 'Page scripts get the browser globals without any import statement. A variable declared at the top level of a module is local to that module, not global. Workers run without `window` and without the DOM `document`. `localStorage` and `sessionStorage` store every value as a string.',
+        da: 'Scripts på siden får de globale browser-objekter uden nogen import-sætning. En variabel, der erklæres på øverste niveau i et modul, er lokal for det modul og ikke global. Workers kører uden `window` og uden DOM-`document`. `localStorage` og `sessionStorage` gemmer hver værdi som en streng.',
       },
     }),
     b.single({
@@ -108,8 +108,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Workers have a different global environment with no window and no DOM document; fetch, timers and console are still there.',
-        da: 'Workers har et andet globalt miljø uden window og uden DOM-dokument; fetch, timere og console findes stadig.',
+        en: 'Workers have a different global environment with no `window` and no DOM `document`; `fetch`, timers and `console` are still there.',
+        da: 'Workers har et andet globalt miljø uden `window` og uden DOM-`document`; `fetch`, timere og `console` findes stadig.',
       },
     }),
 
@@ -198,8 +198,8 @@ export const pool: NotePool = {
         [{ en: 'new WebSocket("wss://chat.example")', da: 'new WebSocket("wss://chat.example")' }, 0],
       ],
       explanation: {
-        en: 'document.querySelector, navigator.clipboard, fetch and the WebSocket constructor are browser interfaces. The REST endpoint and the JSON URL are addresses of services the page calls; they are not browser APIs. A WebSocket connection is not an HTTP service behind Fetch.',
-        da: 'document.querySelector, navigator.clipboard, fetch og WebSocket-konstruktøren er browser-grænseflader. REST-endepunktet og JSON-URL\'en er adresser på tjenester, som siden kalder; de er ikke browser-API\'er. En WebSocket-forbindelse er ikke en HTTP-tjeneste bag Fetch.',
+        en: '`document.querySelector`, `navigator.clipboard`, `fetch` and the `WebSocket` constructor are browser interfaces. The REST endpoint and the JSON URL are addresses of services the page calls; they are not browser APIs. A WebSocket connection is not an HTTP service behind Fetch.',
+        da: '`document.querySelector`, `navigator.clipboard`, `fetch` og `WebSocket`-konstruktøren er browser-grænseflader. REST-endepunktet og JSON-URL\'en er adresser på tjenester, som siden kalder; de er ikke browser-API\'er. En WebSocket-forbindelse er ikke en HTTP-tjeneste bag Fetch.',
       },
     }),
     retire(b.multi({
@@ -260,8 +260,8 @@ export const pool: NotePool = {
       slug: 'weather-service-confusion',
       section: 'API categories',
       prompt: {
-        en: 'Your page uses fetch() to call a weather service at api.weather.example. Which statement is right?',
-        da: 'Din side bruger fetch() til at kalde en vejrtjeneste på api.weather.example. Hvilket udsagn passer?',
+        en: 'Your page uses `fetch()` to call a weather service at `api.weather.example`. Which statement is right?',
+        da: 'Din side bruger `fetch()` til at kalde en vejrtjeneste på `api.weather.example`. Hvilket udsagn passer?',
       },
       options: [
         {
@@ -326,8 +326,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'title and visibilityState are properties, addEventListener() is a method, and "visibilitychange" names an event.',
-        da: 'title og visibilityState er egenskaber, addEventListener() er en metode, og "visibilitychange" navngiver en hændelse.',
+        en: '`title` and `visibilityState` are properties, `addEventListener()` is a method, and `"visibilitychange"` names an event.',
+        da: '`title` og `visibilityState` er egenskaber, `addEventListener()` er en metode, og `"visibilitychange"` navngiver en hændelse.',
       },
     }),
     { ...b.single({
@@ -345,8 +345,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Some browser methods return a result immediately; others, such as clipboard.writeText(), return a promise that reports success or failure later.',
-        da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som clipboard.writeText(), returnerer et løfte (promise), som senere melder om succes eller fejl.',
+        en: 'Some browser methods return a result immediately; others, such as `clipboard.writeText()`, return a promise that reports success or failure later.',
+        da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som `clipboard.writeText()`, returnerer et løfte (promise), som senere melder om succes eller fejl.',
       },
     }), retired: true },
     b.single({
@@ -364,8 +364,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Some browser methods return a result immediately; others, such as clipboard.writeText(), return a promise that reports success or failure later. Awaiting that promise gives the resolved value only after it settles.',
-        da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som clipboard.writeText(), returnerer et løfte (promise), som senere melder om succes eller fejl. Await på løftet giver først den opfyldte værdi, når det er afgjort.',
+        en: 'Some browser methods return a result immediately; others, such as `clipboard.writeText()`, return a promise that reports success or failure later. Awaiting that promise gives the resolved value only after it settles.',
+        da: 'Nogle browser-metoder returnerer resultatet med det samme; andre, som `clipboard.writeText()`, returnerer et løfte (promise), som senere melder om succes eller fejl. Await på løftet giver først den opfyldte værdi, når det er afgjort.',
       },
     }),
 
@@ -405,8 +405,8 @@ export const pool: NotePool = {
       slug: 'clipboard-denied-with-handler',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'button and message are existing elements. The page runs this copy button handler. navigator.clipboard exists, but the user has denied permission. What does the page show?',
-        da: 'button og message er eksisterende elementer. Siden kører denne handler for kopiknappen. navigator.clipboard findes, men brugeren har nægtet tilladelse. Hvad viser siden?',
+        en: '`button` and `message` are existing elements. The page runs this copy button handler. `navigator.clipboard` exists, but the user has denied permission. What does the page show?',
+        da: '`button` og `message` er eksisterende elementer. Siden kører denne handler for kopiknappen. `navigator.clipboard` findes, men brugeren har nægtet tilladelse. Hvad viser siden?',
       },
       code: 'button.addEventListener("click", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = "Copy this text manually: Hello";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
       options: [
@@ -429,16 +429,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The feature check passes because navigator.clipboard exists, so control reaches writeText. A denied permission rejects that promise, and the catch writes "Copy was not allowed".',
-        da: 'Funktionstjekket består, fordi navigator.clipboard findes, så kørslen når writeText. Nægtet tilladelse afviser løftet, og catch skriver "Copy was not allowed".',
+        en: 'The feature check passes because `navigator.clipboard` exists, so control reaches `writeText`. A denied permission rejects that promise, and the catch writes `"Copy was not allowed"`.',
+        da: 'Funktionstjekket består, fordi `navigator.clipboard` findes, så kørslen når `writeText`. Nægtet tilladelse afviser løftet, og catch skriver `"Copy was not allowed"`.',
       },
     }),
     b.bug({
       slug: 'missing-await',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'button and message are existing elements. The page should show "Copied" only after writeText succeeds, but it can show "Copied" even when the write is rejected. Mark the line with the bug.',
-        da: 'button og message er eksisterende elementer. Siden skal først vise "Copied", når writeText er lykkedes, men den kan vise "Copied", selv om skrivningen afvises. Markér linjen med fejlen.',
+        en: '`button` and `message` are existing elements. The page should show `"Copied"` only after `writeText` succeeds, but it can show `"Copied"` even when the write is rejected. Mark the line with the bug.',
+        da: '`button` og `message` er eksisterende elementer. Siden skal først vise `"Copied"`, når `writeText` er lykkedes, men den kan vise `"Copied"`, selv om skrivningen afvises. Markér linjen med fejlen.',
       },
       code: 'button.addEventListener("click", async () => {\n    try {\n        navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
       line: 3,
@@ -515,16 +515,16 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'A secure context, user permission and sometimes a user action are required; availability alone does not guarantee success. navigator.geolocation is the secure-context API here, not the location object that describes the current URL.',
-        da: 'En sikker kontekst, brugertilladelse og nogle gange en brugerhandling er nødvendige; at API\'et findes garanterer ikke succes. navigator.geolocation er secure-context-API\'et her, ikke location-objektet, der beskriver den aktuelle URL.',
+        en: 'A secure context, user permission and sometimes a user action are required; availability alone does not guarantee success. `navigator.geolocation` is the secure-context API here, not the `location` object that describes the current URL.',
+        da: 'En sikker kontekst, brugertilladelse og nogle gange en brugerhandling er nødvendige; at API\'et findes garanterer ikke succes. `navigator.geolocation` er secure-context-API\'et her, ikke `location`-objektet, der beskriver den aktuelle URL.',
       },
     }),
     b.single({
       slug: 'user-action-supplier',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'button and message are existing elements. In this code, what supplies the "user action" that clipboard access may require?',
-        da: 'button og message er eksisterende elementer. I denne kode, hvad leverer den "brugerhandling", som clipboard-adgang kan kræve?',
+        en: '`button` and `message` are existing elements. In this code, what supplies the "user action" that clipboard access may require?',
+        da: '`button` og `message` er eksisterende elementer. I denne kode, hvad leverer den "brugerhandling", som clipboard-adgang kan kræve?',
       },
       code: 'button.addEventListener("click", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = "Copy this text manually: Hello";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
       options: [
@@ -543,8 +543,8 @@ export const pool: NotePool = {
       slug: 'why-clipboard-fails',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'A browser supports navigator.clipboard, yet clipboard access can still fail on a particular page. Why? Select all that apply.',
-        da: 'En browser understøtter navigator.clipboard, men clipboard-adgang kan stadig fejle på en bestemt side. Hvorfor? Vælg alle, der passer.',
+        en: 'A browser supports `navigator.clipboard`, yet clipboard access can still fail on a particular page. Why? Select all that apply.',
+        da: 'En browser understøtter `navigator.clipboard`, men clipboard-adgang kan stadig fejle på en bestemt side. Hvorfor? Vælg alle, der passer.',
       },
       options: [
         { en: 'The page is not in a secure context (no HTTPS).', da: 'Siden er ikke i en sikker kontekst (ingen HTTPS).' },
@@ -574,8 +574,8 @@ export const pool: NotePool = {
       slug: 'geolocation-detection',
       section: 'Feature detection',
       prompt: {
-        en: 'Write the condition that checks whether the geolocation interface exists on navigator.',
-        da: 'Skriv betingelsen, der tjekker, om geolocation-grænsefladen findes på navigator.',
+        en: 'Write the condition that checks whether the geolocation interface exists on `navigator`.',
+        da: 'Skriv betingelsen, der tjekker, om geolocation-grænsefladen findes på `navigator`.',
       },
       code: 'if ({{answer}}) {\n    console.log("Geolocation interface is available");\n}',
       expected: '"geolocation" in navigator',

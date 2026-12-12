@@ -34,8 +34,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    public static void main(String[] args) {\n        String[] colors = {{answer}};\n        if (colors.length != 3) throw new AssertionError("wrong size");\n        if (!colors[0].equals("red") || !colors[1].equals("green") || !colors[2].equals("blue")) {\n            throw new AssertionError("wrong values");\n        }\n    }\n}',
       explanation: {
-        en: 'Values in { } after the type initialize the array, and the size follows from the number of values. `new String[]{...}` is the same thing written with new.',
-        da: 'Værdier i { } efter typen initialiserer arrayet, og størrelsen følger af antallet af værdier. `new String[]{...}` er det samme, bare skrevet med new.',
+        en: 'The values inside the braces determine the array’s size and contents. `new String[]{"red", "green", "blue"}` is the same initializer written with `new`.',
+        da: 'Værdierne i klammerne bestemmer arrayets størrelse og indhold. `new String[]{"red", "green", "blue"}` er den samme initialisering skrevet med `new`.',
       },
     }),
     b.matrix({
@@ -289,7 +289,7 @@ export const pool: NotePool = {
         da: 'length tæller elementerne og er det samme i arrayets hele levetid; på arrays skrives den uden parenteser. Nye værdier ændrer aldrig størrelsen. Et tomt array har længden 0 og intet gyldigt indeks.',
       },
     }),
-    b.typed({
+    ...b.revisedTyped({
       slug: 'loop-condition',
       section: 'Array Length',
       prompt: {
@@ -305,7 +305,10 @@ export const pool: NotePool = {
         en: '`i < numbers.length` stops before the first invalid index. `i <= numbers.length - 1` is equivalent. Using `i <= numbers.length` would also try `numbers[5]` in this example, but the last valid index is `4`.',
         da: '`i < numbers.length` stopper før det første ugyldige indeks. `i <= numbers.length - 1` giver samme resultat. Med `i <= numbers.length` ville koden også forsøge at læse `numbers[5]`, men det sidste gyldige indeks her er `4`.',
       },
-    }),
+    }, {
+      en: 'Complete the condition so the loop sums every element of `numbers` exactly once. It must also work if `numbers` is empty.',
+      da: 'Udfyld betingelsen, så løkken lægger hvert element i `numbers` til summen præcis én gang. Den skal også virke, hvis `numbers` er tomt.',
+    }, ['i != numbers.length', 'numbers.length != i']),
 
     // Out of Bounds
     b.single({

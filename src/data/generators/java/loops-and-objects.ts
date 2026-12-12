@@ -68,7 +68,7 @@ export const generators: QuestionGenerator[] = [
         },
         explanation: {
           en: `Each iteration doubles the batch before printing. Once the value is at least ${limit}, the next condition check stops the loop.`,
-          da: `I hver gennemgang fordobles antallet før udskriften. Når værdien er mindst ${limit}, stopper løkken næste gang, betingelsen tjekkes.`,
+          da: `I hver gennemgang fordobles antallet før udskriften. Når værdien er mindst ${limit}, stopper løkken ved næste betingelsestjek.`,
         },
         answer: lines(...values.slice(1)),
         distractors: [
@@ -264,8 +264,8 @@ export const generators: QuestionGenerator[] = [
           da: 'Den indlejrede løkke udskriver en lille tabel. Hvordan ser den ud?',
         },
         explanation: {
-          en: `For every row i the inner loop prints i * j for j = 1 to ${cols}, so the first row reads ${table(1, cols, (i, j) => i * j)[0]} and the last reads ${table(rows, cols, (i, j) => i * j)[rows - 1]}.`,
-          da: `For hver række i udskriver den indre løkke i * j for j = 1 til ${cols}, så første række lyder ${table(1, cols, (i, j) => i * j)[0]} og sidste række ${table(rows, cols, (i, j) => i * j)[rows - 1]}.`,
+          en: `For each row value i, the inner loop prints i * j for j = 1 to ${cols}, so the first row reads ${table(1, cols, (i, j) => i * j)[0]} and the last reads ${table(rows, cols, (i, j) => i * j)[rows - 1]}.`,
+          da: `For hver værdi af i udskriver den indre løkke i * j for j = 1 til ${cols}, så første række lyder ${table(1, cols, (i, j) => i * j)[0]} og sidste række ${table(rows, cols, (i, j) => i * j)[rows - 1]}.`,
         },
         answer,
         distractors: [
@@ -319,8 +319,8 @@ export const generators: QuestionGenerator[] = [
           da: 'Den indre løkke stopper tidligt med break. Hvad udskriver koden?',
         },
         explanation: {
-          en: `break only leaves the inner loop, so each of the ${rows} outer rounds counts ${breakAt} values: ${rows} × ${breakAt} = ${rows * breakAt}.`,
-          da: `break afslutter kun den indre løkke, så hver af de ${rows} ydre runder tæller ${breakAt} værdier: ${rows} × ${breakAt} = ${rows * breakAt}.`,
+          en: `break only leaves the inner loop, so each of the ${rows} outer rounds counts ${breakAt} ${breakAt === 1 ? 'value' : 'values'}: ${rows} × ${breakAt} = ${rows * breakAt}.`,
+          da: `break afslutter kun den indre løkke, så hver af de ${rows} ydre runder tæller ${breakAt} ${breakAt === 1 ? 'værdi' : 'værdier'}: ${rows} × ${breakAt} = ${rows * breakAt}.`,
         },
         answer,
         distractors: [String(rows * cols), String(breakAt), String(rows + breakAt)],
@@ -829,7 +829,7 @@ export const generators: QuestionGenerator[] = [
           da: 'Hvad udskriver denne instanceof-test?',
         },
         explanation: {
-          en: `instanceof looks at the actual object type, and that is a ${kind}, so the ${kind === 'Animal' ? 'else' : kind}-branch runs and prints ${answer}.`,
+          en: `instanceof looks at the actual object type, and that is ${kind === 'Animal' ? 'an' : 'a'} ${kind}, so the ${kind === 'Animal' ? 'else' : kind}-branch runs and prints ${answer}.`,
           da: `instanceof ser på objektets faktiske type, og det er en ${kind}, så ${kind === 'Animal' ? 'else-grenen' : `${kind}-grenen`} kører og udskriver ${answer}.`,
         },
         answer,

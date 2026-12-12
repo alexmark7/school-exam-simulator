@@ -655,8 +655,8 @@ export const pool: NotePool = {
       slug: 'steps-can-vary.v2',
       section: 'Caching',
       prompt: {
-        en: 'A browser requests https://example.com/about.html twice. The first request opens a new connection; the second reuses the connection and gets 304 Not Modified from its cache. Why can the two requests take different steps?',
-        da: 'En browser anmoder om https://example.com/about.html to gange. Den første forespørgsel åbner en ny forbindelse; den anden genbruger forbindelsen og får 304 Not Modified fra cachen. Hvorfor kan de to forespørgsler tage forskellige trin?',
+        en: 'A browser requests `https://example.com/about.html` twice. The first request opens a new connection. The second reuses that connection, and the server responds with `304 Not Modified`. Why can the two requests take different steps?',
+        da: 'En browser anmoder om `https://example.com/about.html` to gange. Den første forespørgsel åbner en ny forbindelse. Den anden genbruger forbindelsen, og serveren svarer med `304 Not Modified`. Hvorfor kan de to forespørgsler følge forskellige forløb?',
       },
       options: [
         { en: 'Connection reuse, service workers, redirects, and caches can change the steps.', da: 'Genbrug af forbindelser, service workers, redirects og caches kan ændre trinnene.' },
@@ -666,8 +666,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'In the scenario the second request reuses the connection and its cached copy, so it skips steps the first request needed. Connection reuse, caches, redirects and service workers can all change the exact path through the lifecycle.',
-        da: 'I scenariet genbruger den anden forespørgsel forbindelsen og sin cachede kopi, så den springer trin over, som den første forespørgsel havde brug for. Genbrug af forbindelser, caches, redirects og service workers kan alle ændre den præcise vej gennem livscyklussen.',
+        en: 'The browser reuses the connection and checks with the server whether its cached copy is still current. The `304` response lets it reuse that copy without downloading the resource again. Connection reuse, caches, redirects and service workers can all change the steps.',
+        da: 'Browseren genbruger forbindelsen og tjekker hos serveren, om den cachede kopi stadig er aktuel. Svaret `304` gør, at browseren kan bruge kopien uden at hente ressourcen igen. Genbrug af forbindelser, caches, omdirigeringer og service workers kan alle ændre forløbet.',
       },
     }),
   ],

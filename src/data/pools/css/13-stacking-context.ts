@@ -28,8 +28,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The popup\'s 999 only orders it inside .back. Between siblings, the parent context compares .back\'s 1 with .front\'s 2, so the entire .back group — popup included — paints below .front.',
-        da: 'Popupens 999 bestemmer kun dens rækkefølge inde i `.back`. Mellem søskende sammenligner forældrenes stacking context niveau 1 for `.back` med niveau 2 for `.front`, så hele `.back`-gruppen — også popup\'en — males under `.front`.',
+        en: 'The popup\'s 999 only orders it inside `.back`. Between siblings, the parent context compares the level 1 of `.back` with the level 2 of `.front`, so the entire `.back` group — popup included — paints below `.front`.',
+        da: 'Popupens 999 bestemmer kun dens rækkefølge inde i `.back`. Mellem søskende sammenligner forælderkontekstens niveau 1 for `.back` med niveau 2 for `.front`, så hele `.back`-gruppen — også popup\'en — males under `.front`.',
       },
     }),
     b.single({
@@ -143,8 +143,8 @@ export const pool: NotePool = {
         [{ en: 'position: static; z-index: 5', da: 'position: static; z-index: 5' }, 1],
       ],
       explanation: {
-        en: 'The original key assumed the static box was not a flex or grid item. Those items can create a stacking context with z-index: 5 even when static. Fixed and sticky boxes also create a context with z-index: auto.',
-        da: 'Det oprindelige facit antog, at den statiske boks ikke var et flex- eller grid-element. De elementer kan danne en stacking context med z-index: 5, selv når de er statiske. Fixed- og sticky-bokse danner også en kontekst med z-index: auto.',
+        en: 'A static box normally gains nothing from `z-index`, but a static flex or grid item with a non-auto `z-index` does create a stacking context. Fixed and sticky boxes also create one with `z-index: auto`.',
+        da: 'En statisk boks får normalt intet ud af `z-index`, men et statisk flex- eller grid-element med en ikke-auto `z-index` danner faktisk en stacking context. Fixed- og sticky-bokse danner også en kontekst med `z-index: auto`.',
       },
     }), retired: true },
     b.categorise({
@@ -424,8 +424,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'isolation: isolate makes .media a stacking context. The tags’ z-index sorts them within .media. Outside it, the browser stacks the whole .media group together.',
-        da: 'isolation: isolate gør .media til en stacking context. Mærkernes z-index bestemmer deres rækkefølge inde i .media. Uden for den placerer browseren hele .media som én gruppe.',
+        en: '`isolation: isolate` makes `.media` a stacking context. The tags\' `z-index` sorts them within `.media`. Outside it, the browser stacks the whole `.media` group together.',
+        da: '`isolation: isolate` gør `.media` til en stacking context. Taggenes `z-index` bestemmer deres rækkefølge inde i `.media`. Uden for den placerer browseren hele `.media` som én gruppe.',
       },
     }), retired: true },
     b.single({
@@ -532,8 +532,8 @@ export const pool: NotePool = {
       line: 4,
       language: 'css',
       explanation: {
-        en: 'Stacking order does not remove clipping: the ancestor\'s overflow: hidden clips the menu no matter how high its z-index is. The popup needs an ancestor without the clipping, or the clipping must go.',
-        da: 'Stackingrækkefølgen fjerner ikke klipning: forfaderens `overflow: hidden` klipper menuen, uanset hvor høj dens z-index er. Popup\'en skal have en forfader uden klipning, eller klipningen skal fjernes.',
+        en: 'Stacking order does not remove clipping: the ancestor\'s `overflow: hidden` clips the menu no matter how high its `z-index` is. The popup needs an ancestor without the clipping, or the clipping must go.',
+        da: 'Stackingrækkefølgen fjerner ikke klipning: forfaderens `overflow: hidden` klipper menuen, uanset hvor høj dens `z-index` er. Popup\'en skal have en forfader uden klipning, eller klipningen skal fjernes.',
       },
     }),
     b.single({

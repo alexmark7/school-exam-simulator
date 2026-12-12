@@ -52,8 +52,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Writing at index 3 of an empty array leaves indexes 0-2 as empty slots without assigned values, so the length becomes 4. When building a list, push() is the cleaner way to add.',
-        da: 'Skriver man på indeks 3 i et tomt array, forbliver indeks 0-2 tomme pladser uden værdier, så længden bliver 4. Bygger man en liste, er push() den rette måde at tilføje på.',
+        en: 'Writing at index 3 of an empty array leaves indexes 0-2 as empty slots without assigned values, so the length becomes 4. When building a list, `push()` is the cleaner way to add.',
+        da: 'Skriver man på indeks 3 i et tomt array, forbliver indeks 0-2 tomme pladser uden værdier, så længden bliver 4. Bygger man en liste, er `push()` den rette måde at tilføje på.',
       },
     }),
 
@@ -91,19 +91,19 @@ export const pool: NotePool = {
       slug: 'queue-methods',
       section: 'Adding and removing',
       prompt: {
-        en: 'A help desk serves the ticket that has waited longest and logs new tickets at the back of jobs. Which two calls fit?',
-        da: 'En helpdesk betjener den sag, der har ventet længst, og lægger nye sager bagerst i jobs. Hvilke to kald passer?',
+        en: 'A help desk serves the oldest ticket and adds new tickets to the back of `jobs`. Which two calls fit?',
+        da: 'En helpdesk betjener den sag, der har ventet længst, og lægger nye sager bagerst i `jobs`. Hvilke to kald passer?',
       },
       options: [
-        { en: 'jobs.shift() and jobs.push(job)', da: 'jobs.shift() og jobs.push(job)' },
-        { en: 'jobs.pop() and jobs.unshift(job)', da: 'jobs.pop() og jobs.unshift(job)' },
-        { en: 'jobs.shift() and jobs.unshift(job)', da: 'jobs.shift() og jobs.unshift(job)' },
-        { en: 'jobs.pop() and jobs.push(job)', da: 'jobs.pop() og jobs.push(job)' },
+        { en: 'jobs.shift() and jobs.push(job)', da: '`jobs.shift()` og `jobs.push(job)`' },
+        { en: 'jobs.pop() and jobs.unshift(job)', da: '`jobs.pop()` og `jobs.unshift(job)`' },
+        { en: 'jobs.shift() and jobs.unshift(job)', da: '`jobs.shift()` og `jobs.unshift(job)`' },
+        { en: 'jobs.pop() and jobs.push(job)', da: '`jobs.pop()` og `jobs.push(job)`' },
       ],
       answer: 0,
       explanation: {
-        en: 'shift() takes the first job, the one that has waited longest, and push() adds to the end. pop() takes from the end and unshift() adds at the front.',
-        da: 'shift() tager den første sag, den der har ventet længst, og push() tilføjer bagerst. pop() tager fra bagenden, og unshift() tilføjer forrest.',
+        en: '`shift()` takes the first job, the one that has waited longest, and `push()` adds to the end. `pop()` takes from the end and `unshift()` adds at the front.',
+        da: '`shift()` tager den første sag, den der har ventet længst, og `push()` tilføjer bagerst. `pop()` tager fra bagenden, og `unshift()` tilføjer forrest.',
       },
     }),
     b.bug({

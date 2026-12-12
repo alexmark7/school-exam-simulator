@@ -245,8 +245,8 @@ export const pool: NotePool = {
       slug: 'rgb-alpha-syntax',
       section: 'RGB',
       prompt: {
-        en: 'Which value writes black at 10% alpha in the modern space syntax?',
-        da: 'Hvilken værdi skriver sort med 10% alfa i den moderne syntaks med mellemrum?',
+        en: 'Which value writes black at 10% alpha in the modern space-separated `rgb()` syntax?',
+        da: 'Hvilken værdi skriver sort med 10 % alfa i den moderne `rgb()`-syntaks med mellemrum?',
       },
       options: [
         { en: 'rgb(0 0 0 / 10%)', da: 'rgb(0 0 0 / 10%)' },
@@ -759,12 +759,12 @@ export const pool: NotePool = {
         { en: 'The pair fails AA for large text.', da: 'Parret består ikke AA for stor tekst.' },
         { en: 'Changing only the text colour can change the ratio.', da: 'Ændring af kun tekstfarven kan ændre forholdet.' },
         { en: 'The ratio is calculated from the relative luminance of both colours.', da: 'Forholdet beregnes ud fra begge farvers relative luminans.' },
-        { en: 'The amber background is exempt because it is decorative.', da: 'Den gule baggrund er undtaget, fordi den er dekorativ.' },
+        { en: 'The amber background is exempt because it is decorative.', da: 'Den ravgule baggrund er undtaget, fordi den er dekorativ.' },
       ],
       answers: [0, 1, 2, 3],
       explanation: {
         en: '2.15:1 is below both the 4.5:1 normal-text and 3:1 large-text thresholds. The ratio is calculated from the relative luminance of the white text and the amber background, so changing either colour changes it. The background is part of the text contrast; it is not exempt merely because it is decorative.',
-        da: '2,15:1 er under både grænsen på 4,5:1 for almindelig tekst og 3:1 for stor tekst. Forholdet beregnes ud fra den relative luminans af den hvide tekst og den gule baggrund, så ændring af en af farverne ændrer det. Baggrunden indgår i tekstkontrasten; den er ikke undtaget, blot fordi den er dekorativ.',
+        da: '2,15:1 er under både grænsen på 4,5:1 for almindelig tekst og 3:1 for stor tekst. Forholdet beregnes ud fra den relative luminans af den hvide tekst og den ravgule baggrund, så ændring af en af farverne ændrer det. Baggrunden indgår i tekstkontrasten; den er ikke undtaget, blot fordi den er dekorativ.',
       },
     }),
     b.single({

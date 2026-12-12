@@ -716,7 +716,7 @@ export const pool: NotePool = {
       section: 'Abstract classes and interfaces in UML',
       prompt: {
         en: 'In the Mermaid class diagram, what does the `*` in `+getArea() double*` mean?',
-        da: 'I Mermaid-klassebetegnelsen, hvad betyder `*` i `+getArea() double*`?',
+        da: 'I Mermaid-klassediagrammet: hvad betyder `*` i `+getArea() double*`?',
       },
       code: 'classDiagram\n    class Shape {\n        <<abstract>>\n        +getArea() double*\n    }',
       options: [

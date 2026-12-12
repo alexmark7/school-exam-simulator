@@ -84,8 +84,8 @@ export const pool: NotePool = {
       options: ['5\ne\no\n', '5\nH\no\nundefined', '4\ne\no\n', '5\ne\nH\n'],
       answer: 0,
       explanation: {
-        en: 'length is 5, index 1 is e, at(-1) counts from the end and gives o. charAt outside the string returns an empty string, so the last line is blank.',
-        da: 'length er 5, indeks 1 er e, at(-1) tæller fra slutningen og giver o. charAt uden for strengen returnerer en tom streng, så den sidste linje er tom.',
+        en: '`length` is `5`, index `1` is `e`, `at(-1)` counts from the end and gives `o`. `charAt` outside the string returns an empty string, so the last line is blank.',
+        da: '`length` er `5`, indeks `1` er `e`, `at(-1)` tæller fra slutningen og giver `o`. `charAt` uden for strengen returnerer en tom streng, så den sidste linje er tom.',
       },
     }),
     b.single({
@@ -160,8 +160,8 @@ export const pool: NotePool = {
       slug: 'index-zero-falsy',
       section: 'Searching',
       prompt: {
-        en: 'Why is if (text.indexOf("Hi")) a bug when text may start with "Hi"?',
-        da: 'Hvorfor er if (text.indexOf("Hi")) en fejl, når text kan starte med "Hi"?',
+        en: 'Why is `if (text.indexOf("Hi"))` a bug when `text` may start with `"Hi"`?',
+        da: 'Hvorfor er `if (text.indexOf("Hi"))` en fejl, når `text` kan starte med `"Hi"`?',
       },
       options: [
         { en: 'indexOf returns 0 for a match at the start, and 0 is falsy.', da: 'indexOf returnerer 0 for et match i starten, og 0 bliver til false i en betingelse.' },
@@ -171,8 +171,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A match at position 0 gives 0, which is falsy, so the condition takes the false branch. A missing substring gives -1, which is truthy, so it takes the true branch. Compare with !== -1, or use includes().',
-        da: 'Et match på position 0 giver 0, som bliver til false, så betingelsen vælger den falske gren. En manglende delstreng giver -1, som er truthy, så den vælger den sande gren. Sammenlign med !== -1, eller brug includes().',
+        en: 'A match at position `0` gives `0`, which is falsy, so the condition takes the false branch. A missing substring gives `-1`, which is truthy, so it takes the true branch. Compare with `!== -1`, or use `includes()`.',
+        da: 'Et match på position `0` giver `0`, som bliver til false, så betingelsen vælger den falske gren. En manglende delstreng giver `-1`, som er truthy, så den vælger den sande gren. Sammenlign med `!== -1`, eller brug `includes()`.',
       },
     }),
     { ...b.multi({

@@ -31,16 +31,16 @@ export const pool: NotePool = {
       slug: 'caption-placement.v2',
       section: 'Caption and headers',
       prompt: {
-        en: 'The caption is after the thead in the table below. Which statement describes the required placement?',
-        da: 'Billedteksten står efter thead i tabellen nedenfor. Hvilket udsagn beskriver den krævede placering?',
+        en: 'The `<caption>` is after the `<thead>` in the table below. Which statement describes the required placement?',
+        da: 'Tabellens `<caption>` står efter `<thead>` nedenfor. Hvor skal den placeres?',
       },
       code: '<table>\n    <thead>\n        <tr><th scope="col">Day</th><th scope="col">Room</th></tr>\n    </thead>\n    <caption>Room availability</caption>\n    <tbody>\n        <tr><th scope="row">Monday</th><td>Closed</td></tr>\n    </tbody>\n</table>',
       language: 'html',
       options: [
-        { en: 'The caption belongs directly inside table, before the other content.', da: 'Billedteksten hører direkte inde i table, før det øvrige indhold.' },
-        { en: 'The caption belongs inside the first tr, before the th cells.', da: 'Billedteksten hører inde i den første tr, før th-cellerne.' },
-        { en: 'The caption belongs directly before the table element.', da: 'Billedteksten hører direkte før table-elementet.' },
-        { en: 'The caption belongs inside the thead group.', da: 'Billedteksten hører inde i thead-gruppen.' },
+        { en: 'The caption belongs directly inside table, before the other content.', da: 'Tabellens `<caption>` skal stå direkte i `<table>`, før det øvrige indhold.' },
+        { en: 'The caption belongs inside the first tr, before the th cells.', da: 'Tabellens `<caption>` skal stå i den første `<tr>`, før `<th>`-cellerne.' },
+        { en: 'The caption belongs directly before the table element.', da: 'Tabellens `<caption>` skal stå lige før `<table>`.' },
+        { en: 'The caption belongs inside the thead group.', da: 'Tabellens `<caption>` skal stå i `<thead>`.' },
       ],
       answer: 0,
       explanation: {

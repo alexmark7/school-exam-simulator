@@ -46,8 +46,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'document.documentElement is the root <html> element, so its tagName is HTML. document.body is the <body> element inside it, so its tagName is BODY. HEAD is a sibling of body, not the body itself.',
-        da: 'document.documentElement er rod-elementet <html>, så dets tagName er HTML. document.body er <body>-elementet inde i det, så dets tagName er BODY. HEAD er et søskende-element til body, ikke body selv.',
+        en: '`document.documentElement` is the root `<html>` element, so its `tagName` is `HTML`. `document.body` is the `<body>` element inside it, so its `tagName` is `BODY`. `HEAD` is a sibling of `body`, not the body itself.',
+        da: '`document.documentElement` er rod-elementet `<html>`, så dets `tagName` er `HTML`. `document.body` er `<body>`-elementet inde i det, så dets `tagName` er `BODY`. `HEAD` er et søskende-element til `body`, ikke `body` selv.',
       },
     }),
     b.matrix({
@@ -61,11 +61,11 @@ export const pool: NotePool = {
         [{ en: 'The paragraph is an element node.', da: 'Afsnittet er en elementnode.' }, 0],
         [{ en: 'The text "Hello " is a text node child of the paragraph.', da: 'Teksten "Hello " er en tekstnode, der er barn af afsnittet.' }, 0],
         [{ en: 'The strong element is a child of the paragraph.', da: 'strong-elementet er et barn af afsnittet.' }, 0],
-        [{ en: 'Text nodes and comments are elements.', da: 'Text nodes og kommentarer er elementer.' }, 1],
+        [{ en: 'Text nodes and comments are elements.', da: 'Tekstnoder og kommentarer er elementer.' }, 1],
       ],
       explanation: {
-        en: 'The DOM tree contains several node types. Elements such as p and strong are element nodes, while text and comments are separate node types.',
-        da: 'DOM-træet indeholder flere slags noder. Elementer som p og strong er elementnoder, mens tekst og kommentarer er andre nodetyper.',
+        en: 'The DOM tree contains several node types. Elements such as `p` and `strong` are element nodes, while text and comments are separate node types.',
+        da: 'DOM-træet indeholder flere slags noder. Elementer som `p` og `strong` er elementnoder, mens tekst og kommentarer er andre nodetyper.',
       },
     }),
 
@@ -222,19 +222,19 @@ export const pool: NotePool = {
       slug: 'innertext-depends-on-layout',
       section: 'Text and HTML',
       prompt: {
-        en: 'A script needs the plain text of an element in a simple, predictable update. Why is textContent usually preferred over innerText?',
-        da: 'Et script skal bruge den rene tekst i et element i en enkel og forudsigelig opdatering. Hvorfor foretrækkes textContent normalt frem for innerText?',
+        en: 'A script needs the plain text of an element in a simple, predictable update. Why is `textContent` usually preferred over `innerText`?',
+        da: 'Et script skal bruge den rene tekst i et element i en enkel og forudsigelig opdatering. Hvorfor foretrækkes `textContent` normalt frem for `innerText`?',
       },
       options: [
-        { en: 'innerText reflects rendered text and can depend on layout.', da: 'innerText afspejler den renderede tekst og kan afhænge af layout.' },
+        { en: 'innerText reflects rendered text and can depend on layout.', da: 'innerText afspejler den gengivne tekst og kan afhænge af layout.' },
         { en: 'innerText parses HTML, while textContent does not.', da: 'innerText parser HTML, mens textContent ikke gør.' },
         { en: 'textContent returns a NodeList of text nodes.', da: 'textContent returnerer en NodeList af tekstnoder.' },
         { en: 'innerText can only be read, never assigned.', da: 'innerText kan kun læses, aldrig tildeles.' },
       ],
       answer: 0,
       explanation: {
-        en: 'innerText is concerned with rendered text and layout, so it is less predictable. textContent gives the text content directly and is usually the right choice for updates.',
-        da: 'innerText handler om renderede tekst og layout og er derfor mindre forudsigelig. textContent giver tekstindholdet direkte og er normalt det rigtige valg ved opdateringer.',
+        en: '`innerText` is concerned with rendered text and layout, so it is less predictable. `textContent` gives the text content directly and is usually the right choice for updates.',
+        da: '`innerText` handler om gengivet tekst og layout og er derfor mindre forudsigelig. `textContent` giver tekstindholdet direkte og er normalt det rigtige valg ved opdateringer.',
       },
     }),
 
@@ -254,8 +254,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '.value reads the current state, which the user changed to Sam. The value attribute still represents the initial/default value Alex.',
-        da: '.value læser den aktuelle tilstand, som brugeren ændrede til Sam. Attributten value repræsenterer stadig den oprindelige/standardværdi Alex.',
+        en: '`.value` reads the current state, which the user changed to `Sam`. The `value` attribute still represents the initial/default value `Alex`.',
+        da: '`.value` læser den aktuelle tilstand, som brugeren ændrede til `Sam`. Attributten `value` repræsenterer stadig den oprindelige/standardværdi `Alex`.',
       },
     }),
     b.typed({
@@ -271,8 +271,8 @@ export const pool: NotePool = {
       codeCheck:
         'const attributes = {};\nconst link = {\n  setAttribute: (name, value) => { attributes[name] = value; },\n  getAttribute: (name) => attributes[name] ?? null,\n};\n{{answer}}\nif (attributes.href !== "/details") throw new Error("href attribute not set");',
       explanation: {
-        en: 'setAttribute writes an attribute with a name and a string value. Assigning link.href would also reflect the content attribute, but the property resolves to an absolute URL; setAttribute keeps the value exactly as written.',
-        da: 'setAttribute skriver en attribut med et navn og en strengværdi. At tildele link.href ville også afspejle indholdsattributten, men egenskaben udregner en absolut URL; setAttribute beholder værdien præcis som skrevet.',
+        en: 'Both `link.setAttribute("href", "/details")` and `link.href = "/details"` write the attribute value `/details`. Reading `link.href` resolves it to an absolute URL, while `link.getAttribute("href")` returns `/details`.',
+        da: 'Både `link.setAttribute("href", "/details")` og `link.href = "/details"` skriver attributværdien `/details`. Når du læser `link.href`, får du en absolut URL. `link.getAttribute("href")` returnerer `/details`.',
       },
     }),
     b.matrix({
@@ -316,8 +316,8 @@ export const pool: NotePool = {
       slug: 'toggle-return-value',
       section: 'Classes and styles',
       prompt: {
-        en: 'Assume panel is an existing element. It does not have the class "selected" at first. What do the two console.log statements print, in order?',
-        da: 'Antag, at panel er et eksisterende element. Det har først ikke klassen "selected". Hvad udskriver de to console.log-kald, i rækkefølge?',
+        en: 'Assume `panel` is an existing element. It does not have the class `"selected"` at first. What do the two `console.log` statements print, in order?',
+        da: 'Antag, at `panel` er et eksisterende element. Det har først ikke klassen `"selected"`. Hvad udskriver de to `console.log`-kald, i rækkefølge?',
       },
       code: 'panel.classList.toggle("selected");\nconsole.log(panel.classList.contains("selected"));\npanel.classList.toggle("selected");\nconsole.log(panel.classList.contains("selected"));',
       options: [
@@ -336,8 +336,8 @@ export const pool: NotePool = {
       slug: 'inline-style-versus-computed',
       section: 'Classes and styles',
       prompt: {
-        en: 'Assume panel is an existing element and the stylesheet is loaded. A stylesheet sets a background colour, and the code has not set an inline style. Which call reads the colour that the cascade actually applied?',
-        da: 'Antag, at panel er et eksisterende element, og at stylesheetet er indlæst. Et stylesheet sætter en baggrundsfarve, og koden har ikke sat en inline style. Hvilket kald læser den farve, som cascaden faktisk anvendte?',
+        en: 'Assume `panel` is an existing element and the stylesheet is loaded. A stylesheet sets a background colour, and the code has not set an inline style. Which call reads the colour that the cascade actually applied?',
+        da: 'Antag, at `panel` er et eksisterende element, og at stylesheetet er indlæst. Et stylesheet sætter en baggrundsfarve, og koden har ikke sat en inline style. Hvilket kald læser den farve, som cascaden faktisk anvendte?',
       },
       options: [
         { en: 'getComputedStyle(panel).backgroundColor', da: 'getComputedStyle(panel).backgroundColor' },
@@ -361,16 +361,16 @@ export const pool: NotePool = {
       answer: 0,
       run: 'const document = { createElement: () => ({ textContent: "", children: [], append(child) { this.children.push(child); }, prepend(child) { this.children.unshift(child); } }) };\nconst list = document.createElement("ul");\nconst book = document.createElement("li");\nbook.textContent = "Book";\nconst pen = document.createElement("li");\npen.textContent = "Pen";\nlist.append(book);\nlist.prepend(pen);\nconsole.log(list.children.map((child) => child.textContent).join(""));',
       explanation: {
-        en: 'append adds book at the end, and prepend puts pen before it. The list text is therefore Pen followed by Book, with no separator.',
-        da: 'append tilføjer book sidst, og prepend sætter pen foran. Listens tekst er derfor Pen efterfulgt af Book uden separator.',
+        en: '`append` adds `book` at the end, and `prepend` puts `pen` before it. The list text is therefore `Pen` followed by `Book`, with no separator.',
+        da: '`append` tilføjer `book` sidst, og `prepend` sætter `pen` foran. Listens tekst er derfor `Pen` efterfulgt af `Book` uden separator.',
       },
     }),
     b.bug({
       slug: 'append-moves-instead-of-copy',
       section: 'Creating and removing elements',
       prompt: {
-        en: 'item is an existing element in the first list, and secondList is an existing list. The code should add a copy of item to secondList, but item disappears from the first list. Mark the line that should create a copy instead of reusing the same node.',
-        da: 'item er et eksisterende element i den første liste, og secondList er en eksisterende liste. Koden skal tilføje en kopi af item til secondList, men item forsvinder fra den første liste. Markér linjen, der skulle oprette en kopi i stedet for at genbruge den samme node.',
+        en: '`item` is an existing element in the first list, and `secondList` is an existing list. The code should add a copy of `item` to `secondList`, but `item` disappears from the first list. Mark the line that should create a copy instead of reusing the same node.',
+        da: '`item` er et eksisterende element i den første liste, og `secondList` er en eksisterende liste. Koden skal tilføje en kopi af `item` til `secondList`, men `item` forsvinder fra den første liste. Markér linjen, der skulle oprette en kopi i stedet for at genbruge den samme node.',
       },
       code: 'const copy = item;\nsecondList.append(copy);',
       line: 1,
@@ -383,8 +383,8 @@ export const pool: NotePool = {
       slug: 'clonenode-listeners',
       section: 'Creating and removing elements',
       prompt: {
-        en: 'A button has a click listener added with addEventListener. The code clones it with cloneNode(true). What does the clone have?',
-        da: 'En knap har en click-listener tilføjet med addEventListener. Koden kloner den med cloneNode(true). Hvad har klonen?',
+        en: 'A button has a click listener added with `addEventListener`. The code clones it with `cloneNode(true)`. What does the clone have?',
+        da: 'En knap har en click-listener tilføjet med `addEventListener`. Koden kloner den med `cloneNode(true)`. Hvad har klonen?',
       },
       options: [
         { en: 'The same markup subtree, but not the listener', da: 'Det samme markup-undertræ, men ikke listeneren' },
@@ -394,8 +394,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'cloneNode(true) copies the element and its descendants, but listeners registered with addEventListener are not copied.',
-        da: 'cloneNode(true) kopierer elementet og dets efterkommere, men lyttere tilføjet med addEventListener kopieres ikke.',
+        en: '`cloneNode(true)` copies the element and its descendants, but listeners registered with `addEventListener` are not copied.',
+        da: '`cloneNode(true)` kopierer elementet og dets efterkommere, men lyttere tilføjet med `addEventListener` kopieres ikke.',
       },
     }),
     b.match({
@@ -547,16 +547,16 @@ export const pool: NotePool = {
         { en: 'Runs too early', da: 'Kører for tidligt' },
       ],
       explanation: {
-        en: 'defer, module scripts, a position after the markup and DOMContentLoaded all wait until the element exists. A plain script in head runs immediately.',
-        da: 'defer, module-scripts, en placering efter markupen og DOMContentLoaded venter alle, indtil elementet findes. Et almindeligt script i head kører med det samme.',
+        en: '`defer`, module scripts, a position after the markup and `DOMContentLoaded` all wait until the element exists. A plain script in `head` runs immediately.',
+        da: '`defer`, module-scripts, en placering efter markupen og `DOMContentLoaded` venter alle, indtil elementet findes. Et almindeligt script i `head` kører med det samme.',
       },
     }),
     b.single({
       slug: 'null-has-two-causes',
       section: 'Script timing',
       prompt: {
-        en: 'querySelector(".card") returns null. Which two explanations should be checked?',
-        da: 'querySelector(".card") returnerer null. Hvilke to forklaringer skal undersøges?',
+        en: '`querySelector(".card")` returns `null`. Which two explanations should be checked?',
+        da: '`querySelector(".card")` returnerer `null`. Hvilke to forklaringer skal undersøges?',
       },
       options: [
         { en: 'The selector is wrong, or the code ran before the element was parsed.', da: 'Selektoren er forkert, eller koden kørte før elementet blev parset.' },
@@ -566,8 +566,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A null result can mean a wrong selector or code that ran too early. Check the selector and the script’s timing before changing anything else.',
-        da: 'Et null-resultat kan betyde en forkert selektor eller kode, der kørte for tidligt. Kontrollér selektoren og hvornår scriptet kører, før noget andet ændres.',
+        en: 'A `null` result can mean a wrong selector or code that ran too early. Check the selector and the script’s timing before changing anything else.',
+        da: 'Et `null`-resultat kan betyde en forkert selektor eller kode, der kørte for tidligt. Kontrollér selektoren og hvornår scriptet kører, før noget andet ændres.',
       },
     }),
     b.typed({
@@ -582,8 +582,8 @@ export const pool: NotePool = {
       alternatives: ['defer=""'],
       language: 'html',
       explanation: {
-        en: 'The defer attribute tells the browser to download the script and run it after parsing, before DOMContentLoaded. A module script has similar timing.',
-        da: 'Attributten defer fortæller browseren at hente scriptet og køre det efter parsing, før DOMContentLoaded. Et module-script kører på samme måde.',
+        en: 'The `defer` attribute tells the browser to download the script and run it after parsing, before `DOMContentLoaded`. A module script has similar timing.',
+        da: 'Attributten `defer` fortæller browseren at hente scriptet og køre det efter parsing, før `DOMContentLoaded`. Et module-script kører på samme måde.',
       },
     }),
   ],

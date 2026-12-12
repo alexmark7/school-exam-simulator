@@ -311,6 +311,18 @@ export function poolBuilder(courseId: string, noteId: string, topicIds: string[]
       };
     },
 
+    revisedTyped(args: TypedArgs, prompt: T, extraAlternatives: string[]): CodeCompletionQuestion[] {
+      return [
+        { ...this.typed(args), retired: true },
+        this.typed({
+          ...args,
+          slug: `${args.slug}-v2`,
+          prompt,
+          alternatives: [...(args.alternatives ?? []), ...extraAlternatives],
+        }),
+      ];
+    },
+
     tokens(args: TokensArgs): CodeCompletionQuestion {
       const common = base(args, args.prompt);
       const tokens = args.tokens.map((label, index) => ({ id: `token-${index + 1}`, label }));

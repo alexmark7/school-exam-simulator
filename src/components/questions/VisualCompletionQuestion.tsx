@@ -80,8 +80,8 @@ export function VisualCompletionQuestion({
     columns = Math.max(columns, cell.column + (isUsableSpan(cell.columnSpan) ? cell.columnSpan : 1));
   });
 
-  const place = (cellId: string, tileId: string) => {
-    const result = assignPlacement(record, { direction: 'zone-keyed', reuseAllowed: false }, cellId, tileId);
+  const place = (cellId: string, tileId: string, from?: string) => {
+    const result = assignPlacement(record, { direction: 'zone-keyed', reuseAllowed: false }, cellId, tileId, from);
     onChange(writeAnswerRecord(result.record));
     const placedTile = tileById.get(tileId);
     selection.announce(
@@ -106,7 +106,7 @@ export function VisualCompletionQuestion({
       return;
     }
     event.preventDefault();
-    place(cellId, tileId);
+    place(cellId, tileId, from || undefined);
   };
   const remove = (cellId: string) => {
     const removed = removeZoneAssignment(record, cellId);

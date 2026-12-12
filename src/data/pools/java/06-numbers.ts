@@ -190,7 +190,7 @@ export const pool: NotePool = {
       },
       code: "char initials = 'AB';\nSystem.out.println(initials);",
       options: [
-        { en: 'It does not compile, because a char holds exactly one character.', da: 'Koden kan ikke kompileres: Et `char`-literal må kun repræsentere én UTF-16-kodeenhed.' },
+        { en: 'It does not compile, because a char holds exactly one character.', da: 'Den kan ikke kompilere, fordi en char kun kan indeholde ét tegn.' },
         { en: 'It prints AB.', da: 'Den udskriver AB.' },
         { en: 'It prints A and ignores the B.', da: 'Den udskriver A og ignorerer B.' },
         { en: 'It prints 65.', da: 'Den udskriver 65.' },

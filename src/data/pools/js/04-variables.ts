@@ -18,8 +18,8 @@ export const pool: NotePool = {
       options: ['undefined\n15', 'null\n15', '0\n15', 'undefined\nundefined'],
       answer: 0,
       explanation: {
-        en: 'let total; initializes total to undefined. The assignment sets it to 10, then += 5 raises it to 15.',
-        da: 'let total; giver total startværdien undefined. Tildelingen sætter total til 10, og += 5 hæver værdien til 15.',
+        en: '`let total;` initializes `total` to `undefined`. The assignment sets it to `10`, then `+= 5` raises it to `15`.',
+        da: '`let total;` giver `total` startværdien `undefined`. Tildelingen sætter `total` til `10`, og `+= 5` hæver værdien til `15`.',
       },
     }),
     b.single({

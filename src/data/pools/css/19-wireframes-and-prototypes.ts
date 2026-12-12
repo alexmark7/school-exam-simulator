@@ -52,7 +52,7 @@ export const pool: NotePool = {
       section: 'Fidelity',
       prompt: {
         en: "Tomorrow morning the team must test a new order of the form's fields, and the test may force several changes during the session. Which fidelity fits?",
-        da: 'I morgen tidligt skal teamet teste en ny rækkefølge af formularens felter, og testen kan tvinge til flere ændringer undervejs. Hvilket fidelity-niveau passer?',
+        da: 'I morgen tidligt skal teamet teste en ny rækkefølge af formularens felter, og testen kan kræve flere ændringer undervejs. Hvilket fidelity-niveau passer?',
       },
       options: [
         {
@@ -209,7 +209,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'The flow starts with the empty and completed form, reaches submit, then branches: failure leads to the error and a corrected form; success leads to the confirmation. The submit step is the branch point, not a visual state of its own.',
-        da: 'Flowet starter med den tomme og den udfyldte formular, når send og forgrener sig derefter: fejl fører til fejltilstanden og en rettet formular; succes fører til bekræftelsen. Send-trinnet er forgreningspunktet, ikke en visuel tilstand i sig selv.',
+        da: 'Flowet starter med den tomme og den udfyldte formular, går videre til send-trinnet og forgrener sig derefter: fejl fører til fejltilstanden og en rettet formular; succes fører til bekræftelsen. Send-trinnet er forgreningspunktet, ikke en visuel tilstand i sig selv.',
       },
     }),
     b.single({
@@ -645,7 +645,7 @@ export const pool: NotePool = {
         },
         {
           en: 'The exact border-radius of the inputs.',
-          da: 'Inputfælternes præcise border-radius.',
+          da: 'Inputfelternes præcise border-radius.',
         },
         {
           en: 'The exact transition animation between the layouts.',

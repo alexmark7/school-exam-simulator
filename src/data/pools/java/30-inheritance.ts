@@ -693,7 +693,7 @@ export const pool: NotePool = {
       section: 'Method Overriding',
       prompt: {
         en: 'Parent should keep display() unchangeable, but this code does not compile. Mark the line with the bug.',
-        da: 'Parent skal holde display() uforanderlig, men koden kompilerer ikke. Markér linjen med fejlen.',
+        da: 'Parent skal gøre display() final, men koden kompilerer ikke. Markér linjen med fejlen.',
       },
       code: 'class Parent {\n    public final void display() {\n        System.out.println("Parent");\n    }\n}\n\nclass Child extends Parent {\n    @Override\n    public void display() {\n        System.out.println("Child");\n    }\n}',
       line: 9,

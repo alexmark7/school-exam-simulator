@@ -354,7 +354,7 @@ export const pool: NotePool = {
         section: 'Describing a Finding',
         prompt: {
           en: 'Does each review note contain a complete finding: observation, consequence and principle?',
-          da: 'Indeholder hver anmeldelse et fuldstændigt fund: observation, konsekvens og princip?',
+          da: 'Indeholder hvert evalueringsnotat et fuldstændigt fund med observation, konsekvens og princip?',
         },
         rows: [
           [
@@ -385,8 +385,8 @@ export const pool: NotePool = {
           { en: 'Incomplete', da: 'Ufuldstændigt' },
         ],
         explanation: {
-          en: 'Retired: this row said required fields could be submitted empty, but native browser validation blocks submission when they are empty. The replacement tests a genuinely missing required constraint.',
-          da: 'Udgået: denne række påstod, at obligatoriske felter kunne indsendes tomme, men browserens native validering blokerer indsendelsen. Erstatningen tester en manglende required-begrænsning.',
+          en: 'The first note contains all three parts, which is why its saved key marks it complete. When a form uses built-in validation, an enabled submit button still triggers validation. The browser blocks submission if a `required` field is empty.',
+          da: 'Det første notat indeholder alle tre dele og er derfor markeret som fuldstændigt i det gemte facit. Når formularen bruger indbygget validering, udløser en aktiv indsendelsesknap stadig valideringen. Browseren blokerer indsendelsen, hvis et felt med `required` er tomt.',
         },
       }),
       retired: true,
@@ -396,7 +396,7 @@ export const pool: NotePool = {
       section: 'Describing a Finding',
       prompt: {
         en: 'Classify each review note: does it contain an observation, its consequence for the user, and the relevant principle?',
-        da: 'Klassificér hver anmeldelse: indeholder den en observation, dens konsekvens for brugeren og det relevante princip?',
+        da: 'Vurdér, om hvert evalueringsnotat indeholder en observation, dens konsekvens for brugeren og det relevante princip.',
       },
       rows: [
         [
@@ -597,7 +597,7 @@ export const pool: NotePool = {
           0,
         ],
         [
-          { en: 'Agreement with a heuristic proves that the interface is usable.', da: 'Enighed med en heuristik beviser, at grænsefladen er brugbar.' },
+          { en: 'Agreement with a heuristic proves that the interface is usable.', da: 'Overensstemmelse med en heuristik beviser, at grænsefladen er brugbar.' },
           1,
         ],
         [

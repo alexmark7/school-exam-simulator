@@ -1,5 +1,6 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { assignPlacement } from '../../src/components/questions/drag-state';
 import { gradeQuestion } from '../../src/core/grading/grader';
 import { pool as tables } from '../../src/data/pools/html/11-tables';
 import { pool as textAndSemantics } from '../../src/data/pools/html/07-text-and-semantics';
@@ -17,6 +18,20 @@ const categorisationQ = findWeb1Question('web1.p01.q01', 'categorisation');
 const nestingQ = findWeb1Question('web1.p01.q04', 'code-completion');
 const tableQ = findWeb1Question('web1.p01.q05', 'code-completion');
 const visualCompletionQ = findWeb1Question('web1.p10.q01', 'visual-completion');
+
+describe('shared placement arithmetic', () => {
+  it('swaps the dragged copy in a reusable question and keeps other copies in place', () => {
+    expect(
+      assignPlacement(
+        { first: 'answer-a', second: 'answer-b', third: 'answer-a' },
+        { direction: 'zone-keyed', reuseAllowed: true },
+        'second',
+        'answer-a',
+        'first',
+      ).record,
+    ).toEqual({ first: 'answer-b', second: 'answer-a', third: 'answer-a' });
+  });
+});
 
 /** Selects a bank tile with the pointer, then activates a zone with the given key. */
 async function selectAndPlace(
@@ -115,6 +130,31 @@ describe('matching interactions (one-to-one)', () => {
     expect(rendered.latestAnswer()).toEqual({ 'frag-mailto': 'target-page' });
     expect(screen.getByRole('status').textContent).toMatch(/Moved/);
     expect(screen.getByRole('button', { name: pageZone }).textContent).toBe('Drop or place an answer here');
+  });
+
+  it('swaps two placed answers when one is dragged onto the other', () => {
+    const rendered = renderQuestion(matchingQ, {
+      answer: { 'frag-schedule': 'target-page', 'frag-mailto': 'target-email' },
+    });
+    const source = screen.getByRole('button', { name: pageZone });
+    const destination = screen.getByRole('button', {
+      name: 'Answer area for href="mailto:info@webdevsummit.com"',
+    });
+    const dataTransfer = makeDataTransfer();
+
+    fireEvent.dragStart(source, { dataTransfer });
+    fireEvent.drop(destination, { dataTransfer });
+
+    expect(rendered.latestAnswer()).toEqual({
+      'frag-schedule': 'target-email',
+      'frag-mailto': 'target-page',
+    });
+    expect(screen.getByRole('button', { name: pageZone }).textContent).toBe(
+      'Opens the default email application',
+    );
+    expect(screen.getByRole('button', { name: 'Answer area for href="mailto:info@webdevsummit.com"' }).textContent)
+      .toBe('Navigates to another page on the same website');
+    expect(screen.getByRole('status')).toHaveTextContent('Swapped');
   });
 
   it('removes a placed answer with Delete, Backspace, and the Remove button', async () => {
@@ -217,7 +257,7 @@ describe('categorisation interactions', () => {
     expect(rendered.latestAnswer()).toEqual({ 'tile-div': 'category-semantic' });
     const semantic = rendered.container.querySelector('[data-category-id="category-semantic"]');
     expect(semantic).not.toBeNull();
-    expect(within(semantic as HTMLElement).getByText('<div>')).toBeInTheDocument();
+    expect(semantic?.querySelector('.placed-tile-label')).toHaveTextContent('<div>');
   });
 
   it('moves a tile between categories without leaving a copy behind', async () => {

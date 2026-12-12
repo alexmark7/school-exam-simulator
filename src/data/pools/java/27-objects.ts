@@ -1728,8 +1728,8 @@ public class Main {
     }
 }`,
       explanation: {
-        en: 'Calling an instance method on null throws a NullPointerException, so guard the call with a null check. text != null and null != text mean the same thing. Looking up a static method through a null reference does not itself dereference it.',
-        da: 'At kalde en instansmetode på null kaster en NullPointerException, så vagt kaldet med et null-tjek. text != null og null != text betyder det samme. At slå en statisk metode op gennem en null-reference derefererer ikke referencen i sig selv.',
+        en: 'Calling an instance method on null throws a NullPointerException, so guard the call with a null check. text != null and null != text mean the same thing.',
+        da: 'At kalde en instansmetode på null kaster en NullPointerException, så vagt kaldet med et null-tjek. text != null og null != text betyder det samme.',
       },
     }),
     b.single({
@@ -1795,8 +1795,8 @@ public class Main {
         [{ en: 'A reference field can be initialised with a useful object, like new ArrayList<>(), to avoid null.', da: 'Et referencefelt kan initialiseres med et nyttigt objekt, som new ArrayList<>(), for at undgå null.' }, 0],
       ],
       explanation: {
-        en: 'Reference fields default to null, but local variables must be assigned before use. Calling an instance method on null is a run-time NullPointerException, so guard or initialise where needed. Looking up a static method through a null reference does not itself dereference it.',
-        da: 'Referencefelter har null som standard, men lokale variabler skal tildeles, før de bruges. At kalde en instansmetode på null giver en NullPointerException ved kørsel, så vagt eller initialisér, hvor det er nødvendigt. At slå en statisk metode op gennem en null-reference derefererer ikke referencen i sig selv.',
+        en: 'Reference fields default to null, but local variables must be assigned before use. Calling an instance method on null is a run-time NullPointerException, so guard or initialise where needed.',
+        da: 'Referencefelter har null som standard, men lokale variabler skal tildeles, før de bruges. At kalde en instansmetode på null giver en NullPointerException ved kørsel, så vagt eller initialisér, hvor det er nødvendigt.',
       },
     }),
     retire(b.multi({

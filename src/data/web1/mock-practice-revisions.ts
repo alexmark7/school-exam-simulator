@@ -17,7 +17,7 @@ const revisions: Readonly<Record<string, Revision>> = {
 </section>`,
     prompt: {
       en: 'Assume there are no other author styles. Which of the four declarations sets a value that the paragraph inherits from the section?',
-      da: 'Antag, at der ikke er andre typografiregler fra forfatteren. Hvilken af de fire deklarationer angiver en værdi, som afsnittet arver fra sektionen?',
+      da: 'Antag, at der ikke er andre forfatterstile. Hvilken af de fire deklarationer angiver en værdi, som afsnittet arver fra sektionen?',
     },
     explanation: {
       en: 'The paragraph inherits `color: teal`, so its text is teal. Only the section gets the declared `width`, `padding`, and `border`.',

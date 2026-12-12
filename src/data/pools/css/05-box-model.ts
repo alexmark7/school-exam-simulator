@@ -258,8 +258,8 @@ export const pool: NotePool = {
       slug: 'global-box-sizing-reset',
       section: '`box-sizing`',
       prompt: {
-        en: 'Complete the reset so declared widths and heights include the padding and borders of elements and their ::before and ::after pseudo-elements.',
-        da: 'Udfyld nulstillingen, så angiven bredde og højde omfatter padding og kanter på elementer og deres ::before- og ::after-pseudoelementer.',
+        en: 'Complete the reset so declared widths and heights include the `padding` and border areas of elements and their `::before` and `::after` pseudo-elements.',
+        da: 'Udfyld nulstillingen, så angiven bredde og højde omfatter `padding` og kanter på elementer og deres `::before`- og `::after`-pseudoelementer.',
       },
       code: '*,\n*::before,\n*::after {\n    box-sizing: {{sizing}};\n}',
       tokens: ['border-box', 'content-box', 'margin-box', 'fit-content'],
@@ -360,7 +360,7 @@ export const pool: NotePool = {
           { code: 'min-content' },
           {
             en: 'The narrowest size, using available wrap opportunities',
-            da: 'Den smalleste st\u00f8rrelse, med de tilg\u00e6ngelige muligheder for at dele linjer brugt',
+            da: 'Den mindste st\u00f8rrelse, n\u00e5r alle tilg\u00e6ngelige linjeskift er brugt',
           },
         ],
         [

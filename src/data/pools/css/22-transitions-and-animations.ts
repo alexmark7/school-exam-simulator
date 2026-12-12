@@ -141,8 +141,8 @@ export const pool: NotePool = {
       slug: 'transition-all-pitfall-v2',
       section: 'Transition syntax',
       prompt: {
-        en: 'Only the background should fade when .is-busy is added, but the panel also grows. Which change limits the transition to the background?',
-        da: 'Kun baggrunden skal tone frem, når .is-busy tilføjes, men panelet vokser også. Hvilken ændring begrænser overgangen til baggrunden?',
+        en: 'Only the background should fade when `.is-busy` is added, but the panel also grows. Which change limits the transition to the background?',
+        da: 'Kun baggrunden skal tone frem, når `.is-busy` tilføjes, men panelet vokser også. Hvilken ændring begrænser overgangen til baggrunden?',
       },
       code: '.panel {\n  width: 12rem;\n  background: #ffffff;\n  transition: all 200ms ease;\n}\n\n.panel.is-busy {\n  width: 16rem;\n  background: #fee2e2;\n}',
       language: 'css',
@@ -166,8 +166,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'transition: all watches every animatable property, including width, so the panel grows and fades. Naming background-color keeps the width change immediate. transition: none removes all animation, 0ms makes it instant, and width would animate the wrong property.',
-        da: 'transition: all følger alle animerbare egenskaber, herunder width, så panelet både vokser og toner. Navngivning af background-color holder breddeændringen øjeblikkelig. transition: none fjerner al animation, 0ms gør den øjeblikkelig, og width ville animere den forkerte egenskab.',
+        en: '`transition: all` watches every animatable property, including `width`, so the panel grows and fades. Naming `background-color` keeps the width change immediate. `transition: none` removes all animation, 0ms makes it instant, and `width` would animate the wrong property.',
+        da: '`transition: all` følger alle animerbare egenskaber, herunder `width`, så panelet både vokser og toner. Navngivning af `background-color` holder breddeændringen øjeblikkelig. `transition: none` fjerner al animation, 0ms gør den øjeblikkelig, og `width` ville animere den forkerte egenskab.',
       },
     }),
     retire(b.matrix({
@@ -867,7 +867,7 @@ export const pool: NotePool = {
       language: 'css',
       explanation: {
         en: 'The media query uses the feature prefers-reduced-motion with the value reduce. Inside it, transitions and animations can be turned off while the states and content remain available.',
-        da: 'Media queryen bruger featuren prefers-reduced-motion med værdien reduce. Indeni kan overgange og animationer slås fra, mens tilstande og indhold stadig er tilgængeligt.',
+        da: 'Media queryen bruger featuren prefers-reduced-motion med værdien reduce. Indeni kan overgange og animationer slås fra, mens tilstande og indhold stadig er tilgængelige.',
       },
     }), retired: true },
     b.typed({
@@ -973,7 +973,7 @@ export const pool: NotePool = {
         [
           {
             en: 'With reduced motion, states and content should remain available.',
-            da: 'Med reduceret bevægelse skal tilstande og indhold forblive tilgængeligt.',
+            da: 'Med reduceret bevægelse skal tilstande og indhold forblive tilgængelige.',
           },
           0,
         ],
@@ -994,7 +994,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'Reduced motion removes non-essential movement while keeping state and content available. Meaningful feedback must not depend on animation alone, and continuous movement should be controllable.',
-        da: 'Reduceret bevægelse fjerner unødig bevægelse, mens tilstand og indhold forbliver tilgængeligt. Betydningsfuld feedback må ikke afhænge af animation alene, og vedvarende bevægelse bør kunne kontrolleres.',
+        da: 'Reduceret bevægelse fjerner unødig bevægelse, mens tilstand og indhold forbliver tilgængelige. Betydningsfuld feedback må ikke afhænge af animation alene, og vedvarende bevægelse bør kunne kontrolleres.',
       },
     }),
   ],

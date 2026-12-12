@@ -70,7 +70,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'Class names use PascalCase: every word starts with a capital letter, with no underscores. orderManager and myApp are camelCase — the style used for variables and methods — and Car_Park contains an underscore.',
-        da: 'Klassenavne bruger PascalCase: hvert ord starter med et stort bogstav, og der er ingen understreger. orderManager og myApp er camelCase — stilen for variabler og metoder — og Car_Park indeholder en understreg.',
+        da: 'Klassenavne bruger PascalCase: hvert ord starter med et stort bogstav, og der er ingen understregninger. orderManager og myApp er camelCase — stilen for variabler og metoder — og Car_Park indeholder en understregning.',
       },
     }),
 

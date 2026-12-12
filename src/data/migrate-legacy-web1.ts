@@ -1,5 +1,6 @@
 import legacyWeb1ExamData from '../../reference/web1/source/web1_exam_data.json';
 import type { Question } from '../domain/types';
+import { WEB1_ANSWER_KEY_NOTES } from './web1/answer-key-notes';
 
 /**
  * Legacy WEB1 data view and migration fidelity checks.
@@ -185,7 +186,7 @@ function slotIdsInOrder(question: Question): string[] {
 
 /**
  * Verifies that the canonical bank preserved the legacy source:
- * - pages and questions in the same order with the same prompts;
+ * - pages and questions in the same order, with only documented prompt clarifications;
  * - every legacy option label present on the canonical question (unless the
  *   decision records that the labels became structured tile metadata);
  * - every legacy positional key resolving to the same answer through stable IDs;
@@ -211,7 +212,8 @@ export function checkWeb1MigrationFidelity(canonicalQuestions: Question[]): Web1
         return;
       }
 
-      if (canonical.prompt !== legacy.prompt) {
+      const expectedPrompt = WEB1_ANSWER_KEY_NOTES[canonical.id]?.prompt ?? legacy.prompt;
+      if (canonical.prompt !== expectedPrompt) {
         findings.push({
           legacyPath,
           message: `Prompt wording changed: legacy "${legacy.prompt}" vs canonical "${canonical.prompt}".`,

@@ -423,7 +423,8 @@ describe('reconstructed WEB1 exam', () => {
     const strip = (question: Question) => {
       const copy = { ...question };
       delete copy.retired;
-      return copy;
+      // Display copy may be corrected without changing anything that determines the grade.
+      return { ...copy, prompt: undefined, explanation: undefined };
     };
     // Danish is display-only, so the frozen exam ignores it.
     const withoutDanish = (key: string, value: unknown) => (/Da$/.test(key) ? undefined : value);
@@ -432,7 +433,7 @@ describe('reconstructed WEB1 exam', () => {
         JSON.stringify(resolveExamQuestions(fixture.exam, web1().questionBanks).map(strip)),
         withoutDanish,
       ),
-    ).toEqual(JSON.parse(JSON.stringify(fixture.questions), withoutDanish));
+    ).toEqual(JSON.parse(JSON.stringify((fixture.questions as Question[]).map(strip)), withoutDanish));
 
     const exam = examOf(web1(), 'web1.reconstructed.exam');
     const pages = fixture.exam.pages.map((page: Exam['pages'][number]) => ({

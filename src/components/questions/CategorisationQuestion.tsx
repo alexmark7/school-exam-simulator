@@ -13,6 +13,7 @@ import {
 } from './drag-state';
 import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
 import { FormattedText } from './FormattedText';
+import { englishLabel } from './danish';
 import { plainLabel } from './code-syntax';
 
 /**
@@ -38,8 +39,8 @@ export function CategorisationQuestion({
   const selection = useDragSelection();
   const review = mode === 'review' ? feedback : undefined;
 
-  const categoryLabels = new Map(question.categories.map((category) => [category.id, category.label]));
-  const tileLabels = new Map(question.tiles.map((tile) => [tile.id, tile.label]));
+  const categoryLabels = new Map(question.categories.map(({ id, label, labelDa }) => [id, englishLabel(label, labelDa)]));
+  const tileLabels = new Map(question.tiles.map(({ id, label, labelDa }) => [id, englishLabel(label, labelDa)]));
   const tileById = new Map(question.tiles.map((tile) => [tile.id, tile]));
 
   const placedIn = (categoryId: string) =>
@@ -103,7 +104,7 @@ export function CategorisationQuestion({
               </h4>
               <ZoneButton
                 zoneId={category.id}
-                name={`Category ${plainLabel(category.label)}`}
+                name={`Category ${plainLabel(categoryLabels.get(category.id) ?? category.label)}`}
                 occupied={placed.length > 0}
                 removable={false}
                 hasSelection={selection.selectedItemId !== null}
@@ -141,7 +142,7 @@ export function CategorisationQuestion({
                       >
                         <Bilingual className="placed-tile-label" en={tile.label} da={tile.labelDa} formatCode />
                         <RemoveButton
-                          name={`Return ${plainLabel(tile.label)} to the tile bank`}
+                          name={`Return ${plainLabel(tileLabels.get(tile.id) ?? tile.label)} to the tile bank`}
                           onRemove={() => returnToBank(tile.id)}
                         >
                           Return to bank
@@ -180,7 +181,7 @@ export function CategorisationQuestion({
                   labelDa={tile.labelDa}
                   selected={selection.selectedItemId === tile.id}
                   usedSomewhere={used}
-                  onSelect={() => selection.select(tile.id, tile.label)}
+                  onSelect={() => selection.select(tile.id, tileLabels.get(tile.id) ?? tile.label)}
                   onCancel={selection.cancel}
                   onDragStart={(event) => drag.startFromBank(event, tile.id)}
                 />

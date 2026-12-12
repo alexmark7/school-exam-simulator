@@ -324,15 +324,15 @@ export const pool: NotePool = {
       slug: 'unescaped-br-sample',
       section: 'Code, input, and output',
       prompt: {
-        en: 'The page should show <br> as text, but the browser inserts a line break. Mark the line that causes it.',
-        da: 'Siden skal vise <br> som tekst, men browseren indsætter et linjeskift. Markér linjen, der giver linjeskiftet.',
+        en: 'The page should show `<br>` as text, but the browser inserts a line break. Mark the line that causes it.',
+        da: 'Siden skal vise `<br>` som tekst, men browseren indsætter et linjeskift. Markér linjen, der giver linjeskiftet.',
       },
       code: '<h1>HTML tips</h1>\n<p>Use <code>&lt;p&gt;</code> for a paragraph.</p>\n<p>Use <code><br></code> for a line break.</p>',
       line: 3,
       language: 'html',
       explanation: {
-        en: 'The < character in a code sample must be written as &lt;, so line 3 needs `<br>`. The first paragraph does it right.',
-        da: 'Skriv `<br>` på linje 3, så browseren viser <br> som tekst. Det første afsnit bruger allerede den samme teknik.',
+        en: 'Write `&lt;br&gt;` on line 3 so the browser displays `<br>` as text instead of inserting a line break. The first paragraph uses the same technique.',
+        da: 'Skriv `&lt;br&gt;` på linje 3, så browseren viser `<br>` som tekst i stedet for at indsætte et linjeskift. Det første afsnit bruger samme teknik.',
       },
     }),
     b.match({

@@ -90,8 +90,8 @@ export const pool: NotePool = {
       slug: 'live-object-value',
       section: 'Console methods',
       prompt: {
-        en: 'The console entry is expanded after the assignment runs. What does the expanded object show for role, and what would console.log(user.role) have shown if it ran before the assignment?',
-        da: 'Den loggede post foldes ud, efter tildelingen er kørt. Hvad viser det udvidede objekt for role, og hvad ville console.log(user.role) have vist, hvis det kørte før tildelingen?',
+        en: 'The console entry is expanded after the assignment runs. What does the expanded object show for `role`, and what would `console.log(user.role)` have shown if it ran before the assignment?',
+        da: 'Den loggede post foldes ud, efter tildelingen er kørt. Hvad viser det udvidede objekt for `role`, og hvad ville `console.log(user.role)` have vist, hvis det kørte før tildelingen?',
       },
       code: 'const user = { name: "Ada", role: "student" };\nconsole.log(user);\nuser.role = "admin";',
       options: [
@@ -102,8 +102,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Many consoles preview the live object and read its properties when it is expanded, so role shows admin. A primitive logged before the assignment would have shown student. Log a property or a copy when the value at log time matters.',
-        da: 'Mange konsoller viser det levende objekt og læser egenskaberne, når det foldes ud, så role vises som admin. En primitiv værdi logget før tildelingen ville have vist student. Log en egenskab eller en kopi, når værdien på log-tidspunktet er vigtig.',
+        en: 'Many consoles preview the live object and read its properties when it is expanded, so `role` shows `admin`. A primitive logged before the assignment would have shown `student`. Log a property or a copy when the value at log time matters.',
+        da: 'Mange konsoller viser det levende objekt og læser egenskaberne, når det foldes ud, så `role` vises som `admin`. En primitiv værdi logget før tildelingen ville have vist `student`. Log en egenskab eller en kopi, når værdien på log-tidspunktet er vigtig.',
       },
     }),
 
@@ -112,8 +112,8 @@ export const pool: NotePool = {
       slug: 'conditional-breakpoint',
       section: 'Breakpoints',
       prompt: {
-        en: 'A loop runs 10 000 times, and the bug appears only when quantity is negative. What is the most useful breakpoint?',
-        da: 'En løkke kører 10 000 gange, og fejlen vises kun, når quantity er negativ. Hvilket breakpoint er mest nyttigt?',
+        en: 'A loop runs 10 000 times, and the bug appears only when `quantity` is negative. What is the most useful breakpoint?',
+        da: 'En løkke kører 10 000 gange, og fejlen vises kun, når `quantity` er negativ. Hvilket breakpoint er mest nyttigt?',
       },
       options: [
         { en: 'A conditional breakpoint on the line that uses quantity, with the condition quantity < 0', da: 'Et betinget breakpoint på linjen, der bruger quantity, med betingelsen quantity < 0' },
@@ -123,8 +123,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A conditional breakpoint pauses only when quantity < 0, so the debugger stops at the interesting iteration. An unconditional breakpoint would stop on every pass.',
-        da: 'Et betinget breakpoint pauserer kun, når quantity < 0, så debuggeren stopper ved den interessante iteration. Et ubetinget breakpoint ville stoppe ved hver gennemløb.',
+        en: 'A conditional breakpoint pauses only when `quantity < 0`, so the debugger stops at the interesting iteration. An unconditional breakpoint would stop on every pass.',
+        da: 'Et betinget breakpoint pauserer kun, når `quantity < 0`, så debuggeren stopper ved den interessante iteration. Et ubetinget breakpoint ville stoppe ved hvert gennemløb.',
       },
     }),
     retire(b.single({
@@ -150,8 +150,8 @@ export const pool: NotePool = {
       slug: 'debugger-pause',
       section: 'Breakpoints',
       prompt: {
-        en: 'DevTools is open on the Sources panel. Where does execution pause, and what is result at that point?',
-        da: 'DevTools er åbent på Sources-panelet. Hvor pauserer kørslen, og hvad er result på det tidspunkt?',
+        en: 'DevTools is open on the Sources panel. Where does execution pause, and what is `result` at that point?',
+        da: 'DevTools er åbent på Sources-panelet. Hvor pauserer kørslen, og hvad er `result` på det tidspunkt?',
       },
       code: 'function total(price, quantity) {\n  const result = price * quantity;\n  debugger;\n  return result;\n}\ntotal(10, 3);',
       options: [
@@ -162,8 +162,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The debugger statement requests a pause at that line when DevTools is open. The preceding const result = price * quantity has already run, so result is 30. Without an active debugger, debugger has no effect.',
-        da: 'Debugger-sætningen anmoder om en pause på den linje, når DevTools er åbent. Den foregående const result = price * quantity er allerede kørt, så result er 30. Uden en aktiv debugger har debugger ingen effekt.',
+        en: 'The debugger statement requests a pause at that line when DevTools is open. The preceding `const result = price * quantity` has already run, so `result` is `30`. Without an active debugger, `debugger` has no effect.',
+        da: 'Debugger-sætningen anmoder om en pause på den linje, når DevTools er åbent. Den foregående `const result = price * quantity` er allerede kørt, så `result` er `30`. Uden en aktiv debugger har `debugger` ingen effekt.',
       },
     }),
     b.single({
@@ -247,8 +247,8 @@ export const pool: NotePool = {
       slug: 'watch-value-across-step',
       section: 'Stepping and the call stack',
       prompt: {
-        en: 'You pause on the line total = total + 5; and add a watch expression for total. You then step over that line. What does the watch show before and after the step?',
-        da: 'Du pauserer på linjen total = total + 5; og tilføjer et watch-udtryk for total. Derefter bruger du Step over på linjen. Hvad viser watch-udtrykket før og efter skridtet?',
+        en: 'You pause on the line `total = total + 5;` and add a watch expression for `total`. You then step over that line. What does the watch show before and after the step?',
+        da: 'Du pauserer på linjen `total = total + 5;` og tilføjer et watch-udtryk for `total`. Derefter bruger du Step over på linjen. Hvad viser watch-udtrykket før og efter skridtet?',
       },
       code: 'function calculate(price, quantity) {\n  let total = price * quantity;\n  total = total + 5;\n  return total;\n}\ncalculate(10, 3);',
       options: [
@@ -259,8 +259,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Before the assignment runs, total is price * quantity = 30. Stepping over executes total + 5, so the next pause shows 35. A watch expression is evaluated at each pause.',
-        da: 'Før tildelingen kører, er total price * quantity = 30. Når du går over linjen, udføres total + 5, så den næste pause viser 35. Et watch-udtryk evalueres ved hver pause.',
+        en: 'Before the assignment runs, `total` is `price * quantity = 30`. Stepping over executes `total + 5`, so the next pause shows `35`. A watch expression is evaluated at each pause.',
+        da: 'Før tildelingen kører, er `total` `price * quantity = 30`. Når du går over linjen, udføres `total + 5`, så den næste pause viser `35`. Et watch-udtryk evalueres ved hver pause.',
       },
     }),
     b.single({
@@ -397,8 +397,8 @@ export const pool: NotePool = {
       options: ['Cannot divide by zero', 'Infinity', 'Error: Cannot divide by zero', 'NaN'],
       answer: 0,
       explanation: {
-        en: 'divide throws before returning, so the try stops and catch runs. error.message is just the message text, without the Error: prefix that a whole error object would show.',
-        da: 'divide kaster, før den returnerer, så try stopper og catch kører. error.message er kun beskedteksten uden Error:-præfikset, som et helt fejlobjekt ville vise.',
+        en: '`divide` throws before returning, so the `try` stops and `catch` runs. `error.message` is just the message text, without the `Error:` prefix that a whole error object would show.',
+        da: '`divide` kaster, før den returnerer, så `try` stopper og `catch` kører. `error.message` er kun beskedteksten uden `Error:`-præfikset, som et helt fejlobjekt ville vise.',
       },
     }),
     retire(b.single({
@@ -472,8 +472,8 @@ export const pool: NotePool = {
       slug: 'json-parse-inside-try',
       section: 'Asynchronous errors',
       prompt: {
-        en: 'In loadData, why should await response.json() sit inside the try block?',
-        da: 'Hvorfor bør await response.json() ligge inde i try-blokken i loadData?',
+        en: 'In `loadData`, why should `await response.json()` sit inside the `try` block?',
+        da: 'Hvorfor bør `await response.json()` ligge inde i `try`-blokken i `loadData`?',
       },
       code: 'async function loadData() {\n  try {\n    const response = await fetch("/data.json");\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    return await response.json();\n  } catch (error) {\n    console.error("Could not load data:", error);\n    throw error;\n  }\n}',
       options: [
@@ -484,8 +484,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'response.json() returns a promise that can reject when the body is not valid JSON. Awaiting it inside try lets the same catch report the parse failure.',
-        da: 'response.json() returnerer et løfte, der kan afvises, når svarindholdet ikke er gyldig JSON. At afvente det inde i try lader den samme catch rapportere parsefejlen.',
+        en: '`response.json()` returns a promise that can reject when the body is not valid JSON. Awaiting it inside `try` lets the same `catch` report the parse failure.',
+        da: '`response.json()` returnerer et løfte, der kan afvises, når svarindholdet ikke er gyldig JSON. At afvente det inde i `try` lader den samme `catch` rapportere parsefejlen.',
       },
     }),
     b.single({
@@ -504,8 +504,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The synchronous try has finished before the callback runs. An error thrown later in the timer is not caught by a surrounding try; handle it inside the callback.',
-        da: 'Den synkrone try er afsluttet, før callbacken kører. En fejl, der kastes senere i timeren, fanges ikke af en omgivende try; håndter den inde i callbacken.',
+        en: 'The synchronous `try` has finished before the callback runs. An error thrown later in the timer is not caught by a surrounding `try`; handle it inside the callback.',
+        da: 'Den synkrone `try` er afsluttet, før callbacken kører. En fejl, der kastes senere i timeren, fanges ikke af en omgivende `try`; håndter den inde i callbacken.',
       },
     }),
     retire(b.single({
@@ -552,8 +552,8 @@ export const pool: NotePool = {
       code: 'async function loadUser() {\n  const response = await fetch("/api/user");\n  if (response.ok) throw new Error(`HTTP ${response.status}`);\n  const data = await response.json();\n  return data.name;\n}',
       line: 3,
       explanation: {
-        en: 'The condition is inverted: response.ok is true on success, so this line throws there and lets a 500 response through. It must be if (!response.ok).',
-        da: 'Betingelsen er vendt om: response.ok er true ved succes, så linjen kaster der og lader et 500-svar slippe igennem. Den skal være if (!response.ok).',
+        en: 'The condition is inverted: `response.ok` is `true` on success, so this line throws there and lets a `500` response through. It must be `if (!response.ok)`.',
+        da: 'Betingelsen er vendt om: `response.ok` er `true` ved succes, så linjen kaster der og lader et `500`-svar slippe igennem. Den skal være `if (!response.ok)`.',
       },
     }),
 
@@ -609,8 +609,8 @@ export const pool: NotePool = {
         [{ en: 'A malformed JSON body is the same problem as a 500 status.', da: 'Et ugyldigt JSON-svarindhold er det samme problem som en 500-status.' }, 1],
       ],
       explanation: {
-        en: 'fetch() still returns a response for an HTTP error status, so 404 does not reject by itself. response.ok is true for status codes from 200 to 299. The Network panel can show the status and response body. A malformed JSON body is a parsing error, not an HTTP 500 status.',
-        da: 'fetch() leverer også et svar ved en HTTP-fejlstatus, så 404 afviser ikke i sig selv. response.ok er true for statuskoder fra 200 til 299. Network-panelet kan vise statuskoden og svarets indhold. Et ugyldigt JSON-svarindhold er en parsefejl, ikke en HTTP 500-status.',
+        en: '`fetch()` still returns a response for an HTTP error status, so `404` does not reject by itself. `response.ok` is `true` for status codes from `200` to `299`. The Network panel can show the status and response body. A malformed JSON body is a parsing error, not an HTTP `500` status.',
+        da: '`fetch()` leverer også et svar ved en HTTP-fejlstatus, så `404` afviser ikke i sig selv. `response.ok` er `true` for statuskoder fra `200` til `299`. Network-panelet kan vise statuskoden og svarets indhold. Et ugyldigt JSON-svarindhold er en parsefejl, ikke en HTTP `500`-status.',
       },
     }),
     b.single({

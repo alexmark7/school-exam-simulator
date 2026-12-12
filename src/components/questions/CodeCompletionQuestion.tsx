@@ -16,7 +16,7 @@ import {
 } from './drag-state';
 import { Announcer, Bilingual, TileButton, ZoneButton } from './answer-controls';
 import { CodeText } from './CodeBlock';
-import { highlightCode } from './code-syntax';
+import { displayedCodeLanguage, highlightCode } from './code-syntax';
 import { danish } from './danish';
 
 /**
@@ -76,12 +76,13 @@ export function CodeCompletionQuestion({
   const rawAnswer = typeof answer === 'object' && answer !== null && !Array.isArray(answer) ? answer : {};
   const tokenById = new Map(tokens.map((token) => [token.id, token]));
   const { code, language, slots } = question;
+  const displayLanguage = displayedCodeLanguage(code, language);
   const segments = useMemo(() => parseCodeSegments(code, new Set(slots.map(({ id }) => id))), [code, slots]);
-  const syntax = useMemo(() => highlightCode(code, language), [code, language]);
+  const syntax = useMemo(() => highlightCode(code, displayLanguage), [code, displayLanguage]);
   const tokenSyntax = useMemo(() => new Map(
     (question.tokens ?? []).map(({ label }) => [label, highlightCode(label, language)]),
   ), [question.tokens, language]);
-  const languageLabel = question.language ?? 'code';
+  const languageLabel = displayLanguage ?? 'code';
   const slotOccurrences = new Map<string, number>();
   for (const segment of segments) {
     if (segment.kind === 'slot') {

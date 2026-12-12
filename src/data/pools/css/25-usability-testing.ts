@@ -136,7 +136,7 @@ export const pool: NotePool = {
         da: 'Hvad indgår i en think-aloud-test? Vælg alle, der passer.',
       },
       options: [
-        { en: 'The participant describes what they expect to happen.', da: 'Deltageren beskriver, hvad de forventer, der vil ske.' },
+        { en: 'The participant describes what they expect to happen.', da: 'Deltageren beskriver, hvad de forventer vil ske.' },
         { en: 'The participant says what they are looking for.', da: 'Deltageren siger, hvad de leder efter.' },
         { en: 'The participant thinks aloud while attempting the task.', da: 'Deltageren tænker højt, mens de prøver opgaven af.' },
         { en: 'The facilitator tells the participant which control to use.', da: 'Facilitatoren fortæller deltageren, hvilket kontrolelement de skal bruge.' },
@@ -259,8 +259,8 @@ export const pool: NotePool = {
         ],
         answer: 0,
         explanation: {
-          en: 'Retired: screen recording without live guidance does not exclude think-aloud if participants’ narration is recorded. The original prompt did not say whether participants spoke; the replacement makes the screen-only assumption explicit.',
-          da: 'Udgået: skærmoptagelse uden live-vejledning udelukker ikke think-aloud, hvis deltagernes forklaringer optages. Den oprindelige opgave angav ikke, om deltagerne talte; erstatningen præciserer, at den kun optager skærmen.',
+          en: 'The session is unmoderated because nobody guides the participants live. It could also use think-aloud if participants were asked to narrate their thoughts and their narration was recorded.',
+          da: 'Testen er umodereret, fordi ingen guider deltagerne undervejs. Den kan også bruge tænk-højt-metoden, hvis deltagerne bliver bedt om at tænke højt, og deres kommentarer optages.',
         },
       }),
       retired: true,
@@ -291,7 +291,7 @@ export const pool: NotePool = {
       section: 'Interpreting Results',
       prompt: {
         en: 'Each line comes from or follows a usability session. Which part is it?',
-        da: 'Hver linje kommer fra eller følger op på en brugervenlighedssession. Hvilken del er det?',
+        da: 'Hver linje kommer fra eller følger efter en brugervenlighedssession. Hvilken del er det?',
       },
       pairs: [
         [{ en: 'Find the delivery cost for an order.', da: 'Find leveringsprisen for en ordre.' }, { en: 'The task', da: 'Opgaven' }],

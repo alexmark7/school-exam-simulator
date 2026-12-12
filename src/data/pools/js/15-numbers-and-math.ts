@@ -22,8 +22,8 @@ export const pool: NotePool = {
       options: ['2.5\n1\n16\n14', '2\n1\n16\n14', '2.5\n1\n16\n20', '2.5\n3\n8\n14'],
       answer: 0,
       explanation: {
-        en: '/ keeps decimals: 5 / 2 is 2.5. % gives the remainder of the division, ** is the power operator, and * binds before +, so 2 + 3 * 4 is 14.',
-        da: '/ beholder decimaler: 5 / 2 er 2.5. % giver resten af divisionen, ** er potensoperatoren, og * binder stærkere end +, så 2 + 3 * 4 er 14.',
+        en: '`/` keeps decimals: `5 / 2` is `2.5`. `%` gives the remainder of the division, `**` is the power operator, and `*` binds before `+`, so `2 + 3 * 4` is `14`.',
+        da: '`/` beholder decimaler: `5 / 2` er `2.5`. `%` giver resten af divisionen, `**` er potensoperatoren, og `*` binder stærkere end `+`, så `2 + 3 * 4` er `14`.',
       },
     }),
     b.single({
@@ -397,8 +397,8 @@ export const pool: NotePool = {
       slug: 'random-integer-formula',
       section: 'Random numbers',
       prompt: {
-        en: 'Assume min and max are small integers with min <= max. Use Math.random() to return an integer from min through max, including both endpoints.',
-        da: 'Antag, at min og max er små heltal, og at min <= max. Brug Math.random() til at returnere et heltal fra min til max, begge inklusive.',
+        en: 'Assume `min` and `max` are small integers with `min <= max`. Use `Math.random()` to return an integer from `min` through `max`, including both endpoints.',
+        da: 'Antag, at `min` og `max` er små heltal, og at `min <= max`. Brug `Math.random()` til at returnere et heltal fra `min` til `max`, begge inklusive.',
       },
       code: 'function randomInteger(min, max) {\n    return {{answer}};\n}',
       expected: 'Math.floor(Math.random() * (max - min + 1)) + min',
@@ -410,8 +410,8 @@ export const pool: NotePool = {
       codeCheck:
         'function randomInteger(min, max) {\n  return {{answer}};\n}\nconst originalRandom = Math.random;\ntry {\n  const cases = [\n    [0, 1, 6, 1],\n    [0.999999999999, 1, 6, 6],\n    [0.5, 1, 6, 4],\n    [0, 2, 5, 2],\n    [0.999999999999, 2, 5, 5],\n    [0, -2, 2, -2],\n    [0.999999999999, -2, 2, 2],\n    [0.5, -2, 2, 0],\n    [0, 7, 7, 7],\n    [0.999999999999, 7, 7, 7]\n  ];\n  for (const [value, min, max, expected] of cases) {\n    Math.random = () => value;\n    const actual = randomInteger(min, max);\n    if (!Number.isInteger(actual)) throw new Error("randomInteger(" + min + ", " + max + ") must be a whole number, got " + actual);\n    if (actual !== expected) throw new Error("randomInteger(" + min + ", " + max + ") with Math.random()=" + value + " gave " + actual + ", expected " + expected);\n  }\n} finally {\n  Math.random = originalRandom;\n}',
       explanation: {
-        en: 'Math.random() * (max - min + 1) covers every step in the range, and floor turns it into a whole number that min shifts into place. Without the + 1, the top value could never appear.',
-        da: 'Math.random() * (max - min + 1) dækker hvert trin i intervallet, og floor gør det til et helt tal, som min flytter på plads. Uden + 1 kunne den øverste værdi aldrig vise sig.',
+        en: '`Math.random() * (max - min + 1)` covers every step in the range, and `floor` turns it into a whole number that `min` shifts into place. Without the `+ 1`, the top value could never appear.',
+        da: '`Math.random() * (max - min + 1)` dækker hvert trin i intervallet, og `floor` gør det til et helt tal, som `min` flytter på plads. Uden `+ 1` kunne den øverste værdi aldrig vise sig.',
       },
     }),
     b.bug({

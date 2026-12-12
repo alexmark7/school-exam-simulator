@@ -10,6 +10,8 @@ export const optionalPractice: TopicContent[] = [
     title: 'Lambda expressions (optional)',
     refresher:
       'A lambda implements the single abstract method of a functional interface. Its parameter and return types follow the target interface. A captured local variable must be final or effectively final.',
+    refresherDa:
+      'En lambda implementerer den ene abstrakte metode i et funktionelt interface. Parameter- og returtyperne følger det pågældende interface. En lokal variabel, som lambdaen bruger fra det omgivende scope, skal være final eller reelt final.',
     mock: [],
     practice: [
       lambdas.choice(
@@ -40,6 +42,8 @@ export const optionalPractice: TopicContent[] = [
     title: 'Streams (optional)',
     refresher:
       'In a stream pipeline, filter keeps matching elements, map transforms each element, and a terminal operation such as count or toList produces a result. Intermediate operations are lazy.',
+    refresherDa:
+      'I en stream-kæde beholder filter de elementer, der opfylder betingelsen, mens map omdanner hvert element. En afsluttende operation som count eller toList giver et resultat. Mellemoperationerne udføres først, når resultatet skal bruges.',
     mock: [],
     practice: [
       streams.choice(
@@ -64,6 +68,8 @@ export const optionalPractice: TopicContent[] = [
     title: 'Javadoc and method contracts',
     refresher:
       'A Javadoc comment begins with /**. Describe the public contract, then use @param for parameters, @return for the result, and @throws to document when an exception can occur.',
+    refresherDa:
+      'En Javadoc-kommentar starter med /**. Beskriv metodens offentlige kontrakt, og brug derefter @param til parametre, @return til resultatet og @throws til at beskrive, hvornår metoden kan kaste en undtagelse.',
     mock: [],
     practice: [
       javadoc.choice(

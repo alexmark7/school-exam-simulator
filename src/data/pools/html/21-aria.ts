@@ -65,7 +65,7 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`role="button"` tells assistive technology that this is a button. `tabindex="0"` makes it reachable with Tab. A real `<button>` turns Enter or Space into activation; for this `div` you would have to add that behavior yourself.',
+        en: '`role="button"` tells assistive technology that this is a button. `tabindex="0"` makes it reachable with Tab. A real `<button>` turns Enter or Space into activation; for this `div` you would have to add that behaviour yourself.',
         da: '`role="button"` fortæller hjælpemidler, at elementet er en knap. Med `tabindex="0"` kan du nå det med Tab. En almindelig `<button>` kan aktiveres med Enter eller mellemrum; på dette `div` skal du selv tilføje den adfærd.',
       },
     }),
@@ -86,7 +86,7 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'A `<button>` is announced as a button, can receive focus, and responds to Enter and Space. This button has no panel-opening behavior configured.',
+        en: 'A `<button>` is announced as a button, can receive focus, and responds to Enter and Space. This button has no panel-opening behaviour configured.',
         da: 'En `<button>` bliver læst op som en knap, kan få fokus og reagerer på Enter og mellemrum. Denne knap er ikke sat op til at åbne et panel.',
       },
     }),

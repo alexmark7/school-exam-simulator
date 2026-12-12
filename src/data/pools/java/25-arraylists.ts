@@ -424,8 +424,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'An index-based loop is a good fit when the index itself is useful, when the list is changed with set() while looping, or when the list is walked backwards. It is not the only way: a manual counter can number the elements, and Java 21+ also has List.reversed() and ListIterator.',
-        da: 'En løkke med indeks passer, når indekset i sig selv er nyttigt, når listen ændres med set() under løkken, eller når listen skal løbes baglæns. Det er ikke den eneste måde: en manuel tæller kan nummerere elementerne, og Java 21+ har også List.reversed() og ListIterator.',
+        en: 'An index-based loop is a good fit when the index itself is useful, when the list is changed with set() while looping, or when the list is walked backwards. It is not the only way: a manual counter can number the elements, and Java 21+ also has `List.reversed()`; `ListIterator` is another, older alternative.',
+        da: 'En løkke med indeks passer, når indekset i sig selv er nyttigt, når listen ændres med set() under løkken, eller når listen skal løbes baglæns. Det er ikke den eneste måde: en manuel tæller kan nummerere elementerne, og Java 21+ har også `List.reversed()`; `ListIterator` er et andet, ældre alternativ.',
       },
     }),
     b.typed({

@@ -1,11 +1,11 @@
 const reconstructed: Readonly<Record<string, string>> = {
   'p01.q01': 'Inddel følgende HTML-elementer i semantiske og ikke-semantiske elementer.',
   'p01.q02': 'Match hvert HTML-element <a> med det, der sker, når du klikker på linket.',
-  'p01.q03': 'Angiv, om hvert udsagn er sandt eller falsk.',
+  'p01.q03': 'Vurdér hvert udsagn for links til websider over HTTP eller HTTPS, og markér det som sandt eller falsk.',
   'p01.q04':
     'Placér HTML-tags, så de er korrekt indlejret. Teksten "Registration closes on 1 October." skal stå med fed, kursiv og understregning.',
   'p01.q05':
-    'Tilføj en tabel til webstedet med oplysninger om programmet. Træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret.',
+    'Tilføj en tabel til webstedet med oplysninger om programmet. Vælg og træk de korrekte tags ind i de tomme felter i HTML-koden. Tabellen skal være 2 × 2, og teksten i første række skal være fed og centreret.',
   'p02.q01': 'Webstedet bruger et eksternt CSS-stilark. Hvad er fordelen ved det?',
   'p02.q02':
     'Webstedet bruger forskellige CSS-selektorer. Match hver selektor med dens specificitetsniveau.',
@@ -18,20 +18,21 @@ const reconstructed: Readonly<Record<string, string>> = {
   'p04.q03': 'Hvordan ser layoutet ud, hvis reglen for .a fjernes?',
   'p04.q04': 'Hvilken virkning har "gap: 10px" i dette layout?',
   'p04.q05': 'Hvad sker der, hvis der tilføjes et femte element?',
-  'p05.q01': 'Angiv ud fra koden, om hvert udsagn er sandt eller falsk.',
+  'p05.q01':
+    'Angiv ud fra koden, om hvert udsagn er sandt eller falsk. Lad udsagn om felter, som koden ikke viser, stå ubesvarede.',
   'p05.q02':
     'Antag, at formularen ikke har en method-attribut. Brugeren udfylder alle felter korrekt og klikker på Submit. Hvilke udsagn er korrekte? Vælg alle relevante svar.',
   'p05.q03':
-    'Hvilke af de viste tekster kan indsendes i <textarea>-feltet ifølge koden ovenfor? Vælg alle relevante svar.',
+    'Hvilke af de viste tekster kan indsendes i `<textarea>`-feltet ifølge koden ovenfor? Vælg alle relevante svar.',
   'p05.q04': 'Hvilket af de viste telefonnummerformater accepteres ifølge koden ovenfor?',
   'p05.q05':
     'CSS-koden nedenfor tilføjes til HTML-formularen. Inddel feltværdierne efter, om de får en grøn kant (:valid) eller en rød kant (:invalid).',
   'p06.q01': 'Hvad er det primære formål med et springlink (skip link)?',
-  'p06.q02': 'Angiv, om hvert udsagn er sandt eller falsk.',
+  'p06.q02': 'Angiv for hvert af følgende udsagn, om det er sandt eller falsk.',
   'p06.q03':
-    'Hvilke problemer vil Lighthouse sandsynligvis rapportere under Accessibility ud fra koden ovenfor? Flere svar kan være korrekte.',
+    'Hvilke tilgængelighedsproblemer finder du ved at køre Lighthouse og kontrollere linkteksten manuelt? Vælg alle korrekte svar.',
   'p07.q01': 'Hvad bliver udskrevet først?',
-  'p07.q02': 'Angiv, om hvert udsagn er sandt eller falsk.',
+  'p07.q02': 'Angiv for hvert af følgende udsagn, om det er sandt eller falsk.',
   'p08.q01':
     'Inddel udsagnene efter, om de gælder for const, let eller var. Svarmulighederne kan genbruges.',
   'p08.q02': 'Hvad udskriver denne kode?',
@@ -44,10 +45,10 @@ const reconstructed: Readonly<Record<string, string>> = {
   'p11.q03': 'Match hvert kodestykke med dets rolle.',
   'p12.q01': 'Hvor mange objekter er der i JSON-arrayet?',
   'p12.q02': 'Hvilken værdi giver data[1].name, når den viste .then(data => { … })-funktion kører med det viste JSON-array?',
-  'p12.q03': 'Hvad udskriver denne linje, hvis den køres inde i den viste .then(data => { … })-funktion med det viste JSON-array?',
+  'p12.q03': 'Hvilket svar viser værdien, som koden udskriver? Ydre enkeltanførselstegn i et svar markerer en streng. Konsollen udskriver ikke de tegn.',
   'p12.q04': 'Match hvert kodestykke fra JavaScript-koden med dets formål.',
   'p12.q05':
-    'Du vil udskrive "Error loading data" i konsollen, hvis products.json ikke kan indlæses. Hvilken kode skal tilføjes?',
+    'Hvilken kode udskriver “Error loading data”, hvis promiset fra `fetch("products.json")` afvises?',
 };
 
 export function reconstructedPromptDa(id: string): string {

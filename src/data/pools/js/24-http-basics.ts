@@ -81,7 +81,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'HEAD requests the headers that GET would supply, without the response body. OPTIONS is used for capabilities and preflight, not for a header-only GET.',
-        da: 'HEAD anmoder om de svarheadere, som GET ville give, uden svarindholdet. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET uden body.',
+        da: 'HEAD anmoder om de svarheadere, som GET ville give, uden svarindholdet. OPTIONS bruges til kapabiliteter og preflight, ikke til et GET, der kun henter headere.',
       },
     }),
     b.matrix({
@@ -296,8 +296,8 @@ export const pool: NotePool = {
       slug: 'accept-response-formats',
       section: 'Headers',
       prompt: {
-        en: 'A request contains Accept: application/json. What does that header tell the server?',
-        da: 'En anmodning indeholder Accept: application/json. Hvad fortæller den header serveren?',
+        en: 'A request contains `Accept: application/json`. What does that header tell the server?',
+        da: 'En anmodning indeholder `Accept: application/json`. Hvad fortæller den header serveren?',
       },
       options: [
         { en: 'The response formats the client can use', da: 'De svarformater, klienten kan bruge' },
@@ -352,8 +352,8 @@ export const pool: NotePool = {
       slug: 'json-body-parsing',
       section: 'Headers',
       prompt: {
-        en: 'A response says Content-Type: application/json and its body is {"name":"Alex"}. What must the client do before using name as a JavaScript property?',
-        da: 'Et svar siger Content-Type: application/json, og dets svarindhold er {"name":"Alex"}. Hvad skal klienten gøre, før name kan bruges som en JavaScript-egenskab?',
+        en: 'A response says `Content-Type: application/json` and its body is `{"name":"Alex"}`. What must the client do before using `name` as a JavaScript property?',
+        da: 'Et svar siger `Content-Type: application/json`, og dets svarindhold er `{"name":"Alex"}`. Hvad skal klienten gøre, før `name` kan bruges som en JavaScript-egenskab?',
       },
       options: [
         { en: 'Parse the body text as JSON first.', da: 'Parse svarindholdet som JSON først.' },
@@ -434,8 +434,8 @@ export const pool: NotePool = {
       slug: 'no-cors-opaque',
       section: 'CORS and the Same-Origin Policy',
       prompt: {
-        en: 'A developer sets mode: "no-cors" to read a cross-origin API response without permission. What happens?',
-        da: 'En udvikler sætter mode: "no-cors" for at læse et cross-origin API-svar uden tilladelse. Hvad sker der?',
+        en: 'A developer sets `mode: "no-cors"` to read a cross-origin API response without permission. What happens?',
+        da: 'En udvikler sætter `mode: "no-cors"` for at læse et cross-origin API-svar uden tilladelse. Hvad sker der?',
       },
       options: [
         { en: 'The script receives an opaque response whose body it cannot read.', da: 'Scriptet modtager et opaque svar, hvis svarindhold det ikke kan læse.' },

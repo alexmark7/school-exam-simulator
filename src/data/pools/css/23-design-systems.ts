@@ -74,15 +74,15 @@ export const pool: NotePool = {
       slug: 'hard-coded-literal',
       section: 'Components and States',
       prompt: {
-        en: 'The team later changes --colour-primary in :root, but the buttons keep the old colour. Mark the line with the bug.',
-        da: 'Teamet ændrer senere --colour-primary i :root, men knapperne beholder den gamle farve. Markér linjen med fejlen.',
+        en: 'The team later changes `--colour-primary` in `:root`, but the buttons keep the old colour. Mark the line with the bug.',
+        da: 'Teamet ændrer senere `--colour-primary` i `:root`, men knapperne beholder den gamle farve. Markér linjen med fejlen.',
       },
       language: 'css',
       code: ':root {\n    --colour-primary: #1d4ed8;\n}\n\n.button {\n    background: #1d4ed8;\n    color: white;\n}',
       line: 6,
       explanation: {
-        en: 'Line 6 repeats the literal colour instead of using var(--colour-primary). Components share the tokens, so a change in :root reaches every component that references them.',
-        da: 'Linje 6 gentager farvekoden i stedet for at bruge var(--colour-primary). Komponenter deler tokens, så en ændring i :root når frem til hver komponent, der refererer til dem.',
+        en: 'Line 6 repeats the literal colour instead of using `var(--colour-primary)`. Components share the tokens, so a change in `:root` reaches every component that references them.',
+        da: 'Linje 6 gentager farvekoden i stedet for at bruge `var(--colour-primary)`. Komponenter deler tokens, så en ændring i `:root` når frem til hver komponent, der refererer til dem.',
       },
     }),
     b.multi({
@@ -126,8 +126,8 @@ export const pool: NotePool = {
       slug: 'token-change-propagates',
       section: 'Components and States',
       prompt: {
-        en: 'The team changes the value of --radius-control in :root. What happens to the button?',
-        da: 'Teamet ændrer værdien af --radius-control i :root. Hvad sker der med knappen?',
+        en: 'The team changes the value of `--radius-control` in `:root`. What happens to the button?',
+        da: 'Teamet ændrer værdien af `--radius-control` i `:root`. Hvad sker der med knappen?',
       },
       language: 'css',
       code: ':root {\n    --radius-control: 0.4rem;\n}\n\n.button {\n    border-radius: var(--radius-control);\n}',
@@ -139,8 +139,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The rule uses var(--radius-control), so the named value changes in one place and every component that references it follows.',
-        da: 'Reglen bruger var(--radius-control), så den navngivne værdi ændres ét sted, og alle komponenter, der refererer til den, følger med.',
+        en: 'The rule uses `var(--radius-control)`, so the named value changes in one place and every component that references it follows.',
+        da: 'Reglen bruger `var(--radius-control)`, så den navngivne værdi ændres ét sted, og alle komponenter, der refererer til den, følger med.',
       },
     }),
 
@@ -198,7 +198,7 @@ export const pool: NotePool = {
       options: [
         { en: 'A named value can change in one place, and every component stays consistent.', da: 'En navngivet værdi kan ændres ét sted, og alle komponenter forbliver konsistente.' },
         { en: 'Custom properties make the browser render the page faster.', da: 'Custom properties får browseren til at rendere siden hurtigere.' },
-        { en: 'Browsers only style elements whose rules use var().', da: 'Browsere styleger kun elementer, hvis regler bruger var().' },
+        { en: 'Browsers only style elements whose rules use var().', da: 'Browsere styler kun elementer, hvis regler bruger `var()`.' },
         { en: 'Tokens are only for colours; spacing and radii must stay literal values.', da: 'Tokens er kun til farver; afstande og radius skal stå som faste værdier.' },
       ],
       answer: 0,
@@ -211,8 +211,8 @@ export const pool: NotePool = {
       slug: 'why-tokens-v2',
       section: 'Style Guide versus Design System',
       prompt: {
-        en: 'The team changes --space-medium from 1rem to 1.5rem in :root. Why do both buttons that use the token update without editing their own rules?',
-        da: 'Teamet ændrer --space-medium fra 1rem til 1.5rem i :root. Hvorfor opdateres begge knapper, der bruger tokenet, uden at deres egne regler redigeres?',
+        en: 'The team changes `--space-medium` from 1rem to 1.5rem in `:root`. Why do both buttons that use the token update without editing their own rules?',
+        da: 'Teamet ændrer `--space-medium` fra 1rem til 1.5rem i `:root`. Hvorfor opdateres begge knapper, der bruger tokenet, uden at deres egne regler redigeres?',
       },
       code: ':root {\n  --colour-primary: #1d4ed8;\n  --space-medium: 1rem;\n}\n\n.button {\n  background: var(--colour-primary);\n  padding: var(--space-medium);\n}\n\n.button-secondary {\n  background: white;\n  color: var(--colour-primary);\n  padding: var(--space-medium);\n}',
       language: 'css',
@@ -227,7 +227,7 @@ export const pool: NotePool = {
         },
         {
           en: 'Browsers only style elements whose rules use var().',
-          da: 'Browsere styleger kun elementer, hvis regler bruger var().',
+          da: 'Browsere styler kun elementer, hvis regler bruger `var()`.',
         },
         {
           en: 'Tokens only work for colours; spacing must be repeated literally.',
@@ -236,8 +236,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Tokens are reusable named values for colours, spacing and radii alike. Both rules read --space-medium through var(), so changing the token updates the computed padding in both components and keeps them consistent. The other options confuse tokens with performance or limit them to colour.',
-        da: 'Tokens er genbrugelige, navngivne værdier for både farver, afstande og radius. Begge regler læser --space-medium gennem var(), så en ændring af tokenet opdaterer den beregnede padding i begge komponenter og holder dem konsistente. De øvrige valg forveksler tokens med ydeevne eller begrænser dem til farve.',
+        en: 'Tokens are reusable named values for colours, spacing and radii alike. Both rules read `--space-medium` through `var()`, so changing the token updates the computed padding in both components and keeps them consistent. The other options confuse tokens with performance or limit them to colour.',
+        da: 'Tokens er genbrugelige, navngivne værdier for både farver, afstande og radius. Begge regler læser `--space-medium` gennem `var()`, så en ændring af tokenet opdaterer den beregnede padding i begge komponenter og holder dem konsistente. De øvrige valg forveksler tokens med ydeevne eller begrænser dem til farve.',
       },
     }),
 

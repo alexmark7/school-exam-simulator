@@ -263,8 +263,8 @@ export const pool: NotePool = {
       slug: 'style-locations',
       section: 'Internal and inline styles',
       prompt: {
-        en: 'Sort each description into external, internal or inline styling.',
-        da: 'Sortér hver beskrivelse som ekstern, intern eller inline-styling.',
+        en: 'Sort each description into external, internal or inline styling. “Rules at the top of a single HTML document” means CSS inside that document’s `<style>` element.',
+        da: 'Sortér hver beskrivelse som ekstern, intern eller inline-styling. “Regler i toppen af ét enkelt HTML-dokument” betyder CSS i dokumentets `<style>`-element.',
       },
       categories: [
         { en: 'External', da: 'Ekstern' },
@@ -515,24 +515,24 @@ export const pool: NotePool = {
       slug: 'shorthand-resets',
       section: 'Shorthand properties',
       prompt: {
-        en: 'An element has both classes. What does background: red do to the hero image?',
-        da: 'Et element har begge klasser. Hvad gør background: red ved hero-billedet?',
+        en: 'An element has both classes. What does `background: red` do to the hero image?',
+        da: 'Et element har begge klasser. Hvad gør `background: red` ved hero-billedet?',
       },
       code: '.hero {\n    background-image: url("hero.jpg");\n}\n\n.hero.compact {\n    background: red;\n}',
       language: 'css',
       options: [
         {
           en: 'Removes it \u2014 the shorthand resets the sub-properties it does not mention',
-          da: 'Fjerner den \u2014 shorthand-egenskaben nulstiller de underegenskaber, den ikke nævner',
+          da: 'Fjerner det \u2014 `shorthand`-egenskaben nulstiller de underegenskaber, den ikke nævner',
         },
-        { en: 'Keeps it \u2014 only the colour changes', da: 'Beholder den \u2014 kun farven ændres' },
+        { en: 'Keeps it \u2014 only the colour changes', da: 'Beholder det \u2014 kun farven ændres' },
         { en: 'Tints the image red', da: 'Farver billedet rødt' },
-        { en: 'Nothing \u2014 background and background-image cannot mix', da: 'Intet \u2014 background og background-image kan ikke blandes' },
+        { en: 'Nothing \u2014 background and background-image cannot mix', da: 'Intet \u2014 `background` og `background-image` kan ikke blandes' },
       ],
       answer: 0,
       explanation: {
-        en: 'background: red sets background-color but also resets every omitted sub-property, including background-image. background-color: red would have kept the image.',
-        da: 'background: red sætter background-color, men nulstiller også alle udeladte underegenskaber, herunder background-image. background-color: red havde bevaret billedet.',
+        en: '`background: red` sets `background-color` but also resets every omitted sub-property, including `background-image`. `background-color: red` would have kept the image.',
+        da: '`background: red` sætter `background-color`, men nulstiller også alle udeladte underegenskaber, herunder `background-image`. `background-color: red` havde bevaret billedet.',
       },
     }),
     b.typed({

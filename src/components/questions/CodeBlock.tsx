@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import type { BrowserPreviewMaterial, Material } from '../../domain/types';
 import { Bilingual } from './answer-controls';
-import { highlightCode, type CodeToken } from './code-syntax';
+import { displayedCodeLanguage, highlightCode, type CodeToken } from './code-syntax';
 import { browserTileStyle } from './drag-state';
 import { UmlDiagram } from './UmlDiagram';
 import './code-syntax.css';
@@ -54,8 +54,9 @@ export function CodeBlock({
   title?: string;
   idPrefix?: string;
 }) {
-  const label = language ?? 'code';
-  const tokens = useMemo(() => highlightCode(code, language), [code, language]);
+  const displayLanguage = displayedCodeLanguage(code, language);
+  const label = displayLanguage ?? 'code';
+  const tokens = useMemo(() => highlightCode(code, displayLanguage), [code, displayLanguage]);
   return (
     <figure className="code-frame" data-language={label} data-material-id={idPrefix}>
       <figcaption className="code-caption">
@@ -136,7 +137,12 @@ export function MaterialView({ material, idPrefix }: { material: Material; idPre
     case 'browser-preview':
       return <BrowserPreview material={material} idPrefix={idPrefix} />;
     case 'text':
-      return <p className="text-material">{material.content}</p>;
+      return (
+        <>
+          <p className="text-material">{material.content}</p>
+          {material.contentDa ? <p className="text-material bi-da" lang="da">{material.contentDa}</p> : null}
+        </>
+      );
     default:
       return (
         <p

@@ -121,8 +121,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The sample response has status success and message holding an image URL. hostname is only the host part, images.dog.ceo.',
-        da: 'Eksempelsvaret har status success, og message indeholder en billed-URL. hostname er kun værtsdelen, images.dog.ceo.',
+        en: 'The sample response has `status` `success` and `message` holding an image URL. `hostname` is only the host part, `images.dog.ceo`.',
+        da: 'Eksempelsvaret har `status` `success`, og `message` indeholder en billed-URL. `hostname` er kun værtsdelen, `images.dog.ceo`.',
       },
     }),
     b.output({
@@ -137,8 +137,8 @@ export const pool: NotePool = {
       answer: 0,
       run: 'const fetch = () => Promise.resolve({\n    ok: true,\n    status: 200,\n    json: () => Promise.resolve({\n        status: "success",\n        message: "https://images.dog.ceo/breeds/akita/akita_inu_blanc.jpg",\n    }),\n});\n\nconst response = await fetch("https://dog.ceo/api/breeds/image/random");\nconst data = await response.json();\n\nconsole.log(response.status);\nconsole.log(data.status);',
       explanation: {
-        en: 'response.status is the HTTP status, 200. data.status is the API’s own result field, success. response.ok describes HTTP success, while data.status describes the API result.',
-        da: 'response.status er HTTP-statussen, 200. data.status er API’ens eget resultatfelt, success. response.ok beskriver HTTP-succes, mens data.status beskriver API-resultatet.',
+        en: '`response.status` is the HTTP status, `200`. `data.status` is the API’s own result field, `success`. `response.ok` describes HTTP success, while `data.status` describes the API result.',
+        da: '`response.status` er HTTP-statussen, `200`. `data.status` er API’ens eget resultatfelt, `success`. `response.ok` beskriver HTTP-succes, mens `data.status` beskriver API-resultatet.',
       },
     }),
     b.bug({
@@ -151,8 +151,8 @@ export const pool: NotePool = {
       code: 'async function getDogImage() {\n    const response = await fetch("https://dog.ceo/api/breeds/image/random");\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n\n    const data = await response.json();\n    if (response.status !== "success") {\n        throw new Error("Unexpected dog image response");\n    }\n\n    return data.message;\n}',
       line: 6,
       explanation: {
-        en: 'The API’s result is in data.status, not response.status. Line 6 compares the numeric HTTP status with "success", so it always throws; it must read data.status !== "success".',
-        da: 'API’ens resultat ligger i data.status, ikke response.status. Linje 6 sammenligner den numeriske HTTP-status med "success", så den kaster altid; der skal stå data.status !== "success".',
+        en: 'The API’s result is in `data.status`, not `response.status`. Line 6 compares the numeric HTTP status with `"success"`, so it always throws; it must read `data.status !== "success"`.',
+        da: 'API’ens resultat ligger i `data.status`, ikke `response.status`. Linje 6 sammenligner den numeriske HTTP-status med `"success"`, så den kaster altid; der skal stå `data.status !== "success"`.',
       },
     }),
     b.typed({
@@ -184,7 +184,7 @@ export const pool: NotePool = {
         da: 'API’en har returneret en billed-URL. Hvad er den korrekte måde at vise den på, og hvad kan stadig fejle?',
       },
       options: [
-        { en: 'Assign it to an existing image’s src and set useful alternative text; the image can still fail to load.', da: 'Sæt den på en eksisterende billedes src, og giv det nyttig alternativ tekst; indlæsningen af billedet kan stadig mislykkes.' },
+        { en: 'Assign it to an existing image’s src and set useful alternative text; the image can still fail to load.', da: 'Sæt den på et eksisterende billedes src, og giv det en nyttig alternativ tekst; indlæsningen af billedet kan stadig mislykkes.' },
         { en: 'Insert it with innerHTML as an img tag; image loading then cannot fail.', da: 'Indsæt den med innerHTML som et img-tag; så kan billedindlæsningen ikke fejle.' },
         { en: 'Log the URL to the console; the browser displays image URLs automatically.', da: 'Log URL’en i konsollen; browseren viser billed-URL’er automatisk.' },
         { en: 'Set document.body.textContent to the URL so the image appears.', da: 'Sæt document.body.textContent til URL’en, så billedet vises.' },
@@ -199,8 +199,8 @@ export const pool: NotePool = {
       slug: 'display-dog-image.v2',
       section: 'Requesting a dog image',
       prompt: {
-        en: 'Assume this code runs inside an async function, response is a successful Dog API response, and #dog is an existing img element. What does the code do, and what can still fail?',
-        da: 'Antag, at koden kører inde i en async-funktion, at response er et vellykket Dog API-svar, og at #dog er et eksisterende img-element. Hvad gør koden, og hvad kan stadig fejle?',
+        en: 'Assume this code runs inside an async function, `response` is a successful Dog API response, and `#dog` is an existing `img` element. What does the code do, and what can still fail?',
+        da: 'Antag, at koden kører inde i en async-funktion, at `response` er et vellykket Dog API-svar, og at `#dog` er et eksisterende `img`-element. Hvad gør koden, og hvad kan stadig fejle?',
       },
       code: 'const data = await response.json();\nconst image = document.querySelector("#dog");\nimage.src = data.message;\nimage.alt = "Random dog";',
       options: [
@@ -232,8 +232,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'URLSearchParams encodes the space as + and joins the parameters with &, in the order they were set. The raw space in the last option is not a valid encoded URL.',
-        da: 'URLSearchParams koder mellemrummet som + og forbinder parametrene med &, i den rækkefølge, de blev sat. Det rå mellemrum i den sidste valgmulighed er ikke en gyldig kodet URL.',
+        en: '`URLSearchParams` encodes the space as `+` and joins the parameters with `&`, in the order they were set. The raw space in the last option is not a valid encoded URL.',
+        da: '`URLSearchParams` koder mellemrummet som `+` og forbinder parametrene med `&`, i den rækkefølge, de blev sat. Det rå mellemrum i den sidste valgmulighed er ikke en gyldig kodet URL.',
       },
     }),
     b.single({
@@ -252,8 +252,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'In a query string, a literal & separates parameters. Encoding it as %26 keeps it inside the q value, which is why searchParams is safer than concatenating raw input.',
-        da: 'I en query-streng adskiller et bogstaveligt & parametrene. Kodes det som %26, forbliver det inde i q-værdien, og derfor er searchParams sikrere end at sammenkæde rå input.',
+        en: 'In a query string, a literal `&` separates parameters. Encoding it as `%26` keeps it inside the `q` value, which is why `searchParams` is safer than concatenating raw input.',
+        da: 'I en query-streng adskiller et bogstaveligt `&` parametrene. Kodes det som `%26`, forbliver det inde i `q`-værdien, og derfor er `searchParams` sikrere end at sammenkæde rå input.',
       },
     }),
     b.typed({
@@ -292,8 +292,8 @@ export const pool: NotePool = {
         [{ en: 'Concatenating raw input into a URL is as safe as using searchParams.', da: 'At sammenkæde rå input i en URL er lige så sikkert som at bruge searchParams.' }, 1],
       ],
       explanation: {
-        en: 'searchParams encodes spaces and special characters. A raw & would split the query into another parameter, and concatenating unencoded input can produce a malformed URL.',
-        da: 'searchParams koder mellemrum og specialtegn. Et rå & ville dele queryen i en ekstra parameter, og sammenkædning af ukodet input kan give en fejlbehæftet URL.',
+        en: '`searchParams` encodes spaces and special characters. A raw `&` would split the query into another parameter, and concatenating unencoded input can produce a malformed URL.',
+        da: '`searchParams` koder mellemrum og specialtegn. Et rå `&` ville dele queryen i en ekstra parameter, og sammenkædning af ukodet input kan give en fejlbehæftet URL.',
       },
     }),
 
@@ -305,8 +305,8 @@ export const pool: NotePool = {
       options: ['7.5 °C', '7.5', '°C', '7.5 °C 12.4 km/h'],
       answer: 0,
       explanation: {
-        en: 'The code reads 7.5 from current and °C from current_units, then prints them separated by a space. Wind speed is never printed.',
-        da: 'Koden læser 7.5 fra current og °C fra current_units og udskriver dem adskilt af et mellemrum. Vindhastigheden udskrives ikke.',
+        en: 'The code reads `7.5` from `current` and `°C` from `current_units`, then prints them separated by a space. Wind speed is never printed.',
+        da: 'Koden læser `7.5` fra `current` og `°C` fra `current_units` og udskriver dem adskilt af et mellemrum. Vindhastigheden udskrives ikke.',
       },
     }),
     retire(b.single({
@@ -347,22 +347,22 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`7.5` is just a number; without `current_units.temperature_2m` the page cannot say whether it means °C or °F. The response supplies the unit, so the code reads it instead of assuming one. JSON keeps the decimal 7.5, and this API returns units in the body.',
-        da: '`7.5` er bare et tal; uden `current_units.temperature_2m` kan siden ikke sige, om det betyder °C eller °F. Svaret leverer enheden, så koden læser den i stedet for at antage en. JSON bevarer decimalen 7.5, og denne API returnerer enheder i bodyen.',
+        en: '`7.5` is just a number; without `current_units.temperature_2m` the page cannot say whether it means °C or °F. The response supplies the unit, so the code reads it instead of assuming one. JSON keeps the decimal `7.5`, and this API returns units in the body.',
+        da: '`7.5` er bare et tal; uden `current_units.temperature_2m` kan siden ikke sige, om det betyder °C eller °F. Svaret leverer enheden, så koden læser den i stedet for at antage en. JSON bevarer decimalen `7.5`, og denne API returnerer enheder i bodyen.',
       },
     }),
     b.bug({
       slug: 'unit-read-as-temperature',
       section: 'Weather data and units',
       prompt: {
-        en: 'Assume this excerpt runs inside an async function and response is the weather response fetched earlier. The page shows °C °C instead of 7.5 °C. Mark the line with the bug.',
-        da: 'Antag, at uddraget kører inde i en async-funktion, og at response er det vejrsvar, der blev hentet tidligere. Siden viser °C °C i stedet for 7.5 °C. Markér linjen med fejlen.',
+        en: 'Assume this excerpt runs inside an async function and `response` is the weather response fetched earlier. The page shows °C °C instead of 7.5 °C. Mark the line with the bug.',
+        da: 'Antag, at uddraget kører inde i en async-funktion, og at `response` er det vejrsvar, der blev hentet tidligere. Siden viser °C °C i stedet for 7.5 °C. Markér linjen med fejlen.',
       },
       code: 'const data = await response.json();\nconst temperature = data?.current_units?.temperature_2m;\nconst unit = data?.current_units?.temperature_2m;\n\nconsole.log(`${temperature} ${unit}`);',
       line: 2,
       explanation: {
-        en: 'Line 2 reads the unit instead of the value. The temperature is in data.current.temperature_2m; current_units holds only the unit text.',
-        da: 'Linje 2 læser enheden i stedet for værdien. Temperaturen ligger i data.current.temperature_2m; current_units indeholder kun enhedsteksten.',
+        en: 'Line 2 reads the unit instead of the value. The temperature is in `data.current.temperature_2m`; `current_units` holds only the unit text.',
+        da: 'Linje 2 læser enheden i stedet for værdien. Temperaturen ligger i `data.current.temperature_2m`; `current_units` indeholder kun enhedsteksten.',
       },
     }),
     b.single({
@@ -370,8 +370,8 @@ export const pool: NotePool = {
       section: 'Weather data and units',
       code: 'const data = await response.json();\nconst temperature = data?.current?.temperature_2m;\nconst unit = data?.current_units?.temperature_2m;\n\nif (!Number.isFinite(temperature) || typeof unit !== "string") {\n    throw new Error("Unexpected weather response");\n}\n\nconsole.log(`${temperature} ${unit}`);',
       prompt: {
-        en: 'Assume this excerpt runs inside an async function and response is the weather response fetched earlier. The API changes and now returns temperature_2m as the string "7.5". What happens?',
-        da: 'Antag, at uddraget kører inde i en async-funktion, og at response er det vejrsvar, der blev hentet tidligere. API’en ændrer sig og returnerer nu temperature_2m som strengen "7.5". Hvad sker der?',
+        en: 'Assume this excerpt runs inside an async function and `response` is the weather response fetched earlier. The API changes and now returns `temperature_2m` as the string `"7.5"`. What happens?',
+        da: 'Antag, at uddraget kører inde i en async-funktion, og at `response` er det vejrsvar, der blev hentet tidligere. API’en ændrer sig og returnerer nu `temperature_2m` som strengen `"7.5"`. Hvad sker der?',
       },
       options: [
         { en: 'The guard throws, because Number.isFinite("7.5") is false.', da: 'Kontrollen kaster, fordi Number.isFinite("7.5") er false.' },
@@ -381,8 +381,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Number.isFinite accepts only numbers, so a numeric string fails it. A successful HTTP status does not guarantee the expected data shape, which is why the response is validated.',
-        da: 'Number.isFinite accepterer kun tal, så en numerisk streng fejler. En vellykket HTTP-status garanterer ikke den forventede dataform, og derfor valideres svaret.',
+        en: '`Number.isFinite` accepts only numbers, so a numeric string fails it. A successful HTTP status does not guarantee the expected data shape, which is why the response is validated.',
+        da: '`Number.isFinite` accepterer kun tal, så en numerisk streng fejler. En vellykket HTTP-status garanterer ikke den forventede dataform, og derfor valideres svaret.',
       },
     }),
 
@@ -479,8 +479,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '429 Too Many Requests signals a rate limit, and Retry-After can indicate when another request is allowed. Retrying immediately makes the problem worse.',
-        da: '429 Too Many Requests signalerer en hastighedsgrænse, og Retry-After kan angive, hvornår en ny anmodning er tilladt. Øjeblikkelig gentagelse gør problemet værre.',
+        en: '`429 Too Many Requests` signals a rate limit, and `Retry-After` can indicate when another request is allowed. Retrying immediately makes the problem worse.',
+        da: '`429 Too Many Requests` signalerer en hastighedsgrænse, og `Retry-After` kan angive, hvornår en ny anmodning er tilladt. Øjeblikkelig gentagelse gør problemet værre.',
       },
     }),
     b.multi({
@@ -527,16 +527,16 @@ export const pool: NotePool = {
       slug: 'empty-search-results',
       section: 'Response handling',
       prompt: {
-        en: 'Assume this code runs inside an async function. The server responds with HTTP 200 and the body {"items":[]}.',
-        da: 'Antag, at koden kører inde i en async-funktion. Serveren svarer med HTTP 200 og indholdet {"items":[]}.',
+        en: 'Assume this code runs inside an async function. The server responds with HTTP 200 and the body `{"items":[]}`.',
+        da: 'Antag, at koden kører inde i en async-funktion. Serveren svarer med HTTP 200 og indholdet `{"items":[]}`.',
       },
       code: 'const response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       options: ['No results', '0 results', 'Could not load (HTTP 200)', 'undefined'],
       answer: 0,
       run: 'const fetch = () => Promise.resolve({\n    ok: true,\n    status: 200,\n    json: () => Promise.resolve({ items: [] }),\n});\n\nconst response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       explanation: {
-        en: 'The request succeeds, and items is an array with length 0, so the length check sends it to No results. A missing or invalid items value is a separate case handled by the Array.isArray check.',
-        da: 'Anmodningen lykkes, og items er et array med længden 0, så længdekontrollen sender den til No results. Hvis items mangler eller ikke er et array, er det et separat tilfælde, som Array.isArray-kontrollen håndterer.',
+        en: 'The request succeeds, and `items` is an array with length `0`, so the length check sends it to `No results`. A missing or invalid `items` value is a separate case handled by the `Array.isArray` check.',
+        da: 'Anmodningen lykkes, og `items` er et array med længden `0`, så længdekontrollen sender den til `No results`. Hvis `items` mangler eller ikke er et array, er det et separat tilfælde, som `Array.isArray`-kontrollen håndterer.',
       },
     }),
     b.single({
@@ -544,8 +544,8 @@ export const pool: NotePool = {
       section: 'Response handling',
       code: 'const response = await fetch("/search?q=zzz");\nconst data = await response.json();\nconst names = data.items.map((item) => item.name);\nconsole.log(names);',
       prompt: {
-        en: 'Assume this code runs inside an async function. When a search has no matches, the API returns {}. What happens?',
-        da: 'Antag, at koden kører inde i en async-funktion. Når en søgning ikke har nogen træffere, returnerer API’en {}. Hvad sker der?',
+        en: 'Assume this code runs inside an async function. When a search has no matches, the API returns `{}`. What happens?',
+        da: 'Antag, at koden kører inde i en async-funktion. Når en søgning ikke har nogen træffere, returnerer API’en `{}`. Hvad sker der?',
       },
       options: [
         { en: 'A TypeError, because data.items is undefined and cannot be mapped.', da: 'En TypeError, fordi data.items er undefined og ikke kan mappes.' },
@@ -555,8 +555,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A successful status does not guarantee the expected shape. data.items is undefined in {}, so .map() throws. Check Array.isArray before treating a value as a list.',
-        da: 'En vellykket status garanterer ikke den forventede form. data.items er undefined i {}, så .map() kaster. Kontrollér Array.isArray, før en værdi behandles som en liste.',
+        en: 'A successful status does not guarantee the expected shape. `data.items` is `undefined` in `{}`, so `.map()` throws. Check `Array.isArray` before treating a value as a list.',
+        da: 'En vellykket status garanterer ikke den forventede form. `data.items` er `undefined` i `{}`, så `.map()` kaster. Kontrollér `Array.isArray`, før en værdi behandles som en liste.',
       },
     }),
     b.bug({
@@ -569,8 +569,8 @@ export const pool: NotePool = {
       code: 'let latest = 0;\n\nasync function load(query) {\n    const id = ++latest;\n    const data = await getJSON(`/search?q=${query}`);\n    if (id === latest) return;\n    results.textContent = JSON.stringify(data);\n}',
       line: 6,
       explanation: {
-        en: 'The guard is inverted. A response is stale when its id is not the latest, so it must return on id !== latest; as written, the newest response is ignored and older ones are displayed.',
-        da: 'Kontrollen er vendt om. Et svar er forældet, når dets id ikke er det nyeste, så den skal returnere ved id !== latest; som skrevet ignoreres det nyeste svar, og ældre svar vises.',
+        en: 'The guard is inverted. A response is stale when its `id` is not the latest, so it must return on `id !== latest`; as written, the newest response is ignored and older ones are displayed.',
+        da: 'Kontrollen er vendt om. Et svar er forældet, når dets `id` ikke er det nyeste, så den skal returnere ved `id !== latest`; som skrevet ignoreres det nyeste svar, og ældre svar vises.',
       },
     }),
     b.single({
@@ -588,8 +588,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Render untrusted text fields with textContent; innerHTML parses the value as markup, and neither a quick check of the value nor the API origin makes that safe.',
-        da: 'Gengiv upålidelige tekstfelter med textContent; innerHTML parser værdien som markup, og hverken en hurtig kontrol af værdien eller API’ens oprindelse gør det sikkert.',
+        en: 'Render untrusted text fields with `textContent`; `innerHTML` parses the value as markup, and neither a quick check of the value nor the API origin makes that safe.',
+        da: 'Gengiv upålidelige tekstfelter med `textContent`; `innerHTML` parser værdien som markup, og hverken en hurtig kontrol af værdien eller API’ens oprindelse gør det sikkert.',
       },
     }),
     retire(b.multi({
@@ -649,8 +649,8 @@ export const pool: NotePool = {
         ],
         answer: 0,
         explanation: {
-          en: 'Retired: response details in DevTools vary by browser and failure; the Network panel cannot be assumed to expose every blocked response body.',
-          da: 'Udgået: svardetaljer i DevTools varierer efter browser og fejl; man kan ikke gå ud fra, at Network-panelet viser alle blokerede response-bodyer.',
+          en: 'Use Network to inspect the request and any preflight, and Console to read the CORS error. The saved answer promises more detail than the tools can guarantee. The status, headers and body you can see depend on the browser and how the request failed.',
+          da: 'Brug Network til at undersøge anmodningen og en eventuel preflight, og læs CORS-fejlen i Console. Det gemte facit lover flere detaljer, end værktøjerne kan garantere. Hvilken status, hvilke svarshoveder og hvilket svarindhold du kan se, afhænger af browseren og af, hvordan anmodningen fejlede.',
         },
       }),
       retired: true,

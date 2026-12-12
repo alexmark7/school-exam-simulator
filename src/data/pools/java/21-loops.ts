@@ -135,8 +135,8 @@ export const pool: NotePool = {
       slug: 'terminating-whiles',
       section: 'Loops',
       prompt: {
-        en: 'Which of these loops stop by themselves? Select all that apply.',
-        da: 'Hvilke af disse løkker stopper af sig selv? Vælg alle, der passer.',
+        en: 'Which of these loops stop by themselves in normal operation, without relying on integer overflow? Select all that apply.',
+        da: 'Hvilke af disse løkker stopper af sig selv under normal kørsel, uden at det afhænger af heltalsoverløb? Vælg alle, der passer.',
       },
       options: [
         { en: 'int i = 0;\nwhile (i < 5) {\n    i++;\n}', da: 'int i = 0;\nwhile (i < 5) {\n    i++;\n}' },
@@ -146,8 +146,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'A while loop stops only when its condition becomes false. In the first two loops the counter moves towards the limit; in the third i never changes, and in the fourth i jumps from 9 to 12 and never equals 10.',
-        da: 'En while-løkke stopper først, når betingelsen bliver falsk. I de to første løkker bevæger tælleren sig mod grænsen; i den tredje ændres i aldrig, og i den fjerde springer i fra 9 til 12 og bliver aldrig lig 10.',
+        en: 'A while loop stops only when its condition becomes false. In the first two loops the counter moves towards the limit; in the third `i` never changes. The fourth loop overshoots 10 at 9 and only stops after integer overflow wraps the counter, so it is not a normal terminating loop.',
+        da: 'En while-løkke stopper først, når betingelsen bliver falsk. I de to første løkker bevæger tælleren sig mod grænsen; i den tredje ændres `i` aldrig. Den fjerde løkke springer forbi 10 ved 9 og stopper først, når heltalsoverløb får tælleren til at vende rundt, så det er ikke en normal afslutning.',
       },
     })),
     b.multi({
@@ -196,7 +196,7 @@ export const pool: NotePool = {
         da: 'En do-while kører sit indhold én gang, før den tjekker betingelsen, så 100 bliver udskrevet, selv om count < 100 allerede er falsk. En while-løkke med samme betingelse ville kun udskrive done.',
       },
     }),
-    b.typed({
+    ...b.revisedTyped({
       slug: 'menu-until-quit',
       section: 'Loops',
       prompt: {
@@ -212,7 +212,10 @@ export const pool: NotePool = {
         en: 'choice != 4 stays true for any choice other than 4. When the user chooses 4, the condition becomes false and the loop stops.',
         da: 'choice != 4 er sand for alle andre valg end 4. Når brugeren vælger 4, bliver betingelsen falsk, og løkken stopper.',
       },
-    }),
+    }, {
+      en: 'The menu is shown at least once. Fill in the condition so `readChoice()` is called again after any choice except `4`.',
+      da: 'Menuen vises mindst én gang. Udfyld betingelsen, så `readChoice()` kaldes igen efter alle valg undtagen `4`.',
+    }, ['!(choice == 4)', '!(4 == choice)']),
 
     // for
     { ...b.typed({

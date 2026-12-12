@@ -17,6 +17,7 @@ import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './an
 import { FormattedText } from './FormattedText';
 import { CodeText } from './CodeBlock';
 import { highlightCode, plainLabel } from './code-syntax';
+import { danish, englishLabel } from './danish';
 
 /**
  * Matching renderer: fragments as labelled drop zones, targets as a draggable
@@ -26,9 +27,9 @@ import { highlightCode, plainLabel } from './code-syntax';
  * Interaction parity: a target can be dragged into a zone, or selected in the
  * bank and placed with a click, Enter, or Space. Escape cancels a selection.
  * Delete/Backspace or the Remove button returns a placed target to the bank.
- * Placing into an occupied zone replaces the previous target. Unless
- * `allowReuse` is set, a target holds one fragment at a time, so placing it
- * elsewhere moves it.
+ * Moving a placed target into an occupied zone swaps the two targets.
+ * Unless `allowReuse` is set, selecting a used target in the bank moves it
+ * from its current fragment.
  */
 export function MatchingQuestion({
   question,
@@ -43,8 +44,8 @@ export function MatchingQuestion({
   const reuseAllowed = question.allowReuse ?? false;
   const review = mode === 'review' ? feedback : undefined;
 
-  const targetLabels = new Map(question.targets.map((target) => [target.id, target.label]));
-  const fragmentLabels = new Map(question.fragments.map((fragment) => [fragment.id, fragment.label]));
+  const targetLabels = new Map(question.targets.map(({ id, label, labelDa }) => [id, englishLabel(label, labelDa)]));
+  const fragmentLabels = new Map(question.fragments.map(({ id, label, labelDa }) => [id, englishLabel(label, labelDa)]));
   const targetById = new Map(question.targets.map((target) => [target.id, target]));
 
   const place = (fragmentId: string, targetId: string, from?: string) => {
@@ -89,6 +90,7 @@ export function MatchingQuestion({
     <div className="matching-question">
       <ol className="zone-list">
         {question.fragments.map((fragment) => {
+          const fragmentName = fragment.code ? fragment.label : plainLabel(fragmentLabels.get(fragment.id) ?? fragment.label);
           const placedTargetId = record[fragment.id];
           const placedTarget =
             placedTargetId !== undefined ? targetById.get(placedTargetId) : undefined;
@@ -114,13 +116,13 @@ export function MatchingQuestion({
                   en={fragment.code === true
                     ? <code className="matching-code"><CodeText code={fragment.label} tokens={highlightCode(fragment.label)} /></code>
                     : fragment.label}
-                  da={fragment.labelDa}
+                  da={danish(fragment.label, fragment.labelDa)}
                   formatCode={!fragment.code}
                 />
               </span>
               <ZoneButton
                 zoneId={fragment.id}
-                name={`Answer area for ${fragment.code ? fragment.label : plainLabel(fragment.label)}`}
+                name={`Answer area for ${fragmentName}`}
                 occupied={placedTargetId !== undefined}
                 hasSelection={selection.selectedItemId !== null}
                 onPlace={() => {
@@ -144,7 +146,7 @@ export function MatchingQuestion({
               </ZoneButton>
               {placedTarget !== undefined ? (
                 <RemoveButton
-                  name={`Remove ${plainLabel(placedTarget.label)} from ${fragment.code ? fragment.label : plainLabel(fragment.label)}`}
+                  name={`Remove ${plainLabel(targetLabels.get(placedTarget.id) ?? placedTarget.label)} from ${fragmentName}`}
                   onRemove={() => remove(fragment.id)}
                 >
                   Remove
@@ -175,7 +177,7 @@ export function MatchingQuestion({
                   labelDa={target.labelDa}
                   selected={selection.selectedItemId === target.id}
                   usedSomewhere={used}
-                  onSelect={() => selection.select(target.id, plainLabel(target.label))}
+                  onSelect={() => selection.select(target.id, plainLabel(targetLabels.get(target.id) ?? target.label))}
                   onCancel={selection.cancel}
                   onDragStart={(event) => drag.startFromBank(event, target.id)}
                 />

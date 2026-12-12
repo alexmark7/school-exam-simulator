@@ -153,8 +153,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // ── web1.p05.q03 (multi-select)
   // Prompt: Based on the code above, which text input in the <textarea> field can be submitted? (Select all that apply.)
   "web1.p05.q03": {
-    // EN: The textarea has minlength="10" and is not required, so "This is the WEB1 exam" (20 characters) passes and the empty value is also accepted. "Hello" and "Hi" are too short.
-    "explanationDa": '<textarea>-feltet har minlength="10" og er ikke required, så "This is the WEB1 exam" (20 tegn) accepteres, og den tomme værdi accepteres også. "Hello" og "Hi" er for korte.',
+    "explanationDa": '`<textarea>`-feltet har `minlength="10"` og mangler `required`, så både den tomme værdi og “This is the WEB1 exam” (21 tegn) accepteres. “Hello” og “Hi” er kortere end 10 tegn.',
     // EN: "Hello"
     "options.opt-hello": '"Hello"',
     // EN: "This is the WEB1 exam"
@@ -191,7 +190,7 @@ export const web1AnswersDa2: DanishOverlay = {
   //   | }
   "web1.p05.q05": {
     // EN: :invalid fields get the red border and :valid fields the green border. Age 16 is under min="18" and age 64 and 18 are within 18-65. "@via.dk" and "student.via.dk" are not valid email addresses. Phones must match the 3-2-3 digit pattern, so 33344555 is invalid while 333-44-555 and 777-88-999 are valid.
-    "explanationDa": ':invalid-felter får den røde kant, og :valid-felter får den grønne kant. Alder 16 er under min="18", og alder 64 og 18 ligger inden for 18-65. "@via.dk" og "student.via.dk" er ikke gyldige e-mailadresser. Telefonnumre skal matche mønsteret med 3-2-3 cifre, så 33344555 er ugyldigt, mens 333-44-555 og 777-88-999 er gyldige.',
+    "explanationDa": '`:invalid`-felter får den røde kant, og `:valid`-felter får den grønne kant. Alder 16 er under min="18", og alder 64 og 18 ligger inden for 18-65. "@via.dk" og "student.via.dk" er ikke gyldige e-mailadresser. Telefonnumre skal matche mønsteret med 3-2-3 cifre, så 33344555 er ugyldigt, mens 333-44-555 og 777-88-999 er gyldige.',
     // EN: A. Age: 16
     "rows.row-a": 'A. Alder: 16',
     // EN: B. Email: @via.dk
@@ -253,7 +252,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Based on th code snippet above, which issues would Lighthouse likely report under Accessibility? Multiple answers options may be correct.
   "web1.p06.q03": {
     // EN: The light grey #cccccc paragraph text on a white background fails contrast, "Click here" is generic link text that does not say where the link goes, and the paris.jpg image has no alt attribute.
-    "explanationDa": 'Kontrasten er for lav, og paris.jpg mangler en alt-attribut. ”Click here” fortæller heller ikke, hvor linket fører hen. Det er et tilgængelighedsproblem, selv om Lighthouse i dag placerer testen af beskrivende linktekst under SEO. Den rekonstruerede opgave regner alle tre med.',
+    "explanationDa": 'Lighthouse kan finde den lave kontrast og den manglende `alt`-attribut på `paris.jpg`. Det manuelle tjek viser også, at “Click here” ikke fortæller, hvor linket fører hen. Lighthouse placerer testen af beskrivende linktekst under SEO.',
     // EN: Poor color contrast
     "options.opt-poor-contrast": 'Dårlig farvekontrast',
     // EN: Generic link text ("Click here")
@@ -367,11 +366,11 @@ export const web1AnswersDa2: DanishOverlay = {
     // EN: calculate is the function name, return x; is the return statement, value is the parameter, calculate(5) inside display(...) is the function call, and the 5 passed in is the argument.
     "explanationDa": 'calculate er funktionsnavnet, return x; er return-sætningen, value er parameteren, calculate(5) inde i display(...) er funktionskaldet, og 5-tallet, der sendes ind, er argumentet.',
     // EN: calculate (in function calculate(a))
-    "fragments.frag-calculate-name": 'calculate (i function calculate(a))',
+    "fragments.frag-calculate-name": 'calculate (i funktionserklæringen calculate(a))',
     // EN: return x;
     "fragments.frag-return-x": 'return x;',
     // EN: value (in function display(value))
-    "fragments.frag-parameter-value": 'value (i function display(value))',
+    "fragments.frag-parameter-value": 'value (i funktionserklæringen display(value))',
     // EN: calculate(5) (inside display(...))
     "fragments.frag-function-call": 'calculate(5) (inde i display(...))',
     // EN: 5 (in calculate(5))
@@ -478,7 +477,7 @@ export const web1AnswersDa2: DanishOverlay = {
   //   | console.log(JSON.stringify(data));
   "web1.p12.q03": {
     // EN: JSON.stringify returns the array as one JSON text string, which is what console.log prints. The photographed option shows outer single quotes around the string; the console itself does not display them.
-    "explanationDa": 'JSON.stringify returnerer arrayet som én JSON-tekststreng, og det er den, console.log udskriver. Den svarmulighed, der ses på billedet, viser enkelte anførselstegn yderst omkring strengen; selve konsollen viser dem ikke.',
+    "explanationDa": 'JSON.stringify returnerer arrayet som én JSON-tekststreng, og det er den, console.log udskriver. Svarmuligheden med de ydre enkelte anførselstegn markerer en streng; selve konsollen viser dem ikke.',
     // EN: 299 149
     "options.opt-space-separated": '299 149',
     // EN: '[{"name":"Keyboard","price":299},{"name":"Mouse","price":149}]'

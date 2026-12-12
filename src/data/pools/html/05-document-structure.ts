@@ -44,8 +44,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The first line, <!doctype html>, is a declaration that requests standards mode. It is not an element and has no closing tag. html is the root element, lang sets the document language, and title names the page in the tab.',
-        da: 'Den første linje, <!doctype html>, er en erklæring, der anmoder om standardtilstand. Den er ikke et element og har intet slut-tag. html er rodelementet, lang angiver dokumentsproget, og title navngiver siden i fanen.',
+        en: 'The first line, `<!doctype html>`, is a declaration that requests standards mode. It is not an element and has no closing tag. html is the root element, lang sets the document language, and title names the page in the tab.',
+        da: 'Den første linje, `<!doctype html>`, er en erklæring, der anmoder om standardtilstand. Den er ikke et element og har intet slut-tag. html er rodelementet, lang angiver dokumentsproget, og title navngiver siden i fanen.',
       },
     }),
     { ...b.matrix({
@@ -88,8 +88,8 @@ export const pool: NotePool = {
       slug: 'doctype-root-facts.v2',
       section: 'Doctype and root element',
       prompt: {
-        en: 'A document starts with <!doctype html>, followed by <html lang="en"> with <head> and <body> inside. For each statement, choose True or False.',
-        da: 'Et dokument starter med <!doctype html>, efterfulgt af <html lang="en"> med <head> og <body> indeni. Vælg Sandt eller Falsk for hvert udsagn.',
+        en: 'A document starts with `<!doctype html>`, followed by `<html lang="en">` with `<head>` and `<body>` inside. For each statement, choose True or False.',
+        da: 'Et dokument starter med `<!doctype html>`, efterfulgt af `<html lang="en">` med `<head>` og `<body>` indeni. Vælg Sandt eller Falsk for hvert udsagn.',
       },
       rows: [
         [{ en: 'The doctype is a declaration, not an element, and has no closing tag.', da: 'Doctypen er en erklæring, ikke et element, og har intet slut-tag.' }, 0],
@@ -167,8 +167,8 @@ export const pool: NotePool = {
       slug: 'viewport-effect',
       section: 'Character encoding and viewport',
       prompt: {
-        en: 'On a phone, what does <meta name="viewport" content="width=device-width, initial-scale=1"> change?',
-        da: 'Hvad ændrer <meta name="viewport" content="width=device-width, initial-scale=1"> på en telefon?',
+        en: 'On a phone, what does `<meta name="viewport" content="width=device-width, initial-scale=1">` change?',
+        da: 'Hvad ændrer `<meta name="viewport" content="width=device-width, initial-scale=1">` på en telefon?',
       },
       options: [
         {
@@ -228,8 +228,8 @@ export const pool: NotePool = {
       slug: 'encoding-viewport-facts.v2',
       section: 'Character encoding and viewport',
       prompt: {
-        en: 'A page head contains <meta charset="utf-8"> and <meta name="viewport" content="width=device-width, initial-scale=1">. On a phone, the layout viewport follows the device width. For each statement, choose True or False.',
-        da: 'En sides head indeholder <meta charset="utf-8"> og <meta name="viewport" content="width=device-width, initial-scale=1">. På en telefon følger layout-viewporten enhedens bredde. Vælg Sandt eller Falsk for hvert udsagn.',
+        en: 'A page head contains `<meta charset="utf-8">` and `<meta name="viewport" content="width=device-width, initial-scale=1">`. On a phone, the layout viewport follows the device width. For each statement, choose True or False.',
+        da: 'En sides head indeholder `<meta charset="utf-8">` og `<meta name="viewport" content="width=device-width, initial-scale=1">`. På en telefon følger layout-viewporten enhedens bredde. Vælg Sandt eller Falsk for hvert udsagn.',
       },
       rows: [
         [{ en: 'UTF-8 supports text across languages.', da: 'UTF-8 understøtter tekst på tværs af sprog.' }, 0],
@@ -386,8 +386,8 @@ export const pool: NotePool = {
       slug: 'keywords-ignored',
       section: 'Title and metadata',
       prompt: {
-        en: 'A colleague adds <meta name="keywords" content="library, books, opening hours"> to rank higher in search engines. What does it achieve?',
-        da: 'En kollega tilføjer <meta name="keywords" content="library, books, opening hours"> for at ranke højere i søgemaskiner. Hvad opnår det?',
+        en: 'A colleague adds `<meta name="keywords" content="library, books, opening hours">` to rank higher in search engines. What does it achieve?',
+        da: 'En kollega tilføjer `<meta name="keywords" content="library, books, opening hours">` for at ranke højere i søgemaskiner. Hvad opnår det?',
       },
       options: [
         { en: 'Nothing; major search engines ignore the keywords meta tag.', da: 'Ingenting; de store søgemaskiner ignorerer keywords-metatagget.' },
@@ -553,8 +553,8 @@ export const pool: NotePool = {
       slug: 'script-facts.v2',
       section: 'Stylesheets and scripts',
       prompt: {
-        en: 'The head contains <script src="js/classic.js" defer></script> and <script type="module" src="js/module.js"></script>. The body contains <script>console.log("inline")</script>. For each statement, choose True or False.',
-        da: 'Head indeholder <script src="js/classic.js" defer></script> og <script type="module" src="js/module.js"></script>. Body indeholder <script>console.log("inline")</script>. Vælg Sandt eller Falsk for hvert udsagn.',
+        en: 'The head contains `<script src="js/classic.js" defer></script>` and `<script type="module" src="js/module.js"></script>`. The body contains `<script>console.log("inline")</script>`. For each statement, choose True or False.',
+        da: 'Head indeholder `<script src="js/classic.js" defer></script>` og `<script type="module" src="js/module.js"></script>`. Body indeholder `<script>console.log("inline")</script>`. Vælg Sandt eller Falsk for hvert udsagn.',
       },
       rows: [
         [{ en: 'Module scripts (type="module") defer by default.', da: 'Module-scripts (type="module") udskydes som standard.' }, 0],

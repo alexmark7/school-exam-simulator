@@ -405,8 +405,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'forEach() returns undefined, so awaiting it waits for nothing. Use for...of to process one at a time, or collect the promises with map() and await Promise.all().',
-        da: 'forEach() returnerer undefined, så et await på den venter ikke på noget. Brug for...of til at behandle ét ad gangen, eller saml løfterne med map() og await Promise.all().',
+        en: '`forEach()` returns `undefined`, so awaiting it waits for nothing. Use `for...of` to process one at a time, or collect the promises with `map()` and await `Promise.all()`.',
+        da: '`forEach()` returnerer `undefined`, så et await på den venter ikke på noget. Brug `for...of` til at behandle ét ad gangen, eller saml løfterne med `map()` og await `Promise.all()`.',
       },
     }),
     b.typed({
@@ -447,16 +447,16 @@ export const pool: NotePool = {
       slug: 'fetch-happy-path',
       section: 'Fetching data',
       prompt: {
-        en: 'The server returns HTTP 200 for /data.json with the JSON body {"topic": "CSS"}.',
-        da: 'Serveren svarer på /data.json med HTTP-status 200 og JSON-indholdet {"topic": "CSS"}.',
+        en: 'The server returns HTTP 200 for `/data.json` with the JSON body `{"topic": "CSS"}`.',
+        da: 'Serveren svarer på `/data.json` med HTTP-status 200 og JSON-indholdet `{"topic": "CSS"}`.',
       },
       code: 'async function loadTopic() {\n    const response = await fetch("/data.json");\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const data = await response.json();\n    console.log(data.topic);\n}\n\nloadTopic().catch((error) => console.error(error.message));',
       run: `${fakeFetch(200, { topic: 'CSS' })}async function loadTopic() {\n    const response = await fetch("/data.json");\n    if (!response.ok) throw new Error(\`HTTP \${response.status}\`);\n    const data = await response.json();\n    console.log(data.topic);\n}\n\nloadTopic().catch((error) => console.error(error.message));`,
       options: ['CSS', 'HTTP 200', 'true', '[object Object]'],
       answer: 0,
       explanation: {
-        en: 'fetch resolves with a Response; ok is true, so the status check passes, the body is parsed as JSON, and data.topic is logged.',
-        da: 'fetch giver et Response-objekt med ok sat til true. Koden læser derefter svaret som JSON og logger værdien af data.topic, som er CSS.',
+        en: '`fetch` resolves with a `Response`; `ok` is `true`, so the status check passes, the body is parsed as JSON, and `data.topic` is logged.',
+        da: '`fetch` giver et `Response`-objekt med `ok` sat til `true`. Koden læser derefter svaret som JSON og logger værdien af `data.topic`, som er `CSS`.',
       },
     }),
     b.output({
@@ -471,8 +471,8 @@ export const pool: NotePool = {
       options: ['HTTP 404', '404', 'Error: HTTP 404', 'HTTP 200'],
       answer: 0,
       explanation: {
-        en: 'fetch gives you a Response object for HTTP 404. Its ok property is false, so the code throws an error and catch logs "HTTP 404".',
-        da: 'fetch giver et Response-objekt ved HTTP-status 404. Egenskaben ok er false, så koden kaster en fejl, og catch logger "HTTP 404".',
+        en: '`fetch` gives you a `Response` object for HTTP `404`. Its `ok` property is `false`, so the code throws an error and `catch` logs `"HTTP 404"`.',
+        da: '`fetch` giver et `Response`-objekt ved HTTP-status `404`. Egenskaben `ok` er `false`, så koden kaster en fejl, og `catch` logger `"HTTP 404"`.',
       },
     }),
     retire(b.single({
@@ -601,8 +601,8 @@ export const pool: NotePool = {
       code: 'button.addEventListener("click", async () => {\n    button.disabled = true;\n    try {\n        console.log(await loadData());\n        button.disabled = false;\n    } catch (error) {\n        console.error(error);\n    }\n});',
       line: 5,
       explanation: {
-        en: 'button.disabled = false sits inside the try, so it is skipped when loadData() rejects. It belongs in finally, which runs on both paths.',
-        da: 'button.disabled = false ligger inde i try, så den springes over, når loadData() afviser. Den hører hjemme i finally, som kører i begge forløb.',
+        en: '`button.disabled = false` sits inside the `try`, so it is skipped when `loadData()` rejects. It belongs in `finally`, which runs on both paths.',
+        da: '`button.disabled = false` ligger inde i `try`, så den springes over, når `loadData()` afviser. Den hører hjemme i `finally`, som kører i begge forløb.',
       },
     }),
 

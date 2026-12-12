@@ -72,7 +72,7 @@ export const pool: NotePool = {
         da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret.',
       },
     })),
-    b.typed({
+    ...b.revisedTyped({
       slug: 'cold-condition-equivalents',
       section: '`if`',
       prompt: {
@@ -88,7 +88,10 @@ export const pool: NotePool = {
         en: 'Below 10 means strictly less than 10. Choosing <= 10 would wrongly make 10 itself cold, so the boundary is what matters. The negated form !(temperature >= 10) says the same thing for an int temperature.',
         da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret. Den negerede form !(temperature >= 10) siger det samme for en int-temperature.',
       },
-    }),
+    }, {
+      en: 'Fill in a condition that is true for integer values of `temperature` below `10` and false otherwise.',
+      da: 'Udfyld en betingelse, der er sand for heltalsværdier af `temperature` under `10` og ellers falsk.',
+    }, ['!(temperature > 9)']),
 
     b.output({
       slug: 'whole-block-runs',
@@ -288,7 +291,7 @@ export const pool: NotePool = {
         da: 'En betingelse med to grænser bruger &&: mindst 10 og under 100. Fordi den første gren allerede har taget x < 10, ville x < 100 alene også virke her.',
       },
     })),
-    b.typed({
+    ...b.revisedTyped({
       slug: 'middle-range-condition-equivalents',
       section: '`else if`',
       prompt: {
@@ -304,7 +307,10 @@ export const pool: NotePool = {
         en: 'A condition with two bounds uses &&: at least 10 and below 100. Because the first branch already handled x < 10, the middle branch does not have to check the lower bound again, so x < 100 and x <= 99 work here as well.',
         da: 'En betingelse med to grænser bruger &&: mindst 10 og under 100. Fordi den første gren allerede har taget x < 10, behøver den midterste gren ikke tjekke den nedre grænse igen, så x < 100 og x <= 99 også virker her.',
       },
-    }),
+    }, {
+      en: 'Fill in the middle condition so `size` returns `"Medium"` for integers from `10` through `99`. The first branch already handles values below `10`.',
+      da: 'Udfyld den midterste betingelse, så `size` returnerer `"Medium"` for heltal fra `10` til og med `99`. Den første gren håndterer allerede tal under `10`.',
+    }, ['x >= 10 && x <= 99', 'x > 9 && x <= 99']),
 
     b.single({
       slug: 'chain-without-else',
@@ -439,7 +445,7 @@ export const pool: NotePool = {
         da: '&& kræver, at begge sider er sande, hvilket præcis er reglen: myndig og med kørekort. Med || ville et barn med kørekort eller en voksen uden kørekort slippe igennem.',
       },
     })),
-    b.typed({
+    ...b.revisedTyped({
       slug: 'adult-with-license-equivalents',
       section: 'Logical Operators',
       prompt: {
@@ -460,7 +466,10 @@ export const pool: NotePool = {
         en: '&& requires both sides to be true, which is exactly the rule: adult and licensed. The two sides may be written in either order. Using || would let a licensed child or an unlicensed adult through.',
         da: '&& kræver, at begge sider er sande, hvilket præcis er reglen: myndig og med kørekort. De to sider må skrives i begge rækkefølger. Med || ville et barn med kørekort eller en voksen uden kørekort slippe igennem.',
       },
-    }),
+    }, {
+      en: 'Complete the `if` condition using `age` and `hasLicense`. Both must qualify: the age must be at least `18`, and the license flag must be `true`. Either order is fine.',
+      da: 'Udfyld `if`-betingelsen med `age` og `hasLicense`. Begge krav skal være opfyldt: Alderen skal være mindst `18`, og kørekortflaget skal være `true`. Rækkefølgen er valgfri.',
+    }, ['hasLicense && age > 17', '17 < age && hasLicense', 'hasLicense && 17 < age']),
     b.categorise({
       slug: 'reaches-which-branch',
       section: 'Logical Operators',

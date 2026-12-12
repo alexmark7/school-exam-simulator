@@ -17,7 +17,7 @@ export const pool: NotePool = {
       },
       options: [
         { en: 'Static website files from a GitHub repository.', da: 'Statiske webfiler fra et GitHub-repository.' },
-        { en: 'Database records for a login form.', da: 'Databaseposter til en log ind-formular.' },
+        { en: 'Database records for a login form.', da: 'Databaseposter til en login-formular.' },
         { en: 'Only Markdown files, compiled on request.', da: 'Kun Markdown-filer, kompileret ved anmodning.' },
         { en: 'A custom backend for each visitor.', da: 'En egen backend til hver besøgende.' },
       ],
@@ -199,8 +199,8 @@ export const pool: NotePool = {
       slug: 'selective-add',
       section: 'Committing and Pushing',
       prompt: {
-        en: 'A student runs `git add .` and accidentally stages notes.txt along with style.css. What does git add actually do with the files it is given?',
-        da: 'En studerende kører `git add .` og kommer ved et uheld til at forberede notes.txt sammen med style.css. Hvad gør git add egentlig med de filer, den får?',
+        en: 'A student runs `git add .` and accidentally stages `notes.txt` along with `style.css`. What does git add actually do with the files it is given?',
+        da: 'En studerende kører `git add .` og kommer ved et uheld til at forberede `notes.txt` sammen med `style.css`. Hvad gør git add egentlig med de filer, den får?',
       },
       options: [
         { en: 'It stages exactly the files matched by the paths it is given for the next commit.', da: 'Den forbereder præcis de filer, som stierne peger på, til næste commit.' },
@@ -305,7 +305,7 @@ export const pool: NotePool = {
       options: [
         { en: 'They can serve the same static files.', da: 'De kan servere de samme statiske filer.' },
         { en: 'They add a database for form submissions.', da: 'De tilføjer en database til formularindsendelser.' },
-        { en: 'They process login forms on the server.', da: 'De behandler log ind-formularer på serveren.' },
+        { en: 'They process login forms on the server.', da: 'De behandler login-formularer på serveren.' },
         { en: 'They require a different HTML structure.', da: 'De kræver en anden HTML-struktur.' },
       ],
       answer: 0,
@@ -330,11 +330,11 @@ export const pool: NotePool = {
         [{ en: 'Send css/style.css to the browser.', da: 'Sende css/style.css til browseren.' }, 0],
         [{ en: 'Serve an image asset.', da: 'Servere et billede.' }, 0],
         [{ en: 'Store user accounts.', da: 'Gemme brugerkonti.' }, 1],
-        [{ en: 'Process a login form.', da: 'Behandle en log ind-formular.' }, 1],
+        [{ en: 'Process a login form.', da: 'Behandle en login-formular.' }, 1],
       ],
       explanation: {
         en: 'Serving files is exactly what a static host does; storing accounts or processing a login form needs a custom backend, which Pages does not run.',
-        da: 'At servere filer er præcis, hvad en statisk host gør; at gemme konti eller behandle en log ind-formular kræver en egen backend, hvilket Pages ikke kører.',
+        da: 'At servere filer er præcis, hvad en statisk host gør; at gemme konti eller behandle en login-formular kræver en egen backend, hvilket Pages ikke kører.',
       },
     }),
     b.multi({
@@ -348,12 +348,12 @@ export const pool: NotePool = {
         { en: 'Publish new HTML by pushing a commit.', da: 'Udgive ny HTML ved at sende en commit med git push.' },
         { en: 'Update the stylesheet by pushing a commit.', da: 'Opdatere stylesheetet ved at sende en commit med git push.' },
         { en: 'Store visitor accounts.', da: 'Gemme besøgendes konti.' },
-        { en: 'Process logins on the server.', da: 'Behandle log ind på serveren.' },
+        { en: 'Process logins on the server.', da: 'Behandle login på serveren.' },
       ],
       answers: [0, 1],
       explanation: {
         en: 'Publishing and updating files is static hosting\'s job; storing accounts or processing logins needs a custom backend, and changing host does not add it automatically.',
-        da: 'At udgive og opdatere filer er statisk hostings opgave; at gemme konti eller behandle log ind kræver en egen backend, og at skifte host tilføjer den ikke automatisk.',
+        da: 'At udgive og opdatere filer er statisk hostings opgave; at gemme konti eller behandle login kræver en egen backend, og at skifte host tilføjer den ikke automatisk.',
       },
     }),
   ],

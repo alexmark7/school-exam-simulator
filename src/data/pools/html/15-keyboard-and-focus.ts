@@ -279,8 +279,8 @@ export const pool: NotePool = {
       slug: 'positive-tabindex-order',
       section: 'Focus Order',
       prompt: {
-        en: 'A colleague sets tabindex="7" on a sidebar to decide exactly where it lands in the tab sequence. Why is that usually unnecessary?',
-        da: 'En kollega sætter tabindex="7" på en sidebar for at bestemme præcis, hvor den lander i tab-rækkefølgen. Hvorfor er det normalt unødvendigt?',
+        en: 'A colleague sets `tabindex="7"` on a sidebar to decide exactly where it lands in the tab sequence. Why is that usually unnecessary?',
+        da: 'En kollega sætter `tabindex="7"` på en sidebar for at bestemme præcis, hvor den lander i tab-rækkefølgen. Hvorfor er det normalt unødvendigt?',
       },
       options: [
         {
@@ -313,7 +313,7 @@ export const pool: NotePool = {
       section: 'Visible Focus',
       prompt: {
         en: 'A keyboard user tabs to a button and sees a focus ring around it. What does the ring tell them?',
-        da: 'En tastaturbruger tabber til en knap og ser en fokusring omkring den. Hvad fortæller ringen dem?',
+        da: 'En tastaturbruger tabber til en knap og ser en fokusring omkring den. Hvad fortæller ringen brugeren?',
       },
       options: [
         { en: 'Where the next keyboard action will go.', da: 'Hvor den næste tastaturhandling vil lande.' },
@@ -528,7 +528,7 @@ export const pool: NotePool = {
       section: 'Moving Focus',
       prompt: {
         en: 'As the user types, the counter updates — but their focus is disturbed too. Mark the line with the bug.',
-        da: 'Mens brugeren taster, opdateres tælleren — men deres fokus forstyrres også. Markér linjen med fejlen.',
+        da: 'Mens brugeren taster, opdateres tælleren — men brugerens fokus forstyrres også. Markér linjen med fejlen.',
       },
       code: 'const input = document.querySelector("#search");\nconst count = document.querySelector("#count");\n\ninput.addEventListener("input", () => {\n    count.textContent = input.value.length;\n    document.querySelector("#search").focus();\n});',
       line: 6,

@@ -89,8 +89,8 @@ export const pool: NotePool = {
       slug: 'element-statements.v2',
       section: 'Elements and tags',
       prompt: {
-        en: 'The page contains <p class="intro">Hello, <strong>web</strong>!</p>. For each statement, choose True or False.',
-        da: 'Siden indeholder <p class="intro">Hello, <strong>web</strong>!</p>. Vælg Sandt eller Falsk for hvert udsagn.',
+        en: 'The page contains `<p class="intro">Hello, <strong>web</strong>!</p>`. For each statement, choose True or False.',
+        da: 'Siden indeholder `<p class="intro">Hello, <strong>web</strong>!</p>`. Vælg Sandt eller Falsk for hvert udsagn.',
       },
       rows: [
         [{ en: 'HTML tag names are case-sensitive.', da: 'HTML-tagnavne skelner mellem store og små bogstaver.' }, 1],
@@ -211,8 +211,8 @@ export const pool: NotePool = {
       slug: 'nesting-rules.v2',
       section: 'Nesting',
       prompt: {
-        en: 'The source contains <p>I am learning <em>HTML</em> today.</p> and the malformed <p><em>HTML</p></em>. For each statement, choose True or False.',
-        da: 'Kildekoden indeholder <p>I am learning <em>HTML</em> today.</p> og den fejlbehæftede <p><em>HTML</p></em>. Vælg Sandt eller Falsk for hvert udsagn.',
+        en: 'The source contains `<p>I am learning <em>HTML</em> today.</p>` and the malformed `<p><em>HTML</p></em>`. For each statement, choose True or False.',
+        da: 'Kildekoden indeholder `<p>I am learning <em>HTML</em> today.</p>` og den fejlbehæftede `<p><em>HTML</p></em>`. Vælg Sandt eller Falsk for hvert udsagn.',
       },
       rows: [
         [{ en: 'In the first snippet, em is a child of p.', da: 'I det første snippet er em et barn af p.' }, 0],
@@ -688,8 +688,8 @@ export const pool: NotePool = {
       answers: { start: 0, end: 1 },
       language: 'html',
       explanation: {
-        en: 'An HTML comment starts with <!-- and ends with -->, so the note stays in the source but is not rendered. </p> and <br> are tag markers, not comment markers.',
-        da: 'En HTML-kommentar starter med <!-- og slutter med -->, så noten bliver i kildekoden, men vises ikke. </p> og <br> er tagmarkører, ikke kommentarmarkører.',
+        en: 'An HTML comment starts with `<!--` and ends with `-->`, so the note stays in the source but is not rendered. `</p>` and `<br>` are tag markers, not comment markers.',
+        da: 'En HTML-kommentar starter med `<!--` og slutter med `-->`, så noten bliver i kildekoden, men vises ikke. `</p>` og `<br>` er tagmarkører, ikke kommentarmarkører.',
       },
     }),
   ],

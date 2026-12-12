@@ -61,8 +61,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Here the newline does not end the declaration: JavaScript reads it as let c = a(b). Since a is a number, the call throws a TypeError. A semicolon after a would separate the lines.',
-        da: 'Her afslutter linjeskiftet ikke deklarationen: JavaScript læser den som let c = a(b). Da a er et tal, giver kaldet en TypeError. Et semikolon efter a ville adskille linjerne.',
+        en: 'Here the newline does not end the declaration: JavaScript reads it as `let c = a(b)`. Since `a` is a number, the call throws a `TypeError`. A semicolon after `a` would separate the lines.',
+        da: 'Her afslutter linjeskiftet ikke deklarationen: JavaScript læser den som `let c = a(b)`. Da `a` er et tal, giver kaldet en `TypeError`. Et semikolon efter `a` ville adskille linjerne.',
       },
     }),
 
@@ -167,8 +167,8 @@ export const pool: NotePool = {
       slug: 'remainder-expression',
       section: 'Arithmetic and assignment',
       prompt: {
-        en: 'There are total tickets and each group takes tickets of them. Use the remainder operator to find how many are left over. For 47 tickets in groups of 6, the answer is 5.',
-        da: 'Der er total billetter, og der skal tickets billetter i hver gruppe. Brug restoperatoren til at finde ud af, hvor mange der er tilovers. Ved 47 billetter i grupper på 6 er der 5 tilovers.',
+        en: 'There are `total` tickets, and each group gets `tickets` of them. Use the remainder operator to find how many are left over. For 47 tickets in groups of 6, the answer is 5.',
+        da: 'Der er `total` billetter, og hver gruppe får `tickets` af dem. Brug restoperatoren til at finde ud af, hvor mange der er tilovers. Ved 47 billetter i grupper på 6 er der 5 tilovers.',
       },
       code: 'const total = 47;\nconst tickets = 6;\nconst leftover = {{answer}};',
       expected: 'total % tickets',
@@ -176,8 +176,8 @@ export const pool: NotePool = {
       codeCheck:
         'function leftoverOf(total, tickets) {\n  const leftover = {{answer}};\n  return leftover;\n}\nif (leftoverOf(47, 6) !== 5) throw new Error("47 in groups of 6 should leave 5");\nif (leftoverOf(10, 3) !== 1) throw new Error("10 in groups of 3 should leave 1");\nif (leftoverOf(8, 4) !== 0) throw new Error("8 in groups of 4 should leave 0");',
       explanation: {
-        en: '% gives the remainder of a division: 47 % 6 is 5, because 6 goes into 47 seven times with 5 left over.',
-        da: '% giver resten af en division: 47 % 6 er 5, fordi 6 går op i 47 syv gange med 5 tilbage.',
+        en: '`%` gives the remainder of a division: `47 % 6` is `5`, because 6 goes into 47 seven times with 5 left over.',
+        da: '`%` giver resten af en division: `47 % 6` er `5`, fordi 6 går op i 47 syv gange med 5 tilbage.',
       },
     }),
 

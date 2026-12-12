@@ -429,8 +429,8 @@ export const pool: NotePool = {
       slug: 'interval-overlap',
       section: 'Asynchronous polling',
       prompt: {
-        en: 'Status updates use setInterval(poll, 5000), and poll() is async. Sometimes a request takes 8 seconds. What is the problem?',
-        da: 'Statusopdateringer bruger setInterval(poll, 5000), og poll() er async. Nogle gange tager en anmodning 8 sekunder. Hvad er problemet?',
+        en: 'Status updates use `setInterval(poll, 5000)`, and `poll()` is async. Sometimes a request takes 8 seconds. What is the problem?',
+        da: 'Statusopdateringer bruger `setInterval(poll, 5000)`, og `poll()` er async. Nogle gange tager en anmodning 8 sekunder. Hvad er problemet?',
       },
       options: [
         {
@@ -447,7 +447,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'setInterval() does not wait for a promise returned by an async callback, so a slow request is still running when the next one fires. Schedule the next timeout after the operation settles instead.',
-        da: 'setInterval() venter ikke på et løfte, som et asynkront tilbagekald returnerer, så en langsom anmodning kører stadig, når den næste udløses. Planlæg i stedet den næste timeout, efter operationen er opgjort.',
+        da: '`setInterval()` venter ikke på et løfte, som et asynkront tilbagekald returnerer, så en langsom anmodning kører stadig, når den næste udløses. Planlæg i stedet den næste timeout, efter at operationen er afsluttet.',
       },
     }),
     b.bug({
@@ -460,8 +460,8 @@ export const pool: NotePool = {
       code: 'let stopped = false;\nlet timerId;\n\nasync function poll() {\n    try {\n        const response = await fetch("/status.json");\n        console.log(await response.json());\n    } catch (error) {\n        console.error(error);\n    } finally {\n        timerId = setTimeout(poll, 5000);\n    }\n}\n\nfunction stopPolling() {\n    stopped = true;\n    clearTimeout(timerId);\n}',
       line: 11,
       explanation: {
-        en: 'The finally block schedules the next poll without checking stopped, so even a stop during the request is followed by a new timer. Guard it: if (!stopped) timerId = setTimeout(poll, 5000);',
-        da: 'Finally-blokken planlægger den næste poll uden at kontrollere stopped, så selv en stop under anmodningen følges op af en ny timer. Sæt en betingelse: if (!stopped) timerId = setTimeout(poll, 5000);',
+        en: 'The finally block schedules the next poll without checking `stopped`, so even a stop during the request is followed by a new timer. Guard it: `if (!stopped) timerId = setTimeout(poll, 5000);`',
+        da: 'Finally-blokken planlægger den næste poll uden at kontrollere `stopped`, så selv en stop under anmodningen følges op af en ny timer. Sæt en betingelse: `if (!stopped) timerId = setTimeout(poll, 5000);`',
       },
     }),
     b.single({

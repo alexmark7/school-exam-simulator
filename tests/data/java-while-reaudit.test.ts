@@ -3,7 +3,7 @@ import { gradeQuestion } from '../../src/core/grading/grader';
 import { pool } from '../../src/data/pools/java/18-while-loops';
 
 it.each([
-  ['positive-number-condition', 'positive-number-condition-equivalents', '!(number > 0)'],
+  ['positive-number-condition', 'positive-number-condition-equivalents-v2', '!(number > 0)'],
   ['even-numbers-skipped', 'even-numbers-skipped-equivalents', '!(i % 2 == 1)'],
 ])('grades the equivalent condition only on the replacement for %s', (oldSlug, newSlug, answer) => {
   const original = pool.questions.find(({ id }) => id.endsWith(`.${oldSlug}`));

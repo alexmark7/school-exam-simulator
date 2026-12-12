@@ -217,7 +217,7 @@ export const pro1AnswersDa1: DanishOverlay = {
   //   | int masked = 0b0110 & 0b0011;
   "pro1.s03.bit-mask": {
     // EN: Bitwise AND keeps the bits set in both operands. Binary 0110 and 0011 have only the 0010 bit in common.
-    "explanationDa": 'Bitvist AND bevarer de bits, der er sat i begge operander. De binære tal 0110 og 0011 har kun bittet 0010 til fælles.',
+    "explanationDa": 'Bitvis AND bevarer de bits, der er sat i begge operander. De binære tal `0110` og `0011` har kun bittet `0010` til fælles.',
     // EN: 0
     "options.option-1": '0',
     // EN: 2
@@ -733,8 +733,8 @@ export const pro1AnswersDa1: DanishOverlay = {
   //   | stops.remove(0);
   //   | System.out.println(stops);
   "pro1.s08.mutate": {
-    // EN: set replaces A with C. Removing index 0 then shifts B and C one position left.
-    "explanationDa": 'set erstatter A med C. Fjernelsen af indeks 0 flytter derefter B og C én plads mod venstre.',
+    // EN: set(2, "C") replaces the element at index 2 with C. Removing index 0 then shifts B and C one position left.
+    "explanationDa": 'set(2, "C") erstatter elementet på indeks 2 med C. Fjernelsen af indeks 0 flytter derefter B og C én plads mod venstre.',
     // EN: [B, C]
     "options.option-1": '[B, C]',
     // EN: [C, B]

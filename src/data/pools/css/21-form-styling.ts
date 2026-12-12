@@ -55,16 +55,16 @@ export const pool: NotePool = {
       expected: 'font: inherit;',
       alternatives: ['font: inherit'],
       explanation: {
-        en: 'Browser styles do not consistently make form controls inherit the surrounding font; font: inherit fixes that for input, button, select and textarea.',
-        da: 'Browserens standardstile sørger ikke konsekvent for, at formularkontroller arver den omgivende skrift; font: inherit retter det for input, button, select og textarea.',
+        en: 'Browser styles do not consistently make form controls inherit the surrounding font; `font: inherit` fixes that for input, button, select and textarea.',
+        da: 'Browserens standardstile sørger ikke konsekvent for, at formularkontroller arver den omgivende skrift; `font: inherit` retter det for input, button, select og textarea.',
       },
     }),
     b.single({
       slug: 'border-box-missing',
       section: 'Fonts and sizing',
       prompt: {
-        en: 'A text input with width: 100% and this styling overflows its container. Which declaration fixes it?',
-        da: 'Et inputfelt med width: 100% og denne styling flyder ud over sin container. Hvilken erklæring retter det?',
+        en: 'A text input with `width: 100%` and this styling overflows its container. Which declaration fixes it?',
+        da: 'Et inputfelt med `width: 100%` og denne styling flyder ud over sin container. Hvilken erklæring retter det?',
       },
       code: '.field input {\n    width: 100%;\n    padding: 0.75rem;\n    border: 1px solid #64748b;\n}',
       language: 'css',
@@ -88,8 +88,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'box-sizing: border-box includes padding and border within the declared width; max-width still leaves padding and border outside that width, display only changes flow, and removing padding changes the design.',
-        da: 'box-sizing: border-box tæller padding og border med i den deklarerede bredde; max-width lader stadig padding og border ligge uden for bredden, display ændrer kun flowet, og fjernes padding, ændres designet.',
+        en: '`box-sizing: border-box` includes padding and border within the declared width; `max-width` still leaves padding and border outside that width, `display` only changes flow, and removing `padding` changes the design.',
+        da: '`box-sizing: border-box` tæller padding og border med i den deklarerede bredde; `max-width` lader stadig padding og border ligge uden for bredden, `display` ændrer kun flowet, og fjernes `padding`, ændres designet.',
       },
     }),
     b.single({
@@ -119,8 +119,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'iOS Safari can zoom on focus when the computed input font size is below about 16px. Raise the input’s computed size to about 16px or more; do not disable page zoom. font: inherit reaches 16px only if the inherited size does.',
-        da: 'iOS Safari kan zoome ved fokus, når inputfeltets beregnede skriftstørrelse er under cirka 16px. Hæv feltets beregnede størrelse til cirka 16px eller mere; slå ikke sidens zoom fra. font: inherit giver kun 16px, hvis den arvede størrelse gør det.',
+        en: 'iOS Safari can zoom on focus when the computed input font size is below about 16px. Raise the input’s computed size to about 16px or more; do not disable page zoom. `font: inherit` reaches 16px only if the inherited size does.',
+        da: 'iOS Safari kan zoome ved fokus, når inputfeltets beregnede skriftstørrelse er under cirka 16px. Hæv feltets beregnede størrelse til cirka 16px eller mere; slå ikke sidens zoom fra. `font: inherit` giver kun 16px, hvis den arvede størrelse gør det.',
       },
     }),
     b.multi({
@@ -348,8 +348,8 @@ export const pool: NotePool = {
       language: 'css',
       expected: 'placeholder-shown',
       explanation: {
-        en: 'input[placeholder] restricts the rule to fields that have a placeholder. :placeholder-shown matches while that placeholder is visible, so :not(:placeholder-shown) marks a field the user has changed; :invalid then adds the red border.',
-        da: 'input[placeholder] begrænser reglen til felter, der har en placeholder. :placeholder-shown matcher, mens pladsholderen er synlig, så :not(:placeholder-shown) markerer et felt, som brugeren har ændret; :invalid tilføjer derefter den røde kant.',
+        en: '`input[placeholder]` restricts the rule to fields that have a placeholder. :placeholder-shown matches while that placeholder is visible, so :not(:placeholder-shown) marks a field the user has changed; :invalid then adds the red border.',
+        da: '`input[placeholder]` begrænser reglen til felter, der har en placeholder. :placeholder-shown matcher, mens pladsholderen er synlig, så :not(:placeholder-shown) markerer et felt, som brugeren har ændret; :invalid tilføjer derefter den røde kant.',
       },
     }),
     b.multi({
@@ -507,8 +507,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A fieldset’s automatic minimum inline size is content-based, so a long unbreakable value can keep it wider than its grid column. min-inline-size: 0 lets it shrink to the column; width: 100% does not override the minimum, overflow: hidden only hides the result, and display does not change the minimum.',
-        da: 'Et fieldsets automatiske minimumsbredde er indholdsbaseret, så en lang ubrydelig værdi kan holde det bredere end sin grid-kolonne. min-inline-size: 0 lader det skrumpe til kolonnen; width: 100% tilsidesætter ikke minimummet, overflow: hidden skjuler kun resultatet, og display ændrer ikke minimummet.',
+        en: 'A fieldset’s automatic minimum inline size is content-based, so a long unbreakable value can keep it wider than its grid column. `min-inline-size: 0` lets it shrink to the column; `width: 100%` does not override the minimum, `overflow: hidden` only hides the result, and `display` does not change the minimum.',
+        da: 'Et fieldsets automatiske minimumsbredde er indholdsbaseret, så en lang ubrydelig værdi kan holde det bredere end sin grid-kolonne. `min-inline-size: 0` lader det skrumpe til kolonnen; `width: 100%` tilsidesætter ikke minimummet, `overflow: hidden` skjuler kun resultatet, og `display` ændrer ikke minimummet.',
       },
     }),
     retire(b.single({
@@ -546,8 +546,8 @@ export const pool: NotePool = {
       slug: 'grow-vertically-v2',
       section: 'Grouping and responsive layout',
       prompt: {
-        en: 'A form panel has a fixed height and overflow: hidden so it always fits the page. On a narrow screen the error message is cut off. Which change fixes the cause?',
-        da: 'En formularpanel har fast højde og overflow: hidden, så den altid passer på siden. På en smal skærm bliver fejlmeddelelsen skåret af. Hvilken ændring retter årsagen?',
+        en: 'A form panel has a fixed height and `overflow: hidden` so it always fits the page. On a narrow screen the error message is cut off. Which change fixes the cause?',
+        da: 'Et formularpanel har fast højde og `overflow: hidden`, så det altid passer på siden. På en smal skærm bliver fejlmeddelelsen skåret af. Hvilken ændring retter årsagen?',
       },
       code: '.panel {\n  height: 12rem;\n  overflow: hidden;\n}',
       language: 'css',
@@ -612,8 +612,8 @@ export const pool: NotePool = {
       slug: 'accent-color-keeps-native',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'A team adds accent-color: #1d4ed8 to native checkboxes. What happens to the controls?',
-        da: 'Et team tilføjer accent-color: #1d4ed8 til native checkboxes. Hvad sker der med kontrollerne?',
+        en: 'A team adds `accent-color: #1d4ed8` to native checkboxes. What happens to the controls?',
+        da: 'Et team tilføjer `accent-color: #1d4ed8` til native checkboxes. Hvad sker der med kontrollerne?',
       },
       options: [
         {
@@ -635,8 +635,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'accent-color themes supported native controls while their keyboard and platform behaviour stays intact. It does not remove the native appearance or enlarge the target; those require different properties.',
-        da: 'accent-color farver understøttede native kontroller, mens deres tastatur- og platformsopførsel bevares. Den fjerner ikke det native udseende eller forstørrer målet; det kræver andre egenskaber.',
+        en: '`accent-color` themes supported native controls while their keyboard and platform behaviour stays intact. It does not remove the native appearance or enlarge the target; those require different properties.',
+        da: '`accent-color` farver understøttede native kontroller, mens deres tastatur- og platformsopførsel bevares. Den fjerner ikke det native udseende eller forstørrer målet; det kræver andre egenskaber.',
       },
     }),
     retire(b.single({
@@ -699,16 +699,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The associated label is part of the checkbox’s activation area. Padding on the label enlarges that area while the native input stays 16px and keeps its keyboard and platform behaviour. Enlarging the input changes the visible box; display: none removes keyboard access; pointer-events: none disables the label.',
-        da: 'Den tilknyttede label er en del af checkboxens aktiveringsområde. Padding på labelen forstørrer dette område, mens det native input forbliver 16px og beholder sin tastatur- og platformsopførsel. At gøre inputtet større ændrer den synlige boks; display: none fjerner tastaturadgang; pointer-events: none deaktiverer labelen.',
+        en: 'The associated label is part of the checkbox’s activation area. Padding on the label enlarges that area while the native input stays 16px and keeps its keyboard and platform behaviour. Enlarging the input changes the visible box; `display: none` removes keyboard access; `pointer-events: none` disables the label.',
+        da: 'Den tilknyttede label er en del af checkboxens aktiveringsområde. Padding på labelen forstørrer dette område, mens det native input forbliver 16px og beholder sin tastatur- og platformsopførsel. At gøre inputtet større ændrer den synlige boks; `display: none` fjerner tastaturadgang; `pointer-events: none` deaktiverer labelen.',
       },
     }),
     b.single({
       slug: 'appearance-none-replacement',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'A team sets appearance: none on its checkboxes so it can draw its own box. What must the team supply?',
-        da: 'Et team sætter appearance: none på sine checkboxes for selv at tegne boksen. Hvad skal teamet selv levere?',
+        en: 'A team sets `appearance: none` on its checkboxes so it can draw its own box. What must the team supply?',
+        da: 'Et team sætter `appearance: none` på sine checkboxes for selv at tegne boksen. Hvad skal teamet selv levere?',
       },
       options: [
         {
@@ -730,16 +730,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'appearance: none removes the native appearance, so the team must supply replacement styling for all relevant states, including focus, checked, disabled and error. The native look does not remain.',
-        da: 'appearance: none fjerner det native udseende, så teamet selv skal levere erstatningsstyling til alle relevante tilstande, herunder fokus, afkrydset, deaktiveret og fejl. Det native udseende forsvinder.',
+        en: '`appearance: none` removes the native appearance, so the team must supply replacement styling for all relevant states, including focus, checked, disabled and error. The native look does not remain.',
+        da: '`appearance: none` fjerner det native udseende, så teamet selv skal levere erstatningsstyling til alle relevante tilstande, herunder fokus, afkrydset, deaktiveret og fejl. Det native udseende forsvinder.',
       },
     }),
     b.single({
       slug: 'display-none-keyboard',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'A team hides the real checkbox input with display: none and draws a custom box. Why is that risky?',
-        da: 'Et team skjuler det rigtige checkbox-input med display: none og tegner en egen boks. Hvorfor er det risikabelt?',
+        en: 'A team hides the real checkbox input with `display: none` and draws a custom box. Why is that risky?',
+        da: 'Et team skjuler det rigtige checkbox-input med `display: none` og tegner en egen boks. Hvorfor er det risikabelt?',
       },
       options: [
         {
@@ -761,8 +761,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'display: none removes the input from ordinary keyboard access. A custom treatment must keep the input’s semantics and a visible focus indication; it should not simply hide the control.',
-        da: 'display: none fjerner inputtet fra almindelig tastaturadgang. En egen visuel løsning skal bevare inputtets semantik og en synlig fokusindikering; den bør ikke bare skjule kontrollen.',
+        en: '`display: none` removes the input from ordinary keyboard access. A custom treatment must keep the input’s semantics and a visible focus indication; it should not simply hide the control.',
+        da: '`display: none` fjerner inputtet fra almindelig tastaturadgang. En egen visuel løsning skal bevare inputtets semantik og en synlig fokusindikering; den bør ikke bare skjule kontrollen.',
       },
     }),
     retire(b.match({

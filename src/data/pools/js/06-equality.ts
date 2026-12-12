@@ -96,8 +96,8 @@ export const pool: NotePool = {
       options: ['false\ntrue\ntrue', 'true\ntrue\ntrue', 'false\nfalse\nfalse', 'false\ntrue\nfalse'],
       answer: 0,
       explanation: {
-        en: 'NaN === NaN is false, but Number.isNaN(NaN) is true. Strict equality treats 0 and -0 as equal.',
-        da: 'NaN === NaN giver false, men Number.isNaN(NaN) giver true. Med === er 0 og -0 ens.',
+        en: '`NaN === NaN` is false, but `Number.isNaN(NaN)` is true. Strict equality treats `0` and `-0` as equal.',
+        da: '`NaN === NaN` giver `false`, men `Number.isNaN(NaN)` giver `true`. Med `===` er `0` og `-0` ens.',
       },
     }),
     b.matrix({

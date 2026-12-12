@@ -533,11 +533,11 @@ export const pool: NotePool = {
         da: 'Hvilke udsagn om standard-funktionelle interfaces er sande? Vælg alle, der passer.',
       },
       options: [
-        { en: 'Consumer’s accept returns void.', da: 'Consumers accept returnerer void.' },
-        { en: 'Supplier’s get takes no parameters.', da: 'Suppliers get tager ingen parametre.' },
-        { en: 'Function’s apply may return a different type than its input.', da: 'Functions apply kan returnere en anden type end sit input.' },
-        { en: 'Predicate’s test returns a String.', da: 'Predicates test returnerer en String.' },
-        { en: 'UnaryOperator’s apply takes two arguments.', da: 'UnaryOperators apply tager to argumenter.' },
+        { en: 'Consumer’s accept returns void.', da: 'Metoden `accept` på `Consumer` returnerer void.' },
+        { en: 'Supplier’s get takes no parameters.', da: 'Metoden `get` på `Supplier` tager ingen parametre.' },
+        { en: 'Function’s apply may return a different type than its input.', da: 'Metoden `apply` på `Function` kan returnere en anden type end sit input.' },
+        { en: 'Predicate’s test returns a String.', da: 'Metoden `test` på `Predicate` returnerer en `String`.' },
+        { en: 'UnaryOperator’s apply takes two arguments.', da: 'Metoden `apply` på `UnaryOperator` tager to argumenter.' },
       ],
       answers: [0, 1, 2],
       explanation: {
@@ -682,7 +682,7 @@ export const pool: NotePool = {
       section: 'Unnamed parameters',
       prompt: {
         en: 'Since Java 22, what does _ mean in this handler?',
-        da: 'Siden Java 22, hvad betyder _ i denne handler?',
+        da: 'Siden Java 22: hvad betyder _ i denne handler?',
       },
       code: 'button.setOnAction(_ -> System.out.println("Button clicked!"));',
       options: [
@@ -939,8 +939,8 @@ export const pool: NotePool = {
       slug: 'formatting-lambda-bug',
       section: 'Method references',
       prompt: {
-        en: 'The code should print each name preceded by Name: , but it prints only the names. Mark the line with the bug.',
-        da: 'Koden skal udskrive hvert navn med Name: foran, men den udskriver kun navnene. Markér linjen med fejlen.',
+        en: 'The code should print the prefix `Name: ` before each name, but it prints only the names. Mark the line with the bug.',
+        da: 'Koden skal udskrive hvert navn med `Name: ` foran, men den udskriver kun navnene. Markér linjen med fejlen.',
       },
       code: 'List<String> names = List.of("Alice", "Bob");\nnames.forEach(System.out::println);',
       line: 2,

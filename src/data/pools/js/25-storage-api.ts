@@ -92,8 +92,8 @@ export const pool: NotePool = {
       slug: 'origin-path-does-not-count.v2',
       section: 'Local and session storage',
       prompt: {
-        en: 'Page A is at https://notes.example.com/app/index.html and page B at https://notes.example.com/admin/index.html. Page A runs localStorage.setItem("notes:theme", "dark"). What can page B read from localStorage?',
-        da: 'Side A ligger på https://notes.example.com/app/index.html og side B på https://notes.example.com/admin/index.html. Side A udfører localStorage.setItem("notes:theme", "dark"). Hvad kan side B læse fra localStorage?',
+        en: 'Page A is at `https://notes.example.com/app/index.html` and page B at `https://notes.example.com/admin/index.html`. Page A runs `localStorage.setItem("notes:theme", "dark")`. What can page B read from localStorage?',
+        da: 'Side A ligger på `https://notes.example.com/app/index.html` og side B på `https://notes.example.com/admin/index.html`. Side A udfører `localStorage.setItem("notes:theme", "dark")`. Hvad kan side B læse fra localStorage?',
       },
       options: [
         { en: 'It reads "dark".', da: 'Den læser "dark".' },
@@ -377,8 +377,8 @@ export const pool: NotePool = {
       code: 'function loadName() {\n    const raw = localStorage.getItem("notes:user");\n    const loaded = JSON.parse(raw);\n    return loaded.name;\n}',
       line: 4,
       explanation: {
-        en: 'When nothing is saved, raw is null and JSON.parse(null) is null, so loaded.name throws. Line 4 must handle the missing value, for example return loaded === null ? null : loaded.name;',
-        da: 'Når der ikke er gemt noget, er raw null, og JSON.parse(null) er null, så loaded.name kaster en fejl. Linje 4 skal håndtere den manglende værdi, for eksempel return loaded === null ? null : loaded.name;',
+        en: 'When nothing is saved, `raw` is `null` and `JSON.parse(null)` is `null`, so `loaded.name` throws. Line 4 must handle the missing value, for example `return loaded === null ? null : loaded.name;`',
+        da: 'Når der ikke er gemt noget, er `raw` `null`, og `JSON.parse(null)` er `null`, så `loaded.name` kaster en fejl. Linje 4 skal håndtere den manglende værdi, for eksempel `return loaded === null ? null : loaded.name;`',
       },
     }),
 

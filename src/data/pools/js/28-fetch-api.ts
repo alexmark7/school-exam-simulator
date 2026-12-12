@@ -67,8 +67,8 @@ export const pool: NotePool = {
         ],
         answer: 0,
         explanation: {
-          en: 'Retired: response.text() consumes the body, so response.json() rejects on the second read; it does not return an empty body.',
-          da: 'Udgået: response.text() forbruger bodyen, så response.json() afvises ved den anden læsning; den returnerer ikke en tom body.',
+          en: '`response.text()` consumes the body. When `response.json()` tries to read it again, its promise rejects with a `TypeError`. The saved answer is correct about the failed read, but the second call cannot return an empty body in this example.',
+          da: '`response.text()` forbruger svarindholdet. Når `response.json()` forsøger at læse det igen, afvises dens promise med en `TypeError`. Det gemte facit har ret i, at læsningen fejler, men det andet kald kan ikke returnere tomt svarindhold i dette eksempel.',
         },
       }),
       retired: true,
@@ -78,8 +78,8 @@ export const pool: NotePool = {
       section: 'The `Response` object',
       code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
       prompt: {
-        en: 'Assume this code runs inside an async function. response.text() has consumed the response body. What happens when response.json() is called next?',
-        da: 'Antag, at koden kører inde i en async-funktion. response.text() har forbrugt svarindholdet. Hvad sker der, når response.json() kaldes bagefter?',
+        en: 'Assume this code runs inside an async function. `response.text()` has consumed the response body. What happens when `response.json()` is called next?',
+        da: 'Antag, at koden kører inde i en async-funktion. `response.text()` har forbrugt svarindholdet. Hvad sker der, når `response.json()` kaldes bagefter?',
       },
       options: [
         { en: 'Its promise rejects with a TypeError because the body has already been consumed.', da: 'Dens promise afvises med en TypeError, fordi svarindholdet allerede er forbrugt.' },
@@ -89,8 +89,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A Response body is a single-use stream. After response.text() consumes it, response.json() rejects with a TypeError because the body has already been read. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
-        da: 'Et Response-objekts svarindhold er en stream, der kun kan bruges én gang. Efter response.text() har forbrugt det, afvises response.json() med en TypeError, fordi svarindholdet allerede er læst. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
+        en: 'A `Response` body is a single-use stream. After `response.text()` consumes it, `response.json()` rejects with a `TypeError` because the body has already been read. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
+        da: 'Et `Response`-objekts svarindhold er en stream, der kun kan bruges én gang. Efter `response.text()` har forbrugt det, afvises `response.json()` med en `TypeError`, fordi svarindholdet allerede er læst. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
       },
     }),
     b.match({
@@ -115,8 +115,8 @@ export const pool: NotePool = {
       slug: 'ok-range',
       section: 'The `Response` object',
       prompt: {
-        en: 'For which statuses is response.ok true?',
-        da: 'For hvilke statusser er response.ok true?',
+        en: 'For which statuses is `response.ok` `true`?',
+        da: 'For hvilke statusser er `response.ok` `true`?',
       },
       options: [
         { en: '200 through 299', da: '200 til og med 299' },
@@ -126,8 +126,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'ok is true exactly for the 2xx range. A 304 or a 404 is not ok, even though both are ordinary HTTP outcomes.',
-        da: 'ok er true præcis for 2xx-intervallet. En 304 eller 404 er ikke ok, selv om begge er almindelige HTTP-udfald.',
+        en: '`ok` is `true` exactly for the `2xx` range. A `304` or a `404` is not `ok`, even though both are ordinary HTTP outcomes.',
+        da: '`ok` er `true` præcis for `2xx`-intervallet. En `304` eller `404` er ikke `ok`, selv om begge er almindelige HTTP-udfald.',
       },
     }),
     retire(b.single({
@@ -232,8 +232,8 @@ export const pool: NotePool = {
       slug: 'get-json-guard',
       section: 'HTTP errors and rejected requests',
       prompt: {
-        en: 'Write the guard that turns an unsuccessful HTTP status into an Error with the message HTTP and the status, for example "HTTP 404". Name the response response.',
-        da: 'Skriv kontrollen, der gør en ikke-vellykket HTTP-status til en Error med beskeden HTTP og statussen, for eksempel "HTTP 404". Kald svaret response.',
+        en: 'Write a guard that throws an `Error` for an unsuccessful HTTP status, with a message such as `"HTTP 404"`. The response is stored in `response`.',
+        da: 'Skriv en kontrol, der kaster en `Error` ved en mislykket HTTP-status, med en besked som `"HTTP 404"`. Svaret er gemt i `response`.',
       },
       code: 'async function getJSON(url) {\n    const response = await fetch(url);\n{{answer}}\n    return await response.json();\n}',
       expected: 'if (!response.ok) throw new Error(`HTTP ${response.status}`);',
@@ -245,8 +245,8 @@ export const pool: NotePool = {
       codeCheck:
         'const originalFetch = globalThis.fetch;\nconst respond = (body, status) => () => Promise.resolve({\n    ok: status >= 200 && status <= 299,\n    status,\n    json: () => Promise.resolve(body),\n});\n\nasync function getJSON(url) {\n    const response = await fetch(url);\n{{answer}}\n    return await response.json();\n}\n\nglobalThis.fetch = respond({ value: 7 }, 200);\nif ((await getJSON("/ok")).value !== 7) throw new Error("successful response");\n\nglobalThis.fetch = respond({}, 404);\ntry {\n    await getJSON("/missing");\n    throw new Error("404 must throw");\n} catch (error) {\n    if (error.message !== "HTTP 404") throw new Error("wrong message: " + error.message);\n}\n\nglobalThis.fetch = respond({}, 500);\ntry {\n    await getJSON("/broken");\n    throw new Error("500 must throw");\n} catch (error) {\n    if (error.message !== "HTTP 500") throw new Error("wrong message: " + error.message);\n}\n\nglobalThis.fetch = originalFetch;',
       explanation: {
-        en: 'fetch resolves even for 500, so the helper checks response.ok and throws its own error. Without the guard, response.json() would try to parse the error body as if it were data.',
-        da: 'fetch opfyldes også for 500, så hjælpemetoden kontrollerer response.ok og kaster sin egen fejl. Uden kontrollen ville response.json() forsøge at parse fejlsvarindholdet som data.',
+        en: '`fetch` resolves even for `500`, so the helper checks `response.ok` and throws its own error. Without the guard, `response.json()` would try to parse the error body as if it were data.',
+        da: '`fetch` opfyldes også for `500`, så hjælpemetoden kontrollerer `response.ok` og kaster sin egen fejl. Uden kontrollen ville `response.json()` forsøge at parse fejlsvarindholdet som data.',
       },
     }),
     b.matrix({
@@ -281,8 +281,8 @@ export const pool: NotePool = {
       answer: 0,
       run: 'const fakeFetch = () => Promise.resolve({\n    ok: false,\n    status: 500,\n    json: () => Promise.resolve({ title: "Post" }),\n});\n\nfakeFetch("/data.json")\n    .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        return response.json();\n    })\n    .then((data) => console.log("title", data.title))\n    .catch((error) => console.log("failed", error.message));',
       explanation: {
-        en: 'The guard throws because ok is false, so parsing and the later fulfillment handler are skipped. The rejection reaches .catch(), which logs failed HTTP 500.',
-        da: 'Kontrollen kaster, fordi ok er false, så parsingen og den senere opfyldelseshåndtering springes over. Afvisningen når .catch(), som logger failed HTTP 500.',
+        en: 'The guard throws because `ok` is `false`, so parsing and the later fulfillment handler are skipped. The rejection reaches `.catch()`, which logs `failed HTTP 500`.',
+        da: 'Kontrollen kaster, fordi `ok` er `false`, så parsingen og den senere opfyldelseshåndtering springes over. Afvisningen når `.catch()`, som logger `failed HTTP 500`.',
       },
     }),
     b.single({
@@ -309,14 +309,14 @@ export const pool: NotePool = {
       slug: 'forgotten-return-json',
       section: 'Promise-chain syntax',
       prompt: {
-        en: 'The fetch succeeds, but the second handler receives undefined instead of the parsed data. Mark the line with the bug.',
-        da: 'Fetch-kaldet lykkes, men den anden .then-funktion modtager undefined i stedet for de fortolkede data. Markér linjen med fejlen.',
+        en: 'The fetch succeeds, but the second handler receives `undefined` instead of the parsed data. Mark the line with the bug.',
+        da: 'Fetch-kaldet lykkes, men den anden `.then`-funktion modtager `undefined` i stedet for de fortolkede data. Markér linjen med fejlen.',
       },
       code: 'fetch("/data.json")\n    .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        response.json();\n    })\n    .then((data) => console.log(data));',
       line: 4,
       explanation: {
-        en: 'Line 4 starts parsing but returns undefined, so the next handler receives undefined. It needs return response.json(), which also keeps the parse inside the chain.',
-        da: 'Linje 4 starter parsingen, men returnerer undefined, så den næste håndtering modtager undefined. Der skal stå return response.json(), hvilket også holder parsingen inde i kæden.',
+        en: 'Line 4 starts parsing but returns `undefined`, so the next handler receives `undefined`. It needs `return response.json()`, which also keeps the parse inside the chain.',
+        da: 'Linje 4 starter parsingen, men returnerer `undefined`, så den næste håndtering modtager `undefined`. Der skal stå `return response.json()`, hvilket også holder parsingen inde i kæden.',
       },
     }),
 
@@ -325,8 +325,8 @@ export const pool: NotePool = {
       slug: 'post-json-options',
       section: 'Sending JSON',
       prompt: {
-        en: 'Complete the fetch options that send { name: "Book", quantity: 2 } as JSON with the correct content type.',
-        da: 'Udfyld fetch-indstillingerne, der sender { name: "Book", quantity: 2 } som JSON med den korrekte content type.',
+        en: 'Complete the fetch options that send `{ name: "Book", quantity: 2 }` as JSON with the correct content type.',
+        da: 'Udfyld fetch-indstillingerne, der sender `{ name: "Book", quantity: 2 }` som JSON med den korrekte content type.',
       },
       code: 'const response = await fetch("/items", {\n    method: "POST",\n    headers: {\n        "Content-Type": {{type}},\n    },\n    body: JSON.stringify({ name: "Book", quantity: 2 }),\n});',
       slot: 'type',
@@ -463,8 +463,8 @@ export const pool: NotePool = {
       answer: 0,
       run: 'const controller = new AbortController();\n\nnew Promise((resolve, reject) => {\n    controller.signal.addEventListener("abort", () => {\n        const error = new Error("The operation was aborted");\n        error.name = "AbortError";\n        reject(error);\n    });\n})\n    .catch((error) => {\n        if (error.name !== "AbortError") console.error(error);\n        else console.log("ignored");\n    });\n\ncontroller.abort();',
       explanation: {
-        en: 'An aborted request rejects with an error whose name is AbortError. The handler checks that name and logs ignored instead of treating the expected cancellation as a failure.',
-        da: 'En annulleret anmodning afvises med en fejl, hvis navn er AbortError. Håndteringen kontrollerer navnet og logger ignored i stedet for at behandle den forventede annullering som en fejl.',
+        en: 'An aborted request rejects with an error whose name is `AbortError`. The handler checks that name and logs `ignored` instead of treating the expected cancellation as a failure.',
+        da: 'En annulleret anmodning afvises med en fejl, hvis navn er `AbortError`. Håndteringen kontrollerer navnet og logger `ignored` i stedet for at behandle den forventede annullering som en fejl.',
       },
     }),
     { ...b.matrix({
@@ -520,8 +520,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Relative URLs resolve against the document base URL, not the script file’s location. The page is /shop/index.html, so fetch("data.json") requests /shop/data.json; the script folder /js/app/ does not matter.',
-        da: 'Relative URL’er tolkes ud fra dokumentets base-URL, ikke scriptfilens placering. Siden er /shop/index.html, så fetch("data.json") anmoder om /shop/data.json; scriptmappen /js/app/ er uden betydning.',
+        en: 'Relative URLs resolve against the document base URL, not the script file’s location. The page is `/shop/index.html`, so `fetch("data.json")` requests `/shop/data.json`; the script folder `/js/app/` does not matter.',
+        da: 'Relative URL’er tolkes ud fra dokumentets base-URL, ikke scriptfilens placering. Siden er `/shop/index.html`, så `fetch("data.json")` anmoder om `/shop/data.json`; scriptmappen `/js/app/` er uden betydning.',
       },
     }),
     b.single({
@@ -646,8 +646,8 @@ export const pool: NotePool = {
       slug: 'loading-outcomes.v2',
       section: 'Loading and displayed results',
       prompt: {
-        en: 'Assume button, setStatus, showEmpty, showResults and showError already exist. The server answers HTTP 200 with the body {"items":[]}. What should the page show when loadResults() finishes?',
-        da: 'Antag, at button, setStatus, showEmpty, showResults og showError allerede findes. Serveren svarer HTTP 200 med indholdet {"items":[]}. Hvad bør siden vise, når loadResults() er færdig?',
+        en: 'Assume `button`, `setStatus`, `showEmpty`, `showResults` and `showError` already exist. The server answers HTTP 200 with the body `{"items":[]}`. What should the page show when `loadResults()` finishes?',
+        da: 'Antag, at `button`, `setStatus`, `showEmpty`, `showResults` og `showError` allerede findes. Serveren svarer HTTP 200 med indholdet `{"items":[]}`. Hvad bør siden vise, når `loadResults()` er færdig?',
       },
       code: 'async function loadResults() {\n    setStatus("Loading…");\n    button.disabled = true;\n    try {\n        const response = await fetch("/search?q=css");\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        const data = await response.json();\n        if (!Array.isArray(data.items)) throw new Error("Unexpected response");\n        if (data.items.length === 0) {\n            showEmpty();\n        } else {\n            showResults(data.items);\n        }\n    } catch (error) {\n        showError(error.message);\n    } finally {\n        button.disabled = false;\n    }\n}',
       options: [
@@ -694,8 +694,8 @@ export const pool: NotePool = {
       code: 'async function search() {\n    button.disabled = true;\n    try {\n        const response = await fetch("/search");\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        showResults(await response.json());\n    } catch (error) {\n        showError(error);\n    } finally {\n        button.disabled = true;\n    }\n}',
       line: 10,
       explanation: {
-        en: 'The finally block disables the control again instead of restoring it. It must set button.disabled = false so the user can retry after success or failure.',
-        da: 'Finally-blokken deaktiverer kontrolelementet igen i stedet for at gendanne det. Der skal stå button.disabled = false, så brugeren kan prøve igen efter succes eller fejl.',
+        en: 'The `finally` block disables the control again instead of restoring it. It must set `button.disabled = false` so the user can retry after success or failure.',
+        da: '`finally`-blokken deaktiverer kontrolelementet igen i stedet for at gendanne det. Der skal stå `button.disabled = false`, så brugeren kan prøve igen efter succes eller fejl.',
       },
     }),
   ],

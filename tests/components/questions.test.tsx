@@ -5,6 +5,7 @@ import type { AnswerValue, Material, Question, RendererContext, SingleSelectQues
 import { clearQuestionRegistries, getRenderer, registerRenderer } from '../../src/domain/registry';
 import { QUESTION_TYPES } from '../../src/domain/question-types';
 import { questionSchema } from '../../src/domain/schema';
+import { getCourse } from '../../src/domain/course-registry';
 import { gradeQuestion } from '../../src/core/grading/grader';
 import {
   asDomainRenderer,
@@ -14,9 +15,14 @@ import {
   type QuestionRendererProps,
 } from '../../src/components/questions/renderer-registry';
 import { MaterialView } from '../../src/components/questions/CodeBlock';
+import { pool as cssSelectorsPool } from '../../src/data/pools/css/02-selectors';
+import { pool as cssDisplayPool } from '../../src/data/pools/css/06-display';
+import { pool as htmlRequestPool } from '../../src/data/pools/html/02-request-lifecycle';
 import { pool as htmlListsPool } from '../../src/data/pools/html/08-lists';
+import { pool as htmlLinksPool } from '../../src/data/pools/html/09-links';
 import { pool as htmlImagesPool } from '../../src/data/pools/html/10-images';
 import { pool as jsDomPool } from '../../src/data/pools/js/22-dom';
+import { pro1PracticeVariants } from '../../src/data/pro1/practice-variants';
 import {
   annotationFixture,
   correctAnswerFor,
@@ -34,6 +40,149 @@ const completionQ = findWeb1Question('web1.p01.q04', 'code-completion');
 const visualChoiceQ = findWeb1Question('web1.p04.q01', 'visual-choice');
 const visualCompletionQ = findWeb1Question('web1.p10.q01', 'visual-completion');
 const jsMaterialQ = findWeb1Question('web1.p08.q02', 'single-select');
+
+it('shows each language once for legacy PRO1 matching labels and review', () => {
+  const question = pro1PracticeVariants
+    .flatMap(({ variants }) => variants.flatMap(({ questions }) => questions))
+    .find(({ id }) => id === 'pro1.s05.practice-loop-control');
+  if (question?.type !== 'matching') throw new Error('Missing loop control question');
+  const answer = correctAnswerFor(question);
+  const { container } = renderQuestion(question, { answer, mode: 'review', feedback: gradeQuestion(question, answer) });
+
+  const fragment = container.querySelector('.zone-label');
+  expect(fragment?.querySelector('code')).toBeInTheDocument();
+  expect(fragment?.querySelector('[lang="da"]')).toBeNull();
+  const bank = screen.getByRole('group', { name: 'Answer options' });
+  const tile = within(bank).getByRole('button', { name: 'Ends the inner loop' });
+  expect(tile.textContent).toBe('Ends the inner loop Afbryder den inderste løkke');
+  expect(container.querySelector('.accepted-list .bi-en')).not.toHaveTextContent('Afbryder den inderste løkke');
+});
+
+it('formats CSS selectors in bilingual matrix column labels', () => {
+  const { container } = renderQuestion({
+    ...matrixWideQ,
+    columns: ['Green border (:focus-visible)', 'Red border (:invalid)'],
+    columnsDa: ['Grøn kant (:focus-visible)', 'Rød kant (:invalid)'],
+  });
+
+  expect(container.querySelector('.matrix-option .bi-en code')).toHaveTextContent(':focus-visible');
+  expect(container.querySelector('.matrix-option [lang="da"] code')).toHaveTextContent(':focus-visible');
+});
+
+it('keeps bilingual matrix statements that start with CSS declarations in prose', () => {
+  const question = cssDisplayPool.questions.find(({ id }) => id.endsWith('.hiding-comparison'));
+  if (question?.type !== 'matrix') throw new Error('Missing CSS hiding question');
+  const { container } = renderQuestion(question);
+
+  expect(screen.getByText(/^display: none removes/)).toBeInTheDocument();
+  expect(screen.getByText(/^display: none fjerner/)).toBeInTheDocument();
+  expect(container.querySelector('.matrix-rows .matching-code')).toBeNull();
+});
+
+it('formats standalone CSS declarations as code and keeps commentary in normal text', () => {
+  const { container } = renderQuestion({
+    ...singleQ,
+    options: [
+      { id: 'display', label: 'display: inline flow-root' },
+      { id: 'grid', label: 'grid-column: 1 / 3' },
+      { id: 'grid-function', label: 'grid-template-columns: repeat(4, 1fr)' },
+      { id: 'invalid-css', label: 'font-size: 16' },
+      { id: 'description', label: 'width: 100% on the fieldset', labelDa: 'width: 100% på fieldsettet' },
+    ],
+  });
+
+  expect(Array.from(container.querySelectorAll('.matching-code'), (code) => code.textContent))
+    .toEqual(['display: inline flow-root', 'grid-column: 1 / 3', 'grid-template-columns: repeat(4, 1fr)', 'font-size: 16']);
+});
+
+it('labels an HTTP request with annotation targets as HTTP', () => {
+  const question = htmlRequestPool.questions.find(({ id }) => id.endsWith('.wrong-host-header'));
+  if (question?.type !== 'code-annotation') throw new Error('Missing HTTP annotation question');
+  const { container } = renderQuestion(question);
+
+  expect(container.querySelector('.code-annotation .code-language')).toHaveTextContent(/^HTTP$/);
+  expect(screen.getByRole('button', { name: /Annotation target .*Line 2/ })).toHaveTextContent('Host: /about.html');
+});
+
+it('preserves literal backticks in a code tile’s accessible name', () => {
+  const snippet = 'const s = `value`;';
+  renderQuestion({ ...matchingQ, targets: [{ id: 'target-code', label: snippet }] });
+
+  expect(screen.getByRole('button', { name: snippet })).toBeInTheDocument();
+});
+
+it('strips a bilingual label suffix once and still exposes the translation', () => {
+  renderQuestion({ ...singleQ, options: [{ id: 'practice', label: 'X / X / X', labelDa: 'X' }] });
+  const option = screen.getByRole('radio', { name: 'X / X' });
+
+  expect(option).toHaveAccessibleDescription('X');
+});
+
+it('keeps each complete code choice formatted in multi-select review', () => {
+  const answer = ['first', 'second'];
+  const question = {
+    ...multiQ,
+    options: [
+      { id: 'first', label: 'console.log(x);' },
+      { id: 'second', label: 'console.log(y);' },
+    ],
+    grading: { ...multiQ.grading, expected: answer },
+  };
+  const { container } = renderQuestion(question, { answer, mode: 'review', feedback: gradeQuestion(question, answer) });
+
+  expect(Array.from(container.querySelectorAll('.review-facts dd:first-of-type code'), (code) => code.textContent))
+    .toEqual(['console.log(x);', 'console.log(y);', 'console.log(x);', 'console.log(y);']);
+});
+
+it('preserves replacement characters in a legacy bilingual matching label in review', () => {
+  const question = {
+    ...matchingQ,
+    targets: matchingQ.targets.map((target, index) =>
+      index === 0 ? { ...target, label: 'Return "$&" / Retur', labelDa: 'Retur' } : target,
+    ),
+  };
+  const answer = correctAnswerFor(question);
+  const { container } = renderQuestion(question, { answer, mode: 'review', feedback: gradeQuestion(question, answer) });
+
+  const shown = container.querySelector('.accepted-list .bi-en');
+  expect(shown).toHaveTextContent('Return "$&"');
+  expect(shown).not.toHaveTextContent('/ Retur');
+});
+
+it('formats both valid and invalid selector pairs the same way', () => {
+  const question = cssSelectorsPool.questions.find(({ id }) => id.endsWith('.selection-and-placeholder-pseudo-elements'));
+  if (!question) throw new Error('Missing pseudo-elements question');
+  const { container } = renderQuestion(question);
+  const choices = container.querySelectorAll('.option-label .bi-en');
+
+  expect(Array.from(choices, (choice) =>
+    Array.from(choice.querySelectorAll('code'), (code) => code.textContent),
+  )).toEqual([
+    ['input::placeholder', '::selection'],
+    ['input:placeholder', ':selection'],
+    ['input::hint', '::marked'],
+    ['input::placeholder', '::highlight'],
+  ]);
+});
+
+it('omits the reconstruction note from the WEB1 grid answer choice', () => {
+  const question = findWeb1Question('web1.p04.q05', 'single-select');
+  renderQuestion(question);
+
+  expect(screen.getByRole('radio', { name: 'It fills the empty cell in the existing third row' })).toBeInTheDocument();
+});
+
+it('shows Danish alongside the English PRO1 topic refresher', () => {
+  const refresher = getCourse('pro1')?.exams
+    .flatMap((exam) => exam.pages ?? [])
+    .flatMap((page) => page.materials ?? [])
+    .find(({ id }) => id === 'pro1.practice.s06.refresher');
+  if (refresher?.type !== 'text') throw new Error('Missing array refresher');
+  const { container } = render(<MaterialView material={refresher} />);
+
+  expect(container.querySelector('.text-material:not([lang])')).toHaveTextContent('For a non-empty array');
+  expect(container.querySelector('.text-material[lang="da"]')).toHaveTextContent('For et ikke-tomt array');
+});
 
 function findJsDomQuestion(slug: string): Question {
   const question = jsDomPool.questions.find((entry) => entry.id.endsWith(`.${slug}`));
@@ -429,6 +578,23 @@ describe('strict exam mode leaks nothing before submission', () => {
 });
 
 describe('review mode feedback from QuestionGradeResult', () => {
+  it('formats link-state selectors in bilingual choices and review', () => {
+    const question = htmlLinksPool.questions.find(({ id }) => id.endsWith('.link-state-facts.v2'));
+    if (question?.type !== 'multi-select') throw new Error('Missing link-state question');
+    const visited = question.options.find(({ label }) => label.startsWith(':visited'))!;
+    const link = question.options.find(({ label }) => label.startsWith(':link'))!;
+    const answer = [visited.id, link.id];
+    const feedback = gradeQuestion(question, answer);
+    const { container } = renderQuestion(question, { answer, mode: 'review', feedback });
+
+    const choice = screen.getByRole('checkbox', { name: /^:link matches/ }).closest('label');
+    expect(choice?.querySelector('.bi-en code')).toHaveTextContent(':link');
+    expect(choice?.querySelector('[lang="da"] code')).toHaveTextContent(':link');
+    expect(container.querySelector('.review-facts dd [lang="da"] code')).toHaveTextContent(':visited');
+    expect(container.querySelector('.accepted-list [lang="da"] code')).toHaveTextContent(':visited');
+    expect(container.querySelector('.review-explanation [lang="da"] code')).toHaveTextContent(':visited');
+    expect(feedback.correct).toBe(false);
+  });
   const iconLink = htmlImagesPool.questions.find(({ id }) => id.endsWith('.unnamed-icon-link'))!;
 
   it('renders saved line feedback when the raw accepted answer field is malformed', () => {

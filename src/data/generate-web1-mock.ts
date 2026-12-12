@@ -1020,7 +1020,7 @@ function page04(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
                 topics: ['web1.css-grid'],
                 provenance: PLACEHOLDER,
                 choices: version >= 2
-                  ? choices.map((choice, index) => ({ ...choice, label: `Layout ${index + 1}`, labelDa: `Gitter ${index + 1}` }))
+                  ? choices.map((choice, index) => ({ ...choice, label: `Layout ${index + 1}`, labelDa: `Layout ${index + 1}` }))
                   : choices,
                 grading: { mode: 'visual-choice', maxPoints: 1, expected: 'choice-spanning' },
               }),
@@ -1154,7 +1154,7 @@ function page04V3Extras(
           choices: layoutChoices.map((choice, index) => ({
             ...choice,
             label: `Layout ${index + 1}`,
-            labelDa: `Gitter ${index + 1}`,
+            labelDa: `Layout ${index + 1}`,
           })),
           grading: { mode: 'visual-choice', maxPoints: 1, expected: 'choice-plain' },
           explanation: `Without the \`.a\` rule, all four items auto-place in source order. ${columns === 2 ? 'A and B fill the first row, and C and D fill the second row.' : 'A, B and C fill the first row, and D starts the second row.'}`,
@@ -1360,7 +1360,7 @@ function page05V3Extras(
             option('opt-comment-hello', 'Hello'),
             { ...option('opt-comment-long', commentLong), labelDa: commentLongDa },
             option('opt-comment-hi', commentShort),
-            option('opt-comment-empty', '(empty text)'),
+            { ...option('opt-comment-empty', '(empty text)'), labelDa: '(tom tekst)' },
           ]),
           grading: { mode: 'exact', maxPoints: 1, expected: 'opt-comment-long' },
           explanation: `The textarea is required, so the empty value fails. \`minlength="10"\` rejects "Hello" (5 characters) and "Hi" (2 characters). "${commentLong}" has ${commentLong.length} characters and passes both checks.`,
@@ -1537,6 +1537,10 @@ function page06(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
                   option('opt-empty-alt', `<img src="${photo}" alt="">`),
                 ]),
                 grading: { mode: 'exact', maxPoints: 1, expected: 'opt-descriptive-alt' },
+                ...(description !== matchedDescription ? {
+                  explanation: 'The saved key uses the description supplied in the question. This older mock paired the filename with a description of a different photo. In a real page, `alt` should convey the actual image’s meaning in context.',
+                  explanationDa: 'Det gemte facit bruger beskrivelsen i spørgsmålet. Denne ældre prøve parrede filnavnet med beskrivelsen af et andet billede. På en rigtig side skal `alt` formidle det viste billedes betydning i sammenhængen.',
+                } : {}),
               }),
       },
       {
@@ -1613,7 +1617,7 @@ function page06(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
               expected: ['opt-audit-alt', 'opt-audit-contrast', 'opt-audit-link'],
             },
             explanation:
-              'The `<img>` has no `alt`; `#cccccc` on `#ffffff` is about 1.6:1, below 4.5:1; and "Click here" is not descriptive. The skip link targets `#main-content`, which exists, the page has an `<h1>`, and relative URLs are not an accessibility failure. Lighthouse files descriptive link text under SEO, so the manual check catches it.',
+              'The `<img>` has no `alt`; `#cccccc` on `#ffffff` is about 1.6:1, below 4.5:1; and "Click here" is not descriptive. The skip link targets `#main-content`, which exists, the page has an `<h1>`, and relative URLs are not an accessibility failure. Lighthouse places descriptive link text under SEO, so the manual check catches it.',
             explanationDa:
               '`<img>` har ingen `alt`; `#cccccc` på `#ffffff` er ca. 1,6:1, under 4,5:1; og "Click here" beskriver ikke målet. Springlinket peger på `#main-content`, som findes, siden har en `<h1>`, og relative URL\'er er ikke en tilgængelighedsfejl. Lighthouse placerer beskrivende linktekst under SEO, så det manuelle tjek fanger det.',
           }),
@@ -2185,6 +2189,7 @@ document.getElementById("btn")
     id: 'web1.gen.p11.mat.preview',
     type: 'browser-preview',
     title: 'Browser window (initial state)',
+    titleDa: 'Browservindue (starttilstand)',
     tiles: [
       { id: 'web1.gen.p11.preview.button', text: buttonLabel, control: 'button' },
       { id: 'web1.gen.p11.preview.message', text: stateA },
@@ -2430,8 +2435,8 @@ function page12(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
                   option('opt-stringify-names', records.map((record) => record.name).join(' ')),
                 ]),
                 grading: { mode: 'exact', maxPoints: 1, expected: 'opt-stringify-json' },
-                explanation: `\`JSON.stringify\` serializes the array as JSON text with double-quoted keys, no spaces, and a comma between objects. The console prints the string itself; the outer quotes are not part of the value. This example prints ${stringified}.`,
-                explanationDa: `\`JSON.stringify\` serialiserer arrayet som JSON-tekst med dobbelte anførselstegn om nøglerne, uden mellemrum og med komma mellem objekterne. Konsollen udskriver selve strengen; de ydre anførselstegn er ikke en del af værdien. Dette eksempel udskriver ${stringified}.`,
+                explanation: `\`JSON.stringify\` serializes the array as compact JSON. The console prints the string without adding quotes around it: \`${stringified}\`.`,
+                explanationDa: `\`JSON.stringify\` omdanner arrayet til kompakt JSON. Konsollen udskriver strengen uden at sætte anførselstegn omkring den: \`${stringified}\`.`,
               })
             : web1Single('web1.gen.p12.q02', {
                 prompt:
@@ -2449,7 +2454,7 @@ function page12(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
       },
       {
         id: 'web1.gen.p12.q03',
-        ...(version === 3 ? { promptDa: 'Match hvert kodestykke fra JavaScript-koden med dets formål.' } : {}),
+        ...(version === 3 ? { promptDa: 'Match hvert kodestykke med dets formål.' } : {}),
         baseId: version === 3 ? 'web1.gen.p12.fetch-roles' : 'web1.gen.p12.async-await',
         topics: version === 3 ? ['web1.fetch-api'] : ['web1.fetch-api'],
         sourceRefs: version === 3
@@ -2463,7 +2468,7 @@ function page12(rng: Rng, version: 1 | 2 | 3): { materials: Material[]; question
         create: () =>
           version === 3
             ? web1Matching('web1.gen.p12.q03', {
-                prompt: 'Match each code fragment with its purpose in the fetch chain.',
+                prompt: 'Match each code fragment with its purpose.',
                 topics: ['web1.fetch-api'],
                 provenance: PLACEHOLDER,
                 fragments: matchingFragments.map(({ id, label, labelDa }) => ({ id, label, labelDa })),

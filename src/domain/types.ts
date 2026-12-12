@@ -63,6 +63,7 @@ export interface MaterialBase {
 export interface TextMaterial extends MaterialBase {
   type: 'text';
   content: string;
+  contentDa?: string;
 }
 
 export interface CodeMaterial extends MaterialBase {

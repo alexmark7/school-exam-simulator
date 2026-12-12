@@ -76,8 +76,8 @@ export const pool: NotePool = {
       ],
       answer: 3,
       explanation: {
-        en: 'Importance is compared before origin and specificity. The important author declaration beats all three normal declarations, so red wins; without !important the later green author rule would win.',
-        da: 'Vigtighed sammenlignes før oprindelse og specificitet. Den vigtige forfatter-erklæring slår alle tre normale erklæringer, så rød vinder; uden !important ville den senere grønne forfatterregel vinde.',
+        en: 'The `!important` author declaration takes precedence over all three normal declarations. Red would still win without `!important`: the two author rules have equal specificity, and the red rule comes last.',
+        da: 'Forfatterens `!important`-deklaration har forrang for alle tre normale deklarationer. Rød ville også vinde uden `!important`: De to forfatterregler har samme specificitet, og den røde regel står sidst.',
       },
     }),
     b.single({
@@ -153,7 +153,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Both declarations are important, so origin decides before source order: important user declarations outrank important author declarations. With the 16px browser default, 120% computes to 19.2px.',
-        da: 'Begge erklæringer er vigtige, så oprindelsen afgør før kilderækkefølgen: vigtige brugererklæringer har forrang over vigtige forfattererklæringer. Med browserens standard på 16px beregnes 120% til 19.2px.',
+        da: 'Begge erklæringer er vigtige, så oprindelsen afgør før kilderækkefølgen: vigtige brugererklæringer har forrang over vigtige forfattererklæringer. Med browserens standard på 16px beregnes 120 % til 19,2px.',
       },
     }),
     b.categorise({

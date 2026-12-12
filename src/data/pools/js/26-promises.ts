@@ -20,8 +20,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The executor runs immediately, so it logs executor while the code is still synchronous. The .then handler is queued as a reaction and logs then afterwards.',
-        da: 'Eksekveringsfunktionen kører med det samme og logger executor, mens koden stadig er synkron. .then-håndteringen lægges i køen som en reaktion og logger then bagefter.',
+        en: 'The executor runs immediately, so it logs `executor` while the code is still synchronous. The `.then` handler is queued as a reaction and logs `then` afterwards.',
+        da: 'Eksekveringsfunktionen kører med det samme og logger `executor`, mens koden stadig er synkron. `.then`-håndteringen lægges i køen som en reaktion og logger `then` bagefter.',
       },
     }),
     b.single({
@@ -152,8 +152,8 @@ export const pool: NotePool = {
       options: ['7', '6', '3', 'undefined'],
       answer: 0,
       explanation: {
-        en: 'Each handler receives the previous handler’s return value: 3 becomes 6, then 7. The final .then logs 7.',
-        da: 'Hver håndtering modtager den foregående håndterings returværdi: 3 bliver 6 og derefter 7. Det sidste .then logger 7.',
+        en: 'Each handler receives the previous handler’s return value: `3` becomes `6`, then `7`. The final `.then` logs `7`.',
+        da: 'Hver håndtering modtager den foregående håndterings returværdi: `3` bliver `6` og derefter `7`. Det sidste `.then` logger `7`.',
       },
     }),
     b.output({
@@ -163,8 +163,8 @@ export const pool: NotePool = {
       options: ['undefined', '10', '5', 'NaN'],
       answer: 0,
       explanation: {
-        en: 'The first handler computes 10 but does not return it, so it produces undefined for the next step. The expression value * 2; is discarded.',
-        da: 'Den første håndtering beregner 10, men returnerer ikke værdien, så den giver undefined videre. Udtrykket value * 2; kasseres.',
+        en: 'The first handler computes `10` but does not return it, so it produces `undefined` for the next step. The expression `value * 2;` is discarded.',
+        da: 'Den første håndtering beregner `10`, men returnerer ikke værdien, så den giver `undefined` videre. Udtrykket `value * 2;` kasseres.',
       },
     }),
     {
@@ -246,8 +246,8 @@ Promise.resolve()
         [{ code: '.catch((error) => console.error(error))' }, { en: 'Handles a rejection from any earlier step', da: 'Håndterer en afvisning fra et tidligere trin' }],
       ],
       explanation: {
-        en: 'Every .then() returns a new promise, and a handler’s return value becomes the next value. .catch() handles a rejection from any step before it in the chain.',
-        da: 'Hvert .then() returnerer et nyt løfte, og en håndterings returværdi bliver den næste værdi. .catch() håndterer en afvisning fra ethvert trin før det i kæden.',
+        en: 'Every `.then()` returns a new promise, and a handler’s return value becomes the next value. `.catch()` handles a rejection from any step before it in the chain.',
+        da: 'Hvert `.then()` returnerer et nyt løfte, og en håndterings returværdi bliver den næste værdi. `.catch()` håndterer en afvisning fra ethvert trin før det i kæden.',
       },
     }),
 
@@ -267,8 +267,8 @@ Promise.resolve()
       slug: 'rethrow-to-caller',
       section: 'Rejections and `.catch()`',
       prompt: {
-        en: 'A .catch() handler logs the error and the caller must still receive a rejection. What should the handler do after logging?',
-        da: 'En .catch()-håndtering logger fejlen, og den kaldende kode skal stadig modtage en afvisning. Hvad skal håndteringen gøre efter logningen?',
+        en: 'A `.catch()` handler logs the error and the caller must still receive a rejection. What should the handler do after logging?',
+        da: 'En `.catch()`-håndtering logger fejlen, og den kaldende kode skal stadig modtage en afvisning. Hvad skal håndteringen gøre efter logningen?',
       },
       options: [
         { en: 'Rethrow the error, for example with throw error.', da: 'Kaste fejlen videre, for eksempel med throw error.' },
@@ -305,8 +305,8 @@ Promise.resolve()
       options: ['Closing\n42', '42\nClosing', 'Closing', '42'],
       answer: 0,
       explanation: {
-        en: 'finally() runs first with no result argument and preserves the original fulfillment, so the following .then() still receives 42.',
-        da: 'finally() kører først uden et resultatargument og bevarer den oprindelige opfyldelse, så det følgende .then() stadig modtager 42.',
+        en: '`finally()` runs first with no result argument and preserves the original fulfillment, so the following `.then()` still receives `42`.',
+        da: '`finally()` kører først uden et resultatargument og bevarer den oprindelige opfyldelse, så det følgende `.then()` stadig modtager `42`.',
       },
     }),
     b.matrix({
@@ -373,8 +373,8 @@ Promise.resolve()
       ],
       answer: 0,
       explanation: {
-        en: 'race() only chooses which outcome to report. The slower operations keep running, and rejection does not cancel the other operations either.',
-        da: 'race() vælger kun, hvilket udfald der rapporteres. De langsommere handlinger fortsætter, og en afvisning annullerer heller ikke de andre handlinger.',
+        en: '`race()` only chooses which outcome to report. The slower operations keep running, and rejection does not cancel the other operations either.',
+        da: '`race()` vælger kun, hvilket udfald der rapporteres. De langsommere handlinger fortsætter, og en afvisning annullerer heller ikke de andre handlinger.',
       },
     }),
     {
@@ -412,8 +412,8 @@ Promise.resolve()
       ],
       answer: 0,
       explanation: {
-        en: 'The synchronous console.log runs first. Promise reactions are microtasks and run before the event loop takes the timer callback, even a zero-delay timer.',
-        da: 'Den synkrone console.log kører først. Løftereaktioner er microtasks og kører, før hændelsesløkken tager timerens tilbagekald, selv med en timer på nul.',
+        en: 'The synchronous `console.log` runs first. Promise reactions are microtasks and run before the event loop takes the timer callback, even a zero-delay timer.',
+        da: 'Den synkrone `console.log` kører først. Løftereaktioner er microtasks og kører, før hændelsesløkken tager timerens tilbagekald, selv med en timer på nul.',
       },
     }),
     b.single({

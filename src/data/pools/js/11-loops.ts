@@ -15,8 +15,8 @@ export const pool: NotePool = {
       options: ['6\n4\n2\n0', '6\n4\n2', '6\n5\n4\n3\n2\n1\n0', '0\n2\n4\n6'],
       answer: 0,
       explanation: {
-        en: 'i starts at 6 and drops by 2 after every pass. The condition i >= 0 is true for 6, 4, 2 and 0, and false for -2, so the loop stops there.',
-        da: 'i starter på 6 og falder med 2 efter hvert gennemløb. Betingelsen i >= 0 er sand for 6, 4, 2 og 0, og falsk for -2, så løkken stopper der.',
+        en: '`i` starts at `6` and drops by `2` after every pass. The condition `i >= 0` is true for `6`, `4`, `2` and `0`, and false for `-2`, so the loop stops there.',
+        da: '`i` starter på `6` og falder med `2` efter hvert gennemløb. Betingelsen `i >= 0` er sand for `6`, `4`, `2` og `0`, og falsk for `-2`, så løkken stopper der.',
       },
     }),
     b.typed({
@@ -60,8 +60,8 @@ export const pool: NotePool = {
       slug: 'for-parts',
       section: '`for`',
       prompt: {
-        en: 'Match each part of for (let i = 0; i < 3; i++) to when it runs.',
-        da: 'Match hver del af for (let i = 0; i < 3; i++) med, hvornår den kører.',
+        en: 'Match each part of `for (let i = 0; i < 3; i++)` to when it runs.',
+        da: 'Match hver del af `for (let i = 0; i < 3; i++)` med, hvornår den kører.',
       },
       pairs: [
         [{ code: 'let i = 0' }, { en: 'Once, before the loop starts', da: 'Én gang, før løkken starter' }],

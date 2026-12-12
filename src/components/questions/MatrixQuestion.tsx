@@ -1,7 +1,7 @@
 import type { MatrixQuestion as MatrixModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
-import { danish } from './danish';
+import { danish, englishLabel } from './danish';
 import { humanizeLabel, readAnswerRecord, writeAnswerRecord } from './drag-state';
 
 /**
@@ -40,8 +40,9 @@ export function MatrixQuestion({
           const rowGrade = review?.rows?.find((entry) => entry.rowId === row.id);
           const answered = rowGrade !== undefined && rowGrade.graded && rowGrade.answered;
           const rowId = `${prefix}-row-${row.id}`;
-          const rowDa = danish(row.label, row.labelDa);
-          const rowLabel = <Bilingual en={row.label} da={rowDa} enId={`${rowId}-en`} daId={`${rowId}-da`} formatCode />;
+          const rowEn = englishLabel(row.label, row.labelDa);
+          const rowDa = danish(rowEn, row.labelDa);
+          const rowLabel = <Bilingual en={row.label} da={row.labelDa} enId={`${rowId}-en`} daId={`${rowId}-da`} formatCode />;
           return (
             <li
               key={row.id}
@@ -78,7 +79,7 @@ export function MatrixQuestion({
                           aria-labelledby={trueFalse || columnDa ? `${inputId}-en` : undefined}
                           aria-describedby={columnDa ? `${inputId}-da` : undefined}
                         />
-                        <Bilingual en={columnLabel} da={columnDa} enId={`${inputId}-en`} daId={`${inputId}-da`} />
+                        <Bilingual en={columnLabel} da={columnDa} enId={`${inputId}-en`} daId={`${inputId}-da`} formatCode />
                       </label>
                     );
                   })}

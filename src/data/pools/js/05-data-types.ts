@@ -125,8 +125,8 @@ export const pool: NotePool = {
       slug: 'expression-values',
       section: 'Objects and arrays',
       prompt: {
-        en: 'Given const person = { name: "Alex", age: 20 }; and const names = ["Alex", "Sam"]; — match each expression to its value.',
-        da: 'Givet const person = { name: "Alex", age: 20 }; og const names = ["Alex", "Sam"]; — match hvert udtryk med sin værdi.',
+        en: 'Given `const person = { name: "Alex", age: 20 };` and `const names = ["Alex", "Sam"];` — match each expression to its value.',
+        da: 'Givet `const person = { name: "Alex", age: 20 };` og `const names = ["Alex", "Sam"];` — match hvert udtryk med sin værdi.',
       },
       pairs: [
         [{ code: 'person.age' }, { en: '20', da: '20' }],
@@ -134,8 +134,8 @@ export const pool: NotePool = {
         [{ code: 'Array.isArray(person)' }, { en: 'false', da: 'false' }],
       ],
       explanation: {
-        en: 'person.age reads the property 20, names[0] is the first element "Alex", and person is an object but not an array, so Array.isArray gives false.',
-        da: 'person.age læser egenskaben 20, names[0] er det første element "Alex", og person er et objekt men ikke et array, så Array.isArray giver false.',
+        en: '`person.age` reads the property `20`, `names[0]` is the first element `"Alex"`, and `person` is an object but not an array, so `Array.isArray` gives `false`.',
+        da: '`person.age` læser egenskaben `20`, `names[0]` er det første element `"Alex"`, og `person` er et objekt men ikke et array, så `Array.isArray` giver `false`.',
       },
     }),
     b.single({

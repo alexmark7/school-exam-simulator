@@ -46,8 +46,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'price = 19.95; uses the variable declared on the line above and only gives it a value. A declaration contains a type, as in double price;.',
-        da: 'price = 19.95; bruger variablen, der er deklareret på linjen ovenover, og giver den kun en værdi. En deklaration indeholder en type, som i double price;.',
+        en: '`price = 19.95;` assigns a value to the variable declared above. A declaration includes a type, as in `double price;`.',
+        da: '`price = 19.95;` tildeler en værdi til variablen på linjen ovenover. En deklaration angiver en type, som i `double price;`.',
       },
     }),
     retire(b.categorise({

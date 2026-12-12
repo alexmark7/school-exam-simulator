@@ -585,8 +585,8 @@ export const pool: NotePool = {
       slug: 'box-model-width',
       section: 'Elements and Styles',
       prompt: {
-        en: 'The rule above applies to .card. In the Elements box model, what is the total border-box width?',
-        da: 'Reglen ovenfor gælder for .card. Hvad er den samlede border-box-bredde i Elements\' boxmodel?',
+        en: 'The rule above applies to `.card`. In the Elements box model, what is the total border-box width?',
+        da: 'Reglen ovenfor gælder for `.card`. Hvad er den samlede border-box-bredde i Elements\' boxmodel?',
       },
       code: '<style>\n  .card {\n    width: 100px;\n    padding: 10px;\n    border: 5px solid #333;\n    box-sizing: content-box;\n  }\n</style>\n\n<div class="card">Total</div>',
       language: 'html',
@@ -647,8 +647,8 @@ export const pool: NotePool = {
       slug: 'console-output-and-error',
       section: 'Console',
       prompt: {
-        en: 'The page has no element with id missing. It runs this script. Without typing commands, what does the Console show?',
-        da: 'Siden har intet element med id\'et missing. Den kører dette script. Uden at indtaste kommandoer, hvad viser Console så?',
+        en: 'The page has no element matching `#missing`. It runs this script. Without typing commands, what does the Console show?',
+        da: 'Siden har intet element, der matcher `#missing`. Den kører dette script. Uden at indtaste kommandoer, hvad viser Console så?',
       },
       code: 'const status = document.querySelector("#missing");\nconsole.log(2 + 3);\nstatus.textContent = "Ready";',
       options: [

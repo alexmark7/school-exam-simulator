@@ -53,8 +53,8 @@ export const pool: NotePool = {
       codeCheck:
         'function grade(score) {\n  let out = "";\n  const realLog = console.log;\n  console.log = (message) => { out = message; };\n  if (score >= 90) {\n    console.log("A");\n  } {{answer}} (score >= 80) {\n    console.log("B");\n  } else {\n    console.log("C");\n  }\n  console.log = realLog;\n  return out;\n}\nif (grade(95) !== "A") throw new Error("95 should give A");\nif (grade(85) !== "B") throw new Error("85 should give B");\nif (grade(50) !== "C") throw new Error("50 should give C");',
       explanation: {
-        en: 'else if chains a new condition that is only tested when the previous branches did not match. else if is the correct spelling; else alone takes no condition.',
-        da: 'else if kæder en ny betingelse, som kun testes, når de foregående grene ikke matchede. else if er den korrekte stavning; else alene tager ingen betingelse.',
+        en: '`else if` chains a new condition that is only tested when the previous branches did not match. `else if` is the correct spelling; `else` alone takes no condition.',
+        da: '`else if` kæder en ny betingelse, som kun testes, når de foregående grene ikke matchede. `else if` er den korrekte stavning; `else` alene tager ingen betingelse.',
       },
     }),
     retire(b.single({

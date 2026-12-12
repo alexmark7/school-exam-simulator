@@ -39,7 +39,7 @@ const materialBaseSchema = z.object({
 });
 
 const materialSchemas = [
-  materialBaseSchema.extend({ type: z.literal('text'), content: z.string() }),
+  materialBaseSchema.extend({ type: z.literal('text'), content: z.string(), contentDa: z.string().optional() }),
   materialBaseSchema.extend({
     type: z.literal('code'),
     language: z.string().trim().min(1),

@@ -27,16 +27,16 @@ export const pool: NotePool = {
       ],
       answer: 1,
       explanation: {
-        en: 'flex-wrap: wrap allows the items to continue on another line. flex-direction: column stacks them in one column instead, and justify-content only distributes spare space.',
-        da: 'flex-wrap: wrap lader elementerne fortsætte på en ny linje. flex-direction: column stabler dem i én kolonne i stedet, og justify-content fordeler kun overskydende plads.',
+        en: '`flex-wrap: wrap` allows the items to continue on another line. `flex-direction: column` stacks them in one column instead, and `justify-content` only distributes spare space.',
+        da: '`flex-wrap: wrap` lader elementerne fortsætte på en ny linje. `flex-direction: column` stabler dem i én kolonne i stedet, og `justify-content` fordeler kun overskydende plads.',
       },
     }),
     b.single({
       slug: 'why-reset-list-spacing',
       section: 'List layout',
       prompt: {
-        en: 'Why does the navigation rule set margin: 0, padding: 0 and list-style: none on the list?',
-        da: 'Hvorfor sætter navigationsreglen margin: 0, padding: 0 og list-style: none på listen?',
+        en: 'Why does the navigation rule set `margin: 0`, `padding: 0` and `list-style: none` on the list?',
+        da: 'Hvorfor sætter navigationsreglen `margin: 0`, `padding: 0` og `list-style: none` på listen?',
       },
       code: 'nav ul {\n    display: flex;\n    gap: 0.25rem;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n}',
       language: 'css',
@@ -393,7 +393,7 @@ export const pool: NotePool = {
       section: 'Hover, focus, and the current page',
       prompt: {
         en: 'On a static site, how is the current page’s link normally marked in a navigation set?',
-        da: 'På et statisk site, hvordan markeres linket til den aktuelle side normalt i et navigationssæt?',
+        da: 'Hvordan markeres linket til den aktuelle side normalt i et navigationssæt på et statisk site?',
       },
       options: [
         {
@@ -402,7 +402,7 @@ export const pool: NotePool = {
         },
         {
           en: 'By the :hover rule, because the pointer is near the link.',
-          da: 'Af :hover-reglen, fordi pegepinden er tæt på linket.',
+          da: 'Af hover-reglen, fordi pegepinden er tæt på linket.',
         },
         {
           en: 'Automatically by the browser, which compares the URLs.',
@@ -410,7 +410,7 @@ export const pool: NotePool = {
         },
         {
           en: 'By the :active rule while the link is being clicked.',
-          da: 'Af :active-reglen, mens der klikkes på linket.',
+          da: 'Af active-reglen, mens der klikkes på linket.',
         },
       ],
       answer: 0,
@@ -528,8 +528,8 @@ export const pool: NotePool = {
       language: 'css',
       line: 5,
       explanation: {
-        en: ':active means activation, not the page currently open. Line 5 should select nav a[aria-current="page"].',
-        da: ':active betyder aktivering, ikke den side, der er åben. Linje 5 skal vælge nav a[aria-current="page"].',
+        en: ':active means activation, not the page currently open. Line 5 should select `nav a[aria-current="page"]`.',
+        da: ':active betyder aktivering, ikke den side, der er åben. Linje 5 skal vælge `nav a[aria-current="page"]`.',
       },
     }),
 
@@ -551,8 +551,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'flex-direction: column changes the main axis so the links stack. flex-wrap only allows extra lines, and centring does not stack anything.',
-        da: 'flex-direction: column ændrer hovedaksen, så linkene stables. flex-wrap tillader kun ekstra linjer, og centrering stabler ikke noget.',
+        en: '`flex-direction: column` changes the main axis so the links stack. `flex-wrap` only allows extra lines, and centring does not stack anything.',
+        da: '`flex-direction: column` ændrer hovedaksen, så linkene stables. `flex-wrap` tillader kun ekstra linjer, og centrering stabler ikke noget.',
       },
     }),
     { ...b.typed({
@@ -697,7 +697,7 @@ export const pool: NotePool = {
       section: 'Sticky navigation',
       prompt: {
         en: 'A sticky navigation bar covers section headings when a link scrolls to them. Which declaration leaves room for the bar?',
-        da: 'En sticky navigationsbjælke dækker sektionsoverskrifter, når et link ruller hen til dem. Hvilken deklaration giver plads til bjælken?',
+        da: 'En sticky navigationsbjælke dækker sektionsoverskrifter, når der rulles hen til dem via et link. Hvilken deklaration giver plads til bjælken?',
       },
       options: [
         { en: 'z-index on the nav', da: 'z-index på nav' },
@@ -707,8 +707,8 @@ export const pool: NotePool = {
       ],
       answer: 3,
       explanation: {
-        en: 'scroll-margin-top leaves space above the section when it is scrolled into view, so the sticky bar does not cover the heading. z-index only controls stacking.',
-        da: 'scroll-margin-top efterlader plads over sektionen, når der rulles hen til den, så den sticky bjælke ikke dækker overskriften. z-index styrer kun lagdelingen.',
+        en: '`scroll-margin-top` leaves space above the section when it is scrolled into view, so the sticky bar does not cover the heading. `z-index` only controls stacking.',
+        da: '`scroll-margin-top` efterlader plads over sektionen, når der rulles hen til den, så den sticky bjælke ikke dækker overskriften. `z-index` styrer kun lagdelingen.',
       },
     }),
     b.bug({
@@ -722,8 +722,8 @@ export const pool: NotePool = {
       language: 'css',
       line: 8,
       explanation: {
-        en: 'scroll-margin-top: 0 leaves no room, so the heading lands under the bar. It should reflect the navigation’s actual height, for example 5rem.',
-        da: 'scroll-margin-top: 0 giver ingen plads, så overskriften ender under bjælken. Den skal afspejle navigationens faktiske højde, for eksempel 5rem.',
+        en: '`scroll-margin-top: 0` leaves no room, so the heading lands under the bar. It should reflect the navigation’s actual height, for example 5rem.',
+        da: '`scroll-margin-top: 0` giver ingen plads, så overskriften ender under bjælken. Den skal afspejle navigationens faktiske højde, for eksempel 5rem.',
       },
     }),
     b.matrix({

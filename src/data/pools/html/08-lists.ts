@@ -306,8 +306,8 @@ export const pool: NotePool = {
       line: 5,
       language: 'html',
       explanation: {
-        en: 'dt holds the term and dd holds its description. The CSS definition on line 5 is another dt, so it is marked as a second term instead of the description of CSS. Change it to <dd>Controls presentation and layout.</dd>.',
-        da: 'dt indeholder termen, og dd indeholder beskrivelsen. CSS-definitionen på linje 5 er endnu et dt, så den markeres som en ekstra term i stedet for som beskrivelsen af CSS. Ret den til <dd>Controls presentation and layout.</dd>.',
+        en: 'dt holds the term and dd holds its description. The CSS definition on line 5 is another dt, so it is marked as a second term instead of the description of CSS. Change it to `<dd>Controls presentation and layout.</dd>`.',
+        da: 'dt indeholder termen, og dd indeholder beskrivelsen. CSS-definitionen på linje 5 er endnu et dt, så den markeres som en ekstra term i stedet for som beskrivelsen af CSS. Ret den til `<dd>Controls presentation and layout.</dd>`.',
       },
     }),
 

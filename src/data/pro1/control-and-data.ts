@@ -19,6 +19,8 @@ export const controlAndData: TopicContent[] = [
     title: '05 · Loops',
     refresher:
       'Trace a loop by listing the counter before each test and recording changes to other variables. for and while test before the body. do/while tests afterwards. continue skips the rest of the current iteration, and break exits the nearest loop.',
+    refresherDa:
+      'Følg en løkke ved at notere tælleren før hvert tjek og registrere ændringer i de andre variabler. for og while tjekker betingelsen før løkkekroppen. do/while tjekker bagefter. continue springer resten af gennemløbet over, og break afslutter den inderste løkke.',
     mock: [
       loops.choice(
         'sum',
@@ -86,7 +88,9 @@ export const controlAndData: TopicContent[] = [
     id: 's06',
     title: '06 · Arrays',
     refresher:
-      'An array has a fixed length and starts at index 0. Its last valid index is length − 1. Use an indexed loop to replace elements. A 2D array is an array of arrays, so different rows can have different lengths.',
+      'An array has a fixed length and starts at index 0. For a non-empty array, the last valid index is length − 1. Use an indexed loop to replace elements. A 2D array is an array of arrays, so different rows can have different lengths.',
+    refresherDa:
+      'Et array har en fast længde og starter ved indeks 0. For et ikke-tomt array er det sidste gyldige indeks length − 1. Brug en løkke med indeks til at erstatte elementer. Et todimensionelt array er et array af arrays, så rækkerne kan have forskellige længder.',
     mock: [
       arrays.choice(
         'index',
@@ -157,6 +161,8 @@ export const controlAndData: TopicContent[] = [
     title: '07 · Records and functions',
     refresher:
       'A record provides an accessor named after each component, as well as equals, hashCode and toString. Record components cannot be reassigned, but an object stored in a component can still be mutable. A Java method declares parameter types and a return type.',
+    refresherDa:
+      'En record har en læsemetode med samme navn som hver komponent samt equals, hashCode og toString. Du kan ikke tildele komponenterne nye værdier, men et objekt gemt i en komponent kan stadig ændres. En Java-metode angiver typerne for sine parametre og sin returværdi.',
     mock: [
       records.choice(
         'accessor',
@@ -226,13 +232,15 @@ export const controlAndData: TopicContent[] = [
     title: '08 · Lists',
     refresher:
       'ArrayList grows as you add elements. Use size() for the number of elements, get(i) to read, and set(i, value) to replace. remove shifts later elements left. With a list of integers, remove(int) takes an index and remove(Integer) can remove a value.',
+    refresherDa:
+      'En ArrayList vokser, når du tilføjer elementer. Brug size() til at tælle, get(i) til at læse og set(i, value) til at erstatte et element. remove rykker efterfølgende elementer til venstre. I en liste med heltal fjerner remove(int) ved et indeks, mens remove(Integer) kan fjerne en værdi.',
     mock: [
       lists.choice(
         'mutate',
         'What is printed?',
         ['[B, C]', '[C, B]', '[A, C]', '[A, C, B]'],
         1,
-        'set replaces A with C. Removing index 0 then shifts B and C one position left.',
+        'set(2, "C") replaces the element at index 2 with C. Removing index 0 then shifts B and C one position left.',
         'var stops = new ArrayList<>(List.of("A", "B", "A"));\nstops.set(2, "C");\nstops.remove(0);\nSystem.out.println(stops);',
       ),
       lists.choice(
@@ -295,6 +303,8 @@ export const controlAndData: TopicContent[] = [
     title: '09 · Exceptions',
     refresher:
       'An exception interrupts normal execution and can be handled by a matching catch. Checked exceptions must be caught or declared with throws. Use throw to raise an exception. A finally block normally runs as control leaves try/catch.',
+    refresherDa:
+      'En undtagelse afbryder den normale kørsel og kan håndteres af en matchende catch-blok. En checked exception skal fanges eller deklareres med throws. Brug throw til at kaste en undtagelse. En finally-blok kører normalt, når programmet forlader try/catch.',
     mock: [
       exceptions.choice(
         'catch-order',

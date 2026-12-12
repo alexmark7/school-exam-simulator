@@ -125,8 +125,8 @@ export const pool: NotePool = {
       slug: 'parse-undefined',
       section: '`JSON.parse()`',
       prompt: {
-        en: 'What happens when JSON.parse(undefined) runs?',
-        da: 'Hvad sker der, når JSON.parse(undefined) kører?',
+        en: 'What happens when `JSON.parse(undefined)` runs?',
+        da: 'Hvad sker der, når `JSON.parse(undefined)` kører?',
       },
       options: [
         { en: 'It throws a SyntaxError, because "undefined" is not valid JSON.', da: 'Den kaster en SyntaxError, fordi "undefined" ikke er gyldig JSON.' },
@@ -136,8 +136,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A non-string argument is converted to a string first. undefined becomes "undefined", which is not valid JSON, so parsing throws.',
-        da: 'Et argument, der ikke er en streng, konverteres først til en streng. undefined bliver "undefined", som ikke er gyldig JSON, så parsing kaster en fejl.',
+        en: 'A non-string argument is converted to a string first. `undefined` becomes `"undefined"`, which is not valid JSON, so parsing throws.',
+        da: 'Et argument, der ikke er en streng, konverteres først til en streng. `undefined` bliver `"undefined"`, som ikke er gyldig JSON, så parsing kaster en fejl.',
       },
     }),
     retire(b.single({
@@ -323,16 +323,16 @@ export const pool: NotePool = {
       options: ['[null,null]', '[undefined,null]', '["undefined","Infinity"]', '[]'],
       answer: 0,
       explanation: {
-        en: 'JSON.stringify writes null for both undefined and Infinity in an array. In an object, it omits properties with the value undefined but still writes null for Infinity.',
-        da: 'I et array skriver JSON.stringify null for både undefined og Infinity. I et objekt udelader den egenskaber med værdien undefined, men skriver stadig null for Infinity.',
+        en: '`JSON.stringify` writes `null` for both `undefined` and `Infinity` in an array. In an object, it omits properties with the value `undefined` but still writes `null` for `Infinity`.',
+        da: 'I et array skriver `JSON.stringify` `null` for både `undefined` og `Infinity`. I et objekt udelader den egenskaber med værdien `undefined`, men skriver stadig `null` for `Infinity`.',
       },
     }),
     b.single({
       slug: 'stringify-undefined-result',
       section: 'Values that do not round-trip',
       prompt: {
-        en: 'What does JSON.stringify(undefined) return?',
-        da: 'Hvad returnerer JSON.stringify(undefined)?',
+        en: 'What does `JSON.stringify(undefined)` return?',
+        da: 'Hvad returnerer `JSON.stringify(undefined)`?',
       },
       options: [
         { en: 'The JavaScript value undefined, not a string', da: 'JavaScript-værdien undefined, ikke en streng' },
@@ -342,8 +342,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A top-level undefined has no JSON representation, so stringify returns undefined itself. The string "undefined" is not valid JSON.',
-        da: 'En undefined-værdi på topniveau har ingen JSON-repræsentation, så stringify returnerer undefined selv. Strengen "undefined" er ikke gyldig JSON.',
+        en: 'A top-level `undefined` has no JSON representation, so `stringify` returns `undefined` itself. The string `"undefined"` is not valid JSON.',
+        da: 'En `undefined`-værdi på topniveau har ingen JSON-repræsentation, så `stringify` returnerer `undefined` selv. Strengen `"undefined"` er ikke gyldig JSON.',
       },
     }),
     b.matrix({
@@ -385,8 +385,8 @@ export const pool: NotePool = {
         [{ en: 'undefined in an array position', da: 'undefined i en arrayposition' }, 1],
       ],
       explanation: {
-        en: 'The plain object and the boolean array keep their data. NaN becomes null, a valid Date becomes an ISO string, function-valued properties disappear, and undefined becomes null in an array.',
-        da: 'Det almindelige objekt og arrayet med booleske værdier bevarer deres data. NaN bliver null, en gyldig Date bliver en ISO-streng, egenskaber med funktioner udelades, og undefined bliver null i et array.',
+        en: 'The plain object and the boolean array keep their data. `NaN` becomes `null`, a valid `Date` becomes an ISO string, function-valued properties disappear, and `undefined` becomes `null` in an array.',
+        da: 'Det almindelige objekt og arrayet med booleske værdier bevarer deres data. `NaN` bliver `null`, en gyldig `Date` bliver en ISO-streng, egenskaber med funktioner udelades, og `undefined` bliver `null` i et array.',
       },
     }),
 
@@ -406,8 +406,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'getItem returns null for a missing key, and JSON.parse(null) gives null, so an explicit check makes the missing case clear. The second option hides it, and the others do not parse the stored text.',
-        da: 'getItem returnerer null for en manglende nøgle, og JSON.parse(null) giver null, så en eksplicit kontrol gør det manglende tilfælde tydeligt. Den anden mulighed skjuler det, og de øvrige parser ikke den lagrede tekst.',
+        en: '`getItem` returns `null` for a missing key, and `JSON.parse(null)` gives `null`, so an explicit check makes the missing case clear. The second option hides it, and the others do not parse the stored text.',
+        da: '`getItem` returnerer `null` for en manglende nøgle, og `JSON.parse(null)` giver `null`, så en eksplicit kontrol gør det manglende tilfælde tydeligt. Den anden mulighed skjuler det, og de øvrige parser ikke den lagrede tekst.',
       },
     }),
     b.single({
@@ -433,8 +433,8 @@ export const pool: NotePool = {
       slug: 'double-parse-response',
       section: 'JSON from storage or a response',
       prompt: {
-        en: 'The server returns the JSON object {"name":"Book"}. This module script should log Book, but it throws a SyntaxError. Mark the line with the bug.',
-        da: 'Serveren returnerer JSON-objektet {"name":"Book"}. Dette modulscript skal udskrive Book, men det kaster en SyntaxError. Markér linjen med fejlen.',
+        en: 'The server returns the JSON object `{"name":"Book"}`. This module script should log Book, but it throws a SyntaxError. Mark the line with the bug.',
+        da: 'Serveren returnerer JSON-objektet `{"name":"Book"}`. Dette modulscript skal udskrive Book, men det kaster en SyntaxError. Markér linjen med fejlen.',
       },
       code: 'const response = await fetch("/api/item");\nconst data = await response.json();\nconst item = JSON.parse(data);\nconsole.log(item.name);',
       line: 3,
@@ -477,8 +477,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Parsing only checks that the text is JSON, not that it matches the expected shape. Reading a property of null or a primitive can then fail or give undefined.',
-        da: 'Parsing kontrollerer kun, at teksten er JSON, ikke at den matcher den forventede form. At læse en egenskab fra null eller en primitiv værdi kan derefter fejle eller give undefined.',
+        en: 'Parsing only checks that the text is JSON, not that it matches the expected shape. Reading a property of `null` or a primitive can then fail or give `undefined`.',
+        da: 'Parsing kontrollerer kun, at teksten er JSON, ikke at den matcher den forventede form. At læse en egenskab fra `null` eller en primitiv værdi kan derefter fejle eller give `undefined`.',
       },
     }),
   ],

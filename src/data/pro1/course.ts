@@ -40,7 +40,9 @@ const practicePages = topics.flatMap<ExamPage>((topic) => {
       id: `${courseId}.practice.${topic.id}.refresher`,
       type: 'text' as const,
       title: 'Refresher',
+      titleDa: 'Kort repetition',
       content: topic.refresher,
+      contentDa: topic.refresherDa,
     }],
   };
   if (!set) return [original];

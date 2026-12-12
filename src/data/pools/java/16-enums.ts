@@ -90,8 +90,8 @@ export const pool: NotePool = {
       code: 'enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY }\n\npublic class Main {\n    public static void main(String[] args) {\n        Day today = "FRIDAY";\n        System.out.println(today);\n    }\n}',
       line: 5,
       explanation: {
-        en: 'An arbitrary String cannot be assigned to a variable of enum type, so line 5 does not compile. It must be Day today = Day.FRIDAY;.',
-        da: 'En vilkårlig String kan ikke tildeles en variabel af enum-typen, så linje 5 kan ikke kompilere. Den skal være Day today = Day.FRIDAY;.',
+        en: 'An arbitrary String cannot be assigned to a variable of enum type, so line 5 does not compile. It must be `Day today = Day.FRIDAY;`.',
+        da: 'En vilkårlig String kan ikke tildeles en variabel af enum-typen, så linje 5 kan ikke kompilere. Den skal være `Day today = Day.FRIDAY;`.',
       },
     }),
 
@@ -253,8 +253,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static Day parseInput(String input) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (parseInput("friday") != Day.FRIDAY) throw new AssertionError("friday");\n        if (parseInput("MONDAY") != Day.MONDAY) throw new AssertionError("MONDAY");\n        if (parseInput("Wednesday") != Day.WEDNESDAY) throw new AssertionError("Wednesday");\n    }\n}',
       explanation: {
-        en: 'valueOf needs an exact match, so the input is uppercased before the lookup. Constants are uppercase, and toUpperCase leaves text that is already uppercase unchanged.',
-        da: 'valueOf kræver et præcist match, så input gøres stort før opslaget. Konstanterne er store, og toUpperCase lader tekst, der allerede er store bogstaver, være uændret.',
+        en: '`valueOf` needs an exact match, so the input is uppercased before the lookup. With a Turkish default locale, "friday" uppercases to "FRİDAY", so this approach is locale-sensitive. A locale-independent version uses `toUpperCase(java.util.Locale.ROOT)`.',
+        da: '`valueOf` kræver et præcist match, så input gøres stort før opslaget. Med en tyrkisk standardlokalitet bliver "friday" til "FRİDAY", så denne fremgangsmåde afhænger af lokaliteten. En lokalitetuafhængig version bruger `toUpperCase(java.util.Locale.ROOT)`.',
       },
     })),
     b.typed({
@@ -316,8 +316,8 @@ export const pool: NotePool = {
       code: 'enum Medal { GOLD, SILVER, BRONZE }\n\npublic class Main {\n    public static void main(String[] args) {\n        Medal medal = Medal.GOLD;\n        int place = medal.ordinal();\n        System.out.println(place);\n    }\n}',
       line: 6,
       explanation: {
-        en: 'ordinal() starts at 0, so GOLD gives 0. For a 1-based place the line must add one: int place = medal.ordinal() + 1;.',
-        da: 'ordinal() starter ved 0, så GOLD giver 0. For en 1-baseret plads skal linjen lægge én til: int place = medal.ordinal() + 1;.',
+        en: '`ordinal()` starts at 0, so GOLD gives 0. For a 1-based place the line must add one: `int place = medal.ordinal() + 1;`.',
+        da: '`ordinal()` starter ved 0, så GOLD giver 0. For en 1-baseret plads skal linjen lægge én til: `int place = medal.ordinal() + 1;`.',
       },
     }),
     b.single({
@@ -454,8 +454,8 @@ export const pool: NotePool = {
       code: 'enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY }\n\npublic class Main {\n    public static void main(String[] args) {\n        Day day = Day.WEDNESDAY;\n        int index = Day.WEDNESDAY;\n        System.out.println(Day.values()[index]);\n    }\n}',
       line: 6,
       explanation: {
-        en: 'A Day value cannot be assigned to an int, so line 6 does not compile. It must call ordinal() on the constant: int index = day.ordinal();.',
-        da: 'En Day-værdi kan ikke tildeles en int, så linje 6 kan ikke kompilere. Den skal kalde ordinal() på konstanten: int index = day.ordinal();.',
+        en: 'A `Day` value cannot be assigned to an `int`, so line 6 does not compile. It must call `ordinal()` on the constant: `int index = day.ordinal();`.',
+        da: 'En `Day`-værdi kan ikke tildeles en `int`, så linje 6 kan ikke kompilere. Den skal kalde `ordinal()` på konstanten: `int index = day.ordinal();`.',
       },
     }),
 
@@ -498,8 +498,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static String typeOf(Day day) {\n        return switch (day) {\n            {{answer}}\n            default -> "Weekday";\n        };\n    }\n\n    public static void main(String[] args) {\n        for (Day day : Day.values()) {\n            String expected = day == Day.SATURDAY || day == Day.SUNDAY ? "Weekend" : "Weekday";\n            if (!expected.equals(typeOf(day))) throw new AssertionError(day.toString());\n        }\n    }\n}',
       explanation: {
-        en: 'One case can list several constants separated by commas, and the arrow gives the value for all of them. default covers the remaining weekdays. Java 21 and later also accept the constants in the other order or written as Day.SATURDAY, but this exercise asks for the plain form.',
-        da: 'Én case kan liste flere konstanter adskilt af kommaer, og pilen giver værdien for dem alle. default dækker de resterende hverdage. Java 21 og nyere accepterer også konstanterne i modsat rækkefølge eller skrevet som Day.SATURDAY, men dette spørgsmål beder om den rene form.',
+        en: 'One `case` can list several constants separated by commas. Their order does not change the result, but the exercise asks for `SATURDAY, SUNDAY`. Java 21 and later also allow qualified names such as `Day.SATURDAY`. The `default` branch covers the remaining days.',
+        da: 'Én `case` kan liste flere konstanter adskilt af kommaer. Rækkefølgen ændrer ikke resultatet, men opgaven beder om `SATURDAY, SUNDAY`. Java 21 og nyere tillader også kvalificerede navne som `Day.SATURDAY`. `default` dækker resten af ugens dage.',
       },
     }),
 

@@ -14,8 +14,8 @@ export const pool: NotePool = {
       slug: 'normal-flow-direction',
       section: 'Normal flow',
       prompt: {
-        en: 'In ordinary horizontal writing, how does normal flow arrange boxes that keep their default display values?',
-        da: 'I almindelig vandret skrift, hvordan arrangerer normal flow bokse, der beholder deres standard-display?',
+        en: 'In ordinary horizontal writing, how does normal flow arrange boxes that keep their default `display` values?',
+        da: 'I almindelig vandret skriveretning, hvordan arrangerer normal flow bokse, der beholder deres standardværdier for `display`?',
       },
       options: [
         { en: 'Block boxes stack vertically; inline boxes flow along text lines.', da: 'Blokbokse stabler lodret; inline-bokse flyder langs tekstlinjer.' },
@@ -33,8 +33,8 @@ export const pool: NotePool = {
       slug: 'normal-flow-direction.v2',
       section: 'Normal flow',
       prompt: {
-        en: 'In ordinary horizontal writing, how are the two div boxes and the span placed?',
-        da: 'I almindelig vandret skrift, hvordan placeres de to div-bokse og span-elementet?',
+        en: 'In ordinary horizontal writing, how are the two `<div>` boxes and the `<span>` placed?',
+        da: 'I almindelig vandret skriveretning, hvordan placeres de to `<div>`-bokse og `<span>`-elementet?',
       },
       code: '<div class="block">Block A</div>\n<div class="block">Block B</div>\n<p>Text with <span>an inline span</span> inside.</p>',
       language: 'html',
@@ -158,8 +158,8 @@ export const pool: NotePool = {
       slug: 'inline-width-ignored',
       section: 'Inline boxes',
       prompt: {
-        en: 'A highlighted phrase is an ordinary non-replaced inline box. What happens to the declared width and height?',
-        da: 'Et almindeligt `span` markerer en del af en sætning. Hvad sker der med de angivne værdier for `width` og `height`?',
+        en: 'A highlighted `<span>` is an ordinary non-replaced `inline` box. What happens to the declared `width` and `height`?',
+        da: 'En fremhævet `<span>` er en almindelig ikke-erstattet `inline`-boks. Hvad sker der med de angivne værdier for `width` og `height`?',
       },
       code: '.highlight {\n    display: inline;\n    width: 10rem;\n    height: 2rem;\n}',
       language: 'css',
@@ -171,29 +171,29 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An ordinary non-replaced inline box flows with text and may split across lines. width and height do not set its box dimensions.',
-        da: 'Et almindeligt `span` følger teksten og kan deles over flere linjer. `width` og `height` fastsætter ikke størrelsen på dets inline-boks.',
+        en: 'An ordinary non-replaced `inline` box flows with text and may split across lines. `width` and `height` do not set its box dimensions.',
+        da: 'En almindelig ikke-erstattet `inline`-boks følger teksten og kan deles over flere linjer. `width` og `height` fastsætter ikke størrelsen på dens boks.',
       },
     }),
     b.single({
       slug: 'inline-vertical-padding-paints-outside',
       section: 'Inline boxes',
       prompt: {
-        en: 'An inline span gets padding-block: 1rem and a border. What happens?',
-        da: 'Et inline-span får padding-block: 1rem og en border. Hvad sker der?',
+        en: 'An inline `<span>` gets `padding-block: 1rem` and a `border`. What happens?',
+        da: 'Et inline-`span` får `padding-block: 1rem` og en `border`. Hvad sker der?',
       },
       code: '.highlight {\n    display: inline;\n    padding-block: 1rem;\n    border: 2px solid #1d4ed8;\n}',
       language: 'css',
       options: [
-        { en: 'Vertical padding and border can paint outside the line without moving adjacent lines apart.', da: 'Lodret padding og border kan male uden for linjen uden at skubbe nabolinjer væk.' },
+        { en: 'Vertical padding and border can paint outside the line without moving adjacent lines apart.', da: 'Lodret `padding` og `border` kan male uden for linjen uden at skubbe nabolinjer væk.' },
         { en: 'The line box grows by exactly 2rem on each side.', da: 'Line boxen vokser præcis 2rem på hver side.' },
         { en: 'The span becomes a block box because it now has padding.', da: 'Span bliver en blokboks, fordi den nu har padding.' },
-        { en: 'The border is ignored on inline boxes.', da: 'Border ignoreres på inline-bokse.' },
+        { en: 'The border is ignored on inline boxes.', da: '`border` ignoreres på inline-bokse.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Horizontal inline padding and margins affect spacing, but vertical padding and borders may paint outside the line without increasing line spacing. Vertical margins create no block-like spacing either.',
-        da: 'Vandret inline-padding og -margin påvirker afstanden, men lodret padding og border kan male uden for linjen uden at øge linjeafstanden. Lodrette margins skaber heller ikke blokagtig afstand.',
+        en: 'Horizontal `padding` and `margin` on inline elements affect spacing, but vertical `padding` and `border` may paint outside the line without increasing line spacing. Vertical `margin` values create no block-like spacing either.',
+        da: 'Vandret `padding` og `margin` på inline-elementer påvirker afstanden, men lodret `padding` og `border` kan male uden for linjen uden at øge linjeafstanden. Lodrette `margin`-værdier skaber heller ikke blokagtig afstand.',
       },
     }),
 

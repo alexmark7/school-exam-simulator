@@ -146,7 +146,7 @@ export const pool: NotePool = {
       code: 'html {\n    font-size: 16px;\n}\n\nh1 {\n    font-size: 2rem;\n}',
       language: 'css',
       options: [
-        { en: '32px, because rem uses the root font size', da: '32px, fordi rem bruger rodenes fontstørrelse' },
+        { en: '32px, because rem uses the root font size', da: '32px, fordi rem bruger rodens fontstørrelse' },
         { en: '16px, because the nearest parent wins', da: '16px, fordi den nærmeste forælder vinder' },
         { en: '48px, because nesting is multiplied', da: '48px, fordi indlejring ganges' },
         { en: '2px, because rem is a ratio', da: '2px, fordi rem er et forholdstal' },
@@ -249,8 +249,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Each em font size is relative to its own parent: the h2 becomes 30px, and the span becomes 1.5 × 30px = 45px. Using rem for the type scale would avoid this compounding.',
-        da: 'Hver em-fontstørrelse er relativ til sin egen forælder: h2 bliver 30px, og span bliver 1.5 × 30px = 45px. Brug af rem til typeskalaen ville undgå denne ophobning.',
+        en: 'Each `em` font size is relative to its own parent: the `h2` becomes 30px, and the `span` becomes 1.5 × 30px = 45px. Using `rem` for the type scale would avoid this compounding.',
+        da: 'Hver `em`-fontstørrelse er relativ til sin egen forælder: `h2` bliver 30px, og `span` bliver 1,5 × 30px = 45px. Brug af `rem` til typeskalaen ville undgå denne ophobning.',
       },
     }),
     b.matrix({
@@ -281,8 +281,8 @@ export const pool: NotePool = {
       slug: 'dynamic-hero-height',
       section: 'Viewport units',
       prompt: {
-        en: 'A full-height hero on mobile should resize as the browser’s address bar expands or retracts. Which unit fits best?',
-        da: 'Et topbanner på mobilen skal følge visningsområdets højde, når browserens adresselinje vises eller skjules. Hvilken enhed passer bedst?',
+        en: 'A full-height hero on mobile should resize as the browser’s address bar expands or retracts. Which viewport unit fits best?',
+        da: 'Et hero-afsnit i fuld højde på mobilen skal tilpasse sig, når browserens adresselinje vises eller skjules. Hvilken viewport-enhed passer bedst?',
       },
       options: [
         { en: 'dvh', da: 'dvh' },
@@ -385,7 +385,7 @@ export const pool: NotePool = {
         da: 'Match hver fontmetrisk enhed med dens reference.',
       },
       pairs: [
-        [{ code: 'ch' }, { en: 'Advance width of the 0 glyph', da: 'Den bredde, teksten rykker frem for tegnet 0' }],
+        [{ code: 'ch' }, { en: 'Advance width of the 0 glyph', da: 'Bredden af 0-tegnet inklusive den naturlige afstand til næste tegn' }],
         [{ code: 'ex' }, { en: 'The font’s x-height', da: 'Fontens x-højde' }],
         [{ code: 'cap' }, { en: 'The font’s capital height', da: 'Højden på skrifttypens store bogstaver' }],
         [{ code: 'lh' }, { en: 'The element’s computed line height', da: 'Elementets beregnede line-height' }],
@@ -474,8 +474,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A unitless line-height inherits as a factor, so each descendant multiplies it by its own font size: 1.6 × 32px = 51.2px. A fixed length would have inherited unchanged.',
-        da: 'En enhedsløs line-height nedarves som et forholdstal, så hvert efterkommerelement ganger det med sin egen fontstørrelse: 1.6 × 32px = 51.2px. En fast længde ville være nedarvet uændret.',
+        en: 'A unitless `line-height` inherits as a factor, so each descendant multiplies it by its own font size: 1.6 × 32px = 51.2px. A fixed length would have inherited unchanged.',
+        da: 'En enhedsløs `line-height` nedarves som et forholdstal, så hvert efterkommerelement ganger det med sin egen fontstørrelse: 1,6 × 32px = 51,2px. En fast længde ville være nedarvet uændret.',
       },
     }),
     b.multi({

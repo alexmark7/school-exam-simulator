@@ -4,6 +4,29 @@ import type { NotePool } from '../types';
 const noteId = 'web.css.08-typography';
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
+const fontStackAdvice = {
+  slug: 'font-stack-and-webfont-advice.v2',
+  section: 'Font families and fallbacks',
+  prompt: {
+    en: 'The page uses the stack and `@font-face` rule below. Which statements about this setup are correct? Select all that apply.',
+    da: 'Siden bruger stacken og `@font-face`-reglen nedenfor. Hvilke udsagn om denne opsætning er korrekte? Vælg alle, der passer.',
+  },
+  code: 'body {\n    font-family: "Source Sans 3", system-ui, sans-serif;\n}\n\n@font-face {\n    font-family: "Source Sans 3";\n    src: url("source-sans-3.woff2") format("woff2");\n    font-display: swap;\n}',
+  language: 'css' as const,
+  options: [
+    { en: 'The quotes around `Source Sans 3` are required because the family name contains spaces.', da: 'Citationstegnene om `Source Sans 3` er nødvendige, fordi familienavnet indeholder mellemrum.' },
+    { en: 'The generic `sans-serif` fallback remains usable if the web font fails.', da: 'Den generiske `sans-serif`-reserve kan stadig bruges, hvis webfonten fejler.' },
+    { en: '`system-ui` needs no font download.', da: '`system-ui` kræver ingen download af font.' },
+    { en: 'Once `@font-face` is declared, a fallback is unnecessary.', da: 'Når `@font-face` er erklæret, er en reservefont unødvendig.' },
+    { en: 'The browser downloads every weight of Source Sans 3 automatically.', da: 'Browseren downloader automatisk alle vægte af Source Sans 3.' },
+  ],
+  answers: [0, 1, 2],
+  explanation: {
+    en: 'The bare `3` is not a CSS identifier, so quote `Source Sans 3` as shown or escape the digit. Spaces alone do not require quotes. `system-ui` needs no download, and `sans-serif` is the final fallback. The rule names one font file, not every weight.',
+    da: '`3` er ikke en gyldig CSS-identifikator i sig selv. Sæt derfor `Source Sans 3` i citationstegn som vist, eller skriv tallet med en escape-sekvens. Mellemrum alene kræver ikke citationstegn. `system-ui` kræver ingen download, og `sans-serif` er den sidste reserve. Reglen angiver én fontfil, ikke alle vægte.',
+  },
+};
+
 export const pool: NotePool = {
   noteId,
   questions: [
@@ -124,8 +147,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`font-display: swap` shows fallback text during the short block period and then uses `system-ui` while Inter loads. If Inter never arrives, `system-ui` remains, and `sans-serif` is the last fallback.',
-        da: '`font-display: swap` viser reservefont under den korte blokeringsperiode og bruger derefter `system-ui`, mens Inter indlæses. Hvis Inter aldrig kommer, bliver `system-ui` stående, og `sans-serif` er den sidste reserve.',
+        en: '`font-display: swap` permits a very short block period, during which the text can be invisible. After that, the browser shows `system-ui` while Inter loads. If Inter never loads, the fallback stays; `sans-serif` is the last fallback.',
+        da: '`font-display: swap` tillader en meget kort blokeringsperiode, hvor teksten kan være usynlig. Derefter viser browseren `system-ui`, mens Inter indlæses. Hvis Inter aldrig indlæses, beholdes reservefonten. `sans-serif` er sidste reserve.',
       },
     }),
 
@@ -147,8 +170,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Ordinary rem lengths use the root font size, so 2.5 × 16px is 40px regardless of where the heading sits. The heading sizes share one reference.',
-        da: 'Almindelige rem-længder bruger rodens fontstørrelse, så 2.5 × 16px er 40px uanset, hvor overskriften ligger. Overskriftsstørrelserne deler én reference.',
+        en: 'Ordinary `rem` lengths use the root font size, so 2.5 × 16px is 40px regardless of where the heading sits. The heading sizes share one reference.',
+        da: 'Almindelige `rem`-længder bruger rodens fontstørrelse, så 2,5 × 16px er 40px uanset, hvor overskriften ligger. Overskriftsstørrelserne deler én reference.',
       },
     }),
     b.single({
@@ -279,8 +302,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A unitless line-height inherits as a multiplier, so each descendant multiplies it by its own font size: 1.6 × 20px = 32px. A fixed length would have inherited unchanged.',
-        da: 'En enhedsløs line-height nedarves som et forholdstal, så hvert efterkommerelement ganger det med sin egen fontstørrelse: 1.6 × 20px = 32px. En fast længde ville være nedarvet uændret.',
+        en: 'A unitless `line-height` inherits as a multiplier, so each descendant multiplies it by its own font size: 1.6 × 20px = 32px. A fixed length would have inherited unchanged.',
+        da: 'En enhedsløs `line-height` nedarves som et forholdstal, så hvert efterkommerelement ganger det med sin egen fontstørrelse: 1,6 × 20px = 32px. En fast længde ville være nedarvet uændret.',
       },
     }),
     b.single({
@@ -506,7 +529,7 @@ export const pool: NotePool = {
       section: 'Alignment and wrapping',
       prompt: {
         en: 'A long URL does not fit inside this prose column and overflows its edge. Which declaration lets the URL wrap?',
-        da: 'En lang URL kan ikke være i tekstkolonnen og fortsætter ud over kanten. Hvilken deklaration lader browseren ombryde URL’en?',
+        da: 'En lang URL passer ikke i tekstkolonnen og løber ud over kanten. Hvilken deklaration lader browseren ombryde URL’en?',
       },
       code: '.prose {\n    max-width: 65ch;\n}',
       language: 'css',
@@ -640,27 +663,23 @@ export const pool: NotePool = {
       },
     }), retired: true },
 
+    {
+      ...b.multi(fontStackAdvice),
+      retired: true,
+      explanation: `The saved key credited the claim about spaces. ${fontStackAdvice.explanation.en}`,
+      explanationDa: `Det gemte facit gav point for udsagnet om mellemrum. ${fontStackAdvice.explanation.da}`,
+    },
     b.multi({
-      slug: 'font-stack-and-webfont-advice.v2',
-      section: 'Font families and fallbacks',
+      ...fontStackAdvice,
+      slug: 'font-stack-and-webfont-advice.v3',
       prompt: {
-        en: 'The page uses the stack and `@font-face` rule below. Which statements about this setup are correct? Select all that apply.',
-        da: 'Siden bruger stacken og `@font-face`-reglen nedenfor. Hvilke udsagn om denne opsætning er korrekte? Vælg alle, der passer.',
+        en: 'Which claims about the family name, font download, and fallback fonts in this CSS are true? Select all that apply.',
+        da: 'Hvilke udsagn om familienavnet, download af fonten og reservefonte i denne CSS er sande? Vælg alle korrekte svar.',
       },
-      code: 'body {\n    font-family: "Source Sans 3", system-ui, sans-serif;\n}\n\n@font-face {\n    font-family: "Source Sans 3";\n    src: url("source-sans-3.woff2") format("woff2");\n    font-display: swap;\n}',
-      language: 'css',
       options: [
-        { en: 'The quotes around `Source Sans 3` are required because the family name contains spaces.', da: 'Citationstegnene om `Source Sans 3` er nødvendige, fordi familienavnet indeholder mellemrum.' },
-        { en: 'The generic `sans-serif` fallback remains usable if the web font fails.', da: 'Den generiske `sans-serif`-reserve kan stadig bruges, hvis webfonten fejler.' },
-        { en: '`system-ui` needs no font download.', da: '`system-ui` kræver ingen download af font.' },
-        { en: 'Once `@font-face` is declared, a fallback is unnecessary.', da: 'Når `@font-face` er erklæret, er en reservefont unødvendig.' },
-        { en: 'The browser downloads every weight of Source Sans 3 automatically.', da: 'Browseren downloader automatisk alle vægte af Source Sans 3.' },
+        { en: 'Without quotes or escaping, the final `3` is a number token, not part of a valid unquoted family name.', da: 'Uden citationstegn eller en escape-sekvens læses det sidste `3` som et tal, ikke som en gyldig del af familienavnet.' },
+        ...fontStackAdvice.options.slice(1),
       ],
-      answers: [0, 1, 2],
-      explanation: {
-        en: '`Source Sans 3` contains spaces, so its name is quoted. `system-ui` is a local system font, and `sans-serif` remains the final fallback; the declared web font still needs a usable fallback. The rule names one file, not every weight, so the browser does not download all weights automatically.',
-        da: '`Source Sans 3` indeholder mellemrum, så navnet står i citationstegn. `system-ui` er en lokal systemfont, og `sans-serif` er den sidste reserve; den erklærede webfont kræver stadig en brugbar reserve. Reglen angiver én fil, ikke alle vægte, så browseren downloader ikke alle vægte automatisk.',
-      },
     }),
   ],
 };

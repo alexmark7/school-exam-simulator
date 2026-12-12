@@ -52,8 +52,8 @@ export const pool: NotePool = {
       options: ['A\\nB\nC\nD', 'A\nB\nC\nD', 'A\\\\nB\nC\nD', 'AnB\nC\nD'],
       answer: 0,
       explanation: {
-        en: 'In "A\\\\nB" the first backslash escapes the second, so one backslash is printed and the n is an ordinary letter. Only the single \\n in the second line is the newline escape.',
-        da: 'I `"A\\\\nB"` står de to omvendte skråstreger for én skråstreg i den viste tekst. `n` er derfor et almindeligt bogstav. På den anden linje giver `\\n` et linjeskift.',
+        en: 'In the source text "A\\\\nB" the first backslash escapes the second, so the String holds one backslash followed by an ordinary n. Only the single \\n in the second line is the newline escape.',
+        da: 'I kildekoden `"A\\\\nB"` står de to omvendte skråstreger for én skråstreg, og `n` er derfor et almindeligt bogstav. På den anden linje giver `\\n` et linjeskift.',
       },
     }),
     b.typed({
@@ -168,8 +168,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: "A char can hold an escaped backslash or tab, and an apostrophe is legal inside a double-quoted String. The fourth option ends the String at the inner quotes, and \\U is not a valid escape, so the last two do not compile.",
-        da: "En char kan indeholde en escapet omvendt skråstreg eller en tabulator, og en apostrof er lovlig inde i en String med dobbelte anførselstegn. Den fjerde mulighed afslutter Stringen ved de indre anførselstegn, og \\U er ikke en gyldig escape, så de sidste to kan ikke kompilere.",
+        en: 'A `char` can hold an escaped backslash or tab, and an apostrophe is legal inside a double-quoted `String`. The unescaped quotes around `hi` end the string too early, and `\\U` in the path is not a valid escape.',
+        da: 'En `char` kan indeholde en escapet omvendt skråstreg eller en tabulator. En apostrof er tilladt i en `String` med dobbelte anførselstegn. Anførselstegnene omkring `hi` afslutter strengen for tidligt, og `\\U` i filstien er ikke en gyldig escape-sekvens.',
       },
     }),
     retire(b.categorise({

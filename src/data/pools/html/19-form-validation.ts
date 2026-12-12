@@ -304,8 +304,8 @@ export const pool: NotePool = {
       slug: 'four-digit-pattern-attribute-html',
       section: '`pattern`',
       prompt: {
-        en: 'Choose the attribute that makes the postal-code field required and accept exactly four digits.',
-        da: 'Vælg den attribut, der gør postnummerfeltet obligatorisk og kun accepterer præcis fire cifre.',
+        en: 'Choose the attribute that restricts the already required postal-code field to exactly four digits.',
+        da: 'Vælg den attribut, der begrænser det obligatoriske postnummerfelt til præcis fire cifre.',
       },
       code: '<label for="postal">Danish postal code (four digits)</label>\n<input type="text" id="postal" name="postal" inputmode="numeric"\n       {{pattern}} required>',
       language: 'html',

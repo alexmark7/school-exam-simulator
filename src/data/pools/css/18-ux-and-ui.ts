@@ -134,7 +134,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Observation shows how people actually work and where they struggle. A survey can reveal opinions, but it does not show the steps of a real shift.',
-        da: 'Observation viser, hvordan folk faktisk arbejder, og hvor de har svært ved det. En spørgeskemaundersøgelse kan vise holdninger, men ikke trinnene i en rigtig vagt.',
+        da: 'Observation viser, hvordan folk faktisk arbejder, og hvor de har svært ved det. En spørgeskemaundersøgelse kan vise holdninger, men ikke trinene i en rigtig vagt.',
       },
     }),
     b.single({

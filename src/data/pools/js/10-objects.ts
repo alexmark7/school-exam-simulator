@@ -15,8 +15,8 @@ export const pool: NotePool = {
       options: ['20\nundefined', '20\n20', 'age\nundefined', 'undefined\nundefined'],
       answer: 0,
       explanation: {
-        en: 'person[key] evaluates the variable key and reads the age property, so it logs 20. person.key looks for a literal property named key, which does not exist, so it logs undefined.',
-        da: 'person[key] evaluerer variablen key og læser egenskaben age, så den logger 20. person.key leder efter en egenskab, der bogstaveligt hedder key, og den findes ikke, så den logger undefined.',
+        en: '`person[key]` evaluates the variable `key` and reads the `age` property, so it logs `20`. `person.key` looks for a literal property named `key`, which does not exist, so it logs `undefined`.',
+        da: '`person[key]` evaluerer variablen `key` og læser egenskaben `age`, så den logger `20`. `person.key` leder efter en egenskab, der bogstaveligt hedder `key`, og den findes ikke, så den logger `undefined`.',
       },
     }),
     b.single({
@@ -56,8 +56,8 @@ export const pool: NotePool = {
       slug: 'delete-property',
       section: 'Dot and bracket access',
       prompt: {
-        en: 'person is { name: "Alex", age: 20 }. What does console.log(person.age) print after delete person.age?',
-        da: 'person er { name: "Alex", age: 20 }. Hvad udskriver console.log(person.age), efter delete person.age er kørt?',
+        en: '`person` is `{ name: "Alex", age: 20 }`. What does `console.log(person.age)` print after `delete person.age`?',
+        da: '`person` er `{ name: "Alex", age: 20 }`. Hvad udskriver `console.log(person.age)`, efter `delete person.age` er kørt?',
       },
       options: [
         { en: 'undefined', da: 'undefined' },
@@ -67,8 +67,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'delete removes the age property from the object. Reading a property that no longer exists gives undefined; it is not set to null. Deleting an ordinary configurable own property such as age does not throw, but non-configurable properties can fail or throw in strict mode.',
-        da: 'delete fjerner egenskaben age fra objektet. Læsning af en egenskab, der ikke længere findes, giver undefined; den sættes ikke til null. Sletning af en almindelig konfigurerbar egen egenskab som age kaster ikke en fejl, men ikke-konfigurerbare egenskaber kan fejle eller kaste en fejl i strict mode.',
+        en: '`delete` removes the `age` property from the object. Reading a property that no longer exists gives `undefined`; it is not set to `null`. Deleting an ordinary configurable own property such as `age` does not throw, but non-configurable properties can fail or throw in strict mode.',
+        da: '`delete` fjerner egenskaben `age` fra objektet. Læsning af en egenskab, der ikke længere findes, giver `undefined`; den sættes ikke til `null`. Sletning af en almindelig konfigurerbar egen egenskab som `age` kaster ikke en fejl, men ikke-konfigurerbare egenskaber kan fejle eller kaste en fejl i strict mode.',
       },
     }),
 
@@ -77,28 +77,28 @@ export const pool: NotePool = {
       slug: 'extracted-method-loses-receiver',
       section: 'Methods and `this`',
       prompt: {
-        en: 'What is the problem with calling greet after it has been extracted from person?',
-        da: 'Hvad er problemet med at kalde greet, efter den er trukket ud af person?',
+        en: 'What is the problem with calling `greet` after it has been extracted from `person`?',
+        da: 'Hvad er problemet med at kalde `greet`, efter den er trukket ud af `person`?',
       },
       code: 'const person = {\n  name: "Alex",\n  greet() {\n    return `Hello, ${this.name}`;\n  },\n};\nconst greet = person.greet;\nconsole.log(greet());',
       options: [
-        { en: 'this no longer refers to person, so the method cannot read person.name.', da: 'this peger ikke længere på person, så metoden kan ikke læse person.name.' },
-        { en: 'this still refers to person, because the method was defined inside the object.', da: 'this peger stadig på person, fordi metoden blev defineret inde i objektet.' },
-        { en: 'this refers to the greet variable, which has no name property.', da: 'this peger på variablen greet, som ikke har nogen name-egenskab.' },
-        { en: 'person.greet is not a function once it is stored in another variable.', da: 'person.greet er ikke en funktion, når den gemmes i en anden variabel.' },
+        { en: 'this no longer refers to person, so the method cannot read person.name.', da: '`this` peger ikke længere på `person`, så metoden kan ikke læse `person.name`.' },
+        { en: 'this still refers to person, because the method was defined inside the object.', da: '`this` peger stadig på `person`, fordi metoden blev defineret inde i objektet.' },
+        { en: 'this refers to the greet variable, which has no name property.', da: '`this` peger på variablen `greet`, som ikke har nogen `name`-egenskab.' },
+        { en: 'person.greet is not a function once it is stored in another variable.', da: '`person.greet` er ikke en funktion, når den gemmes i en anden variabel.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Extracting the method drops the receiver: a plain call does not make person the value of this. The function body still exists, but this.name no longer reaches person.',
-        da: 'Når metoden trækkes ud, mistes modtageren: et almindeligt kald gør ikke person til værdien af this. Funktionskroppen findes stadig, men this.name når ikke længere person.',
+        en: 'Extracting the method drops the receiver: a plain call does not make `person` the value of `this`. The function body still exists, but `this.name` no longer reaches `person`.',
+        da: 'Når metoden trækkes ud, mistes modtageren: et almindeligt kald gør ikke `person` til værdien af `this`. Funktionskroppen findes stadig, men `this.name` når ikke længere `person`.',
       },
     }),
     b.typed({
       slug: 'bind-method',
       section: 'Methods and `this`',
       prompt: {
-        en: 'person.greet() uses this.name and returns "Hello, Alex". Fill in the blank so a separate call to greet() still uses person as this.',
-        da: 'person.greet() bruger this.name og returnerer "Hello, Alex". Udfyld feltet, så et separat kald til greet() stadig bruger person som this.',
+        en: '`person.greet()` uses `this.name` and returns `"Hello, Alex"`. Fill in the blank so a separate call to `greet()` still uses `person` as `this`.',
+        da: '`person.greet()` bruger `this.name` og returnerer `"Hello, Alex"`. Udfyld feltet, så et separat kald til `greet()` stadig bruger `person` som `this`.',
       },
       code: 'const greet = {{answer}};',
       expected: 'person.greet.bind(person)',
@@ -106,8 +106,8 @@ export const pool: NotePool = {
       codeCheck:
         'const person = {\n  name: "Alex",\n  greet() {\n    return `Hello, ${this.name}`;\n  },\n};\nconst greet = {{answer}};\nif (greet() !== "Hello, Alex") throw new Error("receiver lost");',
       explanation: {
-        en: 'bind creates a function whose this is fixed to person. An arrow function that calls person.greet() also works because the call itself supplies the receiver.',
-        da: 'bind opretter en funktion, hvor this er låst til person. En arrow-funktion, der kalder person.greet(), virker også, fordi selve kaldet giver modtageren.',
+        en: '`bind` creates a function whose `this` is fixed to `person`. An arrow function that calls `person.greet()` also works because the call itself supplies the receiver.',
+        da: '`bind` opretter en funktion, hvor `this` er låst til `person`. En arrow-funktion, der kalder `person.greet()`, virker også, fordi selve kaldet giver modtageren.',
       },
     }),
     { ...b.single({

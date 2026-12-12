@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../../src/domain/types';
+import { gradeQuestion } from '../../src/core/grading/grader';
 import { missingDanish } from '../../src/data/pools/danish';
 import { outputRuns } from '../../src/data/pools/builders';
+import { pool as pool14 } from '../../src/data/pools/java/14-if-statements';
+import { pool as pool18 } from '../../src/data/pools/java/18-while-loops';
 import { pool as pool19 } from '../../src/data/pools/java/19-for-loop';
 import { pool as pool20 } from '../../src/data/pools/java/20-nested-loops';
 import { pool as pool21 } from '../../src/data/pools/java/21-loops';
@@ -18,6 +21,27 @@ import { pool as pool31 } from '../../src/data/pools/java/31-abstract-classes-in
 import { pool as pool32 } from '../../src/data/pools/java/32-lambda-expressions';
 import { pool as pool33 } from '../../src/data/pools/java/33-streams';
 import { pool as pool34 } from '../../src/data/pools/java/34-javadoc';
+
+it.each([
+  [pool14, 'cold-condition-equivalents', '!(temperature > 9)'],
+  [pool14, 'middle-range-condition-equivalents', 'x >= 10 && x <= 99'],
+  [pool14, 'adult-with-license-equivalents', 'hasLicense && age > 17'],
+  [pool18, 'positive-number-condition-equivalents', 'number < 0 || number == 0'],
+  [pool21, 'menu-until-quit', '!(choice == 4)'],
+  [pool23, 'loop-condition', 'i != numbers.length'],
+] as const)('accepts a valid alternative for %s / %s in new attempts', (pool, slug, submitted) => {
+  const original = pool.questions.find(({ id }) => id.endsWith(`.${slug}`));
+  const active = pool.questions.find(({ id, retired }) =>
+    !retired && (id.endsWith(`.${slug}`) || id.endsWith(`.${slug}-v2`)),
+  );
+  if (original?.type !== 'code-completion' || active?.type !== 'code-completion') {
+    throw new Error(`Missing typed question revision: ${slug}`);
+  }
+  const answer = { [active.slots[0].id]: submitted };
+  expect(gradeQuestion(active, answer).correct).toBe(true);
+  expect(original.retired).toBe(true);
+  expect(gradeQuestion(original, answer).correct).toBe(false);
+});
 
 it.each([
   [pool30, 'interface-reference-output', 'Nothing is printed', 'Der udskrives intet'],
@@ -80,11 +104,13 @@ const REPLACED: Array<[string, string]> = [
   ['pro1.java.21-loops.pick-the-loop', 'pro1.java.21-loops.pick-the-loop-fixed-counts'],
   ['pro1.java.21-loops.loop-facts', 'pro1.java.21-loops.loop-facts-condition-recheck'],
   ['pro1.java.21-loops.for-header-one-to-five', 'pro1.java.21-loops.for-header-one-to-five-block'],
+  ['pro1.java.21-loops.menu-until-quit', 'pro1.java.21-loops.menu-until-quit-v2'],
   ['pro1.java.22-incrementing-and-decrementing.postfix-facts', 'pro1.java.22-incrementing-and-decrementing.postfix-facts-update-order'],
   ['pro1.java.22-incrementing-and-decrementing.expression-orders', 'pro1.java.22-incrementing-and-decrementing.expression-orders-return-and-update'],
   ['pro1.java.23-arrays.creation-forms', 'pro1.java.23-arrays.creation-forms-default-values'],
   ['pro1.java.23-arrays.default-values', 'pro1.java.23-arrays.default-values-reference-types'],
   ['pro1.java.23-arrays.length-facts', 'pro1.java.23-arrays.length-facts-non-empty'],
+  ['pro1.java.23-arrays.loop-condition', 'pro1.java.23-arrays.loop-condition-v2'],
   ['pro1.java.23-arrays.one-type-scenario', 'pro1.java.23-arrays.one-type-scenario-string-and-int'],
   ['pro1.java.23-arrays.numbering-needs-index', 'pro1.java.23-arrays.numbering-needs-index-counter'],
   ['pro1.java.23-arrays.for-vs-foreach', 'pro1.java.23-arrays.for-vs-foreach-next-element'],

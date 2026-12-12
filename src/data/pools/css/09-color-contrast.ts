@@ -182,12 +182,12 @@ export const pool: NotePool = {
         { en: 'A paragraph rendered at 24px regular', da: 'Et afsnit vist med 24 px i normal skriftvægt' },
         { en: 'An h1 rendered at 16px regular', da: 'En h1-overskrift vist med 16 px i normal skriftvægt' },
         { en: 'A paragraph rendered at 20px regular', da: 'Et afsnit vist med 20 px i normal skriftvægt' },
-        { en: 'A button label rendered at 18px bold', da: 'En knaptekst, der rendres med 18px bold' },
+        { en: 'A button label rendered at 18px bold', da: 'En knaptekst, der vises med 18 px fed skrift' },
       ],
       answer: 0,
       explanation: {
-        en: 'Large text is at least 18pt (≈24 CSS px) regular or 14pt (≈18.67 CSS px) bold. 24px regular qualifies; the others are too small, whatever the element is called.',
-        da: 'Stor tekst er mindst 18 pt (ca. 24 CSS-px) i normal skriftvægt eller 14 pt (ca. 18,67 CSS-px) i fed skrift. Afsnittet på 24 px når grænsen. Elementets navn ændrer ikke den viste størrelse.',
+        en: 'Large text is at least 18pt (24 CSS px) regular or 14pt (≈18.67 CSS px) bold. 24px regular qualifies; the others are too small, whatever the element is called.',
+        da: 'Stor tekst er mindst 18 pt (24 CSS-px) i normal skriftvægt eller 14 pt (ca. 18,67 CSS-px) i fed skrift. Afsnittet på 24 px når grænsen. Elementets navn ændrer ikke den viste størrelse.',
       },
     }),
     b.single({
@@ -198,7 +198,7 @@ export const pool: NotePool = {
         da: 'En designer hævder, at h1 automatisk er stor tekst, så 3:1 er nok til den. Hvad er der galt med den påstand?',
       },
       options: [
-        { en: 'The rendered size and weight decide, not the element name.', da: 'Den renderede størrelse og vægt afgør det, ikke elementnavnet.' },
+        { en: 'The rendered size and weight decide, not the element name.', da: 'Den viste størrelse og vægt afgør det, ikke elementnavnet.' },
         { en: 'Any heading is large text because headings are bold by default.', da: 'Enhver overskrift er stor tekst, fordi overskrifter er fede som standard.' },
         { en: 'The h1 is large text only when it is the page\'s main heading.', da: 'h1 er kun stor tekst, når den er sidens hovedoverskrift.' },
         { en: 'Large text applies only to paragraphs, not headings.', da: 'Stor tekst gælder kun for afsnit, ikke overskrifter.' },
@@ -206,7 +206,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'A 16px h1 is normal text and needs 4.5:1. Rendered at 24px or more, the same h1 would be large text — the element name itself decides nothing.',
-        da: 'Et h1 på 16px er almindelig tekst og kræver 4,5:1. Renderes det samme h1 med 24px eller mere, er det stor tekst — elementnavnet afgør i sig selv ingenting.',
+        da: 'Et h1 på 16px er almindelig tekst og kræver 4,5:1. Vises det samme h1 med 24px eller mere, er det stor tekst — elementnavnet afgør i sig selv ingenting.',
       },
     }),
     b.multi({
@@ -225,7 +225,7 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 4],
       explanation: {
-        en: 'The limits are 18pt (≈24 CSS px) regular and 14pt (≈18.67 CSS px) bold. 24px regular equals the 18pt limit; 18px regular and 16px bold fall below both.',
+        en: 'The limits are 18pt (24 CSS px) regular and 14pt (≈18.67 CSS px) bold. 24px regular equals the 18pt limit; 18px regular and 16px bold fall below both.',
         da: 'Grænserne er 18 pt (24 CSS-px) i normal skriftvægt og 14 pt (ca. 18,67 CSS-px) i fed skrift. 24 px i normal skriftvægt når grænsen. 18 px i normal skriftvægt og 16 px i fed skrift er begge for små.',
       },
     }),

@@ -7,10 +7,72 @@ import markup from 'refractor/markup';
 
 type SyntaxNode = ReturnType<typeof refractor.highlight>['children'][number];
 
-export const inlineCode = /(`[^`\r\n]+`)/g;
+// Backticks remain the source of truth when prose includes ambiguous code.
+const inlineCodePattern = '`[^`\\r\\n]+`';
+const pseudoClass = [
+  String.raw`:(?:has|is|not|nth-child|nth-of-type|where)\((?:[^()\r\n]|\([^()\r\n]*\))*\)`,
+  '::?(?:after|before|highlight|hint|marked|marker|placeholder|selection)',
+  ':(?:active|checked|disabled|first-child|focus-visible|focus|hover|in-range|invalid|link|out-of-range|placeholder-shown|required|root|user-invalid|user-valid|valid|visited)',
+].join('|');
+const pseudoSelector =
+  String.raw`(?<![\w.:/#-])(?:[.#]?[a-z][\w-]*(?:[.#][\w-]+|\[[^\]\r\n]+\])*)?` +
+  `(?:${pseudoClass})+` +
+  String.raw`(?![\w/]|-(?!\s|$|felter\b|pseudoelementer\b|reglen\b|styling\b|tricket\b))`;
+const htmlAttribute = String.raw`[\w:.-]+\s*=\s*(?:"[^"\r\n]*"|'[^'\r\n]*'|[^\s"'<>]+)`;
+const booleanAttribute = 'async|autofocus|checked|controls|defer|disabled|hidden|inert|loop|multiple|open|readonly|required|selected';
+const htmlTag = String.raw`</?[a-z][a-z0-9-]*(?:\s+(?:${htmlAttribute}|${booleanAttribute}))*\s*/?>`;
+const markupPattern = String.raw`${htmlTag}|&(?:lt|gt|amp|quot|apos|nbsp|#\d+|#x[\da-fA-F]+);`;
+const javaPackage = String.raw`\bpackage\s+[a-zA-Z_$][\w$]*(?:\.[a-zA-Z_$][\w$]*)+;`;
+const inlineMarkup = new RegExp(`(${inlineCodePattern}|${markupPattern})`, 'g');
+const inlineWebSyntax = new RegExp(`(${inlineCodePattern}|${markupPattern}|${pseudoSelector})`, 'g');
+const inlineJava = new RegExp(`(${inlineCodePattern}|${javaPackage})`, 'g');
+const inlineUnlabeled = new RegExp(`(${inlineCodePattern}|${markupPattern}|${pseudoSelector}|${javaPackage})`, 'g');
+
+export function formattedTextParts(text: string, language?: string): string[] {
+  const pattern = language === 'java' ? inlineJava
+    : language === 'css' || language === 'html' ? inlineWebSyntax
+    : language ? inlineMarkup : inlineUnlabeled;
+  return text.split(pattern);
+}
+
+const callOrIndex = String.raw`(?:\((?:[^()\r\n]|\([^()\r\n]*\))*\)|\[[^\]\r\n]+\])`;
+const callExpression = new RegExp(
+  String.raw`^(?:(?:new|await)\s+)?[\w$]+(?:\.[\w$]+)*${callOrIndex}(?:\.[\w$]+|${callOrIndex})*;?$`,
+);
+const htmlSnippet = new RegExp(`^(?:${htmlTag}|<!doctype[^>]*>)(?:[\\s\\S]*>)?$`, 'i');
+const cssProperties = [
+  String.raw`--[\w-]+|align-[\w-]+|animation(?:-[\w-]+)?|background(?:-[\w-]+)?|border(?:-[\w-]+)?`,
+  String.raw`box-sizing|color|display|flex(?:-[\w-]+)?|font(?:-[\w-]+)?|gap|grid(?:-[\w-]+)?|justify-[\w-]+`,
+  String.raw`margin(?:-[\w-]+)?|(?:max-|min-)?(?:block-size|inline-size|height|width)|opacity|outline(?:-[\w-]+)?`,
+  String.raw`overflow(?:-[\w-]+)?|padding(?:-[\w-]+)?|position|text-wrap|transform|transition(?:-[\w-]+)?|z-index`,
+].join('|');
+const cssNumericValue = String.raw`[+-]?(?:\d*\.\d+|\d+)[a-z%]*`;
+const cssDeclarationValue = [
+  String.raw`[-a-z][\w-]*|#[\da-f]+`,
+  String.raw`${cssNumericValue}(?:[ \t]+${cssNumericValue})*`,
+  String.raw`\d+[ \t]*/[ \t]*\d+`,
+  String.raw`[a-z][\w-]*${callOrIndex}`,
+].join('|');
+// An unterminated declaration needs a recognizable value because labels may continue as prose.
+const cssDeclaration = new RegExp(String.raw`^(?:${cssProperties}):[ \t]*(?:${cssDeclarationValue}|[^;{}\r\n]+;)$`);
+const cssDisplayKeywords = /^display:[ \t]*(?:block|inline|run-in|flex|grid)[ \t]+(?:block|inline|flow|flow-root|flex|grid|table|ruby)$/;
+
+export function isCompleteSnippet(text: string): boolean {
+  const snippet = text.trim();
+  return htmlSnippet.test(snippet)
+    || /(?:^|\n)\s*(?:const|let|var|int|double|boolean|String)\s+\S+.*[=;]/.test(snippet)
+    || callExpression.test(snippet)
+    || /^\.[\w$]+\([\s\S]*=>[\s\S]*\);?$/.test(snippet)
+    || /^(?:(?:public|private|protected|static|abstract)\s+)+[\w<>[\]]+\s+\w+\([^()\r\n]*\);?$/.test(snippet)
+    || /^(?:@[\w-]+\s+[^{}]+|[.#][\w-]+)\s*\{[\s\S]+\}$/.test(snippet)
+    || cssDeclaration.test(snippet)
+    || cssDisplayKeywords.test(snippet)
+    || /^'?(?:\[\s*\{\s*"|\{\s*")[\s\S]*[}\]]'?$/.test(snippet);
+}
 
 export function plainLabel(text: string): string {
-  return text.replace(inlineCode, (code) => code.slice(1, -1));
+  if (isCompleteSnippet(text)) return text;
+  return text.replace(inlineUnlabeled, (part) => part.startsWith('`') ? part.slice(1, -1) : part);
 }
 
 // Register markup first so the CSS and JavaScript grammars can extend it.
@@ -27,7 +89,14 @@ export interface CodeToken {
   className: string;
 }
 
-const plainLanguages = new Set(['plain', 'plaintext', 'text', 'txt', 'none', 'nohighlight']);
+const plainLanguages = new Set(['plain', 'plaintext', 'text', 'txt', 'none', 'nohighlight', 'http']);
+
+const httpMessage = /^(?:[A-Z]+ \S+ HTTP\/\d(?:\.\d)?[ \t]*(?:\r?\n|$)|HTTP\/\d(?:\.\d)? (?:\d{3}|\{\{[\w-]+\}\}|over\b)|\{\{[\w-]+\}\}\r?\nHost:[ \t])/;
+
+/** Some shipped HTTP examples use the HTML label because they request an HTML page. */
+export function displayedCodeLanguage(code: string, language?: string): string | undefined {
+  return language === 'html' && httpMessage.test(code.trimStart()) ? 'HTTP' : language;
+}
 
 const styledScopes = new Set([
   'annotation',

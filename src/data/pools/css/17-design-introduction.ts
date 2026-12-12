@@ -185,8 +185,8 @@ export const pool: NotePool = {
       slug: 'two-gaps',
       section: 'Grouping and Alignment',
       prompt: {
-        en: 'The label and its input sit in one .field, and the fields stack inside the form. What does the difference between the two gaps do?',
-        da: 'Label og input ligger i samme .field, og felterne stables inde i form. Hvad gør forskellen mellem de to mellemrum?',
+        en: 'The label and its input sit in one `.field`, and the fields stack inside the form. What does the difference between the two gaps do?',
+        da: 'Label og input ligger i samme `.field`, og felterne stables inde i `form`-elementet. Hvad gør forskellen mellem de to mellemrum?',
       },
       code: '.field {\n    display: grid;\n    gap: 0.4rem;\n}\n\nform {\n    display: grid;\n    gap: 1.5rem;\n}',
       language: 'css',
@@ -339,8 +339,8 @@ export const pool: NotePool = {
       slug: 'field-small-gap',
       section: 'Grouping and Alignment',
       prompt: {
-        en: 'Complete the .field rule with a CSS declaration that leaves a 0.4rem gap between the label and its input.',
-        da: 'Fuldfør .field-reglen med en CSS-deklaration, der giver 0.4rem mellem labelen og dens inputfelt.',
+        en: 'Complete the `.field` rule with a CSS declaration that leaves a 0.4rem gap between the label and its input.',
+        da: 'Fuldfør `.field`-reglen med en CSS-deklaration, der giver 0.4rem mellem labelen og dens inputfelt.',
       },
       code: '.field {\n    display: grid;\n    {{answer}}\n}',
       language: 'css',
@@ -358,7 +358,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'The small 0.4rem gap connects the label with its control; the larger 1.5rem gap between whole fields is set on the form.',
-        da: 'Det lille mellemrum på 0.4rem forbinder label og kontrol; det større mellemrum på 1.5rem mellem hele felter sættes på form.',
+        da: 'Det lille mellemrum på 0.4rem forbinder label og kontrol; det større mellemrum på 1.5rem mellem hele felter sættes på `form`-elementet.',
       },
     }),
 
@@ -545,7 +545,7 @@ export const pool: NotePool = {
       section: 'Consistency and Feedback',
       prompt: {
         en: "A site's primary button is a filled pill on the front page, a plain link under 'Contact' and a red rectangle at checkout. Which principle does this break?",
-        da: "Den primære knap på et site er en fyldt pille på forsiden, et almindeligt link under 'Kontakt' og en rød rektangel ved betalingen. Hvilket princip bryder det?",
+        da: "Den primære knap på et site er en fyldt, afrundet knap på forsiden, et almindeligt link under 'Kontakt' og et rødt rektangel ved betalingen. Hvilket princip bryder det?",
       },
       options: [
         {

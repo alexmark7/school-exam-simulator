@@ -253,8 +253,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'UML allows a class diagram to hide the multiplicity of an association end. Check the model for its value. The default of `1` applies when the bounds themselves are unspecified in the model.',
-        da: 'I UML må et klassediagram udelade multipliciteten ved en associationsende. Slå værdien op i modellen. Standardværdien `1` gælder, når selve grænserne mangler i modellen.',
+        en: 'A class diagram can hide an association end’s multiplicity even when the model specifies it. A missing label tells you only that the diagram does not show the value. The default of `1` applies when the model itself omits the bounds.',
+        da: 'Et klassediagram kan skjule multipliciteten ved en associationsende, selv om modellen angiver den. En manglende etiket betyder kun, at diagrammet ikke viser værdien. Standardværdien `1` gælder, hvis selve modellen udelader grænserne.',
       },
     }),
     b.single({
@@ -613,8 +613,8 @@ export const pool: NotePool = {
       section: 'Association',
       topics: ['pro1.s13'],
       prompt: {
-        en: 'A Person has the field private Address address;. The Address class has no reference back to Person. What is this association called?',
-        da: 'En Person har feltet private Address address;. Address-klassen har ingen reference tilbage til Person. Hvad kaldes denne association?',
+        en: 'A `Person` has the field `private Address address;`. The `Address` class has no reference back to `Person`. What is this association called?',
+        da: 'En `Person` har feltet `private Address address;`. `Address` har ingen reference tilbage til `Person`. Hvad kaldes denne association?',
       },
       options: [
         {
@@ -748,8 +748,8 @@ export const pool: NotePool = {
       code: 'public void installEngine(Engine newEngine) {\n    if (this.engine != null) {\n        throw new IllegalStateException("Engine already installed");\n    }\n    this.engine = engine;\n}',
       line: 5,
       explanation: {
-        en: 'Line 5 assigns the field to itself: engine already means this.engine, so the new engine is never stored. The line must read this.engine = newEngine;.',
-        da: 'Linje 5 tildeler feltet til sig selv: engine betyder allerede this.engine, så den nye motor gemmes aldrig. Linjen skal være this.engine = newEngine;.',
+        en: 'Line 5 assigns the field to itself: `engine` already means `this.engine`. To store the new engine, write `this.engine = newEngine;`.',
+        da: 'Linje 5 tildeler feltet til sig selv: `engine` betyder allerede `this.engine`. Skriv `this.engine = newEngine;` for at gemme den nye motor.',
       },
     }),
     b.single({
@@ -1168,7 +1168,7 @@ export const pool: NotePool = {
       topics: ['pro1.s13'],
       prompt: {
         en: 'Assume new Room(room) and new Window(other.window) copy all nested mutable state. In each snippet, does the copy share mutable objects with the original (shallow), or does it copy them too (deep)?',
-        da: 'Antag, at new Room(room) og new Window(other.window) også kopierer alle indlejrede foranderlige data. Deler hver kopi foranderlige objekter med originalen (lav kopi), eller kopierer den dem også (dyb kopi)?',
+        da: 'Antag, at new Room(room) og new Window(other.window) også kopierer alle indlejrede foranderlige data. Deler hver kopi foranderlige objekter med originalen (overfladisk kopi), eller kopierer den dem også (dyb kopi)?',
       },
       categories: [
         { en: 'Shallow copy', da: 'Overfladisk kopi' },

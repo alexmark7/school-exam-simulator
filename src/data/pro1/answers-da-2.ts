@@ -699,9 +699,9 @@ export const pro1AnswersDa2: DanishOverlay = {
     // EN: Declares a subclass / Deklarerer en subklasse
     "targets.job-2": 'Deklarerer en subklasse',
     // EN: Checks an intended override / Kontrollerer en overskrivning
-    "targets.job-3": 'Kontrollerer en tilsigtet overskrivning',
+    "targets.job-3": 'Kontrollerer en overskrivning',
     // EN: Declares a class that cannot be instantiated directly / Kan ikke instantieres direkte
-    "targets.job-1": 'Deklarerer en klasse, der ikke kan instantieres direkte',
+    "targets.job-1": 'Kan ikke instantieres direkte',
   },
   // ── pro1.s14.practice-parent-init (code-completion)
   // Prompt: Pass name to the superclass constructor in one statement.

@@ -32,6 +32,8 @@ export const foundations: TopicContent[] = [
     title: '01 · Java basics',
     refresher:
       'In a traditional class-based Java application, the JVM starts at public static void main(String[] args). Declare a local variable with its type, then assign it a value before reading it. A local declared in a block is only in scope within that block.',
+    refresherDa:
+      'I et traditionelt klassebaseret Java-program starter JVM ved public static void main(String[] args). Angiv typen, når du deklarerer en lokal variabel, og tildel den en værdi, før du læser den. En variabel deklareret i en blok kan kun bruges i den blok.',
     mock: [
       basics.choice(
         'scope',
@@ -104,6 +106,8 @@ export const foundations: TopicContent[] = [
     title: '02 · Types, operators and strings',
     refresher:
       'With two int operands, division discards the fractional part. Converting either operand to double before division keeps it. Use equals to compare String contents and length() to count a String’s UTF-16 code units.',
+    refresherDa:
+      'Når begge operander er af typen int, fjerner division brøkdelen. Konvertér mindst én operand til double før divisionen for at bevare brøkdelen. Brug equals til at sammenligne indholdet af strenge og length() til at tælle UTF-16-kodeenheder.',
     mock: [
       types.choice(
         'division',
@@ -157,6 +161,8 @@ export const foundations: TopicContent[] = [
     title: '03 · Conditions and boolean logic',
     refresher:
       'An if/else-if chain takes the first true branch. && skips its right operand when the left is false. || skips its right operand when the left is true. A ternary expression chooses one of two values.',
+    refresherDa:
+      'En if/else if-kæde kører den første gren med en sand betingelse. && springer højre operand over, når venstre er falsk. || springer højre operand over, når venstre er sand. Et ternært udtryk vælger én af to værdier.',
     mock: [
       conditions.choice(
         'first-branch',
@@ -204,6 +210,8 @@ export const foundations: TopicContent[] = [
     title: '04 · Switch and enums',
     refresher:
       'An enum names a fixed set of constants. Arrow switch cases do not fall through. A switch expression must cover all possible inputs and yields a value.',
+    refresherDa:
+      'En enum definerer et fast sæt konstanter. En switch-gren med pil fortsætter ikke ind i næste gren. Et switch-udtryk skal dække alle mulige input og giver en værdi.',
     mock: [
       switches.choice(
         'arrow',

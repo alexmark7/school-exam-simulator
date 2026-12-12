@@ -12,6 +12,7 @@ export interface TopicContent {
   id: string;
   title: string;
   refresher: string;
+  refresherDa: string;
   mock: Question[];
   practice: Question[];
 }

@@ -1,9 +1,8 @@
 import type { SingleSelectQuestion as SingleSelectModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
-import { danish } from './danish';
+import { danish, englishLabel } from './danish';
 import { formatOptionLetter } from './drag-state';
-import { OptionText } from './FormattedText';
 
 /**
  * Single-select renderer: a native radio group over stable option IDs.
@@ -27,6 +26,8 @@ export function SingleSelectQuestion({
     <div className="option-list" role="radiogroup" aria-labelledby={`${prefix}-prompt`}>
       {question.options.map((option, index) => {
         const inputId = `${prefix}-option-${option.id}`;
+        const english = englishLabel(option.label, option.labelDa);
+        const translation = danish(english, option.labelDa);
         const letter = formatOptionLetter(index, option.label);
         const labelledBy = option.description !== undefined ? `${inputId}-en ${inputId}-desc` : `${inputId}-en`;
         return (
@@ -41,8 +42,8 @@ export function SingleSelectQuestion({
               id={inputId}
               name={`${prefix}-choice`}
               value={option.id}
-              aria-labelledby={danish(option.label, option.labelDa) ? labelledBy : undefined}
-              aria-describedby={danish(option.label, option.labelDa) ? `${inputId}-da` : undefined}
+              aria-labelledby={translation ? labelledBy : undefined}
+              aria-describedby={translation ? `${inputId}-da` : undefined}
               checked={selected === option.id}
               onChange={() => onChange(option.id)}
             />
@@ -54,10 +55,12 @@ export function SingleSelectQuestion({
               ) : null}
               <Bilingual
                 className="option-label"
-                en={<OptionText text={option.label} language={language} />}
-                da={danish(option.label, option.labelDa)}
+                en={option.label}
+                da={option.labelDa}
                 enId={`${inputId}-en`}
                 daId={`${inputId}-da`}
+                formatCode
+                language={language}
               />
               {option.description !== undefined ? (
                 <span className="option-description" id={`${inputId}-desc`}>

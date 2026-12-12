@@ -1,7 +1,7 @@
 import type { DragEvent, ReactNode } from 'react';
 import type { MatchingTile } from '../../domain/types';
-import { danish } from './danish';
-import { FormattedText } from './FormattedText';
+import { danish, englishLabel } from './danish';
+import { OptionText } from './FormattedText';
 import { plainLabel } from './code-syntax';
 import { browserTileStyle, SAFE_TILE_COLORS } from './drag-state';
 import type { DropProps } from './drag-state';
@@ -26,22 +26,24 @@ export interface BilingualProps {
   daId?: string;
   className?: string;
   formatCode?: boolean;
+  language?: string;
 }
 
 /** English text with its Danish translation beneath it, when one exists. */
-export function Bilingual({ en, da, as = 'span', enId, daId, className, formatCode }: BilingualProps) {
+export function Bilingual({ en, da, as = 'span', enId, daId, className, formatCode, language }: BilingualProps) {
   const Tag = as;
-  const shown = danish(en, da);
+  const english = typeof en === 'string' ? englishLabel(en, da) : en;
+  const shown = danish(english, da);
   return (
     <Tag className={className === undefined ? 'bi' : `bi ${className}`}>
       <span className="bi-en" id={enId}>
-        {formatCode && typeof en === 'string' ? <FormattedText text={en} /> : en}
+        {formatCode && typeof english === 'string' ? <OptionText text={english} language={language} /> : english}
       </span>
       {shown ? (
         <>
           {' '}
           <span className="bi-da" lang="da" id={daId}>
-            {formatCode ? <FormattedText text={shown} /> : shown}
+            {formatCode ? <OptionText text={shown} language={language} /> : shown}
           </span>
         </>
       ) : null}
@@ -88,6 +90,7 @@ export function TileButton({
   onDragStart,
   children,
 }: TileButtonProps) {
+  const name = englishLabel(label, labelDa);
   return (
     <button
       type="button"
@@ -97,7 +100,7 @@ export function TileButton({
       data-used={usedSomewhere || undefined}
       draggable
       aria-pressed={selected}
-      aria-label={formatCode ? plainLabel(label) : label}
+      aria-label={formatCode ? plainLabel(name) : name}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {

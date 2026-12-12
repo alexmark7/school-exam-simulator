@@ -22,8 +22,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The missing property and array element each give undefined. printMessage() logs undefined because no argument was passed. The function also returns undefined, so the final log prints it again.',
-        da: 'Den manglende egenskab og det manglende arrayelement giver hver undefined. printMessage() logger undefined, fordi kaldet ikke får et argument. Funktionen returnerer også undefined, som den sidste linje så logger.',
+        en: 'The missing property and array element each give `undefined`. `printMessage()` logs `undefined` because no argument was passed. The function also returns `undefined`, so the final log prints it again.',
+        da: 'Den manglende egenskab og det manglende arrayelement giver hver `undefined`. `printMessage()` logger `undefined`, fordi kaldet ikke får et argument. Funktionen returnerer også `undefined`, som den sidste linje så logger.',
       },
     }),
     b.single({
@@ -94,8 +94,8 @@ export const pool: NotePool = {
       slug: 'queryselector-null',
       section: 'Intentional `null`',
       prompt: {
-        en: 'No element with the id save exists on the page. What does document.querySelector("#save") return?',
-        da: 'Der findes intet element med id save på siden. Hvad returnerer document.querySelector("#save")?',
+        en: 'No element matching `#save` exists on the page. What does `document.querySelector("#save")` return?',
+        da: 'Der findes intet element, der matcher `#save`, på siden. Hvad returnerer `document.querySelector("#save")`?',
       },
       options: [
         { en: 'null', da: 'null' },
@@ -105,8 +105,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'querySelector() returns null when no element matches — an intentional "no element", not undefined.',
-        da: 'querySelector() returnerer null, når intet element passer — et bevidst "intet element", ikke undefined.',
+        en: '`querySelector()` returns `null` when no element matches — an intentional "no element", not `undefined`.',
+        da: '`querySelector()` returnerer `null`, når intet element passer — et bevidst "intet element", ikke `undefined`.',
       },
     }),
     b.single({

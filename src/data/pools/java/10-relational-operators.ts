@@ -192,8 +192,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static boolean canAfford(double price, double budget) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!canAfford(80.0, 100.0)) throw new AssertionError("budget covers the price");\n        if (canAfford(100.0, 80.0)) throw new AssertionError("budget is too small");\n        if (!canAfford(75.5, 75.5)) throw new AssertionError("equal should pass");\n    }\n}',
       explanation: {
-        en: 'The budget is the value that must be large enough, so it goes on the left: budget >= price. Reversing the operands would demand that the price be at least the budget, which is the opposite rule.',
-        da: 'Budgettet er den værdi, der skal være stor nok, så det står til venstre: budget >= price. Bytter man om på operanderne, kræver man, at prisen mindst er lig budgettet, hvilket er den modsatte regel.',
+        en: 'The budget must be at least the price, so one correct comparison is budget >= price. The operands can also be written the other way round, but then the operator must swap too: price <= budget means the same thing. Requiring price >= budget would be the opposite rule.',
+        da: 'Budgettet skal være mindst lig med prisen, så en korrekt sammenligning er budget >= price. Operanderne kan også skrives i den anden rækkefølge, men så skal operatoren også byttes: price <= budget betyder det samme. Kravet price >= budget ville være den modsatte regel.',
       },
     })),
     b.typed({

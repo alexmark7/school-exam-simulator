@@ -15,8 +15,8 @@ export const pool: NotePool = {
       options: ['Alex', 'Sam', 'undefined', 'ReferenceError'],
       answer: 0,
       explanation: {
-        en: 'greet was written in the outer scope, so its name resolves there and logs Alex. Scope is lexical, not based on which function happens to call greet.',
-        da: 'greet er skrevet i det ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.',
+        en: '`greet` was written in the outer scope, so its `name` resolves there and logs `Alex`. Scope is lexical, not based on which function happens to call `greet`.',
+        da: '`greet` er skrevet i det ydre scope, så navnet `name` slås op der og logger `Alex`. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder `greet`.',
       },
     }),
     { ...b.single({
@@ -113,8 +113,8 @@ export const pool: NotePool = {
       slug: 'two-modules-same-name',
       section: 'Global, module, function, and block scope',
       prompt: {
-        en: 'Two modules each declare const limit = 10 at the top level. What is true?',
-        da: 'To moduler deklarerer hver især const limit = 10 på topniveau. Hvad er rigtigt?',
+        en: 'Two modules each declare `const limit = 10` at the top level. What is true?',
+        da: 'To moduler deklarerer hver især `const limit = 10` på topniveau. Hvad er rigtigt?',
       },
       options: [
         { en: 'They are separate bindings; sharing a value needs export and import.', da: 'De er separate bindinger; deling af en værdi kræver export og import.' },
@@ -124,8 +124,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A module has its own scope, so the two limit declarations never meet. Another module sees a binding only through an explicit export and import.',
-        da: 'Et modul har sit eget scope, så de to limit-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.',
+        en: 'A module has its own scope, so the two `limit` declarations never meet. Another module sees a binding only through an explicit `export` and `import`.',
+        da: 'Et modul har sit eget scope, så de to `limit`-deklarationer mødes aldrig. Et andet modul ser kun en binding gennem eksport og import.',
       },
     }),
     b.bug({

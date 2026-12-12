@@ -490,7 +490,7 @@ export const pool: NotePool = {
       slug: 'uncaught-ending',
       section: 'Exception Propagation',
       prompt: {
-        en: 'An unchecked exception is thrown, and no method on the call stack catches it. Assume only main is running and Java uses its default exception handler. What happens?',
+        en: 'An unchecked exception is thrown, and no method on the call stack catches it. Assume only the main thread is running and Java uses its default exception handler. What happens?',
         da: 'En unchecked undtagelse bliver kastet, og ingen metode på kaldstakken fanger den. Antag, at kun hovedtråden kører, og at Java bruger sin standardhåndtering af undtagelser. Hvad sker der?',
       },
       options: [

@@ -528,7 +528,7 @@ export const pool: NotePool = {
       code: '.card::before {\n    content: none;\n    display: block;\n    height: 4px;\n    background-color: #2563eb;\n}',
       line: 2,
       explanation: {
-        en: 'content: none generates no box for ::before. A pseudo-element needs a content value, even an empty string: content: "".',
+        en: '`content: none` generates no box for `::before`. A pseudo-element needs a `content` value, even an empty string: `content: ""`.',
         da: '`content: none` gør, at `::before` ikke danner en boks. Sæt `content` til en tom streng (`content: ""`) for at danne en boks uden tekst.',
       },
     }),

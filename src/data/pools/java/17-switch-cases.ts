@@ -414,8 +414,8 @@ export const pool: NotePool = {
       slug: 'expression-value-role',
       section: 'Switch Expressions',
       prompt: {
-        en: 'A switch expression is assigned to a variable: String dayType = switch (day) { ... };. What does the matching case provide?',
-        da: 'Et switch-udtryk tildeles en variabel: String dayType = switch (day) { ... };. Hvad giver den matchende case?',
+        en: 'A `switch` expression assigns a value to the variable `String dayType`. What does the matching `case` provide?',
+        da: 'Et `switch`-udtryk tildeler variablen `String dayType` en værdi. Hvad leverer den matchende `case`?',
       },
       options: [
         { en: 'A value that is stored in the variable', da: 'En værdi, der gemmes i variablen' },

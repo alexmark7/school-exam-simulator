@@ -178,7 +178,7 @@ export const pool: NotePool = {
       section: 'Input types',
       prompt: {
         en: 'This field should accept a postcode as a four-character identifier, not offer controls that increment or decrement it. Mark the line that gives it numeric-input behaviour.',
-        da: 'Feltet skal læse et postnummer som en identifikator på fire tegn uden knapper til at tælle op eller ned. Markér linjen, der gør feltet til et talfelt.',
+        da: 'Feltet skal acceptere et postnummer som en identifikator på fire tegn uden knapper til at tælle op eller ned. Markér linjen, der gør feltet til et talfelt.',
       },
       code: '<label for="postcode">Postcode</label>\n<input type="number" id="postcode" name="postcode">\n<p>Enter the postcode as four digits.</p>',
       language: 'html',
@@ -329,7 +329,7 @@ export const pool: NotePool = {
       section: 'Checkboxes and radio buttons',
       prompt: {
         en: 'The checkbox below is checked when the form is submitted, and it has no value attribute. Which entry does it contribute?',
-        da: 'Checkboxen nedenfor er markeret, når formularen indsendes, og den har intet value-attribut. Hvilken post bidrager den med?',
+        da: 'Checkboxen nedenfor er markeret, når formularen indsendes, og den har ingen value-attribut. Hvilken post bidrager den med?',
       },
       code: '<label><input type="checkbox" name="newsletter" checked> Newsletter</label>',
       language: 'html',

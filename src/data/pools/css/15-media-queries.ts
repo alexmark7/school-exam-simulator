@@ -24,8 +24,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Omitting the media type normally means all. Writing screen would restrict the query to screens and exclude print.',
-        da: 'Udelades media-typen, betyder den normalt all. Skrives screen, begrænses queryen til skærme og print udelukkes.',
+        en: 'Omitting the media type normally means `all`. Writing `screen` would restrict the query to screens and exclude print.',
+        da: 'Udelades mediatypen, betyder den normalt `all`. Skrives `screen`, begrænses queryen til skærme, og print udelukkes.',
       },
     }), retired: true },
     b.single({
@@ -87,8 +87,8 @@ export const pool: NotePool = {
         [{ code: 'and' }, { en: 'Requires both conditions to match', da: 'Kræver, at begge betingelser matcher' }],
       ],
       explanation: {
-        en: '@media opens the conditional rule, screen is the media type, (min-width: 48rem) is a media feature condition, and and joins conditions that must all match.',
-        da: '@media åbner den betingede regel, screen er media-typen, (min-width: 48rem) er en betingelse om en medieegenskab, og and forbinder betingelser, der alle skal matche.',
+        en: '`@media` opens the conditional rule. `screen` is the media type, and `(min-width: 48rem)` tests a media feature. The keyword `and` joins conditions that must all match.',
+        da: '`@media` åbner den betingede regel. `screen` er medietypen, og `(min-width: 48rem)` tester en medieegenskab. Nøgleordet `and` forbinder betingelser, der alle skal matche.',
       },
     }), retired: true },
     {
@@ -106,8 +106,8 @@ export const pool: NotePool = {
           [{ code: 'and' }, { en: 'Requires both conditions to match', da: 'Kræver, at begge betingelser matcher' }],
         ],
         explanation: {
-          en: '@media opens the conditional rule, screen is the media type, (min-width: 48rem) is a media feature condition, and and joins conditions that must all match.',
-          da: '@media åbner den betingede regel, screen er media-typen, (min-width: 48rem) er en betingelse om en medieegenskab, og and forbinder betingelser, der alle skal matche.',
+          en: '`@media` opens the conditional rule. `screen` is the media type, and `(min-width: 48rem)` tests a media feature. The keyword `and` joins conditions that must all match.',
+          da: '`@media` åbner den betingede regel. `screen` er medietypen, og `(min-width: 48rem)` tester en medieegenskab. Nøgleordet `and` forbinder betingelser, der alle skal matche.',
         },
       }),
       material: {
@@ -253,8 +253,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Comma-separated queries are alternatives: one matching is enough. and instead requires all connected conditions, and modern syntax also has or and not.',
-        da: 'Kommaseparerede queries er alternativer: det er nok, at én matcher. and kræver derimod alle de forbundne betingelser, og moderne syntax har også or og not.',
+        en: 'Comma-separated queries are alternatives: one match is enough. The keyword `and` instead requires all connected conditions, and modern syntax also has `or` and `not`.',
+        da: 'Kommaseparerede queries er alternativer: ét match er nok. Nøgleordet `and` kræver derimod alle de forbundne betingelser, og moderne syntaks har også `or` og `not`.',
       },
     }), retired: true },
     b.single({
@@ -277,8 +277,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Comma-separated queries are alternatives: one matching is enough. and instead requires all connected conditions, and modern syntax also has or and not.',
-        da: 'Kommaseparerede queries er alternativer: det er nok, at én matcher. and kræver derimod alle de forbundne betingelser, og moderne syntax har også or og not.',
+        en: 'Comma-separated queries are alternatives: one match is enough. The keyword `and` instead requires all connected conditions, and modern syntax also has `or` and `not`.',
+        da: 'Kommaseparerede queries er alternativer: ét match er nok. Nøgleordet `and` kræver derimod alle de forbundne betingelser, og moderne syntaks har også `or` og `not`.',
       },
     }),
     b.single({
@@ -299,8 +299,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'orientation compares the viewport\'s dimensions. A rotated phone or an unusual window changes the match, so it does not reliably identify a device.',
-        da: 'orientation sammenligner viewportens dimensioner. En roteret telefon eller et usædvanligt vindue ændrer matchet, så det identificerer ikke pålideligt en enhed.',
+        en: '`orientation` compares the viewport\'s dimensions. A rotated phone or an unusual window changes the match, so it does not reliably identify a device.',
+        da: '`orientation` sammenligner viewportens dimensioner. En roteret telefon eller et usædvanligt vindue ændrer matchet, så det identificerer ikke pålideligt en enhed.',
       },
     }),
     b.matrix({
@@ -332,8 +332,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'and chains requirements, commas separate alternative queries, and modern syntax adds or and not with grouping parentheses.',
-        da: 'and kæder kravene sammen, kommaer adskiller alternative queries, og moderne syntax tilføjer or og not med grupperingsparenteser.',
+        en: '`and` chains requirements, commas separate alternative queries, and modern syntax adds `or` and `not` with grouping parentheses.',
+        da: '`and` kæder kravene sammen, kommaer adskiller alternative queries, og moderne syntaks tilføjer `or` og `not` med grupperingsparenteser.',
       },
     }),
     b.tokens({
@@ -348,8 +348,8 @@ export const pool: NotePool = {
       answers: { join: 0 },
       language: 'css',
       explanation: {
-        en: 'and requires all connected conditions. or — or a comma — would apply the two-column layout when either condition alone matches.',
-        da: 'and kræver alle de forbundne betingelser. or — eller et komma — ville anvende to-kolonne-layoutet, når én betingelse alene matcher.',
+        en: '`and` requires all connected conditions. `or` — or a comma — would apply the two-column layout when either condition alone matches.',
+        da: '`and` kræver alle de forbundne betingelser. `or` — eller et komma — ville anvende to-kolonne-layoutet, når én betingelse alene matcher.',
       },
     }),
 
@@ -472,8 +472,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'prefers-color-scheme exposes the user\'s light or dark preference; the custom properties then switch the surface and ink colours inside the query.',
-        da: 'prefers-color-scheme eksponerer brugerens præference for lys eller mørk præsentation; de brugerdefinerede variabler skifter derefter overflade- og tekstfarver inde i queryen.',
+        en: '`prefers-color-scheme` exposes the user\'s light or dark preference; the custom properties then switch the surface and ink colours inside the query.',
+        da: '`prefers-color-scheme` eksponerer brugerens præference for lys eller mørk præsentation; de brugerdefinerede variabler skifter derefter overflade- og tekstfarver inde i queryen.',
       },
     }),
     b.multi({
@@ -495,8 +495,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 2, 3],
       explanation: {
-        en: 'prefers-reduced-motion allows nonessential movement to be removed or reduced without removing content or functionality, honoured by targeting the animated component rather than the whole page.',
-        da: 'prefers-reduced-motion tillader, at ikke-nødvendig bevægelse fjernes eller reduceres uden at fjerne indhold eller funktionalitet, og det imødekommes ved at ramme det animerede element i stedet for hele siden.',
+        en: '`prefers-reduced-motion` allows nonessential movement to be removed or reduced without removing content or functionality, honoured by targeting the animated component rather than the whole page.',
+        da: '`prefers-reduced-motion` tillader, at ikke-nødvendig bevægelse fjernes eller reduceres uden at fjerne indhold eller funktionalitet, og det imødekommes ved at ramme det animerede element i stedet for hele siden.',
       },
     }),
 
@@ -520,8 +520,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'hover and pointer describe the primary pointing input\'s capabilities. A device can have several input methods; any-hover and any-pointer ask about any available pointer.',
-        da: 'hover og pointer beskriver den primære pegeinputs egenskaber. En enhed kan have flere inputmetoder; any-hover og any-pointer spørger til enhver tilgængelig peger.',
+        en: '`hover` and `pointer` describe the primary pointing input\'s capabilities. A device can have several input methods; `any-hover` and `any-pointer` ask about any available pointer.',
+        da: '`hover` og `pointer` beskriver den primære pegeinputs egenskaber. En enhed kan have flere inputmetoder; `any-hover` og `any-pointer` spørger til enhver tilgængelig peger.',
       },
     }), retired: true },
     b.single({
@@ -544,8 +544,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'hover and pointer describe the primary pointing input\'s capabilities. A device can have several input methods; any-hover and any-pointer ask about any available pointer.',
-        da: 'hover og pointer beskriver den primære pegeinputs egenskaber. En enhed kan have flere inputmetoder; any-hover og any-pointer spørger til enhver tilgængelig peger.',
+        en: '`hover` and `pointer` describe the primary pointing input\'s capabilities. A device can have several input methods; `any-hover` and `any-pointer` ask about any available pointer.',
+        da: '`hover` og `pointer` beskriver den primære pegeinputs egenskaber. En enhed kan have flere inputmetoder; `any-hover` og `any-pointer` spørger til enhver tilgængelig peger.',
       },
     }),
     b.single({

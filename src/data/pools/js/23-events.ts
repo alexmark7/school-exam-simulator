@@ -192,8 +192,8 @@ export const pool: NotePool = {
       options: ['click\ntrue', 'click\nfalse', 'button\ntrue', '"click"\ntrue'],
       answer: 0,
       explanation: {
-        en: 'The event’s type is "click", and the listener is running on button, so currentTarget === button is true.',
-        da: 'Hændelsens type er "click", og lytteren kører på button, så currentTarget === button er true.',
+        en: 'The event’s type is `"click"`, and the listener is running on `button`, so `currentTarget === button` is `true`.',
+        da: 'Hændelsens type er `"click"`, og lytteren kører på `button`, så `currentTarget === button` er `true`.',
       },
     }),
     {
@@ -262,8 +262,8 @@ export const pool: NotePool = {
       codeCheck:
         'const calls = [];\nconst event = {\n    stopPropagation() { calls.push("propagation"); },\n    stopImmediatePropagation() { calls.push("immediate"); },\n    preventDefault() { calls.push("default"); },\n};\n{{answer}}\nif (!calls.includes("propagation")) throw new Error("propagation was not stopped");\nif (calls.includes("immediate")) throw new Error("other listeners were also blocked");\nif (calls.includes("default")) throw new Error("the default action was cancelled");\nconsole.log("ok");',
       explanation: {
-        en: 'stopPropagation() stops further propagation only; preventDefault() is the one that cancels a default action, and stopImmediatePropagation() would also block the other listeners on the same element.',
-        da: 'stopPropagation() stopper kun udbredelsen; preventDefault() annullerer en standardhandling, og stopImmediatePropagation() ville også blokere de andre lyttere på samme element.',
+        en: '`stopPropagation()` stops further propagation only; `preventDefault()` is the one that cancels a default action, and `stopImmediatePropagation()` would also block the other listeners on the same element.',
+        da: '`stopPropagation()` stopper kun udbredelsen; `preventDefault()` annullerer en standardhandling, og `stopImmediatePropagation()` ville også blokere de andre lyttere på samme element.',
       },
     }),
     {
@@ -428,8 +428,8 @@ list.addEventListener("click", handleClick, ???);`,
       ],
       answer: 0,
       explanation: {
-        en: 'stopImmediatePropagation() does what stopPropagation() does and additionally prevents later listeners on the current target from running.',
-        da: 'stopImmediatePropagation() gør, hvad stopPropagation() gør, og forhindrer derudover senere lyttere på det aktuelle element i at køre.',
+        en: '`stopImmediatePropagation()` does what `stopPropagation()` does and additionally prevents later listeners on the current target from running.',
+        da: '`stopImmediatePropagation()` gør, hvad `stopPropagation()` gør, og forhindrer derudover senere lyttere på det aktuelle element i at køre.',
       },
     }),
 
@@ -627,8 +627,8 @@ list.addEventListener("click", handleClick, ???);`,
       codeCheck:
         'let navigated = true;\nconst event = { preventDefault() { navigated = false; } };\n{{answer}}\nif (navigated) throw new Error("the default action was not cancelled");\nconsole.log("ok");',
       explanation: {
-        en: 'preventDefault() cancels the cancelable default action, so the page is not reloaded and the handler can read the fields instead.',
-        da: 'preventDefault() annullerer den annullerbare standardhandling, så siden ikke genindlæses, og handleren kan læse felterne i stedet.',
+        en: '`preventDefault()` cancels the cancelable default action, so the page is not reloaded and the handler can read the fields instead.',
+        da: '`preventDefault()` annullerer den annullerbare standardhandling, så siden ikke genindlæses, og handleren kan læse felterne i stedet.',
       },
     }),
     {
@@ -650,8 +650,8 @@ list.addEventListener("click", handleClick, ???);`,
         ],
         answer: 0,
         explanation: {
-          en: 'Retired: pressing Enter can activate the default submit button and fire its click event, so the claim that keyboard submission never clicks the button is unreliable.',
-          da: 'Udgået: Enter kan aktivere formularens standard-indsend-knap og udløse dens click-hændelse, så påstanden om, at tastaturindsendelse aldrig klikker på knappen, er upålidelig.',
+          en: 'Listen for `submit` on the form so that calls to `requestSubmit()` are handled too. Pressing Enter can activate the default submit button and fire its `click` event. The saved answer overstates the difference between the two events.',
+          da: 'Lyt efter `submit` på formularen, så kald til `requestSubmit()` også bliver håndteret. Enter kan aktivere formularens standardknap til indsendelse og udløse dens `click`-hændelse. Det gemte facit overdriver forskellen mellem de to hændelser.',
         },
       }),
       retired: true,
@@ -722,8 +722,8 @@ list.addEventListener("click", handleClick, ???);`,
       line: 2,
       language: 'html',
       explanation: {
-        en: 'A button inside a form defaults to type="submit"; a button that should not submit needs type="button".',
-        da: 'En knap i en formular er som standard type="submit"; en knap, der ikke skal sende, skal have type="button".',
+        en: 'A button inside a form defaults to `type="submit"`; a button that should not submit needs `type="button"`.',
+        da: 'En knap i en formular er som standard `type="submit"`; en knap, der ikke skal sende, skal have `type="button"`.',
       },
     }),
     {
@@ -1019,8 +1019,8 @@ button.removeEventListener("click", () => {
         ],
       ],
       explanation: {
-        en: 'once removes the listener after the first call, passive promises no preventDefault, capture listens in the capture phase, and an aborted AbortSignal removes the group of listeners registered with it.',
-        da: 'once fjerner lytteren efter første kald, passive lover ingen preventDefault, capture lytter i capture-fasen, og et afbrudt AbortSignal fjerner gruppen af lyttere, der er registreret med det.',
+        en: '`once` removes the listener after the first call, `passive` promises no `preventDefault`, `capture` listens in the capture phase, and an aborted `AbortSignal` removes the group of listeners registered with it.',
+        da: '`once` fjerner lytteren efter første kald, `passive` lover ingen `preventDefault`, `capture` lytter i capture-fasen, og et afbrudt `AbortSignal` fjerner gruppen af lyttere, der er registreret med det.',
       },
     }),
     b.single({
@@ -1044,8 +1044,8 @@ button.removeEventListener("click", () => {
       ],
       answer: 0,
       explanation: {
-        en: 'Removal needs the same function reference and matching capture setting; without { capture: true } nothing is removed. The boolean third argument true is the older spelling for the same capture setting.',
-        da: 'Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden { capture: true } fjernes intet. Det booleske tredje argument true er den ældre stavemåde for den samme capture-indstilling.',
+        en: 'Removal needs the same function reference and matching capture setting; without `{ capture: true }` nothing is removed. The boolean third argument `true` is the older spelling for the same capture setting.',
+        da: 'Fjernelse kræver samme funktionsreference og matchende capture-indstilling; uden `{ capture: true }` fjernes intet. Det booleske tredje argument `true` er den ældre stavemåde for den samme capture-indstilling.',
       },
     }),
   ],

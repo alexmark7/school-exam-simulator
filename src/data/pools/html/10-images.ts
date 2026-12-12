@@ -100,7 +100,7 @@ export const pool: NotePool = {
       code: '<img src="images/team.jpg" alt="The 2026 support team at the help desk">\n<img src="images/divider.svg" alt="">\n<a href="index.html"><img src="images/logo.svg" alt="City Library home"></a>',
       language: 'html',
       options: [
-        { en: 'The team photo\'s alt describes what the photo contributes.', da: 'Holdfotografiet\'s alt beskriver, hvad fotografiet bidrager med.' },
+        { en: 'The team photo\'s alt describes what the photo contributes.', da: 'Holdfotografiets alt beskriver, hvad fotografiet bidrager med.' },
         { en: 'The divider\'s empty alt marks it as decorative.', da: 'Skillelinjens tomme alt markerer den som dekorativ.' },
         { en: 'The logo\'s alt describes the link\'s destination.', da: 'Logoets alt beskriver linkets destination.' },
         { en: 'The team photo should use alt="Picture of the team".', da: 'Holdfotografiet bør bruge alt="Picture of the team".' },
@@ -109,7 +109,7 @@ export const pool: NotePool = {
       answers: [0, 1, 2],
       explanation: {
         en: 'The team photo\'s alt adds the information the photo contributes, the divider is decorative and takes alt="", and the logo supplies the link\'s destination. "Picture of" repeats the image role, and a filename does not describe the image.',
-        da: 'Holdfotografiet\'s alt tilføjer den information, fotografiet bidrager med, skillelinjen er dekorativ og får alt="", og logoet angiver linkets destination. "Picture of" gentager billedrollen, og et filnavn beskriver ikke billedet.',
+        da: 'Holdfotografiets alt tilføjer den information, fotografiet bidrager med, skillelinjen er dekorativ og får alt="", og logoet angiver linkets destination. "Picture of" gentager billedrollen, og et filnavn beskriver ikke billedet.',
       },
     }),
 
@@ -271,7 +271,7 @@ export const pool: NotePool = {
       section: 'Figures and captions',
       prompt: {
         en: 'A photograph shows a stone bridge with three arches. The caption says "The bridge was restored in 2024." Which `alt` text conveys what the photo adds?',
-        da: 'Et foto viser en stenbro med tre buer. Billedteksten lyder "The bridge was restored in 2024." Hvilken `alt`-tekst formidler det, billedet tilføjer?',
+        da: 'Et foto viser en stenbro med tre buer. Billedteksten lyder "The bridge was restored in 2024." Hvilken `alt`-tekst formidler det, som billedet tilføjer?',
       },
       options: [
         { en: '"A stone bridge with three arches"', da: '"A stone bridge with three arches"' },
@@ -630,21 +630,21 @@ export const pool: NotePool = {
       slug: 'picture-different-ratios.v2',
       section: '`picture`',
       prompt: {
-        en: 'The wide source and the square fallback have different aspect ratios. Which CSS keeps the reserved space correct when the wide source is shown?',
-        da: 'Den brede kilde og den kvadratiske reserve har forskellige proportioner. Hvilken CSS holder den reserverede plads korrekt, når den brede kilde vises?',
+        en: 'The wide source and the square fallback have different aspect ratios. Which option describes how the example reserves space for the wide source?',
+        da: 'Den brede billedkilde og det kvadratiske reservebillede har forskellige billedformater. Hvilket svar beskriver, hvordan eksemplet reserverer plads til det brede billede?',
       },
       code: '<style>\n    @media (min-width: 800px) {\n        picture img { width: 800px; height: auto; aspect-ratio: 2 / 1; }\n    }\n</style>\n<picture>\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.jpg">\n    <img src="images/bridge-square.jpg" alt="A stone bridge with three arches"\n         width="600" height="600">\n</picture>',
       language: 'html',
       options: [
-        { en: 'A media query that sets aspect-ratio: 2 / 1 on the image at wide widths.', da: 'En media query, der sætter aspect-ratio: 2 / 1 på billedet ved brede bredder.' },
+        { en: 'A media query that sets aspect-ratio: 2 / 1 on the image at wide widths.', da: 'En media query, der sætter `aspect-ratio: 2 / 1` på billedet ved store skærmbredder.' },
         { en: 'Keep only the fallback\'s 600 x 600 dimensions because they fit every source.', da: 'Behold kun reservens 600 x 600-dimensioner, fordi de passer til alle kilder.' },
         { en: 'Omit width and height entirely so the browser can decide.', da: 'Udelad width og height helt, så browseren kan beslutte.' },
         { en: 'Set sizes="600px" on the image.', da: 'Sæt sizes="600px" på billedet.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Reserve space for the ratio that is actually shown. The media query gives the wide image a 2:1 box, while the fallback keeps its 1:1 attributes. Using only the fallback dimensions reserves the wrong shape for the wide source, and sizes does not set the CSS width.',
-        da: 'Reservér plads til det forhold, der faktisk vises. Media queryen giver det brede billede en 2:1-boks, mens reserven beholder sine 1:1-attributter. Hvis man kun bruger reservens dimensioner, reserveres den forkerte form til den brede kilde, og sizes sætter ikke CSS-bredden.',
+        en: 'At viewport widths of 800 px and above, the media query gives the image a 2:1 box. At smaller widths, the fallback uses its square dimensions. The `sizes` attribute helps select an image candidate when `srcset` uses width descriptors.',
+        da: 'Ved visningsbredder på 800 px og derover giver media queryen billedet en boks med forholdet 2:1. Ved mindre bredder bruges reservebilledets kvadratiske mål. Attributten `sizes` hjælper browseren med at vælge en billedfil, når `srcset` angiver filernes bredder.',
       },
     }),
 

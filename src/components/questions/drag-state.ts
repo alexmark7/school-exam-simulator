@@ -71,7 +71,7 @@ export interface AssignOptions {
 
 export interface AssignResult {
   record: AnswerRecord;
-  /** Zone-keyed only: the item that occupied the target zone before, now back in the bank. */
+  /** Zone-keyed only: the previous destination item, swapped if there is a source zone. */
   replacedItemId?: string;
   /** The zone the item moved from, when placement displaced a previous assignment. */
   movedFromZoneId?: string;
@@ -99,17 +99,23 @@ export function assignPlacement(
   }
 
   const previous = record[zoneId];
+  if (options.reuseAllowed && fromZoneId !== undefined && previous === itemId) {
+    return { record: { ...record } };
+  }
   const next: AnswerRecord = {};
   let movedFromZoneId: string | undefined;
   for (const [key, value] of Object.entries(record)) {
     if (value === itemId && key !== zoneId && (!options.reuseAllowed || key === fromZoneId)) {
-      movedFromZoneId = key;
+      if (movedFromZoneId === undefined || key === fromZoneId) movedFromZoneId = key;
       continue;
     }
     next[key] = value;
   }
+  const replacedItemId = previous !== itemId ? previous : undefined;
+  if (movedFromZoneId !== undefined && replacedItemId !== undefined) {
+    next[movedFromZoneId] = replacedItemId;
+  }
   next[zoneId] = itemId;
-  const replacedItemId = previous !== undefined && previous !== itemId ? previous : undefined;
   return {
     record: next,
     ...(replacedItemId !== undefined ? { replacedItemId } : {}),
@@ -197,6 +203,9 @@ export function placementMessage(
   replacedLabel?: string,
   movedFromZoneLabel?: string,
 ): string {
+  if (movedFromZoneLabel !== undefined && replacedLabel !== undefined) {
+    return `Swapped "${itemLabel}" in "${movedFromZoneLabel}" with "${replacedLabel}" in "${zoneLabel}".`;
+  }
   if (movedFromZoneLabel !== undefined) {
     return `Moved "${itemLabel}" from "${movedFromZoneLabel}" to "${zoneLabel}".`;
   }
@@ -269,6 +278,7 @@ export function questionDrag(instanceId: string, onReturn: (source: string) => v
 
 /** Humanizes a stable raw value for display: `green-border` -> `Green border`. */
 export function humanizeLabel(value: string): string {
+  if (!/^[\w-]+$/.test(value)) return value;
   const spaced = value.replace(/[-_]+/g, ' ').trim();
   if (spaced === '') return value;
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);

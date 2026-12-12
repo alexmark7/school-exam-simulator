@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { orderableIds } from '../../domain/question-order';
-import type { CourseRegistration, LayoutCell, Question, QuestionGenerator } from '../../domain/types';
+import type { CourseRegistration, LayoutCell, Material, Question, QuestionGenerator } from '../../domain/types';
 
 /**
  * Content fingerprints freeze what a shipped question means, so stored
@@ -41,10 +41,11 @@ function legacyMeaning(question: Question): Record<string, unknown> {
 const withoutDanishLabels = <T extends { labelDa?: string }>(items: readonly T[]) =>
   items.map((item) => ({ ...item, labelDa: undefined }));
 
-/** Display titles and cell labels are Danish presentation; they never change meaning. */
-const withoutDanishTitles = <Item extends { titleDa?: string }>(material: Item): Item => ({
+/** Danish display text never changes the meaning of a shipped material. */
+const withoutDanishMaterial = (material: Material): Material => ({
   ...material,
   titleDa: undefined,
+  ...(material.type === 'text' ? { contentDa: undefined } : {}),
 });
 
 const withoutDanishCellLabels = (cells: readonly LayoutCell[]): LayoutCell[] =>
@@ -89,8 +90,8 @@ function meaning(question: Question, version: FingerprintVersion): Record<string
   if (version === 1) return legacy;
   return {
     ...legacy,
-    material: question.material === undefined ? undefined : withoutDanishTitles(question.material),
-    materials: question.materials === undefined ? undefined : question.materials.map(withoutDanishTitles),
+    material: question.material === undefined ? undefined : withoutDanishMaterial(question.material),
+    materials: question.materials === undefined ? undefined : question.materials.map(withoutDanishMaterial),
     fixedOrder: question.fixedOrder,
     ...answerContent(question),
   };
@@ -113,7 +114,7 @@ export function fingerprintGenerator(generator: QuestionGenerator, version: Fing
           options: question.options.map(({ id, label }) => ({ id, label })),
         } : {}),
       })),
-      materials: (instance.materials ?? []).map(withoutDanishTitles),
+      materials: (instance.materials ?? []).map(withoutDanishMaterial),
       ...(version === 2 ? { title: instance.title } : {}),
       ...(instance.verify ? { output: instance.verify.expectedOutput } : {}),
     };

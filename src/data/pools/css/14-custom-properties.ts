@@ -205,8 +205,8 @@ export const pool: NotePool = {
       slug: 'wrong-type-fallback',
       section: 'Fallback values',
       prompt: {
-        en: 'What colour does the text end up with?',
-        da: 'Hvilken farve ender teksten med?',
+        en: 'The parent of `.message` has purple text. Which answer explains the text colour inside `.message`?',
+        da: 'Forældreelementet til `.message` har lilla tekst. Hvilket svar forklarer tekstfarven i `.message`?',
       },
       code: '.message {\n    --space: 10px;\n    color: green;\n    color: var(--space, red);\n}',
       language: 'css',
@@ -372,8 +372,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The media query cannot read `--breakpoint` from `:root`. Use a valid width value such as `48rem` or `calc(24rem * 2)`. The original question’s requirement for a literal was too narrow.',
-        da: 'Medieforespørgslen kan ikke læse `--breakpoint` fra `:root`. Brug en gyldig breddeværdi som `48rem` eller `calc(24rem * 2)`. Det oprindelige spørgsmål krævede med urette en værdi uden beregninger.',
+        en: 'The media query cannot read `--breakpoint` from `:root`, because a media condition has no element to resolve custom properties against. Use a width value such as `48rem` or `calc(24rem * 2)` instead. The stored key keeps the older literal-value wording; a calculation is also valid.',
+        da: 'Medieforespørgslen kan ikke læse `--breakpoint` fra `:root`, fordi en mediebetingelse ikke har et element at opløse brugerdefinerede egenskaber imod. Brug i stedet en breddeværdi som `48rem` eller `calc(24rem * 2)`. Det gemte facit beholder den ældre ordlyd om en konkret værdi; en beregning er også gyldig.',
       },
     }), retired: true },
     b.single({

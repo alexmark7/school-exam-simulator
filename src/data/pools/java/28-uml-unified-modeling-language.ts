@@ -188,8 +188,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    public static void main(String[] args) throws Exception {\n        var field = Account.class.getDeclaredField("balance");\n        if (field.getType() != double.class) throw new AssertionError("type");\n        if (!java.lang.reflect.Modifier.isPrivate(field.getModifiers())) throw new AssertionError("not private");\n        Account account = new Account();\n        field.setAccessible(true);\n        field.setDouble(account, 12.5);\n        if (account.getBalance() != 12.5) throw new AssertionError("value");\n    }\n}\n\nclass Account {\n    {{answer}}\n\n    public double getBalance() {\n        return balance;\n    }\n}',
       explanation: {
-        en: 'The minus sign means private, and Java puts the type before the name: private double balance;. The standard UML line had the name first, but that is only notation.',
-        da: 'Minuset betyder private, og Java sætter typen før navnet: private double balance;. Standard-UML-linjen havde navnet først, men det er kun notation.',
+        en: 'The minus sign means `private`. Java puts the type before the name, as in `private double balance;`. UML puts the name first.',
+        da: 'Minustegnet betyder `private`. I Java står typen før navnet, som i `private double balance;`. I UML står navnet først.',
       },
     }),
     b.single({
@@ -1074,8 +1074,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The plus sign means public, and Java puts the type before the name: public int age;. No modifier would be package-private, not public.',
-        da: 'Plusset betyder public, og Java sætter typen før navnet: public int age;. Ingen modifikator ville være package-private, ikke public.',
+        en: 'The plus sign means `public`. Java puts the type before the name, as in `public int age;`. Without a modifier, the field has package-private access.',
+        da: 'Plustegnet betyder `public`. I Java står typen før navnet, som i `public int age;`. Uden en modifikator har de øvrige klasser i samme pakke adgang til feltet.',
       },
     }),
     b.categorise({
@@ -1239,8 +1239,8 @@ export const pool: NotePool = {
       code: 'public class Person {\n    public String name;\n\n    public Person(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    }\n}',
       line: 2,
       explanation: {
-        en: 'The minus sign means private, but the field is public, which breaks encapsulation. Line 2 should be private String name; so access goes through the public getter.',
-        da: 'Minuset betyder private, men feltet er public, hvilket bryder encapsulation. Linje 2 skal være private String name;, så adgangen går gennem den public getter.',
+        en: 'The minus sign means `private`, but the field is `public`, which breaks encapsulation. Line 2 should declare `private String name;` so access goes through the public getter.',
+        da: 'Minustegnet betyder `private`, men feltet er `public`, hvilket bryder indkapslingen. Linje 2 skal erklære `private String name;`, så adgangen går gennem den offentlige getter.',
       },
     }),
     b.typed({

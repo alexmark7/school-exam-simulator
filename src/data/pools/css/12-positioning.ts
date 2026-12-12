@@ -97,7 +97,7 @@ export const pool: NotePool = {
       section: '`relative`',
       prompt: {
         en: '`.label` is moved two rem down and one rem right by the rule below. What happens to the sibling boxes that follow it?',
-        da: '`.label` flyttes to rem ned og én rem til højre af reglen nedenfor. Hvad sker der med de søskendebokse, der følger efter den?',
+        da: 'Reglen nedenfor flytter `.label` to rem ned og én rem til højre. Hvad sker der med de søskendebokse, der følger efter den?',
       },
       code: '.label {\n    position: relative;\n    top: 2rem;\n    left: 1rem;\n}',
       language: 'css',
@@ -773,7 +773,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Stacking levels are compared inside one context. The card’s 9999 is used inside the parent context, whose own level of 1 competes with the panel’s 2.',
-        da: 'Stacking-niveauer sammenlignes inden for én context. Kortets 9999 bruges inde i forældrenes context, hvis eget niveau 1 konkurrerer med panelets 2.',
+        da: 'Stacking-niveauer sammenlignes inden for én context. Kortets 9999 bruges inde i forælderens context, hvis eget niveau 1 konkurrerer med panelets 2.',
       },
     }),
     b.single({

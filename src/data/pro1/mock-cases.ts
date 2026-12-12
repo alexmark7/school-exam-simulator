@@ -285,7 +285,7 @@ export function buildCase(spec: Case, version: 1 | 2 | 3): { page: ExamPage; que
         `${id}-constructor`,
         updated
           ? `Complete the field, constructor, and getter in these snippets. Assume java.time.LocalDate is imported and ${base}(String code) exists for this question. Reject values below ${minimum} before assigning the private field. The ${date} field stores ${id === 'ward' ? 'the date the hospital registered the patient' : 'a date without a time'}.`
-          : `Complete the field, constructor, and getter. ${date} stores a date without a time. Assume ${base}(String code) exists. Reject values below ${minimum} before assigning the private field.`,
+          : `Complete the field, constructor, and getter. ${date} stores a date without a time. Assume java.time.LocalDate is imported and ${base}(String code) exists. Reject values below ${minimum} before assigning the private field.`,
         `// In ${base}:
 private {{dateType}} ${date};
 

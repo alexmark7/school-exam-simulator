@@ -98,7 +98,7 @@ const exceptionVariants: Variant[] = [
       da(
         exceptions.typed(
           'practice-propagate-io',
-          'Complete the declaration so read can pass IOException to its caller without catching it. Assume IOException and load() already exist.',
+          'Complete the declaration so read can pass IOException to its caller without catching it. Assume IOException is imported and load() exists.',
           'static void read() {{declaration}} {\n    load(); // load declares IOException\n}',
           'declaration',
           'throws IOException',

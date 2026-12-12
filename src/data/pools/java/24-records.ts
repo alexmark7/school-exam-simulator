@@ -119,8 +119,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'A record is a template, and every new ... creates a separate instance from it. The declaration itself stores no data, and the call follows the component order.',
-        da: 'En record er en skabelon, og hvert new ... opretter en separat instans ud fra den. Selve deklarationen gemmer ingen data, og kaldet følger komponenternes rækkefølge.',
+        en: 'Each call to `new Book(...)` creates a separate instance. The declaration defines the components but does not store values for an instance. Pass arguments in component order.',
+        da: 'Hvert kald til `new Book(...)` opretter en separat instans. Deklarationen definerer komponenterne uden at gemme værdier for en instans. Angiv argumenterne i komponenternes rækkefølge.',
       },
     })),
     b.matrix({
@@ -156,8 +156,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'A record is a template, and every new ... creates a separate instance from it. The declaration itself stores no data, and the call follows the component order. A record can also be declared inside a method body, but then it is local to that method.',
-        da: 'En record er en skabelon, og hvert `new` opretter en separat instans ud fra den. Konstruktørens argumenter følger komponenternes rækkefølge. En record, der erklæres i en metodekrop, er lokal for den metode.',
+        en: 'Each call to `new Book(...)` creates a separate instance. The declaration defines the components but does not store values for an instance. Pass arguments in component order. A record declared inside a method is local to that method.',
+        da: 'Hvert kald til `new Book(...)` opretter en separat instans. Deklarationen definerer komponenterne uden at gemme værdier for en instans. Angiv argumenterne i komponenternes rækkefølge. En record, der deklareres i en metode, er lokal for den metode.',
       },
     }),
     b.annotate({
@@ -589,8 +589,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Joining a record with a String calls its built-in text form, so the readable Point[x=3, y=7] is appended after Start:.',
-        da: 'Når en record sættes sammen med en String, bruges dens indbyggede tekstform, så den læsbare Point[x=3, y=7] føjes efter Start:.',
+        en: 'Joining a record with a `String` uses the record’s built-in text form. The output is `Start: Point[x=3, y=7]`.',
+        da: 'Når en record sættes sammen med en `String`, bruges recordens indbyggede tekstform. Koden udskriver `Start: Point[x=3, y=7]`.',
       },
     }),
 

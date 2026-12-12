@@ -99,6 +99,40 @@ test('moves a placed HTML tag back to the bank with the mouse', async ({ page })
   await expect(blank).toHaveCSS('outline-color', 'rgb(240, 164, 0)');
 });
 
+test('swaps two placed matching answers with the mouse and keyboard', async ({ page }) => {
+  await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).click();
+  await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).click();
+  const question = page.getByRole('region', { name: 'Question 2', exact: true });
+  const schedule = question.getByRole('button', { name: 'Answer area for href="schedule.html"' });
+  const mailto = question.getByRole('button', {
+    name: 'Answer area for href="mailto:info@webdevsummit.com"',
+  });
+  const pageAnswer = question.getByRole('button', { name: 'Navigates to another page on the same website', exact: true });
+  const emailAnswer = question.getByRole('button', { name: 'Opens the default email application', exact: true });
+
+  await pageAnswer.click();
+  await schedule.click();
+  await emailAnswer.click();
+  await mailto.click();
+  await expect(schedule).toHaveAttribute('data-occupied', 'true');
+  await expect(mailto).toHaveAttribute('data-occupied', 'true');
+  await schedule.dragTo(mailto);
+
+  await expect(schedule).toContainText('Opens the default email application');
+  await expect(mailto).toContainText('Navigates to another page on the same website');
+  await expect(pageAnswer).toHaveAttribute('data-used', 'true');
+  await expect(emailAnswer).toHaveAttribute('data-used', 'true');
+
+  await page.reload();
+  await expect(schedule).toContainText('Opens the default email application');
+  await expect(mailto).toContainText('Navigates to another page on the same website');
+
+  await pageAnswer.press('Space');
+  await schedule.press('Enter');
+  await expect(schedule).toContainText('Navigates to another page on the same website');
+  await expect(mailto).toContainText('Opens the default email application');
+});
+
 test('drops on the edge of a category and drags the placed answer back', async ({ page }) => {
   await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).click();
   await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).click();
@@ -117,6 +151,26 @@ test('drops on the edge of a category and drags the placed answer back', async (
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  test('swaps two placed code blocks by tapping', async ({ page }) => {
+    await page.goto('/#/course/web1');
+    await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).tap();
+    const question = page.getByRole('region', { name: 'Question 4', exact: true });
+    const bold = question.getByRole('button', { name: '<b>', exact: true });
+    const italic = question.getByRole('button', { name: '<i>', exact: true });
+    const first = question.getByRole('button', { name: 'Code slot open-1', exact: true });
+    const second = question.getByRole('button', { name: 'Code slot open-2', exact: true });
+
+    await bold.tap();
+    await first.tap();
+    await italic.tap();
+    await second.tap();
+    await bold.tap();
+    await second.tap();
+
+    await expect(first).toHaveAccessibleDescription('<i>');
+    await expect(second).toHaveAccessibleDescription('<b>');
+  });
 
   test('answers the shared mock functions page and reviews it in both languages', async ({ page }) => {
     await page.goto('/#/course/web1');

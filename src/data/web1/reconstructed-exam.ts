@@ -335,6 +335,7 @@ const p11PreviewMaterial: Material = {
   id: 'web1.p11.mat.preview',
   type: 'browser-preview',
   title: 'Browser window (initial state)',
+  titleDa: 'Browservindue (starttilstand)',
   tiles: [
     { id: 'web1.p11.preview.button', text: 'Change', control: 'button' },
     { id: 'web1.p11.preview.message', text: 'Ready' },

@@ -326,7 +326,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: Match each HTML <a> element with what happens when it is clicked.
   "web1.p01.q02": {
     // EN: schedule.html is a relative URL to another page on the same website. A mailto: link opens the default email application. href="#registration" jumps to the element with that id on the same page. An absolute https: URL with target="_blank" opens a new browser tab.
-    "explanationDa": 'Med sidens URL som base fører schedule.html til en anden side på samme websted, og href="#registration" fører til elementet med det id. Et mailto:-link bruger den konfigurerede mailhåndtering. target="_blank" beder browseren om at åbne linket i en ny fane eller et nyt vindue.',
+    "explanationDa": 'Med sidens URL som base fører schedule.html til en anden side på samme websted, og href="#registration" fører til elementet med det id. Et mailto:-link åbner standardprogrammet til e-mail. target="_blank" beder browseren om at åbne linket i en ny fane eller et nyt vindue.',
     // EN: href="schedule.html"
     "fragments.frag-schedule": 'href="schedule.html"',
     // EN: href="mailto:info@webdevsummit.com"
@@ -340,15 +340,14 @@ export const web1AnswersDa1: DanishOverlay = {
     // EN: Navigates to a section on the same page
     "targets.target-section": 'Navigerer til en sektion på samme side',
     // EN: Opens the default email application
-    "targets.target-email": 'Bruger den konfigurerede mailhåndtering',
+    "targets.target-email": 'Åbner standardprogrammet til e-mail',
     // EN: Navigates to another page on the same website
     "targets.target-page": 'Navigerer til en anden side på det samme websted',
   },
   // ── web1.p01.q03 (matrix)
   // Prompt: Classify the following statement as true or false.
   "web1.p01.q03": {
-    // EN: "schedule.html" is relative to the current page, so A and D are true. A relative URL never needs the full server path, so B is false. An absolute URL always includes the protocol and full address, so C is true.
-    "explanationDa": 'schedule.html er en relativ URL og behøver ikke begynde ved serverens rod. Browseren fortolker relative URL’er ud fra dokumentets base-URL, normalt sidens egen URL. En absolut web-URL indeholder selv et skema som https:.',
+    "explanationDa": '`schedule.html` er en relativ URL. Browseren fortolker den ud fra dokumentets base-URL, som normalt er sidens egen URL. En relativ reference kan være et filnavn eller en sti fra webstedets rod. En absolut web-URL angiver selv et skema som `https:` og en vært.',
     // EN: The URL "schedule.html" is an example of a relative URL.
     "rows.row-a": 'URL\'en "schedule.html" er et eksempel på en relativ URL.',
     // EN: A relative URL must always include the full file path from the server root.
@@ -405,7 +404,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: The website uses different CSS selectors. Match the selector with its specificity level.
   "web1.p02.q02": {
     // EN: Specificity rises from element selectors (div) through class selectors (.content) and id selectors (#awesomeProducts) to inline styles (style=""), so the four selectors map to lowest, medium, high, and highest specificity.
-    "explanationDa": 'Blandt selektorerne stiger specificiteten fra div over .content til #awesomeProducts. style="" er en tom liste af inline-deklarationer, ikke en selektor. En deklaration i style-attributten har forrang for en deklaration med samme vigtighed i webstedets stilark.',
+    "explanationDa": 'Specificiteten stiger fra typeselektoren div over klassevælgeren .content til id-selektoren #awesomeProducts. style-attributten er ikke en selektor; inline-deklarationer har forrang for stylesheet-regler med samme vigtighed, og i denne opgave regnes det som det højeste niveau.',
     // EN: div
     "fragments.frag-element": 'div',
     // EN: style=""

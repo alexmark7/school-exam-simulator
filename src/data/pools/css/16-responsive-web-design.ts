@@ -500,8 +500,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`clamp(minimum, preferred, maximum)` keeps the value between the bounds. Here the middle expression grows with the viewport until it reaches 4rem.',
-        da: '`clamp(minimum, foretrukket, maksimum)` holder værdien mellem grænserne. Her vokser det midterste udtryk med viewporten, indtil det når 4rem.',
+        en: '`clamp()` keeps the value between a lower and an upper bound. Here the middle expression grows with the viewport until it reaches 4rem.',
+        da: '`clamp()` holder værdien mellem en nedre og en øvre grænse. Her vokser det midterste udtryk med viewporten, indtil det når 4rem.',
       },
     }),
     b.matrix({

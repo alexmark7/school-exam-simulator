@@ -17,6 +17,8 @@ export const objectsAndRelationships: TopicContent[] = [
     title: '10 · Objects',
     refresher:
       'A class declares fields, constructors and methods. Each object has its own instance fields. Use private to protect direct field access. this refers to the current object and distinguishes a field from a parameter with the same name.',
+    refresherDa:
+      'En klasse deklarerer felter, konstruktører og metoder. Hvert objekt har sine egne instansfelter. Brug private til at begrænse direkte adgang til felterne. this henviser til det aktuelle objekt og kan skelne et felt fra en parameter med samme navn.',
     mock: [
       objects.complete(
         'constructor',
@@ -84,6 +86,8 @@ export const objectsAndRelationships: TopicContent[] = [
     title: '11 · More objects',
     refresher:
       'Static members belong to the class. Constructor overloads use different parameter lists, and this(...) delegates to another constructor. Use equals to compare equal values when a class defines value equality. Equal objects must have equal hash codes.',
+    refresherDa:
+      'Statiske medlemmer tilhører klassen. Overloadede konstruktører har forskellige parameterlister, og this(...) kalder en anden konstruktør i klassen. Brug equals til at sammenligne objekter efter værdi, når klassen understøtter det. Objekter, der er ens ifølge equals, skal have samme hashkode.',
     mock: [
       moreObjects.choice(
         'static-counter',
@@ -152,6 +156,8 @@ export const objectsAndRelationships: TopicContent[] = [
     title: '12 · Relationships and multiplicity',
     refresher:
       'Read a multiplicity at the far end of a UML association to determine how many of those objects one object at the near end can have. 1 means exactly one, 0..1 means optional, and 0..* means any number. A field can model one link and a collection can model many.',
+    refresherDa:
+      'Læs multipliciteten i den modsatte ende af en UML-association for at se, hvor mange objekter ét objekt i den nære ende kan være knyttet til. 1 betyder præcis ét, 0..1 betyder højst ét, og 0..* betyder nul eller flere. Et felt kan repræsentere én forbindelse, og en samling kan repræsentere flere.',
     mock: [
       relationships.choice(
         'one-many',
@@ -226,6 +232,8 @@ export const objectsAndRelationships: TopicContent[] = [
     title: '13 · Relationship types',
     refresher:
       'A dependency is temporary use, such as a method parameter. An association is an ongoing link. Aggregation describes shared ownership of independent parts and uses a hollow diamond. Composition models exclusive ownership of parts and uses a filled diamond at the whole end.',
+    refresherDa:
+      'En afhængighed er midlertidig brug, fx via en metodeparameter. En association er en vedvarende forbindelse. Aggregering beskriver delt ejerskab af selvstændige dele og vises med en hul rombe. Komposition beskriver eksklusivt ejerskab og vises med en udfyldt rombe ved helheden.',
     mock: [
       relationshipTypes.categorise(
         'classify',
@@ -314,6 +322,8 @@ export const objectsAndRelationships: TopicContent[] = [
     title: '14 · Inheritance and polymorphism',
     refresher:
       'A subclass extends a superclass and can override inherited instance methods. The object’s runtime type selects the override. super calls accessible members of the superclass. Abstract classes can share state and implementation, and a class can implement multiple interfaces.',
+    refresherDa:
+      'En underklasse udvider en superklasse og kan overskrive nedarvede instansmetoder. Objektets type ved kørsel afgør, hvilken metode der kører. Med super kan du tilgå superklassens tilgængelige medlemmer. Abstrakte klasser kan dele tilstand og implementering, og en klasse kan implementere flere interfaces.',
     mock: [
       inheritance.choice(
         'dispatch',
