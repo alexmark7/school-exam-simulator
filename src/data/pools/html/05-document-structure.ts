@@ -83,8 +83,8 @@ export const pool: NotePool = {
       slug: 'valid-language-tags',
       section: 'Doctype and root element',
       prompt: {
-        en: 'Sort the language tags. Valid tags follow the language-tag format, such as en, da and en-GB.',
-        da: 'Sortér sprogtaggene. Gyldige tags følger sprogtag-formatet, som en, da og en-GB.',
+        en: 'Which values are valid language tags for the HTML `lang` attribute?',
+        da: 'Hvilke værdier er gyldige sprogtags til HTML-attributten `lang`?',
       },
       categories: [
         { en: 'Valid language tag', da: 'Gyldigt sprogtag' },
@@ -99,8 +99,8 @@ export const pool: NotePool = {
         [{ en: 'fr', da: 'fr' }, 0],
       ],
       explanation: {
-        en: 'Valid language tags look like en, da or en-GB: a language code, optionally with a region. Words such as english or Danish are not tags.',
-        da: 'Gyldige sprogtags ser ud som en, da eller en-GB: en sprogkode, eventuelt med en region. Ord som english eller Danish er ikke gyldige sprogtags.',
+        en: '`en`, `da`, and `fr` are registered codes for English, Danish, and French. `en-GB` adds the region code for the United Kingdom. Use the language codes `en` and `da` for English and Danish.',
+        da: '`en`, `da` og `fr` er registrerede koder for engelsk, dansk og fransk. `en-GB` tilføjer regionskoden for Storbritannien. Brug sprogkoderne `en` og `da` for engelsk og dansk.',
       },
     }),
 
@@ -244,7 +244,7 @@ export const pool: NotePool = {
         da: 'title er metadata, der navngiver dokumentet; h1 er en synlig overskrift i indholdet. Den ene er ikke en erstatning for den anden.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'head-elements-roles',
       section: 'Title and metadata',
       prompt: {
@@ -272,6 +272,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'The title names the document, a description may feed search-result snippets, the link with rel="icon" is the favicon, and author metadata is informational only.',
         da: 'Titlen navngiver dokumentet, en beskrivelse kan bruges i tekstuddrag i søgeresultater, linket med rel="icon" er favicon’en, og author-metadata er kun til information.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'head-elements-roles.v2',
+      section: 'Title and metadata',
+      prompt: {
+        en: 'Match each element in `<head>` to its purpose.',
+        da: 'Match hvert element i `<head>` med dets formål.',
+      },
+      pairs: [
+        [
+          { code: '<title>Opening hours | City Library</title>' },
+          { en: 'Names the document in tabs, bookmarks and history', da: 'Navngiver dokumentet i faner, bogmærker og historik' },
+        ],
+        [
+          { code: '<meta name="description" content="Opening hours and contact details.">' },
+          { en: 'Summarizes the page for tools such as search engines', da: 'Opsummerer siden for værktøjer som søgemaskiner' },
+        ],
+        [
+          { code: '<link rel="icon" href="images/favicon.png">' },
+          { en: 'The small icon associated with the page', da: 'Det lille ikon, der hører til siden' },
+        ],
+        [
+          { code: '<meta name="author" content="City Library">' },
+          { en: 'Identifies the page’s author', da: 'Angiver sidens forfatter' },
+        ],
+      ],
+      explanation: {
+        en: '`<title>` names the document, and `rel="icon"` points to its favicon. `name="description"` provides a summary that search engines may use in a result snippet. `name="author"` identifies the author, City Library in this example.',
+        da: '`<title>` navngiver dokumentet, og `rel="icon"` henviser til sidens favicon. `name="description"` giver et kort resumé, som søgemaskiner kan bruge i søgeresultater. `name="author"` angiver forfatteren, her City Library.',
       },
     }),
     b.single({
@@ -317,8 +347,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Open Graph can feed social previews, and search engines may use or replace the description. Author metadata is informational, and a document keeps one title.',
-        da: 'Open Graph kan bruges til sociale forhåndsvisninger, og søgemaskiner kan bruge eller erstatte beskrivelsen. Author-metadata er kun information, og et dokument har kun ét title-element.',
+        en: 'Open Graph supplies metadata for social previews. Search engines may use the page description or choose other text. `name="author"` records who authored the page, and each document can have only one `<title>` element.',
+        da: 'Open Graph kan levere metadata til forhåndsvisninger på sociale medier. Søgemaskiner kan bruge sidens beskrivelse eller vælge en anden tekst. `name="author"` angiver sidens forfatter, og hvert dokument kan kun have ét `<title>`-element.',
       },
     }),
 

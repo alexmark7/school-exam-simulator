@@ -61,6 +61,32 @@ function questionMaterialText(target: Question): string {
  * ------------------------------------------------------------------ */
 
 describe('WEB1 accuracy: HTML fundamentals', () => {
+  it('gives each head element a distinct bilingual match and retires the ambiguous question', () => {
+    const id = 'web1.web.html.05-document-structure.head-elements-roles';
+    const pool = web1CourseBundle.questionBanks.find((bank) => bank.id === 'web1.pools.bank');
+    const original = pool?.questions.find((entry) => entry.id === id);
+    const revised = pool?.questions.find((entry) => entry.id === `${id}.v2`);
+    expect(original?.retired).toBe(true);
+    expect(revised?.retired).toBeFalsy();
+    if (revised?.type !== 'matching') throw new Error('Missing the revised head elements question');
+
+    const roles = [
+      ['<title>', /^Names the document/, /^Navngiver dokumentet/],
+      ['name="description"', /^Summarizes the page/, /^Opsummerer siden/],
+      ['rel="icon"', /^The small icon/, /^Det lille ikon/],
+      ['name="author"', /^Identifies the page’s author/, /^Angiver sidens forfatter/],
+    ] as const;
+    const matches = roles.map(([code, english, danish]) => {
+      const fragment = revised.fragments.find(({ label }) => label.includes(code));
+      const target = revised.targets.find(({ label }) => english.test(label));
+      if (!fragment || !target) throw new Error(`Missing the specific role for ${code}`);
+      expect(target.labelDa).toMatch(danish);
+      return [fragment.id, target.id] as const;
+    });
+    expect(gradeQuestion(revised, Object.fromEntries(matches))).toMatchObject({ correct: true, points: 1 });
+    expect(original?.grading).toEqual(revised.grading);
+  });
+
   it('classifies semantic and non-semantic elements correctly', () => {
     const target = question('web1.p01.q01');
     expect(target.type).toBe('categorisation');
