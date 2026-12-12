@@ -210,7 +210,12 @@ const questionSchemas = [
     language: z.string().trim().min(1).optional(),
     targets: z.array(annotationTargetSchema).min(1),
     annotations: z.array(tileSchema).min(1),
-  }),
+    requiredPlacements: z.number().int().positive().optional(),
+  }).refine(
+    ({ requiredPlacements, targets, annotations }) =>
+      requiredPlacements === undefined || requiredPlacements <= Math.min(targets.length, annotations.length),
+    { path: ['requiredPlacements'], message: 'Required placements cannot exceed the available targets or markers' },
+  ),
   questionBaseSchema.extend({
     type: z.literal(QUESTION_TYPES[7]),
     choices: z.array(visualChoiceOptionSchema).min(1),

@@ -298,6 +298,8 @@ export interface CodeAnnotationQuestion extends QuestionBase {
   language?: string;
   targets: AnnotationTarget[];
   annotations: MatchingTile[];
+  /** Number of placements requested when fewer than the available markers or targets are needed. */
+  requiredPlacements?: number;
 }
 
 export interface VisualChoiceOption {

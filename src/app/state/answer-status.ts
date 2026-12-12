@@ -54,11 +54,11 @@ export function answerProgress(question: Question, answer: AnswerValue): AnswerP
     case 'code-completion':
       return recordProgress(answer, question.slots.map((slot) => slot.id));
     case 'code-annotation':
-      // Each marker can be placed once. Extra targets are choices of where to place it.
+      // Each marker can be placed once. The question may ask for only a subset of the placements.
       return recordProgress(
         answer,
         question.targets.map((target) => target.id),
-        Math.min(question.targets.length, question.annotations.length),
+        question.requiredPlacements ?? Math.min(question.targets.length, question.annotations.length),
       );
     case 'visual-completion':
       return recordProgress(answer, question.cells.map((cell) => cell.id));

@@ -73,7 +73,7 @@ function answerContent(question: Question): Record<string, unknown> {
     case 'code-annotation':
       return {
         code: question.code, language: question.language, targets: question.targets,
-        annotations: withoutDanishLabels(question.annotations),
+        annotations: withoutDanishLabels(question.annotations), requiredPlacements: question.requiredPlacements,
       };
     case 'visual-choice':
       return { choices: withoutDanishLabels(question.choices), layout: question.layout };
