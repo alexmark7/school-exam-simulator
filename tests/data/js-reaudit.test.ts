@@ -5,6 +5,7 @@ import { pool as promises } from '../../src/data/pools/js/26-promises';
 import { pool as fetchApi } from '../../src/data/pools/js/28-fetch-api';
 import { pool as consumingWebApis } from '../../src/data/pools/js/30-consuming-web-apis';
 import { pool as conditionals } from '../../src/data/pools/js/07-conditionals';
+import { pool as loops } from '../../src/data/pools/js/11-loops';
 
 it('makes the marked threshold the only repair needed in the branch-order exercise', () => {
   const exercise = conditionals.questions.find(({ id, retired }) => id.includes('branch-order-') && !retired);
@@ -20,6 +21,25 @@ it('makes the marked threshold the only repair needed in the branch-order exerci
   execute(exercise.code);
   execute(lines.join('\n'));
   expect(output).toEqual(['Passed', 'Excellent']);
+});
+
+it('matches complete loop snippets to four distinct console outputs', () => {
+  const exercise = loops.questions.find(({ id }) => id.endsWith('.choose-the-loop.v2'));
+  expect(loops.questions.find(({ id }) => id.endsWith('.choose-the-loop'))?.retired).toBe(true);
+  if (exercise?.type !== 'matching') throw new Error('Expected the loop output exercise');
+
+  const outputs = exercise.fragments.map((fragment) => {
+    expect(fragment.code).toBe(true);
+    const lines: string[] = [];
+    runInNewContext(fragment.label, { console: { log: (line: string | number) => lines.push(String(line)) } });
+    return lines;
+  });
+  expect(outputs).toEqual([['3', '2', '1'], ['8', '5'], ['pens', 'pads'], ['pens: 8', 'pads: 5']]);
+  const expected = exercise.grading.expected as Record<string, string>;
+  exercise.fragments.forEach((fragment, index) => {
+    const target = exercise.targets.find(({ id }) => id === expected[fragment.id]);
+    expect(target?.label.match(/`([^`]+)`/g)).toEqual(outputs[index].map((line) => `\`${line}\``));
+  });
 });
 
 it('retires the material rebuilds and keeps the replacement IDs unique', () => {

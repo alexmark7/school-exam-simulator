@@ -604,7 +604,7 @@ export const pool: NotePool = {
         da: 'visible lader overflow tegne, auto ruller, n\u00e5r det er n\u00f8dvendigt, hidden klipper men kan stadig rulles programmatisk, og clip fjerner rullebeholderen helt.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'content-driven-height',
       section: 'Overflow',
       prompt: {
@@ -633,6 +633,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Content-driven height is usually better for prose and forms than a fixed height that clips enlarged or translated text.',
         da: 'Indholdsdrevet h\u00f8jde er normalt bedre for l\u00f8bende tekst og formularer end en fast h\u00f8jde, der klipper forst\u00f8rret eller oversat tekst.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'content-driven-height.v2',
+      section: 'Overflow',
+      code: '.settings {\n    height: 140px;\n    overflow: hidden;\n}',
+      language: 'css',
+      prompt: {
+        en: 'A settings panel contains form fields in normal flow. When the user enlarges the text, the fields need more than 140px and the bottom of the form is cut off. Which option replaces the shown declarations so the panel grows to fit the fields without a scrollbar?',
+        da: 'Et indstillingspanel indeholder formularfelter i det normale dokumentflow. Når brugeren forstørrer teksten, fylder felterne mere end 140px, og bunden af formularen bliver klippet af. Hvilken mulighed kan erstatte de viste deklarationer, så panelet vokser med felterne uden en rullebjælke?',
+      },
+      options: [
+        { en: '`height: auto;`', da: '`height: auto;`' },
+        { en: '`height: 140px; overflow: auto;`', da: '`height: 140px; overflow: auto;`' },
+        { en: '`max-height: 140px; overflow: hidden;`', da: '`max-height: 140px; overflow: hidden;`' },
+        { en: '`height: 140px; overflow: visible;`', da: '`height: 140px; overflow: visible;`' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`height: auto` lets the panel take its height from the form. The other choices keep the 140px limit, so the fields must scroll, get clipped, or spill out of the panel.',
+        da: 'Med `height: auto` bestemmer formularen panelets højde. De andre valg bevarer grænsen på 140px, så felterne skal rulles frem, bliver klippet af eller rager ud af panelet.',
       },
     }),
 

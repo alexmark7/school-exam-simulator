@@ -71073,6 +71073,84 @@
               "fragment-3": "target-3",
               "fragment-4": "target-4"
             }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.js.11-loops.choose-the-loop.v2",
+          "courseId": "web1",
+          "topics": [
+            "web1.js-variables-scope"
+          ],
+          "prompt": "Match each JavaScript snippet to the lines it logs, in order. Treat each snippet as a separate program.",
+          "promptDa": "Match hvert JavaScript-eksempel med de linjer, det udskriver, i den rigtige rækkefølge. Betragt hvert eksempel som et selvstændigt program.",
+          "explanation": "The counter starts at 3 and stops before 0. `for...of` reads the array values 8 and 5. The third snippet logs the object’s own keys, `pens` and `pads`. `Object.entries(stock)` gives each key together with its value, so the last snippet can log both.",
+          "explanationDa": "Tælleren starter ved 3 og stopper før 0. `for...of` læser værdierne 8 og 5 fra arrayet. Det tredje eksempel udskriver objektets egne nøgler, `pens` og `pads`. `Object.entries(stock)` giver hver nøgle sammen med dens værdi, så det sidste eksempel kan udskrive begge dele.",
+          "noteId": "web.js.11-loops",
+          "noteSection": "`for...in`",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/JavaScript/11 JavaScript Loops.md"
+            ]
+          },
+          "type": "matching",
+          "fragments": [
+            {
+              "id": "fragment-1",
+              "label": "for (let i = 3; i > 0; i--) {\n    console.log(i);\n}",
+              "code": true
+            },
+            {
+              "id": "fragment-2",
+              "label": "for (const price of [8, 5]) {\n    console.log(price);\n}",
+              "code": true
+            },
+            {
+              "id": "fragment-3",
+              "label": "const stock = { pens: 8, pads: 5 };\nfor (const key in stock) {\n    if (Object.hasOwn(stock, key)) console.log(key);\n}",
+              "code": true
+            },
+            {
+              "id": "fragment-4",
+              "label": "const stock = { pens: 8, pads: 5 };\nfor (const [key, value] of Object.entries(stock)) {\n    console.log(`${key}: ${value}`);\n}",
+              "code": true
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-2",
+              "label": "`8`, then `5`",
+              "labelDa": "`8`, derefter `5`"
+            },
+            {
+              "id": "target-3",
+              "label": "`pens`, then `pads`",
+              "labelDa": "`pens`, derefter `pads`"
+            },
+            {
+              "id": "target-4",
+              "label": "`pens: 8`, then `pads: 5`",
+              "labelDa": "`pens: 8`, derefter `pads: 5`"
+            },
+            {
+              "id": "target-1",
+              "label": "`3`, then `2`, then `1`",
+              "labelDa": "`3`, derefter `2` og `1`"
+            }
+          ],
+          "oneToOne": true,
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "fragment-1": "target-1",
+              "fragment-2": "target-2",
+              "fragment-3": "target-3",
+              "fragment-4": "target-4"
+            }
           }
         },
         {
@@ -102955,6 +103033,61 @@
               "labelDa": "Gør panelet bredere, så teksten behøver færre linjer"
             }
           ],
+          "grading": {
+            "mode": "exact",
+            "maxPoints": 1,
+            "expected": "option-1"
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.css.05-box-model.content-driven-height.v2",
+          "courseId": "web1",
+          "topics": [
+            "web1.css-fundamentals"
+          ],
+          "prompt": "A settings panel contains form fields in normal flow. When the user enlarges the text, the fields need more than 140px and the bottom of the form is cut off. Which option replaces the shown declarations so the panel grows to fit the fields without a scrollbar?",
+          "promptDa": "Et indstillingspanel indeholder formularfelter i det normale dokumentflow. Når brugeren forstørrer teksten, fylder felterne mere end 140px, og bunden af formularen bliver klippet af. Hvilken mulighed kan erstatte de viste deklarationer, så panelet vokser med felterne uden en rullebjælke?",
+          "explanation": "`height: auto` lets the panel take its height from the form. The other choices keep the 140px limit, so the fields must scroll, get clipped, or spill out of the panel.",
+          "explanationDa": "Med `height: auto` bestemmer formularen panelets højde. De andre valg bevarer grænsen på 140px, så felterne skal rulles frem, bliver klippet af eller rager ud af panelet.",
+          "noteId": "web.css.05-box-model",
+          "noteSection": "Overflow",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/CSS/05 CSS Box Model.md"
+            ]
+          },
+          "type": "single-select",
+          "options": [
+            {
+              "id": "option-1",
+              "label": "`height: auto;`",
+              "labelDa": "`height: auto;`"
+            },
+            {
+              "id": "option-2",
+              "label": "`height: 140px; overflow: auto;`",
+              "labelDa": "`height: 140px; overflow: auto;`"
+            },
+            {
+              "id": "option-3",
+              "label": "`max-height: 140px; overflow: hidden;`",
+              "labelDa": "`max-height: 140px; overflow: hidden;`"
+            },
+            {
+              "id": "option-4",
+              "label": "`height: 140px; overflow: visible;`",
+              "labelDa": "`height: 140px; overflow: visible;`"
+            }
+          ],
+          "material": {
+            "id": "web1.web.css.05-box-model.content-driven-height.v2.code",
+            "type": "code",
+            "language": "css",
+            "content": ".settings {\n    height: 140px;\n    overflow: hidden;\n}"
+          },
           "grading": {
             "mode": "exact",
             "maxPoints": 1,

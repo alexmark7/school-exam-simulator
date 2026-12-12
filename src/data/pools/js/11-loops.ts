@@ -273,7 +273,7 @@ export const pool: NotePool = {
         da: 'Object.hasOwn(person, key) er kun sandt for egenskaber, objektet selv har. key in person er også sandt for nedarvede, og person[key] !== undefined forveksler en manglende egenskab med en, der indeholder undefined.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'choose-the-loop',
       section: '`for...in`',
       prompt: {
@@ -289,6 +289,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'for is for a counted number of passes, for...of walks an iterable\'s values, for...in walks keys (check hasOwn), and Object.entries() gives own key/value pairs.',
         da: 'for bruges til et bestemt antal gennemløb, for...of gennemløber værdierne i en iterable, for...in løber nøglerne igennem (kontrollér hasOwn), og Object.entries() giver egne nøgle-/værdipar.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'choose-the-loop.v2',
+      section: '`for...in`',
+      prompt: {
+        en: 'Match each JavaScript snippet to the lines it logs, in order. Treat each snippet as a separate program.',
+        da: 'Match hvert JavaScript-eksempel med de linjer, det udskriver, i den rigtige rækkefølge. Betragt hvert eksempel som et selvstændigt program.',
+      },
+      pairs: [
+        [
+          { code: 'for (let i = 3; i > 0; i--) {\n    console.log(i);\n}' },
+          { en: '`3`, then `2`, then `1`', da: '`3`, derefter `2` og `1`' },
+        ],
+        [
+          { code: 'for (const price of [8, 5]) {\n    console.log(price);\n}' },
+          { en: '`8`, then `5`', da: '`8`, derefter `5`' },
+        ],
+        [
+          { code: 'const stock = { pens: 8, pads: 5 };\nfor (const key in stock) {\n    if (Object.hasOwn(stock, key)) console.log(key);\n}' },
+          { en: '`pens`, then `pads`', da: '`pens`, derefter `pads`' },
+        ],
+        [
+          { code: 'const stock = { pens: 8, pads: 5 };\nfor (const [key, value] of Object.entries(stock)) {\n    console.log(`${key}: ${value}`);\n}' },
+          { en: '`pens: 8`, then `pads: 5`', da: '`pens: 8`, derefter `pads: 5`' },
+        ],
+      ],
+      explanation: {
+        en: 'The counter starts at 3 and stops before 0. `for...of` reads the array values 8 and 5. The third snippet logs the object’s own keys, `pens` and `pads`. `Object.entries(stock)` gives each key together with its value, so the last snippet can log both.',
+        da: 'Tælleren starter ved 3 og stopper før 0. `for...of` læser værdierne 8 og 5 fra arrayet. Det tredje eksempel udskriver objektets egne nøgler, `pens` og `pads`. `Object.entries(stock)` giver hver nøgle sammen med dens værdi, så det sidste eksempel kan udskrive begge dele.',
       },
     }),
 

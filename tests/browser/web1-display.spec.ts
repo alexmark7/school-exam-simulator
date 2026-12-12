@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pool as boxModel } from '../../src/data/pools/css/05-box-model';
 import { pool } from '../../src/data/pools/css/06-display';
 
 test('keys the only inline flex declaration and annotates a genuinely invalid declaration', async ({ page }) => {
@@ -23,4 +24,31 @@ test('keys the only inline flex declaration and annotates a genuinely invalid de
   expect(bug.grading.expected).toEqual({ [target.id]: 'bug' });
   expect(await page.evaluate((value) => CSS.supports('display', value), value)).toBe(false);
   expect(await page.evaluate(() => CSS.supports('display', 'flex inline'))).toBe(true);
+});
+
+test('the keyed settings-panel rule grows to fit its fields at either content height', async ({ page }) => {
+  const question = boxModel.questions.find(({ id }) => id.endsWith('.content-driven-height.v2'));
+  expect(boxModel.questions.find(({ id }) => id.endsWith('.content-driven-height'))?.retired).toBe(true);
+  if (question?.type !== 'single-select' || question.material?.type !== 'code') {
+    throw new Error('Expected the CSS settings-panel exercise');
+  }
+
+  await page.setContent(`<style>${question.material.content}</style><div class="settings"><div></div></div>`);
+  const fits = await page.evaluate((options) => {
+    const panel = document.querySelector<HTMLElement>('.settings')!;
+    const fields = panel.firstElementChild as HTMLElement;
+    const original = panel.clientHeight;
+    fields.style.height = '260px';
+    const clips = panel.clientHeight < panel.scrollHeight;
+    const rule = document.styleSheets[0].cssRules[0] as CSSStyleRule;
+    const valid = options.filter(({ label }) => {
+      rule.style.cssText = label.replaceAll('`', '');
+      return [80, 260].every((height) => {
+        fields.style.height = `${height}px`;
+        return height === panel.clientHeight && height === panel.scrollHeight;
+      });
+    }).map(({ id }) => id);
+    return { original, clips, valid };
+  }, question.options);
+  expect(fits).toEqual({ original: 140, clips: true, valid: [question.grading.expected] });
 });
