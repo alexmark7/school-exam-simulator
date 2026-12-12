@@ -255,8 +255,8 @@ export const pool: NotePool = {
       slug: 'link-content-rules',
       section: 'Link content and accessible names',
       prompt: {
-        en: 'Which of these are good link practices? Select all that apply.',
-        da: 'Hvilke af disse er god linkpraksis? Vælg alle, der passer.',
+        en: 'Assume these links get their accessible names from their contents. Which of these are good link practices? Select all that apply.',
+        da: 'Antag, at linkene får deres tilgængelige navne fra deres indhold. Hvilke af disse er god linkpraksis? Vælg alle, der passer.',
       },
       options: [
         { en: 'An anchor may wrap a heading and an image.', da: 'Et a-element må omgive en overskrift og et billede.' },
@@ -266,8 +266,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 2, 3],
       explanation: {
-        en: 'An anchor can wrap text, images and headings, but not another interactive control such as a link. An image-only link carries its name in alt, and important details belong in the visible text.',
-        da: 'Et a-element kan omgive tekst, billeder og overskrifter, men ikke en anden interaktiv kontrol som et link. Et link med kun et billede bærer sit navn i alt, og vigtige detaljer hører hjemme i den synlige tekst.',
+        en: 'An anchor can wrap text, images and headings. It cannot contain another link. When an image supplies a link’s name, its `alt` describes the destination or purpose. Important details such as file type and size belong in visible text.',
+        da: 'Et a-element kan omgive tekst, billeder og overskrifter. Det må ikke indeholde et andet link. Når et billede giver linket dets navn, beskriver billedets `alt` destinationen eller formålet. Vigtige detaljer som filtype og størrelse hører hjemme i den synlige tekst.',
       },
     }),
     b.single({

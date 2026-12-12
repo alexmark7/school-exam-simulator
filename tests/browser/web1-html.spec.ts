@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { pool as basics } from '../../src/data/pools/html/04-basics';
+import { pool as images } from '../../src/data/pools/html/10-images';
 import { pool as documentStructure } from '../../src/data/pools/html/12-document-structuring';
+import { gradeQuestion } from '../../src/core/grading/grader';
 import { buildCorrectAnswer } from '../data/helpers/reference-grader';
 
 test('the completed heading exercise renders the requested heading hierarchy', async ({ page }) => {
@@ -27,4 +29,24 @@ test('the keyed title matches the value the browser reads from the attribute', a
   const title = await page.evaluate((html) => new DOMParser().parseFromString(html, 'text/html').querySelector('p')?.title, question.material.content);
   expect(title).toBe('An "important" message');
   expect(question.options.find(({ id }) => id === question.grading.expected)?.label).toBe(title);
+});
+
+test('the icon-link exercise asks for the image alternative and marks the line that supplies it', async ({ page }) => {
+  const question = images.questions.find((item) => item.id.endsWith('.unnamed-icon-link'));
+  if (question?.type !== 'code-annotation') throw new Error('Expected the icon-link exercise');
+  expect(question.prompt).toContain('the image’s text alternative');
+  expect(question.promptDa).toContain('billedets alternative tekst');
+
+  await page.setContent(question.code);
+  await expect(page.getByRole('link')).toHaveAccessibleName('');
+
+  const lines = question.code.split('\n');
+  lines[1] = lines[1].replace('alt=""', 'alt="Opening hours"');
+  await page.setContent(lines.join('\n'));
+  await expect(page.getByRole('link')).toHaveAccessibleName('Opening hours');
+  expect(gradeQuestion(question, { 'line-2': 'bug' })).toMatchObject({ correct: true, points: 1 });
+
+  await page.setContent(question.code.replace('<a ', '<a aria-label="Opening hours" '));
+  await expect(page.getByRole('link')).toHaveAccessibleName('Opening hours');
+  expect(gradeQuestion(question, { 'line-1': 'bug' })).toMatchObject({ correct: false, points: 0 });
 });

@@ -386,8 +386,12 @@ export function CodeAnnotationQuestion({
         </ul>
         <p className="bank-hint">
           <Bilingual
-            en="Drag a label onto the code, or select it and tap a marked spot. Tap a placed label or drag it back here to remove it."
-            da="Træk en markør hen på koden, eller vælg den og tryk på et markeret sted. Tryk på den placerede markør, eller træk den tilbage hertil for at fjerne den."
+            en={lineLayout
+              ? 'Drag a label onto a code line, or select the label and tap the line. Tap a placed label or drag it back here to remove it.'
+              : 'Drag a label onto the code, or select it and tap a marked spot. Tap a placed label or drag it back here to remove it.'}
+            da={lineLayout
+              ? 'Træk en markør hen på en kodelinje, eller vælg markøren og tryk på linjen. Tryk på den placerede markør, eller træk den tilbage hertil for at fjerne den.'
+              : 'Træk en markør hen på koden, eller vælg den og tryk på et markeret sted. Tryk på den placerede markør, eller træk den tilbage hertil for at fjerne den.'}
           />
         </p>
       </div>

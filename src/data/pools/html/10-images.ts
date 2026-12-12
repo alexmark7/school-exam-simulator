@@ -94,15 +94,15 @@ export const pool: NotePool = {
       slug: 'unnamed-icon-link',
       section: 'Alternative text',
       prompt: {
-        en: 'The clock icon is the only content of a link to the opening-hours page, so the link must have an accessible name, but it has none. Mark the line with the bug.',
-        da: 'Ur-ikonet er det eneste indhold i et link til åbningstiderne, så linket skal have et tilgængeligt navn, men det har ingen. Markér linjen med fejlen.',
+        en: 'The clock icon is the only content of this link to the opening-hours page. Mark the line where you would set the image’s text alternative so a screen reader can announce the link’s destination.',
+        da: 'Urikonet er det eneste indhold i linket til siden med åbningstider. Markér linjen, hvor du ville angive billedets alternative tekst, så en skærmlæser kan læse linkets destination op.',
       },
       code: '<a href="hours.html">\n    <img src="images/clock.svg" alt="" width="48" height="48">\n</a>',
       line: 2,
       language: 'html',
       explanation: {
-        en: 'Line 2 gives the only content of the link an empty alt, which removes it from the accessibility tree and leaves the link unnamed. An image-only link’s alt must describe the destination, for example "Opening hours".',
-        da: 'Linje 2 giver linkets eneste indhold en tom alt, hvilket fjerner det fra tilgængelighedstræet og efterlader linket uden navn. Et billedlinks alt skal beskrive målet, for eksempel "Opening hours".',
+        en: 'On line 2, change `alt=""` to `alt="Opening hours"`. The link gets its accessible name from the image’s alternative text. A separate option is to name the link directly with `aria-label` on `<a>`.',
+        da: 'På linje 2 ændres `alt=""` til `alt="Opening hours"`. Linket får sit tilgængelige navn fra billedets alternative tekst. Du kan også navngive linket direkte med `aria-label` på `<a>`.',
       },
     }),
 
@@ -225,8 +225,8 @@ export const pool: NotePool = {
       slug: 'alt-versus-caption',
       section: 'Figures and captions',
       prompt: {
-        en: 'A bridge photo sits in a figure with the caption "The bridge was restored in 2024." Which `alt` text serves the reader best?',
-        da: 'Et brofoto står i en figure med billedteksten "The bridge was restored in 2024." Hvilken `alt`-tekst hjælper læseren bedst?',
+        en: 'A photograph shows a stone bridge with three arches. The caption says "The bridge was restored in 2024." Which `alt` text conveys what the photo adds?',
+        da: 'Et foto viser en stenbro med tre buer. Billedteksten lyder "The bridge was restored in 2024." Hvilken `alt`-tekst formidler det, billedet tilføjer?',
       },
       options: [
         { en: '"A stone bridge with three arches"', da: '"A stone bridge with three arches"' },
@@ -260,7 +260,7 @@ export const pool: NotePool = {
     }),
 
     // Formats and file size
-    b.match({
+    { ...b.match({
       slug: 'format-uses',
       section: 'Formats and file size',
       prompt: {
@@ -277,6 +277,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'JPEG and AVIF suit photographs, PNG suits lossless graphics with transparency, WebP covers both photo and graphic use, and SVG is the vector format for icons, diagrams and logos.',
         da: 'JPEG og AVIF passer til fotografier, PNG til tabsløs grafik med gennemsigtighed, WebP dækker både foto og grafik, og SVG er vektorformatet til ikoner, diagrammer og logoer.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'format-uses.v2',
+      section: 'Formats and file size',
+      prompt: {
+        en: 'Match each choice of image format to its description.',
+        da: 'Match hvert valg af billedformat med den tilhørende beskrivelse.',
+      },
+      pairs: [
+        [{ en: 'JPEG', da: 'JPEG' }, { en: 'Common photo format with no support for transparency', da: 'Almindeligt fotoformat uden understøttelse af gennemsigtighed' }],
+        [{ en: 'PNG', da: 'PNG' }, { en: 'Raster format that uses only lossless compression and supports transparency', da: 'Rasterformat, der altid komprimerer tabsløst og understøtter gennemsigtighed' }],
+        [{ en: 'WebP and AVIF', da: 'WebP og AVIF' }, { en: 'Two newer raster formats that support lossy compression and transparency', da: 'To nyere rasterformater, der understøtter komprimering med tab og gennemsigtighed' }],
+        [{ en: 'SVG', da: 'SVG' }, { en: 'Vector format for scalable icons, diagrams and logos', da: 'Vektorformat til skalerbare ikoner, diagrammer og logoer' }],
+      ],
+      explanation: {
+        en: 'JPEG is common for photos and has no alpha channel. PNG compresses losslessly and supports transparency. WebP and AVIF can both use lossy compression for photos or graphics with transparency. SVG stores vector shapes, so they scale without losing sharpness.',
+        da: 'JPEG bruges ofte til fotos og har ingen alfakanal. PNG komprimerer tabsløst og understøtter gennemsigtighed. WebP og AVIF kan begge bruge komprimering med tab til fotos og grafik med gennemsigtighed. SVG gemmer vektorformer, så de kan skaleres uden at miste skarphed.',
       },
     }),
     b.single({
@@ -376,8 +394,8 @@ export const pool: NotePool = {
       slug: 'srcset-facts',
       section: '`srcset` and `sizes`',
       prompt: {
-        en: 'Is each statement about `srcset` and `sizes` true or false?',
-        da: 'Er hvert udsagn om `srcset` og `sizes` sandt eller falsk?',
+        en: 'An image uses width descriptors such as `400w` and `800w` in `srcset`. Which statements about `srcset` and `sizes` are true or false?',
+        da: 'Et billede bruger breddeangivelser som `400w` og `800w` i `srcset`. Hvilke udsagn om `srcset` og `sizes` er sande eller falske?',
       },
       rows: [
         [{ en: '`srcset` offers files with their actual pixel widths.', da: '`srcset` tilbyder filer med deres faktiske bredde i pixels.' }, 0],

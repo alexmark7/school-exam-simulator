@@ -156,8 +156,8 @@ export const pool: NotePool = {
       slug: 'missing-chart-alt',
       section: 'Images with Meaning',
       prompt: {
-        en: 'A screen reader may announce the file name "revenue.png" instead of the chart’s message. Mark the line with the bug.',
-        da: 'En skærmlæser kan læse filnavnet "revenue.png" i stedet for diagrammets budskab. Markér linjen med fejlen.',
+        en: 'The chart shows that revenue rose every quarter. Mark the line where you would add that information as the chart’s text alternative.',
+        da: 'Diagrammet viser, at omsætningen steg hvert kvartal. Markér linjen, hvor du ville tilføje den oplysning som diagrammets alternative tekst.',
       },
       code: '<figure>\n    <img src="revenue.png">\n    <figcaption>Revenue by quarter</figcaption>\n</figure>',
       language: 'html',
@@ -311,8 +311,8 @@ export const pool: NotePool = {
       slug: 'linked-image-facts',
       section: 'Linked Images',
       prompt: {
-        en: 'Is each statement about linked images true or false?',
-        da: 'Er hvert udsagn om billedlinks sandt eller falsk?',
+        en: 'These links get their accessible names from their contents. Is each statement about their images true or false?',
+        da: 'Linkene får deres tilgængelige navne fra deres indhold. Er hvert udsagn om billederne i linkene sandt eller falsk?',
       },
       rows: [
         [
@@ -330,8 +330,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'An image-only link takes its accessible name from the image alternative. An icon next to descriptive text is decoration and can be hidden with alt="". Repeating the visible text in the alt adds noise rather than clarity.',
-        da: 'Et link, der kun består af et billede, får sit tilgængelige navn fra billedets alternative tekst. Et ikon ved siden af beskrivende tekst er dekoration og kan skjules med alt="". At gentage den synlige tekst i alt-attributten skaber støj i stedet for klarhed.',
+        en: 'When a link gets its name from an image alone, the image’s `alt` should describe where the link goes. If visible link text already names the destination, a decorative icon can use `alt=""` to avoid repeating that text.',
+        da: 'Når et link kun får sit navn fra et billede, skal billedets `alt` beskrive, hvor linket fører hen. Hvis den synlige linktekst allerede angiver destinationen, kan et dekorativt ikon bruge `alt=""`, så teksten ikke gentages.',
       },
     }),
 

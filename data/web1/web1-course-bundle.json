@@ -41171,10 +41171,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "Which of these are good link practices? Select all that apply.",
-          "promptDa": "Hvilke af disse er god linkpraksis? Vælg alle, der passer.",
-          "explanation": "An anchor can wrap text, images and headings, but not another interactive control such as a link. An image-only link carries its name in alt, and important details belong in the visible text.",
-          "explanationDa": "Et a-element kan omgive tekst, billeder og overskrifter, men ikke en anden interaktiv kontrol som et link. Et link med kun et billede bærer sit navn i alt, og vigtige detaljer hører hjemme i den synlige tekst.",
+          "prompt": "Assume these links get their accessible names from their contents. Which of these are good link practices? Select all that apply.",
+          "promptDa": "Antag, at linkene får deres tilgængelige navne fra deres indhold. Hvilke af disse er god linkpraksis? Vælg alle, der passer.",
+          "explanation": "An anchor can wrap text, images and headings. It cannot contain another link. When an image supplies a link’s name, its `alt` describes the destination or purpose. Important details such as file type and size belong in visible text.",
+          "explanationDa": "Et a-element kan omgive tekst, billeder og overskrifter. Det må ikke indeholde et andet link. Når et billede giver linket dets navn, beskriver billedets `alt` destinationen eller formålet. Vigtige detaljer som filtype og størrelse hører hjemme i den synlige tekst.",
           "noteId": "web.html.09-links",
           "noteSection": "Link content and accessible names",
           "provenance": {
@@ -42132,10 +42132,10 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "The clock icon is the only content of a link to the opening-hours page, so the link must have an accessible name, but it has none. Mark the line with the bug.",
-          "promptDa": "Ur-ikonet er det eneste indhold i et link til åbningstiderne, så linket skal have et tilgængeligt navn, men det har ingen. Markér linjen med fejlen.",
-          "explanation": "Line 2 gives the only content of the link an empty alt, which removes it from the accessibility tree and leaves the link unnamed. An image-only link’s alt must describe the destination, for example \"Opening hours\".",
-          "explanationDa": "Linje 2 giver linkets eneste indhold en tom alt, hvilket fjerner det fra tilgængelighedstræet og efterlader linket uden navn. Et billedlinks alt skal beskrive målet, for eksempel \"Opening hours\".",
+          "prompt": "The clock icon is the only content of this link to the opening-hours page. Mark the line where you would set the image’s text alternative so a screen reader can announce the link’s destination.",
+          "promptDa": "Urikonet er det eneste indhold i linket til siden med åbningstider. Markér linjen, hvor du ville angive billedets alternative tekst, så en skærmlæser kan læse linkets destination op.",
+          "explanation": "On line 2, change `alt=\"\"` to `alt=\"Opening hours\"`. The link gets its accessible name from the image’s alternative text. A separate option is to name the link directly with `aria-label` on `<a>`.",
+          "explanationDa": "På linje 2 ændres `alt=\"\"` til `alt=\"Opening hours\"`. Linket får sit tilgængelige navn fra billedets alternative tekst. Du kan også navngive linket direkte med `aria-label` på `<a>`.",
           "noteId": "web.html.10-images",
           "noteSection": "Alternative text",
           "provenance": {
@@ -42493,8 +42493,8 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "A bridge photo sits in a figure with the caption \"The bridge was restored in 2024.\" Which `alt` text serves the reader best?",
-          "promptDa": "Et brofoto står i en figure med billedteksten \"The bridge was restored in 2024.\" Hvilken `alt`-tekst hjælper læseren bedst?",
+          "prompt": "A photograph shows a stone bridge with three arches. The caption says \"The bridge was restored in 2024.\" Which `alt` text conveys what the photo adds?",
+          "promptDa": "Et foto viser en stenbro med tre buer. Billedteksten lyder \"The bridge was restored in 2024.\" Hvilken `alt`-tekst formidler det, billedet tilføjer?",
           "explanation": "The caption already gives the visible context, so the alt describes the visual information that would otherwise be missing. Repeating the caption adds nothing, and \"Photo\" or the filename says nothing about the content.",
           "explanationDa": "Billedteksten giver allerede den synlige kontekst, så alt-teksten beskriver den visuelle information, der ellers ville mangle. At gentage billedteksten tilføjer intet, og \"Photo\" eller filnavnet siger intet om indholdet.",
           "noteId": "web.html.10-images",
@@ -42682,6 +42682,84 @@
               "fragment-3": "target-3",
               "fragment-4": "target-4",
               "fragment-5": "target-5"
+            }
+          },
+          "retired": true
+        },
+        {
+          "id": "web1.web.html.10-images.format-uses.v2",
+          "courseId": "web1",
+          "topics": [
+            "web1.html-fundamentals"
+          ],
+          "prompt": "Match each choice of image format to its description.",
+          "promptDa": "Match hvert valg af billedformat med den tilhørende beskrivelse.",
+          "explanation": "JPEG is common for photos and has no alpha channel. PNG compresses losslessly and supports transparency. WebP and AVIF can both use lossy compression for photos or graphics with transparency. SVG stores vector shapes, so they scale without losing sharpness.",
+          "explanationDa": "JPEG bruges ofte til fotos og har ingen alfakanal. PNG komprimerer tabsløst og understøtter gennemsigtighed. WebP og AVIF kan begge bruge komprimering med tab til fotos og grafik med gennemsigtighed. SVG gemmer vektorformer, så de kan skaleres uden at miste skarphed.",
+          "noteId": "web.html.10-images",
+          "noteSection": "Formats and file size",
+          "provenance": {
+            "source": "generated",
+            "note": "Original practice question written from the semester notes.",
+            "sourceRefs": [
+              "Semester 1 notes / Web/HTML/10 HTML Images.md"
+            ]
+          },
+          "type": "matching",
+          "fragments": [
+            {
+              "id": "fragment-1",
+              "label": "JPEG",
+              "labelDa": "JPEG"
+            },
+            {
+              "id": "fragment-2",
+              "label": "PNG",
+              "labelDa": "PNG"
+            },
+            {
+              "id": "fragment-3",
+              "label": "WebP and AVIF",
+              "labelDa": "WebP og AVIF"
+            },
+            {
+              "id": "fragment-4",
+              "label": "SVG",
+              "labelDa": "SVG"
+            }
+          ],
+          "targets": [
+            {
+              "id": "target-2",
+              "label": "Raster format that uses only lossless compression and supports transparency",
+              "labelDa": "Rasterformat, der altid komprimerer tabsløst og understøtter gennemsigtighed"
+            },
+            {
+              "id": "target-3",
+              "label": "Two newer raster formats that support lossy compression and transparency",
+              "labelDa": "To nyere rasterformater, der understøtter komprimering med tab og gennemsigtighed"
+            },
+            {
+              "id": "target-4",
+              "label": "Vector format for scalable icons, diagrams and logos",
+              "labelDa": "Vektorformat til skalerbare ikoner, diagrammer og logoer"
+            },
+            {
+              "id": "target-1",
+              "label": "Common photo format with no support for transparency",
+              "labelDa": "Almindeligt fotoformat uden understøttelse af gennemsigtighed"
+            }
+          ],
+          "oneToOne": true,
+          "grading": {
+            "mode": "matching",
+            "maxPoints": 1,
+            "partialCredit": true,
+            "expected": {
+              "fragment-1": "target-1",
+              "fragment-2": "target-2",
+              "fragment-3": "target-3",
+              "fragment-4": "target-4"
             }
           }
         },
@@ -42940,8 +43018,8 @@
           "topics": [
             "web1.html-fundamentals"
           ],
-          "prompt": "Is each statement about `srcset` and `sizes` true or false?",
-          "promptDa": "Er hvert udsagn om `srcset` og `sizes` sandt eller falsk?",
+          "prompt": "An image uses width descriptors such as `400w` and `800w` in `srcset`. Which statements about `srcset` and `sizes` are true or false?",
+          "promptDa": "Et billede bruger breddeangivelser som `400w` og `800w` i `srcset`. Hvilke udsagn om `srcset` og `sizes` er sande eller falske?",
           "explanation": "The browser chooses one suitable source using the rendered width, pixel density and other factors, so it does not download them all. `sizes` is a declaration for that choice, not a CSS width.",
           "explanationDa": "Browseren vælger én passende kilde ud fra den viste bredde, pixeltætheden og andre faktorer, så den downloader ikke dem alle. `sizes` er en erklæring til det valg, ikke en CSS-bredde.",
           "noteId": "web.html.10-images",
@@ -47203,8 +47281,8 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "A screen reader may announce the file name \"revenue.png\" instead of the chart’s message. Mark the line with the bug.",
-          "promptDa": "En skærmlæser kan læse filnavnet \"revenue.png\" i stedet for diagrammets budskab. Markér linjen med fejlen.",
+          "prompt": "The chart shows that revenue rose every quarter. Mark the line where you would add that information as the chart’s text alternative.",
+          "promptDa": "Diagrammet viser, at omsætningen steg hvert kvartal. Markér linjen, hvor du ville tilføje den oplysning som diagrammets alternative tekst.",
           "explanation": "Line 2 has no alt attribute, so assistive technology may fall back to the file name. The informative image needs an alt that states its message, such as \"Revenue rose every quarter\".",
           "explanationDa": "Linje 2 har ingen alt-attribut, så hjælpemidler kan falde tilbage på filnavnet. Det informative billede har brug for en alt, der angiver budskabet, for eksempel \"Omsætningen steg hvert kvartal\".",
           "noteId": "web.html.14-accessible-links-and-images",
@@ -47651,10 +47729,10 @@
           "topics": [
             "web1.web-accessibility"
           ],
-          "prompt": "Is each statement about linked images true or false?",
-          "promptDa": "Er hvert udsagn om billedlinks sandt eller falsk?",
-          "explanation": "An image-only link takes its accessible name from the image alternative. An icon next to descriptive text is decoration and can be hidden with alt=\"\". Repeating the visible text in the alt adds noise rather than clarity.",
-          "explanationDa": "Et link, der kun består af et billede, får sit tilgængelige navn fra billedets alternative tekst. Et ikon ved siden af beskrivende tekst er dekoration og kan skjules med alt=\"\". At gentage den synlige tekst i alt-attributten skaber støj i stedet for klarhed.",
+          "prompt": "These links get their accessible names from their contents. Is each statement about their images true or false?",
+          "promptDa": "Linkene får deres tilgængelige navne fra deres indhold. Er hvert udsagn om billederne i linkene sandt eller falsk?",
+          "explanation": "When a link gets its name from an image alone, the image’s `alt` should describe where the link goes. If visible link text already names the destination, a decorative icon can use `alt=\"\"` to avoid repeating that text.",
+          "explanationDa": "Når et link kun får sit navn fra et billede, skal billedets `alt` beskrive, hvor linket fører hen. Hvis den synlige linktekst allerede angiver destinationen, kan et dekorativt ikon bruge `alt=\"\"`, så teksten ikke gentages.",
           "noteId": "web.html.14-accessible-links-and-images",
           "noteSection": "Linked Images",
           "provenance": {
