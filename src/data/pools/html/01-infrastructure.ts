@@ -51,7 +51,7 @@ export const pool: NotePool = {
         da: 'IPv4-adresser består af fire tal fra 0 til 255, som 192.0.2.10. IPv6 bruger et større hexadecimalt adresseområde, som 2001:db8::10.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'dns-ip-facts',
       section: 'Addresses and DNS',
       prompt: {
@@ -80,6 +80,24 @@ export const pool: NotePool = {
         en: 'DNS translates names to address information; a hostname is a name, not an address, and the pages themselves live on web servers. A hostname may resolve to multiple addresses, and several sites may share one address.',
         da: 'DNS oversætter navne til adresseoplysninger; et værtsnavn er et navn, ikke en adresse, og selve siderne ligger på webservere. Et værtsnavn kan pege på flere adresser, og flere websteder kan dele én adresse.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'dns-ip-facts.v2',
+      section: 'Addresses and DNS',
+      prompt: {
+        en: 'A browser has no cached answer for www.example.com. DNS returns 203.0.113.42, and the answer is cached for the next request. For each statement, choose True or False.',
+        da: 'En browser har intet cachet svar for www.example.com. DNS returnerer 203.0.113.42, og svaret caches til den næste forespørgsel. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The hostname www.example.com is itself an IP address.', da: 'Værtsnavnet www.example.com er i sig selv en IP-adresse.' }, 1],
+        [{ en: 'The same hostname can resolve to more than one address.', da: 'Det samme værtsnavn kan pege på mere end én adresse.' }, 0],
+        [{ en: 'The DNS answer 203.0.113.42 is the web page content.', da: 'DNS-svaret 203.0.113.42 er websidens indhold.' }, 1],
+        [{ en: 'Another website can share the address 203.0.113.42.', da: 'Et andet websted kan dele adressen 203.0.113.42.' }, 0],
+      ],
+      explanation: {
+        en: 'The hostname is a name, and DNS returns the address 203.0.113.42, not the page. A name may have several addresses, and several sites may share one address. The cached answer avoids a new DNS lookup on the next request.',
+        da: 'Værtsnavnet er et navn, og DNS returnerer adressen 203.0.113.42, ikke siden. Et navn kan have flere adresser, og flere websteder kan dele én adresse. Det cachede svar undgår et nyt DNS-opslag ved næste forespørgsel.',
+      },
     }),
     b.match({
       slug: 'resolver-chain',
@@ -107,8 +125,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'The resolver can ask root, top-level-domain, and authoritative name servers in turn, and then caches the answer so the next lookup can reuse it.',
-        da: 'Resolveren kan spørge root-, topdomæne- og autoritative navneservere én ad gangen og derefter cache svaret, så det næste opslag kan genbruge det.',
+        en: 'The root server points the resolver to the .com top-level-domain servers. The top-level-domain server points to the authoritative server for example.com, which holds the address. The resolver caches that answer so the next lookup can reuse it.',
+        da: 'Root-serveren peger resolveren videre mod .com-topdomæneserverne. Topdomæneserveren peger på den autoritative server for example.com, som har adressen. Resolveren cacher svaret, så det næste opslag kan genbruge det.',
       },
     }),
     b.single({
@@ -154,7 +172,7 @@ export const pool: NotePool = {
         da: 'Data rejser i pakker, som hver indeholder adresseringsinformation og en del af dataene. Rammer er switchens enhed inden for et lokalt netværk, ikke den form, data har på tværs af internettet.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'device-roles',
       section: 'Moving Data',
       prompt: {
@@ -186,8 +204,26 @@ export const pool: NotePool = {
         en: 'A switch forwards frames within a local network. A router forwards IP packets between networks. An ISP connects customers to other networks. A home router often combines a router, a switch and a Wi-Fi access point.',
         da: 'En switch videresender rammer i et lokalt netværk. En router videresender IP-pakker mellem netværk. En internetudbyder forbinder kunder med andre netværk. En hjemmerouter kombinerer ofte en router, en switch og et Wi-Fi-adgangspunkt.',
       },
+    }), retired: true },
+    b.match({
+      slug: 'device-roles.v2',
+      section: 'Moving Data',
+      prompt: {
+        en: 'A laptop sends a request through a home router, an ISP and a router at the host. Match each device to what it does on that path.',
+        da: 'En bærbar computer sender en forespørgsel gennem en hjemmerouter, en internetudbyder og en router hos hosten. Match hver enhed med det, den gør på den vej.',
+      },
+      pairs: [
+        [{ en: 'Switch', da: 'Switch' }, { en: 'Forwards frames within the local network using MAC addresses', da: 'Videresender rammer i det lokale netværk via MAC-adresser' }],
+        [{ en: 'Router', da: 'Router' }, { en: 'Forwards IP packets between networks', da: 'Videresender IP-pakker mellem netværk' }],
+        [{ en: 'ISP', da: 'Udbyder (ISP)' }, { en: 'Connects the home network to other networks', da: 'Forbinder hjemmenetværket med andre netværk' }],
+        [{ en: 'Home router', da: 'Hjemmerouter' }, { en: 'Often combines routing, switching and a Wi-Fi access point in one device', da: 'Kombinerer ofte routing, switching og et Wi-Fi-adgangspunkt i én enhed' }],
+      ],
+      explanation: {
+        en: 'The switch forwards frames inside the local network. The router forwards IP packets between networks, the ISP connects the home network to other networks, and the home router often combines routing, switching and Wi-Fi.',
+        da: 'Switchen videresender rammer i det lokale netværk. Routeren videresender IP-pakker mellem netværk, internetudbyderen forbinder hjemmenetværket med andre netværk, og hjemmerouteren kombinerer ofte routing, switching og Wi-Fi.',
+      },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'tcp-quic-statements',
       section: 'Moving Data',
       prompt: {
@@ -207,6 +243,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Reliability and ordering are what TCP adds; HTTP/3 instead builds on QUIC over UDP. Switches forward frames inside a local network; routers forward packets between networks.',
         da: 'Pålidelighed og rækkefølge er det, TCP tilføjer; HTTP/3 bygger i stedet på QUIC over UDP. Switches videresender rammer inden for et lokalt netværk; routere videresender pakker mellem netværk.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'tcp-quic-statements.v2',
+      section: 'Moving Data',
+      prompt: {
+        en: 'The two requests below target the same page. Which statements are correct? Select all that apply.',
+        da: 'De to forespørgsler nedenfor henter samme side. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: 'HTTP/1.1 over TCP:\nGET /about.html HTTP/1.1\nHost: example.com\n\nHTTP/3 over QUIC/UDP:\nGET /about.html HTTP/3\nHost: example.com',
+      language: 'html',
+      options: [
+        { en: 'TCP supplies a reliable, ordered byte stream.', da: 'TCP leverer en pålidelig, ordnet strøm af bytes.' },
+        { en: 'HTTP/3 uses QUIC over UDP.', da: 'HTTP/3 bruger QUIC over UDP.' },
+        { en: 'The internet itself guarantees that packets arrive in the right order.', da: 'Internettet garanterer selv, at pakkerne ankommer i rigtig rækkefølge.' },
+        { en: 'A switch forwards IP packets between networks.', da: 'En switch videresender IP-pakker mellem netværk.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The HTTP/1.1 exchange runs over TCP, which supplies reliability and ordering. HTTP/3 instead runs over QUIC over UDP. The internet does not guarantee ordering, and switches forward frames inside a local network rather than IP packets between networks.',
+        da: 'HTTP/1.1-udvekslingen kører over TCP, som giver pålidelighed og rækkefølge. HTTP/3 kører i stedet over QUIC over UDP. Internettet garanterer ikke rækkefølgen, og switches videresender rammer i et lokalt netværk, ikke IP-pakker mellem netværk.',
       },
     }),
     b.single({
@@ -240,7 +297,7 @@ export const pool: NotePool = {
         da: 'Klienten anmoder om en ressource, serveren behandler anmodningen og returnerer et svar, og billedet er ressourcen, der identificeres af sin URL.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'web-vs-internet',
       section: 'Moving Data',
       prompt: {
@@ -264,10 +321,29 @@ export const pool: NotePool = {
         en: 'The internet is the network of connected networks; the web is one service that uses it to exchange resources between browsers and servers. Email and online games are internet services too.',
         da: 'Internettet er netværket af forbundne netværk; webbet er én tjeneste, der bruger det til at udveksle ressourcer mellem browsere og servere. E-mail og onlinespil er også internettjenester.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'web-vs-internet.v2',
+      section: 'Moving Data',
+      prompt: {
+        en: 'A student opens a page in a browser, sends a message in an email client and joins an online game. All three use the same internet connection. Which statement is correct?',
+        da: 'En studerende åbner en side i en browser, sender en besked i en mailklient og deltager i et onlinespil. Alle tre bruger samme internetforbindelse. Hvilket udsagn er korrekt?',
+      },
+      options: [
+        { en: 'Email and online games also use the internet, but they are not necessarily part of the web.', da: 'E-mail og onlinespil bruger også internettet, men de er ikke nødvendigvis en del af webbet.' },
+        { en: 'The internet and the web are two names for the same thing.', da: 'Internettet og webbet er to navne for det samme.' },
+        { en: 'The web is the network of connected networks; the internet is a service on it.', da: 'Webbet er netværket af forbundne netværk; internettet er en tjeneste på det.' },
+        { en: 'Only browsers and web servers use the internet.', da: 'Kun browsere og webservere bruger internettet.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The internet is the network of connected networks. The web is one service that exchanges resources between browsers and servers; email and online games are other internet services. The browser, mail client and game all use the internet, but only the page is part of the web.',
+        da: 'Internettet er netværket af forbundne netværk. Webbet er én tjeneste, der udveksler ressourcer mellem browsere og servere; e-mail og onlinespil er andre internettjenester. Browseren, mailklienten og spillet bruger alle internettet, men kun siden er en del af webbet.',
+      },
     }),
 
     // HTTP and HTTPS
-    b.single({
+    { ...b.single({
       slug: 'https-adds-tls',
       section: 'HTTP and HTTPS',
       prompt: {
@@ -287,6 +363,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'HTTP defines requests and responses; HTTPS protects that same exchange using TLS, with encryption, integrity and server authentication through certificates.',
         da: 'HTTP definerer anmodninger og svar; HTTPS beskytter den samme udveksling ved hjælp af TLS og tilbyder kryptering, integritet og serverautentificering via certifikater.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'https-adds-tls.v2',
+      section: 'HTTP and HTTPS',
+      prompt: {
+        en: 'A login page is reachable over both http://example.com/login and https://example.com/login. On the HTTP version, a café Wi-Fi operator can read the password. On the HTTPS version, the request is encrypted and the server presents a certificate. What does HTTPS add?',
+        da: 'En loginside kan nås både på http://example.com/login og https://example.com/login. På HTTP-versionen kan operatøren af caféens Wi-Fi læse adgangskoden. På HTTPS-versionen er forespørgslen krypteret, og serveren viser et certifikat. Hvad tilføjer HTTPS?',
+      },
+      options: [
+        { en: 'TLS protection: encryption, integrity and server authentication', da: 'TLS-beskyttelse: kryptering, integritet og serverautentificering' },
+        { en: 'A faster way of sending the same requests', da: 'En hurtigere måde at sende de samme anmodninger på' },
+        { en: 'A new addressing scheme for the web', da: 'Et nyt adresseringsskema til webbet' },
+        { en: 'Larger web pages with more content', da: 'Større websider med mere indhold' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'HTTP defines the request and response, while HTTPS wraps that exchange in TLS. TLS encrypts the password, protects integrity and uses the certificate to authenticate the server. It does not make the request faster, change addressing or enlarge the page.',
+        da: 'HTTP definerer forespørgslen og svaret, mens HTTPS pakker udvekslingen ind i TLS. TLS krypterer adgangskoden, beskytter integriteten og bruger certifikatet til at autentificere serveren. Det gør ikke forespørgslen hurtigere, ændrer ikke adresseringen og gør ikke siden større.',
       },
     }),
     b.multi({
@@ -340,7 +435,7 @@ export const pool: NotePool = {
         da: 'HTTPS beskytter forbindelsen mellem browser og server. En uærlig side kan også bruge HTTPS, så hængelåsen siger intet om indholdet eller ejeren.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'http-terms',
       section: 'HTTP and HTTPS',
       prompt: {
@@ -364,6 +459,23 @@ export const pool: NotePool = {
       explanation: {
         en: 'HTTP defines requests and responses. TLS protects that exchange with encryption, integrity and server authentication, and the certificate is what authenticates the server.',
         da: 'HTTP definerer anmodninger og svar. TLS beskytter udvekslingen med kryptering, integritet og serverautentificering, og certifikatet er det, der autentificerer serveren.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'http-terms.v2',
+      section: 'HTTP and HTTPS',
+      prompt: {
+        en: 'The browser opens https://example.com/about.html. The TLS handshake presents example.com’s certificate, then the HTTP request GET /about.html is sent. Match each term to its role in that exchange.',
+        da: 'Browseren åbner https://example.com/about.html. TLS-håndtrykket viser certifikatet for example.com, og derefter sendes HTTP-forespørgslen GET /about.html. Match hvert begreb med dets rolle i udvekslingen.',
+      },
+      pairs: [
+        [{ en: 'HTTP', da: 'HTTP' }, { en: 'Defines the request and response messages', da: 'Definerer forespørgsels- og svarmeddelelserne' }],
+        [{ en: 'TLS', da: 'TLS' }, { en: 'Encrypts and authenticates the connection', da: 'Krypterer og autentificerer forbindelsen' }],
+        [{ en: 'Certificate', da: 'Certifikat' }, { en: 'Identifies the server during the TLS handshake', da: 'Identificerer serveren under TLS-håndtrykket' }],
+      ],
+      explanation: {
+        en: 'HTTP supplies the request and response messages, such as GET /about.html. TLS protects the connection with encryption and authentication, and the certificate identifies example.com during the TLS handshake.',
+        da: 'HTTP leverer forespørgsels- og svarmeddelelserne, fx GET /about.html. TLS beskytter forbindelsen med kryptering og autentificering, og certifikatet identificerer example.com under TLS-håndtrykket.',
       },
     }),
 
@@ -449,7 +561,7 @@ export const pool: NotePool = {
         da: 'Et intranet begrænser adgangen til en organisation. Et extranet udvider adgangen til udvalgte eksterne partnere. Et offentligt websted er åbent for alle på internettet.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'hosting-facts',
       section: 'Hosting and Content Delivery',
       prompt: {
@@ -477,6 +589,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'A web host serves the resources, and a CDN spreads them across multiple servers so requests are handled nearer to users. An intranet is closed to outsiders; an extranet opens selected access to partners.',
         da: 'En webhost serverer ressourcerne, og et CDN fordeler dem på flere servere, så anmodninger håndteres tættere på brugerne. Et intranet er lukket for udefrakommende; et extranet åbner udvalgt adgang for partnere.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'hosting-facts.v2',
+      section: 'Hosting and Content Delivery',
+      prompt: {
+        en: 'A company runs an intranet for staff, an extranet order portal for selected suppliers and a public catalogue. Its images are served by a CDN, while the pages come from one web host. For each statement, choose True or False.',
+        da: 'En virksomhed kører et intranet for medarbejderne, en extranet-ordreportal for udvalgte leverandører og et offentligt katalog. Billederne serveres via et CDN, mens siderne kommer fra én webhost. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The web host serves the site’s resources.', da: 'Webhosten serverer webstedets ressourcer.' }, 0],
+        [{ en: 'The CDN serves every request from one central server.', da: 'CDN’et serverer hver forespørgsel fra én central server.' }, 1],
+        [{ en: 'The intranet is open to everyone on the internet.', da: 'Intranettet er åbent for alle på internettet.' }, 1],
+        [{ en: 'The extranet gives selected outside partners access.', da: 'Extranettet giver udvalgte eksterne partnere adgang.' }, 0],
+      ],
+      explanation: {
+        en: 'The web host serves the pages, while the CDN spreads image requests across servers nearer to users. The intranet is restricted to staff; the extranet opens selected access to suppliers or partners.',
+        da: 'Webhosten serverer siderne, mens CDN’et fordeler billedforespørgsler på servere tættere på brugerne. Intranettet er begrænset til medarbejderne; extranettet åbner udvalgt adgang for leverandører eller partnere.',
       },
     }),
   ],

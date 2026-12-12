@@ -12,8 +12,8 @@ export const pool: NotePool = {
       slug: 'static-offsets-ignored',
       section: '`static`',
       prompt: {
-        en: 'Where does the label appear, and what happens to the space it occupies?',
-        da: 'Hvor vises labelen, og hvad sker der med den plads, den optager?',
+        en: 'The `.label` element uses the rule below. Where does it appear, and what happens to the space it occupies?',
+        da: 'Elementet `.label` bruger reglen nedenfor. Hvor vises det, og hvad sker der med den plads, det optager?',
       },
       code: '.label {\n    position: static;\n    top: 2rem;\n    left: 3rem;\n}',
       language: 'css',
@@ -37,11 +37,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`static` is the default. Offsets such as `top` and `left` do not apply, so the box stays exactly where normal flow puts it.',
-        da: '`static` er standarden. Forskydninger som `top` og `left` gælder ikke, så boksen bliver præcis, hvor normalflowet placerer den.',
+        en: '`static` is the default. Offsets such as `top` and `left` do not apply, so `.label` stays exactly where normal flow puts it and keeps its original space.',
+        da: '`static` er standarden. Forskydninger som `top` og `left` gælder ikke, så `.label` bliver præcis, hvor normalflowet placerer den, og beholder sin oprindelige plads.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'static-z-index',
       section: '`static`',
       prompt: {
@@ -70,6 +70,25 @@ export const pool: NotePool = {
         en: 'Static boxes ignore offsets and normally ignore `z-index`, but flex and grid items are exceptions. They still take part in painting order.',
         da: 'Statiske bokse ignorerer forskydninger og normalt også `z-index`, men flex- og grid-elementer er undtagelser. De indgår stadig i painting order.',
       },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'static-z-index.v2',
+      section: '`static`',
+      prompt: {
+        en: 'A page uses `.box { position: static; z-index: 10; }`, `.row { display: flex; }` and `.card { position: static; z-index: 5; }`; `.card` is a child of `.row`. Classify each statement about stacking and painting.',
+        da: 'En side bruger `.box { position: static; z-index: 10; }`, `.row { display: flex; }` og `.card { position: static; z-index: 5; }`; `.card` er et barn af `.row`. Klassificér hvert udsagn om stacking og painting.',
+      },
+      rows: [
+        [{ en: '`z-index: 10` on `.box` does not raise it above a positioned sibling.', da: '`z-index: 10` på `.box` hæver den ikke over en positioneret søskende.' }, 0],
+        [{ en: '`.card` is a flex item, so its `z-index: 5` participates in stacking.', da: '`.card` er et flex-element, så dens `z-index: 5` deltager i stacking.' }, 0],
+        [{ en: 'Static boxes still participate in painting order.', da: 'Statiske bokse deltager stadig i painting order.' }, 0],
+        [{ en: 'A static box is removed from painting order unless it has `z-index`.', da: 'En statisk boks fjernes fra painting order, medmindre den har `z-index`.' }, 1],
+      ],
+      explanation: {
+        en: '`.box` is an ordinary static box, not a flex or grid item, so `z-index: 10` has no stacking effect. `.card` is a flex item, which is an exception: `z-index` works without positioning. Static boxes are still painted in normal flow order; they are not removed from painting.',
+        da: '`.box` er en almindelig statisk boks, ikke et flex- eller grid-element, så `z-index: 10` har ingen stacking-effekt. `.card` er et flex-element, hvilket er en undtagelse: `z-index` virker uden positionering. Statiske bokse tegnes stadig i normalflowets rækkefølge; de fjernes ikke fra painting.',
+      },
     }),
 
     // relative
@@ -77,8 +96,8 @@ export const pool: NotePool = {
       slug: 'relative-neighbours',
       section: '`relative`',
       prompt: {
-        en: 'The label is moved two rem down and one rem right. What happens to the boxes after it?',
-        da: 'Labelen flyttes to rem ned og én rem til højre. Hvad sker der med boksene efter den?',
+        en: '`.label` is moved two rem down and one rem right by the rule below. What happens to the sibling boxes that follow it?',
+        da: '`.label` flyttes to rem ned og én rem til højre af reglen nedenfor. Hvad sker der med de søskendebokse, der følger efter den?',
       },
       code: '.label {\n    position: relative;\n    top: 2rem;\n    left: 1rem;\n}',
       language: 'css',
@@ -102,8 +121,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A relatively positioned box keeps its place in flow, and its offsets move only the painted box. Neighbours are not pushed aside, so overlap is possible.',
-        da: 'En relativt positioneret boks beholder sin plads i flowet, og forskydningerne flytter kun den tegnede boks. Naboer skubbes ikke, så overlap er muligt.',
+        en: 'A relatively positioned box keeps its place in flow, and its offsets move only the painted box. The following siblings stay where normal flow put them, so `.label` can overlap them.',
+        da: 'En relativt positioneret boks beholder sin plads i flowet, og forskydningerne flytter kun den tegnede boks. De følgende søskende bliver, hvor normalflowet placerede dem, så `.label` kan overlappe dem.',
       },
     }),
     b.single({
@@ -211,7 +230,7 @@ export const pool: NotePool = {
         da: 'Mærket bruger `.card` som containing block. Begge forfædre etablerer et containing block med position: relative, men `.card` er tættest på mærket.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'padding-box-reference',
       section: '`absolute` and containing blocks',
       prompt: {
@@ -229,8 +248,30 @@ export const pool: NotePool = {
         en: 'For a block ancestor the containing block is formed by its padding box, so padding is included in the reference. The content box would exclude the padding.',
         da: 'For en blokforfader dannes containing blocket af dens padding-boks, så padding er med i referencen. Indholdsboksen ville udelukke padding.',
       },
-    }),
+    }), retired: true },
+
     b.single({
+      slug: 'padding-box-reference.v2',
+      section: '`absolute` and containing blocks',
+      prompt: {
+        en: 'The card’s padding box is 20rem wide. The badge is absolutely positioned with `right: 10%`. From which box is the 10% measured, and how far is the badge’s right edge from that box’s right edge?',
+        da: 'Kortets padding-boks er 20rem bred. Badge-elementet er absolut positioneret med `right: 10%`. Fra hvilken boks måles de 10%, og hvor langt er badge-elementets højre kant fra den boks’ højre kant?',
+      },
+      code: '.card {\n    position: relative;\n    padding: 2rem;\n}\n.badge {\n    position: absolute;\n    top: 0;\n    right: 10%;\n}',
+      language: 'css',
+      options: [
+        { en: 'The padding box; 2rem inside its right edge.', da: 'Padding-boksen; 2rem inden for dens højre kant.' },
+        { en: 'The content box; 1.6rem inside its right edge.', da: 'Indholdsboksen; 1,6rem inden for dens højre kant.' },
+        { en: 'The viewport; 10% of the viewport width from the viewport edge.', da: 'Viewporten; 10% af viewportens bredde fra viewportens kant.' },
+        { en: 'The badge’s own box; 10% of the badge width from its own right edge.', da: 'Badge-elementets egen boks; 10% af badge-bredden fra dens egen højre kant.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'For an absolutely positioned child of a block ancestor, the containing block is the ancestor’s padding box. 10% of the 20rem padding box is 2rem, measured inward from the padding-box right edge; the 2rem padding is part of that reference, not subtracted from it.',
+        da: 'For et absolut positioneret barn af en blokforfader er containing blocket forfaderens padding-boks. 10% af padding-boksen på 20rem er 2rem, målt indad fra padding-boksens højre kant; paddingen på 2rem er en del af referencen og trækkes ikke fra.',
+      },
+    }),
+    { ...b.single({
       slug: 'no-positioned-ancestor',
       section: '`absolute` and containing blocks',
       prompt: {
@@ -259,6 +300,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Without a containing block ancestor, the box uses the initial containing block, which scrolls with the document. That differs from `fixed`, which normally tracks the viewport.',
         da: 'Uden en forfader som containing block bruger boksen det initiale containing block, som ruller med dokumentet. Det adskiller sig fra `fixed`, der normalt følger viewporten.',
+      },
+    }), retired: true },
+
+    b.single({
+      slug: 'no-positioned-ancestor.v2',
+      section: '`absolute` and containing blocks',
+      prompt: {
+        en: 'In the markup below, no ancestor of `.badge` is positioned or establishes a containing block. Where is the badge placed, and how does it scroll?',
+        da: 'I markupen nedenfor er ingen forfader til `.badge` positioneret eller etablerer et containing block. Hvor placeres badge-elementet, og hvordan ruller det?',
+      },
+      code: '<body>\n    <main>\n        <span class="badge">New</span>\n    </main>\n</body>\n\n<style>\n    .badge {\n        position: absolute;\n        top: 0;\n        left: 0;\n    }\n</style>',
+      language: 'html',
+      options: [
+        { en: 'Against the initial containing block at the document origin; it scrolls with the page.', da: 'Mod det initiale containing block ved dokumentets oprindelse; det ruller med siden.' },
+        { en: 'Against the viewport, so it stays fixed while the page scrolls.', da: 'Mod viewporten, så det står stille, mens siden ruller.' },
+        { en: 'Against `<main>` because it is the nearest block ancestor.', da: 'Mod `<main>`, fordi det er den nærmeste blokforfader.' },
+        { en: 'Nowhere; it is not rendered until an ancestor is positioned.', da: 'Ingen steder; det vises ikke, før en forfader er positioneret.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'With no positioned or containing-block ancestor, the box uses the initial containing block at the document origin, which scrolls with the document. That differs from `position: fixed`, which normally tracks the viewport. A plain block ancestor such as `<main>` is not a containing block for this box.',
+        da: 'Uden en positioneret forfader eller en forfader, der etablerer et containing block, bruger boksen det initiale containing block ved dokumentets oprindelse, som ruller med dokumentet. Det adskiller sig fra `position: fixed`, der normalt følger viewporten. En almindelig blokforfader som `<main>` er ikke et containing block for denne boks.',
       },
     }),
     b.matrix({
@@ -365,7 +428,7 @@ export const pool: NotePool = {
         da: '`left: 50%` placerer værktøjstippets venstre kant midt på udløseren. `translate` flytter det en halv egen bredde tilbage, så det ligger midt over udløseren. `bottom` giver en afstand på 0.5rem over udløseren.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'percentage-reference-differs',
       section: 'Percentage offsets and transforms',
       prompt: {
@@ -394,6 +457,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'A percentage offset resolves against the containing block, whereas a translate percentage resolves against the element’s own transform reference box. The same number therefore measures different things.',
         da: 'En procentforskydning løses mod containing blocket, mens en translate-procent løses mod elementets egen transform-referenceboks. Det samme tal måler derfor forskellige ting.',
+      },
+    }), retired: true },
+
+    b.single({
+      slug: 'percentage-reference-differs.v2',
+      section: 'Percentage offsets and transforms',
+      prompt: {
+        en: 'The tooltip is 8rem wide and the trigger is 20rem wide. What do the two `50%` values measure, and where does the tooltip end up?',
+        da: 'Værktøjstippet er 8rem bredt, og udløseren er 20rem bred. Hvad måler de to `50%`-værdier, og hvor ender værktøjstippet?',
+      },
+      code: '.trigger {\n    position: relative;\n}\n.tooltip {\n    position: absolute;\n    left: 50%;\n    translate: -50% 0;\n}',
+      language: 'css',
+      options: [
+        { en: '`left: 50%` is 10rem from the trigger’s left edge; `translate: -50%` moves 4rem left, centring the tooltip.', da: '`left: 50%` er 10rem fra udløserens venstre kant; `translate: -50%` flytter 4rem til venstre og centrerer værktøjstippet.' },
+        { en: 'Both are 10rem; the tooltip’s left edge ends at the trigger’s midpoint.', da: 'Begge er 10rem; værktøjstippets venstre kant ender ved udløserens midtpunkt.' },
+        { en: 'Both are 4rem; the tooltip shrinks to half its width.', da: 'Begge er 4rem; værktøjstippet krymper til halv bredde.' },
+        { en: '`left: 50%` is 4rem from the tooltip’s left edge; `translate` is 10rem.', da: '`left: 50%` er 4rem fra værktøjstippets venstre kant; `translate` er 10rem.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A percentage offset resolves against the containing block: 50% of the 20rem trigger is 10rem. A translate percentage resolves against the element’s own box: 50% of the 8rem tooltip is 4rem, so the tooltip’s left edge moves back to 6rem and the 8rem tooltip is centred over the trigger.',
+        da: 'En procentforskydning løses mod containing blocket: 50% af udløseren på 20rem er 10rem. En translate-procent løses mod elementets egen boks: 50% af værktøjstippet på 8rem er 4rem, så værktøjstippets venstre kant flyttes tilbage til 6rem, og det 8rem brede tip er centreret over udløseren.',
       },
     }),
     b.single({
@@ -591,7 +676,7 @@ export const pool: NotePool = {
         da: 'En sticky boks er begrænset af sit containing block og skal have plads at bevæge sig på indeni. Et element, der er lige så højt som sin forælder, har næsten ingen bevægelsesplads.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'sticky-scroll-container',
       section: '`sticky`',
       prompt: {
@@ -622,6 +707,25 @@ export const pool: NotePool = {
       explanation: {
         en: '`overflow: auto`, `scroll` and `hidden` can establish the scroll container, but `clip` does not. Sticky stays within its containing block, and the viewport works without an extra ancestor.',
         da: '`overflow: auto`, `scroll` og `hidden` kan etablere scroll-containeren, men `clip` gør det ikke. Sticky bliver inden for sit containing block, og viewporten virker uden en ekstra forfader.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'sticky-scroll-container.v2',
+      section: '`sticky`',
+      prompt: {
+        en: 'A table of contents uses `position: sticky; top: 1rem;` and sits inside `.panel { height: 20rem; overflow: auto; }`. Classify each statement about its sticky behaviour.',
+        da: 'En indholdsfortegnelse bruger `position: sticky; top: 1rem;` og ligger inde i `.panel { height: 20rem; overflow: auto; }`. Klassificér hvert udsagn om dens sticky-adfærd.',
+      },
+      rows: [
+        [{ en: '`.panel` becomes the scroll container even if it never visibly scrolls.', da: '`.panel` bliver scroll-containeren, selv om den aldrig ruller synligt.' }, 0],
+        [{ en: 'The sticky box is constrained by `.panel`’s bounds.', da: 'Den sticky boks er begrænset af `.panel`s grænser.' }, 0],
+        [{ en: 'Changing `.panel` to `overflow: clip` would also create a scroll container.', da: 'Ændring af `.panel` til `overflow: clip` ville også oprette en scroll-container.' }, 1],
+        [{ en: 'With no extra scrolling ancestor, viewport scrolling can be the reference.', da: 'Uden en ekstra rullende forfader kan viewport-rulning være referencen.' }, 0],
+      ],
+      explanation: {
+        en: '`overflow: auto` makes `.panel` a scroll container even when it never visibly scrolls, and the sticky box stays within that container’s bounds. `overflow: clip` does not create a scroll container. If no ancestor scrolls, the viewport can be the reference.',
+        da: '`overflow: auto` gør `.panel` til en scroll-container, selv når den aldrig ruller synligt, og den sticky boks bliver inden for containerens grænser. `overflow: clip` opretter ikke en scroll-container. Hvis ingen forfader ruller, kan viewporten være referencen.',
       },
     }),
 

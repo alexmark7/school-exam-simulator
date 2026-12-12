@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.02-browser-developer-tools';
 const b = poolBuilder('web1', noteId, ['web1.web-foundations']);
@@ -8,7 +11,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Elements and Styles
-    b.multi({
+    retire(b.multi({
       slug: 'open-devtools',
       section: 'Elements and Styles',
       prompt: {
@@ -26,8 +29,8 @@ export const pool: NotePool = {
         en: 'F12, Ctrl+Shift+I and the Inspect command open the developer tools. Ctrl+U shows the page source instead.',
         da: 'F12, Ctrl+Shift+I og Inspect-kommandoen åbner developer tools. Ctrl+U viser i stedet sidens kildekode.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'elements-panel-content',
       section: 'Elements and Styles',
       prompt: {
@@ -57,7 +60,7 @@ export const pool: NotePool = {
         en: 'Elements shows the parsed, possibly modified DOM. The original file on disk is not what the panel displays.',
         da: 'Elements viser den parsede, muligvis ændrede DOM – ikke den oprindelige fil på disken.',
       },
-    }),
+    })),
     b.single({
       slug: 'crossed-out-declaration',
       section: 'Elements and Styles',
@@ -120,7 +123,7 @@ export const pool: NotePool = {
         da: 'Ændringen gælder den aktuelle side. Når du genindlæser, bruger browseren den oprindelige CSS igen.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'computed-view',
       section: 'Elements and Styles',
       prompt: {
@@ -138,8 +141,8 @@ export const pool: NotePool = {
         en: 'Styles lists the rules that match the element. Computed shows the resolved value, including any inheritance or unit conversion.',
         da: 'Styles viser de regler, der matcher elementet. Computed viser den beregnede værdi efter eventuel nedarvning eller omregning af enheder.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'box-model-parts',
       section: 'Elements and Styles',
       prompt: {
@@ -160,7 +163,7 @@ export const pool: NotePool = {
         en: 'The box model visualises content, padding, border, and margin. Outline is drawn outside the box and is not one of its four layers.',
         da: 'Boxmodellen viser content, padding, border og margin. Outline tegnes uden for boksen og er ikke et af dens fire lag.',
       },
-    }),
+    })),
     b.matrix({
       slug: 'styles-panel-facts',
       section: 'Elements and Styles',
@@ -271,7 +274,7 @@ export const pool: NotePool = {
         da: 'Linket med fil og linje springer til kildeplaceringen i Sources, hvor du kan undersøge koden. Det reparerer eller genindlæser ikke noget.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'console-content',
       section: 'Console',
       prompt: {
@@ -289,10 +292,10 @@ export const pool: NotePool = {
         en: 'The Console shows logged values and uncaught errors. To inspect an element’s CSS rules or a response’s headers directly, use Styles or Network, respectively.',
         da: 'Console viser loggede værdier og fejl, der ikke bliver fanget. Brug Styles til at se et elements CSS-regler og Network til at se et svars headere.',
       },
-    }),
+    })),
 
     // Sources
-    b.single({
+    retire(b.single({
       slug: 'breakpoint-purpose',
       section: 'Sources',
       prompt: {
@@ -319,7 +322,7 @@ export const pool: NotePool = {
         en: 'A breakpoint pauses the program at a chosen line and exposes the current variables and call stack. It does not edit or reload the file.',
         da: 'Et breakpoint sætter programmet på pause ved en valgt linje og viser de aktuelle variabler og kaldstakken. Det ændrer eller genindlæser ikke filen.',
       },
-    }),
+    })),
     b.single({
       slug: 'paused-variables',
       section: 'Sources',
@@ -439,7 +442,7 @@ export const pool: NotePool = {
         da: 'En vellykket anmodning kan stadig returnere forkert indhold, så body og Content-Type er vigtige. En 200 siger kun, at anmodningen lykkedes.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'network-recorded-details',
       section: 'Network',
       prompt: {
@@ -458,7 +461,7 @@ export const pool: NotePool = {
         en: 'Network records requests with their URLs, status codes, headers, bodies, and timing. Box dimensions and local variables live in other panels.',
         da: 'Network registrerer anmodninger med URL, statuskode, headere, svarindhold og timing. Boxmål og lokale variabler findes i andre paneler.',
       },
-    }),
+    })),
     b.categorise({
       slug: 'stepping-actions',
       section: 'Sources',
@@ -523,7 +526,7 @@ export const pool: NotePool = {
         da: 'Device-toolbar\'en ændrer viewport og emulerer nogle enhedsfunktioner, men den gengiver ikke enhver adfærd fra en rigtig telefon.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'storage-panel',
       section: 'Device Toolbar and Storage',
       prompt: {
@@ -541,7 +544,7 @@ export const pool: NotePool = {
         en: 'The Application or Storage panel shows cookies, local storage, and session storage for the selected site, and changes there affect that site\'s data.',
         da: 'Application- eller Storage-panelet viser cookies, local storage og session storage for det valgte websted, og ændringer påvirker det websteds data.',
       },
-    }),
+    })),
     b.matrix({
       slug: 'device-storage-facts',
       section: 'Device Toolbar and Storage',
@@ -576,6 +579,128 @@ export const pool: NotePool = {
       explanation: {
         en: 'The toolbar emulates a viewport and some features, not an entire phone. Storage changes apply to the selected site, not to other sites.',
         da: 'Toolbar\'en emulerer en viewport og nogle funktioner, ikke en hel telefon. Ændringer i Storage gælder det valgte websted, ikke andre websteder.',
+      },
+    }),
+    b.single({
+      slug: 'box-model-width',
+      section: 'Elements and Styles',
+      prompt: {
+        en: 'The rule above applies to .card. In the Elements box model, what is the total border-box width?',
+        da: 'Reglen ovenfor gælder for .card. Hvad er den samlede border-box-bredde i Elements\' boxmodel?',
+      },
+      code: '<style>\n  .card {\n    width: 100px;\n    padding: 10px;\n    border: 5px solid #333;\n    box-sizing: content-box;\n  }\n</style>\n\n<div class="card">Total</div>',
+      language: 'html',
+      options: [
+        { en: '100px', da: '100px' },
+        { en: '120px', da: '120px' },
+        { en: '130px', da: '130px' },
+        { en: '150px', da: '150px' },
+      ],
+      answer: 2,
+      explanation: {
+        en: 'With content-box, width is the content layer. Padding adds 10px on each side (20px) and the border adds 5px on each side (10px), so the border box is 100 + 20 + 10 = 130px.',
+        da: 'Med content-box er width indholdslaget. Padding lægger 10px til på hver side (20px), og border lægger 5px til på hver side (10px), så border-boxen er 100 + 20 + 10 = 130px.',
+      },
+    }),
+    b.single({
+      slug: 'breakpoint-paused-values',
+      section: 'Sources',
+      prompt: {
+        en: 'A breakpoint is set on the return line. When execution pauses there, which statement is true?',
+        da: 'Der er sat et breakpoint på return-linjen. Når udførelsen stopper der, hvilket udsagn er så sandt?',
+      },
+      code: 'function finalPrice(price) {\n    const discount = 0.2;\n    return price * (1 - discount);\n}\n\nconst total = finalPrice(100);\nconsole.log(total);',
+      options: [
+        { en: 'discount is 0.2 and the call stack shows finalPrice called from the top-level script', da: 'discount er 0,2, og kaldstakken viser finalPrice kaldt fra topniveauet' },
+        { en: 'discount is undefined because the const is not initialized until after the return', da: 'discount er undefined, fordi const ikke initialiseres før efter return' },
+        { en: 'The breakpoint runs the function and logs 80 without pausing', da: 'Breakpointet kører funktionen og logger 80 uden at stoppe' },
+        { en: 'price is 80 because the argument has already been multiplied', da: 'price er 80, fordi argumentet allerede er blevet ganget' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A line breakpoint pauses before the return statement runs. discount is already 0.2, price is still 100, and the call stack shows the call from the top-level script. The multiplication happens when execution resumes.',
+        da: 'Et breakpoint på linjen stopper, før return-sætningen kører. discount er allerede 0,2, price er stadig 100, og kaldstakken viser kaldet fra topniveauet. Multiplikationen sker, når udførelsen fortsætter.',
+      },
+    }),
+    b.single({
+      slug: 'computed-view-resolved-colour',
+      section: 'Elements and Styles',
+      prompt: {
+        en: 'Both rules match the paragraph. Which view reports the final text colour, and what is it?',
+        da: 'Begge regler matcher afsnittet. Hvilken visning rapporterer den endelige tekstfarve, og hvilken er den?',
+      },
+      code: '<style>\n  .message { color: rebeccapurple; }\n  #intro { color: black; }\n</style>\n\n<p id="intro" class="message">Hello</p>',
+      language: 'html',
+      options: [
+        { en: 'Computed — black', da: 'Computed — sort' },
+        { en: 'Styles — rebeccapurple', da: 'Styles — rebeccapurple' },
+        { en: 'Computed — rebeccapurple', da: 'Computed — rebeccapurple' },
+        { en: 'Elements — black', da: 'Elements — sort' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The ID selector #intro wins specificity, so the resolved colour is black. Computed shows the value after the cascade; Styles lists the matching rules instead.',
+        da: 'ID-selektoren #intro vinder i specificitet, så den endelige farve er sort. Computed viser værdien efter cascaden; Styles viser i stedet de matchende regler.',
+      },
+    }),
+    b.single({
+      slug: 'console-output-and-error',
+      section: 'Console',
+      prompt: {
+        en: 'The page has no element with id missing. It runs this script. Without typing commands, what does the Console show?',
+        da: 'Siden har intet element med id\'et missing. Den kører dette script. Uden at indtaste kommandoer, hvad viser Console så?',
+      },
+      code: 'const status = document.querySelector("#missing");\nconsole.log(2 + 3);\nstatus.textContent = "Ready";',
+      options: [
+        { en: '5, then a TypeError because status is null', da: '5 og derefter en TypeError, fordi status er null' },
+        { en: '5 only', da: 'Kun 5' },
+        { en: 'A TypeError only', da: 'Kun en TypeError' },
+        { en: 'Nothing', da: 'Intet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The first line logs 5. querySelector finds no element and returns null, so setting textContent on null throws a TypeError.',
+        da: 'Den første linje logger 5. querySelector finder intet element og returnerer null, så det kaster en TypeError at sætte textContent på null.',
+      },
+    }),
+    b.single({
+      slug: 'elements-panel-live-dom',
+      section: 'Elements and Styles',
+      prompt: {
+        en: 'A script changes the paragraph. Which panel shows the new text, and what is it?',
+        da: 'Et script ændrer afsnittet. Hvilket panel viser den nye tekst, og hvad er den?',
+      },
+      code: '<p id="status">Waiting</p>\n<script>\n    document.querySelector("#status").textContent = "Ready";\n</script>',
+      language: 'html',
+      options: [
+        { en: 'Elements — Ready', da: 'Elements — Ready' },
+        { en: 'Sources — Waiting', da: 'Sources — Waiting' },
+        { en: 'Network — Ready', da: 'Network — Ready' },
+        { en: 'Console — Waiting', da: 'Console — Waiting' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Elements shows the parsed DOM, including changes made by scripts. The script has replaced Waiting with Ready, while Sources still shows the original file.',
+        da: 'Elements viser den parsede DOM, inklusive ændringer lavet af scripts. Scriptet har erstattet Waiting med Ready, mens Sources stadig viser den oprindelige fil.',
+      },
+    }),
+    b.single({
+      slug: 'network-request-row',
+      section: 'Network',
+      prompt: {
+        en: 'The page looks unstyled. Network shows a request for styles.css with status 404, type stylesheet, size 0 B. Which detail identifies the problem?',
+        da: 'Siden ser ustylet ud. Network viser en anmodning om styles.css med status 404, type stylesheet og størrelse 0 B. Hvilken detalje identificerer problemet?',
+      },
+      options: [
+        { en: 'Status 404', da: 'Status 404' },
+        { en: 'The file name styles.css', da: 'Filnavnet styles.css' },
+        { en: 'The type stylesheet', da: 'Typen stylesheet' },
+        { en: 'The size 0 B', da: 'Størrelsen 0 B' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '404 means Not Found: the server could not find styles.css at that URL. The 0 B size is a consequence of the missing response, not the cause.',
+        da: '404 betyder Not Found: serveren kunne ikke finde styles.css på den URL. Størrelsen 0 B er en konsekvens af det manglende svar, ikke årsagen.',
       },
     }),
   ],

@@ -8,7 +8,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Caption and headers
-    b.single({
+    { ...b.single({
       slug: 'caption-placement',
       section: 'Caption and headers',
       prompt: {
@@ -26,8 +26,30 @@ export const pool: NotePool = {
         en: 'Put caption first inside table. It gives the table a name that assistive technology can associate with it.',
         da: 'Sæt caption først i table. Det giver tabellen et navn, som hjælpemidler kan knytte til tabellen.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'caption-placement.v2',
+      section: 'Caption and headers',
+      prompt: {
+        en: 'The caption is after the thead in the table below. Which statement describes the required placement?',
+        da: 'Billedteksten står efter thead i tabellen nedenfor. Hvilket udsagn beskriver den krævede placering?',
+      },
+      code: '<table>\n    <thead>\n        <tr><th scope="col">Day</th><th scope="col">Room</th></tr>\n    </thead>\n    <caption>Room availability</caption>\n    <tbody>\n        <tr><th scope="row">Monday</th><td>Closed</td></tr>\n    </tbody>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'The caption belongs directly inside table, before the other content.', da: 'Billedteksten hører direkte inde i table, før det øvrige indhold.' },
+        { en: 'The caption belongs inside the first tr, before the th cells.', da: 'Billedteksten hører inde i den første tr, før th-cellerne.' },
+        { en: 'The caption belongs directly before the table element.', da: 'Billedteksten hører direkte før table-elementet.' },
+        { en: 'The caption belongs inside the thead group.', da: 'Billedteksten hører inde i thead-gruppen.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A caption is the table\'s name and must be the first child of table, before thead, tbody or rows. A heading outside the table is not associated with it in the same way.',
+        da: 'En caption er tabellens navn og skal være det første barn af table, før thead, tbody eller rækker. En overskrift uden for tabellen knyttes ikke til den på samme måde.',
+      },
     }),
-    b.matrix({
+
+    { ...b.matrix({
       slug: 'caption-header-facts',
       section: 'Caption and headers',
       prompt: {
@@ -44,8 +66,31 @@ export const pool: NotePool = {
         en: 'A caption is optional; when present, it names the table. Use th for actual headers, and remember that borders are a CSS choice, so tables do not automatically display a grid.',
         da: 'En caption er valgfri; når den er der, navngiver den tabellen. Brug th til rigtige headere, og husk at kanter er et CSS-valg, så tabeller ikke automatisk viser en gitterlinje.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'caption-header-facts.v2',
+      section: 'Caption and headers',
+      prompt: {
+        en: 'The table below uses a caption and header cells. Which statements are correct? Select all that apply.',
+        da: 'Tabellen nedenfor bruger en caption og header-celler. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<table>\n    <caption>Room availability</caption>\n    <tr><th scope="col">Day</th><th scope="col">Room</th></tr>\n    <tr><th scope="row">Monday</th><td>Closed</td></tr>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'The caption names the table.', da: 'Caption navngiver tabellen.' },
+        { en: 'A caption is required for every table.', da: 'En caption er påkrævet for enhver tabel.' },
+        { en: 'scope="col" identifies a column header.', da: 'scope="col" angiver en kolonneheader.' },
+        { en: 'scope="row" identifies a row header.', da: 'scope="row" angiver en rækkeheader.' },
+        { en: 'The table shows a visible grid by default.', da: 'Tabellen viser et synligt gitter som standard.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'The caption names the table, scope="col" marks column headers, and scope="row" marks the row header. A caption is optional, and borders are a CSS choice, so the table does not automatically show a grid.',
+        da: 'Caption navngiver tabellen, scope="col" markerer kolonneheadere, og scope="row" markerer rækkeheaderen. En caption er valgfri, og kanter er et CSS-valg, så tabellen viser ikke automatisk et gitter.',
+      },
     }),
-    b.single({
+
+    { ...b.single({
       slug: 'id-headers-for-complex',
       section: 'Caption and headers',
       prompt: {
@@ -63,7 +108,29 @@ export const pool: NotePool = {
         en: 'If scope cannot describe a complex cell’s headers, give each header an id. List those IDs in the data cell’s headers attribute so assistive technology can identify the relevant headers.',
         da: 'Hvis scope ikke kan beskrive, hvilke overskrifter der hører til en celle, så giv hver overskrift et id. Angiv disse id’er i datacellens headers-attribut, så hjælpemidler kan finde de relevante overskrifter.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'id-headers-for-complex.v2',
+      section: 'Caption and headers',
+      prompt: {
+        en: 'The 09:00 cell needs explicit header associations. Which headers value lists its row header and its two column headers?',
+        da: '09:00-cellen har brug for eksplicitte header-forbindelser. Hvilken headers-værdi angiver dens rækkeheader og dens to kolonneheadere?',
+      },
+      code: '<table>\n    <tr>\n        <th id="room" rowspan="2">Room</th>\n        <th id="morning" colspan="2">Morning</th>\n    </tr>\n    <tr>\n        <th id="open">Opens</th>\n        <th id="close">Closes</th>\n    </tr>\n    <tr>\n        <th id="room-a" scope="row">Room A</th>\n        <td id="open-a">09:00</td>\n        <td>10:00</td>\n    </tr>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'headers="room-a morning open"', da: 'headers="room-a morning open"' },
+        { en: 'headers="room-a"', da: 'headers="room-a"' },
+        { en: 'headers="morning open"', da: 'headers="morning open"' },
+        { en: 'headers="room"', da: 'headers="room"' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The row header is room-a. The column group header is morning, and the column header above the cell is open. Listing all three IDs in headers lets assistive technology identify the row and both column headers for the 09:00 cell.',
+        da: 'Rækkeheaderen er room-a. Kolonnegruppens header er morning, og kolonneheaderen over cellen er open. Når alle tre id\'er står i headers, kan hjælpemidler finde både rækken og de to kolonneheadere for 09:00-cellen.',
+      },
     }),
+
     b.bug({
       slug: 'bold-td-instead-of-th',
       section: 'Caption and headers',
@@ -95,7 +162,7 @@ export const pool: NotePool = {
         da: 'scope="row" markerer en rækkeheader, ligesom scope="col" markerer en kolonneheader.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'table-anatomy-groups',
       section: 'Caption and headers',
       prompt: {
@@ -121,7 +188,28 @@ export const pool: NotePool = {
         en: 'th and td are cells; tr and the row groups thead, tbody and tfoot organise rows; caption names the table while colgroup and col identify columns.',
         da: 'th og td er celler; tr og rækkegrupperne thead, tbody og tfoot organiserer rækker; caption navngiver tabellen, mens colgroup og col identificerer kolonner.',
       },
+    }), retired: true },
+    b.match({
+      slug: 'table-anatomy-groups.v2',
+      section: 'Caption and headers',
+      prompt: {
+        en: 'The fragments below come from a real table. Match each fragment with its role.',
+        da: 'Fragmenterne nedenfor kommer fra en rigtig tabel. Match hvert fragment med dets rolle.',
+      },
+      pairs: [
+        [{ code: '<th scope="col">Day</th>' }, { en: 'A column header cell', da: 'En kolonneheader-celle' }],
+        [{ code: '<td>09:00</td>' }, { en: 'A data cell', da: 'En datacelle' }],
+        [{ code: '<tr>...</tr>' }, { en: 'A row', da: 'En række' }],
+        [{ code: '<tbody>...</tbody>' }, { en: 'A body row group', da: 'En rækkegruppe til tabelkroppen' }],
+        [{ code: '<caption>Room availability</caption>' }, { en: 'The table\'s name', da: 'Tabellens navn' }],
+        [{ code: '<colgroup><col></colgroup>' }, { en: 'A column definition group', da: 'En gruppe med kolonnedefinitioner' }],
+      ],
+      explanation: {
+        en: 'th is a header cell, td a data cell, and tr one row. tbody groups the body rows, caption names the table, and colgroup with col defines columns. None of these is interchangeable with the others.',
+        da: 'th er en header-celle, td en datacelle, og tr én række. tbody grupperer tabelkroppens rækker, caption navngiver tabellen, og colgroup med col definerer kolonner. Ingen af dem kan uden videre erstattes af de andre.',
+      },
     }),
+
 
     // Row groups
     b.single({
@@ -143,7 +231,7 @@ export const pool: NotePool = {
         da: 'Browsere kan indsætte et tbody-element i DOM\'en, når kildens rækker er skrevet direkte inde i table.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'row-group-roles',
       section: 'Row groups',
       prompt: {
@@ -160,7 +248,23 @@ export const pool: NotePool = {
         en: 'thead, tbody and tfoot group header, body and summary rows; caption sits directly inside table and names it.',
         da: 'thead, tbody og tfoot grupperer header-, tabelkrops- og opsummeringsrækker; caption står direkte inde i table og navngiver den.',
       },
+    }), retired: true },
+    b.bug({
+      slug: 'row-group-roles.v2',
+      section: 'Row groups',
+      prompt: {
+        en: 'The total row belongs in a tfoot group, not with the body rows. Mark the line that places it in the wrong group.',
+        da: 'Total-rækken hører i en tfoot-gruppe, ikke sammen med tabelkroppens rækker. Markér den linje, der placerer den i den forkerte gruppe.',
+      },
+      code: '<table>\n    <caption>Order total</caption>\n    <thead>\n        <tr><th scope="col">Item</th><th scope="col">Cost</th></tr>\n    </thead>\n    <tbody>\n        <tr><th scope="row">Tea</th><td>20 kr.</td></tr>\n        <tr><th scope="row">Total</th><td>20 kr.</td></tr>\n    </tbody>\n</table>',
+      line: 8,
+      language: 'html',
+      explanation: {
+        en: 'tbody groups the body rows, while tfoot groups summary rows such as a total. The Total row on line 8 is inside tbody; move it into a tfoot group after the body rows.',
+        da: 'tbody grupperer tabelkroppens rækker, mens tfoot grupperer opsummeringsrækker som en total. Total-rækken på linje 8 står inde i tbody; flyt den til en tfoot-gruppe efter tabelkroppens rækker.',
+      },
     }),
+
     b.single({
       slug: 'why-row-groups',
       section: 'Row groups',
@@ -203,7 +307,7 @@ export const pool: NotePool = {
         da: 'colspan="2" får cellen til at fylde to kolonner; celler dækket af et span gentages ikke i de berørte rækker.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'rowspan-covered-cell',
       section: '`colspan` and `rowspan`',
       prompt: {
@@ -221,7 +325,29 @@ export const pool: NotePool = {
         en: 'rowspan="2" makes the day cell occupy two rows, so the following row starts directly with its data cells; covered cells are not repeated.',
         da: 'rowspan="2" får dag-cellen til at fylde to rækker, så næste række starter direkte med sine dataceller; dækkede celler gentages ikke.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'rowspan-covered-cell.v2',
+      section: '`colspan` and `rowspan`',
+      prompt: {
+        en: 'The table below uses rowspan="2" for Tuesday. Which row must the source write next?',
+        da: 'Tabellen nedenfor bruger rowspan="2" til Tuesday. Hvilken række skal kilden skrive derefter?',
+      },
+      code: '<table>\n    <caption>Room availability</caption>\n    <thead>\n        <tr><th scope="col">Day</th><th scope="col">Room A</th><th scope="col">Room B</th></tr>\n    </thead>\n    <tbody>\n        <tr><th scope="rowgroup" rowspan="2">Tuesday</th><td>09:00</td><td>10:00</td></tr>\n        <!-- next row -->\n    </tbody>\n</table>',
+      language: 'html',
+      options: [
+        { en: '<tr><td>14:00</td><td>15:00</td></tr>', da: '<tr><td>14:00</td><td>15:00</td></tr>' },
+        { en: '<tr><th scope="rowgroup">Tuesday</th><td>14:00</td><td>15:00</td></tr>', da: '<tr><th scope="rowgroup">Tuesday</th><td>14:00</td><td>15:00</td></tr>' },
+        { en: '<tr><td>14:00</td><td>15:00</td><td>16:00</td></tr>', da: '<tr><td>14:00</td><td>15:00</td><td>16:00</td></tr>' },
+        { en: '<tr><th scope="row">Tuesday</th><td>14:00</td><td>15:00</td></tr>', da: '<tr><th scope="row">Tuesday</th><td>14:00</td><td>15:00</td></tr>' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The Tuesday header already occupies the day column in both rows. Repeating it creates an extra cell and shifts the data. The next row starts directly with its two data cells: 14:00 and 15:00.',
+        da: 'Tuesday-overskriften fylder allerede dag-kolonnen i begge rækker. Hvis den gentages, opstår der en ekstra celle, og dataene forskydes. Den næste række starter direkte med sine to dataceller: 14:00 og 15:00.',
+      },
     }),
+
     b.typed({
       slug: 'write-colspan',
       section: '`colspan` and `rowspan`',
@@ -293,7 +419,7 @@ export const pool: NotePool = {
     }),
 
     // Column groups
-    b.single({
+    { ...b.single({
       slug: 'col-set-width',
       section: 'Column groups',
       prompt: {
@@ -311,8 +437,30 @@ export const pool: NotePool = {
         en: 'colgroup and col identify columns for a limited set of CSS properties, including width and background; they do not wrap cells.',
         da: 'colgroup og col identificerer kolonner for en begrænset mængde CSS-egenskaber, herunder width og background; de omslutter ikke celler.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'col-set-width.v2',
+      section: 'Column groups',
+      prompt: {
+        en: 'Which statement about the second column in the table below is correct?',
+        da: 'Hvilket udsagn om den anden kolonne i tabellen nedenfor er korrekt?',
+      },
+      code: '<style>\n    .capacity { width: 8rem; background: #f5f5f5; }\n</style>\n<table>\n    <caption>Room capacities</caption>\n    <colgroup>\n        <col>\n        <col class="capacity">\n    </colgroup>\n    <tr><th scope="col">Room</th><th scope="col">Seats</th></tr>\n    <tr><th scope="row">A</th><td>20</td></tr>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'The capacity class on the second col can set its width and background.', da: 'Klassen capacity på den anden col kan sætte dens bredde og baggrund.' },
+        { en: 'The col wraps the second column\'s td cells.', da: 'Col omslutter den anden kolonnes td-celler.' },
+        { en: 'A width attribute on tr sets the column width.', da: 'En width-attribut på tr sætter kolonnebredden.' },
+        { en: 'thead sets widths for all columns.', da: 'Thead sætter bredder for alle kolonner.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'colgroup and col identify columns for a limited set of styles, including width and background, but they do not wrap cells. A tr or thead does not set individual column widths in this way.',
+        da: 'colgroup og col identificerer kolonner for en begrænset mængde stilarter, herunder bredde og baggrund, men de omslutter ikke celler. En tr eller thead sætter ikke enkelte kolonnebredder på denne måde.',
+      },
     }),
-    b.matrix({
+
+    { ...b.matrix({
       slug: 'col-facts',
       section: 'Column groups',
       prompt: {
@@ -330,10 +478,33 @@ export const pool: NotePool = {
         en: 'A col can set a column background. A cell or row background can cover it. Cells are not children of col, so they do not inherit its text colour. Use scope="colgroup" on a header for a column group.',
         da: 'Et col-element kan angive kolonnens baggrund. En celle- eller rækkebaggrund kan dække den. Cellerne ligger ikke inde i col og arver derfor ikke dets tekstfarve. Brug scope="colgroup" på en overskrift for en kolonnegruppe.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'col-facts.v2',
+      section: 'Column groups',
+      prompt: {
+        en: 'The table and CSS below use a colgroup. Which statements are correct? Select all that apply.',
+        da: 'Tabellen og CSS\'en nedenfor bruger en colgroup. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<style>\n    .capacity { background: #f5f5f5; }\n    col { color: red; }\n</style>\n<table>\n    <caption>Room capacities</caption>\n    <colgroup>\n        <col>\n        <col class="capacity">\n    </colgroup>\n    <tr><th scope="col">Room</th><th scope="col">Seats</th></tr>\n    <tr><th scope="row">A</th><td>20</td></tr>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'col elements can set a column background.', da: 'col-elementer kan sætte en kolonnes baggrund.' },
+        { en: 'Text colour set on col flows down to the td cells.', da: 'Tekstfarve sat på col flyder ned i td-cellerne.' },
+        { en: 'colgroup wraps the cells of its columns.', da: 'Colgroup omslutter sine kolonners celler.' },
+        { en: 'A cell\'s own background can cover the column background.', da: 'En celles egen baggrund kan dække kolonnens baggrund.' },
+        { en: 'scope="colgroup" identifies a header for a column group.', da: 'scope="colgroup" angiver en header for en kolonnegruppe.' },
+      ],
+      answers: [0, 3, 4],
+      explanation: {
+        en: 'A col can set a column background, and a cell or row background can cover it. Cells are not children of col, so they do not inherit its text colour. Use scope="colgroup" on a header for a column group.',
+        da: 'En col kan angive en kolonnes baggrund, og en celle- eller rækkebaggrund kan dække den. Cellerne ligger ikke inde i col og arver derfor ikke dets tekstfarve. Brug scope="colgroup" på en header for en kolonnegruppe.',
+      },
     }),
 
+
     // Borders and narrow layouts
-    b.single({
+    { ...b.single({
       slug: 'border-collapse-effect',
       section: 'Borders and narrow layouts',
       prompt: {
@@ -351,7 +522,29 @@ export const pool: NotePool = {
         en: 'border-collapse: collapse joins adjacent borders; border-spacing instead controls gaps when the borders use the separate model.',
         da: 'border-collapse: collapse sammenføjer tilstødende kanter; border-spacing styrer i stedet mellemrummene, når kanterne bruger den separate model.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'border-collapse-effect.v2',
+      section: 'Borders and narrow layouts',
+      prompt: {
+        en: 'Two adjacent cells each have a 1px border. With the CSS below, what appears between them?',
+        da: 'To tilstødende celler har hver en 1px-kant. Med CSS\'en nedenfor, hvad vises der mellem dem?',
+      },
+      code: 'table {\n    border-collapse: collapse;\n}\n\nth, td {\n    border: 1px solid #333;\n}',
+      language: 'css',
+      options: [
+        { en: 'One shared 1px border.', da: 'Én fælles 1px-kant.' },
+        { en: 'Two 1px borders separated by a gap.', da: 'To 1px-kanter adskilt af et mellemrum.' },
+        { en: 'No border at all.', da: 'Ingen kant overhovedet.' },
+        { en: 'A 2px border on each side.', da: 'En 2px-kant på hver side.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'border-collapse: collapse joins adjacent borders, so the two 1px borders become one shared border. border-spacing controls gaps only when the separate border model is used.',
+        da: 'border-collapse: collapse sammenføjer tilstødende kanter, så de to 1px-kanter bliver én fælles kant. border-spacing styrer kun mellemrum, når den separate kantmodel bruges.',
+      },
     }),
+
     b.typed({
       slug: 'write-border-spacing',
       section: 'Borders and narrow layouts',

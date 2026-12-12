@@ -70,7 +70,8 @@ export const pool: NotePool = {
         da: 'Hierarki signalerer, hvilket indhold der betyder mest — her den primære handling. En bevidst forskel i størrelse, vægt eller kontrast får den til at skille sig ud.',
       },
     }),
-    b.matrix({
+    // Retired: duplicates the four tool-purpose pairs in hierarchy-tool-jobs.
+    { ...b.matrix({
       slug: 'hierarchy-tools-true-false',
       section: 'Visual Hierarchy',
       prompt: {
@@ -99,7 +100,7 @@ export const pool: NotePool = {
         en: 'Size and weight, spacing, contrast, and position and alignment all help show which elements are most important.',
         da: 'Størrelse og vægt, mellemrum, kontrast samt placering og justering hjælper alle med at vise, hvilke elementer der er vigtigst.',
       },
-    }),
+    }), retired: true },
     b.match({
       slug: 'hierarchy-tool-jobs',
       section: 'Visual Hierarchy',
@@ -213,7 +214,8 @@ export const pool: NotePool = {
         da: 'Elementer tæt sammen opfattes som hørende sammen: mellemrummet på 0.4rem forbinder label og kontrol, mens 1.5rem adskiller hele felter.',
       },
     }),
-    b.annotate({
+    // Retired: same code and answer as two-gaps; the annotation adds no new knowledge.
+    { ...b.annotate({
       slug: 'gap-annotations',
       section: 'Grouping and Alignment',
       prompt: {
@@ -235,9 +237,10 @@ export const pool: NotePool = {
         en: 'Closeness signals relatedness: the small gap belongs to the label and its input, the large one to the distance between fields.',
         da: 'Nærhed signalerer sammenhæng: det lille mellemrum hører til label og input, det store til afstanden mellem felterne.',
       },
-    }),
+    }), retired: true },
 
-    b.multi({
+    // Retired: options 1-2 were paraphrases of the same fix and both were required; replaced by label-input-distance.v2.
+    { ...b.multi({
       slug: 'label-input-distance',
       section: 'Grouping and Alignment',
       prompt: {
@@ -266,6 +269,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'Closeness signals relatedness: keep the label–input gap small and the gap between fields large. Equal or misplaced distances hide which label belongs to which input.',
         da: 'Nærhed signalerer sammenhæng: hold mellemrummet mellem label og input lille og mellemrummet mellem felterne stort. Ens eller forkerte afstande skjuler, hvilken label der hører til hvilket input.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'label-input-distance.v2',
+      section: 'Grouping and Alignment',
+      prompt: {
+        en: 'In the form below, users read the City label as belonging to the Postcode field above it. Which changes help them see what belongs together? Select all that apply.',
+        da: 'I formularen nedenfor tror brugerne, at City-labelen hører til Postcode-feltet ovenover. Hvilke ændringer gør det tydeligere, hvad der hører sammen? Vælg alle, der passer.',
+      },
+      code: '<div class="field">\n    <label for="postcode">Postcode</label>\n    <input id="postcode" name="postcode">\n</div>\n<div class="field">\n    <label for="city">City</label>\n    <input id="city" name="city">\n</div>',
+      language: 'html',
+      options: [
+        {
+          en: 'Keep each label nearer its own input than to the next field.',
+          da: 'Hold hver label tættere på sit eget input end på det næste felt.',
+        },
+        {
+          en: 'Add a shared visual grouping cue, such as a border or background around each label-input pair.',
+          da: 'Tilføj et fælles visuelt grupperingssignal, for eksempel en kant eller baggrund omkring hvert label-input-par.',
+        },
+        {
+          en: 'Put a large gap between label and input so the label clearly belongs to the field below.',
+          da: 'Sæt et stort mellemrum mellem label og input, så labelen tydeligt hører til feltet nedenunder.',
+        },
+        {
+          en: 'Use one gap size throughout, so the form looks consistent.',
+          da: 'Brug samme mellemrum overalt, så formularen ser ensartet ud.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'Closeness and a shared visual container both group a label with its input. A large label-input gap, or one uniform gap everywhere, hides which label belongs to which input.',
+        da: 'Nærhed og en fælles visuel ramme grupperer både label og input. Et stort mellemrum mellem label og input eller samme mellemrum overalt skjuler, hvilken label der hører til hvilket input.',
       },
     }),
     b.single({
@@ -327,13 +363,47 @@ export const pool: NotePool = {
     }),
 
     // Typography and Colour
-    b.single({
+    // Retired: the ch declaration was inline-only; replaced by sixty-five-ch.v2.
+    { ...b.single({
       slug: 'sixty-five-ch',
       section: 'Typography and Colour',
       prompt: {
         en: 'What does `max-inline-size: 65ch` give a reading column?',
         da: 'Hvad giver `max-inline-size: 65ch` en læsespalte?',
       },
+      options: [
+        {
+          en: 'A font-relative measure for the line length; it does not guarantee exactly 65 characters on every line.',
+          da: 'Et skriftafhængigt mål for linjelængden; det garanterer ikke præcis 65 tegn på hver linje.',
+        },
+        {
+          en: 'A hard limit of exactly 65 characters on every line.',
+          da: 'En hård grænse på præcis 65 tegn på hver linje.',
+        },
+        {
+          en: 'A minimum width of 65 percent of the container.',
+          da: 'En minimumsbredde på 65 procent af containeren.',
+        },
+        {
+          en: 'A line height of 1.65 for comfortable reading.',
+          da: 'En linjehøjde på 1.65 til behagelig læsning.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The ch unit is relative to the current font, so the number of characters that fit varies; 65ch is a font-relative measure, not a per-line guarantee.',
+        da: 'Enheden ch er relativ til den aktuelle skrift, så antallet af tegn, der bliver plads til, varierer; 65ch er et skriftrelateret mål, ikke en garanti pr. linje.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'sixty-five-ch.v2',
+      section: 'Typography and Colour',
+      prompt: {
+        en: 'The rule below caps a reading column at `65ch`. What does that cap give the column?',
+        da: 'Reglen nedenfor begrænser en læsespalte til `65ch`. Hvad giver det loft læsespalten?',
+      },
+      code: '.reading {\n    max-inline-size: 65ch;\n    line-height: 1.5;\n}',
+      language: 'css',
       options: [
         {
           en: 'A font-relative measure for the line length; it does not guarantee exactly 65 characters on every line.',
@@ -563,7 +633,8 @@ export const pool: NotePool = {
         da: 'Feedback forklarer systemets aktuelle tilstand; uden et synligt resultat kan brugeren ikke se, hvad der skete.',
       },
     }),
-    b.match({
+    // Retired: same three feedback outcomes as visible-results.
+    { ...b.match({
       slug: 'feedback-examples',
       section: 'Consistency and Feedback',
       prompt: {
@@ -588,6 +659,6 @@ export const pool: NotePool = {
         en: "Each visible result says something different about the system's state: working, registered, finished.",
         da: 'Hvert synligt resultat siger noget forskelligt om systemets tilstand: i gang, registreret, færdig.',
       },
-    }),
+    }), retired: true },
   ],
 };

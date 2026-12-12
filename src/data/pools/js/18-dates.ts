@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.18-dates';
 const b = poolBuilder('web1', noteId, ['web1.js-dates-regex-timers']);
@@ -123,7 +126,7 @@ export const pool: NotePool = {
     }),
 
     // Getters and setters
-    b.matrix({
+    retire(b.matrix({
       slug: 'getter-ranges',
       section: 'Getters and setters',
       prompt: {
@@ -140,6 +143,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'Months and weekdays count from 0, while the day of the month and hours start at 1 and 0 respectively. January is month 0, not 1.',
         da: 'Måneder og ugedage tælles fra 0, mens dag i måneden og timer starter på henholdsvis 1 og 0. Januar er måned 0, ikke 1.',
+      },
+    })),
+    b.output({
+      slug: 'utc-getter-trace',
+      section: 'Getters and setters',
+      prompt: {
+        en: 'Give the four logged values in order.',
+        da: 'Giv de fire loggede værdier i rækkefølge.',
+      },
+      code: 'const date = new Date("2026-11-09T12:30:00Z");\nconsole.log(date.getUTCMonth());\nconsole.log(date.getUTCDate());\nconsole.log(date.getUTCDay());\nconsole.log(date.getUTCHours());',
+      options: ['10\n9\n1\n12', '11\n9\n1\n12', '10\n9\n0\n12', '10\n8\n1\n13'],
+      answer: 0,
+      explanation: {
+        en: '9 November 2026 is a Monday. getUTCMonth() is 0-based, so November is 10; getUTCDate() is 9; getUTCDay() is 1 for Monday (0 is Sunday); getUTCHours() is 12.',
+        da: '9. november 2026 er en mandag. getUTCMonth() tæller fra 0, så november er 10; getUTCDate() er 9; getUTCDay() er 1 for mandag (0 er søndag); getUTCHours() er 12.',
       },
     }),
     b.output({
@@ -301,6 +319,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'identity-versus-time',
       section: 'Copying, comparing, and formatting',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'const first = new Date("2026-11-09T12:30:00Z");\nconst copy = new Date(first.getTime());\nconsole.log(first === copy);\nconsole.log(first.getTime() === copy.getTime());',
       options: ['false\ntrue', 'true\ntrue', 'false\nfalse', 'true\nfalse'],
       answer: 0,
@@ -348,7 +370,7 @@ export const pool: NotePool = {
         da: 'toISOString() giver en stabil UTC-repræsentation, der slutter med Z. Locale- og toString-output afhænger af miljøet og tidszonen, og getTime() giver et tal.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'comparing-and-formatting',
       section: 'Copying, comparing, and formatting',
       prompt: {
@@ -382,6 +404,6 @@ export const pool: NotePool = {
         en: 'Date equality with === or == compares object identity, so compare timestamps instead. toISOString() is UTC, while locale formatting is for people.',
         da: 'Lighed med === eller == på Date sammenligner objektidentitet, så sammenlign i stedet tidsstempler. toISOString() er UTC, mens locale-formatering er til mennesker.',
       },
-    }),
+    })),
   ],
 };

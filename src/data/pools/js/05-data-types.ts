@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.05-data-types';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -51,8 +54,8 @@ export const pool: NotePool = {
       slug: 'null-intentional-absence',
       section: 'Primitive types',
       prompt: {
-        en: 'A record for a person has an optional middle name. The program deliberately sets it to "no value". Which primitive type fits?',
-        da: 'En person har et valgfrit mellemnavn. Programmet sætter det bevidst til "ingen værdi". Hvilken primitiv type passer?',
+        en: 'A record for a person has an optional middle name. The program deliberately sets the middle name to null. Which primitive type fits?',
+        da: 'En person har et valgfrit mellemnavn. Programmet sætter bevidst mellemnavnet til null. Hvilken primitiv type passer?',
       },
       options: [
         { en: 'null', da: 'null' },
@@ -62,11 +65,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'null is the intentional absence of a value. undefined often marks a value that is unassigned or missing, and NaN is a special number value meaning "not a number".',
-        da: 'null er det bevidste fravær af en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er en særlig talværdi, der betyder "not a number".',
+        en: 'null is the intentional absence of a value. Here it records that the middle-name field exists but has no value. undefined often marks a value that is unassigned or missing, and NaN is a special number value meaning "not a number".',
+        da: 'null er det bevidste fravær af en værdi. Her viser det, at mellemnavnsfeltet findes, men ikke har en værdi. undefined markerer ofte en værdi, der ikke er tildelt eller mangler, og NaN er en særlig talværdi, der betyder "not a number".',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'bigint-purpose',
       section: 'Primitive types',
       prompt: {
@@ -84,7 +87,7 @@ export const pool: NotePool = {
         en: 'Use bigint for exact integer counts beyond Number.MAX_SAFE_INTEGER. A bigint literal ends in n, as in 123n.',
         da: 'Brug bigint til at tælle præcist med heltal over Number.MAX_SAFE_INTEGER. Et bigint-literal ender på n, som i 123n.',
       },
-    }),
+    })),
 
     // Objects and arrays
     b.output({
@@ -304,7 +307,7 @@ export const pool: NotePool = {
         da: 'Falsy-listen er false, 0, -0, 0n, "", null, undefined og NaN. For almindelige værdier er alt andet truthy — inklusive strengene "0" og "false" samt tomt array og tomt objekt.',
       },
     }),
-    b.output({
+    retire(b.output({
       slug: 'boolean-empty-array-and-string',
       section: 'Truthy and falsy values',
       code: 'console.log(Boolean([]));\nconsole.log(Boolean(""));',
@@ -314,7 +317,7 @@ export const pool: NotePool = {
         en: 'An empty array is still a truthy object, so Boolean([]) is true. The empty string is falsy, so Boolean("") is false.',
         da: 'Et tomt array er stadig et truthy-objekt, så Boolean([]) er true. Den tomme streng er falsy, så Boolean("") er false.',
       },
-    }),
+    })),
     b.single({
       slug: 'if-on-empty-array',
       section: 'Truthy and falsy values',
@@ -348,7 +351,7 @@ export const pool: NotePool = {
         da: 'Tildelingen kopierer referencen, så begge navne peger på samme objekt. Når du sætter second.count, ændrer du den egenskab, som first.count læser.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'what-assignment-copies',
       section: 'Copying values',
       prompt: {
@@ -367,8 +370,8 @@ export const pool: NotePool = {
         en: 'Assignment copies the object reference, not a separate object. Both names point at one and the same object.',
         da: 'Tildeling kopierer objektreferencen, ikke et separat objekt. Begge navne peger på ét og samme objekt.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'primitive-copy-independent',
       section: 'Copying values',
       prompt: {
@@ -386,6 +389,37 @@ export const pool: NotePool = {
       explanation: {
         en: '`b` receives the number `5` from `a`. The next assignment gives only `b` the value `10`, so `a` still holds `5`.',
         da: '`b` får tallet `5` fra `a`. Den næste tildeling giver kun `b` værdien `10`, så `a` stadig har værdien `5`.',
+      },
+    })),
+    b.single({
+      slug: 'bigint-precision',
+      section: 'Primitive types',
+      prompt: {
+        en: 'The counter must store 9007199254740993 exactly. Which declaration does that?',
+        da: 'Tælleren skal gemme 9007199254740993 præcist. Hvilken deklaration gør det?',
+      },
+      code: 'const count = 9007199254740993;\nconsole.log(count); // 9007199254740992',
+      options: [
+        { en: 'const count = 9007199254740993n;', da: 'const count = 9007199254740993n;' },
+        { en: 'const count = 9007199254740993;', da: 'const count = 9007199254740993;' },
+        { en: 'const count = Number("9007199254740993");', da: 'const count = Number("9007199254740993");' },
+        { en: 'const count = Math.round(9007199254740993);', da: 'const count = Math.round(9007199254740993);' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A number cannot represent every integer above Number.MAX_SAFE_INTEGER, so 9007199254740993 rounds to 9007199254740992. The bigint literal ending in n stores the exact integer; Number and Math.round still produce a number.',
+        da: 'Et number kan ikke repræsentere alle heltal over Number.MAX_SAFE_INTEGER, så 9007199254740993 afrundes til 9007199254740992. Bigint-literalen, der slutter på n, gemmer det præcise heltal; Number og Math.round giver stadig et number.',
+      },
+    }),
+    b.output({
+      slug: 'primitive-copy-independent-plain',
+      section: 'Copying values',
+      code: 'let price = 5;\nlet copy = price;\n\ncopy = 10;\nconsole.log(price);',
+      options: ['5', '10', 'undefined', 'An error'],
+      answer: 0,
+      explanation: {
+        en: 'copy receives the number 5 from price. The next assignment gives only copy the value 10, so price still holds 5.',
+        da: 'copy får tallet 5 fra price. Den næste tildeling giver kun copy værdien 10, så price har stadig værdien 5.',
       },
     }),
   ],

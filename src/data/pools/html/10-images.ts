@@ -67,7 +67,7 @@ export const pool: NotePool = {
         da: 'Billedet er linkets eneste indhold, så dets `alt` bliver linkets tilgængelige navn og skal beskrive målet. "City Library logo" navngiver billedet i stedet for at sige, hvor linket fører hen, og en tom alt ville efterlade linket uden navn.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'alt-text-practice',
       section: 'Alternative text',
       prompt: {
@@ -89,7 +89,30 @@ export const pool: NotePool = {
         en: 'Empty alt is the deliberate decorative marker, “picture of” repeats the role the screen reader already announces, and informative photos describe their contribution. `title` tooltips are unreliable on touch and for keyboard users, and filenames say nothing useful.',
         da: 'Tom alt er den bevidste markering af et dekorativt billede, “picture of” gentager den rolle, skærmlæseren allerede annoncerer, og informative fotos beskriver deres bidrag. `title`-værktøjstip er upålidelige på touch og for tastaturbrugere, og filnavne siger intet brugbart.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'alt-text-practice.v2',
+      section: 'Alternative text',
+      prompt: {
+        en: 'The page uses the three images below. Which statements about their alternative text are correct? Select all that apply.',
+        da: 'Siden bruger de tre billeder nedenfor. Hvilke udsagn om deres tekstalternativer er korrekte? Vælg alle, der passer.',
+      },
+      code: '<img src="images/team.jpg" alt="The 2026 support team at the help desk">\n<img src="images/divider.svg" alt="">\n<a href="index.html"><img src="images/logo.svg" alt="City Library home"></a>',
+      language: 'html',
+      options: [
+        { en: 'The team photo\'s alt describes what the photo contributes.', da: 'Holdfotografiet\'s alt beskriver, hvad fotografiet bidrager med.' },
+        { en: 'The divider\'s empty alt marks it as decorative.', da: 'Skillelinjens tomme alt markerer den som dekorativ.' },
+        { en: 'The logo\'s alt describes the link\'s destination.', da: 'Logoets alt beskriver linkets destination.' },
+        { en: 'The team photo should use alt="Picture of the team".', da: 'Holdfotografiet bør bruge alt="Picture of the team".' },
+        { en: 'The divider should use alt="divider.svg" to identify it.', da: 'Skillelinjen bør bruge alt="divider.svg" for at identificere den.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The team photo\'s alt adds the information the photo contributes, the divider is decorative and takes alt="", and the logo supplies the link\'s destination. "Picture of" repeats the image role, and a filename does not describe the image.',
+        da: 'Holdfotografiet\'s alt tilføjer den information, fotografiet bidrager med, skillelinjen er dekorativ og får alt="", og logoet angiver linkets destination. "Picture of" gentager billedrollen, og et filnavn beskriver ikke billedet.',
+      },
     }),
+
     b.bug({
       slug: 'unnamed-icon-link',
       section: 'Alternative text',
@@ -202,7 +225,7 @@ export const pool: NotePool = {
     }),
 
     // Figures and captions
-    b.single({
+    { ...b.single({
       slug: 'figcaption-position',
       section: 'Figures and captions',
       prompt: {
@@ -220,7 +243,29 @@ export const pool: NotePool = {
         en: 'The optional `figcaption` goes first or last inside the figure. It is one caption for the whole figure, not a label attached to each image.',
         da: 'Den valgfrie `figcaption` står først eller sidst inde i figuren. Det er én billedtekst til hele figuren, ikke en etiket på hvert billede.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'figcaption-position.v2',
+      section: 'Figures and captions',
+      prompt: {
+        en: 'The caption sits between two images in the figure below. Which statement describes the problem?',
+        da: 'Billedteksten står mellem to billeder i figuren nedenfor. Hvilket udsagn beskriver problemet?',
+      },
+      code: '<figure>\n    <img src="images/before.jpg" alt="The reading room before renovation">\n    <figcaption>Before and after the renovation.</figcaption>\n    <img src="images/after.jpg" alt="The reading room after renovation">\n</figure>',
+      language: 'html',
+      options: [
+        { en: 'A figcaption must be the first or last child of the figure, so this caption is in the wrong place.', da: 'En figcaption skal være det første eller sidste barn af figure, så billedteksten står forkert.' },
+        { en: 'A figcaption may sit between images as long as it describes both.', da: 'En figcaption må gerne stå mellem billeder, så længe den beskriver begge.' },
+        { en: 'The caption is valid, but it must be inside the first image.', da: 'Billedteksten er gyldig, men den skal ligge inde i det første billede.' },
+        { en: 'The figure may have only one image, so the second image is the problem.', da: 'En figure må kun have ét billede, så det andet billede er problemet.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The optional figcaption goes first or last inside the figure. It is one caption for the whole figure, so with two images it belongs before the first image or after the last one, not between them.',
+        da: 'Den valgfrie figcaption står først eller sidst i figure. Det er én billedtekst til hele figuren, så med to billeder hører den før det første billede eller efter det sidste, ikke mellem dem.',
+      },
     }),
+
     b.single({
       slug: 'alt-versus-caption',
       section: 'Figures and captions',
@@ -240,7 +285,7 @@ export const pool: NotePool = {
         da: 'Billedteksten giver allerede den synlige kontekst, så alt-teksten beskriver den visuelle information, der ellers ville mangle. At gentage billedteksten tilføjer intet, og "Photo" eller filnavnet siger intet om indholdet.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'figure-facts',
       section: 'Figures and captions',
       prompt: {
@@ -257,7 +302,30 @@ export const pool: NotePool = {
         en: 'A figure stands on its own and may hold various content. Its caption is visible context, not an alternative to `alt`, and the caption may come first or last.',
         da: 'En figure står alene og kan indeholde forskelligt indhold. Dens billedtekst er synlig kontekst, ikke et alternativ til `alt`, og billedteksten kan stå først eller sidst.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'figure-facts.v2',
+      section: 'Figures and captions',
+      prompt: {
+        en: 'The page uses the figure below. Which statements about it are correct? Select all that apply.',
+        da: 'Siden bruger figuren nedenfor. Hvilke udsagn om den er korrekte? Vælg alle, der passer.',
+      },
+      code: '<figure>\n    <img src="images/bridge.jpg" alt="A stone bridge with three arches"\n         width="800" height="500">\n    <figcaption>The bridge was restored in 2024.</figcaption>\n</figure>',
+      language: 'html',
+      options: [
+        { en: 'The figcaption is the figure\'s visible caption.', da: 'Figcaption er figurens synlige billedtekst.' },
+        { en: 'The alt text repeats information already in the caption.', da: 'Alt-teksten gentager information, der allerede står i billedteksten.' },
+        { en: 'The figure could contain a table or code block instead of an image.', da: 'Figuren kunne indeholde en tabel eller en kodeblok i stedet for et billede.' },
+        { en: 'The figcaption could be moved before the image.', da: 'Figcaption kunne flyttes før billedet.' },
+        { en: 'The caption removes the need for alt text.', da: 'Billedteksten fjerner behovet for alt-tekst.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'The caption supplies visible context, while alt describes the visual information the caption does not give. A figure is a self-contained unit and may hold images, tables or code. Its optional figcaption may be first or last, and it never replaces the image\'s text alternative.',
+        da: 'Billedteksten giver synlig kontekst, mens alt beskriver den visuelle information, som billedteksten ikke giver. En figure er en selvstændig enhed og kan indeholde billeder, tabeller eller kode. Dens valgfrie figcaption kan stå først eller sidst og erstatter aldrig billedets tekstalternativ.',
+      },
     }),
+
 
     // Formats and file size
     { ...b.match({
@@ -316,7 +384,7 @@ export const pool: NotePool = {
         da: 'SVG er et vektorformat, så det skalerer uden at miste skarphed og passer til logoer. De andre formater gemmer pixels, så et logo ville sløres ved forstørrelse eller kræve flere filer.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'responsible-image-use',
       section: 'Formats and file size',
       prompt: {
@@ -335,7 +403,30 @@ export const pool: NotePool = {
         en: 'Size and compression should match the display, filenames should describe the image, and hotlinked images depend on the other site. A search result is not a licence, and an oversized file costs download time without improving the display.',
         da: 'Størrelse og komprimering skal passe til visningen, filnavne skal beskrive billedet, og hotlinkede billeder afhænger af det andet site. Et søgeresultat er ikke en licens, og en for stor fil koster downloadtid uden at forbedre visningen.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'responsible-image-use.v2',
+      section: 'Formats and file size',
+      prompt: {
+        en: 'A student wants to use the photo below from another site. Which statements are correct? Select all that apply.',
+        da: 'En studerende vil bruge billedet nedenfor fra et andet site. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<img src="https://another-site.example/photos/library.jpg"\n     alt="City Library reading room">',
+      language: 'html',
+      options: [
+        { en: 'The image may be reused freely because it appears in a search result.', da: 'Billedet må genbruges frit, fordi det vises i et søgeresultat.' },
+        { en: 'Hotlinking depends on the other site\'s permissions and continued availability.', da: 'Hotlinking afhænger af det andet sites tilladelser og fortsatte tilgængelighed.' },
+        { en: 'The page should choose compression and dimensions for the intended display.', da: 'Siden bør vælge komprimering og dimensioner efter den tilsigtede visning.' },
+        { en: 'A descriptive filename helps identify the asset.', da: 'Et beskrivende filnavn hjælper med at identificere filen.' },
+        { en: 'The largest available file is best so the image stays sharp everywhere.', da: 'Den største tilgængelige fil er bedst, så billedet er skarpt overalt.' },
+      ],
+      answers: [1, 2, 3],
+      explanation: {
+        en: 'A search result is not a licence, and a hotlinked image depends on the other site\'s permissions and continued availability. Use compression and dimensions that fit the display, and keep filenames descriptive. An oversized file costs download time without improving the display.',
+        da: 'Et søgeresultat er ikke en licens, og et hotlinket billede afhænger af det andet sites tilladelser og fortsatte tilgængelighed. Brug komprimering og dimensioner, der passer til visningen, og hold filnavnene beskrivende. En for stor fil koster downloadtid uden at forbedre visningen.',
+      },
     }),
+
 
     // `srcset` and `sizes`
     b.typed({
@@ -390,7 +481,7 @@ export const pool: NotePool = {
         da: '`sizes` erklærer den forventede viste bredde og hjælper browseren med at vælge en kilde; det sætter ikke CSS-bredden. Når layoutet ikke stemmer med det, kan browserens valg blive forkert.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'srcset-facts',
       section: '`srcset` and `sizes`',
       prompt: {
@@ -408,10 +499,33 @@ export const pool: NotePool = {
         en: 'The browser chooses one suitable source using the rendered width, pixel density and other factors, so it does not download them all. `sizes` is a declaration for that choice, not a CSS width.',
         da: 'Browseren vælger én passende kilde ud fra den viste bredde, pixeltætheden og andre faktorer, så den downloader ikke dem alle. `sizes` er en erklæring til det valg, ikke en CSS-bredde.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'srcset-facts.v2',
+      section: '`srcset` and `sizes`',
+      prompt: {
+        en: 'The image below uses width descriptors in srcset and a sizes value. Which statements are correct? Select all that apply.',
+        da: 'Billedet nedenfor bruger breddeangivelser i srcset og en sizes-værdi. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<img src="images/bridge-800.jpg"\n     srcset="images/bridge-400.jpg 400w, images/bridge-800.jpg 800w"\n     sizes="(max-width: 600px) 100vw, 600px"\n     alt="A stone bridge with three arches" width="800" height="500">',
+      language: 'html',
+      options: [
+        { en: '400w states the file\'s actual pixel width.', da: '400w angiver filens faktiske bredde i pixels.' },
+        { en: 'sizes describes the expected rendered width.', da: 'sizes beskriver den forventede viste bredde.' },
+        { en: 'The browser may consider device pixel density when choosing.', da: 'Browseren kan tage hensyn til skærmens pixeltæthed, når den vælger.' },
+        { en: 'sizes sets the element\'s CSS width.', da: 'sizes sætter elementets CSS-bredde.' },
+        { en: 'The browser must download every file in srcset.', da: 'Browseren skal downloade hver fil i srcset.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Each w descriptor gives a file\'s actual pixel width, and sizes declares the expected rendered width. The browser chooses one source using that width, pixel density and other factors, so it does not download every file. sizes does not set the CSS width.',
+        da: 'Hver w-angivelse giver filens faktiske bredde i pixels, og sizes erklærer den forventede viste bredde. Browseren vælger én kilde ud fra den bredde, pixeltætheden og andre faktorer, så den downloader ikke alle filer. sizes sætter ikke CSS-bredden.',
+      },
     }),
 
+
     // `picture`
-    b.single({
+    { ...b.single({
       slug: 'picture-img-required',
       section: '`picture`',
       prompt: {
@@ -429,8 +543,30 @@ export const pool: NotePool = {
         en: 'The `img` is still required inside a `picture`; it carries the alt text and serves as the fallback when no source matches. `source` elements only offer candidates.',
         da: '`img` er stadig påkrævet inde i et `picture`; det bærer alt-teksten og fungerer som reserve, når ingen source passer. `source`-elementer tilbyder kun kandidater.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'picture-img-required.v2',
+      section: '`picture`',
+      prompt: {
+        en: 'Which part of this picture element supplies the alternative text and the fallback image?',
+        da: 'Hvilken del af dette picture-element leverer tekstalternativet og reservebilledet?',
+      },
+      code: '<picture>\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.avif" type="image/avif">\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.jpg" type="image/jpeg">\n    <img src="images/bridge-square.jpg" alt="A stone bridge with three arches"\n         width="600" height="600">\n</picture>',
+      language: 'html',
+      options: [
+        { en: 'The img element inside the picture.', da: 'img-elementet inde i picture.' },
+        { en: 'The first source element.', da: 'Det første source-element.' },
+        { en: 'The picture element itself.', da: 'Selve picture-elementet.' },
+        { en: 'A figcaption inside the picture.', da: 'En figcaption inde i picture.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The img is still required inside a picture. It carries the alt text and serves as the fallback when no source matches; source elements only offer candidates.',
+        da: 'img er stadig påkrævet inde i et picture. Det bærer alt-teksten og fungerer som reserve, når ingen source passer; source-elementer tilbyder kun kandidater.',
+      },
+    }),
+
+    { ...b.single({
       slug: 'picture-source-order',
       section: '`picture`',
       prompt: {
@@ -448,8 +584,30 @@ export const pool: NotePool = {
         en: 'The browser takes the first `source` whose `media` and `type` fit, and falls back to the `img` when none do. So the order of the sources decides which one wins.',
         da: 'Browseren tager den første `source`, hvis `media` og `type` passer, og falder tilbage på `img`, når ingen gør. Rækkefølgen af kilderne afgør derfor, hvilken der vinder.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'picture-source-order.v2',
+      section: '`picture`',
+      prompt: {
+        en: 'At a 600 px viewport, a browser supports AVIF, WebP and JPEG. Which source does it use?',
+        da: 'Ved en viewport på 600 px understøtter browseren AVIF, WebP og JPEG. Hvilken kilde bruger den?',
+      },
+      code: '<picture>\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.avif" type="image/avif">\n    <source media="(min-width: 500px)" srcset="images/bridge-medium.webp" type="image/webp">\n    <img src="images/bridge-small.jpg" alt="A stone bridge with three arches">\n</picture>',
+      language: 'html',
+      options: [
+        { en: 'images/bridge-wide.avif', da: 'images/bridge-wide.avif' },
+        { en: 'images/bridge-medium.webp', da: 'images/bridge-medium.webp' },
+        { en: 'images/bridge-small.jpg', da: 'images/bridge-small.jpg' },
+        { en: 'All three sources are displayed side by side.', da: 'Alle tre kilder vises ved siden af hinanden.' },
+      ],
+      answer: 1,
+      explanation: {
+        en: 'The browser uses the first source whose media condition matches. At 600 px the 800 px source does not match, the 500 px source does, so the WebP file is used. The img is only the fallback when no source matches.',
+        da: 'Browseren bruger den første source, hvis media-betingelse passer. Ved 600 px passer 800 px-kilden ikke, men 500 px-kilden gør, så WebP-filen bruges. img er kun reserve, når ingen source passer.',
+      },
+    }),
+
+    { ...b.single({
       slug: 'picture-different-ratios',
       section: '`picture`',
       prompt: {
@@ -467,7 +625,29 @@ export const pool: NotePool = {
         en: 'When crops have different aspect ratios, reserve space for the selected ratio rather than assuming the fallback dimensions fit every source; otherwise one of the crops gets the wrong amount of space.',
         da: 'Når beskæringerne har forskellige proportioner, skal pladsen reserveres til det valgte proportionsforhold i stedet for at antage, at fallbackens dimensioner passer til alle kilder; ellers får én af beskæringerne den forkerte mængde plads.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'picture-different-ratios.v2',
+      section: '`picture`',
+      prompt: {
+        en: 'The wide source and the square fallback have different aspect ratios. Which CSS keeps the reserved space correct when the wide source is shown?',
+        da: 'Den brede kilde og den kvadratiske reserve har forskellige proportioner. Hvilken CSS holder den reserverede plads korrekt, når den brede kilde vises?',
+      },
+      code: '<style>\n    @media (min-width: 800px) {\n        picture img { width: 800px; height: auto; aspect-ratio: 2 / 1; }\n    }\n</style>\n<picture>\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.jpg">\n    <img src="images/bridge-square.jpg" alt="A stone bridge with three arches"\n         width="600" height="600">\n</picture>',
+      language: 'html',
+      options: [
+        { en: 'A media query that sets aspect-ratio: 2 / 1 on the image at wide widths.', da: 'En media query, der sætter aspect-ratio: 2 / 1 på billedet ved brede bredder.' },
+        { en: 'Keep only the fallback\'s 600 x 600 dimensions because they fit every source.', da: 'Behold kun reservens 600 x 600-dimensioner, fordi de passer til alle kilder.' },
+        { en: 'Omit width and height entirely so the browser can decide.', da: 'Udelad width og height helt, så browseren kan beslutte.' },
+        { en: 'Set sizes="600px" on the image.', da: 'Sæt sizes="600px" på billedet.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Reserve space for the ratio that is actually shown. The media query gives the wide image a 2:1 box, while the fallback keeps its 1:1 attributes. Using only the fallback dimensions reserves the wrong shape for the wide source, and sizes does not set the CSS width.',
+        da: 'Reservér plads til det forhold, der faktisk vises. Media queryen giver det brede billede en 2:1-boks, mens reserven beholder sine 1:1-attributter. Hvis man kun bruger reservens dimensioner, reserveres den forkerte form til den brede kilde, og sizes sætter ikke CSS-bredden.',
+      },
     }),
+
     b.bug({
       slug: 'jpeg-source-before-avif',
       section: '`picture`',
@@ -504,7 +684,7 @@ export const pool: NotePool = {
         da: 'CSS-baggrunde er dekoration set fra et tilgængelighedsperspektiv: der er ingen alt, så informationen går tabt for skærmlæserbrugere. Informative billeder hører i HTML med et passende alternativ.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'background-image-facts',
       section: 'Background images',
       prompt: {
@@ -521,6 +701,29 @@ export const pool: NotePool = {
         en: 'Backgrounds are decoration: they have no alt and are not conveyed as content images. Information must live in HTML with a proper alternative.',
         da: 'Baggrunde er dekoration: de har ingen alt og formidles ikke som indholdsbilleder. Information skal ligge i HTML med et passende alternativ.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'background-image-facts.v2',
+      section: 'Background images',
+      prompt: {
+        en: 'A page uses the CSS below for a decorative hero background. Which statements are correct? Select all that apply.',
+        da: 'En side bruger nedenstående CSS til en dekorativ hero-baggrund. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '.hero {\n    background-image: url("images/library.jpg");\n    background-size: cover;\n}',
+      language: 'css',
+      options: [
+        { en: 'The background has no alt attribute.', da: 'Baggrunden har ingen alt-attribut.' },
+        { en: 'A decorative background is a suitable use of CSS backgrounds.', da: 'En dekorativ baggrund er en passende brug af CSS-baggrunde.' },
+        { en: 'Screen readers announce the background image as an image.', da: 'Skærmlæsere annoncerer baggrundsbilledet som et billede.' },
+        { en: 'Information that exists only in the background is available to every reader.', da: 'Information, der kun findes i baggrunden, er tilgængelig for alle læsere.' },
+        { en: 'The background image is content and must carry alt text.', da: 'Baggrundsbilledet er indhold og skal have alt-tekst.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'A CSS background has no alt and is not conveyed as a content image. It fits decoration, while information that readers need must live in HTML with a proper alternative.',
+        da: 'En CSS-baggrund har ingen alt og formidles ikke som et indholdsbillede. Den passer til dekoration, mens information, som læserne har brug for, skal ligge i HTML med et passende alternativ.',
+      },
     }),
+
   ],
 };

@@ -45,7 +45,7 @@ export const pool: NotePool = {
         da: 'Linjer er grænserne, tracks ligger mellem to nabolinjer, en celle er, hvor en række og en kolonne krydser, og et område er et rektangel af en eller flere celler.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'line-numbering',
       section: 'Lines, tracks, and areas',
       prompt: {
@@ -67,6 +67,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Numbering starts at 1, and negative numbers count back from the end of the explicit grid, so -1 names its last line.',
         da: 'Nummereringen starter ved 1, og negative tal tæller baglæns fra det eksplicitte grids slutning, så -1 navngiver dets sidste linje.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'line-numbering.v2',
+      section: 'Lines, tracks, and areas',
+      prompt: {
+        en: 'A grid uses `display: grid; grid-template-columns: repeat(3, 1fr);`. Classify each statement about its column lines.',
+        da: 'Et grid bruger `display: grid; grid-template-columns: repeat(3, 1fr);`. Klassificér hvert udsagn om dets kolonnelinjer.',
+      },
+      rows: [
+        [{ en: 'The first column starts at column line 1.', da: 'Den første kolonne starter ved kolonnelinje 1.' }, 0],
+        [{ en: 'The third column ends at column line 4.', da: 'Den tredje kolonne slutter ved kolonnelinje 4.' }, 0],
+        [{ en: '`grid-column: 2 / 4` covers columns 2 and 3.', da: '`grid-column: 2 / 4` dækker kolonne 2 og 3.' }, 0],
+        [{ en: 'Positive line numbers start at 0.', da: 'Positive linjenumre starter ved 0.' }, 1],
+      ],
+      explanation: {
+        en: 'Three columns have four column lines: line 1 bounds the start of column 1, and line 4 bounds the end of column 3. A range from line 2 to line 4 covers columns 2 and 3. Positive line numbers start at 1, not 0.',
+        da: 'Tre kolonner har fire kolonnelinjer: linje 1 afgrænser starten af kolonne 1, og linje 4 afgrænser slutningen af kolonne 3. Et interval fra linje 2 til linje 4 dækker kolonne 2 og 3. Positive linjenumre starter ved 1, ikke 0.',
       },
     }),
 
@@ -208,7 +227,7 @@ export const pool: NotePool = {
         da: 'auto-fit indpasser så mange gentagne tracks, som der er plads til, og kollapser derefter de tomme, så de besatte tracks kan udvide sig. auto-fill ville have beholdt de tomme tracks.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'auto-fit-vs-fill',
       section: 'Repeated and responsive columns',
       prompt: {
@@ -233,6 +252,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'The two keywords differ only in what happens to empty tracks, and neither needs JavaScript. When items fill every track, they render the same.',
         da: 'De to nøgleord adskiller sig kun i, hvad der sker med tomme tracks, og ingen af dem kræver JavaScript. Når elementerne fylder hvert track, render de ens.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'auto-fit-vs-fill.v2',
+      section: 'Repeated and responsive columns',
+      prompt: {
+        en: 'A 55rem container uses `grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;` and holds two cards. Four 12rem tracks plus the three gaps fit in the container. Classify each statement.',
+        da: 'En container på 55rem bruger `grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;` og indeholder to kort. Fire tracks på 12rem plus de tre gaps passer i containeren. Klassificér hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The grid initially creates four tracks.', da: 'Gridet opretter først fire tracks.' }, 0],
+        [{ en: 'Because only two cards exist, `auto-fit` collapses the two empty tracks.', da: 'Fordi der kun findes to kort, kollapser `auto-fit` de to tomme tracks.' }, 0],
+        [{ en: 'The two occupied tracks expand to share the free space.', da: 'De to besatte tracks udvider sig og deler den frie plads.' }, 0],
+        [{ en: '`auto-fill` would collapse the empty tracks the same way.', da: '`auto-fill` ville kollapse de tomme tracks på samme måde.' }, 1],
+      ],
+      explanation: {
+        en: '`auto-fit` fits four 12rem tracks, then collapses the empty ones; the two cards’ tracks expand into the freed space. `auto-fill` keeps the empty tracks, so the cards stay at their minimum and the empty space remains. That is the difference the last statement gets wrong.',
+        da: '`auto-fit` indpasser fire tracks på 12rem og kollapser derefter de tomme; de to korts tracks udvider sig i den frigjorte plads. `auto-fill` beholder de tomme tracks, så kortene bliver på deres minimum, og den tomme plads bliver tilbage. Det er forskellen, som det sidste udsagn tager fejl af.',
       },
     }),
 
@@ -502,7 +540,7 @@ export const pool: NotePool = {
       }),
       retired: true,
     },
-    b.single({
+    { ...b.single({
       slug: 'grid-item-z-index-ancestor-context',
       section: 'Overlap and subgrid',
       prompt: {
@@ -526,7 +564,7 @@ export const pool: NotePool = {
         en: 'Grid items accept z-index without positioning. The item is nevertheless stacked within its ancestor context, which is compared with the neighboring panel’s context.',
         da: 'Grid-elementer kan bruge z-index uden positionering. Elementet stables dog inden for forfaderens context, som sammenlignes med nabopanelets context.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'subgrid-parent-tracks',
       section: 'Overlap and subgrid',

@@ -1,14 +1,20 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.js.30-consuming-web-apis';
 const b = poolBuilder('web1', noteId, ['web1.fetch-api']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
+const withCode = (question: Question, code: string, language = 'javascript'): Question => ({
+  ...question,
+  material: { id: `${question.id}.code`, type: 'code', language, content: code },
+});
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // Endpoints and request parts
-    b.single({
+    retire(b.single({
       slug: 'endpoint-definition',
       section: 'Endpoints and request parts',
       prompt: {
@@ -26,7 +32,26 @@ export const pool: NotePool = {
         en: 'An endpoint combines a method with a URL for a specific operation. The same host can expose several endpoints with different paths and methods.',
         da: 'Et endpoint kombinerer en metode med en URL til en bestemt operation. Samme vært kan udstille flere endpoints med forskellige stier og metoder.',
       },
-    }),
+    })),
+    withCode(b.single({
+      slug: 'endpoint-definition.v2',
+      section: 'Endpoints and request parts',
+      prompt: {
+        en: 'The documentation below lists one endpoint. Inside an async function, which call uses it exactly as documented?',
+        da: 'Dokumentationen nedenfor viser ét endpoint. Inde i en async-funktion, hvilket kald bruger det præcis som dokumenteret?',
+      },
+      options: [
+        { en: 'await fetch("https://dog.ceo/api/breeds/image/random");', da: 'await fetch("https://dog.ceo/api/breeds/image/random");' },
+        { en: 'await fetch("https://dog.ceo/api/breeds/image/random", { method: "POST" });', da: 'await fetch("https://dog.ceo/api/breeds/image/random", { method: "POST" });' },
+        { en: 'await fetch("https://dog.ceo/api/breeds/image");', da: 'await fetch("https://dog.ceo/api/breeds/image");' },
+        { en: 'await fetch("https://dog.ceo/api/breeds/image/random/extra");', da: 'await fetch("https://dog.ceo/api/breeds/image/random/extra");' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An endpoint is the documented method plus URL. The first call uses the default GET and the full documented path. The second changes the method to POST; the third and fourth change the path and address a different operation.',
+        da: 'Et endpoint er den dokumenterede metode plus URL. Det første kald bruger standard-GET og den fulde dokumenterede sti. Det andet ændrer metoden til POST; det tredje og fjerde ændrer stien og henvender sig til en anden operation.',
+      },
+    }), 'GET https://dog.ceo/api/breeds/image/random', 'text'),
     b.match({
       slug: 'request-parts',
       section: 'Endpoints and request parts',
@@ -46,7 +71,7 @@ export const pool: NotePool = {
         da: 'En anmodning er bygget af en base-URL, en sti, eventuelle query-parametre, headers og, for metoder som POST, en body.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'documentation-over-inference',
       section: 'Endpoints and request parts',
       prompt: {
@@ -63,7 +88,25 @@ export const pool: NotePool = {
         en: 'Methods, authentication, field names, units and limits are API-specific and documented. Guessing them from a URL or from another service leads to wrong requests.',
         da: 'Metoder, godkendelse, feltnavne, enheder og grænser er API-specifikke og dokumenterede. Gætteri ud fra en URL eller en anden tjeneste giver forkerte anmodninger.',
       },
-    }),
+    })),
+    withCode(b.matrix({
+      slug: 'documentation-over-inference.v2',
+      section: 'Endpoints and request parts',
+      prompt: {
+        en: 'The documentation below describes the items endpoint. Classify each statement.',
+        da: 'Dokumentationen nedenfor beskriver items-endpointet. Klassificér hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The endpoint uses `GET` and the path `/v1/items`.', da: 'Endpointet bruger `GET` og stien `/v1/items`.' }, 0],
+        [{ en: 'The `q` search value is sent in the JSON request body.', da: 'Søgeværdien `q` sendes i JSON-anmodningens body.' }, 1],
+        [{ en: 'An `Authorization: Bearer` header is required.', da: 'En `Authorization: Bearer`-header kræves.' }, 0],
+        [{ en: 'The 60 requests/minute limit applies to every API.', da: 'Grænsen på 60 anmodninger i minuttet gælder for enhver API.' }, 1],
+      ],
+      explanation: {
+        en: 'The documented endpoint is `GET /v1/items`. `page` and `q` are query parameters, not body fields, and the Authorization header is required. The rate limit is specific to this API, not universal.',
+        da: 'Det dokumenterede endpoint er `GET /v1/items`. `page` og `q` er query-parametre, ikke body-felter, og Authorization-headeren kræves. Hastighedsgrænsen er specifik for denne API, ikke universel.',
+      },
+    }), 'GET https://api.example.com/v1/items\nAuthorization: Bearer <token>\nQuery: page (integer), q (string)\nRate limit: 60 requests/minute', 'text'),
 
     // Requesting a dog image
     b.output({
@@ -86,8 +129,8 @@ export const pool: NotePool = {
       slug: 'http-status-vs-api-status',
       section: 'Requesting a dog image',
       prompt: {
-        en: 'The server responds with HTTP 200 and a JSON object whose status field is "success".',
-        da: 'Serveren svarer med HTTP 200 og et JSON-objekt, hvor status-feltet er "success".',
+        en: 'Assume this code runs inside an async function. The server responds with HTTP 200 and a JSON object whose status field is "success".',
+        da: 'Antag, at koden kører inde i en async-funktion. Serveren svarer med HTTP 200 og et JSON-objekt, hvor status-feltet er "success".',
       },
       code: 'const response = await fetch("https://dog.ceo/api/breeds/image/random");\nconst data = await response.json();\n\nconsole.log(response.status);\nconsole.log(data.status);',
       options: ['200\nsuccess', 'success\n200', '200\n200', 'success\nsuccess'],
@@ -133,7 +176,7 @@ export const pool: NotePool = {
         da: 'Parsing af JSON validerer ikke felterne. Kontrollen undersøger både API-status og typen af message, så et fejlformet svar bliver en tydelig besked i stedet for en ubrugelig billed-URL.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'display-dog-image',
       section: 'Requesting a dog image',
       prompt: {
@@ -150,6 +193,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'Assigning the URL to an existing img element’s src displays it, and alt text describes it. Loading the image is a separate operation that can fail after the API request succeeded.',
         da: 'At sætte URL’en på et eksisterende img-elements src viser billedet, og alt-tekst beskriver det. Indlæsningen af billedet er en separat operation, som kan fejle, efter API-anmodningen er lykkedes.',
+      },
+    })),
+    b.single({
+      slug: 'display-dog-image.v2',
+      section: 'Requesting a dog image',
+      prompt: {
+        en: 'Assume this code runs inside an async function, response is a successful Dog API response, and #dog is an existing img element. What does the code do, and what can still fail?',
+        da: 'Antag, at koden kører inde i en async-funktion, at response er et vellykket Dog API-svar, og at #dog er et eksisterende img-element. Hvad gør koden, og hvad kan stadig fejle?',
+      },
+      code: 'const data = await response.json();\nconst image = document.querySelector("#dog");\nimage.src = data.message;\nimage.alt = "Random dog";',
+      options: [
+        {
+          en: 'It sets the image source and alt text; the image request can still fail to load.',
+          da: 'Den sætter billedets src og alt-tekst; billedanmodningen kan stadig mislykkes.',
+        },
+        { en: 'It inserts the URL as HTML; the image cannot fail after the API succeeded.', da: 'Den indsætter URL’en som HTML; billedet kan ikke fejle, efter API’en lykkedes.' },
+        { en: 'It displays the URL as text; no image request is made.', da: 'Den viser URL’en som tekst; der laves ingen billedanmodning.' },
+        { en: 'It logs the URL; the browser displays it automatically.', da: 'Den logger URL’en; browseren viser den automatisk.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Setting `image.src` starts a separate image request, and `alt` describes the image. The API request can succeed while the image load still fails, for example on a 404 or a broken image host.',
+        da: 'At sætte `image.src` starter en separat billedanmodning, og `alt` beskriver billedet. API-anmodningen kan lykkes, mens billedindlæsningen stadig fejler, for eksempel ved en 404 eller en brudt billedhost.',
       },
     }),
 
@@ -243,7 +309,7 @@ export const pool: NotePool = {
         da: 'Koden læser 7.5 fra current og °C fra current_units og udskriver dem adskilt af et mellemrum. Vindhastigheden udskrives ikke.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'why-read-units',
       section: 'Weather data and units',
       prompt: {
@@ -261,13 +327,36 @@ export const pool: NotePool = {
         en: 'Temperature, wind speed and timestamps need their unit or time-zone context. The unit is part of the response, so the code reads it rather than assuming one.',
         da: 'Temperatur, vindhastighed og tidsstempler kræver deres enhed eller tidszone. Enheden er en del af svaret, så koden læser den i stedet for at antage en.',
       },
+    })),
+    b.single({
+      slug: 'why-read-units.v2',
+      section: 'Weather data and units',
+      prompt: {
+        en: 'Why does the code read the unit instead of printing 7.5 on its own?',
+        da: 'Hvorfor læser koden enheden i stedet for at udskrive 7.5 alene?',
+      },
+      code: 'const data = {\n    current: { temperature_2m: 7.5 },\n    current_units: { temperature_2m: "°C" },\n};\n\nconsole.log(`${data.current.temperature_2m} ${data.current_units.temperature_2m}`);',
+      options: [
+        {
+          en: 'The number alone does not say whether it is °C or °F; the response supplies the unit.',
+          da: 'Tallet alene siger ikke, om det er °C eller °F; svaret leverer enheden.',
+        },
+        { en: 'JSON numbers lose their decimal part, so 7.5 is actually stored as 7.', da: 'JSON-tal mister deres decimaldel, så 7.5 gemmes faktisk som 7.' },
+        { en: 'The unit is needed to convert the value from Celsius to Kelvin.', da: 'Enheden er nødvendig for at konvertere værdien fra Celsius til Kelvin.' },
+        { en: 'Open-Meteo sends units only in HTTP headers, never in the body.', da: 'Open-Meteo sender kun enheder i HTTP-headers, aldrig i bodyen.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`7.5` is just a number; without `current_units.temperature_2m` the page cannot say whether it means °C or °F. The response supplies the unit, so the code reads it instead of assuming one. JSON keeps the decimal 7.5, and this API returns units in the body.',
+        da: '`7.5` er bare et tal; uden `current_units.temperature_2m` kan siden ikke sige, om det betyder °C eller °F. Svaret leverer enheden, så koden læser den i stedet for at antage en. JSON bevarer decimalen 7.5, og denne API returnerer enheder i bodyen.',
+      },
     }),
     b.bug({
       slug: 'unit-read-as-temperature',
       section: 'Weather data and units',
       prompt: {
-        en: 'The page shows °C °C instead of 7.5 °C. Mark the line with the bug.',
-        da: 'Siden viser °C °C i stedet for 7.5 °C. Markér linjen med fejlen.',
+        en: 'Assume this excerpt runs inside an async function and response is the weather response fetched earlier. The page shows °C °C instead of 7.5 °C. Mark the line with the bug.',
+        da: 'Antag, at uddraget kører inde i en async-funktion, og at response er det vejrsvar, der blev hentet tidligere. Siden viser °C °C i stedet for 7.5 °C. Markér linjen med fejlen.',
       },
       code: 'const data = await response.json();\nconst temperature = data?.current_units?.temperature_2m;\nconst unit = data?.current_units?.temperature_2m;\n\nconsole.log(`${temperature} ${unit}`);',
       line: 2,
@@ -281,8 +370,8 @@ export const pool: NotePool = {
       section: 'Weather data and units',
       code: 'const data = await response.json();\nconst temperature = data?.current?.temperature_2m;\nconst unit = data?.current_units?.temperature_2m;\n\nif (!Number.isFinite(temperature) || typeof unit !== "string") {\n    throw new Error("Unexpected weather response");\n}\n\nconsole.log(`${temperature} ${unit}`);',
       prompt: {
-        en: 'The API changes and now returns temperature_2m as the string "7.5". What happens in this excerpt?',
-        da: 'API’en ændrer sig og returnerer nu temperature_2m som strengen "7.5". Hvad sker der i dette uddrag?',
+        en: 'Assume this excerpt runs inside an async function and response is the weather response fetched earlier. The API changes and now returns temperature_2m as the string "7.5". What happens?',
+        da: 'Antag, at uddraget kører inde i en async-funktion, og at response er det vejrsvar, der blev hentet tidligere. API’en ændrer sig og returnerer nu temperature_2m som strengen "7.5". Hvad sker der?',
       },
       options: [
         { en: 'The guard throws, because Number.isFinite("7.5") is false.', da: 'Kontrollen kaster, fordi Number.isFinite("7.5") er false.' },
@@ -317,7 +406,7 @@ export const pool: NotePool = {
         da: 'Alt, der sendes i browserens JavaScript, er synligt for brugerne, og localStorage og HTML-attributter er ikke sikrere. En privat nøgle med skriveadgang hører på en server.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'browser-key-claims',
       section: 'Authentication and keys',
       prompt: {
@@ -336,7 +425,7 @@ export const pool: NotePool = {
         en: 'Browser code is public, so only public or restricted keys belong there and private keys stay on a server. A restricted key is still a credential: it must be limited to what the provider explicitly allows in browsers. There is no universal key field, and storage is readable by the user.',
         da: 'Browserkode er offentlig, så kun offentlige eller begrænsede nøgler hører der, og private nøgler bliver på en server. En begrænset nøgle er stadig en credential: den skal være begrænset til det, udbyderen udtrykkeligt tillader i browsere. Der findes ikke et universelt nøglefelt, og storage kan læses af brugeren.',
       },
-    }),
+    })),
     b.categorise({
       slug: 'browser-or-server-key',
       section: 'Authentication and keys',
@@ -414,7 +503,7 @@ export const pool: NotePool = {
         da: 'Caching, debounce og backoff reducerer unødvendige anmodninger. Tætte gentagelsesløkker og en anmodning pr. tastetryk øger belastningen og kan udløse hastighedsgrænser.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'limit-claims',
       section: 'Limits and caching',
       prompt: {
@@ -431,15 +520,15 @@ export const pool: NotePool = {
         en: 'Quotas and rate limits are normal API constraints, and Retry-After helps with backoff. Caching is for reusable results, and overlapping polls or uncontrolled retries add load rather than remove it.',
         da: 'Kvoter og hastighedsgrænser er normale API-begrænsninger, og Retry-After hjælper med backoff. Caching er til genanvendelige resultater, og overlappende polls eller ukontrollerede gentagelser øger belastningen i stedet for at fjerne den.',
       },
-    }),
+    })),
 
     // Response handling
     b.output({
       slug: 'empty-search-results',
       section: 'Response handling',
       prompt: {
-        en: 'The server responds with HTTP 200 and the body {"items":[]}.',
-        da: 'Serveren svarer med HTTP 200 og indholdet {"items":[]}.',
+        en: 'Assume this code runs inside an async function. The server responds with HTTP 200 and the body {"items":[]}.',
+        da: 'Antag, at koden kører inde i en async-funktion. Serveren svarer med HTTP 200 og indholdet {"items":[]}.',
       },
       code: 'const response = await fetch("/search?q=zzz");\n\nif (!response.ok) {\n    console.log(`Could not load (HTTP ${response.status})`);\n} else {\n    const data = await response.json();\n    if (!Array.isArray(data.items) || data.items.length === 0) {\n        console.log("No results");\n    } else {\n        console.log(`${data.items.length} results`);\n    }\n}',
       options: ['No results', '0 results', 'Could not load (HTTP 200)', 'undefined'],
@@ -455,8 +544,8 @@ export const pool: NotePool = {
       section: 'Response handling',
       code: 'const response = await fetch("/search?q=zzz");\nconst data = await response.json();\nconst names = data.items.map((item) => item.name);\nconsole.log(names);',
       prompt: {
-        en: 'When a search has no matches, the API returns {}. What happens in this excerpt?',
-        da: 'Når en søgning ikke har nogen træffere, returnerer API’en {}. Hvad sker der i dette uddrag?',
+        en: 'Assume this code runs inside an async function. When a search has no matches, the API returns {}. What happens?',
+        da: 'Antag, at koden kører inde i en async-funktion. Når en søgning ikke har nogen træffere, returnerer API’en {}. Hvad sker der?',
       },
       options: [
         { en: 'A TypeError, because data.items is undefined and cannot be mapped.', da: 'En TypeError, fordi data.items er undefined og ikke kan mappes.' },
@@ -503,7 +592,7 @@ export const pool: NotePool = {
         da: 'Gengiv upålidelige tekstfelter med textContent; innerHTML parser værdien som markup, og hverken en hurtig kontrol af værdien eller API’ens oprindelse gør det sikkert.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'response-handling-claims',
       section: 'Response handling',
       prompt: {
@@ -522,7 +611,7 @@ export const pool: NotePool = {
         en: 'Loading, success with data, success but empty and failure are distinct outcomes the page should show, and stale errors should be cleared on retry. A successful status does not validate the data, so check properties and use Array.isArray.',
         da: 'Indlæsning, succes med data, succes men tomt og fejl er forskellige udfald, som siden bør vise, og gamle fejl bør ryddes ved nyt forsøg. En vellykket status validerer ikke data, så kontrollér egenskaber og brug Array.isArray.',
       },
-    }),
+    })),
 
     // Browser access and CORS
     b.single({

@@ -1,8 +1,10 @@
 import { poolBuilder } from '../builders';
 import type { NotePool } from '../types';
+import type { Question } from '../../../domain/types';
 
 const noteId = 'web.js.21-browser-apis-overview';
 const b = poolBuilder('web1', noteId, ['web1.dom-manipulation']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 export const pool: NotePool = {
   noteId,
@@ -12,8 +14,8 @@ export const pool: NotePool = {
       slug: 'global-purposes',
       section: 'Global entry points',
       prompt: {
-        en: 'Match each global object with its purpose.',
-        da: 'Match hvert globalt objekt med dets formål.',
+        en: 'A page script needs the current URL, browser capabilities, the HTML document, session history and the window itself. Match each global object with its purpose.',
+        da: 'Et script på siden skal bruge den aktuelle URL, browserens funktioner, HTML-dokumentet, sessionshistorikken og selve vinduet. Match hvert globalt objekt med dets formål.',
       },
       pairs: [
         [
@@ -38,8 +40,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'These globals are available without imports in page scripts; workers have a different global environment.',
-        da: 'De globale objekter kan bruges uden import i script på siden; workers har et andet globalt miljø.',
+        en: 'window is the page’s browser window and global environment; document is the current HTML document; navigator exposes browser capabilities such as clipboard and geolocation; location is the current URL and navigation; history navigates the session history. All are available without imports in page scripts; workers have a different global environment.',
+        da: 'window er sidens browservindue og globale miljø; document er det aktuelle HTML-dokument; navigator giver browserens funktioner som clipboard og geolocation; location er den aktuelle URL og navigation; history navigerer i sessionshistorikken. Alle kan bruges uden import i script på siden; workers har et andet globalt miljø.',
       },
     }),
     b.single({
@@ -87,8 +89,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Page scripts get the browser globals without any import statement. A variable declared at the top level of a module is local to that module, not global. Workers run without window and without the DOM document.',
-        da: 'Scripts på siden får de globale browser-objekter uden nogen import-sætning. En variabel, der erklæres på øverste niveau i et modul, er lokal for det modul og ikke global. Workers kører uden window og uden DOM-dokumentet.',
+        en: 'Page scripts get the browser globals without any import statement. A variable declared at the top level of a module is local to that module, not global. Workers run without window and without the DOM document. localStorage and sessionStorage store every value as a string.',
+        da: 'Scripts på siden får de globale browser-objekter uden nogen import-sætning. En variabel, der erklæres på øverste niveau i et modul, er lokal for det modul og ikke global. Workers kører uden window og uden DOM-dokumentet. localStorage og sessionStorage gemmer hver værdi som en streng.',
       },
     }),
     b.single({
@@ -146,7 +148,7 @@ export const pool: NotePool = {
         da: 'DOM, Fetch, Web Storage, timere og geolocation er separate browser-API\'er til sidestruktur, netværk, lager, planlægning og enhedsadgang.',
       },
     }),
-    b.categorise({
+    retire(b.categorise({
       slug: 'browser-vs-service',
       section: 'API categories',
       prompt: {
@@ -172,8 +174,35 @@ export const pool: NotePool = {
         en: 'An HTTP service called through Fetch is often called a "web API" too, but it is a separate thing from the browser interface making the request.',
         da: 'En HTTP-tjeneste kaldet gennem Fetch kaldes også ofte en "web-API", men den er noget andet end browser-grænsefladen, der laver anmodningen.',
       },
+    })),
+    b.categorise({
+      slug: 'browser-interface-versus-http-service',
+      section: 'API categories',
+      prompt: {
+        en: 'A code review lists these items. Sort each one as a browser interface or an HTTP service called through Fetch.',
+        da: 'En kodegennemgang opstiller disse punkter. Sortér hvert punkt som en browser-grænseflade eller en HTTP-tjeneste, der kaldes gennem Fetch.',
+      },
+      categories: [
+        { en: 'Browser interface', da: 'Browser-grænseflade' },
+        { en: 'HTTP service called through Fetch', da: 'HTTP-tjeneste kaldet gennem Fetch' },
+      ],
+      items: [
+        [{ en: 'document.querySelector("#form")', da: 'document.querySelector("#form")' }, 0],
+        [{ en: 'navigator.clipboard', da: 'navigator.clipboard' }, 0],
+        [
+          { en: 'A REST endpoint that returns weather forecasts', da: 'Et REST-endepunkt, der returnerer vejrudsigter' },
+          1,
+        ],
+        [{ en: 'The Fetch API itself', da: 'Fetch-API\'et selv' }, 0],
+        [{ en: 'A JSON URL that lists products', da: 'En JSON-URL, der viser produkter' }, 1],
+        [{ en: 'new WebSocket("wss://chat.example")', da: 'new WebSocket("wss://chat.example")' }, 0],
+      ],
+      explanation: {
+        en: 'document.querySelector, navigator.clipboard, fetch and the WebSocket constructor are browser interfaces. The REST endpoint and the JSON URL are addresses of services the page calls; they are not browser APIs. A WebSocket connection is not an HTTP service behind Fetch.',
+        da: 'document.querySelector, navigator.clipboard, fetch og WebSocket-konstruktøren er browser-grænseflader. REST-endepunktet og JSON-URL\'en er adresser på tjenester, som siden kalder; de er ikke browser-API\'er. En WebSocket-forbindelse er ikke en HTTP-tjeneste bag Fetch.',
+      },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'category-pairings',
       section: 'API categories',
       prompt: {
@@ -191,6 +220,40 @@ export const pool: NotePool = {
       explanation: {
         en: 'IndexedDB stores data, WebSocket exchanges data with servers, and Mutation Observer reacts to DOM changes; Web Audio plays audio and Service Workers run background tasks.',
         da: 'IndexedDB gemmer data, WebSocket udveksler data med servere, og Mutation Observer reagerer på DOM-ændringer; Web Audio afspiller lyd, og Service Workers klarer opgaver i baggrunden.',
+      },
+    })),
+    b.match({
+      slug: 'task-to-api',
+      section: 'API categories',
+      prompt: {
+        en: 'Match each task with the browser API that fits it.',
+        da: 'Match hver opgave med det browser-API, der passer til den.',
+      },
+      pairs: [
+        [
+          { en: 'Keep a large product catalogue searchable offline', da: 'Hold en stor produktkatalog søgbar offline' },
+          { en: 'IndexedDB', da: 'IndexedDB' },
+        ],
+        [
+          { en: 'React when attributes or children change', da: 'Reagér, når attributter eller underordnede elementer ændres' },
+          { en: 'MutationObserver', da: 'MutationObserver' },
+        ],
+        [
+          { en: 'Play a short sound effect', da: 'Afspil en kort lydeffekt' },
+          { en: 'Web Audio', da: 'Web Audio' },
+        ],
+        [
+          { en: 'Intercept requests and serve cached pages', da: 'Opfang requests og server cachede sider' },
+          { en: 'Service Worker', da: 'Service Worker' },
+        ],
+        [
+          { en: 'Exchange messages over a persistent socket', da: 'Udveksl beskeder over en vedvarende socket' },
+          { en: 'WebSocket', da: 'WebSocket' },
+        ],
+      ],
+      explanation: {
+        en: 'IndexedDB stores structured data for offline use; MutationObserver watches DOM changes; Web Audio plays and processes audio; a Service Worker runs in the background and can intercept requests; WebSocket keeps a persistent two-way connection.',
+        da: 'IndexedDB gemmer strukturerede data til offline brug; MutationObserver overvåger DOM-ændringer; Web Audio afspiller og behandler lyd; en Service Worker kører i baggrunden og kan opfange requests; WebSocket holder en vedvarende tovejsforbindelse.',
       },
     }),
     b.single({
@@ -220,6 +283,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'url-properties',
       section: 'Properties, methods, and events',
+      prompt: {
+        en: 'Give both values in order.',
+        da: 'Giv begge værdier i rækkefølge.',
+      },
       code: 'const url = new URL("https://example.com/notes?topic=javascript");\nconsole.log(url.hostname);\nconsole.log(url.searchParams.get("topic"));',
       options: [
         'example.com\njavascript',
@@ -338,8 +405,8 @@ export const pool: NotePool = {
       slug: 'clipboard-denied-with-handler',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'The page runs this copy button handler. navigator.clipboard exists, but the user has denied permission. What does the page show?',
-        da: 'Siden kører denne handler for kopiknappen. navigator.clipboard findes, men brugeren har nægtet tilladelse. Hvad viser siden?',
+        en: 'button and message are existing elements. The page runs this copy button handler. navigator.clipboard exists, but the user has denied permission. What does the page show?',
+        da: 'button og message er eksisterende elementer. Siden kører denne handler for kopiknappen. navigator.clipboard findes, men brugeren har nægtet tilladelse. Hvad viser siden?',
       },
       code: 'button.addEventListener("click", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = "Copy this text manually: Hello";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
       options: [
@@ -456,8 +523,8 @@ export const pool: NotePool = {
       slug: 'user-action-supplier',
       section: 'Permissions and secure contexts',
       prompt: {
-        en: 'In this code, what supplies the "user action" that clipboard access may require?',
-        da: 'I denne kode, hvad leverer den "brugerhandling", som clipboard-adgang kan kræve?',
+        en: 'button and message are existing elements. In this code, what supplies the "user action" that clipboard access may require?',
+        da: 'button og message er eksisterende elementer. I denne kode, hvad leverer den "brugerhandling", som clipboard-adgang kan kræve?',
       },
       code: 'button.addEventListener("click", async () => {\n    if (!navigator.clipboard) {\n        message.textContent = "Copy this text manually: Hello";\n        return;\n    }\n    try {\n        await navigator.clipboard.writeText("Hello");\n        message.textContent = "Copied";\n    } catch {\n        message.textContent = "Copy was not allowed";\n    }\n});',
       options: [
@@ -555,7 +622,7 @@ export const pool: NotePool = {
         da: 'Tjek den funktion, du har brug for, i stedet for at gætte ud fra browserens navn; user-agent-sniffing er netop det gæt.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'defensive-moves',
       section: 'Feature detection',
       prompt: {
@@ -580,6 +647,6 @@ export const pool: NotePool = {
         en: 'Check, fall back and catch — and read the documentation, because secure-context and permission requirements are part of using the interface.',
         da: 'Tjek, brug fallback og fang fejlen — og læs dokumentationen, for krav om sikker kontekst og tilladelser er en del af at bruge grænsefladen.',
       },
-    }),
+    })),
   ],
 };

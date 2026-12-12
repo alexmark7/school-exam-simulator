@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.24-heuristic-evaluation';
 const b = poolBuilder('web1', noteId, ['web1.web-design-ux']);
 
@@ -213,7 +215,7 @@ export const pool: NotePool = {
         da: 'Skærmen viser allerede, hvad der sker — fremdrift og derefter fejlen — så synlighed er ikke det manglende, og fejlen er allerede sket, så forebyggelse kommer for sent. Det, der mangler, er en forklaring på problemet og en måde at rette det på, og det er netop denne heuristik.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'which-are-heuristics',
       section: "Nielsen's Ten Heuristics",
       prompt: {
@@ -231,6 +233,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'The ten heuristics describe qualities of the interaction, such as feedback, user freedom and assistance. Mobile-first design and search engine optimisation are useful goals, but they are not among them.',
         da: 'De ti heuristikker beskriver kvaliteter i samspillet, som tilbagemelding, brugerens frihed og hjælp. Mobile-first design og søgemaskineoptimering er nyttige mål, men de er ikke blandt dem.',
+      },
+    })),
+    b.multi({
+      slug: 'checkout-heuristics-v2',
+      section: "Nielsen's Ten Heuristics",
+      prompt: {
+        en: 'A checkout shows a spinner after the user presses Pay, but never confirms success or failure. The browser Back button returns to the same checkout step, and there is no Cancel or Save-for-later control; the only visible action is Pay again. Which two heuristics does this checkout violate most directly? Select all that apply.',
+        da: 'En kasse viser en spinner, efter at brugeren har trykket på Betal, men bekræfter aldrig succes eller fejl. Browserens Tilbage-knap fører til samme betalingstrin, og der er ingen Annuller- eller Gem til senere-kontrol; den eneste synlige handling er Betal igen. Hvilke to heuristikker bryder kassen mest direkte? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'Visibility of system status', da: 'Synlighed af systemets status' },
+        { en: 'User control and freedom', da: 'Brugerkontrol og frihed' },
+        { en: 'Match with the real world', da: 'Sammenhæng med den virkelige verden' },
+        { en: 'Help and documentation', da: 'Hjælp og dokumentation' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The spinner with no completion message leaves the user unsure whether payment is running or finished, so visibility of system status is violated. Back returning to the same step with no cancel or leave route traps the user, so user control and freedom is violated. Familiar wording and help are not the direct gaps.',
+        da: 'Spinneren uden en afsluttende besked gør brugeren usikker på, om betalingen kører eller er færdig, så synlighed af systemets status brydes. Tilbage-knappen fører til samme trin uden en annullerings- eller forlad-mulighed og fanger brugeren, så brugerkontrol og frihed brydes. Kendt sprog og hjælp er ikke de direkte mangler.',
       },
     }),
     b.categorise({
@@ -462,8 +483,8 @@ export const pool: NotePool = {
       slug: 'severity-zero',
       section: 'Severity',
       prompt: {
-        en: 'On the common 0–4 severity scale, what does a rating of 0 mean?',
-        da: 'På den almindelige skala fra 0 til 4, hvad betyder en vurdering på 0?',
+        en: 'A reviewer gives a clipped focus ring a severity rating of 0 on the common 0–4 scale. What does that rating mean?',
+        da: 'En anmelder giver en beskåret fokusramme alvorlighedsgraden 0 på den almindelige skala fra 0 til 4. Hvad betyder den vurdering?',
       },
       options: [
         { en: 'It is not a usability problem', da: 'Det er ikke et brugbarhedsproblem' },
@@ -473,8 +494,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The scale runs from 0 (not a usability problem) to 4 (critical). Zero is the low end, not the most severe rating, and it is a definite judgement rather than an inability to judge.',
-        da: 'Skalaen går fra 0 (ikke et brugbarhedsproblem) til 4 (kritisk). Nul er den lave ende, ikke den mest alvorlige vurdering, og det er en reel bedømmelse, ikke en angivelse af, at problemet ikke kan vurderes.',
+        en: 'On the 0–4 scale, 0 means the issue is not a usability problem. It is the low end of the scale, not a critical rating or an inability to judge; the reviewer should still explain the rating.',
+        da: 'På skalaen fra 0 til 4 betyder 0, at problemet ikke er et brugbarhedsproblem. Det er den lave ende af skalaen, ikke en kritisk vurdering eller en angivelse af, at problemet ikke kan vurderes; anmelderen bør stadig forklare vurderingen.',
       },
     }),
     b.single({
@@ -548,8 +569,8 @@ export const pool: NotePool = {
       slug: 'expert-review-strength',
       section: 'Evaluation versus User Testing',
       prompt: {
-        en: 'What is the main strength of a heuristic evaluation by an expert?',
-        da: 'Hvad er den største styrke ved en heuristisk evaluering foretaget af en ekspert?',
+        en: 'A team has one day before release and no users available. What is the main strength of an expert heuristic evaluation in that situation?',
+        da: 'Et team har én dag til udgivelse og ingen brugere til rådighed. Hvad er den største styrke ved en ekspertheuristisk evaluering i den situation?',
       },
       options: [
         { en: 'It can identify plausible problems quickly', da: 'Den kan hurtigt finde sandsynlige problemer' },
@@ -559,8 +580,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An expert can review the interface against the heuristics and spot plausible problems without waiting for a test with users. Agreement with a heuristic does not prove usability, so the other claims are too strong.',
-        da: 'En ekspert kan gennemgå grænsefladen ud fra heuristikkerne og finde sandsynlige problemer uden at vente på en test med brugere. Enighed med en heuristik beviser ikke brugbarhed, så de øvrige påstande er for stærke.',
+        en: 'An expert can review the interface against established heuristics and identify plausible problems quickly without waiting for users. It does not prove usability, replace user testing or measure task time, so those claims are too strong for a one-day review.',
+        da: 'En ekspert kan gennemgå grænsefladen ud fra etablerede heuristikker og hurtigt finde sandsynlige problemer uden at vente på brugere. Den beviser ikke brugbarhed, erstatter ikke brugertest og måler ikke opgavetid, så de påstande er for stærke til en gennemgang på én dag.',
       },
     }),
     b.matrix({

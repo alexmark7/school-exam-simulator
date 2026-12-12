@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.19-wireframes-and-prototypes';
 const b = poolBuilder('web1', noteId, ['web1.web-design-ux']);
 
@@ -12,8 +14,8 @@ export const pool: NotePool = {
       slug: 'fidelity-levels',
       section: 'Fidelity',
       prompt: {
-        en: 'Sort each description into its fidelity level.',
-        da: 'Sortér hver beskrivelse i det rigtige fidelity-niveau.',
+        en: 'A team is reviewing three representations of a sign-up screen: a paper sketch, a layout with real content and exact spacing, and a clickable high-fidelity mockup. Sort each description into the fidelity level it describes.',
+        da: 'Et team gennemgår tre repræsentationer af en tilmeldingsskærm: en papirskitse, et layout med rigtigt indhold og præcise mellemrum og en klikbar high-fidelity-mockup. Sortér hver beskrivelse i det fidelity-niveau, den beskriver.',
       },
       categories: [
         { en: 'Low fidelity', da: 'Lav fidelity' },
@@ -41,8 +43,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Low fidelity is quick to change, medium fidelity pins down spacing, content and component structure, and high fidelity adds detailed visuals or realistic interactions.',
-        da: 'Lav fidelity er hurtig at ændre, medium fidelity fastlægger mellemrum, indhold og komponentstruktur, og høj fidelity tilføjer detaljerede visuelle elementer eller realistiske interaktioner.',
+        en: 'Low fidelity covers the paper sketch and hand-drawn boxes, which are quick to redraw. Medium fidelity adds exact spacing, real content and component structure, even with placeholder images. High fidelity adds detailed visuals or realistic click-through interactions.',
+        da: 'Lav fidelity dækker papirskitsen og de håndtegnede bokse, som er hurtige at tegne om. Medium fidelity tilføjer præcise mellemrum, rigtigt indhold og komponentstruktur, også med pladsholderbilleder. Høj fidelity tilføjer detaljerede visuelle elementer eller realistiske interaktioner, man kan klikke sig igennem.',
       },
     }),
     b.single({
@@ -80,8 +82,8 @@ export const pool: NotePool = {
       slug: 'wireframe-prototype-true-false',
       section: 'Fidelity',
       prompt: {
-        en: 'Is each statement about wireframes, prototypes and fidelity true or false?',
-        da: 'Er hvert udsagn om wireframes, prototyper og fidelity sandt eller falsk?',
+        en: 'A team has a paper sketch of a sign-up screen and a clickable Figma prototype of the same flow. Are these statements about the two representations true or false?',
+        da: 'Et team har en papirskitse af en tilmeldingsskærm og en klikbar Figma-prototype af samme flow. Er disse udsagn om de to repræsentationer sande eller falske?',
       },
       rows: [
         [
@@ -108,8 +110,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'A wireframe fixes structure, low fidelity is cheap to change, and a prototype can model behaviour before implementation; visual detail does not imply working functionality.',
-        da: 'En wireframe fastlægger strukturen, lav fidelity er billig at ændre, og en prototype kan modellere opførsel før implementeringen; visuel detalje betyder ikke fungerende funktionalitet.',
+        en: 'The sketch fixes content and order without final font, colour or border choices. Low fidelity is cheap to change. More visual detail does not imply working functionality. A prototype can model appearance or behaviour before implementation.',
+        da: 'Skitse fastlægger indhold og rækkefølge uden at vælge endelig skrift, farve eller kant. Lav fidelity er billig at ændre. Mere visuel detalje betyder ikke fungerende funktionalitet. En prototype kan modellere udseende eller opførsel før implementeringen.',
       },
     }),
 
@@ -146,7 +148,7 @@ export const pool: NotePool = {
     }),
 
     // Interaction Flows
-    b.match({
+    retire(b.match({
       slug: 'flow-states',
       section: 'Interaction Flows',
       prompt: {
@@ -175,13 +177,47 @@ export const pool: NotePool = {
         en: 'The prototype links these states in sequence: the empty form, the completed form, the error with its correction, and the confirmation.',
         da: 'Prototypen kæder tilstandene sammen: den tomme formular, den udfyldte formular, fejlen med sin rettelse og bekræftelsen.',
       },
+    })),
+    b.match({
+      slug: 'flow-states-v2',
+      section: 'Interaction Flows',
+      prompt: {
+        en: 'A sign-up prototype links these states: empty form → completed form → submit; submit → error → corrected form; submit → confirmation. Match each state or step to what it shows.',
+        da: 'En tilmeldingsprototype kæder disse tilstande sammen: tom formular → udfyldt formular → send; send → fejl → rettet formular; send → bekræftelse. Kobl hver tilstand eller trin til det, den viser.',
+      },
+      pairs: [
+        [
+          { en: 'Empty form', da: 'Tom formular' },
+          { en: 'What the user meets before typing anything', da: 'Det, brugeren møder, inden noget er tastet ind' },
+        ],
+        [
+          { en: 'Submit', da: 'Send' },
+          { en: 'The step that can branch to error or confirmation', da: 'Trinnet, der kan forgrene til fejl eller bekræftelse' },
+        ],
+        [
+          { en: 'Error state', da: 'Fejltilstand' },
+          { en: 'What follows an unsuccessful submit', da: 'Det, der følger efter et mislykket forsøg på at sende' },
+        ],
+        [
+          { en: 'Corrected form', da: 'Den rettede formular' },
+          { en: 'What the user returns to after fixing the mistake', da: 'Det, brugeren vender tilbage til, efter fejlen er rettet' },
+        ],
+        [
+          { en: 'Confirmation', da: 'Bekræftelse' },
+          { en: 'What replaces the form when the server accepts it', da: 'Det, der erstatter formularen, når serveren accepterer den' },
+        ],
+      ],
+      explanation: {
+        en: 'The flow starts with the empty and completed form, reaches submit, then branches: failure leads to the error and a corrected form; success leads to the confirmation. The submit step is the branch point, not a visual state of its own.',
+        da: 'Flowet starter med den tomme og den udfyldte formular, når send og forgrener sig derefter: fejl fører til fejltilstanden og en rettet formular; succes fører til bekræftelsen. Send-trinnet er forgreningspunktet, ikke en visuel tilstand i sig selv.',
+      },
     }),
     b.single({
       slug: 'why-error-and-confirmation',
       section: 'Interaction Flows',
       prompt: {
-        en: 'A sign-up prototype only shows the empty form and the completed form. Why does the note want error and confirmation states connected too?',
-        da: 'En tilmeldingsprototype viser kun den tomme formular og den udfyldte formular. Hvorfor vil noten også have fejl- og bekræftelsestilstande koblet på?',
+        en: 'A sign-up prototype shows only the empty form and the completed form. Why should it also connect an error state and a confirmation state?',
+        da: 'En tilmeldingsprototype viser kun den tomme formular og den udfyldte formular. Hvorfor bør den også koble en fejltilstand og en bekræftelse på?',
       },
       options: [
         {
@@ -203,16 +239,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The error and confirmation states explain what the interface does, not just what the initial page looks like.',
-        da: 'Fejl- og bekræftelsestilstandene forklarer, hvad interfacet gør, ikke kun hvordan startsiden ser ud.',
+        en: 'The error and confirmation states show what the interface does after submit, not just what the initial page looks like. They reveal the failure path with correction and the success outcome.',
+        da: 'Fejl- og bekræftelsestilstandene viser, hvad interfacet gør efter indsendelse, ikke kun hvordan startsiden ser ud. De viser fejlforløbet med rettelse og succesudfaldet.',
       },
     }),
     b.single({
       slug: 'two-outcomes-after-submit',
       section: 'Interaction Flows',
       prompt: {
-        en: 'The prototype branches immediately after submit into failure and success paths. Which two states illustrate those outcomes?',
-        da: 'Prototypen deler sig lige efter indsendelse i et fejlforløb og et succesforløb. Hvilke to tilstande illustrerer de udfald?',
+        en: 'A sign-up prototype branches immediately after submit into a failure path and a success path. Which pair of outcomes illustrates those two paths?',
+        da: 'En tilmeldingsprototype deler sig lige efter indsendelse i et fejlforløb og et succesforløb. Hvilket par af udfald illustrerer de to forløb?',
       },
       options: [
         {
@@ -234,11 +270,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The flow branches from the submit step: one path reaches an error and then a corrected form, the other reaches the confirmation.',
-        da: "Flowet deler sig fra 'send': én vej når en fejl og derefter en rettet formular, den anden når bekræftelsen.",
+        en: 'The failure path reaches an error state and then a corrected form; the success path reaches a confirmation. The other options either add unrelated states or send the user back to the empty form.',
+        da: 'Fejlforløbet når en fejltilstand og derefter en rettet formular; succesforløbet når en bekræftelse. De øvrige valgmuligheder tilføjer enten uvedkommende tilstande eller sender brugeren tilbage til den tomme formular.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'flow-true-false',
       section: 'Interaction Flows',
       prompt: {
@@ -275,6 +311,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'A prototype can connect several states, and the error and confirmation states are exactly the ones that explain what the interface does.',
         da: 'En prototype kan koble flere tilstande sammen, og fejl- og bekræftelsestilstandene er netop dem, der forklarer, hvad interfacet gør.',
+      },
+    })),
+    b.matrix({
+      slug: 'flow-true-false-v2',
+      section: 'Interaction Flows',
+      prompt: {
+        en: 'A sign-up prototype uses this flow: empty form → completed form → submit; submit → error → corrected form; submit → confirmation. Are these statements about that flow true or false?',
+        da: 'En tilmeldingsprototype bruger dette flow: tom formular → udfyldt formular → send; send → fejl → rettet formular; send → bekræftelse. Er disse udsagn om flowet sande eller falske?',
+      },
+      rows: [
+        [
+          { en: 'A failed submit can lead to the error state and then a corrected form.', da: 'En mislykket indsendelse kan føre til fejltilstanden og derefter en rettet formular.' },
+          0,
+        ],
+        [
+          { en: 'A successful submit can lead to the confirmation.', da: 'En vellykket indsendelse kan føre til bekræftelsen.' },
+          0,
+        ],
+        [
+          { en: 'The error state replaces the form permanently.', da: 'Fejltilstanden erstatter formularen permanent.' },
+          1,
+        ],
+        [
+          { en: 'The confirmation is unnecessary because the form was already sent.', da: 'Bekræftelsen er unødvendig, fordi formularen allerede er sendt.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'Submit is the branch point: failure reaches the error and a corrected form, while success reaches the confirmation. The error is a step to recovery, not a permanent replacement, and the confirmation closes the successful path.',
+        da: 'Send er forgreningspunktet: fejl når fejltilstanden og en rettet formular, mens succes når bekræftelsen. Fejlen er et trin mod rettelse, ikke en permanent erstatning, og bekræftelsen afslutter succesforløbet.',
       },
     }),
     b.multi({
@@ -369,8 +435,8 @@ export const pool: NotePool = {
       slug: 'annotation-caveats',
       section: 'Annotations',
       prompt: {
-        en: 'Which statements about annotations are right? Select all that apply.',
-        da: 'Hvilke udsagn om annoteringer er rigtige? Vælg alle, der passer.',
+        en: 'A team is reviewing how it writes annotations on wireframes. Which statements about annotations are correct? Select all that apply.',
+        da: 'Et team gennemgår, hvordan det skriver annoteringer på wireframes. Hvilke udsagn om annoteringer er korrekte? Vælg alle, der passer.',
       },
       options: [
         {
@@ -392,8 +458,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Annotations carry the behaviour the image cannot show; they complement linked frames rather than replacing them, and CSS detail is not their job.',
-        da: 'Annoteringer bærer den opførsel, billedet ikke kan vise; de supplerer koblede frames i stedet for at erstatte dem, og CSS-detaljer er ikke deres opgave.',
+        en: 'Annotations describe behaviour a static image cannot show, including where and when a state appears. They complement linked frames rather than replacing them, and they are not a place to record every CSS measurement.',
+        da: 'Annoteringer beskriver opførsel, som et statisk billede ikke kan vise, herunder hvor og hvornår en tilstand vises. De supplerer koblede frames i stedet for at erstatte dem, og de er ikke stedet til at notere alle CSS-mål.',
       },
     }),
     b.single({
@@ -492,8 +558,8 @@ export const pool: NotePool = {
       slug: 'explore-cheaply',
       section: 'Responsive Structure',
       prompt: {
-        en: 'Why sketch how a layout adapts to narrow screens before writing its CSS?',
-        da: 'Hvorfor skitsere, hvordan et layout tilpasser sig smalle skærme, før man skriver dets CSS?',
+        en: 'A team is about to build a two-column signup form. Why sketch how it collapses to one column before writing the CSS?',
+        da: 'Et team skal til at bygge en tospaltet tilmeldingsformular. Hvorfor skitsere, hvordan den klapper sammen til én kolonne, før CSS’en skrives?',
       },
       options: [
         {
@@ -515,16 +581,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The goal is to explore the content and behaviour cheaply, not to reproduce every CSS detail in the design tool.',
-        da: 'Målet er billigt at udforske indhold og opførsel, ikke at genskabe hver CSS-detalje i designværktøjet.',
+        en: 'The sketch lets the team explore content order and narrow-screen behaviour cheaply before committing to code. It is not meant to reproduce every CSS value or become pixel-perfect on every device.',
+        da: 'Skitsen lader teamet udforske indholdsrækkefølge og opførsel på smalle skærme billigt, før man binder sig til koden. Den skal ikke gengive hver CSS-værdi eller være pixelperfekt på alle enheder.',
       },
     }),
     b.matrix({
       slug: 'responsive-true-false',
       section: 'Responsive Structure',
       prompt: {
-        en: 'Is each statement about responsive structure true or false?',
-        da: 'Er hvert udsagn om responsiv struktur sandt eller falsk?',
+        en: 'A two-column signup form must become one column on a phone. Are these statements about the responsive structure true or false?',
+        da: 'En tospaltet tilmeldingsformular skal blive til én kolonne på en telefon. Er disse udsagn om den responsive struktur sande eller falske?',
       },
       rows: [
         [
@@ -557,16 +623,16 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'The narrow layout reorganises the content while preserving a meaningful reading order; reproducing CSS detail is not the goal.',
-        da: 'Det smalle layout omgrupperer indholdet og bevarer en meningsfuld læserækkefølge; at gengive CSS-detaljer er ikke målet.',
+        en: 'The narrow layout reorganises the content and keeps a meaningful reading order. The sketch should show that reorganisation, not reproduce every CSS detail, and the reading order must not become random.',
+        da: 'Det smalle layout omgrupperer indholdet og bevarer en meningsfuld læserækkefølge. Skitsen skal vise den omgruppering, ikke gengive hver CSS-detalje, og læserækkefølgen må ikke blive tilfældig.',
       },
     }),
     b.multi({
       slug: 'responsive-contents',
       section: 'Responsive Structure',
       prompt: {
-        en: 'Which parts belong in a responsive wireframe of a sign-up form? Select all that apply.',
-        da: 'Hvilke dele hører hjemme i en responsiv wireframe af en tilmeldingsformular? Vælg alle, der passer.',
+        en: 'A team is sketching a responsive wireframe of a signup form that is two columns on wide screens and one column on a phone. Which parts belong in the wireframe? Select all that apply.',
+        da: 'Et team skitserer en responsiv wireframe af en tilmeldingsformular, der er tospaltet på brede skærme og énspaltet på en telefon. Hvilke dele hører hjemme i wireframen? Vælg alle, der passer.',
       },
       options: [
         {
@@ -588,8 +654,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Show how the content reorganises and keep the reading order meaningful; pixel-level styling is not what the sketch is for.',
-        da: 'Vis, hvordan indholdet omgrupperer sig, og hold læserækkefølgen meningsfuld; styling i pixelniveau er ikke, hvad skitsen skal bruges til.',
+        en: 'Show how the two-column form becomes one column and what reading order the fields keep. Exact border-radius values and the exact transition animation are styling details, not the wireframe’s job.',
+        da: 'Vis, hvordan den tospaltede formular bliver til én kolonne, og hvilken læserækkefølge felterne beholder. Præcise border-radius-værdier og den præcise overgangsanimation er stylingdetaljer, ikke wireframens opgave.',
       },
     }),
   ],

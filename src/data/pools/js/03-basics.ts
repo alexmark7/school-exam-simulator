@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.03-basics';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -64,7 +67,7 @@ export const pool: NotePool = {
     }),
 
     // Names
-    b.single({
+    retire(b.single({
       slug: 'invalid-name',
       section: 'Names',
       prompt: {
@@ -82,7 +85,7 @@ export const pool: NotePool = {
         en: 'Names can contain letters, digits, _ and $, but they cannot start with a digit. item2 is fine because the digit is not first.',
         da: 'Navne må indeholde bogstaver, tal, _ og $, men de må ikke starte med et tal. item2 er fint, fordi tallet ikke står først.',
       },
-    }),
+    })),
     b.single({
       slug: 'reserved-word',
       section: 'Names',
@@ -118,8 +121,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'Lower camel case is the convention for variables and functions, and upper snake case for fixed configuration constants — not for every const. The character rule is a hard rule of the language.',
-        da: 'Lower camel case er konventionen for variabler og funktioner, og upper snake case til faste konfigurationskonstanter — ikke til hver const-erklæring. Tegnreglen er en hård regel i sproget.',
+        en: 'Lower camel case is the convention for variables and functions, for example firstName and calculateTotal, and upper snake case for fixed configuration constants such as MAX_RETRIES — not for every const. The character rule is a hard rule of the language.',
+        da: 'Lower camel case er konventionen for variabler og funktioner, for eksempel firstName og calculateTotal, og upper snake case til faste konfigurationskonstanter som MAX_RETRIES — ikke til hver const-erklæring. Tegnreglen er en hård regel i sproget.',
       },
     }),
     b.bug({
@@ -190,7 +193,7 @@ export const pool: NotePool = {
         da: '>= tæller grænsen med: 18 er mindst 18, så if-grenen kører og logger Adult.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'strict-no-coercion',
       section: 'Comparisons and decisions',
       prompt: {
@@ -209,7 +212,7 @@ export const pool: NotePool = {
         en: '=== compares values without type coercion, and a string is not a number, so the comparison is false. Nothing is thrown.',
         da: '=== sammenligner værdier uden typekonvertering, og en streng er ikke et tal, så sammenligningen er false. Intet kastes.',
       },
-    }),
+    })),
     b.typed({
       slug: 'warm-condition',
       section: 'Comparisons and decisions',
@@ -267,7 +270,7 @@ export const pool: NotePool = {
         da: 'prompt() returnerer den tastede tekst som en streng, eller null, når brugeren annullerer. En tom streng får man, når brugeren trykker OK uden at taste.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'prompt-string-trap',
       section: 'Console output and browser dialogs',
       prompt: {
@@ -286,7 +289,7 @@ export const pool: NotePool = {
         en: 'prompt() returns the typed text as a string (or null on cancel). "20" + 1 is "201"; convert first with Number(answer) to get 21.',
         da: 'prompt() returnerer den tastede tekst som en streng (eller null ved annullering). "20" + 1 er "201"; konvertér først med Number(answer) for at få 21.',
       },
-    }),
+    })),
     b.multi({
       slug: 'dialog-facts',
       section: 'Console output and browser dialogs',
@@ -338,6 +341,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Braces group statements, and a const declared in the block exists only in that scope. Outside the block the name does not exist.',
         da: 'Klammerne grupperer sætninger, og en const, der erklæres i blokken, findes kun i det scope. Uden for blokken findes navnet ikke.',
+      },
+    }),
+    b.single({
+      slug: 'prompt-string-trap-plain',
+      section: 'Console output and browser dialogs',
+      prompt: {
+        en: 'The user types 20 and clicks OK. What is logged?',
+        da: 'Brugeren taster 20 og trykker OK. Hvad bliver logget?',
+      },
+      code: 'const answer = prompt("Your age?");\nconsole.log(answer + 1);',
+      options: [
+        { en: '201', da: '201' },
+        { en: '21', da: '21' },
+        { en: '20', da: '20' },
+        { en: 'An error', da: 'En fejl' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'prompt returns the typed text as a string. With a string operand, + concatenates, so "20" + 1 produces "201". Convert first with Number(answer) to get 21.',
+        da: 'prompt returnerer den tastede tekst som en streng. Med en streng som operand sammenkæder +, så "20" + 1 giver "201". Konvertér først med Number(answer) for at få 21.',
       },
     }),
   ],

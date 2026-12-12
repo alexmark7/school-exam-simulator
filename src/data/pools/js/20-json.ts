@@ -1,14 +1,16 @@
 import { poolBuilder } from '../builders';
 import type { NotePool } from '../types';
+import type { Question } from '../../../domain/types';
 
 const noteId = 'web.js.20-json';
 const b = poolBuilder('web1', noteId, ['web1.json']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // JSON values and syntax
-    b.single({
+    retire(b.single({
       slug: 'json-is-text',
       section: 'JSON values and syntax',
       prompt: {
@@ -25,6 +27,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'JSON is a text format. JSON.parse reads the text and returns the JavaScript value it describes; JSON.stringify goes the other way.',
         da: 'JSON er et tekstformat. JSON.parse læser teksten og returnerer den JavaScript-værdi, den beskriver; JSON.stringify går den anden vej.',
+      },
+    })),
+    b.single({
+      slug: 'json-text-and-parsed-types',
+      section: 'JSON values and syntax',
+      prompt: {
+        en: 'What do the three console.log calls log, in order?',
+        da: 'Hvad logger de tre console.log-kald, i rækkefølge?',
+      },
+      code: 'const text = \'{"name":"Alex","age":20}\';\nconst person = JSON.parse(text);\n\nconsole.log(typeof text);\nconsole.log(typeof person);\nconsole.log(person.name);',
+      language: 'javascript',
+      options: [
+        { en: 'string\nobject\nAlex', da: 'string\nobject\nAlex' },
+        { en: 'object\nobject\nAlex', da: 'object\nobject\nAlex' },
+        { en: 'string\nstring\nAlex', da: 'string\nstring\nAlex' },
+        { en: 'string\nobject\nundefined', da: 'string\nobject\nundefined' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'text is the JSON text, so typeof text is "string". JSON.parse(text) returns a JavaScript object, so typeof person is "object". person.name reads the parsed property and logs Alex. The text is not already an object, and JSON.parse does not return text.',
+        da: 'text er JSON-teksten, så typeof text er "string". JSON.parse(text) returnerer et JavaScript-objekt, så typeof person er "object". person.name læser den parsede egenskab og logger Alex. Teksten er ikke allerede et objekt, og JSON.parse returnerer ikke tekst.',
       },
     }),
     b.multi({
@@ -69,6 +92,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'top-level-primitives',
       section: 'JSON values and syntax',
+      prompt: {
+        en: 'Give all three values in order.',
+        da: 'Giv alle tre værdier i rækkefølge.',
+      },
       code: 'console.log(JSON.parse("42"));\nconsole.log(JSON.parse(\'"Hello"\'));\nconsole.log(JSON.parse("true"));',
       options: ['42\nHello\ntrue', '42\n"Hello"\ntrue', 'number\nstring\nboolean', 'Invalid JSON'],
       answer: 0,
@@ -82,6 +109,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'parse-invalid-and-null',
       section: '`JSON.parse()`',
+      prompt: {
+        en: 'Give both logged values in order.',
+        da: 'Giv begge loggede værdier i rækkefølge.',
+      },
       code: 'try {\n    JSON.parse("{\\"name\\":}");\n} catch (error) {\n    console.log(error.name);\n}\n\nconsole.log(JSON.parse(null));',
       options: ['SyntaxError\nnull', 'TypeError\nnull', 'SyntaxError\nundefined', 'null\nnull'],
       answer: 0,
@@ -109,7 +140,7 @@ export const pool: NotePool = {
         da: 'Et argument, der ikke er en streng, konverteres først til en streng. undefined bliver "undefined", som ikke er gyldig JSON, så parsing kaster en fejl.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'parse-result-type',
       section: '`JSON.parse()`',
       prompt: {
@@ -128,12 +159,16 @@ export const pool: NotePool = {
         en: 'JSON.parse returns the value the text describes, here a primitive number. It does not keep the original text as a string.',
         da: 'JSON.parse returnerer den værdi, teksten beskriver, her et primitivt tal. Den beholder ikke den oprindelige tekst som en streng.',
       },
-    }),
+    })),
 
     // Parsing with a reviver
     b.output({
       slug: 'reviver-price',
       section: 'Parsing with a reviver',
+      prompt: {
+        en: 'Give both values in order.',
+        da: 'Giv begge værdier i rækkefølge.',
+      },
       code: 'const item = JSON.parse(\'{"price":20,"name":"Book"}\', (key, value) => {\n    return key === "price" ? value * 1.25 : value;\n});\n\nconsole.log(item.price);\nconsole.log(item.name);',
       options: ['25\nBook', '20\nBook', '25\nundefined', 'Invalid JSON'],
       answer: 0,
@@ -142,7 +177,7 @@ export const pool: NotePool = {
         da: 'Reviveren ganger prisen med 1,25 og returnerer alle andre værdier uændret. Det parsede objekt beholder sit navn.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'reviver-removes-property',
       section: 'Parsing with a reviver',
       prompt: {
@@ -159,6 +194,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Returning undefined from a reviver deletes the property. Returning null would keep the key with the value null.',
         da: 'At returnere undefined fra en reviver sletter egenskaben. At returnere null ville beholde nøglen med værdien null.',
+      },
+    })),
+    b.single({
+      slug: 'reviver-removes-property-in-code',
+      section: 'Parsing with a reviver',
+      prompt: {
+        en: 'What do the two console.log calls log, in order?',
+        da: 'Hvad logger de to console.log-kald, i rækkefølge?',
+      },
+      code: 'const text = \'{"name":"Alex","secret":"x"}\';\nconst value = JSON.parse(text, (key, item) => {\n    return key === "secret" ? undefined : item;\n});\n\nconsole.log(value.secret);\nconsole.log("secret" in value);',
+      language: 'javascript',
+      options: [
+        { en: 'undefined\nfalse', da: 'undefined\nfalse' },
+        { en: 'null\ntrue', da: 'null\ntrue' },
+        { en: 'undefined\ntrue', da: 'undefined\ntrue' },
+        { en: 'x\ntrue', da: 'x\ntrue' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Returning undefined from the reviver removes the secret property, so reading it gives undefined and the in check is false. Returning null would have kept the key with a null value.',
+        da: 'At returnere undefined fra reviveren fjerner egenskaben secret, så læsning giver undefined, og in-tjekket er false. At returnere null ville have beholdt nøglen med værdien null.',
       },
     }),
     b.single({
@@ -377,8 +433,8 @@ export const pool: NotePool = {
       slug: 'double-parse-response',
       section: 'JSON from storage or a response',
       prompt: {
-        en: 'The server returns the JSON object {"name":"Book"}. The code should log Book, but it throws a SyntaxError. Mark the line with the bug.',
-        da: 'Serveren returnerer JSON-objektet {"name":"Book"}. Koden skal udskrive Book, men den kaster en SyntaxError. Markér linjen med fejlen.',
+        en: 'The server returns the JSON object {"name":"Book"}. This module script should log Book, but it throws a SyntaxError. Mark the line with the bug.',
+        da: 'Serveren returnerer JSON-objektet {"name":"Book"}. Dette modulscript skal udskrive Book, men det kaster en SyntaxError. Markér linjen med fejlen.',
       },
       code: 'const response = await fetch("/api/item");\nconst data = await response.json();\nconst item = JSON.parse(data);\nconsole.log(item.name);',
       line: 3,
@@ -387,7 +443,7 @@ export const pool: NotePool = {
         da: 'Når du afventer response.json(), får du objektet. JSON.parse gør det til strengen "[object Object]", som ikke er gyldig JSON. Læs data.name direkte.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'json-method-jobs',
       section: 'JSON from storage or a response',
       prompt: {
@@ -405,7 +461,7 @@ export const pool: NotePool = {
         en: 'parse and stringify go in opposite directions. response.json() is an asynchronous parse of a body, and the reviver and replacer customise parse and stringify respectively.',
         da: 'parse og stringify går i hver sin retning. response.json() er en asynkron parsing af en body, og reviver og replacer tilpasser henholdsvis parse og stringify.',
       },
-    }),
+    })),
     b.multi({
       slug: 'valid-json-shape',
       section: 'JSON from storage or a response',

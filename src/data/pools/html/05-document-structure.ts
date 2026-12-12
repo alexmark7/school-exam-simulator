@@ -8,7 +8,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Doctype and root element
-    b.single({
+    { ...b.single({
       slug: 'doctype-purpose',
       section: 'Doctype and root element',
       prompt: {
@@ -26,8 +26,29 @@ export const pool: NotePool = {
         en: 'The doctype is a declaration, not an element: it has no closing tag and requests standards mode. The html element, with lang, is the root element.',
         da: 'Doctypen er en erklæring, ikke et element: Den har intet slut-tag og beder om standardtilstand. Elementet html med lang er rodelementet.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'doctype-purpose.v2',
+      section: 'Doctype and root element',
+      prompt: {
+        en: 'Which line in the document requests standards mode?',
+        da: 'Hvilken linje i dokumentet anmoder om standardtilstand?',
+      },
+      code: '<!doctype html>\n<html lang="en">\n<head>\n  <title>About</title>\n</head>\n<body>\n  <h1>About</h1>\n</body>\n</html>',
+      language: 'html',
+      options: [
+        { en: '<!doctype html>', da: '<!doctype html>' },
+        { en: '<html lang="en">', da: '<html lang="en">' },
+        { en: '<head>', da: '<head>' },
+        { en: '<title>About</title>', da: '<title>About</title>' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The first line, <!doctype html>, is a declaration that requests standards mode. It is not an element and has no closing tag. html is the root element, lang sets the document language, and title names the page in the tab.',
+        da: 'Den første linje, <!doctype html>, er en erklæring, der anmoder om standardtilstand. Den er ikke et element og har intet slut-tag. html er rodelementet, lang angiver dokumentsproget, og title navngiver siden i fanen.',
+      },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'doctype-root-facts',
       section: 'Doctype and root element',
       prompt: {
@@ -61,6 +82,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'The doctype sits before html and is a document-level declaration, not a child element. html is the root element wrapping head and body, and lang names the document’s language.',
         da: 'Doctypen står før html og er en erklæring på dokumentniveau, ikke et barn-element. html er rodelementet omkring head og body, og lang angiver dokumentets sprog.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'doctype-root-facts.v2',
+      section: 'Doctype and root element',
+      prompt: {
+        en: 'A document starts with <!doctype html>, followed by <html lang="en"> with <head> and <body> inside. For each statement, choose True or False.',
+        da: 'Et dokument starter med <!doctype html>, efterfulgt af <html lang="en"> med <head> og <body> indeni. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The doctype is a declaration, not an element, and has no closing tag.', da: 'Doctypen er en erklæring, ikke et element, og har intet slut-tag.' }, 0],
+        [{ en: 'html is the root element containing head and body.', da: 'html er rodelementet, der indeholder head og body.' }, 0],
+        [{ en: 'lang="en" identifies the document’s language for language-aware tools.', da: 'lang="en" identificerer dokumentets sprog for sprogbevidste værktøjer.' }, 0],
+        [{ en: 'The doctype is a child element of html.', da: 'Doctypen er et barn-element af html.' }, 1],
+      ],
+      explanation: {
+        en: 'The doctype comes before html and is a document-level declaration. html wraps head and body, lang="en" names the language, and the doctype is not a child of html.',
+        da: 'Doctypen står før html og er en erklæring på dokumentniveau. html omslutter head og body, lang="en" angiver sproget, og doctypen er ikke et barn af html.',
       },
     }),
     b.typed({
@@ -99,8 +138,8 @@ export const pool: NotePool = {
         [{ en: 'fr', da: 'fr' }, 0],
       ],
       explanation: {
-        en: '`en`, `da`, and `fr` are registered codes for English, Danish, and French. `en-GB` adds the region code for the United Kingdom. Use the language codes `en` and `da` for English and Danish.',
-        da: '`en`, `da` og `fr` er registrerede koder for engelsk, dansk og fransk. `en-GB` tilføjer regionskoden for Storbritannien. Brug sprogkoderne `en` og `da` for engelsk og dansk.',
+        en: '`en`, `da` and `fr` are language subtags for English, Danish and French. `en-GB` adds the region subtag `GB` for the United Kingdom. `english` and `Danish` are names, not BCP 47 language tags.',
+        da: '`en`, `da` og `fr` er sprogsubtags for engelsk, dansk og fransk. `en-GB` tilføjer regionsubtagget `GB` for Storbritannien. `english` og `Danish` er navne, ikke BCP 47-sprogtags.',
       },
     }),
 
@@ -149,7 +188,7 @@ export const pool: NotePool = {
         da: 'Erklæringen får layout-viewporten til at følge enhedens bredde i stedet for standardstørrelsen for desktop. Responsivt layout kræver stadig CSS; erklæringen alene arrangerer ikke siden.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'encoding-viewport-facts',
       section: 'Character encoding and viewport',
       prompt: {
@@ -183,6 +222,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'UTF-8 covers text in many languages and the encoding declaration sits early in head. The viewport declaration sets the viewport; building a responsive layout is CSS work.',
         da: 'UTF-8 dækker tekst på mange sprog, og tegnkodningserklæringen står tidligt i head. Viewport-erklæringen sætter viewporten; at bygge et responsivt layout er CSS-arbejde.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'encoding-viewport-facts.v2',
+      section: 'Character encoding and viewport',
+      prompt: {
+        en: 'A page head contains <meta charset="utf-8"> and <meta name="viewport" content="width=device-width, initial-scale=1">. On a phone, the layout viewport follows the device width. For each statement, choose True or False.',
+        da: 'En sides head indeholder <meta charset="utf-8"> og <meta name="viewport" content="width=device-width, initial-scale=1">. På en telefon følger layout-viewporten enhedens bredde. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'UTF-8 supports text across languages.', da: 'UTF-8 understøtter tekst på tværs af sprog.' }, 0],
+        [{ en: 'The viewport declaration alone rearranges the page into a responsive layout.', da: 'Viewport-erklæringen alene arrangerer siden i et responsivt layout.' }, 1],
+        [{ en: 'The encoding declaration belongs early in head.', da: 'Tegnkodningserklæringen hører hjemme tidligt i head.' }, 0],
+        [{ en: 'width=device-width makes the layout viewport follow the device width.', da: 'width=device-width får layout-viewporten til at følge enhedens bredde.' }, 0],
+      ],
+      explanation: {
+        en: 'The charset declaration tells the browser how to decode UTF-8 text and belongs early in head. The viewport declaration makes the layout viewport follow the device width; it does not by itself create a responsive layout, which still needs CSS.',
+        da: 'Charset-erklæringen fortæller browseren, hvordan UTF-8-tekst skal afkodes, og hører tidligt i head. Viewport-erklæringen får layout-viewporten til at følge enhedens bredde; den skaber ikke i sig selv et responsivt layout, som stadig kræver CSS.',
       },
     }),
     b.tokens({
@@ -222,7 +279,7 @@ export const pool: NotePool = {
         da: 'Titlen navngiver dokumentet i faner, bogmærker og historik. Den er metadata i head, ikke en overskrift på siden.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'title-vs-h1',
       section: 'Title and metadata',
       prompt: {
@@ -242,6 +299,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'title is metadata that names the document; h1 is a visible heading in the content. One is not a replacement for the other.',
         da: 'title er metadata, der navngiver dokumentet; h1 er en synlig overskrift i indholdet. Den ene er ikke en erstatning for den anden.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'title-vs-h1.v2',
+      section: 'Title and metadata',
+      prompt: {
+        en: 'The document contains the title and heading below. Which description of their roles is correct?',
+        da: 'Dokumentet indeholder titlen og overskriften nedenfor. Hvilken beskrivelse af deres roller er korrekt?',
+      },
+      code: '<head>\n  <title>Opening hours | City Library</title>\n</head>\n<body>\n  <h1>Opening hours</h1>\n</body>',
+      language: 'html',
+      options: [
+        { en: 'title names the document in tabs, bookmarks and history; h1 is a visible content heading.', da: 'title navngiver dokumentet i faner, bogmærker og historik; h1 er en synlig indholdsoverskrift.' },
+        { en: 'They are interchangeable; one of them is enough.', da: 'De kan bruges i stedet for hinanden; én af dem er nok.' },
+        { en: 'h1 shows in the tab, and title shows in the content.', da: 'h1 vises i fanen, og title vises i indholdet.' },
+        { en: 'title is only for search engines, and h1 only for screen readers.', da: 'title er kun til søgemaskiner, og h1 kun til skærmlæsere.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The title text appears in the tab, bookmarks and history, not as page content. The h1 appears as the visible heading in the body. They serve different roles and one does not replace the other.',
+        da: 'Titelteksten vises i fanen, bogmærker og historik, ikke som sideindhold. h1 vises som den synlige overskrift i body. De har forskellige roller, og den ene erstatter ikke den anden.',
       },
     }),
     { ...b.match({
@@ -323,7 +401,7 @@ export const pool: NotePool = {
         da: 'Det gamle keywords-metatag ignoreres af de store søgemaskiner, så det opnår ingenting. Metadata i head er heller ikke synligt sideindhold.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'metadata-facts',
       section: 'Title and metadata',
       prompt: {
@@ -350,10 +428,31 @@ export const pool: NotePool = {
         en: 'Open Graph supplies metadata for social previews. Search engines may use the page description or choose other text. `name="author"` records who authored the page, and each document can have only one `<title>` element.',
         da: 'Open Graph kan levere metadata til forhåndsvisninger på sociale medier. Søgemaskiner kan bruge sidens beskrivelse eller vælge en anden tekst. `name="author"` angiver sidens forfatter, og hvert dokument kan kun have ét `<title>`-element.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'metadata-facts.v2',
+      section: 'Title and metadata',
+      prompt: {
+        en: 'The page uses the head snippet below. Which statements are correct? Select all that apply.',
+        da: 'Siden bruger head-snippet nedenfor. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<head>\n  <title>Opening hours | City Library</title>\n  <meta name="description" content="Opening hours and contact details.">\n  <meta name="author" content="City Library">\n  <meta property="og:title" content="City Library opening hours">\n</head>',
+      language: 'html',
+      options: [
+        { en: 'Open Graph metadata can supply titles and images for social link previews.', da: 'Open Graph-metadata kan levere titler og billeder til forhåndsvisninger af links på sociale medier.' },
+        { en: 'A description may be used in search-result snippets; search engines can choose other text.', da: 'En beskrivelse kan bruges i tekstuddrag i søgeresultater; søgemaskiner kan vælge anden tekst.' },
+        { en: 'The author metadata creates visible content on the page.', da: 'Author-metadataen skaber synligt indhold på siden.' },
+        { en: 'A document may have several title elements to be found more often.', da: 'Et dokument må have flere title-elementer for at blive fundet oftere.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The og:title meta tag can feed a social preview, and the description can feed a search snippet, though search engines may choose other text. The author meta is not visible page content, and the document has one title element.',
+        da: 'og:title-metatagget kan levere en forhåndsvisning på sociale medier, og beskrivelsen kan bruges i et søgeresultat, men søgemaskiner kan vælge anden tekst. Author-metadata er ikke synligt sideindhold, og dokumentet har ét title-element.',
+      },
     }),
 
     // Stylesheets and scripts
-    b.single({
+    { ...b.single({
       slug: 'defer-timing',
       section: 'Stylesheets and scripts',
       prompt: {
@@ -373,6 +472,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'defer lets parsing continue during the download and executes the script after parsing, in document order, before DOMContentLoaded.',
         da: 'defer lader parsingen fortsætte under download og kører scriptet efter parsing, i dokumentrækkefølge, før DOMContentLoaded.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'defer-timing.v2',
+      section: 'Stylesheets and scripts',
+      prompt: {
+        en: 'When does js/menu.js run in this page?',
+        da: 'Hvornår kører js/menu.js i denne side?',
+      },
+      code: '<body>\n  <h1>Menu</h1>\n  <script src="js/menu.js" defer></script>\n  <nav>Menu</nav>\n</body>',
+      language: 'html',
+      options: [
+        { en: 'After the HTML has been parsed, in document order, before DOMContentLoaded', da: 'Efter HTML’en er parset, i dokumentrækkefølge, før DOMContentLoaded' },
+        { en: 'At once, blocking the parsing of the rest of the page', da: 'Med det samme, mens det blokerer parsingen af resten af siden' },
+        { en: 'Only after the user has interacted with the page', da: 'Først efter, at brugeren har interageret med siden' },
+        { en: 'In whichever order the downloads finish', da: 'I den rækkefølge, downloadene bliver færdige' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The defer attribute lets the browser keep parsing while js/menu.js downloads. The script runs after parsing, in document order, before DOMContentLoaded, so nav exists when it executes.',
+        da: 'Defer-attributten lader browseren fortsætte parsingen, mens js/menu.js downloades. Scriptet kører efter parsingen, i dokumentrækkefølge, før DOMContentLoaded, så nav findes, når det kører.',
       },
     }),
     b.single({
@@ -396,7 +516,7 @@ export const pool: NotePool = {
         da: 'Et klassisk script uden defer eller async kan blokere parsingen og køre, før senere elementer findes, så menu.js kan køre, mens nav endnu ikke er der.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'script-facts',
       section: 'Stylesheets and scripts',
       prompt: {
@@ -428,6 +548,24 @@ export const pool: NotePool = {
         en: 'Module scripts defer by default; an inline classic script cannot be deferred with defer. href and src hold URLs, and deferred classic scripts run in document order before DOMContentLoaded.',
         da: 'Module-scripts udskydes som standard; et inline klassisk script kan ikke udskydes med defer. href og src indeholder URL’er, og klassiske scripts med defer kører i dokumentrækkefølge før DOMContentLoaded.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'script-facts.v2',
+      section: 'Stylesheets and scripts',
+      prompt: {
+        en: 'The head contains <script src="js/classic.js" defer></script> and <script type="module" src="js/module.js"></script>. The body contains <script>console.log("inline")</script>. For each statement, choose True or False.',
+        da: 'Head indeholder <script src="js/classic.js" defer></script> og <script type="module" src="js/module.js"></script>. Body indeholder <script>console.log("inline")</script>. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'Module scripts (type="module") defer by default.', da: 'Module-scripts (type="module") udskydes som standard.' }, 0],
+        [{ en: 'An inline classic script gains deferred execution from a defer attribute.', da: 'Et inline klassisk script opnår udskudt kørsel med en defer-attribut.' }, 1],
+        [{ en: 'The script src values are URLs, not local filesystem paths.', da: 'Scriptets src-værdier er URL’er, ikke lokale filstier.' }, 0],
+        [{ en: 'Deferred classic scripts execute in document order, before DOMContentLoaded.', da: 'Klassiske scripts med defer kører i dokumentrækkefølge, før DOMContentLoaded.' }, 0],
+      ],
+      explanation: {
+        en: 'The module script defers by default, the classic script uses defer, and the inline classic script gets no deferred execution from a defer attribute. The script src values are URLs, and deferred classic scripts run in document order before DOMContentLoaded.',
+        da: 'Module-scriptet udskydes som standard, det klassiske script bruger defer, og det inline klassiske script får ingen udskudt kørsel af en defer-attribut. Scriptets src-værdier er URL’er, og klassiske scripts med defer kører i dokumentrækkefølge før DOMContentLoaded.',
+      },
     }),
     b.bug({
       slug: 'script-missing-defer',
@@ -447,7 +585,7 @@ export const pool: NotePool = {
     }),
 
     // Body and document tree
-    b.single({
+    { ...b.single({
       slug: 'what-is-the-dom',
       section: 'Body and document tree',
       prompt: {
@@ -464,6 +602,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The browser parses the source HTML into a DOM tree, which CSS and JavaScript work with.',
         da: 'Browseren parser HTML-kilden til et DOM-træ, som CSS og JavaScript arbejder med.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'what-is-the-dom.v2',
+      section: 'Body and document tree',
+      prompt: {
+        en: 'The browser parses this source. What does it build from it?',
+        da: 'Browseren parser denne kilde. Hvad bygger den ud fra den?',
+      },
+      code: '<body>\n  <h1>About</h1>\n  <p>We make websites.</p>\n</body>',
+      language: 'html',
+      options: [
+        { en: 'The DOM tree', da: 'DOM-træet' },
+        { en: 'The folder tree of the site', da: 'Sitets mappetræ' },
+        { en: 'A new HTML file', da: 'En ny HTML-fil' },
+        { en: 'The server’s database', da: 'Serverens database' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The browser parses the source into a DOM tree: body contains an h1 and a p. CSS and JavaScript then work with that tree; it is not the folder tree, a new file, or the server database.',
+        da: 'Browseren parser kilden til et DOM-træ: body indeholder et h1 og et p. CSS og JavaScript arbejder derefter med træet; det er ikke mappetræet, en ny fil eller serverens database.',
       },
     }),
     b.single({
@@ -518,7 +677,7 @@ export const pool: NotePool = {
         da: 'html er rodelementet med head (metadata) og body (indhold) som børn. Doctypen er en node på dokumentniveau, ikke et barn af html.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'semantic-regions-in-body',
       section: 'Body and document tree',
       prompt: {
@@ -535,6 +694,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Semantic regions organise content inside the body; head holds metadata rather than ordinary visible content.',
         da: 'Semantiske regioner organiserer indholdet inde i body; head holder metadata i stedet for almindeligt synligt indhold.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'semantic-regions-in-body.v2',
+      section: 'Body and document tree',
+      prompt: {
+        en: 'In the snippet, where do the nav and main elements belong?',
+        da: 'I snippet, hvor hører nav- og main-elementerne hjemme?',
+      },
+      code: '<body>\n  <nav><a href="index.html">Home</a></nav>\n  <main><h1>About</h1></main>\n</body>',
+      language: 'html',
+      options: [
+        { en: 'Inside body, organising the page’s content', da: 'Inde i body, hvor de organiserer sidens indhold' },
+        { en: 'Inside head, next to the metadata', da: 'Inde i head, ved siden af metadataene' },
+        { en: 'Outside html, before the doctype', da: 'Uden for html, før doctypen' },
+        { en: 'Only in a separate JavaScript file', da: 'Kun i en separat JavaScript-fil' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'nav and main are visible page regions inside body: nav groups the navigation and main holds the main content. head contains metadata, and the regions do not belong outside html or in a JavaScript file.',
+        da: 'nav og main er synlige sideområder inde i body: nav grupperer navigationen, og main indeholder hovedindholdet. head indeholder metadata, og områderne hører ikke uden for html eller i en JavaScript-fil.',
       },
     }),
   ],

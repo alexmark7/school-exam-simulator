@@ -355,10 +355,10 @@ function collectExpectedIds(question: Question): string[] {
 describe('WEB1 generated mock bank', () => {
   it('draws the mock per attempt and keeps the 40 generated-only bank questions', () => {
     expect(GENERATED_EXAM?.draw).toEqual({ kind: 'blueprint', blueprintId: 'web1.generated.draw' });
-    expect(GENERATED_BANK?.questions).toHaveLength(40);
-    (GENERATED_BANK?.questions ?? []).forEach((question) => {
+    const originals = GENERATED_BANK?.questions.filter(({ id }) => /^web1\.gen\.p\d{2}\.q\d{2}$/.test(id));
+    expect(originals).toHaveLength(40);
+    (originals ?? []).forEach((question) => {
       expect(question.provenance.source).toBe('generated');
-      expect(question.id).toMatch(/^web1\.gen\.p\d{2}\.q\d{2}$/);
       expect(question.provenance.sourceRefs?.length ?? 0).toBeGreaterThanOrEqual(2);
       expect(question.learningObjective?.length ?? 0).toBeGreaterThan(0);
       expect(question.generationSeed).toMatch(/^web1:v1:web1-generated-mock-v1:/);

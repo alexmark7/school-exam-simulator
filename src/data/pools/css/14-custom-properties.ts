@@ -309,7 +309,8 @@ export const pool: NotePool = {
         da: 'var(--gap) indsætter længden. calc() ganger længden med 2.',
       },
     }),
-    b.single({
+    // Retired: the snippet read an undefined --gap; replaced by var-inside-repeat.v2.
+    { ...b.single({
       slug: 'var-inside-repeat',
       section: 'Calculations',
       prompt: {
@@ -328,6 +329,27 @@ export const pool: NotePool = {
       explanation: {
         en: '`var()` substitutes its value inside functions as well as directly in a declaration. Here `repeat(3, minmax(0, 1fr))` creates three flexible columns.',
         da: '`var()` indsætter sin værdi inde i funktioner såvel som direkte i en deklaration. Her skaber `repeat(3, minmax(0, 1fr))` tre fleksible kolonner.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'var-inside-repeat.v2',
+      section: 'Calculations',
+      prompt: {
+        en: '`:root` sets `--gap: 1rem` and `--columns: 3`. What does the `grid-template-columns` declaration produce?',
+        da: '`:root` sætter `--gap: 1rem` og `--columns: 3`. Hvad giver `grid-template-columns`-deklarationen?',
+      },
+      code: ':root {\n    --gap: 1rem;\n    --columns: 3;\n}\n\n.grid {\n    display: grid;\n    gap: var(--gap);\n    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));\n}',
+      language: 'css',
+      options: [
+        { en: 'Three equal columns with a minimum of 0', da: 'Tre lige store kolonner med et minimum på 0' },
+        { en: 'One column, because `var()` cannot appear inside `repeat()`', da: 'Én kolonne, fordi `var()` ikke kan stå inde i `repeat()`' },
+        { en: 'A syntax error, because custom properties only work at the top level of a declaration', da: 'En syntaksfejl, fordi custom properties kun virker på topniveau i en deklaration' },
+        { en: 'Three columns of zero width', da: 'Tre kolonner med nul i bredde' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`var(--columns)` substitutes 3 inside `repeat()`, giving `repeat(3, minmax(0, 1fr))`: three equal flexible columns, each with a minimum of 0. The defined `--gap` supplies the row and column gap.',
+        da: '`var(--columns)` indsætter 3 inde i `repeat()`, så resultatet er `repeat(3, minmax(0, 1fr))`: tre lige store fleksible kolonner med minimum 0. Den definerede `--gap` giver afstanden mellem rækker og kolonner.',
       },
     }),
     { ...b.single({
@@ -423,11 +445,12 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Set data-theme="dark" on the root to select a different palette. Descendants inherit the custom property values, not the attribute. Names like --text describe what the colours are used for in either theme.',
-        da: 'Sæt data-theme="dark" på rodelementet for at vælge en anden palet. Efterkommerne arver værdierne af de brugerdefinerede egenskaber, ikke attributten. Navne som --text beskriver farvernes rolle i begge temaer.',
+        en: 'Semantic names describe roles, and a palette can be overridden under a selector such as `[data-theme="dark"]` or by putting `data-theme="dark"` on `<html>`, whose descendants inherit the changed values. Hard-coded component colours and preprocessor variables cannot switch with the theme: the former bypass the tokens, and the latter are replaced before delivery.',
+        da: 'Semantiske navne beskriver roller, og en palet kan tilsidesættes under en selector som `[data-theme="dark"]` eller ved at sætte `data-theme="dark"` på `<html>`, hvis efterkommere arver de ændrede værdier. Hårdkodede komponentfarver og præprocessorvariabler kan ikke skifte med temaet: de første omgår tokens, og de sidste erstattes før levering.',
       },
     }),
-    b.single({
+    // Retired: redundant with the code-based media-queries.prefers-color-scheme question.
+    { ...b.single({
       slug: 'prefers-color-scheme',
       section: 'Themes',
       prompt: {
@@ -445,7 +468,7 @@ export const pool: NotePool = {
         en: 'A `prefers-color-scheme` media query can supply values based on the user’s colour preference. `:root` alone cannot detect that preference.',
         da: 'En `prefers-color-scheme`-media query kan levere værdier ud fra brugerens farvepræference. `:root` alene kan ikke registrere den præference.',
       },
-    }),
+    }), retired: true },
 
     // Changing values with JavaScript
     b.single({
@@ -525,7 +548,8 @@ export const pool: NotePool = {
         da: 'Præprocessorvariabler erstattes før levering. Custom properties bliver i browserens cascade og kan læses og ændres ved runtime.',
       },
     }),
-    b.bug({
+    // Retired: one-line annotation was automatic; replaced by js-missing-dashes.v2.
+    { ...b.bug({
       slug: 'js-missing-dashes',
       section: 'Changing values with JavaScript',
       prompt: {
@@ -538,6 +562,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The browser ignores progress because it is not a supported property name. Use --progress to set the custom property that var(--progress) reads.',
         da: 'Browseren ignorerer progress, fordi det ikke er et understøttet egenskabsnavn. Brug --progress for at sætte den brugerdefinerede egenskab, som var(--progress) læser.',
+      },
+    }), retired: true },
+    b.bug({
+      slug: 'js-missing-dashes.v2',
+      section: 'Changing values with JavaScript',
+      prompt: {
+        en: 'The bar uses `width: var(--progress, 0%)` but stays at 0%. Mark the JavaScript line that fails to set the custom property.',
+        da: 'Baren bruger `width: var(--progress, 0%)`, men forbliver på 0%. Markér den JavaScript-linje, der ikke sætter den brugerdefinerede egenskab.',
+      },
+      code: '// .progress-bar { width: var(--progress, 0%); }\nconst bar = document.querySelector(".progress-bar");\nconst current = getComputedStyle(bar).getPropertyValue("--progress");\nconst percent = 72;\ndocument.documentElement.style.setProperty("progress", `${percent}%`);\nconsole.log(current || "0%");',
+      line: 5,
+      language: 'javascript',
+      explanation: {
+        en: '`setProperty("progress", ...)` sets an unsupported normal property and is ignored. A custom property must keep its two leading hyphens: `setProperty("--progress", "72%")`. The other lines only declare, read or log values.',
+        da: '`setProperty("progress", ...)` sætter en ikke-understøttet almindelig egenskab og ignoreres. En brugerdefineret egenskab skal beholde de to bindestreger: `setProperty("--progress", "72%")`. De øvrige linjer erklærer, læser eller logger kun værdier.',
       },
     }),
   ],

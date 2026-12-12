@@ -126,7 +126,7 @@ export const pool: NotePool = {
         da: 'Linje 3 spørger efter portrait.jpg i samme mappe som index.html. Den relative sti skal være images/portrait.jpg.',
       },
     }),
-    b.annotate({
+    { ...b.annotate({
       slug: 'linking-parts',
       section: 'Linking Files',
       prompt: {
@@ -150,6 +150,33 @@ export const pool: NotePool = {
       explanation: {
         en: 'rel="stylesheet" links the document to a stylesheet. With defer, the external classic script runs after HTML parsing. The image dimensions reserve space before the image loads.',
         da: 'rel="stylesheet" knytter et stilark til dokumentet. Med defer kører det eksterne klassiske script, efter at browseren har fortolket HTML-koden. Billedets dimensioner reserverer plads, før billedet indlæses.',
+      },
+    }), retired: true },
+    b.annotate({
+      slug: 'linking-parts.v2',
+      section: 'Linking Files',
+      prompt: {
+        en: 'Label each marked attribute in the three tags.',
+        da: 'Sæt den rigtige forklaring på hver markeret attribut i de tre tags.',
+      },
+      code: '<link rel="stylesheet" href="css/style.css">\n<script src="js/app.js" defer></script>\n<img src="images/portrait.jpg" alt="Alex" width="400" height="400">',
+      language: 'html',
+      targets: [
+        { text: 'rel="stylesheet"', label: 'rel' },
+        { text: 'defer', label: 'defer' },
+        { text: 'width="400"', label: 'width' },
+        { text: 'height="400"', label: 'height' },
+      ],
+      annotations: [
+        { en: 'Marks the linked file as a stylesheet', da: 'Markerer den linkede fil som et stylesheet' },
+        { en: 'Lets the script wait until the HTML is parsed', da: 'Lader scriptet vente, til HTML’en er parset' },
+        { en: 'Reserves the image width before loading', da: 'Reserverer billedets bredde før indlæsning' },
+        { en: 'Reserves the image height before loading', da: 'Reserverer billedets højde før indlæsning' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: 'rel="stylesheet" links the document to a stylesheet. defer makes the external classic script wait until HTML parsing is done. width and height reserve the image’s width and height before it loads.',
+        da: 'rel="stylesheet" knytter dokumentet til et stylesheet. defer får det eksterne klassiske script til at vente, til HTML-parsingen er færdig. width og height reserverer billedets bredde og højde, før det indlæses.',
       },
     }),
     b.single({
@@ -246,7 +273,7 @@ export const pool: NotePool = {
         da: 'Foretræk navne som about-me.html og profile-photo.jpg: små bogstaver og bindestreger mellem ordene. Mellemrum og uforudsigelig brug af store bogstaver kan gå galt, når sitet hostes, hvor store og små bogstaver kan betyde noget.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'filename-facts',
       section: 'Filenames',
       prompt: {
@@ -281,8 +308,26 @@ export const pool: NotePool = {
         en: 'Prefer lowercase names with hyphens. Case can matter on the server, so a locally working link does not guarantee correct capitalisation. The folder structure is exactly what determines the relative paths.',
         da: 'Foretræk navne med små bogstaver og bindestreger. Store og små bogstaver kan betyde noget på serveren, så et link, der virker lokalt, garanterer ikke korrekt brug af store og små bogstaver. Mappestrukturen er netop det, der bestemmer de relative stier.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'filename-facts.v2',
+      section: 'Filenames',
+      prompt: {
+        en: 'The site folder is my-site/ with index.html, about-me.html, images/Portrait.jpg and css/style.css. From index.html, the image is referenced as images/Portrait.jpg and the stylesheet as css/style.css. For each statement, choose True or False.',
+        da: 'Webstedsmappen er my-site/ med index.html, about-me.html, images/Portrait.jpg og css/style.css. Fra index.html refereres billedet som images/Portrait.jpg og stylesheetet som css/style.css. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'Names such as about-me.html are a good choice.', da: 'Navne som about-me.html er et godt valg.' }, 0],
+        [{ en: 'Case can matter on the server: Portrait.jpg and portrait.jpg may be different files.', da: 'Store og små bogstaver kan betyde noget på serveren: Portrait.jpg og portrait.jpg kan være forskellige filer.' }, 0],
+        [{ en: 'A working link on one computer guarantees that its capitalisation is correct for hosting.', da: 'Et link, der virker på én computer, garanterer, at dets store og små bogstaver er rigtige til hosting.' }, 1],
+        [{ en: 'The folder structure has no influence on the relative paths.', da: 'Mappestrukturen har ingen betydning for de relative stier.' }, 1],
+      ],
+      explanation: {
+        en: 'The folder tree places images/ beside index.html, so the reference images/Portrait.jpg is relative to index.html. Lowercase hyphenated names are the convention, case may differ on the server, and the folder tree is what determines the relative path.',
+        da: 'Mappestrukturen placerer images/ ved siden af index.html, så referencen images/Portrait.jpg er relativ til index.html. Små bogstaver og bindestreger er konventionen, store og små bogstaver kan være forskellige på serveren, og mappestrukturen bestemmer den relative sti.',
+      },
     }),
-    b.single({
+    { ...b.single({
       slug: 'pick-good-filename',
       section: 'Filenames',
       prompt: {
@@ -300,10 +345,10 @@ export const pool: NotePool = {
         en: 'Use lowercase letters and join words with hyphens, as in mine-hobbyer.html. This convention avoids case mismatches and spaces that a URL must encode.',
         da: 'Brug små bogstaver og sæt bindestreg mellem ordene, som i mine-hobbyer.html. Så undgår du forskelle i store og små bogstaver og mellemrum, der skal kodes i en URL.',
       },
-    }),
+    }), retired: true },
 
     // Editor and Local Server
-    b.single({
+    { ...b.single({
       slug: 'open-whole-folder',
       section: 'Editor and Local Server',
       prompt: {
@@ -320,6 +365,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Open the site folder so the editor can search its files and offer path completion. The browser resolves URLs the same way regardless of what you open in the editor.',
         da: 'Åbn hele mappen, så editoren kan søge i filerne og foreslå stier. Browseren fortolker URL’er på samme måde, uanset hvad du åbner i editoren.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'open-whole-folder.v2',
+      section: 'Editor and Local Server',
+      prompt: {
+        en: 'A student opens only pages/about.html in the editor. The editor cannot follow the link to ../images/portrait.jpg or find portrait across the site. Why should the student open the whole site folder instead?',
+        da: 'En studerende åbner kun pages/about.html i editoren. Editoren kan ikke følge linket til ../images/portrait.jpg eller finde portrait på tværs af sitet. Hvorfor bør den studerende åbne hele webstedsmappen i stedet?',
+      },
+      options: [
+        { en: 'So relative paths and search work together across the site.', da: 'Så relative stier og søgning arbejder sammen på tværs af sitet.' },
+        { en: 'Because single files cannot be saved.', da: 'Fordi enkelte filer ikke kan gemmes.' },
+        { en: 'Because the browser only opens folders.', da: 'Fordi browseren kun kan åbne mapper.' },
+        { en: 'Because HTML only works when it is inside a folder.', da: 'Fordi HTML kun virker, når det ligger i en mappe.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Opening only pages/about.html hides the rest of the site from the editor, so search cannot see images/portrait.jpg and path completion has no folder context. Opening my-site/ restores both without changing how the browser resolves URLs.',
+        da: 'Hvis kun pages/about.html åbnes, skjules resten af sitet for editoren, så søgningen ikke kan se images/portrait.jpg, og stiforslag mangler mappekontekst. Åbning af my-site/ giver begge dele uden at ændre, hvordan browseren fortolker URL’er.',
       },
     }),
     b.single({
@@ -405,7 +469,7 @@ export const pool: NotePool = {
         da: 'En lokal server serverer sitet på en http://-adresse, mens file:// åbner det direkte fra disken. At gemme ændrer det lokale site; at publicere betyder at overføre eller deploye filerne til hosten.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'editor-server-facts',
       section: 'Editor and Local Server',
       prompt: {
@@ -436,6 +500,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'The local HTTP server serves an http:// address and file:// opens the page from the disk. Saving only changes the local site; publishing requires transferring or deploying the files to the host.',
         da: 'Den lokale HTTP-server serverer sitet på en http://-adresse, og file:// åbner siden fra disken. At gemme ændrer kun det lokale site; at publicere kræver, at filerne overføres eller deployes til hosten.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'editor-server-facts.v2',
+      section: 'Editor and Local Server',
+      prompt: {
+        en: 'A student opens the my-site/ folder in the editor and serves index.html at http://127.0.0.1:5500/index.html. Saving index.html changes the local file; publishing copies the folder to a host. For each statement, choose True or False.',
+        da: 'En studerende åbner my-site/-mappen i editoren og serverer index.html på http://127.0.0.1:5500/index.html. Lagring af index.html ændrer den lokale fil; publicering kopierer mappen til en host. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'A local HTTP server gives the site an address such as http://127.0.0.1:5500/index.html.', da: 'En lokal HTTP-server giver sitet en adresse som http://127.0.0.1:5500/index.html.' }, 0],
+        [{ en: 'Saving a file publishes the site to the host.', da: 'At gemme en fil publicerer sitet til hosten.' }, 1],
+        [{ en: 'Opening the whole site folder helps relative paths and search work together.', da: 'At åbne hele webstedsmappen hjælper relative stier og søgning til at arbejde sammen.' }, 0],
+        [{ en: 'file:///.../index.html opens the page directly from the disk.', da: 'file:///.../index.html åbner siden direkte fra disken.' }, 0],
+      ],
+      explanation: {
+        en: 'The local server serves the folder at the http://127.0.0.1 address, while file:// opens a file from disk. Saving only updates the local copy; publishing is the separate transfer to the host. Opening my-site/ keeps the whole folder available for search and paths.',
+        da: 'Den lokale server serverer mappen på http://127.0.0.1-adressen, mens file:// åbner en fil fra disken. Lagring opdaterer kun den lokale kopi; publicering er den separate overførsel til hosten. Åbning af my-site/ holder hele mappen tilgængelig for søgning og stier.',
       },
     }),
     b.typed({

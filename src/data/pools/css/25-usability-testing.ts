@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.25-usability-testing';
 const b = poolBuilder('web1', noteId, ['web1.web-design-ux']);
 
@@ -191,7 +193,7 @@ export const pool: NotePool = {
         da: 'En modereret test har en facilitator, der kan stille neutrale opfølgende spørgsmål; en umodereret test optager deltagerne på forberedte opgaver uden vejledning undervejs. Begge kan bruge prototyper eller fungerende interfaces og kan foregå fysisk eller på afstand.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'remote-claim',
       section: 'Moderated and Unmoderated Tests',
       prompt: {
@@ -208,6 +210,37 @@ export const pool: NotePool = {
       explanation: {
         en: 'Remote testing and in-person testing are different settings, not different definitions of usability.',
         da: 'Test på afstand og fysisk test er forskellige rammer, ikke forskellige definitioner af brugervenlighed.',
+      },
+    })),
+    b.single({
+      slug: 'remote-claim-v2',
+      section: 'Moderated and Unmoderated Tests',
+      prompt: {
+        en: 'A team plans a remote usability test: participants join from home, share their screen, and the facilitator asks neutral follow-up questions. A colleague says remote tests are not real usability tests. Which reply is best?',
+        da: 'Et team planlægger en brugervenlighedstest på afstand: deltagerne deltager hjemmefra, deler deres skærm, og facilitatoren stiller neutrale opfølgende spørgsmål. En kollega siger, at test på afstand ikke er rigtige brugervenlighedstests. Hvilket svar er bedst?',
+      },
+      options: [
+        {
+          en: 'Remote and in-person are different settings, not different definitions of usability; both observe participants attempting tasks.',
+          da: 'På afstand og fysisk er forskellige rammer, ikke forskellige definitioner af brugervenlighed; begge observerer deltagere, der prøver opgaver af.',
+        },
+        {
+          en: 'Remote tests are valid only when the facilitator is in the same room.',
+          da: 'Test på afstand er kun gyldige, når facilitatoren er i samme rum.',
+        },
+        {
+          en: 'Remote tests measure only A/B outcomes, not usability problems.',
+          da: 'Test på afstand måler kun A/B-udfald, ikke brugervenlighedsproblemer.',
+        },
+        {
+          en: 'Remote tests are valid only when participants think aloud.',
+          da: 'Test på afstand er kun gyldige, når deltagerne tænker højt.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Remote testing is a setting, not a different definition of usability. A moderated remote session can still observe participants attempting tasks and reveal where they struggle; think-aloud and A/B testing are separate choices, not requirements for a remote test.',
+        da: 'Test på afstand er en ramme, ikke en anden definition af brugervenlighed. En modereret session på afstand kan stadig observere deltagere, der prøver opgaver af, og afsløre, hvor de har svært ved det; think-aloud og A/B-test er separate valg, ikke krav til en test på afstand.',
       },
     }),
     {

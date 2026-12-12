@@ -62,7 +62,7 @@ export const pool: NotePool = {
         da: 'Med standardindstillingen for vandret skriveretning er blokretningen lodret. `flex-direction: column` følger den retning på hovedaksen, og tværaksen står vinkelret på den.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'axis-facts',
       section: 'Main and cross axes',
       prompt: {
@@ -93,6 +93,25 @@ export const pool: NotePool = {
       explanation: {
         en: '`justify-content` works on the main axis and `align-items` on the cross axis. `row` follows the inline direction, which can be right to left in some writing modes.',
         da: '`justify-content` virker på hovedaksen, og `align-items` virker på tværaksen. `row` følger inline-retningen, som i nogle writing modes kan være højre mod venstre.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'axis-facts.v2',
+      section: 'Main and cross axes',
+      prompt: {
+        en: 'A toolbar uses `display: flex; flex-direction: column; justify-content: space-between; align-items: center; height: 12rem;` and has three buttons. Classify each statement about this container.',
+        da: 'En værktøjslinje bruger `display: flex; flex-direction: column; justify-content: space-between; align-items: center; height: 12rem;` og har tre knapper. Klassificér hvert udsagn om denne container.',
+      },
+      rows: [
+        [{ en: 'The main axis runs vertically.', da: 'Hovedaksen løber lodret.' }, 0],
+        [{ en: '`justify-content` distributes the buttons along the vertical axis.', da: '`justify-content` fordeler knapperne langs den lodrette akse.' }, 0],
+        [{ en: '`align-items: center` centres the buttons on the horizontal axis.', da: '`align-items: center` centrerer knapperne på den vandrette akse.' }, 0],
+        [{ en: 'The cross axis is vertical.', da: 'Tværaksen er lodret.' }, 1],
+      ],
+      explanation: {
+        en: '`flex-direction: column` makes the block direction the main axis, so the main axis is vertical and the cross axis is horizontal. `justify-content` works on the main axis and `align-items` on the cross axis. With `space-between`, the first and last buttons sit at the vertical ends and the free height is divided between them; `center` centres each button horizontally.',
+        da: '`flex-direction: column` gør blokretningen til hovedaksen, så hovedaksen er lodret og tværaksen vandret. `justify-content` virker på hovedaksen, og `align-items` virker på tværaksen. Med `space-between` står første og sidste knap ved de lodrette ender, og den ledige højde fordeles mellem dem; `center` centrerer hver knap vandret.',
       },
     }),
     b.tokens({
@@ -196,7 +215,7 @@ export const pool: NotePool = {
         da: 'Gap adskiller elementer fra hinanden, ikke fra containerens kant. Padding på containeren giver den ydre afstand.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'wrap-facts',
       section: 'Wrapping and gaps',
       prompt: {
@@ -230,6 +249,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Wrapped lines share space only within themselves, and gaps are internal. `nowrap` permits shrinking but keeps the single line.',
         da: 'Ombrudte linjer deler kun plads internt, og gap er intern afstand. `nowrap` tillader krympning, men beholder den ene linje.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'wrap-facts.v2',
+      section: 'Wrapping and gaps',
+      prompt: {
+        en: 'A tag container uses `display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.5rem;` and its tags wrap onto two lines. Classify each statement about this layout.',
+        da: 'En tag-container bruger `display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.5rem;`, og dens tags ombrydes til to linjer. Klassificér hvert udsagn om dette layout.',
+      },
+      rows: [
+        [{ en: '`gap: 0.5rem 1rem` puts 0.5rem between rows and 1rem between columns.', da: '`gap: 0.5rem 1rem` giver 0,5rem mellem rækker og 1rem mellem kolonner.' }, 0],
+        [{ en: 'Each wrapped line distributes its free space independently of the other line.', da: 'Hver ombrudt linje fordeler sin frie plads uafhængigt af den anden linje.' }, 0],
+        [{ en: 'The gap also adds 1rem outside the container’s left and right edges.', da: 'Gap tilføjer også 1rem uden for containerens venstre og højre kant.' }, 1],
+        [{ en: '`padding: 0.5rem` adds an outer inset that `gap` does not.', da: '`padding: 0.5rem` tilføjer en ydre afstand, som `gap` ikke giver.' }, 0],
+      ],
+      explanation: {
+        en: 'The first gap value is the row gap (0.5rem) and the second is the column gap (1rem). Wrapped lines distribute their own free space, and gap is internal: it does not add space at the container edges. The 0.5rem padding supplies that outer inset.',
+        da: 'Den første gap-værdi er rækkeafstanden (0,5rem), og den anden er kolonneafstanden (1rem). Ombrudte linjer fordeler deres egen frie plads, og gap er intern: det tilføjer ikke plads ved containerens kanter. Padding på 0,5rem giver den ydre afstand.',
       },
     }),
 
@@ -651,7 +689,7 @@ export const pool: NotePool = {
         da: 'Lavere `order`-værdier vises først, men `order` ændrer kun den visuelle placering. DOM, læserækkefølge og tastaturrækkefølge er urørte.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'order-facts',
       section: 'Visual order',
       prompt: {
@@ -673,6 +711,25 @@ export const pool: NotePool = {
       explanation: {
         en: '`order` sorts the visual boxes only. Focus and screen-reader reading follow the DOM, so meaningful order belongs in the HTML.',
         da: '`order` sorterer kun de visuelle bokse. Fokus og skærmlæserens læsning følger DOM’en, så meningsfuld rækkefølge hører i HTML’en.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'order-facts.v2',
+      section: 'Visual order',
+      prompt: {
+        en: 'A navigation lists One, Two and Three in that source order. Two has `order: -1`, and the container uses `display: flex`. Classify each statement about the result.',
+        da: 'En navigation viser One, Two og Three i den rækkefølge i kilden. Two har `order: -1`, og containeren bruger `display: flex`. Klassificér hvert udsagn om resultatet.',
+      },
+      rows: [
+        [{ en: 'Two is painted before One.', da: 'Two tegnes før One.' }, 0],
+        [{ en: 'The DOM order remains One, Two, Three.', da: 'DOM-rækkefølgen forbliver One, Two, Three.' }, 0],
+        [{ en: 'Keyboard focus still moves One, Two, Three.', da: 'Tastaturfokus bevæger sig stadig One, Two, Three.' }, 0],
+        [{ en: '`order` changes the source order.', da: '`order` ændrer kildeordenen.' }, 1],
+      ],
+      explanation: {
+        en: '`order: -1` moves Two before the default `0` items only in painting order. The DOM and source order stay One, Two, Three, and keyboard focus follows that DOM order. `order` is a visual rearrangement, not a source rewrite.',
+        da: '`order: -1` flytter Two før elementerne med standardværdien `0`, men kun i tegnerækkefølgen. DOM- og kildeordenen forbliver One, Two, Three, og tastaturfokus følger den DOM-rækkefølge. `order` er en visuel omarrangering, ikke en ændring af kilden.',
       },
     }),
     b.single({

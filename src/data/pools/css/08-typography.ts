@@ -51,8 +51,8 @@ export const pool: NotePool = {
       slug: 'font-stack-roles-first-choice',
       section: 'Font families and fallbacks',
       prompt: {
-        en: 'Match each font stack with the family it tries first and its fallback.',
-        da: 'Match hver liste med den skrifttype, den prøver først, og det, den falder tilbage på.',
+        en: 'Match each font stack with the description that fits its first choice and fallback.',
+        da: 'Match hver fontstack med den beskrivelse, der passer på dens første valg og reserve.',
       },
       pairs: [
         [{ code: '"Inter", system-ui, sans-serif' }, { en: 'Inter first, then the system UI font', da: 'Inter først, derefter systemets brugerfladeskrift' }],
@@ -61,8 +61,8 @@ export const pool: NotePool = {
         [{ code: 'system-ui, sans-serif' }, { en: 'The system UI font first, with no named family', da: 'Systemets brugerfladeskrift først uden en navngiven skrifttype' }],
       ],
       explanation: {
-        en: 'The browser tries the families in the order listed. A generic family at the end gives it a fallback if the earlier choices are unavailable.',
-        da: 'Browseren prøver skrifttyperne i den angivne rækkefølge. En generisk skrifttype til sidst giver browseren et alternativ, hvis de tidligere valg ikke er tilgængelige.',
+        en: 'Stack 1 tries Inter, then system-ui, then sans-serif; if Inter is unavailable, system-ui is used. Stack 2 starts with Georgia and ends in generic serif. Stack 3 starts with Consolas and ends in generic monospace. Stack 4 starts with the system UI font and ends in generic sans-serif.',
+        da: 'Stack 1 prøver Inter, derefter system-ui og til sidst sans-serif; hvis Inter ikke findes, bruges system-ui. Stack 2 starter med Georgia og slutter i generisk serif. Stack 3 starter med Consolas og slutter i generisk monospace. Stack 4 starter med systemets brugerfladeskrift og slutter i generisk sans-serif.',
       },
     }),
     { ...b.single({
@@ -84,7 +84,7 @@ export const pool: NotePool = {
         da: 'En downloadbar font kræver en brugbar fallback under indlæsningen og når den ønskede font ikke findes. Den generiske familie sikrer, at der altid kan bruges en læsbar font.',
       },
     }), retired: true },
-    b.single({
+    { ...b.single({
       slug: 'fallback-family-loading-behaviour',
       section: 'Font families and fallbacks',
       prompt: {
@@ -104,6 +104,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'A generic family supplies a usable fallback when the web font is unavailable. While a web font loads, whether fallback text is shown depends on the font-display policy; for example, font-display: block can briefly hide text.',
         da: 'En generisk familie giver en brugbar reservefont, når webfonten ikke findes. Mens en webfont indlæses, afhænger det af font-display-politikken, om teksten vises med reservefonten; font-display: block kan fx skjule teksten kortvarigt.',
+      },
+    }), retired: true },
+
+    b.single({
+      slug: 'fallback-family-loading-behaviour.v2',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'The web font is still downloading, and the network may never deliver it. Which description matches the `font-display` rule and the font stack below?',
+        da: 'Webfonten downloades stadig, og netværket leverer måske aldrig filen. Hvilken beskrivelse passer på `font-display`-reglen og fontstacken nedenfor?',
+      },
+      code: '@font-face {\n    font-family: "Inter";\n    src: url("inter.woff2") format("woff2");\n    font-display: swap;\n}\n\nbody {\n    font-family: "Inter", system-ui, sans-serif;\n}',
+      language: 'css',
+      options: [
+        { en: 'It shows the system UI font while Inter loads and keeps it if Inter never arrives.', da: 'Den viser systemets brugerfladeskrift, mens Inter indlæses, og beholder den, hvis Inter aldrig kommer.' },
+        { en: 'It hides the text until Inter arrives, then shows Inter.', da: 'Den skjuler teksten, indtil Inter kommer, og viser derefter Inter.' },
+        { en: 'It shows the system UI font only after Inter fails, but hides text during loading.', da: 'Den viser først systemets brugerfladeskrift, når Inter fejler, men skjuler teksten under indlæsningen.' },
+        { en: 'It skips the Inter download because a generic family is present.', da: 'Den springer downloadet af Inter over, fordi en generisk familie findes.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`font-display: swap` shows fallback text during the short block period and then uses `system-ui` while Inter loads. If Inter never arrives, `system-ui` remains, and `sans-serif` is the last fallback.',
+        da: '`font-display: swap` viser reservefont under den korte blokeringsperiode og bruger derefter `system-ui`, mens Inter indlæses. Hvis Inter aldrig kommer, bliver `system-ui` stående, og `sans-serif` er den sidste reserve.',
       },
     }),
 
@@ -150,7 +172,7 @@ export const pool: NotePool = {
         da: 'html { font-size: 16px; } fastlåser rodreferencen på 16px og tilsidesætter brugerens standardindstilling for fontstørrelse. Brug af rem andre steder genskaber den ikke.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'type-scale-claims',
       section: 'Font size and type scales',
       prompt: {
@@ -167,8 +189,27 @@ export const pool: NotePool = {
         en: 'A default or percentage root preserves the preference, while a fixed pixel root overrides it. Viewport-only text can counteract zoom, and even a mixed clamp() still needs bounds that allow meaningful enlargement.',
         da: 'En standard- eller procentrod bevarer indstillingen, mens en fast pixelrod tilsidesætter den. Ren viewportstekst kan modvirke zoom, og selv et blandet clamp() kræver grænser, der tillader meningsfuld forstørrelse.',
       },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'type-scale-claims.v2',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'A page uses `html { font-size: 16px; }`, `body { font-size: 1rem; }` and `.hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 4rem); }`. A visitor has set the browser default text size to 20px. Classify each statement.',
+        da: 'En side bruger `html { font-size: 16px; }`, `body { font-size: 1rem; }` og `.hero h1 { font-size: clamp(2rem, 1.4rem + 3vw, 4rem); }`. En besøgende har sat browserens standardtekststørrelse til 20px. Klassificér hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'The body text renders at 16px, not at the visitor’s 20px.', da: 'Brødteksten vises med 16px, ikke med den besøgendes 20px.' }, 0],
+        [{ en: 'At this root size, the h1 minimum is 32px and its maximum is 64px.', da: 'Med denne rodstørrelse er h1’s minimum 32px og maksimum 64px.' }, 0],
+        [{ en: 'The `3vw` term lets the h1 grow with the viewport between those bounds.', da: '`3vw`-leddet lader h1 vokse med viewporten mellem disse grænser.' }, 0],
+        [{ en: 'Because `clamp()` has bounds, the heading is guaranteed to enlarge when the user zooms.', da: 'Fordi `clamp()` har grænser, er overskriften garanteret at blive større, når brugeren zoomer.' }, 1],
+      ],
+      explanation: {
+        en: 'The fixed 16px root overrides the 20px preference, so 1rem is 16px. At that root, 2rem is 32px and 4rem is 64px; `1.4rem + 3vw` is the preferred value that grows with the viewport. `clamp()` limits the result but does not by itself guarantee that zoom enlarges the text, because a viewport-based value can work against zoom.',
+        da: 'Den faste rod på 16px tilsidesætter den besøgendes 20px, så 1rem er 16px. Ved den rod er 2rem 32px og 4rem 64px; `1.4rem + 3vw` er den foretrukne værdi, der vokser med viewporten. `clamp()` begrænser resultatet, men garanterer ikke i sig selv, at zoom forstørrer teksten, fordi en viewportbaseret værdi kan modvirke zoom.',
+      },
     }),
-    b.annotate({
+    { ...b.annotate({
       slug: 'clamp-parts',
       section: 'Font size and type scales',
       prompt: {
@@ -191,6 +232,32 @@ export const pool: NotePool = {
       explanation: {
         en: 'clamp() takes a minimum, a preferred value and a maximum. The rem terms provide root-relative bounds and 3vw makes the preferred value grow with the viewport.',
         da: 'clamp() tager en minimumsværdi, en foretrukken værdi og en maksimumsværdi. Rem-leddene giver grænser, der er relative til roden, og 3vw får den foretrukne værdi til at vokse med viewporten.',
+      },
+    }), retired: true },
+
+    b.annotate({
+      slug: 'clamp-parts.v2',
+      section: 'Font size and type scales',
+      prompt: {
+        en: 'Label each marked part of this fluid heading size.',
+        da: 'Sæt den rigtige betegnelse på hver markeret del af denne flydende overskriftsstørrelse.',
+      },
+      language: 'css',
+      code: 'h1 {\n    font-size: clamp(1.75rem, 1rem + 2.5vw, 3.5rem);\n}',
+      targets: [
+        { text: '1.75rem', label: 'the declaration' },
+        { text: '1rem + 2.5vw', label: 'the declaration' },
+        { text: '3.5rem', label: 'the declaration' },
+      ],
+      annotations: [
+        { en: 'The lower bound of the clamp', da: 'Den nedre grænse for clamp' },
+        { en: 'The preferred value that grows with the viewport', da: 'Den foretrukne værdi, der vokser med viewporten' },
+        { en: 'The upper bound of the clamp', da: 'Den øvre grænse for clamp' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '`clamp()` takes a minimum, a preferred value and a maximum. Here `1.75rem` is the 28px lower bound at a 16px root, `1rem + 2.5vw` is the preferred value that grows with the viewport, and `3.5rem` is the 56px upper bound.',
+        da: '`clamp()` tager en minimumsværdi, en foretrukken værdi og en maksimumsværdi. Her er `1.75rem` den nedre grænse på 28px ved en rod på 16px, `1rem + 2.5vw` er den foretrukne værdi, der vokser med viewporten, og `3.5rem` er den øvre grænse på 56px.',
       },
     }),
 
@@ -276,8 +343,8 @@ export const pool: NotePool = {
       slug: 'weight-supported-by-font',
       section: 'Weight, style, and decoration',
       prompt: {
-        en: 'A designer asks for font-weight: 550 on a family that only provides 400 and 700. Which statement matches the note?',
-        da: 'En designer beder om font-weight: 550 på en familie, der kun tilbyder 400 og 700. Hvilket udsagn følger noten?',
+        en: 'A designer asks for `font-weight: 550` on a family that provides only 400 and 700 faces. What happens?',
+        da: 'En designer beder om `font-weight: 550` på en familie, der kun tilbyder 400- og 700-vægte. Hvad sker der?',
       },
       options: [
         { en: 'CSS allows the value, but the family may support only selected weights.', da: 'CSS tillader værdien, men familien understøtter måske kun udvalgte vægte.' },
@@ -287,11 +354,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'CSS permits numeric weights from 1 to 1000, but a font may support only some weights or a particular variable range. The family may therefore not have a true 550 face.',
-        da: 'CSS tillader numeriske vægte fra 1 til 1000, men en font understøtter måske kun nogle vægte eller et bestemt variabelt interval. Familien har derfor muligvis ikke en ægte 550-vægt.',
+        en: 'CSS accepts 550 because numeric weights run from 1 to 1000, but this family has no 550 face. The browser must choose or synthesise from the 400 and 700 faces, so the result is not a true 550 weight.',
+        da: 'CSS accepterer 550, fordi numeriske vægte går fra 1 til 1000, men denne familie har ingen 550-vægt. Browseren må vælge eller efterligne ud fra 400- og 700-vægtene, så resultatet er ikke en ægte 550-vægt.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'text-transform-does-not-rewrite',
       section: 'Weight, style, and decoration',
       prompt: {
@@ -310,6 +377,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The document’s source and textContent still contain New arrivals. CSS transforms the rendered text, which some APIs or copy operations can expose.',
         da: 'Dokumentets kilde og textContent indeholder stadig New arrivals. CSS ændrer den viste tekst, som nogle API’er og kopieringsfunktioner kan gengive.',
+      },
+    }), retired: true },
+
+    b.single({
+      slug: 'text-transform-does-not-rewrite.v2',
+      section: 'Weight, style, and decoration',
+      prompt: {
+        en: 'The page runs the script below. What does `p.textContent` return, and how is the paragraph rendered?',
+        da: 'Siden kører scriptet nedenfor. Hvad returnerer `p.textContent`, og hvordan vises afsnittet?',
+      },
+      code: '<p class="eyebrow">New arrivals</p>\n<style>\n  .eyebrow { text-transform: uppercase; }\n</style>\n<script>\n  const p = document.querySelector(".eyebrow");\n  console.log(p.textContent);\n  console.log(getComputedStyle(p).textTransform);\n</script>',
+      language: 'html',
+      options: [
+        { en: '`textContent` is “New arrivals”; the rendered text is “NEW ARRIVALS”; computed `text-transform` is “uppercase”.', da: '`textContent` er “New arrivals”; den viste tekst er “NEW ARRIVALS”; den beregnede `text-transform` er “uppercase”.' },
+        { en: '`textContent` is “NEW ARRIVALS”; the rendered text is “NEW ARRIVALS”; computed `text-transform` is “uppercase”.', da: '`textContent` er “NEW ARRIVALS”; den viste tekst er “NEW ARRIVALS”; den beregnede `text-transform` er “uppercase”.' },
+        { en: '`textContent` is “New arrivals”; the rendered text is “New arrivals”; computed `text-transform` is “none”.', da: '`textContent` er “New arrivals”; den viste tekst er “New arrivals”; den beregnede `text-transform` er “none”.' },
+        { en: '`textContent` is “new arrivals”; the rendered text is “NEW ARRIVALS”; computed `text-transform` is “none”.', da: '`textContent` er “new arrivals”; den viste tekst er “NEW ARRIVALS”; den beregnede `text-transform` er “none”.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`text-transform` changes how the text is painted, not the stored characters. `textContent` still returns “New arrivals”, the browser renders “NEW ARRIVALS”, and `getComputedStyle` reports `uppercase`.',
+        da: '`text-transform` ændrer, hvordan teksten tegnes, ikke de gemte tegn. `textContent` returnerer stadig “New arrivals”, browseren viser “NEW ARRIVALS”, og `getComputedStyle` rapporterer `uppercase`.',
       },
     }),
     b.single({
@@ -352,7 +441,7 @@ export const pool: NotePool = {
     }),
 
     // Alignment and wrapping
-    b.single({
+    { ...b.single({
       slug: 'start-alignment-long-prose',
       section: 'Alignment and wrapping',
       prompt: {
@@ -369,6 +458,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'start and end follow the text direction, so start stays correct in both left-to-right and right-to-left text. Centring is more useful for short headings than long prose.',
         da: 'start og end følger tekstens retning, så start forbliver korrekt i både venstre-til-højre og højre-til-venstre tekst. Centrering er mere nyttig til korte overskrifter end lang brødtekst.',
+      },
+    }), retired: true },
+
+    b.single({
+      slug: 'start-alignment-long-prose.v2',
+      section: 'Alignment and wrapping',
+      prompt: {
+        en: 'The same `.prose` rule is used on an English page and on an Arabic page with `dir="rtl"`. Which value aligns the first line at the reading start in both directions without stretching the lines?',
+        da: 'Den samme `.prose`-regel bruges på en engelsk side og på en arabisk side med `dir="rtl"`. Hvilken værdi justerer første linje ved læseretningens start i begge retninger uden at strække linjerne?',
+      },
+      code: '<p class="prose">Hello world</p>\n<p class="prose" dir="rtl">مرحبا بالعالم</p>',
+      language: 'html',
+      options: [
+        { en: '`text-align: start`', da: '`text-align: start`' },
+        { en: '`text-align: left`', da: '`text-align: left`' },
+        { en: '`text-align: right`', da: '`text-align: right`' },
+        { en: '`text-align: justify`', da: '`text-align: justify`' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`start` follows the text direction: it means left on the English page and right on the `dir="rtl"` page. `left` and `right` are physical and work in only one direction; `justify` stretches the lines, which the task rules out.',
+        da: '`start` følger tekstretningen: det betyder venstre på den engelske side og højre på `dir="rtl"`-siden. `left` og `right` er fysiske og virker kun i én retning; `justify` strækker linjerne, hvilket opgaven udelukker.',
       },
     }),
     b.single({
@@ -465,7 +576,7 @@ export const pool: NotePool = {
         da: '100 900 fortæller browseren, at den kan vælge denne font til et helt vægtinterval. Det skaber ikke nye vægte i filen. Angiv font-weight: 400, så browseren kan matche den faktiske vægt.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'webfont-loading-advice',
       section: 'Web fonts',
       prompt: {
@@ -484,8 +595,31 @@ export const pool: NotePool = {
         en: 'Loading only what is needed reduces download cost, the licence must permit web use, and different metrics can change wrapping and layout. The metrics may therefore differ from the fallback, and an arbitrary font file is not automatically licensed.',
         da: 'Det reducerer downloadomkostningerne kun at indlæse det nødvendige, licensen skal tillade webbrug, og forskellig metrik kan ændre linjebrydning og layout. Metrikken kan altså afvige fra fallback-fonten, og en tilfældig fontfil er ikke automatisk licenseret.',
       },
-    }),
+    }), retired: true },
+
     b.multi({
+      slug: 'webfont-loading-advice.v2',
+      section: 'Web fonts',
+      prompt: {
+        en: 'A page uses only regular and bold Inter. The team proposes the two `@font-face` rules below. Which statements about this loading plan are correct? Select all that apply.',
+        da: 'En side bruger kun regular og bold Inter. Teamet foreslår de to `@font-face`-regler nedenfor. Hvilke udsagn om denne indlæsningsplan er korrekte? Vælg alle, der passer.',
+      },
+      code: '@font-face {\n    font-family: "Inter";\n    src: url("inter-regular.woff2") format("woff2");\n    font-weight: 400;\n}\n@font-face {\n    font-family: "Inter";\n    src: url("inter-bold.woff2") format("woff2");\n    font-weight: 700;\n}',
+      language: 'css',
+      options: [
+        { en: 'Loading only the 400 and 700 faces avoids downloading weights the design does not use.', da: 'At indlæse kun 400- og 700-vægtene undgår at downloade vægte, designet ikke bruger.' },
+        { en: 'The font files may be used only if their licence permits web use.', da: 'Fontfilerne må kun bruges, hvis deres licens tillader brug på nettet.' },
+        { en: 'Different font metrics can change line wrapping when Inter replaces the fallback.', da: 'Forskellige skriftmål kan ændre linjeombrydningen, når Inter erstatter reservefonten.' },
+        { en: 'Declaring two faces guarantees that Inter wraps text exactly like the fallback.', da: 'At erklære to vægte garanterer, at Inter bryder teksten præcis som reservefonten.' },
+        { en: 'Any Inter file found online may be used freely.', da: 'Enhver Inter-fil, der findes på nettet, må bruges frit.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The two rules request only the 400 and 700 files, which reduces download cost. The licence must still permit web use. Inter’s metrics can differ from the fallback, so wrapping can change; two faces do not guarantee identical wrapping, and an online file is not automatically licensed.',
+        da: 'De to regler henter kun 400- og 700-filerne, hvilket reducerer downloadomkostningerne. Licensen skal stadig tillade brug på nettet. Inters skriftmål kan afvige fra reservefonten, så ombrydningen kan ændre sig; to vægte garanterer ikke identisk ombrydning, og en fil på nettet er ikke automatisk licenseret.',
+      },
+    }),
+    { ...b.multi({
       slug: 'font-stack-and-webfont-advice',
       section: 'Font families and fallbacks',
       prompt: {
@@ -503,6 +637,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'Quote names with spaces, end with a generic family, and remember that system fonts need no download. A downloadable font still needs a usable fallback, and a font may support only selected weights.',
         da: 'Sæt citationstegn om navne med mellemrum, afslut med en generisk familie, og husk at systemfonte ikke skal downloades. En downloadbar font kræver stadig en brugbar fallback, og en font understøtter måske kun udvalgte vægte.',
+      },
+    }), retired: true },
+
+    b.multi({
+      slug: 'font-stack-and-webfont-advice.v2',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'The page uses the stack and `@font-face` rule below. Which statements about this setup are correct? Select all that apply.',
+        da: 'Siden bruger stacken og `@font-face`-reglen nedenfor. Hvilke udsagn om denne opsætning er korrekte? Vælg alle, der passer.',
+      },
+      code: 'body {\n    font-family: "Source Sans 3", system-ui, sans-serif;\n}\n\n@font-face {\n    font-family: "Source Sans 3";\n    src: url("source-sans-3.woff2") format("woff2");\n    font-display: swap;\n}',
+      language: 'css',
+      options: [
+        { en: 'The quotes around `Source Sans 3` are required because the family name contains spaces.', da: 'Citationstegnene om `Source Sans 3` er nødvendige, fordi familienavnet indeholder mellemrum.' },
+        { en: 'The generic `sans-serif` fallback remains usable if the web font fails.', da: 'Den generiske `sans-serif`-reserve kan stadig bruges, hvis webfonten fejler.' },
+        { en: '`system-ui` needs no font download.', da: '`system-ui` kræver ingen download af font.' },
+        { en: 'Once `@font-face` is declared, a fallback is unnecessary.', da: 'Når `@font-face` er erklæret, er en reservefont unødvendig.' },
+        { en: 'The browser downloads every weight of Source Sans 3 automatically.', da: 'Browseren downloader automatisk alle vægte af Source Sans 3.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '`Source Sans 3` contains spaces, so its name is quoted. `system-ui` is a local system font, and `sans-serif` remains the final fallback; the declared web font still needs a usable fallback. The rule names one file, not every weight, so the browser does not download all weights automatically.',
+        da: '`Source Sans 3` indeholder mellemrum, så navnet står i citationstegn. `system-ui` er en lokal systemfont, og `sans-serif` er den sidste reserve; den erklærede webfont kræver stadig en brugbar reserve. Reglen angiver én fil, ikke alle vægte, så browseren downloader ikke alle vægte automatisk.',
       },
     }),
   ],

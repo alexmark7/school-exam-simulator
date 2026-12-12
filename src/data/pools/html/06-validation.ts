@@ -72,7 +72,7 @@ export const pool: NotePool = {
         da: 'for henviser til kontrollens unikke id, ikke dens name. Uden id="email" på inputfeltet henviser labelen ikke til den kontrol.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'html-validator-coverage',
       section: 'HTML Validation',
       prompt: {
@@ -93,6 +93,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'The HTML validator finds structural problems such as duplicate IDs, invalid nesting, and missing required attributes. It does not judge contrast or whether a destination URL works.',
         da: 'HTML-validatoren finder strukturelle problemer som dobbelte id’er, ugyldig nesting og manglende krævede attributter. Den vurderer ikke kontrast eller om en destinations-URL virker.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'html-validator-coverage.v2',
+      section: 'HTML Validation',
+      prompt: {
+        en: 'A page has two elements with id="email", an em that closes after its parent p, an img without alt, grey text on a white background, and a link to a page that no longer exists. For each problem, choose whether the HTML validator normally reports it.',
+        da: 'En side har to elementer med id="email", et em der lukkes efter sit forældreelement p, et img uden alt, grå tekst på hvid baggrund og et link til en side, der ikke findes længere. Vælg for hvert problem, om HTML-validatoren normalt rapporterer det.',
+      },
+      rows: [
+        [{ en: 'Two elements share the same id.', da: 'To elementer deler det samme id.' }, 0],
+        [{ en: 'An em element closes after its parent p.', da: 'Et em-element lukkes efter sit forældreelement p.' }, 0],
+        [{ en: 'An image is missing its required alt attribute.', da: 'Et billede mangler den krævede alt-attribut.' }, 0],
+        [{ en: 'Grey text on a light background is hard to read.', da: 'Grå tekst på en lys baggrund er svær at læse.' }, 1],
+        [{ en: 'A link points to a page that no longer exists.', da: 'Et link peger på en side, der ikke findes længere.' }, 1],
+      ],
+      columns: [
+        { en: 'Reports it', da: 'Rapporterer det' },
+        { en: 'Does not report it', da: 'Rapporterer det ikke' },
+      ],
+      explanation: {
+        en: 'The validator reports the duplicate id, the invalid em/p nesting and the missing alt because they are structural HTML problems. It does not judge colour contrast or whether the destination of a link still exists.',
+        da: 'Validatoren rapporterer det dobbelte id, den ugyldige em/p-nesting og det manglende alt, fordi det er strukturelle HTML-problemer. Den vurderer ikke farvekontrast eller om et links destination stadig findes.',
       },
     }),
     { ...b.single({
@@ -176,7 +199,7 @@ export const pool: NotePool = {
         da: 'Linje 3 genbruger id="email". Giv telefonfeltet et andet id, fx id="phone". Den eksisterende label peger stadig på e-mailfeltet.',
       },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'reversed-closing-tags',
       section: 'HTML Validation',
       prompt: {
@@ -189,6 +212,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'Close </strong> before </p>: <strong> is inside <p>, so it must end first.',
         da: 'Sæt </strong> før </p>: <strong> står inde i <p> og skal derfor lukkes først.',
+      },
+    }), retired: true },
+    b.bug({
+      slug: 'reversed-closing-tags.v2',
+      section: 'HTML Validation',
+      prompt: {
+        en: 'The validator reports invalid nesting. Mark the line with the error.',
+        da: 'Validatoren rapporterer ugyldig nesting. Markér linjen med fejlen.',
+      },
+      code: '<p>This is <em>valid</em> nesting.</p>\n<ul>\n    <li>First item</li>\n</ul>\n<p>This is <strong>important.</p></strong>',
+      line: 5,
+      language: 'html',
+      explanation: {
+        en: 'On line 5, </strong> must come before </p>: strong is inside the paragraph, so the inner element closes first. The first four lines close in reverse order and are valid.',
+        da: 'På linje 5 skal </strong> stå før </p>: strong ligger inde i afsnittet, så det indre element lukkes først. De første fire linjer lukkes i omvendt rækkefølge og er gyldige.',
       },
     }),
     { ...b.match({
@@ -234,8 +272,8 @@ export const pool: NotePool = {
       slug: 'validation-reports-unique-ids',
       section: 'HTML Validation',
       prompt: {
-        en: 'Match each validator report to its meaning.',
-        da: 'Match hver rapport fra validatoren med dens betydning.',
+        en: 'Match each validator report or snippet to its meaning.',
+        da: 'Match hver validatorrapport eller snippet med dens betydning.',
       },
       pairs: [
         [{ en: 'Duplicate ID "email"', da: 'Duplikeret ID "email"' }, { en: 'An ID must be unique within the document', da: 'Et ID skal være unikt i dokumentet' }],
@@ -309,7 +347,7 @@ export const pool: NotePool = {
         da: 'font-size: 16 mangler en enhed. Brug font-size: 16px for at sætte størrelsen til 16 pixels. margin: 0 virker uden en enhed, og width kan angives i procent.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'css-validator-facts',
       section: 'CSS Validation',
       prompt: {
@@ -337,6 +375,28 @@ export const pool: NotePool = {
         en: 'The CSS validator checks stylesheet syntax and values, so an invalid colour value is in scope. It does not guarantee rendering, judge contrast, or check HTML ids.',
         da: 'CSS-validatoren kontrollerer stylesheetets syntaks og værdier, så en ugyldig farveværdi ligger inden for dens område. Den garanterer ikke rendering, vurderer ikke kontrast og tjekker ikke HTML-id’er.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'css-validator-facts.v2',
+      section: 'CSS Validation',
+      prompt: {
+        en: 'A CSS validator checks the stylesheet below. Which statements are true? Select all that apply.',
+        da: 'En CSS-validator kontrollerer stylesheetet nedenfor. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: 'p {\n    color: #12;\n    font-size: 16;\n    background: white;\n}',
+      language: 'css',
+      options: [
+        { en: 'It checks stylesheet syntax and values.', da: 'Den kontrollerer stylesheetets syntaks og værdier.' },
+        { en: 'It can report the invalid colour value #12.', da: 'Den kan rapportere den ugyldige farveværdi #12.' },
+        { en: 'It guarantees identical rendering in every browser.', da: 'Den garanterer identisk rendering i alle browsere.' },
+        { en: 'It reports low colour contrast on the rendered page.', da: 'Den rapporterer lav kontrast på den renderede side.' },
+        { en: 'It checks that the HTML document has unique ids.', da: 'Den kontrollerer, at HTML-dokumentet har unikke id’er.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The stylesheet contains two value errors: #12 is not a valid colour and font-size: 16 has no unit. The CSS validator reports syntax and values, but it does not guarantee rendering, judge contrast or check HTML ids.',
+        da: 'Stylesheetet indeholder to værdifejl: #12 er ikke en gyldig farve, og font-size: 16 mangler en enhed. CSS-validatoren rapporterer syntaks og værdier, men garanterer ikke rendering, vurderer ikke kontrast og tjekker ikke HTML-id’er.',
+      },
     }),
     b.typed({
       slug: 'write-font-size',
@@ -354,7 +414,7 @@ export const pool: NotePool = {
         da: 'Skriv font-size: 16px;. px betyder pixels. Uden en enhed ignorerer browseren linjen.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'which-validator-catches',
       section: 'CSS Validation',
       prompt: {
@@ -375,6 +435,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'The HTML validator handles document structure such as ids, nesting, and required attributes. The CSS validator handles stylesheet syntax and values such as lengths and colours.',
         da: 'HTML-validatoren håndterer dokumentstruktur som id’er, nesting og krævede attributter. CSS-validatoren håndterer stylesheetets syntaks og værdier som længder og farver.',
+      },
+    }), retired: true },
+    b.categorise({
+      slug: 'which-validator-catches.v2',
+      section: 'CSS Validation',
+      prompt: {
+        en: 'A page has the defects below. Sort each problem by the validator that normally catches it.',
+        da: 'En side har defekterne nedenfor. Sortér hvert problem efter, hvilken validator der normalt fanger det.',
+      },
+      categories: [
+        { en: 'HTML validator', da: 'HTML-validator' },
+        { en: 'CSS validator', da: 'CSS-validator' },
+      ],
+      items: [
+        [{ en: 'id="email" is used twice', da: 'id="email" bruges to gange' }, 0],
+        [{ en: '<p><em>HTML</p></em>', da: '<p><em>HTML</p></em>' }, 0],
+        [{ en: '<img src="logo.png"> without alt', da: '<img src="logo.png"> uden alt' }, 0],
+        [{ en: 'font-size: 16 without a unit', da: 'font-size: 16 uden enhed' }, 1],
+        [{ en: 'color: #12 is not a valid colour', da: 'color: #12 er ikke en gyldig farve' }, 1],
+      ],
+      explanation: {
+        en: 'The duplicate id, the overlapping p/em tags and the missing alt are HTML structure problems. The unitless length and the invalid colour value are CSS syntax problems, so the CSS validator catches them.',
+        da: 'Det dobbelte id, de overlappende p/em-tags og det manglende alt er HTML-strukturproblemer. Længden uden enhed og den ugyldige farveværdi er CSS-syntaksproblemer, så CSS-validatoren fanger dem.',
       },
     }),
     b.bug({
@@ -417,7 +500,7 @@ export const pool: NotePool = {
     }),
 
     // Validation and Browser Behaviour
-    b.single({
+    { ...b.single({
       slug: 'validity-not-behaviour',
       section: 'Validation and Browser Behaviour',
       prompt: {
@@ -435,8 +518,8 @@ export const pool: NotePool = {
         en: 'Valid markup is not proof of correct behaviour; a valid page can still have unreadable contrast, unclear link text, a broken URL, or an unusable keyboard interaction. The other three are structural problems the validator catches.',
         da: 'Gyldig markup er ikke bevis på korrekt adfærd; en gyldig side kan stadig have ulæselig kontrast, uklart linktekst, en brudt URL eller en ubrugelig tastaturinteraktion. De tre andre er strukturelle problemer, som validatoren fanger.',
       },
-    }),
-    b.multi({
+    }), retired: true },
+    { ...b.multi({
       slug: 'valid-page-remaining-problems',
       section: 'Validation and Browser Behaviour',
       prompt: {
@@ -456,6 +539,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Validity covers the language rules, not usability or accessibility. Contrast, link text, and keyboard use can still fail, while duplicate ids are a structural error the validator reports.',
         da: 'Gyldighed dækker sprogets regler, ikke brugervenlighed eller tilgængelighed. Kontrast, linktekst og tastaturbetjening kan stadig svigte, mens dobbelte id’er er en strukturel fejl, som validatoren rapporterer.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'valid-page-remaining-problems.v2',
+      section: 'Validation and Browser Behaviour',
+      prompt: {
+        en: 'The page below validates as HTML. Which problems can remain? Select all that apply.',
+        da: 'Siden nedenfor validerer som HTML. Hvilke problemer kan være tilbage? Vælg alle, der passer.',
+      },
+      code: '<main>\n  <p style="color: #cccccc; background: #ffffff;">Visit Paris this summer.</p>\n  <a href="booking.html">Click here</a>\n  <div class="menu" onclick="toggleMenu()">Menu</div>\n</main>',
+      language: 'html',
+      options: [
+        { en: 'Grey text on a light background is hard to read.', da: 'Grå tekst på en lys baggrund er svær at læse.' },
+        { en: 'The link text “Click here” does not say where the link goes.', da: 'Linkteksten “Klik her” siger ikke, hvor linket går hen.' },
+        { en: 'The menu cannot be operated with a keyboard.', da: 'Menuen kan ikke betjenes med tastaturet.' },
+        { en: 'Two elements use the same id.', da: 'To elementer bruger det samme id.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The page can be valid HTML and still have grey-on-white text with poor contrast, a “Click here” link with no destination in its text, and a div menu that cannot receive keyboard focus. There is no duplicate id in the snippet, so that problem does not remain.',
+        da: 'Siden kan være gyldig HTML og stadig have grå tekst på hvid baggrund med dårlig kontrast, et “Klik her”-link uden destination i teksten og en div-menu, der ikke kan få tastaturfokus. Der er intet dobbelt id i snippet, så det problem er ikke til stede.',
       },
     }),
     b.single({

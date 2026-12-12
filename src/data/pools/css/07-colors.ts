@@ -157,7 +157,7 @@ export const pool: NotePool = {
         da: 'Den firecifrede #RGBA-form gentager hvert ciffer: f\u2192ff, 3\u219233, a\u2192aa, 8\u219288, hvilket giver #ff33aa88. Det sidste par er alfakanalen og gentages ogs\u00e5.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'hex-facts',
       section: 'Hexadecimal colours',
       prompt: {
@@ -197,6 +197,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Hex pairs run 00\u2013ff, the fourth pair adds alpha, #RGB repeats digits, and hex alpha 80 is 128/255 \u2014 about half, not 80%.',
         da: 'Hex-par l\u00f8ber 00\u2013ff, det fjerde par tilf\u00f8jer alfa, #RGB gentager cifre, og hex-alfa 80 er 128/255 \u2014 cirka halvdelen, ikke 80%.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'hex-facts.v2',
+      section: 'Hexadecimal colours',
+      prompt: {
+        en: 'A stylesheet declares `--ink: #1d4ed8`, `--wash: #1d4ed866` and `--tag: #abc`. Classify each statement about these values.',
+        da: 'Et stylesheet erklærer `--ink: #1d4ed8`, `--wash: #1d4ed866` og `--tag: #abc`. Klassificér hvert udsagn om disse værdier.',
+      },
+      rows: [
+        [{ en: '`--tag` expands to `#aabbcc`.', da: '`--tag` udvides til `#aabbcc`.' }, 0],
+        [{ en: '`--wash` carries its alpha in the last pair, `66`.', da: '`--wash` har sin alfa i det sidste par, `66`.' }, 0],
+        [{ en: 'The alpha `66` in `--wash` is about 40% opaque.', da: 'Alfaen `66` i `--wash` er cirka 40% dækkende.' }, 0],
+        [{ en: 'The alpha `66` in `--wash` is 66% opaque.', da: 'Alfaen `66` i `--wash` er 66% dækkende.' }, 1],
+      ],
+      explanation: {
+        en: '`#abc` repeats each digit, so `--tag` is `#aabbcc`. `--wash` is the blue `#1d4ed8` plus the alpha pair `66`. Hex `66` is 102 out of 255, about 40%, not 66%.',
+        da: '`#abc` gentager hvert ciffer, så `--tag` er `#aabbcc`. `--wash` er den blå `#1d4ed8` plus alfa-parret `66`. Hex `66` er 102 ud af 255, cirka 40%, ikke 66%.',
       },
     }),
 
@@ -294,7 +313,7 @@ export const pool: NotePool = {
     }),
 
     // HSL
-    b.match({
+    { ...b.match({
       slug: 'hsl-parts',
       section: 'HSL',
       prompt: {
@@ -335,6 +354,25 @@ export const pool: NotePool = {
         en: 'HSL describes a colour by hue (an angle), saturation (grey to fully saturated) and lightness (black to white).',
         da: 'HSL beskriver en farve med farvetone (en vinkel), m\u00e6tning (gr\u00e5 til fuldt m\u00e6ttet) og lyshed (sort til hvid).',
       },
+    }), retired: true },
+
+    b.match({
+      slug: 'hsl-parts.v2',
+      section: 'HSL',
+      prompt: {
+        en: 'A button uses `background-color: hsl(215 80% 45%);`. Match each fragment with what it controls.',
+        da: 'En knap bruger `background-color: hsl(215 80% 45%);`. Match hvert fragment med det, det styrer.',
+      },
+      pairs: [
+        [{ code: 'hsl(215 80% 45%)' }, { en: 'A complete HSL colour value', da: 'En komplet HSL-farveværdi' }],
+        [{ code: '215' }, { en: 'Hue: the angle around the colour wheel', da: 'Farvetone: vinklen rundt om farvehjulet' }],
+        [{ code: '80%' }, { en: 'Saturation: 0% grey, 100% fully saturated', da: 'Mætning: 0% grå, 100% fuldt mættet' }],
+        [{ code: '45%' }, { en: 'Lightness: 0% black, 100% white', da: 'Lyshed: 0% sort, 100% hvid' }],
+      ],
+      explanation: {
+        en: 'The declaration `hsl(215 80% 45%)` is one complete colour. Inside it, `215` is the hue angle, `80%` is saturation, and `45%` is lightness.',
+        da: 'Deklarationen `hsl(215 80% 45%)` er én komplet farve. Indeni er `215` farvetonevinklen, `80%` er mætningen, og `45%` er lysheden.',
+      },
     }),
     b.single({
       slug: 'hsl-hover',
@@ -369,7 +407,7 @@ export const pool: NotePool = {
         da: 'Knappen bliver mørkere, når markøren er over den. Reglen sænker kun lysheden fra 45% til 35% og beholder farvetonen på 215 og mætningen på 80%.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'hsl-facts',
       section: 'HSL',
       prompt: {
@@ -409,6 +447,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Saturation 0% is grey, lightness runs black to white, and red is 0deg/360deg. Equal lightness in different hues does not necessarily look equally bright.',
         da: 'M\u00e6tning 0% er gr\u00e5, lyshed l\u00f8ber fra sort til hvid, og r\u00f8d er 0deg/360deg. Ens lyshed i forskellige farvetoner ser ikke n\u00f8dvendigvis lige lyst ud.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'hsl-facts.v2',
+      section: 'HSL',
+      prompt: {
+        en: 'A stylesheet declares `--brand: hsl(215 80% 45%)`, `--muted: hsl(215 0% 55%)` and `--dark: hsl(215 80% 20%)`. Classify each statement about them.',
+        da: 'Et stylesheet erklærer `--brand: hsl(215 80% 45%)`, `--muted: hsl(215 0% 55%)` og `--dark: hsl(215 80% 20%)`. Klassificér hvert udsagn om dem.',
+      },
+      rows: [
+        [{ en: '`--muted` is grey because its saturation is 0%.', da: '`--muted` er grå, fordi mætningen er 0%.' }, 0],
+        [{ en: '`--dark` is darker than `--brand` because its lightness is lower.', da: '`--dark` er mørkere end `--brand`, fordi lysheden er lavere.' }, 0],
+        [{ en: '`--brand` and `--dark` keep the same hue and saturation.', da: '`--brand` og `--dark` beholder samme farvetone og mætning.' }, 0],
+        [{ en: 'Equal lightness values in different hues always look equally bright.', da: 'Ens lyshedsværdier i forskellige farvetoner ser altid lige lyse ud.' }, 1],
+      ],
+      explanation: {
+        en: '`--muted` has hue 215 but 0% saturation, so it is grey. `--brand` and `--dark` both use hue 215 and 80% saturation; only lightness changes from 45% to 20%, so `--dark` is darker. Equal lightness across different hues does not guarantee equal perceived brightness.',
+        da: '`--muted` har farvetone 215 men 0% mætning, så den er grå. `--brand` og `--dark` bruger begge farvetone 215 og 80% mætning; kun lysheden ændres fra 45% til 20%, så `--dark` er mørkere. Ens lyshed i forskellige farvetoner garanterer ikke samme oplevede lysstyrke.',
       },
     }),
 
@@ -656,7 +713,7 @@ export const pool: NotePool = {
         da: 'Stor tekst under AA er mindst 24 CSS-pixels med normal skriftv\u00e6gt eller omkring 18,67 CSS-pixels med fed skrift og kr\u00e6ver 3:1. Ved 20px med fed skrift er overskriften stor tekst.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'contrast-facts',
       section: 'Contrast and meaning',
       prompt: {
@@ -685,6 +742,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'Contrast is foreground against background, including what shows through. A pretty palette does not guarantee the ratios, and meaning must survive without colour.',
         da: 'Kontrast er forgrund mod baggrund, inklusive det, der skinner igennem. En k\u00f8n palet garanterer ikke forholdene, og betydningen m\u00e5 overleve uden farve.',
+      },
+    }), retired: true },
+
+    b.multi({
+      slug: 'contrast-facts.v2',
+      section: 'Contrast and meaning',
+      prompt: {
+        en: 'A contrast tool measures the alert text below at 2.15:1. Which statements are correct? Select all that apply.',
+        da: 'Et kontrastværktøj måler alarmteksten nedenfor til 2,15:1. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '.alert {\n    color: #ffffff;\n    background: #f59e0b;\n}',
+      language: 'css',
+      options: [
+        { en: 'The pair fails AA for normal text.', da: 'Parret består ikke AA for almindelig tekst.' },
+        { en: 'The pair fails AA for large text.', da: 'Parret består ikke AA for stor tekst.' },
+        { en: 'Changing only the text colour can change the ratio.', da: 'Ændring af kun tekstfarven kan ændre forholdet.' },
+        { en: 'The ratio is calculated from the relative luminance of both colours.', da: 'Forholdet beregnes ud fra begge farvers relative luminans.' },
+        { en: 'The amber background is exempt because it is decorative.', da: 'Den gule baggrund er undtaget, fordi den er dekorativ.' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: '2.15:1 is below both the 4.5:1 normal-text and 3:1 large-text thresholds. The ratio is calculated from the relative luminance of the white text and the amber background, so changing either colour changes it. The background is part of the text contrast; it is not exempt merely because it is decorative.',
+        da: '2,15:1 er under både grænsen på 4,5:1 for almindelig tekst og 3:1 for stor tekst. Forholdet beregnes ud fra den relative luminans af den hvide tekst og den gule baggrund, så ændring af en af farverne ændrer det. Baggrunden indgår i tekstkontrasten; den er ikke undtaget, blot fordi den er dekorativ.',
       },
     }),
     b.single({

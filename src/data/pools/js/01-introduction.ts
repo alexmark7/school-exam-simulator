@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.01-introduction';
 const b = poolBuilder('web1', noteId, ['web1.web-foundations']);
@@ -286,8 +289,8 @@ export const pool: NotePool = {
       slug: 'module-http-server',
       section: 'Modules',
       prompt: {
-        en: 'A student opens the page directly through file:// and the module main.js fails to load. What is the fix?',
-        da: 'En studerende åbner siden direkte gennem file://, og modulet main.js kan ikke indlæses. Hvad er løsningen?',
+        en: 'A student opens the page directly through file://. main.js uses import/export and fails to load. What is the fix?',
+        da: 'En studerende åbner siden direkte gennem file://. main.js bruger import/export og kan ikke indlæses. Hvad er løsningen?',
       },
       options: [
         { en: 'Serve the page from a local HTTP server instead.', da: 'Server siden fra en lokal HTTP-server i stedet.' },
@@ -297,11 +300,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Opening module pages directly through file:// can cause loading restrictions. Use a local HTTP server for module examples.',
-        da: 'Åbnes modulsider direkte gennem file://, kan der opstå indlæsningsbegrænsninger. Brug en lokal HTTP-server til moduløvelser.',
+        en: 'Opening module pages directly through file:// can cause loading restrictions. Use a local HTTP server for module examples. Removing type="module" would make the import/export syntax invalid.',
+        da: 'Åbnes modulsider direkte gennem file://, kan der opstå indlæsningsbegrænsninger. Brug en lokal HTTP-server til moduløvelser. Fjernes type="module", bliver import/export-syntaksen ugyldig.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'module-timing',
       section: 'Modules',
       prompt: {
@@ -321,7 +324,7 @@ export const pool: NotePool = {
         en: 'Modules are deferred by default (unless marked async), so the code runs after the document has been parsed.',
         da: 'Moduler udskydes som standard (medmindre de markeres med async), så koden kører, efter dokumentet er fortolket.',
       },
-    }),
+    })),
 
     // JavaScript versus Java
     b.output({
@@ -335,7 +338,7 @@ export const pool: NotePool = {
         da: 'JavaScript er dynamisk typet: den aktuelle værdi har en type, men en let-binding er ikke bundet til én type. Efter age = "twenty" er typeof age "string".',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'js-vs-java-relationship',
       section: 'JavaScript versus Java',
       prompt: {
@@ -353,8 +356,8 @@ export const pool: NotePool = {
         en: 'The similar names can mislead: JavaScript and Java are different languages, even though they share some syntax.',
         da: 'De enslydende navne kan vildlede: JavaScript og Java er forskellige sprog, selv om de deler noget syntaks.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'dynamic-typing-meaning',
       section: 'JavaScript versus Java',
       prompt: {
@@ -371,6 +374,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The value carries the type, and the binding may hold different types over time. Java instead fixes the type of the variable itself.',
         da: 'Værdien bærer typen, og bindingen kan indeholde forskellige typer over tid. I Java fastlægges typen derimod for selve variablen.',
+      },
+    })),
+    b.single({
+      slug: 'module-timing-dom',
+      section: 'Modules',
+      prompt: {
+        en: 'The page loads this module script. What does the paragraph show after the page loads?',
+        da: 'Siden indlæser dette modulscript. Hvad viser afsnittet, efter siden er indlæst?',
+      },
+      code: '<p id="status">Waiting</p>\n\n<script type="module">\n    document.querySelector("#status").textContent = "Module ready";\n</script>',
+      language: 'html',
+      options: [
+        { en: 'Module ready', da: 'Module ready' },
+        { en: 'Waiting', da: 'Waiting' },
+        { en: 'An error, because a module cannot access the DOM', da: 'En fejl, fordi et modul ikke kan få adgang til DOM\'en' },
+        { en: 'Nothing, because the module runs before the paragraph is parsed', da: 'Intet, fordi modulet kører, før afsnittet er fortolket' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Modules are deferred by default, so the paragraph is already parsed when the module runs. querySelector therefore finds it and textContent changes Waiting to Module ready.',
+        da: 'Moduler udskydes som standard, så afsnittet allerede er fortolket, når modulet kører. querySelector finder det derfor, og textContent ændrer Waiting til Module ready.',
       },
     }),
   ],

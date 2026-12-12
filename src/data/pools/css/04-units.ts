@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.css.04-units';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
 export const pool: NotePool = {
@@ -155,7 +157,7 @@ export const pool: NotePool = {
         da: 'Almindelige rem-længder bruger altid rodens beregnede fontstørrelse, så indlejringens dybde betyder intet: 2 × 16px er 32px.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'fixed-pixel-root-overrides-preference',
       section: '`rem`',
       prompt: {
@@ -172,6 +174,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'A fixed pixel root fixes the reference that rem uses, overriding the default font-size preference. Leaving the root at its default or using a percentage preserves that preference.',
         da: 'En fast pixelrod fastlåser den reference, som rem bruger, og tilsidesætter standardindstillingen for fontstørrelse. Lades roden på standard, eller bruges en procentdel, bevares indstillingen.',
+      },
+    })),
+    b.single({
+      slug: 'fixed-pixel-root-overrides-preference.v2',
+      section: '`rem`',
+      prompt: {
+        en: 'The visitor set the browser default font size to 20px. What font size does the body text compute to?',
+        da: 'Den besøgende har sat browserens standardfontstørrelse til 20px. Hvilken fontstørrelse beregnes body-teksten til?',
+      },
+      code: 'html { font-size: 16px; }\nbody { font-size: 1rem; }',
+      language: 'css',
+      options: [
+        { en: '16px — the fixed root wins', da: '16px — den faste rod vinder' },
+        { en: '20px — the user default wins', da: '20px — brugerens standard vinder' },
+        { en: '1px — rem is a ratio', da: '1px — rem er et forholdstal' },
+        { en: '32px — the root is doubled', da: '32px — roden fordobles' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The fixed html font-size of 16px becomes the root reference. The body’s 1rem therefore computes to 16px, and the visitor’s 20px default is ignored for rem lengths.',
+        da: 'Den faste html-fontstørrelse på 16px bliver rodreferencen. Body’s 1rem beregnes derfor til 16px, og den besøgendes standard på 20px ignoreres for rem-længder.',
       },
     }),
     b.matrix({
@@ -314,7 +337,7 @@ export const pool: NotePool = {
     }),
 
     // Font-metric units
-    b.single({
+    retire(b.single({
       slug: 'ch-is-an-approximation',
       section: 'Font-metric units',
       prompt: {
@@ -332,6 +355,27 @@ export const pool: NotePool = {
         en: 'ch is the advance width of the 0 glyph, and proportional fonts give characters different widths. 65ch is therefore a useful approximation, not an exact character count.',
         da: 'ch er advancebredden af 0-tegnet, og proportionale fonte giver tegn forskellige bredder. 65ch er derfor en brugbar tilnærmelse, ikke et præcist antal tegn.',
       },
+    })),
+    b.single({
+      slug: 'ch-is-an-approximation.v2',
+      section: 'Font-metric units',
+      prompt: {
+        en: 'The prose column uses the rule below. What does max-width: 65ch actually guarantee?',
+        da: 'Tekstkolonnen bruger reglen nedenfor. Hvad garanterer max-width: 65ch egentlig?',
+      },
+      code: '.prose {\n    max-width: 65ch;\n    font-family: Georgia, serif;\n}',
+      language: 'css',
+      options: [
+        { en: 'An approximate measure, because ch is the width of the 0 glyph', da: 'En omtrentlig linjelængde, fordi ch er bredden af 0-tegnet' },
+        { en: 'Exactly 65 characters on every line', da: 'Præcis 65 tegn på hver linje' },
+        { en: 'Exactly 65 lowercase letters on every line', da: 'Præcis 65 små bogstaver på hver linje' },
+        { en: '65% of the containing block’s width', da: '65% af containing blockets bredde' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'In this Georgia column, ch is the advance width of the 0 glyph. Other characters have different widths, so 65ch approximates a readable measure rather than guaranteeing exactly 65 characters.',
+        da: 'I denne Georgia-kolonne er ch advancebredden af 0-tegnet. Andre tegn har forskellige bredder, så 65ch tilnærmer en læsbar linjelængde i stedet for at garantere præcis 65 tegn.',
+      },
     }),
     b.match({
       slug: 'font-metric-references',
@@ -348,13 +392,13 @@ export const pool: NotePool = {
         [{ code: 'rlh' }, { en: 'The root’s computed line height', da: 'Rodens beregnede line-height' }],
       ],
       explanation: {
-        en: '`ch`, `ex`, and `cap` use measurements from the font. `lh` uses the element’s computed `line-height` converted to a length, and `rlh` does the same for the root. For example, `1.5` with a `16px` font gives `24px`.',
-        da: '`ch`, `ex` og `cap` bruger mål fra skrifttypen. `lh` bruger elementets beregnede `line-height` omregnet til en længde, og `rlh` gør det samme for rodelementet. F.eks. giver `1.5` med en skriftstørrelse på `16px` en linjehøjde på `24px`.',
+        en: 'ch, ex and cap use measurements from the font. lh uses the element’s computed line-height converted to a length, and rlh does the same for the root. For example, a 20px font with line-height: 1.5 gives lh = 30px; rlh uses the root’s computed line-height, so it can differ.',
+        da: 'ch, ex og cap bruger mål fra skrifttypen. lh bruger elementets beregnede line-height omregnet til en længde, og rlh gør det samme for rodelementet. For eksempel giver en 20px-skrift med line-height: 1.5 lh = 30px; rlh bruger rodens beregnede line-height og kan derfor være forskellig.',
       },
     }),
 
     // Calculated and bounded sizes
-    b.single({
+    retire(b.single({
       slug: 'min-chooses-smaller',
       section: 'Calculated and bounded sizes',
       prompt: {
@@ -374,13 +418,13 @@ export const pool: NotePool = {
         en: 'min() returns the smallest compatible value, so the container shrinks with the available space but never exceeds 72rem. max() would pick the larger value.',
         da: 'min() returnerer den mindste kompatible værdi, så containeren skrumper med den tilgængelige plads, men overstiger aldrig 72rem. max() ville vælge den største værdi.',
       },
-    }),
+    })),
     b.single({
       slug: 'clamp-rem-terms-and-zoom',
       section: 'Calculated and bounded sizes',
       prompt: {
-        en: 'Why does this heading include rem terms instead of using a viewport-only size such as 3vw?',
-        da: 'Hvorfor indeholder denne overskrift rem-led i stedet for en ren viewportstørrelse som 3vw?',
+        en: 'Why is the preferred value written as 1.4rem + 3vw instead of 3vw alone?',
+        da: 'Hvorfor er den foretrukne værdi skrevet som 1.4rem + 3vw i stedet for kun 3vw?',
       },
       code: 'h1 {\n    font-size: clamp(2rem, 1.4rem + 3vw, 4rem);\n}',
       language: 'css',
@@ -392,8 +436,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A rem term lets the preferred value follow the root font size and the user’s preferences, while the viewport term provides fluid growth. Even so, the bounds must still allow meaningful enlargement.',
-        da: 'Et rem-led lader den foretrukne værdi følge rodens fontstørrelse og brugerens indstillinger, mens viewport-leddet giver flydende vækst. Grænserne skal stadig tillade meningsfuld forstørrelse.',
+        en: 'At a 16px root, 1.4rem is 22.4px, so the preferred value is 22.4px + 3vw. The rem part follows the reader’s root size while 3vw adds fluid growth; 3vw alone would ignore the preference. The 2rem and 4rem bounds still cap the result.',
+        da: 'Ved en rod på 16px er 1.4rem 22.4px, så den foretrukne værdi er 22.4px + 3vw. Rem-delen følger læserens rodstørrelse, mens 3vw giver flydende vækst; 3vw alene ville ignorere indstillingen. Grænserne 2rem og 4rem begrænser stadig resultatet.',
       },
     }),
     b.bug({

@@ -8,7 +8,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Elements and tags
-    b.single({
+    { ...b.single({
       slug: 'html-describes-structure',
       section: 'Elements and tags',
       prompt: {
@@ -26,13 +26,34 @@ export const pool: NotePool = {
         en: 'HTML describes structure and meaning with elements. CSS controls appearance, and JavaScript can add behaviour.',
         da: 'HTML beskriver struktur og betydning med elementer. CSS styrer udseendet, og JavaScript kan tilføje adfærd.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'html-describes-structure.v2',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'Both versions can be styled to look identical. What does Version B lose?',
+        da: 'Begge versioner kan styles, så de ser ens ud. Hvad mister Version B?',
+      },
+      code: '<!-- Version A -->\n<h2>Opening hours</h2>\n<p>The <strong>library</strong> opens at 9.</p>\n\n<!-- Version B -->\n<p><strong>Opening hours</strong></p>\n<p>The <strong>library</strong> opens at 9.</p>',
+      language: 'html',
+      options: [
+        { en: 'The heading’s structural and semantic role', da: 'Overskriftens strukturelle og semantiske rolle' },
+        { en: 'The ability to make “Opening hours” bold', da: 'Muligheden for at gøre “Opening hours” fed' },
+        { en: 'The paragraph’s line break', da: 'Afbrydelsen mellem afsnittene' },
+        { en: 'The page’s DNS name', da: 'Sidens DNS-navn' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Version A uses h2, so tools and assistive technology receive a level-2 heading. Version B only looks like a heading; it is a paragraph with bold text, so the document structure and meaning are lost.',
+        da: 'Version A bruger h2, så værktøjer og hjælpeteknologi får en overskrift på niveau 2. Version B ser kun ud som en overskrift; den er et afsnit med fed tekst, så dokumentets struktur og betydning går tabt.',
+      },
     }),
     b.match({
       slug: 'element-parts',
       section: 'Elements and tags',
       prompt: {
-        en: 'Match each part of <p class="intro">Hello, web!</p> to its name.',
-        da: 'Match hver del af <p class="intro">Hello, web!</p> med dens navn.',
+        en: 'Match each part of the snippet `<p class="intro">Hello, web!</p>` to its name.',
+        da: 'Match hver del af snippet `<p class="intro">Hello, web!</p>` med dens navn.',
       },
       pairs: [
         [{ code: '<p class="intro">' }, { en: 'Opening tag', da: 'Åbningstag' }],
@@ -45,7 +66,7 @@ export const pool: NotePool = {
         da: 'Åbningstagget starter elementet, attributten giver ekstra oplysninger, teksten er indholdet, og lukketagget afslutter elementet. Sammen udgør de elementet.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'element-statements',
       section: 'Elements and tags',
       prompt: {
@@ -62,6 +83,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'HTML tag names are case-insensitive; lowercase is conventional. In a paragraph, the tags enclose the content, and class="intro" is an attribute on the opening tag. HTML is a markup language.',
         da: 'HTML-tagnavne skelner ikke mellem store og små bogstaver; små bogstaver er konventionen. Et p-elements tags omslutter indholdet, og class="intro" er en attribut i åbningstagget. HTML er et opmærkningssprog.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'element-statements.v2',
+      section: 'Elements and tags',
+      prompt: {
+        en: 'The page contains <p class="intro">Hello, <strong>web</strong>!</p>. For each statement, choose True or False.',
+        da: 'Siden indeholder <p class="intro">Hello, <strong>web</strong>!</p>. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'HTML tag names are case-sensitive.', da: 'HTML-tagnavne skelner mellem store og små bogstaver.' }, 1],
+        [{ en: 'Lowercase tag names are the convention in HTML.', da: 'Små bogstaver i tagnavne er konventionen i HTML.' }, 0],
+        [{ en: 'An element consists of its tags and their content.', da: 'Et element består af dets tags og deres indhold.' }, 0],
+        [{ en: 'class="intro" is the text content of the paragraph.', da: 'class="intro" er p-elementets tekstindhold.' }, 1],
+        [{ en: 'HTML is a programming language.', da: 'HTML er et programmeringssprog.' }, 1],
+      ],
+      explanation: {
+        en: 'In the snippet, p and strong are elements built from opening tags, content and closing tags. class="intro" is an attribute on p, not its text. Tag names are case-insensitive, lowercase is conventional, and HTML is a markup language.',
+        da: 'I snippet er p og strong elementer bygget af åbningstag, indhold og lukketag. class="intro" er en attribut på p, ikke dens tekst. Tagnavne skelner ikke mellem store og små bogstaver, små bogstaver er konventionen, og HTML er et opmærkningssprog.',
       },
     }),
     b.single({
@@ -142,7 +182,7 @@ export const pool: NotePool = {
         da: 'Sæt </em> efter HTML og </p> efter today på linje 2. Luk det inderste element først, og behold hele sætningen i afsnittet.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'nesting-rules',
       section: 'Nesting',
       prompt: {
@@ -165,6 +205,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Inner elements close first, and em inside p is a child of p. A paragraph cannot contain a heading or another paragraph, and browser repair does not make malformed source correct.',
         da: 'Indre elementer lukkes først, og em inde i p er et barn af p. Et p-element må ikke indeholde en overskrift eller et andet p-element, og browserens reparation gør ikke fejlbehæftet kildekode korrekt.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'nesting-rules.v2',
+      section: 'Nesting',
+      prompt: {
+        en: 'The source contains <p>I am learning <em>HTML</em> today.</p> and the malformed <p><em>HTML</p></em>. For each statement, choose True or False.',
+        da: 'Kildekoden indeholder <p>I am learning <em>HTML</em> today.</p> og den fejlbehæftede <p><em>HTML</p></em>. Vælg Sandt eller Falsk for hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'In the first snippet, em is a child of p.', da: 'I det første snippet er em et barn af p.' }, 0],
+        [{ en: 'An inner element must close before the outer element.', da: 'Et indre element skal lukkes før det ydre element.' }, 0],
+        [{ en: 'The second snippet uses valid nesting.', da: 'Det andet snippet bruger gyldig nesting.' }, 1],
+        [{ en: 'A paragraph may contain a heading.', da: 'Et p-element må indeholde en overskrift.' }, 1],
+        [{ en: 'Browser error recovery makes malformed source correct.', da: 'Browserens fejlretning gør fejlbehæftet kildekode korrekt.' }, 1],
+      ],
+      explanation: {
+        en: 'In the first snippet em is inside p and closes first. In the second, </p> closes the outer element before </em> closes the inner one, so the tags overlap. A paragraph cannot contain a heading, and browser repair does not make the source valid.',
+        da: 'I det første snippet ligger em inde i p og lukkes først. I det andet lukker </p> det ydre element, før </em> lukker det indre, så taggene overlapper. Et p-element må ikke indeholde en overskrift, og browserens reparation gør ikke kilden gyldig.',
       },
     }),
     b.single({
@@ -191,7 +250,7 @@ export const pool: NotePool = {
     }),
 
     // Void elements
-    b.multi({
+    { ...b.multi({
       slug: 'void-element-list',
       section: 'Void elements',
       prompt: {
@@ -210,8 +269,8 @@ export const pool: NotePool = {
         en: 'br, img, and input have no child content and no closing tag. div and script are ordinary elements that need closing tags.',
         da: 'br, img og input har intet underliggende indhold og intet lukketag. div og script er almindelige elementer, der skal have lukketags.',
       },
-    }),
-    b.categorise({
+    }), retired: true },
+    { ...b.categorise({
       slug: 'void-or-closing-tag',
       section: 'Void elements',
       prompt: {
@@ -235,6 +294,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Void elements have no child content or closing tag. p and script are non-void. You can omit </p> in certain contexts, but a script element needs </script>.',
         da: 'Void-elementer har hverken underliggende indhold eller lukketag. p og script er ikke void-elementer. I visse sammenhænge må du udelade </p>, men et script-element kræver </script>.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'void-or-closing-tag.v2',
+      section: 'Void elements',
+      prompt: {
+        en: 'Which elements in the snippet are void elements? Select all that apply.',
+        da: 'Hvilke elementer i snippet er void-elementer? Vælg alle, der passer.',
+      },
+      code: '<p>Opening <br> hours</p>\n<img src="logo.png" alt="Library logo">\n<input type="search" name="q">\n<div class="hours">9–17</div>',
+      language: 'html',
+      options: [
+        { en: 'p', da: 'p' },
+        { en: 'br', da: 'br' },
+        { en: 'img', da: 'img' },
+        { en: 'input', da: 'input' },
+        { en: 'div', da: 'div' },
+      ],
+      answers: [1, 2, 3],
+      explanation: {
+        en: 'br, img and input have no child content and no closing tag. p and div enclose content and are not void elements. The snippet shows br inside p, img and input as standalone void elements, and div with text content.',
+        da: 'br, img og input har intet underliggende indhold og intet lukketag. p og div omslutter indhold og er ikke void-elementer. Snippet viser br inde i p, img og input som selvstændige void-elementer og div med tekstindhold.',
       },
     }),
     b.single({
@@ -295,7 +376,7 @@ export const pool: NotePool = {
         da: 'href angiver linkets destination, class indeholder mellemrumsadskilte navne, og en boolean-attribut som disabled er sand, når den er til stede.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'id-unique',
       section: 'Attributes',
       prompt: {
@@ -312,6 +393,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'id identifies one element and must be unique. class may be reused on many elements and holds space-separated names.',
         da: 'id identificerer ét element og skal være unik. class kan genbruges på mange elementer og indeholder mellemrumsadskilte navne.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'id-unique.v2',
+      section: 'Attributes',
+      prompt: {
+        en: 'The snippet uses several attributes. Which attribute identifies one element and must be unique in the document?',
+        da: 'Snippet bruger flere attributter. Hvilken attribut identificerer ét element og skal være unik i dokumentet?',
+      },
+      code: '<a href="about.html" class="menu-link" id="about-link">About</a>\n<p class="intro" id="intro">Welcome</p>',
+      language: 'html',
+      options: [
+        { en: 'id', da: 'id' },
+        { en: 'class', da: 'class' },
+        { en: 'href', da: 'href' },
+        { en: 'type', da: 'type' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'id="about-link" and id="intro" identify one element each and must be unique. class can be reused, href gives the link destination, and type selects a control type.',
+        da: 'id="about-link" og id="intro" identificerer hvert sit element og skal være unikke. class kan genbruges, href angiver linkets destination, og type vælger en kontroltype.',
       },
     }),
     b.single({
@@ -331,8 +433,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The value "false" is invalid for disabled, but the browser still disables the button because the attribute is present. Remove disabled to enable this button.',
-        da: 'Værdien "false" er ugyldig for disabled, men browseren deaktiverer stadig knappen, fordi attributten står der. Fjern disabled for at aktivere knappen.',
+        en: 'A boolean attribute is true when it is present, regardless of its value. disabled="false" still disables the button because disabled is present; remove the attribute to enable it.',
+        da: 'En boolean-attribut er sand, når den er til stede, uanset værdien. disabled="false" deaktiverer stadig knappen, fordi disabled er til stede; fjern attributten for at aktivere den.',
       },
     }),
     b.bug({
@@ -410,7 +512,7 @@ export const pool: NotePool = {
         da: 'En sekvens af mellemrum, tabulatorer og linjeskift kollapser til ét mellemrum. Indrykningen før web skaber ikke visuel afstand.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'pre-preserves-whitespace',
       section: 'Whitespace and character references',
       prompt: {
@@ -428,8 +530,29 @@ export const pool: NotePool = {
         en: 'pre preserves the whitespace in its content. p uses normal collapsing rules, strong only marks importance, and br inserts a line break.',
         da: 'pre bevarer whitespace i indholdet. p bruger de normale kollapsregler, strong markerer kun vigtighed, og br indsætter et linjeskift.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'pre-preserves-whitespace.v2',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'The browser renders these two elements differently. Which element preserves the line break and indentation?',
+        da: 'Browseren viser disse to elementer forskelligt. Hvilket element bevarer linjeskiftet og indrykningen?',
+      },
+      code: '<p>Hello,\n    web!</p>\n<pre>Hello,\n    web!</pre>',
+      language: 'html',
+      options: [
+        { en: 'pre', da: 'pre' },
+        { en: 'p', da: 'p' },
+        { en: 'strong', da: 'strong' },
+        { en: 'br', da: 'br' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'pre preserves the line break and the spaces before web, so the text keeps its layout. p collapses the run of whitespace to one space, strong only marks importance, and br inserts a single line break.',
+        da: 'pre bevarer linjeskiftet og mellemrummene før web, så teksten beholder sit layout. p kollapser mellemrummene til ét mellemrum, strong markerer kun vigtighed, og br indsætter et enkelt linjeskift.',
+      },
+    }),
+    { ...b.single({
       slug: 'ampersand-reference',
       section: 'Whitespace and character references',
       prompt: {
@@ -447,8 +570,29 @@ export const pool: NotePool = {
         en: '&amp; displays &. &lt; and &gt; display the angle brackets, and &quot; displays a double quote.',
         da: '&amp; viser &. &lt; og &gt; viser vinkelparenteserne, og &quot; viser et dobbelt citationstegn.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'ampersand-reference.v2',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'The browser renders this paragraph. Which text does it display?',
+        da: 'Browseren viser dette afsnit. Hvilken tekst vises?',
+      },
+      code: '<p>Use &lt;p&gt; for a paragraph &amp; &lt;em&gt; for emphasis.</p>',
+      language: 'html',
+      options: [
+        { en: 'Use <p> for a paragraph & <em> for emphasis.', da: 'Use <p> for a paragraph & <em> for emphasis.' },
+        { en: 'Use &lt;p&gt; for a paragraph &amp; &lt;em&gt; for emphasis.', da: 'Use &lt;p&gt; for a paragraph &amp; &lt;em&gt; for emphasis.' },
+        { en: 'Use <p> for a paragraph &amp; <em> for emphasis.', da: 'Use <p> for a paragraph &amp; <em> for emphasis.' },
+        { en: 'Use &lt;p&gt; for a paragraph & <em> for emphasis.', da: 'Use &lt;p&gt; for a paragraph & <em> for emphasis.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The browser decodes &lt; to <, &gt; to >, and &amp; to &. The rendered text is “Use <p> for a paragraph & <em> for emphasis.” The references themselves are not displayed.',
+        da: 'Browseren afkoder &lt; til <, &gt; til > og &amp; til &. Den viste tekst er “Use <p> for a paragraph & <em> for emphasis.” Selve referencerne vises ikke.',
+      },
+    }),
+    { ...b.single({
       slug: 'nbsp-purpose',
       section: 'Whitespace and character references',
       prompt: {
@@ -466,10 +610,31 @@ export const pool: NotePool = {
         en: '&nbsp; prevents a line break between the words around it. It is not a substitute for margins or padding, which belong in CSS.',
         da: '&nbsp; forhindrer et linjeskift mellem ordene omkring det. Det er ikke en erstatning for margen eller padding, som hører til i CSS.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'nbsp-purpose.v2',
+      section: 'Whitespace and character references',
+      prompt: {
+        en: 'A price is written in a narrow table cell as shown. The browser must not put 100 and kr. on separate lines. What does &nbsp; do here?',
+        da: 'En pris står i en smal tabelcelle som vist. Browseren må ikke sætte 100 og kr. på hver sin linje. Hvad gør &nbsp; her?',
+      },
+      code: '<td>100&nbsp;kr.</td>',
+      language: 'html',
+      options: [
+        { en: 'Preventing a line break between the words around it', da: 'At forhindre et linjeskift mellem ordene omkring det' },
+        { en: 'Adding a fixed margin around an element', da: 'At tilføje en fast margen omkring et element' },
+        { en: 'Creating a paragraph break', da: 'At skabe et afsnitsbrud' },
+        { en: 'Preserving every space in the whole document', da: 'At bevare alle mellemrum i hele dokumentet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The non-breaking space keeps 100 and kr. together, so the browser cannot break the line between them. It does not add a margin, create a paragraph, or preserve every space in the document.',
+        da: 'Det ikke-brydende mellemrum holder 100 og kr. sammen, så browseren ikke kan bryde linjen mellem dem. Det tilføjer ikke en margen, skaber ikke et afsnit og bevarer ikke alle mellemrum i dokumentet.',
+      },
     }),
 
     // Comments
-    b.multi({
+    { ...b.multi({
       slug: 'comment-facts',
       section: 'Comments',
       prompt: {
@@ -487,6 +652,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Comments are invisible in the rendered page but readable in the source, so they must not hold secrets. They do not affect how CSS styles the page.',
         da: 'Kommentarer er usynlige på den renderede side, men kan læses i kildekoden, så de må ikke indeholde hemmeligheder. De påvirker ikke, hvordan CSS styler siden.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'comment-facts.v2',
+      section: 'Comments',
+      prompt: {
+        en: 'The page source contains this comment. Which statements are true? Select all that apply.',
+        da: 'Sidens kildekode indeholder denne kommentar. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: '<!-- TODO: replace the temporary logo before launch. -->\n<img src="images/logo-temp.png" alt="Library logo">',
+      language: 'html',
+      options: [
+        { en: 'A comment does not appear in the rendered page.', da: 'En kommentar vises ikke på den renderede side.' },
+        { en: 'A comment remains readable in the page source.', da: 'En kommentar kan læses i sidens kildekode.' },
+        { en: 'A comment must not contain secrets.', da: 'En kommentar må ikke indeholde hemmeligheder.' },
+        { en: 'A comment is displayed as visible text on the page.', da: 'En kommentar vises som synlig tekst på siden.' },
+        { en: 'A comment changes how CSS styles the next element.', da: 'En kommentar ændrer, hvordan CSS styler det næste element.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The TODO comment stays in the source and is readable there, but it is not rendered, so it must not hold secrets. It does not change the styling of the img element.',
+        da: 'TODO-kommentaren bliver i kildekoden og kan læses der, men den vises ikke, så den må ikke indeholde hemmeligheder. Den ændrer ikke stylingen af img-elementet.',
       },
     }),
     b.tokens({

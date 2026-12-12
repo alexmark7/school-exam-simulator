@@ -1,7 +1,9 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.css.02-selectors';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
 export const pool: NotePool = {
@@ -43,11 +45,11 @@ export const pool: NotePool = {
         [{ code: '*' }, { en: 'Every element, but not automatically its pseudo-elements', da: 'Alle elementer, men ikke automatisk deres pseudo-elementer' }],
       ],
       explanation: {
-        en: 'A type selector names an element, a class selector matches a reusable class token, an ID selector matches the unique ID, and * matches every element.',
-        da: 'En type-selektor navngiver et element, en klasse-selektor matcher et genbrugeligt class-token, en ID-selektor matcher det unikke ID, og * matcher alle elementer.',
+        en: 'A type selector names an element, a class selector matches a reusable class token, and an ID selector matches the unique ID. * matches every element, but it does not automatically match their pseudo-elements.',
+        da: 'En type-selektor navngiver et element, en klasse-selektor matcher et genbrugeligt class-token, og en ID-selektor matcher det unikke ID. * matcher alle elementer, men ikke automatisk deres pseudoelementer.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'dot-is-not-in-the-attribute',
       section: 'Type, class, ID, and universal selectors',
       prompt: {
@@ -65,10 +67,31 @@ export const pool: NotePool = {
         en: 'The dot belongs to CSS selector syntax, not to the HTML value. An element can carry several space-separated classes, and .card matches wherever card appears.',
         da: 'Punktet hører til CSS-syntaksen, ikke til HTML-værdien. Et element kan have flere mellemrumsadskilte klasser, og .card matcher, uanset hvor card står.',
       },
+    })),
+    b.single({
+      slug: 'dot-is-not-in-the-attribute.v2',
+      section: 'Type, class, ID, and universal selectors',
+      prompt: {
+        en: 'The first element has class="card" and the second has id="card". Which statement about the selector .card is correct?',
+        da: 'Det første element har class="card", og det andet har id="card". Hvilket udsagn om selektoren .card er korrekt?',
+      },
+      code: '<p class="card">Card</p>\n<p id="card">Not a class</p>',
+      language: 'html',
+      options: [
+        { en: 'The dot is selector syntax; the class attribute value is card.', da: 'Punktet er selektorsyntaks; værdien i class-attributten er card.' },
+        { en: 'The class attribute value is .card, including the dot.', da: 'Værdien i class-attributten er .card, inklusive punktet.' },
+        { en: 'The selector matches the element whose ID is card.', da: 'Selektoren matcher elementet, hvis ID er card.' },
+        { en: 'The selector matches only when card is the first of several classes.', da: 'Selektoren matcher kun, når card er den første af flere klasser.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The dot is part of the CSS selector, not the HTML value. .card matches the first element because its class token is card; the second element has id="card", which .card does not select.',
+        da: 'Punktet er en del af CSS-selektoren, ikke HTML-værdien. .card matcher det første element, fordi dets class-token er card; det andet element har id="card", som .card ikke vælger.',
+      },
     }),
 
     // Compound selectors and lists
-    b.single({
+    retire(b.single({
       slug: 'compound-both-classes-same-element',
       section: 'Compound selectors and lists',
       prompt: {
@@ -85,6 +108,27 @@ export const pool: NotePool = {
       explanation: {
         en: '.card.featured requires both classes on one element. With a space, .featured can be nested anywhere inside .card. With >, it must be a direct child. A comma matches either class.',
         da: '.card.featured kræver begge klasser på samme element. Med mellemrum kan .featured ligge hvor som helst inde i .card. Med > skal det være et direkte barn. Et komma matcher den ene eller den anden klasse.',
+      },
+    })),
+    b.single({
+      slug: 'compound-both-classes-same-element.v2',
+      section: 'Compound selectors and lists',
+      prompt: {
+        en: 'Which selector matches only the first article?',
+        da: 'Hvilken selektor matcher kun det første article?',
+      },
+      code: '<article class="card featured">Featured card</article>\n<article class="card">\n    <section class="featured">Nested feature</section>\n</article>',
+      language: 'html',
+      options: [
+        { en: '.card.featured', da: '.card.featured' },
+        { en: '.card .featured', da: '.card .featured' },
+        { en: '.card, .featured', da: '.card, .featured' },
+        { en: '.card > .featured', da: '.card > .featured' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Only the first article has both classes on the same element. The space and > forms match the nested section, and the comma matches either class.',
+        da: 'Kun det første article har begge klasser på samme element. Formerne med mellemrum og > matcher det indlejrede section, og kommaet matcher den ene eller den anden klasse.',
       },
     }),
     b.single({
@@ -211,7 +255,7 @@ export const pool: NotePool = {
         da: 'Operatoren mellem de kantede parenteser vælger sammenligningen: præfiks, suffiks, delstreng eller helt ord.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'class-token-not-substring',
       section: 'Attribute selectors',
       prompt: {
@@ -228,6 +272,27 @@ export const pool: NotePool = {
       explanation: {
         en: '.card matches the class token card. [class*="card"] also finds the substring inside discard, [class="card"] demands the whole attribute to equal card, and [class$="card"] also matches discard.',
         da: '.card matcher class-tokenet card. [class*="card"] finder også delstrengen inde i discard, [class="card"] kræver, at hele attributten er lig card, og [class$="card"] matcher også discard.',
+      },
+    })),
+    b.single({
+      slug: 'class-token-not-substring.v2',
+      section: 'Attribute selectors',
+      prompt: {
+        en: 'The first article must be styled and the second must not. Which selector does the job?',
+        da: 'Det første article skal styles, og det andet må ikke. Hvilken selektor klarer opgaven?',
+      },
+      code: '<article class="card featured">Card</article>\n<article class="discard">Discard</article>',
+      language: 'html',
+      options: [
+        { en: '.card', da: '.card' },
+        { en: '[class*="card"]', da: '[class*="card"]' },
+        { en: '[class="card"]', da: '[class="card"]' },
+        { en: '[class$="card"]', da: '[class$="card"]' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '.card matches the class token card in the first article. [class*="card"] also matches the substring inside discard, [class="card"] requires the whole attribute to equal card, and [class$="card"] also matches discard.',
+        da: '.card matcher class-tokenet card i det første article. [class*="card"] matcher også delstrengen inde i discard, [class="card"] kræver, at hele attributten er lig card, og [class$="card"] matcher også discard.',
       },
     }),
     b.matrix({

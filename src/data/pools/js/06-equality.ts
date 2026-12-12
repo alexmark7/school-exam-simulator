@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.06-equality';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -19,7 +22,7 @@ export const pool: NotePool = {
         da: 'Strict equality behandler en streng og et tal som forskellige typer, så "20" === 20 er falsk. Konvertering med Number gør værdierne ens, og !== rapporterer typeforskellen som sand.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'why-prefer-strict',
       section: 'Strict equality: `===` and `!==`',
       prompt: {
@@ -49,7 +52,7 @@ export const pool: NotePool = {
         en: '=== requires the same type and compares values directly, so no surprising coercion happens. It still compares objects by identity, not by their properties.',
         da: '=== kræver samme type og sammenligner værdier direkte, så der sker ingen overraskende typekonvertering. Den sammenligner stadig objekter efter identitet, ikke efter egenskaber.',
       },
-    }),
+    })),
     b.typed({
       slug: 'convert-then-strict',
       section: 'Strict equality: `===` and `!==`',
@@ -67,7 +70,7 @@ export const pool: NotePool = {
         da: 'Konvertér først input til et tal, f.eks. med Number(input). Derefter kan === sammenligne to tal. input === 20 sammenligner derimod en streng med et tal og giver false.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'nan-not-equal-to-itself',
       section: 'Strict equality: `===` and `!==`',
       prompt: {
@@ -85,7 +88,7 @@ export const pool: NotePool = {
         en: 'NaN is not equal to itself under either equality operator, so value === NaN is always false. Number.isNaN is the reliable check.',
         da: 'NaN er ikke lig sig selv med nogen af lighedsoperatorerne, så value === NaN er altid falsk. Number.isNaN er den pålidelige kontrol.',
       },
-    }),
+    })),
     b.output({
       slug: 'nan-and-negative-zero',
       section: 'Strict equality: `===` and `!==`',
@@ -118,7 +121,7 @@ export const pool: NotePool = {
     }),
 
     // Loose equality: `==` and `!=`
-    b.output({
+    retire(b.output({
       slug: 'loose-equality-samples',
       section: 'Loose equality: `==` and `!=`',
       code: 'console.log(0 == false);\nconsole.log("" == 0);\nconsole.log(null == undefined);\nconsole.log(null == 0);',
@@ -128,8 +131,8 @@ export const pool: NotePool = {
         en: 'When compared with 0, false and "" convert to 0. null follows a different rule: it equals itself and undefined, but it does not convert to 0 for ==.',
         da: 'Ved sammenligning med 0 konverteres false og "" til 0. null følger en anden regel: Det er lig sig selv og undefined, men konverteres ikke til 0 med ==.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'loose-not-string-compare',
       section: 'Loose equality: `==` and `!=`',
       prompt: {
@@ -148,7 +151,7 @@ export const pool: NotePool = {
         en: 'Loose equality converts the string to a number, so "5" == 5 is true and != is false. Type differences do not make the comparison throw.',
         da: 'Loose equality konverterer strengen til et tal, så "5" == 5 er sand og != er falsk. Typeforskelle får ikke sammenligningen til at kaste en fejl.',
       },
-    }),
+    })),
     b.single({
       slug: 'null-check-intent',
       section: 'Loose equality: `==` and `!=`',
@@ -206,8 +209,8 @@ export const pool: NotePool = {
       slug: 'no-deep-equality',
       section: 'Object identity',
       prompt: {
-        en: 'Two objects have exactly the same properties and values. How do you test whether they are deeply equal?',
-        da: 'To objekter har præcis de samme egenskaber og værdier. Hvordan tester du, om de er dybt ens?',
+        en: 'Two objects, first and second, have exactly the same properties and values. How do you test whether they are deeply equal?',
+        da: 'To objekter, first og second, har præcis de samme egenskaber og værdier. Hvordan tester du, om de er dybt ens?',
       },
       options: [
         { en: 'Neither === nor == does it; a property-by-property comparison is needed', da: 'Hverken === eller == gør det; der kræves en egenskab-for-egenskab-sammenligning' },
@@ -217,8 +220,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '===, == and Object.is all compare objects by identity, not by their contents. Deep equality requires comparing the properties yourself or using a helper.',
-        da: '===, == og Object.is sammenligner alle objekter efter identitet, ikke efter indhold. Dyb lighed kræver, at du sammenligner egenskaberne selv eller bruger en hjælpefunktion.',
+        en: '===, == and Object.is all compare objects by identity, not by their contents. For example, first === second is false even when both are { name: "Alex" }; deep equality requires comparing the properties yourself, such as first.name === second.name, or using a helper.',
+        da: '===, == og Object.is sammenligner alle objekter efter identitet, ikke efter indhold. For eksempel er first === second falsk, selv når begge er { name: "Alex" }; dyb lighed kræver, at du sammenligner egenskaberne selv, for eksempel first.name === second.name, eller bruger en hjælpefunktion.',
       },
     }),
     b.output({
@@ -234,7 +237,7 @@ export const pool: NotePool = {
     }),
 
     // `Object.is()`
-    b.output({
+    retire(b.output({
       slug: 'object-is-differences',
       section: '`Object.is()`',
       code: 'console.log(Object.is(NaN, NaN));\nconsole.log(Object.is(0, -0));\nconsole.log(Object.is("hello", "hello"));',
@@ -244,7 +247,7 @@ export const pool: NotePool = {
         en: 'Object.is treats NaN as equal to itself and distinguishes 0 from -0, unlike ===. Same-type primitives such as two identical strings are still equal.',
         da: 'Object.is behandler NaN som lig sig selv og skelner 0 fra -0, i modsætning til ===. Primitiver af samme type, for eksempel to identiske strenge, er stadig ens.',
       },
-    }),
+    })),
     b.matrix({
       slug: 'object-is-vs-strict',
       section: '`Object.is()`',
@@ -267,7 +270,7 @@ export const pool: NotePool = {
         da: 'Strict equality siger, at NaN ikke er lig sig selv, og behandler 0 og -0 som ens. Object.is vender begge disse særtilfælde om.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'object-is-object-identity',
       section: '`Object.is()`',
       prompt: {
@@ -285,8 +288,8 @@ export const pool: NotePool = {
         en: 'Object.is differs from === only for NaN and signed zero. For objects it still compares identity, so two separately created objects are not equal.',
         da: 'Object.is adskiller sig fra === kun ved NaN og negativt nul. For objekter sammenligner den stadig identitet, så to separat oprettede objekter er ikke ens.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'everyday-operator-choice',
       section: '`Object.is()`',
       prompt: {
@@ -304,7 +307,7 @@ export const pool: NotePool = {
         en: 'For everyday conditions === is the normal choice. Object.is is for the special NaN and signed-zero cases, and loose equality adds coercion.',
         da: 'Til daglige betingelser er === det normale valg. Object.is bruges til de særlige tilfælde med NaN og negativt nul, og loose equality tilføjer typekonvertering.',
       },
-    }),
+    })),
     b.categorise({
       slug: 'equality-results',
       section: 'Loose equality: `==` and `!=`',
@@ -329,7 +332,7 @@ export const pool: NotePool = {
         da: 'Løs sammenligning konverterer en streng eller boolean til et tal, når den sammenlignes med et tal, så false == 0 og "" == 0 er sande. null == undefined er et særtilfælde, hvor begge behandles som ens, mens null == 0 er falsk. Streng sammenligning af forskellige typer og NaN med sig selv er falsk.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'equality-true-pairs',
       section: 'Loose equality: `==` and `!=`',
       prompt: {
@@ -347,6 +350,71 @@ export const pool: NotePool = {
       explanation: {
         en: 'Loose equality converts the string in 5 == "5" and treats null and undefined as an equal pair. Strict equality rejects different types, null does not equal 0, and NaN is not equal to itself.',
         da: 'Loose equality konverterer strengen i 5 == "5" og behandler null og undefined som et lige par. Strict equality afviser forskellige typer, null er ikke lig 0, og NaN er ikke lig sig selv.',
+      },
+    })),
+    b.output({
+      slug: 'loose-not-string-compare-plain',
+      section: 'Loose equality: `==` and `!=`',
+      code: 'console.log("5" != 5);',
+      options: ['false', 'true', 'TypeError', 'undefined'],
+      answer: 0,
+      explanation: {
+        en: 'Loose equality converts the string to a number, so "5" == 5 is true and != is false. The type difference does not throw.',
+        da: 'Loose equality konverterer strengen til et tal, så "5" == 5 er sand, og != er falsk. Typeforskellen giver ikke en fejl.',
+      },
+    }),
+    b.bug({
+      slug: 'nan-detection-bug',
+      section: 'Strict equality: `===` and `!==`',
+      prompt: {
+        en: 'The function should report NaN, but the check never matches. Mark the line with the bug.',
+        da: 'Funktionen skal rapportere NaN, men kontrollen matcher aldrig. Markér linjen med fejlen.',
+      },
+      code: 'function describe(value) {\n    if (value === NaN) {\n        return "Not a number";\n    }\n    return "Number";\n}',
+      line: 2,
+      explanation: {
+        en: 'NaN is not equal to itself under ===, so value === NaN is always false. Use Number.isNaN(value) to detect the numeric value NaN.',
+        da: 'NaN er ikke lig sig selv med ===, så value === NaN er altid falsk. Brug Number.isNaN(value) til at registrere talværdien NaN.',
+      },
+    }),
+    b.single({
+      slug: 'strict-input-condition',
+      section: 'Strict equality: `===` and `!==`',
+      prompt: {
+        en: 'This condition accepts the string "20" by implicit coercion. Which condition compares the numeric value without implicit coercion and still accepts "20"?',
+        da: 'Denne betingelse accepterer strengen "20" ved implicit typekonvertering. Hvilken betingelse sammenligner talværdien uden implicit typekonvertering og accepterer stadig "20"?',
+      },
+      code: 'const input = "20";\n\nif (input == 20) {\n    console.log("Accepted");\n}',
+      options: [
+        { en: 'Number(input) === 20', da: 'Number(input) === 20' },
+        { en: 'input == 20', da: 'input == 20' },
+        { en: 'input === 20', da: 'input === 20' },
+        { en: 'input === "20"', da: 'input === "20"' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Number(input) converts explicitly and === compares the resulting number with 20. input == 20 also accepts "20" but relies on implicit coercion; input === 20 rejects the string, and input === "20" compares text instead of the numeric value.',
+        da: 'Number(input) konverterer eksplicit, og === sammenligner det resulterende tal med 20. input == 20 accepterer også "20", men bruger implicit typekonvertering; input === 20 afviser strengen, og input === "20" sammenligner tekst i stedet for talværdien.',
+      },
+    }),
+    b.multi({
+      slug: 'equality-true-pairs-rewrite',
+      section: 'Loose equality: `==` and `!=`',
+      prompt: {
+        en: 'Which of these comparisons are true? Select all that apply.',
+        da: 'Hvilke af disse sammenligninger er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: '0 == ""', da: '0 == ""' },
+        { en: 'null == 0', da: 'null == 0' },
+        { en: '"1" == 1', da: '"1" == 1' },
+        { en: 'NaN != NaN', da: 'NaN != NaN' },
+        { en: 'Object.is(0, -0)', da: 'Object.is(0, -0)' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: '0 == "" and "1" == 1 convert operands and are true. NaN != NaN is true because NaN is unequal to itself. null == 0 is false, and Object.is(0, -0) is false because it distinguishes the signed zeros.',
+        da: '0 == "" og "1" == 1 konverterer operander og er sande. NaN != NaN er sand, fordi NaN ikke er lig sig selv. null == 0 er falsk, og Object.is(0, -0) er falsk, fordi den skelner mellem de fortegnede nuller.',
       },
     }),
   ],

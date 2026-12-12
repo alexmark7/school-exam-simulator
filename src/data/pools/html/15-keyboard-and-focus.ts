@@ -46,8 +46,8 @@ export const pool: NotePool = {
       slug: 'focus-target',
       section: 'Keyboard Behaviour',
       prompt: {
-        en: 'A user presses Tab and the next control shows a focus ring. What is the browser identifying?',
-        da: 'En bruger trykker Tab, og den næste kontrol får en fokusring. Hvad identificerer browseren?',
+        en: 'A keyboard user presses Tab and a focus ring appears on the next button. What is the browser identifying?',
+        da: 'En tastaturbruger trykker Tab, og der vises en fokusring på den næste knap. Hvad identificerer browseren?',
       },
       options: [
         {
@@ -69,8 +69,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Focus identifies the element currently receiving keyboard input — not the hover position, the click history or the highest tabindex.',
-        da: 'Fokus identificerer det element, der i øjeblikket modtager tastaturinput — ikke musens position, klikhistorikken eller den højeste tabindex.',
+        en: 'The focus ring shows that the button currently receives keyboard input — not the hover position, the click history or the highest tabindex.',
+        da: 'Fokusringen viser, at knappen i øjeblikket modtager tastaturinput — ikke musens position, klikhistorikken eller den højeste tabindex.',
       },
     }),
     b.single({
@@ -104,7 +104,7 @@ export const pool: NotePool = {
         da: 'ARIA-roller fortæller hjælpemidler, hvad en widget er; de får ikke taster til at virke. Teamet skal kode de taster, som rollen lover.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'native-focusability',
       section: 'Keyboard Behaviour',
       prompt: {
@@ -134,10 +134,43 @@ export const pool: NotePool = {
         en: 'Native interactive elements already take part in normal keyboard navigation, so the standard keys work without extra code or tabindex.',
         da: 'Native interaktive elementer deltager allerede i den normale tastaturnavigation, så standardtasterne virker uden ekstra kode eller tabindex.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'native-focusability.v2',
+      section: 'Keyboard Behaviour',
+      prompt: {
+        en: 'The page below uses these three native controls. Why can the team rely on them without writing their own key handlers?',
+        da: 'Siden nedenfor bruger disse tre native kontroller. Hvorfor kan teamet stole på dem uden at skrive egne tastaturhåndteringer?',
+      },
+      code: '<a href="about.html">About</a>\n<button type="button">Save</button>\n<input type="text" aria-label="Search">',
+      language: 'html',
+      options: [
+        {
+          en: 'Native interactive elements participate in normal keyboard navigation.',
+          da: 'Native interaktive elementer deltager i den normale tastaturnavigation.',
+        },
+        {
+          en: 'The browser adds tabindex="0" to them automatically.',
+          da: 'Browseren tilføjer automatisk tabindex="0" til dem.',
+        },
+        {
+          en: 'They need a click handler to become focusable.',
+          da: 'De behøver en klikhandler for at blive fokuserbare.',
+        },
+        {
+          en: 'They only become focusable after tabindex="0" is added.',
+          da: 'De bliver først fokuserbare, når tabindex="0" tilføjes.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The link, button and input are native interactive elements, so they already take part in normal keyboard navigation. The standard keys work without extra code or tabindex.',
+        da: 'Linket, knappen og inputfeltet er native interaktive elementer, så de deltager allerede i den normale tastaturnavigation. Standardtasterne virker uden ekstra kode eller tabindex.',
+      },
     }),
 
     // Focus Order
-    b.single({
+    { ...b.single({
       slug: 'dom-order',
       section: 'Focus Order',
       prompt: {
@@ -154,6 +187,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Normal focus order generally follows DOM order; rearranging things visually with CSS does not change it.',
         da: 'Normal fokusrækkefølge følger generelt DOM-rækkefølgen; visuel omstokning med CSS ændrer den ikke.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'dom-order.v2',
+      section: 'Focus Order',
+      prompt: {
+        en: 'The HTML lists main before aside, but the CSS places aside first visually. What generally determines the normal focus order?',
+        da: 'HTML’en lister main før aside, men CSS placerer aside først visuelt. Hvad afgør normalt den normale fokusrækkefølge?',
+      },
+      code: '<style>\n    body { display: grid; grid-template-columns: 200px 1fr; }\n    aside { grid-column: 1; grid-row: 1; }\n    main { grid-column: 2; grid-row: 1; }\n</style>\n<main>...</main>\n<aside>...</aside>',
+      language: 'html',
+      options: [
+        { en: 'The DOM order.', da: 'DOM-rækkefølgen.' },
+        { en: 'The visual order created by CSS.', da: 'Den visuelle rækkefølge, som CSS skaber.' },
+        { en: 'The alphabetical order of the ids.', da: 'Den alfabetiske rækkefølge af id’erne.' },
+        { en: 'The order in which the stylesheets load.', da: 'Den rækkefølge, stylesheets indlæses i.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Tab order follows the DOM, so main comes before aside even though grid placement shows aside first. CSS changes the visual order, not the normal focus order.',
+        da: 'Tab-rækkefølgen følger DOM’en, så main kommer før aside, selv om grid-placeringen viser aside først. CSS ændrer den visuelle rækkefølge, ikke den normale fokusrækkefølge.',
       },
     }),
     b.single({
@@ -258,8 +312,8 @@ export const pool: NotePool = {
       slug: 'indicator-meaning',
       section: 'Visible Focus',
       prompt: {
-        en: 'What does the visible focus indicator tell a keyboard user?',
-        da: 'Hvad fortæller den synlige fokusindikator en tastaturbruger?',
+        en: 'A keyboard user tabs to a button and sees a focus ring around it. What does the ring tell them?',
+        da: 'En tastaturbruger tabber til en knap og ser en fokusring omkring den. Hvad fortæller ringen dem?',
       },
       options: [
         { en: 'Where the next keyboard action will go.', da: 'Hvor den næste tastaturhandling vil lande.' },
@@ -269,8 +323,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The indicator shows where the next keyboard action will go; without it keyboard users lose their place.',
-        da: 'Indikatoren viser, hvor den næste tastaturhandling vil lande; uden den mister tastaturbrugere deres sted.',
+        en: 'The ring shows where the next keyboard action will go; without it, keyboard users lose their place in the page.',
+        da: 'Ringen viser, hvor den næste tastaturhandling vil lande; uden den mister tastaturbrugere deres sted på siden.',
       },
     }),
     b.typed({
@@ -359,8 +413,8 @@ export const pool: NotePool = {
       slug: 'when-to-move-focus',
       section: 'Moving Focus',
       prompt: {
-        en: 'When should a script move focus programmatically?',
-        da: 'Hvornår bør et script flytte fokus programmatisk?',
+        en: 'A script opens a dialog after the user activates a button. When should the script move focus?',
+        da: 'Et script åbner en dialog, efter at brugeren har aktiveret en knap. Hvornår bør scriptet flytte fokus?',
       },
       options: [
         {
@@ -382,8 +436,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Programmatic focus belongs after a meaningful context change; moving it on every small update interrupts the user’s position.',
-        da: 'Programmatisk fokus hører hjemme efter en meningsfuld kontekstændring; at flytte det ved hver lille opdatering afbryder brugerens position.',
+        en: 'Programmatic focus belongs after a meaningful context change such as opening this dialog; moving it on every small update would interrupt the user’s position.',
+        da: 'Programmatisk fokus hører hjemme efter en meningsfuld kontekstændring som at åbne denne dialog; at flytte det ved hver lille opdatering ville afbryde brugerens position.',
       },
     }),
     b.single({
@@ -405,7 +459,7 @@ export const pool: NotePool = {
         da: 'Når en dialog lukker, vender fokus normalt tilbage til den kontrol, der åbnede den, ikke til den første overskrift, første fokuserbare kontrol eller main-landmarket, så brugeren beholder sit sted.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'modal-requirements',
       section: 'Moving Focus',
       prompt: {
@@ -435,8 +489,41 @@ export const pool: NotePool = {
         en: 'Focus goes inside when the dialog opens, the modal needs a reliable way to close and must not trap the user. Moving focus on every small update is an interruption, not a requirement.',
         da: 'Fokus flytter ind i dialogen, når den åbnes; modalen behøver en pålidelig måde at lukke på og må ikke fange brugeren. At flytte fokus ved hver lille opdatering er en afbrydelse, ikke et krav.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'modal-requirements.v2',
+      section: 'Moving Focus',
+      prompt: {
+        en: 'A modal dialog is built with the markup below. Which requirements must the script still meet for keyboard users? Select all that apply.',
+        da: 'En modal dialog bygges med markupen nedenfor. Hvilke krav skal scriptet stadig opfylde for tastaturbrugere? Vælg alle, der passer.',
+      },
+      code: '<button id="open">Open settings</button>\n<div id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">\n    <h2 id="dialog-title">Settings</h2>\n    <button id="close">Close</button>\n</div>',
+      language: 'html',
+      options: [
+        {
+          en: 'Focus must move inside the dialog when it opens.',
+          da: 'Fokus skal flytte ind i dialogen, når den åbnes.',
+        },
+        {
+          en: 'The dialog needs a reliable way to close.',
+          da: 'Dialogen behøver en pålidelig måde at lukke på.',
+        },
+        {
+          en: 'The dialog must not leave the user trapped.',
+          da: 'Dialogen må ikke efterlade brugeren fanget.',
+        },
+        {
+          en: 'Focus should move on every small update inside the dialog.',
+          da: 'Fokus bør flyttes ved hver lille opdatering inde i dialogen.',
+        },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The markup names the dialog and provides a Close button, but the script must move focus inside on open, return it to #open on close, and keep a reliable escape. Moving focus on every small update would interrupt the user.',
+        da: 'Markupen navngiver dialogen og giver en Close-knap, men scriptet skal flytte fokus ind ved åbning, returnere det til #open ved lukning og sikre en pålidelig vej ud. At flytte fokus ved hver lille opdatering ville afbryde brugeren.',
+      },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'input-focus-move',
       section: 'Moving Focus',
       prompt: {
@@ -448,6 +535,20 @@ export const pool: NotePool = {
       explanation: {
         en: 'Line 6 moves focus on every small update, which interrupts the user’s position. The count update on line 5 is fine; focus should only move after a meaningful context change.',
         da: 'Linje 6 flytter fokus ved hver lille opdatering, hvilket afbryder brugerens position. Tælleropdateringen på linje 5 er fin; fokus bør kun flyttes efter en meningsfuld kontekstændring.',
+      },
+    }), retired: true },
+    b.bug({
+      slug: 'input-focus-move.v2',
+      section: 'Moving Focus',
+      prompt: {
+        en: 'A search field updates its character count as the user types, but after the first character the field loses focus. Mark the line that steals focus.',
+        da: 'Et søgefelt opdaterer sin tegntælling, mens brugeren taster, men efter det første tegn mister feltet fokus. Markér den linje, der stjæler fokus.',
+      },
+      code: 'const input = document.querySelector("#search");\nconst count = document.querySelector("#count");\n\ninput.addEventListener("input", () => {\n    count.textContent = `${input.value.length} characters`;\n    document.querySelector("#results").focus();\n});',
+      line: 6,
+      explanation: {
+        en: 'Line 6 moves focus to the results heading on every input event, so the search field loses focus after the first character. Updating the count on line 5 is fine; focus should move only after a meaningful view change.',
+        da: 'Linje 6 flytter fokus til resultatoverskriften ved hver inputhændelse, så søgefeltet mister fokus efter det første tegn. Opdateringen af tælleren på linje 5 er fin; fokus bør kun flyttes efter en meningsfuld visningsændring.',
       },
     }),
     b.single({

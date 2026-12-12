@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.07-conditionals';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -54,7 +57,7 @@ export const pool: NotePool = {
         da: 'else if kæder en ny betingelse, som kun testes, når de foregående grene ikke matchede. else if er den korrekte stavning; else alene tager ingen betingelse.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'else-optional',
       section: '`if`, `else if`, and `else`',
       prompt: {
@@ -73,7 +76,7 @@ export const pool: NotePool = {
         en: 'An else is optional. When the condition is false and there is no else, the if does nothing, and the program continues with Done.',
         da: 'En else er valgfri. Når betingelsen er falsk, og der ikke er en else, gør if\'en intet, og programmet fortsætter med Done.',
       },
-    }),
+    })),
     { ...b.bug({
       slug: 'branch-order-bug',
       section: '`if`, `else if`, and `else`',
@@ -115,7 +118,7 @@ export const pool: NotePool = {
         da: '"0" er en ikke-tom streng, så den er truthy. -0 og bigint\'en 0n står på falsy-listen, så begge konverterer til false.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'which-value-falsy',
       section: 'Truthiness',
       prompt: {
@@ -133,8 +136,8 @@ export const pool: NotePool = {
         en: 'The number 0 is falsy. The string "0", an empty array and an empty object are ordinary values not on the falsy list, so they are truthy.',
         da: 'Tallet 0 er falsy. Strengen "0", et tomt array og et tomt objekt er almindelige værdier, der ikke står på falsy-listen, så de er truthy.',
       },
-    }),
-    b.matrix({
+    })),
+    retire(b.matrix({
       slug: 'truthy-falsy-table',
       section: 'Truthiness',
       prompt: {
@@ -156,7 +159,7 @@ export const pool: NotePool = {
         en: 'The falsy values are false, 0, -0, 0n, "", null, undefined and NaN. An empty object and a nonempty string such as " " are truthy.',
         da: 'De falsy værdier er false, 0, -0, 0n, "", null, undefined og NaN. Et tomt objekt og en ikke-tom streng som " " er truthy.',
       },
-    }),
+    })),
     b.typed({
       slug: 'empty-array-condition',
       section: 'Truthiness',
@@ -187,7 +190,7 @@ export const pool: NotePool = {
         da: 'Her er operanderne booleske værdier. true && true giver true, false || true giver true, og !true giver false.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'or-returns-operand',
       section: 'Logical operators',
       prompt: {
@@ -206,7 +209,7 @@ export const pool: NotePool = {
         en: '|| stops at the first truthy operand and returns it. "" is falsy, so the result is "Guest". If none is truthy, || returns the last operand. The result is an operand value, not necessarily a boolean, so it can be true or false when that is the chosen operand.',
         da: '|| stopper ved den første truthy operand og returnerer den. "" er falsy, så resultatet er "Guest". Hvis ingen er truthy, returnerer || den sidste operand. Resultatet er en operandværdi, ikke nødvendigvis en boolesk værdi, så det kan være true eller false, når det er den valgte operand.',
       },
-    }),
+    })),
     b.output({
       slug: 'nullish-versus-or',
       section: 'Logical operators',
@@ -281,7 +284,7 @@ export const pool: NotePool = {
         da: 'Uden break fortsætter udførelsen ind i den følgende case: case 1 logger One og falder videre til case 2, som logger Two, før dens break stopper switch\'en.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'case-strict-equality',
       section: '`switch`',
       prompt: {
@@ -300,7 +303,7 @@ export const pool: NotePool = {
         en: 'Switch cases use strict equality, so the string "1" does not match the number 1; no case matches and default runs.',
         da: 'Switch-cases bruger streng sammenligning, så strengen "1" matcher ikke tallet 1; ingen case matcher, og default kører.',
       },
-    }),
+    })),
     b.typed({
       slug: 'case-label',
       section: '`switch`',
@@ -348,7 +351,7 @@ export const pool: NotePool = {
         da: 'En ternary har formen betingelse ? nårSandt : nårFalsk og vælger en værdi. Grænsen tæller med: 18 selv er Warm.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'ternary-or-if',
       section: 'Ternary operator',
       prompt: {
@@ -365,6 +368,17 @@ export const pool: NotePool = {
       explanation: {
         en: 'The ternary selects between two values, one per side. For several statements in a branch, if is the right tool; optional chaining is for missing objects, not branches.',
         da: 'Ternary\'en vælger mellem to værdier, én på hver side. Til flere sætninger i en gren er if det rigtige værktøj; optional chaining er til manglende objekter, ikke grene.',
+      },
+    })),
+    b.output({
+      slug: 'case-strict-equality-plain',
+      section: '`switch`',
+      code: 'const value = "1";\n\nswitch (value) {\n    case 1:\n        console.log("Number one");\n        break;\n    default:\n        console.log("Not matched");\n}',
+      options: ['Not matched', 'Number one', 'Number one\nNot matched', 'An error'],
+      answer: 0,
+      explanation: {
+        en: 'Switch cases use strict equality, so the string "1" does not match the number 1. No case matches and default runs, logging Not matched.',
+        da: 'Switch-cases bruger streng sammenligning, så strengen "1" matcher ikke tallet 1. Ingen case matcher, og default kører og logger Not matched.',
       },
     }),
   ],

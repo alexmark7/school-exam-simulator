@@ -8,7 +8,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Native Elements and Roles
-    b.single({
+    { ...b.single({
       slug: 'when-aria-needed',
       section: 'Native Elements and Roles',
       prompt: {
@@ -25,6 +25,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'ARIA supplies accessibility semantics — role, name and state — when HTML alone does not communicate them. It adds no styling, no speed and no behaviour.',
         da: 'ARIA tilfører tilgængelighedssemantik — rolle, navn og tilstand — når HTML alene ikke udtrykker dem. Den tilføjer hverken udseende, hastighed eller adfærd.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'star-rating-semantics',
+      section: 'Native Elements and Roles',
+      prompt: {
+        en: 'The widget is a single adjustable rating from 1 to 5, currently 3, changed with the arrow keys rather than as five separate choices. Which attributes on `#rating` expose the missing role, name and value to assistive technology?',
+        da: 'Widgeten er én justerbar bedømmelse fra 1 til 5, i øjeblikket 3, som ændres med piletasterne og ikke som fem separate valg. Hvilke attributter på `#rating` udtrykker den manglende rolle, navn og værdi for hjælpeteknologi?',
+      },
+      code: '<div id="rating" class="rating">\n    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>\n</div>',
+      language: 'html',
+      options: [
+        { en: '`role="slider" tabindex="0" aria-label="Rating" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3"`', da: '`role="slider" tabindex="0" aria-label="Rating" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3"`' },
+        { en: '`role="button" aria-label="Rating" aria-pressed="true"`', da: '`role="button" aria-label="Rating" aria-pressed="true"`' },
+        { en: '`role="img" aria-label="3 out of 5 stars"`', da: '`role="img" aria-label="3 out of 5 stars"`' },
+        { en: '`aria-hidden="true" tabindex="0"`', da: '`aria-hidden="true" tabindex="0"`' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A single adjustable rating maps to slider semantics: the label names it and `aria-valuemin`, `aria-valuemax` and `aria-valuenow` expose the range and current value. `role="button"` with `aria-pressed` describes a toggle, `role="img"` is static, and `aria-hidden="true"` removes the widget from the accessibility tree. ARIA still does not add arrow-key behaviour; JavaScript must implement it.',
+        da: 'En enkelt justerbar bedømmelse svarer til slider-semantik: labelen giver den et navn, og `aria-valuemin`, `aria-valuemax` og `aria-valuenow` udtrykker intervallet og den aktuelle værdi. `role="button"` med `aria-pressed` beskriver en kontakt, `role="img"` er statisk, og `aria-hidden="true"` fjerner widgeten fra tilgængelighedstræet. ARIA tilføjer stadig ikke piletastadfærd; det skal JavaScript gøre.',
       },
     }),
     b.single({
@@ -73,8 +94,8 @@ export const pool: NotePool = {
       slug: 'native-roles-true-false',
       section: 'Native Elements and Roles',
       prompt: {
-        en: 'Is each statement about native elements and roles true or false?',
-        da: 'Er hvert udsagn om native elementer og roller sandt eller falsk?',
+        en: 'A developer writes `<div role="button" tabindex="0">Save</div>` and also uses a native `<button>`. Is each statement true or false?',
+        da: 'En udvikler skriver `<div role="button" tabindex="0">Save</div>` og bruger også en native `<button>`. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: 'role="button" gives the element button semantics.', da: 'role="button" giver elementet button-semantik.' }, 0],
@@ -83,8 +104,8 @@ export const pool: NotePool = {
         [{ en: 'A native button needs role="button" to be announced as a button.', da: 'En native button behøver role="button" for at blive annonceret som en knap.' }, 1],
       ],
       explanation: {
-        en: 'The role communicates semantics only; behaviour must be scripted, and tabindex="0" supplies focusability. A native button already announces itself, so the role would be redundant.',
-        da: 'Rollen udtrykker kun semantik; adfærden skal kodes, og tabindex="0" giver mulighed for at få fokus. En native button annoncerer sig allerede som knap, så rollen ville være overflødig.',
+        en: 'The role communicates semantics only; the div still needs scripted Enter and Space behaviour, while `tabindex="0"` supplies focusability. A native button already announces itself and activates from the keyboard, so adding role="button" to it would be redundant.',
+        da: 'Rollen udtrykker kun semantik; div-elementet skal stadig have kodet Enter- og Space-adfærd, mens `tabindex="0"` giver mulighed for at få fokus. En native button annoncerer sig allerede som knap og aktiveres fra tastaturet, så role="button" på den ville være overflødig.',
       },
     }),
 
@@ -148,8 +169,8 @@ export const pool: NotePool = {
       slug: 'label-vs-labelledby',
       section: 'Accessible Names',
       prompt: {
-        en: 'When does aria-label make sense instead of aria-labelledby?',
-        da: 'Hvornår giver aria-label mening i stedet for aria-labelledby?',
+        en: 'A developer is naming an icon-only button in a toolbar. When does `aria-label` make sense instead of `aria-labelledby`?',
+        da: 'En udvikler skal navngive en ikonknap i en værktøjslinje. Hvornår giver `aria-label` mening i stedet for `aria-labelledby`?',
       },
       options: [
         { en: 'When there is no suitable existing text to point at.', da: 'Når der ikke er nogen passende eksisterende tekst at pege på.' },
@@ -159,8 +180,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'aria-labelledby refers to existing text by ID; aria-label supplies a string directly. Use it when no suitable text exists — and never so the string contradicts the visible text.',
-        da: 'aria-labelledby henviser til eksisterende tekst via et ID; aria-label giver en streng direkte. Brug den, når der ikke findes passende tekst — og sørg for, at strengen ikke modsiger den synlige tekst.',
+        en: '`aria-labelledby` refers to existing visible text by ID; `aria-label` supplies a string directly. The icon-only button has no suitable text to point at, so `aria-label` is appropriate. If a visible label exists, connect it instead, and never let the ARIA string contradict visible text.',
+        da: '`aria-labelledby` henviser til eksisterende synlig tekst via et ID; `aria-label` giver en streng direkte. Ikonknappen har ingen passende tekst at pege på, så `aria-label` er passende. Hvis der findes en synlig label, skal den forbindes i stedet, og ARIA-strengen må aldrig modsige den synlige tekst.',
       },
     }),
     b.single({
@@ -208,8 +229,8 @@ export const pool: NotePool = {
       slug: 'descriptions-states-facts',
       section: 'Descriptions and States',
       prompt: {
-        en: 'Is each statement about descriptions and states true or false?',
-        da: 'Er hvert udsagn om beskrivelser og tilstande sandt eller falsk?',
+        en: 'A custom checkbox uses `aria-checked`, and its help text is connected with `aria-describedby`. Is each statement true or false?',
+        da: 'En selvbygget checkbox bruger `aria-checked`, og dens hjælpetekst er forbundet med `aria-describedby`. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: 'aria-describedby replaces the accessible name.', da: 'aria-describedby erstatter det tilgængelige navn.' }, 1],
@@ -218,8 +239,8 @@ export const pool: NotePool = {
         [{ en: 'ARIA states update themselves when the interface changes.', da: 'ARIA-tilstande opdaterer sig selv, når grænsefladen ændres.' }, 1],
       ],
       explanation: {
-        en: 'aria-describedby adds a description; it never replaces the name. State attributes describe reality, so JavaScript must update them — ARIA does not keep them in sync by itself.',
-        da: 'aria-describedby tilføjer en beskrivelse; den erstatter aldrig navnet. Tilstandsattributter beskriver virkeligheden, så JavaScript skal opdatere dem — ARIA holder dem ikke opdateret af sig selv.',
+        en: '`aria-describedby` adds the help text as a description; it never replaces the checkbox name. `aria-checked` describes the real state, so JavaScript must update it — ARIA does not keep it in sync by itself. `aria-invalid` marks a value that failed validation.',
+        da: '`aria-describedby` tilføjer hjælpeteksten som en beskrivelse; den erstatter aldrig checkboxens navn. `aria-checked` beskriver den faktiske tilstand, så JavaScript skal opdatere den — ARIA holder den ikke opdateret af sig selv. `aria-invalid` markerer en værdi, der fejlede validering.',
       },
     }),
     b.single({
@@ -307,8 +328,8 @@ export const pool: NotePool = {
       slug: 'aria-hidden-visual',
       section: 'Hiding Content',
       prompt: {
-        en: 'What does aria-hidden="true" do?',
-        da: 'Hvad gør aria-hidden="true"?',
+        en: 'A decorative icon next to the text “Save” is marked `aria-hidden="true"`. What does that do to the icon?',
+        da: 'Et dekorativt ikon ved siden af teksten “Save” er markeret med `aria-hidden="true"`. Hvad gør det ved ikonet?',
       },
       options: [
         { en: 'Removes content from the accessibility tree, but not from the visual layout.', da: 'Fjerner indhold fra tilgængelighedstræet, men ikke fra det visuelle layout.' },
@@ -318,8 +339,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'aria-hidden="true" removes content from the accessibility tree only: it stays visible, and it does not disable focusable descendants.',
-        da: 'aria-hidden="true" fjerner kun indhold fra tilgængelighedstræet: det forbliver synligt, og attributten deaktiverer ikke fokuserbare efterkommere.',
+        en: '`aria-hidden="true"` removes the icon from the accessibility tree only: it stays visible, and it does not disable focusable descendants. The adjacent “Save” text still names the button.',
+        da: '`aria-hidden="true"` fjerner kun ikonet fra tilgængelighedstræet: det forbliver synligt, og attributten deaktiverer ikke fokuserbare efterkommere. Den tilstødende “Save”-tekst giver stadig knappen sit navn.',
       },
     }),
     b.single({

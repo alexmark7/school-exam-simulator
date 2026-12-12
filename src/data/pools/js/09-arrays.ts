@@ -185,7 +185,7 @@ export const pool: NotePool = {
         da: 'map() fordobler hver værdi, filter() beholder 2 og 4, og reduce() lægger alle værdier sammen med startværdien 0, så der bliver 10.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'iterating-facts',
       section: 'Iterating and transforming',
       prompt: {
@@ -202,6 +202,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'forEach() calls a callback for each present element and returns undefined. The callback is a separate function, so break cannot stop forEach(). A for...of loop does support break.',
         da: 'forEach() kalder en callback for hvert element, der findes, og returnerer undefined. Callbacken er en separat funktion, så break kan ikke stoppe forEach(). I en for...of-løkke virker break.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'iterating-facts.v2',
+      section: 'Iterating and transforming',
+      prompt: {
+        en: 'Which statements about the code are true? Select all that apply.',
+        da: 'Hvilke udsagn om koden er sande? Vælg alle, der passer.',
+      },
+      code: 'const values = [1, 2, 3];\nvalues.forEach((value) => {\n    if (value === 2) return;\n    console.log(value);\n});\nfor (const value of values) {\n    if (value === 2) break;\n    console.log(value);\n}',
+      options: [
+        { en: 'The forEach callback logs 1 and 3.', da: 'forEach-callbacken logger 1 og 3.' },
+        { en: 'The return inside forEach stops the whole loop.', da: 'return inde i forEach stopper hele løkken.' },
+        { en: 'The for...of loop logs only 1.', da: 'for...of-løkken logger kun 1.' },
+        { en: 'forEach returns undefined.', da: 'forEach returnerer undefined.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'forEach calls the callback for every element. The return exits only the callback for 2, so 1 and 3 are logged. for...of is a loop statement, so break at 2 exits it after logging 1. forEach itself returns undefined.',
+        da: 'forEach kalder callbacken for hvert element. return forlader kun callbacken for 2, så 1 og 3 logges. for...of er en løkke, så break ved 2 forlader den efter at have logget 1. forEach returnerer selv undefined.',
       },
     }),
     b.single({
@@ -351,7 +371,7 @@ export const pool: NotePool = {
       section: 'Copying and identifying arrays',
       prompt: {
         en: 'Which operations can change the original array? Classify each by what it can do, regardless of the array contents.',
-        da: 'Hvilke operationer kan ændre det oprindelige array? Sortér dem efter, hvad de kan gøre, uanset arrayets indhold.',
+        da: 'Hvilke operationer kan ændre det oprindelige array? Klassificér dem efter, hvad de kan gøre, uanset arrayets indhold.',
       },
       rows: [
         [{ en: '[...array]', da: '[...array]' }, 0],

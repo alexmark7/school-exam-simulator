@@ -10,7 +10,7 @@ export const pool: NotePool = {
   noteId,
   questions: [
     // Normal flow
-    b.single({
+    retire(b.single({
       slug: 'normal-flow-direction',
       section: 'Normal flow',
       prompt: {
@@ -27,6 +27,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Normal flow puts block-level boxes one below another and lays inline boxes out in lines of text. Display controls which of the two happens.',
         da: 'Normal flow placerer blokniveau-bokse under hinanden og lægger inline-bokse ud i tekstlinjer. Display afgør, hvilket af de to der sker.',
+      },
+    })),
+    b.single({
+      slug: 'normal-flow-direction.v2',
+      section: 'Normal flow',
+      prompt: {
+        en: 'In ordinary horizontal writing, how are the two div boxes and the span placed?',
+        da: 'I almindelig vandret skrift, hvordan placeres de to div-bokse og span-elementet?',
+      },
+      code: '<div class="block">Block A</div>\n<div class="block">Block B</div>\n<p>Text with <span>an inline span</span> inside.</p>',
+      language: 'html',
+      options: [
+        { en: 'The divs stack vertically; the span continues in the text line.', da: 'Div-boksene stabler lodret; span-elementet fortsætter i tekstlinjen.' },
+        { en: 'The divs sit side by side; the span starts a new line.', da: 'Div-boksene står side om side; span-elementet starter en ny linje.' },
+        { en: 'All three stack vertically.', da: 'Alle tre stabler lodret.' },
+        { en: 'All three sit in one horizontal row.', da: 'Alle tre står i én vandret række.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A div generates a block box, so the two divs start on separate lines and stack vertically. The span stays inline, so it continues inside the paragraph’s text line.',
+        da: 'Et div genererer en blokboks, så de to div-bokse starter på hver sin linje og stabler lodret. Span-elementet forbliver inline og fortsætter derfor inde i afsnittets tekstlinje.',
       },
     }),
     b.single({
@@ -52,7 +73,7 @@ export const pool: NotePool = {
     }),
 
     // Block boxes
-    b.single({
+    retire(b.single({
       slug: 'block-auto-width',
       section: 'Block boxes',
       prompt: {
@@ -70,8 +91,29 @@ export const pool: NotePool = {
         en: 'An automatic width usually fills the available inline space, which depends on the containing block and any size constraints, not necessarily the viewport.',
         da: 'En automatisk bredde fylder normalt den tilgængelige inline-plads, som afhænger af containing blocket og eventuelle størrelsesbegrænsninger, ikke nødvendigvis viewporten.',
       },
+    })),
+    b.single({
+      slug: 'block-auto-width.v2',
+      section: 'Block boxes',
+      prompt: {
+        en: 'The block has no width or max-width. How wide is it inside .parent?',
+        da: 'Blokken har hverken width eller max-width. Hvor bred er den inde i .parent?',
+      },
+      code: '.parent { width: 600px; }\n.block {\n    /* no width or max-width */\n}',
+      language: 'css',
+      options: [
+        { en: '600px — it fills the parent’s available inline space', da: '600px — den fylder forælderens tilgængelige inline-plads' },
+        { en: 'As wide as its text', da: 'Lige så bred som sin tekst' },
+        { en: 'The viewport width', da: 'Viewportens bredde' },
+        { en: '0 until width is set', da: '0 indtil width er sat' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'An ordinary block with width:auto fills the available inline space of its containing block. The parent is 600px wide, so the block is 600px wide; it does not shrink to its text or to the viewport.',
+        da: 'En almindelig blok med width:auto fylder den tilgængelige inline-plads i sin containing block. Forælderen er 600px bred, så blokken er 600px bred; den skrumper ikke til sin tekst eller til viewporten.',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'block-box-claims',
       section: 'Block boxes',
       prompt: {
@@ -87,6 +129,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Block boxes stack and accept the full set of box dimensions, but their containing block and constraints decide the available space; the viewport is not the reference.',
         da: 'Blokbokse stabler og accepterer hele sættet af boksdimensioner, men deres containing block og begrænsninger afgør den tilgængelige plads; viewporten er ikke referencen.',
+      },
+    })),
+    b.multi({
+      slug: 'block-box-claims.v2',
+      section: 'Block boxes',
+      prompt: {
+        en: 'The rule below styles a block box. Which statements are true? Select all that apply.',
+        da: 'Reglen nedenfor styler en blokboks. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: '.block {\n    display: block;\n    max-width: 30rem;\n    padding: 1rem;\n}',
+      language: 'css',
+      options: [
+        { en: 'The block starts a new block in normal flow.', da: 'Blokken starter en ny blok i normal flow.' },
+        { en: 'The block accepts width, height, margins and padding.', da: 'Blokken accepterer width, height, margins og padding.' },
+        { en: 'The block always spans the full viewport width.', da: 'Blokken spænder altid over hele viewportens bredde.' },
+        { en: 'max-width can keep the block narrower than its available space.', da: 'max-width kan holde blokken smallere end den tilgængelige plads.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'The block starts on a new line and accepts the full box model. It does not necessarily span the viewport: max-width:30rem can keep it narrower, and the containing block decides the available space.',
+        da: 'Blokken starter på en ny linje og accepterer hele boksmodellen. Den spænder ikke nødvendigvis over viewporten: max-width:30rem kan holde den smallere, og containing blocket afgør den tilgængelige plads.',
       },
     }),
 
@@ -323,7 +386,7 @@ export const pool: NotePool = {
         da: 'display: none og visibility: hidden fjerner normalt indhold fra hjælpeteknologi. Et visually-hidden-mønster skjuler det kun visuelt, hvilket er det, tekst kun for skærmlæsere kræver.',
       },
     })),
-    b.single({
+    retire(b.single({
       slug: 'visually-hidden-pattern-accessible-heading',
       section: 'Removing or hiding a box',
       prompt: {
@@ -340,6 +403,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'A visually hidden style takes the heading out of normal flow and clips it, while its heading information remains available to screen readers. `display: none` and `visibility: hidden` normally hide it from screen readers too. `opacity: 0` alone still leaves it in the layout.',
         da: 'CSS kan tage overskriften ud af normalt flow og beskære den, mens skærmlæsere stadig kan læse den som en overskrift. `display: none` og `visibility: hidden` skjuler den normalt også for skærmlæsere. `opacity: 0` alene lader den stadig optage plads.',
+      },
+    })),
+    b.single({
+      slug: 'visually-hidden-pattern-accessible-heading.v2',
+      section: 'Removing or hiding a box',
+      prompt: {
+        en: 'The heading uses the rule below. What is the result?',
+        da: 'Overskriften bruger reglen nedenfor. Hvad er resultatet?',
+      },
+      code: '.visually-hidden {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0 0 0 0);\n    white-space: nowrap;\n    border: 0;\n}',
+      language: 'css',
+      options: [
+        { en: 'The heading is removed from the visual layout but stays available to screen readers.', da: 'Overskriften fjernes fra det visuelle layout, men forbliver tilgængelig for skærmlæsere.' },
+        { en: 'The heading stays visible but transparent.', da: 'Overskriften forbliver synlig, men gennemsigtig.' },
+        { en: 'The heading keeps its layout space and is hidden from screen readers.', da: 'Overskriften beholder sin plads i layoutet og skjules for skærmlæsere.' },
+        { en: 'The heading is deleted from the DOM.', da: 'Overskriften slettes fra DOM’en.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The pattern makes the box 1px, clips it and takes it out of normal flow, so it occupies almost no visual space. Unlike display:none or visibility:hidden, it normally leaves the heading in the accessibility tree for screen readers.',
+        da: 'Mønsteret gør boksen 1px, klipper den og tager den ud af normalt flow, så den næsten ikke optager visuel plads. I modsætning til display:none eller visibility:hidden lader det normalt overskriften blive i tilgængelighedstræet for skærmlæsere.',
       },
     }),
 
@@ -365,7 +449,7 @@ export const pool: NotePool = {
         da: 'list-item genererer en markørboks såvel som hovedboksen. Ændres et li til block eller inline, fjernes markøren.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'nav-list-keeps-structure',
       section: 'List items',
       prompt: {
@@ -382,6 +466,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'A navigation list usually keeps its list structure while list-style: none removes the markers and Flexbox arranges the items in a row.',
         da: 'En navigationsliste beholder normalt sin listestruktur, mens list-style: none fjerner markørerne, og Flexbox arrangerer elementerne på en række.',
+      },
+    })),
+    b.single({
+      slug: 'nav-list-keeps-structure.v2',
+      section: 'List items',
+      prompt: {
+        en: 'Which CSS keeps this list structure, removes the bullets, and lays the items in a flex row?',
+        da: 'Hvilken CSS bevarer denne listestruktur, fjerner punkttegnene og placerer elementerne i en flex-række?',
+      },
+      code: '<ul class="nav">\n    <li><a href="/">Home</a></li>\n    <li><a href="/about">About</a></li>\n</ul>',
+      language: 'html',
+      options: [
+        { en: '.nav { display: flex; list-style: none; gap: 1rem; }', da: '.nav { display: flex; list-style: none; gap: 1rem; }' },
+        { en: '.nav { display: block; } li { display: inline; }', da: '.nav { display: block; } li { display: inline; }' },
+        { en: '.nav div { display: flex; list-style: none; }', da: '.nav div { display: flex; list-style: none; }' },
+        { en: '.nav { display: none; list-style: none; }', da: '.nav { display: none; list-style: none; }' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The ul and li elements keep the list semantics. list-style:none removes the markers, and display:flex on the ul lays the li items in a row; the inline and hidden options do not create a flex container.',
+        da: 'ul- og li-elementerne bevarer listesemantikken. list-style:none fjerner markørerne, og display:flex på ul placerer li-elementerne i en række; inline- og skjul-mulighederne opretter ikke en flex-container.',
       },
     }),
 

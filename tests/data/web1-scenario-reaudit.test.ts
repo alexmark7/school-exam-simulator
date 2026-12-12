@@ -12,8 +12,8 @@ import type { Question, QuestionGenerator, VisualCompletionQuestion } from '../.
  * Regression for the M-SCN-01 (let/const TDZ ambiguity) and M-SCN-04
  * (scenario furniture) re-audit findings.
  *
- * - A revised scenario ships as `@2`; its `@1` predecessor stays registered and
- *   frozen so saved attempts keep resolving and reproducing the same output.
+ * - The `@1` and `@2` scenarios stay registered and frozen so saved attempts
+ *   keep resolving and reproducing the same output.
  * - Fresh draws reference the latest version, never the archived one.
  * - Danish cell labels and material titles are display-only: English furniture,
  *   IDs and answer keys are unchanged, and the shipped fingerprint is preserved.
@@ -172,7 +172,7 @@ describe('M-SCN-04 localized scenario furniture', () => {
 });
 
 describe('versioned scenario routing', () => {
-  it('registers both the frozen @1 and the active @2 for each revised page', () => {
+  it('registers both the frozen @1 and @2 for each previously revised page', () => {
     const generatorsById = generators();
     for (const index of [0, 1, 2, 3, 5, 7, 9]) {
       const nn = String(index + 1).padStart(2, '0');
@@ -184,12 +184,9 @@ describe('versioned scenario routing', () => {
   it('routes fresh draws to the latest scenario version', () => {
     const blueprint = courseExtensions.web1.drawBlueprints.find(({ id }) => id === 'web1.generated.draw')!;
     const routed = blueprint.pages.flatMap((page) => page.scenario?.generatorIds ?? []);
-    const revised = [0, 1, 2, 3, 5, 7, 9].map((index) => `web1.scenario.page-${String(index + 1).padStart(2, '0')}@2`);
-    revised.forEach((id) => expect(routed).toContain(id));
-    revised.forEach((id) => expect(routed).not.toContain(id.replace(/@2$/, '@1')));
-    expect(web1ScenarioGenerators.map(({ id }) => id).filter((id) => id.includes('page-10'))).toEqual([
-      'web1.scenario.page-10@2',
-    ]);
+    expect(routed).toHaveLength(12);
+    expect(routed).toEqual(web1ScenarioGenerators.map(({ id }) => id));
+    expect(routed.every((id) => id.endsWith('@3'))).toBe(true);
   });
 
   it('reproduces the same output for the same seed and changes it across seeds', () => {

@@ -658,7 +658,9 @@ describe('attempt service: seeded generated exams', () => {
     const withStaticPrompt = first.bank.questions.map((question) => question.id === 'web1.gen.p12.q05'
       ? { ...question, prompt: 'Inside an async function, which expression reads and parses the JSON body from the Fetch Response named `response`?' }
       : question);
-    expect(withoutDisplayMetadata(registered?.questions)).toEqual(withoutDisplayMetadata(withStaticPrompt));
+    const shippedIds = new Set(first.bank.questions.map(({ id }) => id));
+    expect(withoutDisplayMetadata(registered?.questions.filter(({ id }) => shippedIds.has(id))))
+      .toEqual(withoutDisplayMetadata(withStaticPrompt));
     expect(registered?.questions.find(({ id }) => id === 'web1.gen.p12.q02')).toMatchObject({
       explanation: expect.stringContaining('response.ok'),
       explanationDa: expect.stringContaining('response.ok'),

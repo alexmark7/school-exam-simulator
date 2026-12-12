@@ -45,8 +45,8 @@ export const pool: NotePool = {
       slug: 'accessibility-definition',
       section: 'The Four Principles',
       prompt: {
-        en: 'What does web accessibility mean?',
-        da: 'Hvad betyder webtilgængelighed?',
+        en: 'A team says its site is accessible because it loads in under two seconds and looks the same in every browser. A keyboard user still cannot reach the checkout button, and a screen reader announces the product image as "IMG_2043". Which statement describes what the team has missed?',
+        da: 'Et team siger, at deres site er tilgængelig, fordi den indlæses på under to sekunder og ser ens ud i alle browsere. En tastaturbruger kan stadig ikke nå betalingsknappen, og en skærmlæser læser produktbilledet som "IMG_2043". Hvilket udsagn beskriver, hvad teamet har overset?',
       },
       options: [
         {
@@ -68,8 +68,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Accessibility means that people with different abilities can perceive, understand and operate the site. Speed and identical looks are not part of it, and a score alone does not prove it.',
-        da: 'Tilgængelighed betyder, at mennesker med forskellige evner kan opfatte, forstå og betjene webstedet. Hastighed og ens udseende er ikke en del af det, og en score alene beviser det ikke.',
+        en: 'The keyboard and screen-reader failures show that people with different abilities cannot operate or perceive the page. Load speed, identical looks and an automated score do not prove accessibility.',
+        da: 'Tastatur- og skærmlæserfejlene viser, at mennesker med forskellige evner ikke kan betjene eller opfatte siden. Indlæsningshastighed, ens udseende og en automatisk score beviser ikke tilgængelighed.',
       },
     }),
     b.single({
@@ -131,7 +131,7 @@ export const pool: NotePool = {
     }),
 
     // Semantic Structure
-    b.multi({
+    { ...b.multi({
       slug: 'screen-reader-navigation',
       section: 'Semantic Structure',
       prompt: {
@@ -149,8 +149,29 @@ export const pool: NotePool = {
         en: 'Headings and landmarks give structure a screen reader can follow independently of the visual layout. Enlarged or bold text is presentation, not semantics.',
         da: 'Overskrifter og landmarks giver en struktur, som en skærmlæser kan følge uafhængigt af det visuelle layout. Forstørret eller fed tekst er præsentation, ikke semantik.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'screen-reader-navigation.v2',
+      section: 'Semantic Structure',
+      prompt: {
+        en: 'A screen-reader user opens the page below. Which structures can they navigate by? Select all that apply.',
+        da: 'En skærmlæserbruger åbner siden nedenfor. Hvilke strukturer kan de navigere efter? Vælg alle, der passer.',
+      },
+      code: '<header>\n    <h1>City Library</h1>\n    <nav><a href="/hours">Opening hours</a></nav>\n</header>\n<main>\n    <h2>Borrowing</h2>\n    <p style="font-size: 2rem">Renewals are free.</p>\n    <div style="font-weight: bold; text-align: center">Late fees</div>\n</main>',
+      language: 'html',
+      options: [
+        { en: 'Headings', da: 'Overskrifter' },
+        { en: 'Landmarks such as `<nav>` and `<main>`', da: 'Landmarks som `<nav>` og `<main>`' },
+        { en: 'Text that is only made larger with CSS', da: 'Tekst, der kun er gjort større med CSS' },
+        { en: 'A `<div>` with bold, centred text', da: 'En `<div>` med fed, centreret tekst' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The h1 and h2 give the page a heading outline, and the nav and main elements are landmarks. The enlarged paragraph and the styled div are presentation only; they add no navigable structure.',
+        da: 'h1 og h2 giver siden en overskriftsstruktur, og nav- og main-elementerne er landmarks. Det forstørrede afsnit og den stylede div er kun præsentation; de tilføjer ingen navigerbar struktur.',
+      },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'semantic-statements',
       section: 'Semantic Structure',
       prompt: {
@@ -182,8 +203,41 @@ export const pool: NotePool = {
         en: 'Headings and landmarks are real structure that assistive technology can use. Enlarged text is only presentation and stays a paragraph.',
         da: 'Overskrifter og landmarks er ægte struktur, som hjælpemidler kan bruge. Forstørret tekst er kun præsentation og forbliver et afsnit.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'semantic-statements.v2',
+      section: 'Semantic Structure',
+      prompt: {
+        en: 'A page uses a `<header>`, a `<nav>`, a `<main>`, an `<h1>` and a `<p>` enlarged to 2rem for a notice. Is each statement true or false for this page?',
+        da: 'En side bruger et `<header>`, et `<nav>`, et `<main>`, en `<h1>` og et `<p>` forstørret til 2rem til en meddelelse. Er hvert udsagn sandt eller falsk for denne side?',
+      },
+      rows: [
+        [
+          {
+            en: 'A screen reader can navigate the structure independently of the visual layout.',
+            da: 'En skærmlæser kan navigere strukturen uafhængigt af det visuelle layout.',
+          },
+          0,
+        ],
+        [
+          { en: 'Enlarging the notice paragraph turns it into a semantic heading.', da: 'At forstørre meddelelsesafsnittet gør det til en semantisk overskrift.' },
+          1,
+        ],
+        [
+          { en: 'The nav and main elements identify page regions.', da: 'Nav- og main-elementerne identificerer regioner på siden.' },
+          0,
+        ],
+        [
+          { en: 'The h1 explains the content hierarchy.', da: 'h1 forklarer indholdets hierarki.' },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'The header, nav, main and h1 give the page real structure that assistive technology can use. The 2rem paragraph is only presentation; it remains a paragraph, not a heading.',
+        da: 'Header, nav, main og h1 giver siden ægte struktur, som hjælpemidler kan bruge. Afsnittet med 2rem er kun præsentation; det forbliver et afsnit, ikke en overskrift.',
+      },
     }),
-    b.annotate({
+    { ...b.annotate({
       slug: 'structure-parts',
       section: 'Semantic Structure',
       prompt: {
@@ -205,6 +259,31 @@ export const pool: NotePool = {
       explanation: {
         en: 'nav identifies the navigation region, and main identifies the main content region. h1 gives that content its top-level heading.',
         da: 'nav angiver navigationsområdet, og main angiver hovedindholdet. h1 er hovedindholdets øverste overskrift.',
+      },
+    }), retired: true },
+    b.annotate({
+      slug: 'structure-parts.v2',
+      section: 'Semantic Structure',
+      prompt: {
+        en: 'Label each marked part of the page code by the job it does.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af sidekoden ud fra dens opgave.',
+      },
+      code: '<nav>\n    <a href="/courses">Courses</a>\n</nav>\n<main>\n    <h1>Web development</h1>\n    <p>Semester notes and exercises.</p>\n</main>',
+      language: 'html',
+      targets: [
+        { text: '<nav>', label: 'the nav' },
+        { text: '<main>', label: 'the main' },
+        { text: '<h1>', label: 'the h1' },
+      ],
+      annotations: [
+        { en: 'A landmark that identifies a page region', da: 'Et landmark, der identificerer en region på siden' },
+        { en: "The landmark for the page's central content", da: 'Landmarket for sidens centrale indhold' },
+        { en: 'A heading that explains the content hierarchy', da: 'En overskrift, der forklarer indholdets hierarki' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'nav identifies the navigation region, main identifies the main content region, and h1 gives that content its top-level heading.',
+        da: 'nav angiver navigationsområdet, main angiver hovedindholdet, og h1 er hovedindholdets øverste overskrift.',
       },
     }),
 
@@ -361,7 +440,7 @@ export const pool: NotePool = {
         da: 'Linje 3 sætter en ny animation. For at fjerne effekten skal erklæringen være animation: none; informationen skal stadig være tilgængelig uden den.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'reflow-statements',
       section: 'Reflow and Motion',
       prompt: {
@@ -402,6 +481,48 @@ export const pool: NotePool = {
         en: 'Enlarged content must stay readable and operable; flexible, wrapping layouts support that. Reduced motion is a user preference, and removing an effect must not remove the information.',
         da: 'Indholdet skal stadig kunne læses og bruges, når det forstørres. Det hjælper, hvis layoutet er fleksibelt og kan ombrydes. Brugeren kan foretrække mindre bevægelse, men oplysningerne skal stadig være tilgængelige, når en effekt fjernes.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'reflow-statements.v2',
+      section: 'Reflow and Motion',
+      prompt: {
+        en: 'A page uses a fixed-height card, a flexible wrapping list, and a `prefers-reduced-motion` rule that removes a banner animation. Is each statement true or false for this page?',
+        da: 'En side bruger et kort med fast højde, en fleksibel liste der ombrydes, og en `prefers-reduced-motion`-regel, der fjerner en banneranimation. Er hvert udsagn sandt eller falsk for denne side?',
+      },
+      rows: [
+        [
+          {
+            en: 'Content should remain readable and operable when enlarged.',
+            da: 'Indholdet skal stadig kunne læses og bruges, når det forstørres.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'The fixed-height card supports reflow better than the flexible, wrapping list.',
+            da: 'Kortet med fast højde understøtter reflow bedre end den fleksible liste, der ombrydes.',
+          },
+          1,
+        ],
+        [
+          {
+            en: 'prefers-reduced-motion reflects a user preference the page can respond to.',
+            da: 'prefers-reduced-motion afspejler en brugerpræference, som siden kan reagere på.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'When the banner animation is removed, the information it carried may disappear with it.',
+            da: 'Når banneranimationen fjernes, må informationen, den bar, gerne forsvinde med den.',
+          },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'The flexible list can wrap and grow, while the fixed-height card can clip enlarged text. Reduced motion is a user preference, and removing the banner effect must not remove the information.',
+        da: 'Den fleksible liste kan ombrydes og vokse, mens kortet med fast højde kan afskære forstørret tekst. Reduceret bevægelse er en brugerpræference, og når banner-effekten fjernes, må informationen ikke forsvinde.',
+      },
     }),
 
     // Conformance Levels
@@ -409,8 +530,8 @@ export const pool: NotePool = {
       slug: 'levels-inclusion',
       section: 'Conformance Levels',
       prompt: {
-        en: 'WCAG defines the levels A, AA and AAA. Which statement is right?',
-        da: 'WCAG definerer niveauerne A, AA og AAA. Hvilket udsagn passer?',
+        en: 'A public-sector site in one country must legally meet WCAG AA, while a private site in another country has no equivalent legal level. Which statement about the WCAG levels is right?',
+        da: 'Et offentligt websted i ét land skal juridisk opfylde WCAG AA, mens et privat websted i et andet land ikke har et tilsvarende juridisk niveau. Hvilket udsagn om WCAG-niveauerne er rigtigt?',
       },
       options: [
         { en: "Higher levels include the lower levels' criteria.", da: 'Højere niveauer indeholder de lavere niveauers kriterier.' },
@@ -420,8 +541,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: "Higher levels include the lower levels' criteria, so AAA contains AA and A; meeting A alone is only level A.",
-        da: 'Højere niveauer indeholder de lavere niveauers kriterier, så AAA indeholder AA og A; at opfylde A alene giver kun niveau A.',
+        en: 'Higher levels include the lower levels’ criteria, so AA contains A and AAA contains both. Legal requirements still depend on the jurisdiction and the service, so the two sites can have different duties.',
+        da: 'Højere niveauer indeholder de lavere niveauers kriterier, så AA indeholder A, og AAA indeholder begge. De juridiske krav afhænger stadig af jurisdiktionen og tjenesten, så de to websteder kan have forskellige forpligtelser.',
       },
     }),
     b.single({

@@ -88,8 +88,8 @@ export const pool: NotePool = {
       slug: 'idempotent-methods',
       section: 'Methods',
       prompt: {
-        en: 'Is each statement about repeating a request true or false?',
-        da: 'Er hvert udsagn om at gentage en anmodning sandt eller falsk?',
+        en: 'A client times out after sending a PUT, DELETE or POST and retries the same request. Is each statement about the retry true or false?',
+        da: 'En klient får timeout efter at have sendt en PUT, DELETE eller POST og sender den samme anmodning igen. Er hvert udsagn om gentagelsen sandt eller falsk?',
       },
       rows: [
         [{ en: 'Repeating a PUT has the same intended effect as performing it once.', da: 'At gentage en PUT har samme tilsigtede effekt som at udføre den én gang.' }, 0],
@@ -204,23 +204,45 @@ export const pool: NotePool = {
         da: '403 betyder, at adgang er forbudt, selv om brugeren er autentificeret. 401 ville betyde, at autentificering er påkrævet eller mislykkedes.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'not-found-is-response',
+        section: 'Responses',
+        prompt: {
+          en: 'A request receives status 404. Which statement is correct?',
+          da: 'En anmodning modtager status 404. Hvilket udsagn er korrekt?',
+        },
+        options: [
+          { en: 'The response was received; fetch does not reject solely because the status is an HTTP error.', da: 'Svaret blev modtaget; fetch afviser ikke alene, fordi status er en HTTP-fejl.' },
+          { en: 'The connection failed, so no response exists.', da: 'Forbindelsen mislykkedes, så der findes intet svar.' },
+          { en: 'The server is down and could not be reached.', da: 'Serveren er nede og kunne ikke nås.' },
+          { en: 'The response must be a redirect to another resource.', da: 'Svaret skal være en omdirigering til en anden ressource.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'A 404 is a received HTTP response. Fetch does not reject just because the status is 4xx or 5xx, so the status must be checked explicitly.',
+          da: 'En 404 er et modtaget HTTP-svar. Fetch afviser ikke blot, fordi status er 4xx eller 5xx, så status skal kontrolleres eksplicit.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'not-found-is-response',
+      slug: 'not-found-is-response.v2',
       section: 'Responses',
       prompt: {
-        en: 'A request receives status 404. Which statement is correct?',
-        da: 'En anmodning modtager status 404. Hvilket udsagn er korrekt?',
+        en: 'A `fetch()` call receives status 404. Which statement is correct?',
+        da: 'Et `fetch()`-kald modtager status 404. Hvilket udsagn er korrekt?',
       },
       options: [
-        { en: 'The response was received; fetch does not reject solely because the status is an HTTP error.', da: 'Svaret blev modtaget; fetch afviser ikke alene, fordi status er en HTTP-fejl.' },
-        { en: 'The connection failed, so no response exists.', da: 'Forbindelsen mislykkedes, så der findes intet svar.' },
-        { en: 'The server is down and could not be reached.', da: 'Serveren er nede og kunne ikke nås.' },
-        { en: 'The response must be a redirect to another resource.', da: 'Svaret skal være en omdirigering til en anden ressource.' },
+        { en: 'A response arrived and fetch resolved.', da: 'Et svar ankom, og fetch blev opfyldt.' },
+        { en: 'The connection failed and fetch rejected.', da: 'Forbindelsen mislykkedes, og fetch blev afvist.' },
+        { en: 'The server is down and fetch rejected.', da: 'Serveren er nede, og fetch blev afvist.' },
+        { en: 'The response is a redirect.', da: 'Svaret er en omdirigering.' },
       ],
       answer: 0,
       explanation: {
-        en: 'A 404 is a received HTTP response. Fetch does not reject just because the status is 4xx or 5xx, so the status must be checked explicitly.',
-        da: 'En 404 er et modtaget HTTP-svar. Fetch afviser ikke blot, fordi status er 4xx eller 5xx, så status skal kontrolleres eksplicit.',
+        en: 'A 404 is a received HTTP response, so `fetch()` resolves. It does not reject just because the status is 4xx or 5xx; the code must check `response.ok` or the status explicitly.',
+        da: 'En 404 er et modtaget HTTP-svar, så `fetch()` opfyldes. Det afvises ikke blot, fordi status er 4xx eller 5xx; koden skal kontrollere `response.ok` eller status eksplicit.',
       },
     }),
     b.single({
@@ -467,23 +489,45 @@ export const pool: NotePool = {
     }),
 
     // HTTPS and Secure Contexts
-    b.single({
-      slug: 'post-body-not-encrypted',
+    {
+      ...b.single({
+        slug: 'post-body-not-encrypted',
+        section: 'HTTPS and Secure Contexts',
+        prompt: {
+          en: 'A login form sends the password in a POST body over plain HTTP instead of putting it in the URL. What does that avoid, and what protection is still missing?',
+          da: 'En login-formular sender adgangskoden i en POST-body over almindelig HTTP i stedet for at placere den i URL’en. Hvad undgår det, og hvilken beskyttelse mangler stadig?',
+        },
+        options: [
+          { en: 'It keeps the password out of the address bar, but does not encrypt the connection.', da: 'Den holder adgangskoden ude af adresselinjen, men krypterer ikke forbindelsen.' },
+          { en: 'It encrypts the password body automatically.', da: 'Den krypterer automatisk password-bodyen.' },
+          { en: 'It hides the password from the server.', da: 'Den skjuler adgangskoden for serveren.' },
+          { en: 'It prevents the browser from storing the password.', da: 'Den forhindrer browseren i at gemme adgangskoden.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Putting the password in the request body keeps it out of the URL; that is not encryption. HTTPS is still needed to protect it in transit.',
+          da: 'Når adgangskoden placeres i anmodningens body, holdes den ude af URL’en; det er ikke kryptering. HTTPS er stadig nødvendigt for at beskytte den under overførslen.',
+        },
+      }),
+      retired: true,
+    },
+    b.multi({
+      slug: 'post-body-not-encrypted.v2',
       section: 'HTTPS and Secure Contexts',
       prompt: {
-        en: 'A login form sends the password in a POST body over plain HTTP instead of putting it in the URL. What does that avoid, and what protection is still missing?',
-        da: 'En login-formular sender adgangskoden i en POST-body over almindelig HTTP i stedet for at placere den i URL’en. Hvad undgår det, og hvilken beskyttelse mangler stadig?',
+        en: 'A login form sends the password in a POST body over plain HTTP. Which statements are correct? Select all that apply.',
+        da: 'En login-formular sender adgangskoden i en POST-body over almindelig HTTP. Hvilke udsagn er korrekte? Vælg alle, der passer.',
       },
       options: [
-        { en: 'It keeps the password out of the address bar, but does not encrypt the connection.', da: 'Den holder adgangskoden ude af adresselinjen, men krypterer ikke forbindelsen.' },
-        { en: 'It encrypts the password body automatically.', da: 'Den krypterer automatisk password-bodyen.' },
-        { en: 'It hides the password from the server.', da: 'Den skjuler adgangskoden for serveren.' },
-        { en: 'It prevents the browser from storing the password.', da: 'Den forhindrer browseren i at gemme adgangskoden.' },
+        { en: 'The password is kept out of the URL.', da: 'Adgangskoden holdes ude af URL’en.' },
+        { en: 'POST encrypts the password body.', da: 'POST krypterer adgangskode-bodyen.' },
+        { en: 'The connection is still unencrypted.', da: 'Forbindelsen er stadig ukrypteret.' },
+        { en: 'HTTPS is still needed to protect the password in transit.', da: 'HTTPS er stadig nødvendigt for at beskytte adgangskoden under overførslen.' },
       ],
-      answer: 0,
+      answers: [0, 2, 3],
       explanation: {
-        en: 'Putting the password in the request body keeps it out of the URL; that is not encryption. HTTPS is still needed to protect it in transit.',
-        da: 'Når adgangskoden placeres i anmodningens body, holdes den ude af URL’en; det er ikke kryptering. HTTPS er stadig nødvendigt for at beskytte den under overførslen.',
+        en: 'A POST body keeps the password out of the URL, but plain HTTP does not encrypt the connection. POST is not encryption, so HTTPS/TLS is still needed to protect the password in transit.',
+        da: 'En POST-body holder adgangskoden ude af URL’en, men almindelig HTTP krypterer ikke forbindelsen. POST er ikke kryptering, så HTTPS/TLS er stadig nødvendigt for at beskytte adgangskoden under overførslen.',
       },
     }),
     b.single({
@@ -509,8 +553,8 @@ export const pool: NotePool = {
       slug: 'secure-contexts',
       section: 'HTTPS and Secure Contexts',
       prompt: {
-        en: 'Is each statement about secure contexts true or false?',
-        da: 'Er hvert udsagn om sikre kontekster sandt eller falsk?',
+        en: 'Consider pages served from https://shop.example, http://localhost:5173 and http://shop.example. Is each statement about secure contexts true or false?',
+        da: 'Betragt sider, der serveres fra https://shop.example, http://localhost:5173 og http://shop.example. Er hvert udsagn om sikre kontekster sandt eller falsk?',
       },
       rows: [
         [{ en: 'An HTTPS page is normally a secure context.', da: 'En HTTPS-side er normalt en sikker kontekst.' }, 0],

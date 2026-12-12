@@ -128,8 +128,8 @@ export const pool: NotePool = {
       slug: 'avoid-unnecessary-wrap',
       section: 'Creating a promise',
       prompt: {
-        en: 'loadData() already returns a promise from fetch(). Which call keeps that promise instead of wrapping it in a new one?',
-        da: 'loadData() returnerer allerede et løfte fra fetch(). Hvilket kald beholder dette løfte i stedet for at pakke det ind i et nyt?',
+        en: '`loadData()` already returns a promise from `fetch()`. Which expression returns that same promise object without creating another promise?',
+        da: '`loadData()` returnerer allerede et løfte fra `fetch()`. Hvilket udtryk returnerer det samme løfteobjekt uden at oprette et nyt løfte?',
       },
       options: [
         { en: 'loadData()', da: 'loadData()' },
@@ -139,8 +139,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'When an API already returns a promise, use it directly. Wrapping it adds a promise layer without adding behaviour, and an async executor is a common mistake.',
-        da: 'Når en API allerede returnerer et løfte, skal det bruges direkte. Indpakning tilføjer et ekstra løftelag uden ny adfærd, og en async-eksekveringsfunktion er en almindelig fejl.',
+        en: 'When an API already returns a promise, use it directly. Wrapping it adds a promise layer without adding behaviour, and an async executor is a common mistake. `Promise.resolve().then(() => loadData())` also creates a new promise and adopts the result instead of returning the original object.',
+        da: 'Når en API allerede returnerer et løfte, skal det bruges direkte. Indpakning tilføjer et ekstra løftelag uden ny adfærd, og en async-eksekveringsfunktion er en almindelig fejl. `Promise.resolve().then(() => loadData())` opretter også et nyt løfte og overtager resultatet i stedet for at returnere det oprindelige objekt.',
       },
     }),
 
@@ -167,24 +167,55 @@ export const pool: NotePool = {
         da: 'Den første håndtering beregner 10, men returnerer ikke værdien, så den giver undefined videre. Udtrykket value * 2; kasseres.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'returned-promise-is-adopted',
+        section: '`.then()` and chaining',
+        code: 'function wait(ms) {\n    return new Promise((resolve) => setTimeout(resolve, ms));\n}\n\nPromise.resolve()\n    .then(() => {\n        return wait(100);\n    })\n    .then(() => console.log("done"));',
+        prompt: {
+          en: 'The second handler logs done only after roughly 100 ms. Why?',
+          da: 'Den anden håndtering logger done først efter cirka 100 ms. Hvorfor?',
+        },
+        options: [
+          { en: 'The returned promise is adopted, so the chain waits for its outcome.', da: 'Det returnerede løfte overtages, så kæden venter på dets udfald.' },
+          { en: '.then() always waits 100 ms between handlers.', da: '.then() venter altid 100 ms mellem håndteringer.' },
+          { en: 'The timer blocks the main thread until it fires.', da: 'Timeren blokerer hovedtråden, indtil den udløser.' },
+          { en: 'Promise.resolve() stays pending until the timer ends.', da: 'Promise.resolve() forbliver afventende, indtil timeren slutter.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'A handler that returns a promise makes the next promise wait for that promise. Without the return, the chain would continue immediately and the timer would run unobserved.',
+          da: 'En håndtering, der returnerer et løfte, får det næste løfte til at vente på det. Uden return fortsætter kæden med det samme, og timeren kører uden at blive afventet.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'returned-promise-is-adopted',
+      slug: 'returned-promise-is-adopted.v2',
       section: '`.then()` and chaining',
-      code: 'function wait(ms) {\n    return new Promise((resolve) => setTimeout(resolve, ms));\n}\n\nPromise.resolve()\n    .then(() => {\n        return wait(100);\n    })\n    .then(() => console.log("done"));',
+      code: `function wait(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+Promise.resolve()
+    .then(() => {
+        return wait(100);
+    })
+    .then(() => console.log("done"));`,
       prompt: {
-        en: 'The second handler logs done only after roughly 100 ms. Why?',
-        da: 'Den anden håndtering logger done først efter cirka 100 ms. Hvorfor?',
+        en: 'The second `.then()` handler logs `done` only after roughly 100 ms. Why does the chain wait?',
+        da: 'Den anden `.then()`-håndtering logger `done` først efter cirka 100 ms. Hvorfor venter kæden?',
       },
       options: [
-        { en: 'The returned promise is adopted, so the chain waits for its outcome.', da: 'Det returnerede løfte overtages, så kæden venter på dets udfald.' },
-        { en: '.then() always waits 100 ms between handlers.', da: '.then() venter altid 100 ms mellem håndteringer.' },
-        { en: 'The timer blocks the main thread until it fires.', da: 'Timeren blokerer hovedtråden, indtil den udløser.' },
-        { en: 'Promise.resolve() stays pending until the timer ends.', da: 'Promise.resolve() forbliver afventende, indtil timeren slutter.' },
+        { en: 'The returned promise is adopted.', da: 'Det returnerede løfte overtages.' },
+        { en: '.then() waits 100 ms between handlers.', da: '.then() venter 100 ms mellem håndteringer.' },
+        { en: 'The timer blocks the main thread.', da: 'Timeren blokerer hovedtråden.' },
+        { en: 'Promise.resolve() stays pending.', da: 'Promise.resolve() forbliver afventende.' },
       ],
       answer: 0,
       explanation: {
-        en: 'A handler that returns a promise makes the next promise wait for that promise. Without the return, the chain would continue immediately and the timer would run unobserved.',
-        da: 'En håndtering, der returnerer et løfte, får det næste løfte til at vente på det. Uden return fortsætter kæden med det samme, og timeren kører uden at blive afventet.',
+        en: 'The first handler returns `wait(100)`. A returned promise is adopted: the next promise waits for it to settle before running the handler that logs `done`. Without the `return`, the chain would continue immediately.',
+        da: 'Den første håndtering returnerer `wait(100)`. Et returneret løfte overtages: det næste løfte venter på, at det afgøres, før håndteringen, der logger `done`, kører. Uden `return` ville kæden fortsætte med det samme.',
       },
     }),
     b.bug({
@@ -346,24 +377,27 @@ export const pool: NotePool = {
         da: 'race() vælger kun, hvilket udfald der rapporteres. De langsommere handlinger fortsætter, og en afvisning annullerer heller ikke de andre handlinger.',
       },
     }),
-    b.matrix({
-      slug: 'combining-claims',
-      section: 'Combining promises',
-      prompt: {
-        en: 'Is each statement about the combining methods true or false?',
-        da: 'Er hvert udsagn om kombinationsmetoderne sandt eller falsk?',
-      },
-      rows: [
-        [{ en: 'Promise.all() reports rejection if any input rejects.', da: 'Promise.all() rapporterer afvisning, hvis blot ét input afvises.' }, 0],
-        [{ en: 'Promise.allSettled() waits until every input has settled.', da: 'Promise.allSettled() venter, indtil hvert input er afgjort.' }, 0],
-        [{ en: 'Promise.race() cancels the slower operations.', da: 'Promise.race() annullerer de langsommere handlinger.' }, 1],
-        [{ en: 'A rejection cancels the other operations automatically.', da: 'En afvisning annullerer automatisk de andre handlinger.' }, 1],
-      ],
-      explanation: {
-        en: 'The combining methods only combine outcomes; they do not cancel the operations that lose. Cancelling requires an AbortSignal or similar.',
-        da: 'Kombinationsmetoderne kombinerer kun udfald; de annullerer ikke de handlinger, der taber. Annullering kræver et AbortSignal eller lignende.',
-      },
-    }),
+    {
+      ...b.matrix({
+        slug: 'combining-claims',
+        section: 'Combining promises',
+        prompt: {
+          en: 'Is each statement about the combining methods true or false?',
+          da: 'Er hvert udsagn om kombinationsmetoderne sandt eller falsk?',
+        },
+        rows: [
+          [{ en: 'Promise.all() reports rejection if any input rejects.', da: 'Promise.all() rapporterer afvisning, hvis blot ét input afvises.' }, 0],
+          [{ en: 'Promise.allSettled() waits until every input has settled.', da: 'Promise.allSettled() venter, indtil hvert input er afgjort.' }, 0],
+          [{ en: 'Promise.race() cancels the slower operations.', da: 'Promise.race() annullerer de langsommere handlinger.' }, 1],
+          [{ en: 'A rejection cancels the other operations automatically.', da: 'En afvisning annullerer automatisk de andre handlinger.' }, 1],
+        ],
+        explanation: {
+          en: 'The combining methods only combine outcomes; they do not cancel the operations that lose. Cancelling requires an AbortSignal or similar.',
+          da: 'Kombinationsmetoderne kombinerer kun udfald; de annullerer ikke de handlinger, der taber. Annullering kræver et AbortSignal eller lignende.',
+        },
+      }),
+      retired: true,
+    },
 
     // Promises and the event loop
     b.output({

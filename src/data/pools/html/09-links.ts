@@ -251,7 +251,7 @@ export const pool: NotePool = {
       },
     }),
 
-    b.multi({
+    { ...b.multi({
       slug: 'link-content-rules',
       section: 'Link content and accessible names',
       prompt: {
@@ -269,7 +269,29 @@ export const pool: NotePool = {
         en: 'An anchor can wrap text, images and headings. It cannot contain another link. When an image supplies a link’s name, its `alt` describes the destination or purpose. Important details such as file type and size belong in visible text.',
         da: 'Et a-element kan omgive tekst, billeder og overskrifter. Det må ikke indeholde et andet link. Når et billede giver linket dets navn, beskriver billedets `alt` destinationen eller formålet. Vigtige detaljer som filtype og størrelse hører hjemme i den synlige tekst.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'link-content-rules.v2',
+      section: 'Link content and accessible names',
+      prompt: {
+        en: 'The card below is one link to the exhibition page. Which statements about it are correct? Select all that apply.',
+        da: 'Kortet nedenfor er ét link til udstillingssiden. Hvilke udsagn om det er korrekte? Vælg alle, der passer.',
+      },
+      code: '<a href="exhibition.html">\n    <img src="images/exhibition.jpg" alt="" width="400" height="250">\n    <h2>Summer exhibition</h2>\n</a>',
+      language: 'html',
+      options: [
+        { en: 'The empty alt is appropriate because the visible heading already names the link.', da: 'Den tomme alt er passende, fordi den synlige overskrift allerede navngiver linket.' },
+        { en: 'An anchor may contain a heading and an image, but not another link or button.', da: 'Et a-element må indeholde en overskrift og et billede, men ikke et andet link eller en knap.' },
+        { en: 'The heading must be outside the anchor because headings are not allowed inside links.', da: 'Overskriften skal stå uden for a-elementet, fordi overskrifter ikke må ligge i links.' },
+        { en: 'An image-only link could use alt="" because the image is decorative.', da: 'Et link med kun et billede kan bruge alt="", fordi billedet er dekorativt.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The heading supplies the card link\'s name, so the poster is decorative and alt="" is right. An anchor may wrap headings and images, but it must not contain another link or button. If the image were the link\'s only content, empty alt would leave the link unnamed; the alt would then describe the destination or purpose.',
+        da: 'Overskriften giver kortets link sit navn, så plakaten er dekorativ, og alt="" er rigtigt. Et a-element må omgive overskrifter og billeder, men må ikke indeholde et andet link eller en knap. Hvis billedet var linkets eneste indhold, ville tom alt efterlade linket uden navn; så skulle alt beskrive destinationen eller formålet.',
+      },
     }),
+
     b.single({
       slug: 'decorative-image-in-link',
       section: 'Link content and accessible names',
@@ -386,7 +408,7 @@ export const pool: NotePool = {
     }),
 
     // Downloads and new tabs
-    b.multi({
+    { ...b.multi({
       slug: 'download-and-rel-facts',
       section: 'Downloads and new tabs',
       prompt: {
@@ -404,7 +426,30 @@ export const pool: NotePool = {
         en: 'download can suggest a filename and normally works for same-origin, blob: and data: URLs. Modern browsers imply noopener for target="_blank", but older browsers may not. noreferrer also suppresses the referrer.',
         da: 'download kan foreslå et filnavn og virker normalt for URL’er på samme origin og for blob:- og data:-URL’er. Moderne browsere bruger implicit noopener ved target="_blank", men ældre browsere gør det ikke nødvendigvis. noreferrer skjuler også referrer-oplysningerne.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'download-and-rel-facts.v2',
+      section: 'Downloads and new tabs',
+      prompt: {
+        en: 'The page has the two links below. Which statements about them are correct? Select all that apply.',
+        da: 'Siden har de to links nedenfor. Hvilke udsagn om dem er korrekte? Vælg alle, der passer.',
+      },
+      code: '<a href="files/opening-hours.pdf" download="library-hours.pdf">\n    Download opening hours (PDF, 120 KB)\n</a>\n<a href="https://partner.example" target="_blank" rel="noopener noreferrer">\n    Partner library (opens in a new tab)\n</a>',
+      language: 'html',
+      options: [
+        { en: 'The first link suggests library-hours.pdf as the saved filename.', da: 'Det første link foreslår library-hours.pdf som navnet på den gemte fil.' },
+        { en: 'download renames the file on the server.', da: 'download omdøber filen på serveren.' },
+        { en: 'The second link opens a new browsing context, and noopener prevents window.opener access.', da: 'Det andet link åbner en ny browsing context, og noopener forhindrer adgang via window.opener.' },
+        { en: 'noreferrer also suppresses referrer information.', da: 'noreferrer undertrykker også referrer-oplysninger.' },
+        { en: 'target="_blank" alone guarantees noopener in every browser.', da: 'target="_blank" alene garanterer noopener i alle browsere.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'download suggests a filename for the saved copy and does not touch the server. target="_blank" opens a new browsing context; noopener prevents window.opener access, and noreferrer also suppresses the referrer. Modern browsers imply noopener for _blank, but that is not a guarantee in every browser.',
+        da: 'download foreslår et filnavn til den gemte kopi og rører ikke serveren. target="_blank" åbner en ny browsing context; noopener forhindrer adgang via window.opener, og noreferrer undertrykker også referrer-oplysningerne. Moderne browsere bruger implicit noopener ved _blank, men det er ikke en garanti i alle browsere.',
+      },
     }),
+
     b.single({
       slug: 'download-filename',
       section: 'Downloads and new tabs',
@@ -466,7 +511,7 @@ export const pool: NotePool = {
         da: ':link og :visited beskriver linkets historie med privatlivsbegrænsninger på :visited, mens :hover, :focus-visible og :active beskriver interaktionstilstande, der kan overlappe.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'link-state-facts',
       section: 'Link states',
       prompt: {
@@ -483,7 +528,30 @@ export const pool: NotePool = {
         en: 'Keep a visible keyboard-focus indicator and a non-colour cue such as an underline; the interaction states can overlap, and :visited styling is limited for privacy.',
         da: 'Behold en synlig tastaturfokusindikator og et signal, der ikke kun er farve, fx en understregning; interaktionstilstandene kan overlappe, og :visited-styling er begrænset af privatliv.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'link-state-facts.v2',
+      section: 'Link states',
+      prompt: {
+        en: 'A stylesheet contains the link-state rules below. Which statements about those states are correct? Select all that apply.',
+        da: 'Et stylesheet indeholder nedenstående regler for linktilstande. Hvilke udsagn om tilstandene er korrekte? Vælg alle, der passer.',
+      },
+      code: 'a:link { color: #0b57d0; }\na:visited { color: #6a1b9a; }\na:hover { text-decoration-thickness: 2px; }\na:focus-visible { outline: 3px solid #005fcc; }\na:active { color: #b00020; }',
+      language: 'css',
+      options: [
+        { en: ':visited styling is restricted for privacy reasons.', da: ':visited-styling er begrænset af hensyn til privatliv.' },
+        { en: ':hover, :focus-visible and :active can apply at the same time.', da: ':hover, :focus-visible og :active kan gælde på samme tid.' },
+        { en: 'A link may drop its visible keyboard focus indicator if its colour already stands out.', da: 'Et link må fjerne sin synlige tastaturfokusindikator, hvis farven allerede stikker ud.' },
+        { en: 'Links need a non-colour cue such as an underline.', da: 'Links skal have et signal, der ikke kun er farve, fx en understregning.' },
+        { en: ':link matches a link the user has already visited.', da: ':link matcher et link, brugeren allerede har besøgt.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: ':visited styling is limited for privacy, the interaction states can overlap, and a non-colour cue such as an underline keeps links distinguishable. Keep a visible keyboard focus indicator, and remember that :link matches unvisited links while :visited matches visited ones.',
+        da: ':visited-styling er begrænset af hensyn til privatliv, interaktionstilstandene kan overlappe, og et signal ud over farven, fx en understregning, gør links tydelige. Behold en synlig tastaturfokusindikator, og husk at :link matcher ubesøgte links, mens :visited matcher besøgte.',
+      },
     }),
+
     b.single({
       slug: 'current-page-marker',
       section: 'Link states',

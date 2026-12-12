@@ -1,8 +1,14 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.js.27-async-and-await';
 const b = poolBuilder('web1', noteId, ['web1.fetch-api']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
+const withCode = (question: Question, code: string, language = 'javascript'): Question => ({
+  ...question,
+  material: { id: `${question.id}.code`, type: 'code', language, content: code },
+});
 
 const fakeFetch = (status: number, body: unknown) => {
   const ok = status >= 200 && status < 300;
@@ -47,7 +53,7 @@ export const pool: NotePool = {
         da: 'Uden await holder first og second løfteobjekter, ikke tal. Addition af to objekter konverterer hvert af dem til strengen "[object Promise]", så strengene sættes sammen i stedet for at tallene lægges sammen.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'await-true-false',
       section: '`await`',
       prompt: {
@@ -70,8 +76,26 @@ export const pool: NotePool = {
         en: 'An async function starts synchronously and yields at each await; the page keeps running while it waits, but heavy CPU work on the thread still blocks normally.',
         da: 'En async-funktion starter synkront og giver kontrol tilbage ved hver await; siden kører videre, mens den venter, men tungt CPU-arbejde på tråden blokerer stadig normalt.',
       },
-    }),
-    b.single({
+    })),
+    withCode(b.matrix({
+      slug: 'await-true-false.v2',
+      section: '`await`',
+      prompt: {
+        en: 'The code runs as a classic script. Classify each statement about the order and blocking.',
+        da: 'Koden kører som et klassisk script. Klassificér hvert udsagn om rækkefølgen og blokeringen.',
+      },
+      rows: [
+        [{ en: 'The console prints `C` before `A`.', da: 'Konsollen udskriver `C` før `A`.' }, 0],
+        [{ en: '`A` and `D` print before `B`.', da: '`A` og `D` udskrives før `B`.' }, 0],
+        [{ en: '`await` blocks the whole page until the promise settles.', da: '`await` blokerer hele siden, indtil løftet er opfyldt.' }, 1],
+        [{ en: 'Other synchronous code can run while `run()` is waiting.', da: 'Anden synkron kode kan køre, mens `run()` venter.' }, 0],
+      ],
+      explanation: {
+        en: '`console.log("C")` runs first. Calling `run()` runs its body synchronously: it prints `A` and stops at the first `await`. Control returns to the script, which prints `D`; the pending microtask later prints `B`. The order is C, A, D, B. `await` suspends only `run()`, not the page, though CPU-heavy code would still block.',
+        da: '`console.log("C")` kører først. Kaldet til `run()` kører sin krop synkront: den udskriver `A` og stopper ved det første `await`. Kontrollen vender tilbage til scriptet, som udskriver `D`; den ventende mikrotask udskriver senere `B`. Rækkefølgen er C, A, D, B. `await` suspenderer kun `run()`, ikke siden, men CPU-tung kode ville stadig blokere.',
+      },
+    }), 'async function run() {\n    console.log("A");\n    await Promise.resolve();\n    console.log("B");\n}\n\nconsole.log("C");\nrun();\nconsole.log("D");'),
+    retire(b.single({
       slug: 'page-keeps-running',
       section: '`await`',
       prompt: {
@@ -88,6 +112,32 @@ export const pool: NotePool = {
       explanation: {
         en: 'await suspends the async function, not the page; other code can run while the promise is pending. CPU-heavy code before or after the wait still blocks normally.',
         da: 'await suspenderer async-funktionen, ikke siden; anden kode kan køre, mens løftet er undervejs. CPU-tung kode før eller efter ventetiden blokerer stadig normalt.',
+      },
+    })),
+    b.single({
+      slug: 'page-keeps-running.v2',
+      section: '`await`',
+      prompt: {
+        en: 'Assume `button` is an existing button element. A user clicks it once. What can the rest of the page do during the two-second wait?',
+        da: 'Antag, at `button` er et eksisterende knap-element. En bruger klikker på det én gang. Hvad kan resten af siden gøre i de to sekunder?',
+      },
+      code: 'button.addEventListener("click", async () => {\n    console.log("start");\n    await new Promise((resolve) => setTimeout(resolve, 2000));\n    console.log("done");\n});',
+      options: [
+        {
+          en: 'Continue handling events and rendering; only the listener is suspended at the await.',
+          da: 'Fortsætte med at håndtere hændelser og tegne siden; kun lytteren er suspenderet ved await.',
+        },
+        { en: 'Freeze completely until the promise settles.', da: 'Fryse helt, indtil løftet er opfyldt.' },
+        {
+          en: 'Run timers but block all user events until the listener returns.',
+          da: 'Køre timere, men blokere alle brugerhændelser, indtil lytteren vender tilbage.',
+        },
+        { en: 'Move the wait to a worker thread automatically.', da: 'Flytte ventetiden til en worker-tråd automatisk.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The async listener prints `start`, reaches `await` and yields. The page event loop continues to handle clicks, paint and timers; only this listener’s continuation waits for the promise. CPU-heavy code in the listener would still block the page.',
+        da: 'Den async lytter udskriver `start`, når `await` og giver kontrol tilbage. Sidens event loop fortsætter med at håndtere klik, tegning og timere; kun lytterens fortsættelse venter på løftet. CPU-tung kode i lytteren ville stadig blokere siden.',
       },
     }),
 
@@ -164,7 +214,7 @@ export const pool: NotePool = {
         da: 'Catch-blokken håndterer den afvisning, som await kastede, og returnerer reserveværdien. En vellykket læsning returnerer i stedet dataene, og finally kører i begge forløb.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'try-catch-true-false',
       section: '`try`, `catch`, and `finally`',
       prompt: {
@@ -193,7 +243,25 @@ export const pool: NotePool = {
         en: 'When a promise awaited inside try rejects, await throws and the catch block handles the error. The finally block runs whether the try block succeeds or fails.',
         da: 'Hvis et promise afvises, mens try-blokken afventer det, kaster await en fejl, som catch-blokken håndterer. finally-blokken kører både ved succes og ved fejl.',
       },
-    }),
+    })),
+    withCode(b.matrix({
+      slug: 'try-catch-true-false.v2',
+      section: '`try`, `catch`, and `finally`',
+      prompt: {
+        en: 'The code runs as a classic script. Classify each statement about its output and error handling.',
+        da: 'Koden kører som et klassisk script. Klassificér hvert udsagn om dens output og fejlhåndtering.',
+      },
+      rows: [
+        [{ en: '`caught Offline` is logged.', da: '`caught Offline` logges.' }, 0],
+        [{ en: '`value undefined` is logged before the catch runs.', da: '`value undefined` logges, før catch kører.' }, 1],
+        [{ en: '`finished` is logged after the catch.', da: '`finished` logges efter catch.' }, 0],
+        [{ en: 'The rejection is handled because the promise is awaited inside try.', da: 'Afvisningen håndteres, fordi løftet afventes inde i try.' }, 0],
+      ],
+      explanation: {
+        en: '`await Promise.reject(...)` throws at the await, so the rest of the try block, including the `value` log, is skipped. `catch` logs `caught Offline`, and `finally` logs `finished` on the failure path. The awaited rejection is caught.',
+        da: '`await Promise.reject(...)` kaster ved await, så resten af try-blokken, inklusive `value`-logningen, springes over. `catch` logger `caught Offline`, og `finally` logger `finished` på fejlforløbet. Den afventede afvisning fanges.',
+      },
+    }), 'async function load() {\n    try {\n        const value = await Promise.reject(new Error("Offline"));\n        console.log("value", value);\n    } catch (error) {\n        console.log("caught", error.message);\n    } finally {\n        console.log("finished");\n    }\n}\nload();'),
 
     // Sequential and concurrent operations
     b.output({
@@ -407,7 +475,7 @@ export const pool: NotePool = {
         da: 'fetch giver et Response-objekt ved HTTP-status 404. Egenskaben ok er false, så koden kaster en fejl, og catch logger "HTTP 404".',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'http-error-does-not-reject',
       section: 'Fetching data',
       prompt: {
@@ -428,7 +496,7 @@ export const pool: NotePool = {
         en: 'An HTTP 500 response fulfills the fetch promise and sets response.ok to false. Check response.ok after await to detect an HTTP error status.',
         da: 'Ved HTTP-status 500 bliver fetch-kaldets promise opfyldt med et svar, hvor response.ok er false. Kontrollér response.ok efter await for at opdage en HTTP-fejlstatus.',
       },
-    }),
+    })),
     b.single({
       slug: 'body-parse-separate',
       section: 'Fetching data',
@@ -479,7 +547,7 @@ export const pool: NotePool = {
         da: 'Hændelsessystemet ignorerer det returnerede løfte. En async-lytter skal selv fange sine afvisninger, for eksempel med try/catch inde i lytteren.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'listener-cleanup-pattern',
       section: 'Async event listeners',
       prompt: {
@@ -497,6 +565,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'Disabling before the try prevents double clicks, the awaited call inside try waits for the data, and finally re-enables the button on both paths.',
         da: 'Deaktivering før try forhindrer dobbeltklik, det afventede kald inde i try venter på dataene, og finally aktiverer knappen igen i begge forløb.',
+      },
+    })),
+    b.annotate({
+      slug: 'listener-cleanup-pattern.v2',
+      section: 'Async event listeners',
+      prompt: {
+        en: 'Assume button exists and loadData returns a promise. Label each marked part of the async listener with its job.',
+        da: 'Antag, at button findes, og at loadData returnerer et løfte. Sæt den rigtige betegnelse på hver markeret del af den asynkrone lytter.',
+      },
+      code: 'button.addEventListener("click", async () => {\n    button.disabled = true;\n    try {\n        console.log(await loadData());\n    } catch (error) {\n        console.error(error);\n    } finally {\n        button.disabled = false;\n    }\n});',
+      targets: [
+        { text: 'button.disabled = true;', label: '1' },
+        { text: 'await loadData()', label: '2' },
+        { text: 'finally', label: '3' },
+      ],
+      annotations: [
+        { en: 'Stops a second click while the work runs', da: 'Stopper et ekstra klik, mens arbejdet kører' },
+        { en: 'Waits for the data before using it', da: 'Venter på dataene, før de bruges' },
+        { en: 'Re-enables the button on success and failure', da: 'Aktiverer knappen igen ved både succes og fejl' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Disabling before the try prevents a second click. The awaited call inside try waits for the data before using it. Finally runs on both the success and failure paths, so the button is always re-enabled.',
+        da: 'Deaktivering før try forhindrer et ekstra klik. Det afventede kald inde i try venter på dataene, før de bruges. Finally kører både ved succes og fejl, så knappen altid aktiveres igen.',
       },
     }),
     b.bug({
@@ -530,7 +622,7 @@ export const pool: NotePool = {
         da: 'På øverste niveau i et modul er await tilladt, så value er den opfyldte værdi "Ready".',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'await-permitted-where',
       section: 'Top-level await',
       prompt: {
@@ -547,6 +639,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'await belongs inside async functions or at the top level of a module; the top level of a classic script does not allow it.',
         da: 'await hører hjemme inde i async-funktioner eller på øverste niveau i et modul; øverste niveau i et klassisk script tillader det ikke.',
+      },
+    })),
+    b.single({
+      slug: 'await-permitted-where.v2',
+      section: 'Top-level await',
+      prompt: {
+        en: 'The inline script is a classic script. Why does the page fail with a SyntaxError?',
+        da: 'Det inline script er et klassisk script. Hvorfor fejler siden med en SyntaxError?',
+      },
+      code: '<script>\n    const value = await Promise.resolve(42);\n</script>',
+      language: 'html',
+      options: [
+        {
+          en: '`await` is only allowed inside an async function or at the top level of a module.',
+          da: '`await` er kun tilladt inde i en async-funktion eller på øverste niveau i et modul.',
+        },
+        { en: '`Promise.resolve` is unavailable in a classic script.', da: '`Promise.resolve` er utilgængelig i et klassisk script.' },
+        { en: '`const` cannot be used at the top level of a script.', da: '`const` kan ikke bruges på øverste niveau i et script.' },
+        { en: 'The script needs the `defer` attribute.', da: 'Scriptet kræver attributten `defer`.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A classic script’s top level is not an async context, so `await` is a syntax error there. Wrap the statement in an async function or use `<script type="module">`, where top-level await is allowed.',
+        da: 'Et klassisk scripts øverste niveau er ikke en async-kontekst, så `await` er en syntaksfejl der. Pak sætningen ind i en async-funktion, eller brug `<script type="module">`, hvor top-level await er tilladt.',
       },
     }),
   ],

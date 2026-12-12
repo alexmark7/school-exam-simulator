@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.23-design-systems';
 const b = poolBuilder('web1', noteId, ['web1.web-design-ux']);
 
@@ -106,8 +108,8 @@ export const pool: NotePool = {
       slug: 'state-claims',
       section: 'Components and States',
       prompt: {
-        en: 'Is each statement about component states true or false?',
-        da: 'Er hvert udsagn om komponenttilstande sandt eller falsk?',
+        en: 'A team is auditing its button component. Are these statements about the component’s states true or false?',
+        da: 'Et team reviderer sin knapkomponent. Er disse udsagn om komponentens tilstande sande eller falske?',
       },
       rows: [
         [{ en: 'A component is fully described by its default appearance.', da: 'En komponent er fuldt beskrevet af sit standardudseende.' }, 1],
@@ -116,8 +118,8 @@ export const pool: NotePool = {
         [{ en: 'A selected state is handled by the browser and never needs styling.', da: 'En valgt tilstand håndteres af browseren og behøver aldrig styling.' }, 1],
       ],
       explanation: {
-        en: 'A component includes more than its default appearance: focus, disabled, error, loading and selected states may each need definitions, and :disabled often also sets cursor: not-allowed.',
-        da: 'En komponent består af mere end sit standardudseende: fokus, deaktiveret, fejl, indlæsning og valgt kan hver især kræve definitioner, og :disabled sætter ofte også cursor: not-allowed.',
+        en: 'The button needs more than its default look: focus, disabled, error, loading and selected states may each need definitions, and :disabled often also sets cursor: not-allowed.',
+        da: 'Knappen behøver mere end sit standardudseende: fokus, deaktiveret, fejl, indlæsning og valgt kan hver især kræve definitioner, og :disabled sætter ofte også cursor: not-allowed.',
       },
     }),
     b.single({
@@ -147,8 +149,8 @@ export const pool: NotePool = {
       slug: 'style-guide-or-system',
       section: 'Style Guide versus Design System',
       prompt: {
-        en: 'Sort each item: does a style guide document it, or does a design system add it beyond a style guide?',
-        da: 'Sortér hvert punkt efter, om det er kerneindhold i en style guide, eller noget et designsystem tilføjer oveni.',
+        en: 'A team is deciding whether its documentation is a style guide or a design system. Sort each item by whether it is core style-guide content or something a design system adds.',
+        da: 'Et team vurderer, om deres dokumentation er en style guide eller et designsystem. Sortér hvert punkt efter, om det er kerneindhold i en style guide, eller noget et designsystem tilføjer.',
       },
       categories: [
         { en: 'Core style-guide content', da: 'Kerneindhold i en style guide' },
@@ -163,8 +165,8 @@ export const pool: NotePool = {
         [{ en: 'Rules for maintaining the system', da: 'Regler for at vedligeholde systemet' }, 1],
       ],
       explanation: {
-        en: 'A style guide documents presentation rules such as colours and typography. A design system can also include implemented components, interaction patterns, accessibility behaviour, usage guidance and maintenance rules.',
-        da: 'En style guide dokumenterer præsentationsregler som farver og typografi. Et designsystem kan også rumme implementerede komponenter, interaktionsmønstre, tilgængelighedsadfærd, brugsvejledning og vedligeholdelsesregler.',
+        en: 'A style guide documents presentation rules such as colours and typography. A design system can also include implemented components, interaction patterns, accessibility behaviour, usage guidance and maintenance rules; the two items left in the first category are exactly those presentation rules.',
+        da: 'En style guide dokumenterer præsentationsregler som farver og typografi. Et designsystem kan også rumme implementerede komponenter, interaktionsmønstre, tilgængelighedsadfærd, brugsvejledning og vedligeholdelsesregler; de to punkter i første kategori er netop disse præsentationsregler.',
       },
     }),
     b.single({
@@ -186,7 +188,7 @@ export const pool: NotePool = {
         da: 'Farver og typografi er præsentationsregler, netop hvad en style guide dokumenterer. De implementerede komponenter og vejledningen hører til designsystemet omkring den.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'why-tokens',
       section: 'Style Guide versus Design System',
       prompt: {
@@ -204,6 +206,39 @@ export const pool: NotePool = {
         en: 'Tokens are reusable named values for colours, spacing and radii alike; sharing them is what keeps the interface consistent when a value changes.',
         da: 'Tokens er genbrugelige, navngivne værdier for både farver, afstande og radius; at dele dem er det, der holder grænsefladen konsistent, når en værdi ændres.',
       },
+    })),
+    b.single({
+      slug: 'why-tokens-v2',
+      section: 'Style Guide versus Design System',
+      prompt: {
+        en: 'The team changes --space-medium from 1rem to 1.5rem in :root. Why do both buttons that use the token update without editing their own rules?',
+        da: 'Teamet ændrer --space-medium fra 1rem til 1.5rem i :root. Hvorfor opdateres begge knapper, der bruger tokenet, uden at deres egne regler redigeres?',
+      },
+      code: ':root {\n  --colour-primary: #1d4ed8;\n  --space-medium: 1rem;\n}\n\n.button {\n  background: var(--colour-primary);\n  padding: var(--space-medium);\n}\n\n.button-secondary {\n  background: white;\n  color: var(--colour-primary);\n  padding: var(--space-medium);\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'The components reference the token with var(), so one change reaches every user of it.',
+          da: 'Komponenterne refererer til tokenet med var(), så én ændring når alle, der bruger det.',
+        },
+        {
+          en: 'Custom properties make the browser render the page faster.',
+          da: 'Custom properties får browseren til at rendere siden hurtigere.',
+        },
+        {
+          en: 'Browsers only style elements whose rules use var().',
+          da: 'Browsere styleger kun elementer, hvis regler bruger var().',
+        },
+        {
+          en: 'Tokens only work for colours; spacing must be repeated literally.',
+          da: 'Tokens virker kun til farver; afstande skal gentages som faste værdier.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Tokens are reusable named values for colours, spacing and radii alike. Both rules read --space-medium through var(), so changing the token updates the computed padding in both components and keeps them consistent. The other options confuse tokens with performance or limit them to colour.',
+        da: 'Tokens er genbrugelige, navngivne værdier for både farver, afstande og radius. Begge regler læser --space-medium gennem var(), så en ændring af tokenet opdaterer den beregnede padding i begge komponenter og holder dem konsistente. De øvrige valg forveksler tokens med ydeevne eller begrænser dem til farve.',
+      },
     }),
 
     // Libraries and Frameworks
@@ -211,8 +246,8 @@ export const pool: NotePool = {
       slug: 'framework-roles',
       section: 'Libraries and Frameworks',
       prompt: {
-        en: 'Sort each name by what it primarily provides.',
-        da: 'Sortér hvert navn efter, hvad det primært giver.',
+        en: 'A team is choosing a UI approach. Sort each name by what it primarily provides.',
+        da: 'Et team vælger en UI-tilgang. Sortér hvert navn efter, hvad det primært leverer.',
       },
       categories: [
         { en: 'A design system', da: 'Et designsystem' },
@@ -226,8 +261,8 @@ export const pool: NotePool = {
         [{ en: 'Tailwind', da: 'Tailwind' }, 2],
       ],
       explanation: {
-        en: 'Material Design is a design system. Material UI and Bootstrap provide reusable interface components. Tailwind primarily provides utility classes.',
-        da: 'Material Design er et designsystem. Material UI og Bootstrap leverer genbrugelige interface-komponenter. Tailwind leverer primært utility-klasser.',
+        en: 'Material Design is the design-system reference. Material UI and Bootstrap give the team ready-made interface components. Tailwind gives utility classes, so the team still has to assemble and own the components.',
+        da: 'Material Design er reference-designsystemet. Material UI og Bootstrap giver teamet færdige interface-komponenter. Tailwind giver utility-klasser, så teamet stadig selv skal sammensætte og eje komponenterne.',
       },
     }),
     b.single({

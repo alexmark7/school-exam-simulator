@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.16-debugging';
 const b = poolBuilder('web1', noteId, ['web1.web-foundations']);
@@ -11,6 +14,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'string-concatenation-diagnosis',
       section: 'Console methods',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'const width = "5";\nconst height = 2;\nconsole.log(width + height);\nconsole.log(typeof width);',
       options: ['52\nstring', '7\nstring', '52\nnumber', 'NaN\nstring'],
       answer: 0,
@@ -19,7 +26,7 @@ export const pool: NotePool = {
         da: 'Strengen til venstre får + til at sammenkæde, så resultatet er teksten "52". typeof width bekræfter, at width er en streng, hvilket peger på den manglende konvertering.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'console-methods-roles',
       section: 'Console methods',
       prompt: {
@@ -38,8 +45,29 @@ export const pool: NotePool = {
         en: 'console.table renders tabular data, warning and error messages have their own levels, and labels make output readable. Logging does not pause execution or serialise values to JSON.',
         da: 'console.table viser tabeldata, advarsler og fejl har deres egne niveauer, og mærkater gør output læsbart. Logning pauserer ikke programmet og serialiserer ikke værdier til JSON.',
       },
+    })),
+    b.multi({
+      slug: 'console-methods-output',
+      section: 'Console methods',
+      prompt: {
+        en: 'A student runs this in the browser console. Which statements about the output are true? Select all that apply.',
+        da: 'En studerende kører dette i browserens konsol. Hvilke udsagn om outputtet er sande? Vælg alle, der passer.',
+      },
+      code: 'const prices = [10, 20, 30];\nconsole.log("Prices:", prices);\nconsole.table(prices);\nconsole.warn("A value needs attention");\nconsole.error("An operation failed");',
+      options: [
+        { en: 'The first log shows the label Prices: followed by the array.', da: 'Den første log viser mærkatet Prices: efterfulgt af arrayet.' },
+        { en: 'console.table(prices) shows the three prices as a table.', da: 'console.table(prices) viser de tre priser som en tabel.' },
+        { en: 'The warning and error entries have their own levels and can be filtered separately.', da: 'Advarsler og fejl har deres egne niveauer og kan filtreres separat.' },
+        { en: 'console.log pauses execution on that line.', da: 'console.log pauserer kørslen på den linje.' },
+        { en: 'console.log converts the array to a JSON string before displaying it.', da: 'console.log laver arrayet om til en JSON-streng, før det vises.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The label identifies the value, console.table renders the array in tabular form, and warn and error use separate console levels. Logging does not pause execution or JSON-stringify the array; the console displays the live array.',
+        da: 'Mærkatet identificerer værdien, console.table viser arrayet i tabelform, og warn og error bruger separate konsol-niveauer. Logning pauserer ikke kørslen og laver ikke arrayet om til en JSON-streng; konsollen viser det levende array.',
+      },
     }),
-    b.single({
+    retire(b.single({
       slug: 'live-object-display',
       section: 'Console methods',
       prompt: {
@@ -56,6 +84,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Some consoles read the properties when you expand the object, so you see later changes. To see the earlier value, log the property itself if it is a primitive, or log a suitable copy.',
         da: 'Nogle konsoller læser egenskaberne, når du folder objektet ud. Derfor ser du senere ændringer. Log selve egenskaben, hvis den har en primitiv værdi, eller log en passende kopi.',
+      },
+    })),
+    b.single({
+      slug: 'live-object-value',
+      section: 'Console methods',
+      prompt: {
+        en: 'The console entry is expanded after the assignment runs. What does the expanded object show for role, and what would console.log(user.role) have shown if it ran before the assignment?',
+        da: 'Den loggede post foldes ud, efter tildelingen er kørt. Hvad viser det udvidede objekt for role, og hvad ville console.log(user.role) have vist, hvis det kørte før tildelingen?',
+      },
+      code: 'const user = { name: "Ada", role: "student" };\nconsole.log(user);\nuser.role = "admin";',
+      options: [
+        { en: 'It shows admin; the earlier log would have shown student.', da: 'Det viser admin; den tidligere log ville have vist student.' },
+        { en: 'It shows student; the earlier log would have shown admin.', da: 'Det viser student; den tidligere log ville have vist admin.' },
+        { en: 'It shows admin; the earlier log would have shown admin.', da: 'Det viser admin; den tidligere log ville have vist admin.' },
+        { en: 'It shows student; the earlier log would have shown student.', da: 'Det viser student; den tidligere log ville have vist student.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Many consoles preview the live object and read its properties when it is expanded, so role shows admin. A primitive logged before the assignment would have shown student. Log a property or a copy when the value at log time matters.',
+        da: 'Mange konsoller viser det levende objekt og læser egenskaberne, når det foldes ud, så role vises som admin. En primitiv værdi logget før tildelingen ville have vist student. Log en egenskab eller en kopi, når værdien på log-tidspunktet er vigtig.',
       },
     }),
 
@@ -79,7 +127,7 @@ export const pool: NotePool = {
         da: 'Et betinget breakpoint pauserer kun, når quantity < 0, så debuggeren stopper ved den interessante iteration. Et ubetinget breakpoint ville stoppe ved hver gennemløb.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'debugger-statement',
       section: 'Breakpoints',
       prompt: {
@@ -96,6 +144,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'debugger; asks an active debugger to pause there, like a breakpoint set in the source. If no debugger is active, it has no effect.',
         da: 'debugger; beder en aktiv debugger om at pausere der, som et breakpoint sat i kilden. Hvis ingen debugger er aktiv, har den ingen effekt.',
+      },
+    })),
+    b.single({
+      slug: 'debugger-pause',
+      section: 'Breakpoints',
+      prompt: {
+        en: 'DevTools is open on the Sources panel. Where does execution pause, and what is result at that point?',
+        da: 'DevTools er åbent på Sources-panelet. Hvor pauserer kørslen, og hvad er result på det tidspunkt?',
+      },
+      code: 'function total(price, quantity) {\n  const result = price * quantity;\n  debugger;\n  return result;\n}\ntotal(10, 3);',
+      options: [
+        { en: 'On the debugger; line, with result = 30.', da: 'På debugger-linjen, hvor result = 30.' },
+        { en: 'On the return result; line, with result = 30.', da: 'På return-linjen, hvor result = 30.' },
+        { en: 'It throws a SyntaxError before running.', da: 'Den kaster en SyntaxError, før den kører.' },
+        { en: 'It prints the call stack and continues.', da: 'Den udskriver kaldstakken og fortsætter.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The debugger statement requests a pause at that line when DevTools is open. The preceding const result = price * quantity has already run, so result is 30. Without an active debugger, debugger has no effect.',
+        da: 'Debugger-sætningen anmoder om en pause på den linje, når DevTools er åbent. Den foregående const result = price * quantity er allerede kørt, så result er 30. Uden en aktiv debugger har debugger ingen effekt.',
       },
     }),
     b.single({
@@ -156,7 +224,7 @@ export const pool: NotePool = {
         da: 'Kaldstakken viser de aktive kald. Når du vælger en frame, vises den funktions lokale scope, så en frame for den kaldende funktion afslører de værdier, den sendte med eller selv har.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'watch-expressions',
       section: 'Stepping and the call stack',
       prompt: {
@@ -174,13 +242,33 @@ export const pool: NotePool = {
         en: 'A watch expression is evaluated and shown each time execution pauses, so you can follow a value across steps without editing the code.',
         da: 'Et watch-udtryk evalueres og vises, hver gang kørslen pauserer, så du kan følge en værdi gennem skridtene uden at ændre koden.',
       },
+    })),
+    b.single({
+      slug: 'watch-value-across-step',
+      section: 'Stepping and the call stack',
+      prompt: {
+        en: 'You pause on the line total = total + 5; and add a watch expression for total. You then step over that line. What does the watch show before and after the step?',
+        da: 'Du pauserer på linjen total = total + 5; og tilføjer et watch-udtryk for total. Derefter bruger du Step over på linjen. Hvad viser watch-udtrykket før og efter skridtet?',
+      },
+      code: 'function calculate(price, quantity) {\n  let total = price * quantity;\n  total = total + 5;\n  return total;\n}\ncalculate(10, 3);',
+      options: [
+        { en: '30 before, 35 after.', da: '30 før, 35 efter.' },
+        { en: '35 before, 30 after.', da: '35 før, 30 efter.' },
+        { en: '30 before, 30 after.', da: '30 før, 30 efter.' },
+        { en: 'Nothing until the function returns.', da: 'Intet før funktionen returnerer.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Before the assignment runs, total is price * quantity = 30. Stepping over executes total + 5, so the next pause shows 35. A watch expression is evaluated at each pause.',
+        da: 'Før tildelingen kører, er total price * quantity = 30. Når du går over linjen, udføres total + 5, så den næste pause viser 35. Et watch-udtryk evalueres ved hver pause.',
+      },
     }),
     b.single({
       slug: 'step-over-hides-helper',
       section: 'Stepping and the call stack',
       prompt: {
         en: 'You are paused on the line const total = calculate(10, 3); and want to inspect the local variables inside calculate. Which debugger action do you use?',
-        da: 'Kørslen er sat på pause på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?',
+        da: 'Du har sat kørslen på pause på linjen const total = calculate(10, 3); og vil undersøge de lokale variabler inde i calculate. Hvilken debugger-handling bruger du?',
       },
       code: 'const total = calculate(10, 3);',
       options: [
@@ -201,8 +289,8 @@ export const pool: NotePool = {
       slug: 'error-type-causes',
       section: 'Error types and stack traces',
       prompt: {
-        en: 'Assume JSON with a trailing comma is passed to JSON.parse(), and a misspelled function name is undeclared. Sort each situation into the error type it typically produces.',
-        da: 'Antag, at JSON med et afsluttende komma sendes til JSON.parse(), og at et fejlstavet funktionsnavn ikke er deklareret. Sortér hver situation i den fejltype, den typisk giver.',
+        en: 'Each situation occurs while a page is running. Sort each situation into the error type it typically produces.',
+        da: 'Hver situation opstår, mens en side kører. Sortér hver situation i den fejltype, den typisk giver.',
       },
       categories: [
         { en: 'SyntaxError', da: 'SyntaxError' },
@@ -241,7 +329,7 @@ export const pool: NotePool = {
         da: 'Den første frame er den fejlende handling. Framene nedenunder viser, hvordan den blev nået: main kaldte load, som kaldte renderUser.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'syntax-error-blocks-script',
       section: 'Error types and stack traces',
       prompt: {
@@ -259,8 +347,29 @@ export const pool: NotePool = {
         en: 'The engine cannot finish parsing the script, so none of it runs. Other scripts may still run.',
         da: 'Motoren kan ikke fortolke hele scriptet, så ingen del af det kører. Andre scripts kan stadig køre.',
       },
-    }),
+    })),
     b.single({
+      slug: 'syntax-error-prevents-execution',
+      section: 'Error types and stack traces',
+      prompt: {
+        en: 'The browser loads this classic script. What appears in the console?',
+        da: 'Browseren indlæser dette klassiske script. Hvad vises i konsollen?',
+      },
+      code: '<script>\n  console.log("start");\n  function broken( {\n    return 1;\n  }\n  console.log("end");\n</script>',
+      language: 'html',
+      options: [
+        { en: 'Only a SyntaxError; neither start nor end is logged.', da: 'Kun en SyntaxError; hverken start eller end logges.' },
+        { en: 'start, then a SyntaxError; the lines before the broken function run.', da: 'start, derefter en SyntaxError; linjerne før den fejlende funktion kører.' },
+        { en: 'start and end; only the broken function is skipped.', da: 'start og end; kun den fejlende funktion springes over.' },
+        { en: 'end only; the parser recovers from the error.', da: 'Kun end; parseren kommer sig over fejlen.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The engine must parse the whole classic script before running it. The syntax error in the function declaration stops parsing, so no statement in this script executes; the console reports the SyntaxError.',
+        da: 'Motoren skal parse hele det klassiske script, før det kører. Syntaksfejlen i funktionsdeklarationen stopper parsingen, så ingen sætning i scriptet udføres; konsollen rapporterer SyntaxError.',
+      },
+    }),
+    retire(b.single({
       slug: 'range-error-stack',
       section: 'Error types and stack traces',
       prompt: {
@@ -278,7 +387,7 @@ export const pool: NotePool = {
         en: 'Each nested call uses call stack space. When Chrome reaches its stack limit, it throws a RangeError.',
         da: 'Hvert indlejret kald bruger plads på kaldstakken. Når Chrome når grænsen for stakken, giver den en RangeError.',
       },
-    }),
+    })),
 
     // Throwing and catching errors
     b.output({
@@ -292,7 +401,7 @@ export const pool: NotePool = {
         da: 'divide kaster, før den returnerer, så try stopper og catch kører. error.message er kun beskedteksten uden Error:-præfikset, som et helt fejlobjekt ville vise.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'finally-runs-after-catch',
       section: 'Throwing and catching errors',
       prompt: {
@@ -309,6 +418,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'finally runs when execution leaves the try statement, whether the code succeeds, throws or returns early. catch runs only to handle an exception from try.',
         da: 'finally kører, når programmet forlader try-sætningen, uanset om koden lykkes, giver en fejl eller returnerer tidligt. catch kører kun for at håndtere en undtagelse fra try.',
+      },
+    })),
+    b.output({
+      slug: 'finally-order-trace',
+      section: 'Throwing and catching errors',
+      prompt: {
+        en: 'Give all four lines in order.',
+        da: 'Giv alle fire linjer i rækkefølge.',
+      },
+      code: 'function load() {\n  try {\n    console.log("try");\n    throw new Error("fail");\n  } catch (error) {\n    console.log("catch");\n  } finally {\n    console.log("finally");\n  }\n  console.log("after");\n}\nload();',
+      options: ['try\ncatch\nfinally\nafter', 'try\nfinally\nafter', 'try\ncatch\nafter', 'catch\nfinally\nafter'],
+      answer: 0,
+      explanation: {
+        en: 'The throw leaves the try block and enters catch, which logs catch. The finally block still runs and logs finally, and execution then continues after the try statement and logs after.',
+        da: 'Throw forlader try-blokken og går ind i catch, som logger catch. finally-blokken kører stadig og logger finally, og derefter fortsætter kørslen efter try-sætningen og logger after.',
       },
     }),
     b.bug({
@@ -384,7 +508,7 @@ export const pool: NotePool = {
         da: 'Den synkrone try er afsluttet, før callbacken kører. En fejl, der kastes senere i timeren, fanges ikke af en omgivende try; håndter den inde i callbacken.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'async-rethrows-to-caller',
       section: 'Asynchronous errors',
       prompt: {
@@ -401,6 +525,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'An async function returns a promise. Rethrowing rejects that promise, so the caller must await it inside try/catch or attach .catch(); logging alone does not handle it.',
         da: 'En async-funktion returnerer et løfte. At kaste videre afviser løftet, så den funktion, der kalder loadData, skal afvente det i try/catch eller tilknytte .catch(); logning alene håndterer det ikke.',
+      },
+    })),
+    b.output({
+      slug: 'async-rethrow-caller-trace',
+      section: 'Asynchronous errors',
+      prompt: {
+        en: 'Give both lines in order.',
+        da: 'Giv begge linjer i rækkefølge.',
+      },
+      code: 'async function loadData() {\n  try {\n    throw new Error("offline");\n  } catch (error) {\n    console.log("inside:", error.message);\n    throw error;\n  }\n}\n\nloadData()\n  .then(() => console.log("ok"))\n  .catch(error => console.log("caller:", error.message));',
+      options: ['inside: offline\ncaller: offline', 'inside: offline', 'caller: offline', 'ok\ncaller: offline'],
+      answer: 0,
+      explanation: {
+        en: 'loadData logs inside: offline and then rethrows, which rejects its returned promise. The caller has no success path here, so its catch logs caller: offline; logging inside loadData did not handle the error.',
+        da: 'loadData logger inside: offline og kaster derefter fejlen videre, hvilket afviser det returnerede løfte. Kalderen har ingen succesvej her, så dens catch logger caller: offline; logningen inde i loadData håndterede ikke fejlen.',
       },
     }),
     b.bug({
@@ -438,7 +577,7 @@ export const pool: NotePool = {
         da: 'Network-panelet viser anmodningens URL, status, svarheadere og svarindhold. Et 200 med et uventet svarindhold peger på et felt- eller parseproblem; et 404 eller 500 peger på selve anmodningen.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'fetch-status-facts',
       section: 'Network responses',
       prompt: {
@@ -454,6 +593,24 @@ export const pool: NotePool = {
       explanation: {
         en: '`fetch()` still returns a response for an HTTP error status. `response.ok` is true only for 200 through 299. Use the Network panel to inspect the status and body when the request or JSON parsing fails.',
         da: '`fetch()` leverer også et svar ved en HTTP-fejlstatus. `response.ok` er kun `true` for statuskoder fra 200 til 299. Brug Network-panelet til at se statuskoden og svarets indhold, hvis anmodningen eller fortolkningen af JSON mislykkes.',
+      },
+    })),
+    b.matrix({
+      slug: 'fetch-status-matrix',
+      section: 'Network responses',
+      prompt: {
+        en: 'Is each statement about fetch, HTTP status and JSON parsing true or false?',
+        da: 'Er hvert udsagn om fetch, HTTP-status og JSON-parsing sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'fetch() rejects automatically when the response has status 404.', da: 'fetch() afviser automatisk, når svaret har status 404.' }, 1],
+        [{ en: 'response.ok is true for status codes from 200 to 299.', da: '`response.ok` er `true` for statuskoder fra 200 til 299.' }, 0],
+        [{ en: 'The Network panel can show the response body of a request.', da: 'Network-panelet kan vise svarindholdet for en anmodning.' }, 0],
+        [{ en: 'A malformed JSON body is the same problem as a 500 status.', da: 'Et ugyldigt JSON-svarindhold er det samme problem som en 500-status.' }, 1],
+      ],
+      explanation: {
+        en: 'fetch() still returns a response for an HTTP error status, so 404 does not reject by itself. response.ok is true for status codes from 200 to 299. The Network panel can show the status and response body. A malformed JSON body is a parsing error, not an HTTP 500 status.',
+        da: 'fetch() leverer også et svar ved en HTTP-fejlstatus, så 404 afviser ikke i sig selv. response.ok er true for statuskoder fra 200 til 299. Network-panelet kan vise statuskoden og svarets indhold. Et ugyldigt JSON-svarindhold er en parsefejl, ikke en HTTP 500-status.',
       },
     }),
     b.single({

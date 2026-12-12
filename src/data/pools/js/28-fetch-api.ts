@@ -1,14 +1,20 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.js.28-fetch-api';
 const b = poolBuilder('web1', noteId, ['web1.fetch-api']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
+const withCode = (question: Question, code: string, language = 'javascript'): Question => ({
+  ...question,
+  material: { id: `${question.id}.code`, type: 'code', language, content: code },
+});
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // The `Response` object
-    b.matrix({
+    retire(b.matrix({
       slug: 'response-members',
       section: 'The `Response` object',
       prompt: {
@@ -25,7 +31,25 @@ export const pool: NotePool = {
         en: 'ok is true for 200–299 and status is the numeric code. json() returns a promise, so it must be awaited. url is the final URL after redirects.',
         da: '`ok` er `true` ved status 200–299, og `status` er den numeriske statuskode. `json()` returnerer et løfte. `url` er den endelige URL efter omdirigeringer.',
       },
-    }),
+    })),
+    withCode(b.matrix({
+      slug: 'response-members.v2',
+      section: 'The `Response` object',
+      prompt: {
+        en: 'Assume this code runs inside an async function and the server answers 200 with a JSON body. Classify each statement about `response`.',
+        da: 'Antag, at koden kører inde i en async-funktion, og at serveren svarer 200 med et JSON-svarindhold. Klassificér hvert udsagn om `response`.',
+      },
+      rows: [
+        [{ en: '`response.ok` is true.', da: '`response.ok` er true.' }, 0],
+        [{ en: '`response.status` is 200.', da: '`response.status` er 200.' }, 0],
+        [{ en: '`response.json()` returns the parsed value directly.', da: '`response.json()` returnerer den parsede værdi direkte.' }, 1],
+        [{ en: '`response.url` is the final URL after redirects.', da: '`response.url` er den endelige URL efter omdirigeringer.' }, 0],
+      ],
+      explanation: {
+        en: 'For a 200 response, `ok` is true and `status` is the number 200. `response.json()` returns a promise for the parsed body, so it still has to be awaited. `response.url` is the final URL after redirects.',
+        da: 'For et 200-svar er `ok` true, og `status` er tallet 200. `response.json()` returnerer et løfte om det parsede svarindhold, så det skal stadig afventes. `response.url` er den endelige URL efter omdirigeringer.',
+      },
+    }), 'const response = await fetch("/data.json");'),
     {
       ...b.single({
         slug: 'body-read-once',
@@ -54,8 +78,8 @@ export const pool: NotePool = {
       section: 'The `Response` object',
       code: 'const response = await fetch("/data.json");\nconst text = await response.text();\nconst data = await response.json();',
       prompt: {
-        en: 'response.text() has consumed the response body. What happens when response.json() is called next?',
-        da: 'response.text() har forbrugt svarindholdet. Hvad sker der, når response.json() kaldes bagefter?',
+        en: 'Assume this code runs inside an async function. response.text() has consumed the response body. What happens when response.json() is called next?',
+        da: 'Antag, at koden kører inde i en async-funktion. response.text() har forbrugt svarindholdet. Hvad sker der, når response.json() kaldes bagefter?',
       },
       options: [
         { en: 'Its promise rejects with a TypeError because the body has already been consumed.', da: 'Dens promise afvises med en TypeError, fordi svarindholdet allerede er forbrugt.' },
@@ -65,8 +89,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A Response body is a single-use stream. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
-        da: 'Et Response-objekts svarindhold er en stream, der kun kan bruges én gang. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
+        en: 'A Response body is a single-use stream. After response.text() consumes it, response.json() rejects with a TypeError because the body has already been read. Choose one reader, parse the text yourself, or clone the response before consuming it twice.',
+        da: 'Et Response-objekts svarindhold er en stream, der kun kan bruges én gang. Efter response.text() har forbrugt det, afvises response.json() med en TypeError, fordi svarindholdet allerede er læst. Vælg én læser, parse selv teksten, eller klon svaret, før det forbruges to gange.',
       },
     }),
     b.match({
@@ -106,7 +130,7 @@ export const pool: NotePool = {
         da: 'ok er true præcis for 2xx-intervallet. En 304 eller 404 er ikke ok, selv om begge er almindelige HTTP-udfald.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'statustext-can-be-empty',
       section: 'The `Response` object',
       prompt: {
@@ -124,6 +148,26 @@ export const pool: NotePool = {
         en: 'statusText is the status text of the response, and it can be empty; the number itself is response.status.',
         da: 'statusText er svarets statustekst, og den kan være tom; tallet selv er response.status.',
       },
+    })),
+    b.single({
+      slug: 'statustext-can-be-empty.v2',
+      section: 'The `Response` object',
+      prompt: {
+        en: 'What is logged?',
+        da: 'Hvad bliver logget?',
+      },
+      code: 'const response = new Response(null, { status: 204 });\nconsole.log(response.status);\nconsole.log(response.statusText);',
+      options: [
+        { en: '204, then an empty string', da: '204, derefter en tom streng' },
+        { en: '204, then No Content', da: '204, derefter No Content' },
+        { en: '204, then 204', da: '204, derefter 204' },
+        { en: '204, then null', da: '204, derefter null' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`response.status` is the number 204. `response.statusText` is separate text and defaults to an empty string here; “No Content” is not supplied automatically. Empty status text is also normal in HTTP/2 responses.',
+        da: '`response.status` er tallet 204. `response.statusText` er separat tekst og er her som standard en tom streng; “No Content” leveres ikke automatisk. Tom statustekst er også normalt i HTTP/2-svar.',
+      },
     }),
 
     // HTTP errors and rejected requests
@@ -132,8 +176,8 @@ export const pool: NotePool = {
       section: 'HTTP errors and rejected requests',
       code: 'const response = await fetch("/missing.json");\nconsole.log(response.status, response.ok);',
       prompt: {
-        en: 'The server answers 404 Not Found. What happens?',
-        da: 'Serveren svarer 404 Not Found. Hvad sker der?',
+        en: 'Assume this code runs inside an async function. The server answers 404 Not Found. What happens?',
+        da: 'Antag, at koden kører inde i en async-funktion. Serveren svarer 404 Not Found. Hvad sker der?',
       },
       options: [
         { en: 'fetch resolves; 404 and false are logged.', da: 'fetch opfyldes; 404 og false bliver logget.' },
@@ -245,8 +289,8 @@ export const pool: NotePool = {
       slug: 'chain-vs-await-equivalent',
       section: 'Promise-chain syntax',
       prompt: {
-        en: 'Which async/await version performs the same steps as the chain below?',
-        da: 'Hvilken async/await-version udfører de samme trin som kæden nedenfor?',
+        en: 'Inside an async function, which async/await version performs the same steps as the chain below?',
+        da: 'Inde i en async-funktion, hvilken async/await-version udfører de samme trin som kæden nedenfor?',
       },
       code: 'fetch("/products.json")\n    .then((response) => response.json())\n    .then((data) => console.log(data));',
       options: [
@@ -465,8 +509,8 @@ export const pool: NotePool = {
       slug: 'relative-url-base',
       section: 'Relative URLs and HTML responses',
       prompt: {
-        en: 'A script in /js/app/main.js calls fetch("data.json"). What is the request resolved against?',
-        da: 'Et script i /js/app/main.js kalder fetch("data.json"). Hvad tolkes den relative URL ud fra?',
+        en: 'A script at /js/app/main.js runs on the page /shop/index.html and calls fetch("data.json"). What is the request resolved against?',
+        da: 'Et script på /js/app/main.js kører på siden /shop/index.html og kalder fetch("data.json"). Hvad tolkes den relative URL ud fra?',
       },
       options: [
         { en: 'The document’s base URL, not the script file’s location', da: 'Dokumentets base-URL, ikke scriptfilens placering' },
@@ -476,8 +520,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Relative URLs resolve against the document base URL. For a page at /shop/index.html, data.json means /shop/data.json regardless of where the script lives.',
-        da: 'Relative URL’er tolkes ud fra dokumentets base-URL. For en side på /shop/index.html betyder data.json /shop/data.json, uanset hvor scriptet ligger.',
+        en: 'Relative URLs resolve against the document base URL, not the script file’s location. The page is /shop/index.html, so fetch("data.json") requests /shop/data.json; the script folder /js/app/ does not matter.',
+        da: 'Relative URL’er tolkes ud fra dokumentets base-URL, ikke scriptfilens placering. Siden er /shop/index.html, så fetch("data.json") anmoder om /shop/data.json; scriptmappen /js/app/ er uden betydning.',
       },
     }),
     b.single({
@@ -503,8 +547,8 @@ export const pool: NotePool = {
       slug: 'innerhtml-for-plain-field',
       section: 'Relative URLs and HTML responses',
       prompt: {
-        en: 'A user-supplied name field can inject markup into the page. Mark the line with the bug.',
-        da: 'Et brugerskrevet navnefelt kan injicere markup i siden. Markér linjen med fejlen.',
+        en: 'Assume this code runs inside an async function. A user-supplied name field can inject markup into the page. Mark the line with the bug.',
+        da: 'Antag, at koden kører inde i en async-funktion. Et brugerskrevet navnefelt kan injicere markup i siden. Markér linjen med fejlen.',
       },
       code: 'const response = await fetch("/api/profile");\nconst profile = await response.json();\n\nconst name = document.createElement("h1");\nname.innerHTML = profile.name;\ndocument.body.append(name);',
       line: 5,
@@ -578,7 +622,7 @@ export const pool: NotePool = {
     }),
 
     // Loading and displayed results
-    b.multi({
+    retire(b.multi({
       slug: 'loading-outcomes',
       section: 'Loading and displayed results',
       prompt: {
@@ -596,6 +640,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'The page shows loading, then the result or an error, and finally restores the controls; an empty success such as 204 is its own outcome. HTTP errors resolve instead of rejecting, and the body still has to be read asynchronously.',
         da: 'Siden viser indlæsning og derefter resultatet eller en fejl, og finally gendanner kontrolelementerne; et tomt vellykket svar som 204 er sit eget udfald. HTTP-fejl opfyldes i stedet for at afvises, og svarindholdet skal stadig læses asynkront.',
+      },
+    })),
+    b.single({
+      slug: 'loading-outcomes.v2',
+      section: 'Loading and displayed results',
+      prompt: {
+        en: 'Assume button, setStatus, showEmpty, showResults and showError already exist. The server answers HTTP 200 with the body {"items":[]}. What should the page show when loadResults() finishes?',
+        da: 'Antag, at button, setStatus, showEmpty, showResults og showError allerede findes. Serveren svarer HTTP 200 med indholdet {"items":[]}. Hvad bør siden vise, når loadResults() er færdig?',
+      },
+      code: 'async function loadResults() {\n    setStatus("Loading…");\n    button.disabled = true;\n    try {\n        const response = await fetch("/search?q=css");\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        const data = await response.json();\n        if (!Array.isArray(data.items)) throw new Error("Unexpected response");\n        if (data.items.length === 0) {\n            showEmpty();\n        } else {\n            showResults(data.items);\n        }\n    } catch (error) {\n        showError(error.message);\n    } finally {\n        button.disabled = false;\n    }\n}',
+      options: [
+        {
+          en: 'The empty-results state, and the search button is enabled again.',
+          da: 'Tomt-resultat-tilstanden, og søgeknappen er aktiveret igen.',
+        },
+        { en: 'The previous results, because an empty array is ignored.', da: 'De tidligere resultater, fordi et tomt array ignoreres.' },
+        { en: 'An HTTP error, because the response contains no items.', da: 'En HTTP-fejl, fordi svaret ikke indeholder elementer.' },
+        { en: 'A loading state, because the request never completes.', da: 'En indlæsningstilstand, fordi anmodningen aldrig afsluttes.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`response.ok` is true and `response.json()` parses the body. `data.items` is an array, but its length is 0, so `showEmpty()` runs; `finally` then sets `button.disabled = false`. An empty array is a successful but empty outcome, not an HTTP error, a parse error or an unfinished request.',
+        da: '`response.ok` er true, og `response.json()` parser svarindholdet. `data.items` er et array, men længden er 0, så `showEmpty()` kører; derefter sætter `finally` `button.disabled = false`. Et tomt array er et vellykket men tomt udfald, ikke en HTTP-fejl, en parsefejl eller en uafsluttet anmodning.',
       },
     }),
     b.single({

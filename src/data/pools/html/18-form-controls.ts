@@ -69,8 +69,8 @@ export const pool: NotePool = {
       slug: 'date-value-format',
       section: 'Input types',
       prompt: {
-        en: 'A date input displays the date in a localised format such as 02-12-2026. What does its `value` contain?',
-        da: 'Et date-input viser datoen i et lokaliseret format som 02-12-2026. Hvad indeholder dets `value`?',
+        en: 'A Danish date input displays 02-12-2026. What does its `value` contain?',
+        da: 'Et dansk date-input viser 02-12-2026. Hvad indeholder dets `value`?',
       },
       options: [
         { en: 'YYYY-MM-DD, such as 2026-12-02', da: 'YYYY-MM-DD, for eksempel 2026-12-02' },
@@ -80,11 +80,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The browser may display `02-12-2026`, but the field value is `2026-12-02`. Read `input.value` rather than the displayed date. A blank field has an empty value.',
-        da: 'Browseren kan vise `02-12-2026`, men feltets værdi er `2026-12-02`. Læs `input.value` i stedet for den dato, der vises. Et tomt felt har en tom værdi.',
+        en: 'In the Danish display, 02-12-2026 is 2 December 2026. The field value is still `2026-12-02`; read `input.value` rather than the displayed date. A blank field has an empty value.',
+        da: 'I den danske visning er 02-12-2026 den 2. december 2026. Feltets værdi er stadig `2026-12-02`; læs `input.value` i stedet for den viste dato. Et tomt felt har en tom værdi.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'input-type-checks',
       section: 'Input types',
       prompt: {
@@ -105,6 +105,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'email and url have basic format checks, and number supports min, max and step. tel has no built-in phone-format validation, and inputmode only suggests a keyboard; it does not validate.',
         da: 'email og url har grundlæggende formatkontroller, og number understøtter min, max og step. tel har ingen indbygget validering af telefonformat, og inputmode foreslår kun et tastatur; det validerer ikke.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'input-type-checks.v2',
+      section: 'Input types',
+      prompt: {
+        en: 'A form uses `<input type="email">`, `<input type="tel">`, `<input type="url">`, `<input type="number" min="1" max="10">` and `<input inputmode="numeric">`. Does the browser apply each stated check?',
+        da: 'En formular bruger `<input type="email">`, `<input type="tel">`, `<input type="url">`, `<input type="number" min="1" max="10">` og `<input inputmode="numeric">`. Anvender browseren hver angivet kontrol?',
+      },
+      rows: [
+        [{ en: 'The email input performs a basic email-format check.', da: 'Email-inputtet udfører en grundlæggende kontrol af e-mailformatet.' }, 0],
+        [{ en: 'The tel input performs a built-in phone-format check.', da: 'Tel-inputtet udfører en indbygget kontrol af telefonformatet.' }, 1],
+        [{ en: 'The url input performs a basic check for an absolute URL.', da: 'Url-inputtet udfører en grundlæggende kontrol for en absolut URL.' }, 0],
+        [{ en: 'The number input supports min, max and step.', da: 'Number-inputtet understøtter min, max og step.' }, 0],
+        [{ en: 'inputmode="numeric" validates that the value is numeric.', da: 'inputmode="numeric" validerer, at værdien er numerisk.' }, 1],
+      ],
+      columns: [
+        { en: 'Yes', da: 'Ja' },
+        { en: 'No', da: 'Nej' },
+      ],
+      explanation: {
+        en: 'The email and url inputs have basic format checks, and the number input supports min, max and step. The tel input has no built-in phone-format check, and inputmode only suggests a keyboard; it does not validate.',
+        da: 'Email- og url-inputtene har grundlæggende formatkontroller, og number-inputtet understøtter min, max og step. Tel-inputtet har ingen indbygget kontrol af telefonformat, og inputmode foreslår kun et tastatur; det validerer ikke.',
       },
     }),
     b.match({
@@ -150,7 +173,7 @@ export const pool: NotePool = {
         da: 'month og time indeholder dato- og tidsværdier i faste formater, tel og password indeholder tekst, og color indeholder en farveværdi.',
       },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'number-for-postcode',
       section: 'Input types',
       prompt: {
@@ -163,6 +186,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'A postcode is an identifier, not a quantity. Use type="text" for an exact sequence such as 0800, and optionally add inputmode="numeric" to suggest a numeric keyboard without adding number-spinner behaviour.',
         da: 'Et postnummer er en identifikator, ikke en mængde. Brug type="text" til en nøjagtig tegnfølge som 0800, og tilføj eventuelt inputmode="numeric" for at foreslå et numerisk tastatur uden pile til at ændre tallet.',
+      },
+    }), retired: true },
+    b.annotate({
+      slug: 'number-for-postcode.v2',
+      section: 'Input types',
+      prompt: {
+        en: 'The postcode should be a four-character identifier, not a number with increment controls. Mark the line that gives it numeric-input behaviour.',
+        da: 'Postnummeret skal være en identifikator på fire tegn, ikke et tal med op- og nedknapper. Markér den linje, der giver det numerisk inputadfærd.',
+      },
+      code: '<label for="postcode">Postcode</label>\n<input type="number" id="postcode" name="postcode">\n<p>Enter the postcode as four digits.</p>',
+      language: 'html',
+      targets: [{ text: '<input type="number" id="postcode" name="postcode">', label: 'the postcode input' }],
+      annotations: [
+        { en: 'This line makes the field numeric', da: 'Denne linje gør feltet numerisk' },
+      ],
+      answers: [0],
+      explanation: {
+        en: 'The input uses type="number", which adds numeric behaviour and spinner controls. A postcode is an identifier, so use type="text" for the exact sequence, optionally with inputmode="numeric" for a numeric keyboard.',
+        da: 'Inputtet bruger type="number", som tilføjer numerisk adfærd og op- og nedknapper. Et postnummer er en identifikator, så brug type="text" til den nøjagtige tegnfølge, eventuelt med inputmode="numeric" til et numerisk tastatur.',
       },
     }),
 
@@ -201,7 +243,7 @@ export const pool: NotePool = {
         da: 'En textarea skal have et afsluttende tag. Uden </textarea> bliver de følgende labels og inputs en del af feltets tekstindhold i stedet for separate kontroller.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'label-hints-and-autofill',
       section: 'Text and initial values',
       prompt: {
@@ -219,6 +261,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Placeholders are hints, autocomplete names the autofill purpose, and autofocus should be rare. A placeholder cannot replace a label because it vanishes on input, and current-password is for an existing password, not a new one.',
         da: 'Placeholdere er hints, autocomplete angiver autofill-formålet, og autofocus bør være sjælden. En placeholder kan ikke erstatte en label, fordi den forsvinder ved indtastning, og current-password er til en eksisterende adgangskode, ikke en ny.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'label-hints-and-autofill.v2',
+      section: 'Text and initial values',
+      prompt: {
+        en: 'The text fields below use labels, a placeholder and autocomplete. Which statements are correct? Select all that apply.',
+        da: 'Tekstfelterne nedenfor bruger labels, en placeholder og autocomplete. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<label for="email">Email</label>\n<input type="email" id="email" name="email" autocomplete="email">\n\n<label for="search">Search</label>\n<input type="text" id="search" name="search" placeholder="Try “renewals”">',
+      language: 'html',
+      options: [
+        { en: 'The placeholder is an empty-field hint, not a replacement for the visible label.', da: 'Placeholderen er et hint til det tomme felt, ikke en erstatning for den synlige label.' },
+        { en: 'autocomplete="email" identifies the email field’s autofill purpose.', da: 'autocomplete="email" angiver e-mailfeltets autofill-formål.' },
+        { en: 'autofocus should be used sparingly because moving focus unexpectedly can disorient users.', da: 'autofocus bør bruges sparsomt, fordi uventet fokusflytning kan forvirre brugeren.' },
+        { en: 'The search placeholder disappears once text is typed, so it can carry the field’s only label.', da: 'Søge-placeholderen forsvinder, når der tastes tekst, så den kan være feltets eneste label.' },
+        { en: 'autocomplete="current-password" is meant for a new password field.', da: 'autocomplete="current-password" er beregnet til et felt med en ny adgangskode.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The placeholder is only a hint; the visible label remains. autocomplete="email" describes the autofill purpose, and autofocus should be rare. A placeholder vanishes on input, and current-password is for an existing password, not a new one.',
+        da: 'Placeholderen er kun et hint; den synlige label bliver. autocomplete="email" beskriver autofill-formålet, og autofocus bør være sjælden. En placeholder forsvinder ved indtastning, og current-password er til en eksisterende adgangskode, ikke en ny.',
       },
     }),
     b.typed({
@@ -281,7 +345,7 @@ export const pool: NotePool = {
         da: 'En markeret checkbox uden value bidrager med "on". En umarkeret checkbox bidrager slet ikke med en post, men denne er markeret.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'radio-and-checkbox-rules',
       section: 'Checkboxes and radio buttons',
       prompt: {
@@ -299,6 +363,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Checkboxes can be chosen independently, a required radio group needs one choice, and a required checkbox must be checked. Unchecked controls contribute no entry, and a checked checkbox without a value contributes on.',
         da: 'Checkboxes kan vælges uafhængigt, en påkrævet radio-gruppe kræver ét valg, og en påkrævet checkbox skal være markeret. Umarkerede kontroller bidrager ikke med en post, og en markeret checkbox uden value bidrager med on.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'radio-and-checkbox-rules.v2',
+      section: 'Checkboxes and radio buttons',
+      prompt: {
+        en: 'The form below contains a required contact radio group and a required checkbox. Which statements are correct? Select all that apply.',
+        da: 'Formularen nedenfor indeholder en påkrævet kontaktradio-gruppe og en påkrævet checkbox. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<fieldset>\n    <legend>Contact method</legend>\n    <label><input type="radio" name="contact" value="email" required> Email</label>\n    <label><input type="radio" name="contact" value="phone"> Phone</label>\n</fieldset>\n<label><input type="checkbox" name="updates" required> Send updates</label>',
+      language: 'html',
+      options: [
+        { en: 'The two radios share one name, so only one can be chosen.', da: 'De to radioer deler ét name, så kun én kan vælges.' },
+        { en: 'The required radio group needs one selection from the group.', da: 'Den påkrævede radio-gruppe kræver ét valg fra gruppen.' },
+        { en: 'The required checkbox must itself be checked.', da: 'Den påkrævede checkbox skal selv være markeret.' },
+        { en: 'An unchecked radio button submits an empty entry.', da: 'En umarkeret radio-knap indsender en tom post.' },
+        { en: 'A checked checkbox without a value submits nothing.', da: 'En markeret checkbox uden value indsender intet.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The radios form one group through their shared name, the required group needs one choice, and the required checkbox must be checked. Unchecked controls contribute no entry, and a checked checkbox without a value contributes on.',
+        da: 'Radioerne danner én gruppe via deres fælles name, den påkrævede gruppe kræver ét valg, og den påkrævede checkbox skal være markeret. Umarkerede kontroller bidrager ikke med en post, og en markeret checkbox uden value bidrager med on.',
       },
     }),
 
@@ -364,7 +450,7 @@ export const pool: NotePool = {
         da: 'En datalist tilbyder forslag, men tillader anden tekst, så Odense bliver i feltet. En select ville have begrænset valget, men det gør en datalist ikke.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'select-datalist-multiple',
       section: '`select` and `datalist`',
       prompt: {
@@ -385,6 +471,29 @@ export const pool: NotePool = {
       explanation: {
         en: 'multiple applies to select, file inputs and email lists. It does not turn a datalist into a multi-select, and radio buttons remain one choice per group.',
         da: 'multiple gælder for select, file-inputs og e-maillister. Det gør ikke en datalist til et multivalg, og radio-knapper forbliver ét valg pr. gruppe.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'select-datalist-multiple.v2',
+      section: '`select` and `datalist`',
+      prompt: {
+        en: 'A form uses `<select multiple>`, `<input type="file" multiple>`, `<input type="email" multiple>`, a `<datalist>` and a radio group. Does `multiple` have the stated effect on each control?',
+        da: 'En formular bruger `<select multiple>`, `<input type="file" multiple>`, `<input type="email" multiple>`, en `<datalist>` og en radio-gruppe. Har `multiple` den angivne effekt på hver kontrol?',
+      },
+      rows: [
+        [{ en: 'On the select, it allows several options to be selected.', da: 'På selecten tillader det, at flere optioner vælges.' }, 0],
+        [{ en: 'On the file input, it allows several files to be chosen.', da: 'På file-inputtet tillader det, at flere filer vælges.' }, 0],
+        [{ en: 'On the email input, it allows a comma-separated list of addresses.', da: 'På email-inputtet tillader det en kommasepareret liste af adresser.' }, 0],
+        [{ en: 'On the datalist, it allows several suggestions at once.', da: 'På datalisten tillader det flere forslag på én gang.' }, 1],
+        [{ en: 'On the radio group, it allows several buttons to be chosen.', da: 'På radio-gruppen tillader det, at flere knapper vælges.' }, 1],
+      ],
+      columns: [
+        { en: 'Yes', da: 'Ja' },
+        { en: 'No', da: 'Nej' },
+      ],
+      explanation: {
+        en: 'multiple applies to the select, the file input and the email list. It does not turn the datalist into a multi-select, and the radio buttons remain one choice per group.',
+        da: 'multiple gælder for selecten, file-inputtet og e-maillisten. Det gør ikke datalisten til et multivalg, og radio-knapperne forbliver ét valg pr. gruppe.',
       },
     }),
     b.bug({
@@ -446,7 +555,7 @@ export const pool: NotePool = {
         da: 'disabled forhindrer normal fokus og interaktion og udelader kontrollen fra indsendelsen. readonly er den tilstand, hvor kontrollen forbliver fokuserbar og indsendes, og den gælder tekstlignende felter.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'readonly-disabled-facts',
       section: 'Disabled and read-only controls',
       prompt: {
@@ -463,6 +572,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'readonly stays focusable and submitted; disabled leaves both focus and submission. Neither protects data on the server, and hidden values can be edited by the user.',
         da: 'Et readonly-felt forbliver fokuserbart og indsendes; et disabled-felt fjernes både fra fokus og fra indsendelsen. Ingen af dem beskytter data på serveren, og hidden-værdier kan ændres af brugeren.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'readonly-disabled-facts.v2',
+      section: 'Disabled and read-only controls',
+      prompt: {
+        en: 'A form contains `<input name="reference" readonly value="A42">`, `<button disabled>Send</button>` and `<input type="hidden" name="price" value="99">`. Is each statement true or false?',
+        da: 'En formular indeholder `<input name="reference" readonly value="A42">`, `<button disabled>Send</button>` og `<input type="hidden" name="price" value="99">`. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The readonly field is still submitted with the form.', da: 'Det readonly-felt indsendes stadig med formularen.' }, 0],
+        [{ en: 'The disabled button is excluded from submission.', da: 'Den disabled knap udelades fra indsendelsen.' }, 0],
+        [{ en: 'readonly is a server-side security measure.', da: 'readonly er en sikkerhedsforanstaltning på serversiden.' }, 1],
+        [{ en: 'The hidden price value cannot be edited by the user.', da: 'Den skjulte prisværdi kan ikke ændres af brugeren.' }, 1],
+        [{ en: 'The disabled button still receives normal keyboard focus.', da: 'Den disabled knap får stadig normal tastaturfokus.' }, 1],
+      ],
+      explanation: {
+        en: 'The readonly field stays focusable and is submitted; the disabled button is excluded from focus and submission. Neither attribute protects data on the server, and the hidden price can be edited before submission.',
+        da: 'Det readonly-felt forbliver fokuserbart og indsendes; den disabled knap udelades fra fokus og indsendelse. Ingen af attributterne beskytter data på serveren, og den skjulte pris kan ændres før indsendelse.',
       },
     }),
     b.single({
@@ -545,7 +673,7 @@ export const pool: NotePool = {
         da: 'Scripts kan ikke forudfylde et file-input med en vilkårlig lokal sti, men de kan nulstille dets value med "". Det holder uploaden under brugerens kontrol.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'button-types-difference',
       section: 'Files, buttons, and calculated output',
       prompt: {
@@ -563,8 +691,29 @@ export const pool: NotePool = {
         en: 'A submit button submits, a plain button has no default action and is usually scripted, and reset restores the form’s initial values. Reset can discard edits accidentally.',
         da: 'En submit-knap indsender, en almindelig button har ingen standardhandling og bruges typisk sammen med script, og reset gendanner formularens startværdier. Reset kan utilsigtet kaste ændringer væk.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'button-types-difference.v2',
+      section: 'Files, buttons, and calculated output',
+      prompt: {
+        en: 'The form below has three buttons. What does each button do when clicked?',
+        da: 'Formularen nedenfor har tre knapper. Hvad gør hver knap ved klik?',
+      },
+      code: '<form action="/save" method="post">\n    <button type="submit">Save</button>\n    <button type="button">Preview</button>\n    <button type="reset">Reset</button>\n</form>',
+      language: 'html',
+      options: [
+        { en: 'Save submits the form, Preview has no default action, Reset restores initial values.', da: 'Save indsender formularen, Preview har ingen standardhandling, Reset gendanner startværdierne.' },
+        { en: 'Save reloads the page, Preview submits the form, Reset closes it.', da: 'Save genindlæser siden, Preview indsender formularen, Reset lukker den.' },
+        { en: 'All three submit unless JavaScript prevents it.', da: 'Alle tre indsender, medmindre JavaScript forhindrer det.' },
+        { en: 'Save validates, Preview saves, Reset deletes the data on the server.', da: 'Save validerer, Preview gemmer, Reset sletter dataene på serveren.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Save has type="submit" and submits, Preview has type="button" and no default action, and Reset has type="reset" and restores the form’s initial values. Reset can discard edits accidentally.',
+        da: 'Save har type="submit" og indsender, Preview har type="button" og ingen standardhandling, og Reset har type="reset" og gendanner formularens startværdier. Reset kan utilsigtet kaste ændringer væk.',
+      },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'button-and-output-facts',
       section: 'Files, buttons, and calculated output',
       prompt: {
@@ -583,8 +732,30 @@ export const pool: NotePool = {
         en: 'A button can hold markup, an output shows a calculated result, and reset restores initial values. output does not calculate by itself and does not submit an entry; its for attribute only lists the controls used.',
         da: 'Et button kan indeholde markup, et output viser et beregnet resultat, og reset gendanner startværdierne. output beregner ikke selv og indsender ingen post; dets for-attribut angiver kun de anvendte kontroller.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'button-and-output-facts.v2',
+      section: 'Files, buttons, and calculated output',
+      prompt: {
+        en: 'The form below uses a submit button, a reset button and an output. Which statements are correct? Select all that apply.',
+        da: 'Formularen nedenfor bruger en submit-knap, en reset-knap og et output. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<form action="/order" method="post">\n    <label for="quantity">Quantity</label>\n    <input id="quantity" name="quantity" type="number" value="2">\n    <label for="price">Price</label>\n    <input id="price" name="price" type="number" value="12">\n    <button type="submit"><strong>Save</strong></button>\n    <button type="reset">Reset</button>\n    <output name="total" for="quantity price">24</output>\n</form>',
+      language: 'html',
+      options: [
+        { en: 'The submit button can contain markup, while an input button would use its value as a plain-text label.', da: 'Submit-knappen kan indeholde markup, mens en input-knap ville bruge sin value som en ren tekstlabel.' },
+        { en: 'The output element displays the calculated result 24.', da: 'Output-elementet viser det beregnede resultat 24.' },
+        { en: 'The output element calculates 24 automatically.', da: 'Output-elementet beregner 24 automatisk.' },
+        { en: 'The output element contributes a submitted entry.', da: 'Output-elementet bidrager med en indsendt post.' },
+        { en: 'The reset button restores the form’s initial values.', da: 'Reset-knappen gendanner formularens startværdier.' },
+      ],
+      answers: [0, 1, 4],
+      explanation: {
+        en: 'The button contains a strong element, the output displays 24, and reset restores initial values. The output does not calculate by itself and submits no entry; its for attribute only lists the controls used.',
+        da: 'Knappen indeholder et strong-element, outputtet viser 24, og reset gendanner startværdierne. Outputtet beregner ikke selv og indsender ingen post; dets for-attribut angiver kun de anvendte kontroller.',
+      },
     }),
-    b.annotate({
+    { ...b.annotate({
       slug: 'file-form-parts',
       section: 'Files, buttons, and calculated output',
       prompt: {
@@ -609,6 +780,33 @@ export const pool: NotePool = {
       explanation: {
         en: 'Use multipart/form-data to submit the file contents. The accept attribute filters the file picker, and the submit button sends the form. The output’s for attribute points to the file input. The name lets scripts find the output through form.elements, but the output value is not submitted.',
         da: 'Brug multipart/form-data til at indsende filens indhold. accept filtrerer filvælgeren, og indsendelsesknappen sender formularen. output-elementets for-attribut peger på filfeltet. Med name kan et script finde output-elementet via form.elements, men værdien sendes ikke med formularen.',
+      },
+    }), retired: true },
+    b.annotate({
+      slug: 'file-form-parts.v2',
+      section: 'Files, buttons, and calculated output',
+      prompt: {
+        en: 'Label each marked part of the upload form by its job.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af upload-formularen ud fra dens opgave.',
+      },
+      code: '<form method="post" enctype="multipart/form-data">\n    <label for="document">Document (PDF)</label>\n    <input type="file" id="document" name="document" accept=".pdf,application/pdf">\n    <button type="submit">Upload</button>\n    <output name="size" for="document">0 KB</output>\n</form>',
+      language: 'html',
+      targets: [
+        { text: 'enctype="multipart/form-data"', label: 'the encoding' },
+        { text: 'accept=".pdf,application/pdf"', label: 'the picker filter' },
+        { text: 'type="submit"', label: 'the button action' },
+        { text: 'for="document"', label: 'the output reference', occurrence: 2 },
+      ],
+      annotations: [
+        { en: 'Needed for the file contents to be sent', da: 'Nødvendig for at filens indhold sendes' },
+        { en: 'Filters what the picker offers, without verifying content', da: 'Filtrerer hvad vælgeren tilbyder, uden at verificere indholdet' },
+        { en: 'Submits the form', da: 'Indsender formularen' },
+        { en: 'Lists the control used in the calculation', da: 'Angiver den kontrol, der indgår i beregningen' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: 'multipart/form-data lets the file contents travel, accept filters the picker, and type="submit" submits. The output’s for attribute points to the file input used in the calculation; the output value itself is not submitted.',
+        da: 'multipart/form-data lader filens indhold rejse, accept filtrerer vælgeren, og type="submit" indsender. Outputtets for-attribut peger på det file-input, der indgår i beregningen; selve outputværdien indsendes ikke.',
       },
     }),
     b.typed({

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { createDrill, drawExam, drawPagesFor } from '../../src/core/exams/draw';
 import { resolveExamPages, resolveExamQuestions } from '../../src/core/exams/exam-selection';
@@ -14,7 +15,7 @@ import { buildCorrectAnswer } from './helpers/reference-grader';
 
 const SEEDS = Array.from({ length: 50 }, (_, index) => `drawn-exams-${index}`);
 const PRO1_COUNTS = [3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4];
-const WEB1_COUNTS = [5, 5, 2, 4, 4, 3, 2, 2, 3, 2, 3, 5];
+const WEB1_COUNTS = [5, 5, 1, 5, 5, 3, 2, 2, 3, 1, 3, 5];
 const OPTIONAL_JAVA = ['pro1.lambdas', 'pro1.streams', 'pro1.javadoc'];
 
 const pro1 = () => getCourse('pro1') as CourseRegistration;
@@ -137,9 +138,25 @@ describe('drawn PRO1 mock', () => {
 });
 
 describe('drawn WEB1 mock', () => {
-  it('is a version 3 definition drawn from its blueprint', () => {
+  it('gives the old prose-only mock items code-based drill replacements and retains the archived keys', () => {
+    const bank = web1().questionBanks.flatMap(({ questions }) => questions);
+    for (const suffix of ['02.q02', '02.q04', '03.q02', '07.q02', '08.q02', '09.q03', '10.q02']) {
+      const id = `web1.gen.p${suffix}`;
+      const old = bank.find((question) => question.id === id);
+      const replacement = bank.find((question) => question.id === `${id}.v2`);
+      expect(old?.retired, id).toBe(true);
+      expect(replacement?.retired, id).toBeFalsy();
+      expect(replacement?.material?.type, id).toBe('code');
+      expect(replacement?.noteId, id).toBe(old?.noteId);
+      if (!old || !replacement) throw new Error(`Missing archived or replacement exercise ${id}`);
+      expectFullMarks(old);
+      expectFullMarks(replacement);
+    }
+  });
+
+  it('is a version 4 definition drawn from its blueprint', () => {
     const mock = examOf(web1(), 'web1.generated.mock.exam');
-    expect(mock.version).toBe(3);
+    expect(mock.version).toBe(4);
     expect(mock.draw).toEqual({ kind: 'blueprint', blueprintId: 'web1.generated.draw' });
   });
 
@@ -155,19 +172,19 @@ describe('drawn WEB1 mock', () => {
       ).toEqual(WEB1_COUNTS);
       expect(questions).toHaveLength(40);
       expect(questions.some((question) => question.type === 'code-completion' && question.inputMode === 'typed')).toBe(false);
-      expect(exam.generated?.filter(({ generatorId }) => generatorId.startsWith('web1.scenario.')).map((ref) => ref.generatorId)).toEqual(
-        WEB1_COUNTS.map((_, index) => {
-          const nn = String(index + 1).padStart(2, '0');
-          const version = ['01', '02', '03', '04', '06', '08', '10'].includes(nn) ? 2 : 1;
-          return `web1.scenario.page-${nn}@${version}`;
-        }),
+      expect(exam.generated?.map(({ generatorId }) => generatorId)).toEqual(
+        WEB1_COUNTS.map((_, index) => `web1.scenario.page-${String(index + 1).padStart(2, '0')}@3`),
       );
-      questions.forEach(expectFullMarks);
-      questions
-        .filter((question) => question.id.startsWith('web1.scenario.'))
-        .forEach((question) => scenarioPrompts.add(JSON.stringify(question)));
+      for (const question of questions) {
+        expect(question.id, seed).toMatch(/^web1\.scenario\./);
+        expect(question.promptDa, question.id).toBeTruthy();
+        expect(question.explanation, question.id).toBeTruthy();
+        expect(question.explanationDa, question.id).toBeTruthy();
+        expectFullMarks(question);
+        scenarioPrompts.add(JSON.stringify(question));
+      }
     }
-    expect(scenarioPrompts.size).toBeGreaterThan(18 * 10);
+    expect(scenarioPrompts.size).toBeGreaterThan(40 * 10);
   });
 
   it('distinguishes let from const in the new declaration scenario without changing old snapshots', () => {
@@ -188,6 +205,38 @@ describe('drawn WEB1 mock', () => {
     expect(current.grading).toEqual(old.grading);
   });
 
+  it('uses the shared functions program for the output, scope and role questions in fresh mocks', () => {
+    for (const seed of SEEDS.slice(0, 10)) {
+      const course = web1();
+      const { exam, questions } = draw(course, 'web1.generated.mock.exam', seed);
+      const page = resolveExamPages(exam, course.generators)[8];
+      const code = page.materials?.find((material) => material.type === 'code');
+      const [output, scope, roles] = page.questionIds.map((id) => questions.find((question) => question.id === id));
+      expect([output?.type, scope?.type, roles?.type]).toEqual(['single-select', 'single-select', 'code-annotation']);
+      if (code?.type !== 'code' || output?.type !== 'single-select' || scope?.type !== 'single-select' || roles?.type !== 'code-annotation') {
+        throw new Error('Expected three questions based on the shared functions code');
+      }
+
+      const log: string[] = [];
+      const parameterType = runInNewContext(`${code.content}\ntypeof n`, {
+        console: { log: (line: string) => log.push(line) },
+      });
+      expect(log).toEqual([output.options.find(({ id }) => id === output.grading.expected)?.label]);
+      expect(scope.options.find(({ id }) => id === scope.grading.expected)?.label).toBe(`\`"${parameterType}"\``);
+      expect(roles.code).toBe(code.content);
+      expect(roles.targets).toHaveLength(5);
+      const targets = [...roles.targets].sort((a, b) => a.start! - b.start!);
+      targets.forEach(({ start, end, label }, index) => {
+        expect(start).toBeGreaterThanOrEqual(targets[index - 1]?.end ?? 0);
+        expect(roles.code.slice(start, end)).toBe(label?.split('(')[0]);
+      });
+      for (const question of [output, scope, roles]) {
+        expect(question.explanation, question.id).toBeTruthy();
+        expect(question.explanationDa, question.id).toBeTruthy();
+      }
+    }
+  });
+
   it('does not give the correct generated grid option a fixed display label', () => {
     const grid = web1().generators!.get('web1.scenario.page-04@2');
     expect(grid).toBeDefined();
@@ -199,9 +248,10 @@ describe('drawn WEB1 mock', () => {
     expect(new Set(labels)).toEqual(new Set(['Layout 1', 'Layout 2', 'Layout 3']));
   });
 
-  it('splits each generated page into seed-dependent scenario items and stable pool items', () => {
+  it('resolves the original seed-dependent scenario items and original authored items', () => {
     const generated = generateWeb1Mock('split');
-    const live = new Set(liveQuestions(web1()).map((question) => question.id));
+    const bank = web1().questionBanks.find(({ id }) => id === generated.bank.id);
+    const registeredIds = new Set(bank?.questions.map(({ id }) => id));
     generated.exam.pages.forEach((page, index) => {
       const nn = String(index + 1).padStart(2, '0');
       const generator = web1().generators?.get(`web1.scenario.page-${nn}@1`);
@@ -209,8 +259,9 @@ describe('drawn WEB1 mock', () => {
       const fromScenario = instance.questions.map((question) =>
         question.id.replace(/^x\./, `web1.gen.p${nn}.`),
       );
-      const fromPool = page.questionIds.filter((id) => live.has(id));
-      expect([...fromScenario, ...fromPool].sort(), page.id).toEqual([...page.questionIds].sort());
+      const authored = page.questionIds.filter((id) => !fromScenario.includes(id));
+      expect(fromScenario.every((id) => page.questionIds.includes(id)), page.id).toBe(true);
+      expect(authored.every((id) => registeredIds.has(id)), page.id).toBe(true);
       expect(
         instance.materials?.map((material) => material.id.replace(/^x\./, `web1.gen.p${nn}.`)) ??
           [],
@@ -295,23 +346,19 @@ describe('course registration extensions', () => {
 });
 
 describe('mock pool capacity', () => {
-  it.each([
-    ['pro1', 'pro1.mock.exam'],
-    ['web1', 'web1.generated.mock.exam'],
-  ])('%s has at least three draws worth of questions for each page', (courseId, examId) => {
-    const course = getCourse(courseId)!;
+  it('has at least three draws worth of questions for each PRO1 page', () => {
+    const course = pro1();
     const generators = course.generators!;
     const matches = (page: ReturnType<typeof drawPagesFor>[number], topics: string[], noteId?: string) =>
       !page.excludeTopicIds?.some((topic) => topics.includes(topic)) && (page.noteIds?.length
         ? noteId !== undefined && page.noteIds.includes(noteId)
         : page.topicIds?.some((topic) => topics.includes(topic)) === true);
-    for (const page of drawPagesFor(course, examOf(course, examId))) {
+    for (const page of drawPagesFor(course, examOf(course, 'pro1.mock.exam'))) {
       const fromPools = liveQuestions(course).filter(({ topics, noteId }) => matches(page, topics, noteId)).length;
       const fromTemplates = [...generators.values()].filter(({ typeKey, topics, noteId }) =>
         typeKey !== 'case' && matches(page, topics, noteId),
       ).length;
       const fromCases = (page.scenario?.generatorIds ?? [])
-        .filter((id) => !id.startsWith('web1.scenario.'))
         .reduce((total, id) => total + generators.get(id)!.build('capacity', 'capacity').questions.length, 0);
       expect(fromPools + fromTemplates + fromCases, page.id).toBeGreaterThanOrEqual(3 * page.count);
     }
@@ -320,7 +367,7 @@ describe('mock pool capacity', () => {
   it.each([
     ['pro1', 'pro1.mock.exam'],
     ['web1', 'web1.generated.mock.exam'],
-  ])('%s can fill three full attempts before reusing a pool question', (courseId, examId) => {
+  ])('%s can fill three full attempts without repeating question IDs', (courseId, examId) => {
     const course = getCourse(courseId)!;
     const exam = examOf(course, examId);
     const pages = drawPagesFor(course, exam);

@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.15-numbers-and-math';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -11,6 +14,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'arithmetic-trace',
       section: 'Arithmetic',
+      prompt: {
+        en: 'Give all four results in order.',
+        da: 'Giv alle fire resultater i rækkefølge.',
+      },
       code: 'console.log(5 / 2);\nconsole.log(10 % 3);\nconsole.log(2 ** 4);\nconsole.log(2 + 3 * 4);',
       options: ['2.5\n1\n16\n14', '2\n1\n16\n14', '2.5\n1\n16\n20', '2.5\n3\n8\n14'],
       answer: 0,
@@ -61,6 +68,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'conversion-trace',
       section: 'Converting strings',
+      prompt: {
+        en: 'Give all five results in order.',
+        da: 'Giv alle fem resultater i rækkefølge.',
+      },
       code: 'console.log(Number("12.5"));\nconsole.log(Number("12px"));\nconsole.log(parseInt("12px", 10));\nconsole.log(parseFloat("12.5px"));\nconsole.log(Number(""));',
       options: [
         '12.5\nNaN\n12\n12.5\n0',
@@ -74,7 +85,7 @@ export const pool: NotePool = {
         da: 'Number() kræver en fuldstændig talrepræsentation og giver NaN for "12px", mens parseInt() og parseFloat() læser tallet forrest. Tomme strenge bliver 0 i Number().',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'number-empty-string',
       section: 'Converting strings',
       prompt: {
@@ -91,6 +102,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'Number("") returns 0. A string containing only whitespace also becomes 0. To treat blank input as missing, check text.trim() === "" before converting.',
         da: 'Number("") giver 0. En streng med kun blanktegn bliver også til 0. Hvis blankt input skal tælle som manglende, så test text.trim() === "" før konverteringen.',
+      },
+    })),
+    b.output({
+      slug: 'number-empty-string-output',
+      section: 'Converting strings',
+      prompt: {
+        en: 'The form sends an empty string for the age field. Give both lines in order.',
+        da: 'Formularen sender en tom streng for aldersfeltet. Giv begge linjer i rækkefølge.',
+      },
+      code: 'const input = "";\nconst age = Number(input);\nconsole.log(age);\nconsole.log(Number.isNaN(age));',
+      options: ['0\nfalse', 'NaN\ntrue', 'undefined\nfalse', '0\ntrue'],
+      answer: 0,
+      explanation: {
+        en: 'Number("") is 0, and a string containing only whitespace also becomes 0. Number.isNaN(0) is therefore false; blank input must be checked separately, for example with input.trim() === "".',
+        da: 'Number("") er 0, og en streng med kun blanktegn bliver også 0. Number.isNaN(0) er derfor false; blankt input skal tjekkes separat, for eksempel med input.trim() === "".',
       },
     }),
     b.typed({
@@ -115,6 +141,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'nan-infinity-trace',
       section: '`NaN` and infinity',
+      prompt: {
+        en: 'Give all five results in order.',
+        da: 'Giv alle fem resultater i rækkefølge.',
+      },
       code: 'console.log(Number.isNaN(Number("hello")));\nconsole.log(Number.isFinite(10));\nconsole.log(Number.isFinite(Infinity));\nconsole.log(1 / 0);\nconsole.log(0 / 0);',
       options: [
         'true\ntrue\nfalse\nInfinity\nNaN',
@@ -128,7 +158,7 @@ export const pool: NotePool = {
         da: 'Number.isNaN() er den sikre test for NaN, Number.isFinite() accepterer 10 men afviser Infinity, 1 / 0 er Infinity, og 0 / 0 er NaN.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'nan-never-equals',
       section: '`NaN` and infinity',
       prompt: {
@@ -145,6 +175,17 @@ export const pool: NotePool = {
       explanation: {
         en: 'NaN does not equal itself, so the comparison never fires. Number.isNaN(value) is the test built for it.',
         da: 'NaN er ikke lig sig selv, så sammenligningen slår aldrig igennem. Number.isNaN(value) er testen, der er bygget til det.',
+      },
+    })),
+    b.output({
+      slug: 'nan-self-comparison-trace',
+      section: '`NaN` and infinity',
+      code: 'const value = Number("abc");\nconsole.log(value === value);\nconsole.log(value === NaN);\nconsole.log(Number.isNaN(value));',
+      options: ['false\nfalse\ntrue', 'true\nfalse\ntrue', 'false\ntrue\ntrue', 'true\ntrue\nfalse'],
+      answer: 0,
+      explanation: {
+        en: 'Number("abc") is NaN. NaN is not equal to itself, so both value === value and value === NaN are false. Number.isNaN(value) is the reliable test and returns true.',
+        da: 'Number("abc") er NaN. NaN er ikke lig med sig selv, så både value === value og value === NaN er false. Number.isNaN(value) er den pålidelige test og returnerer true.',
       },
     }),
     b.matrix({
@@ -171,6 +212,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'float-precision-trace',
       section: 'Floating-point precision',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'console.log(0.1 + 0.2);\nconsole.log(0.1 + 0.2 === 0.3);',
       options: ['0.30000000000000004\nfalse', '0.3\ntrue', '0.30000000000000004\ntrue', '0.3\nfalse'],
       answer: 0,
@@ -222,6 +267,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'pi-tofixed-string',
       section: '`Math` methods',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'const radius = 3;\nconst area = Math.PI * radius ** 2;\nconsole.log(area.toFixed(2));\nconsole.log(typeof area.toFixed(2));',
       options: ['28.27\nstring', '28.27\nnumber', '28.26\nstring', '28\nstring'],
       answer: 0,
@@ -233,6 +282,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'rounding-negative',
       section: '`Math` methods',
+      prompt: {
+        en: 'Give all four results in order.',
+        da: 'Giv alle fire resultater i rækkefølge.',
+      },
       code: 'console.log(Math.floor(-2.6));\nconsole.log(Math.ceil(-2.6));\nconsole.log(Math.trunc(-2.6));\nconsole.log(Math.round(-2.6));',
       options: ['-3\n-2\n-2\n-3', '-3\n-2\n-2\n-2', '-2\n-3\n-2\n-3', '-4\n-2\n-2\n-3'],
       answer: 0,
@@ -301,7 +354,7 @@ export const pool: NotePool = {
     }),
 
     // Random numbers
-    b.single({
+    retire(b.single({
       slug: 'random-range',
       section: 'Random numbers',
       prompt: {
@@ -318,6 +371,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Math.random() returns a value from 0 inclusive to 1 exclusive, which is why the integer formula scales by the range and then floors.',
         da: 'Math.random() giver en værdi fra 0 (med) til 1 (uden), og det er derfor, formlen for hele tal skalerer med intervallet og derefter runder ned.',
+      },
+    })),
+    b.single({
+      slug: 'random-index-range',
+      section: 'Random numbers',
+      prompt: {
+        en: 'Which values can index take?',
+        da: 'Hvilke værdier kan index antage?',
+      },
+      code: 'const options = ["red", "green", "blue", "yellow"];\nconst index = Math.floor(Math.random() * options.length);\nconsole.log(options[index]);',
+      options: [
+        { en: '0, 1, 2 or 3', da: '0, 1, 2 eller 3' },
+        { en: '1, 2, 3 or 4', da: '1, 2, 3 eller 4' },
+        { en: '0, 1, 2, 3 or 4', da: '0, 1, 2, 3 eller 4' },
+        { en: 'Any integer, including negative values', da: 'Ethvert heltal, også negative værdier' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Math.random() returns from 0 inclusive to 1 exclusive. Multiplying by options.length (4) gives from 0 up to but not including 4, so Math.floor yields 0, 1, 2 or 3; index 4 is never produced.',
+        da: 'Math.random() returnerer fra 0 (med) til 1 (uden). Ganget med options.length (4) giver det fra 0 op til, men ikke med, 4, så Math.floor giver 0, 1, 2 eller 3; indeks 4 forekommer aldrig.',
       },
     }),
     b.typed({

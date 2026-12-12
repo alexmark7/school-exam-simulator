@@ -10,7 +10,7 @@ import { pro1Templates, web1Templates } from './generators';
 import { archivedPro1CaseGenerators, pro1CaseGenerators } from './pro1/case-generators';
 import { controlAndData } from './pro1/control-and-data';
 import { objectsAndRelationships } from './pro1/objects-and-relationships';
-import { archivedWeb1ScenarioGenerators, web1ScenarioGenerators } from './web1/scenario-generators';
+import { archivedWeb1ScenarioGenerators, web1ScenarioGenerators, WEB1_SCENARIO_PAGE_COUNTS } from './web1/scenario-generators';
 import { WEB1_PAGE_TOPICS } from './web1/topics';
 import { generateWeb1Mock } from './generate-web1-mock';
 
@@ -275,11 +275,11 @@ const pro1MockPages: DrawPage[] = [
 
 const web1Pages = generateWeb1Mock('titles').exam.pages;
 
-/** WEB1 generated mock: each exam page takes the seed's scenario items, then fills from its topic's pool. */
+/** WEB1 generated mock: each page supplies its complete version 3 scenario set, so no pool fillers are drawn. */
 const web1MockPages: DrawPage[] = web1ScenarioGenerators.map((generator, index) => ({
   id: `web1.generated.page-${String(index + 1).padStart(2, '0')}`,
   title: web1Pages[index].title,
-  count: web1Pages[index].questionIds.length,
+  count: WEB1_SCENARIO_PAGE_COUNTS[index],
   topicIds: [...WEB1_PAGE_TOPICS[index]],
   maxTypes: { typed: 0 },
   scenario: { generatorIds: [generator.id] },

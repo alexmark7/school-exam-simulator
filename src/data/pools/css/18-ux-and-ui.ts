@@ -160,8 +160,8 @@ export const pool: NotePool = {
       slug: 'persona-source',
       section: 'User Needs and Research',
       prompt: {
-        en: 'What should a persona be based on?',
-        da: 'Hvad skal en persona bygge på?',
+        en: 'A team writes a persona from the designer\'s idea of a typical customer and adds a random name and photo. What should the persona be based on instead?',
+        da: 'Et team skriver en persona ud fra designerens forestilling om en typisk kunde og tilføjer et tilfældigt navn og foto. Hvad skal personaen i stedet bygge på?',
       },
       options: [
         {
@@ -177,8 +177,8 @@ export const pool: NotePool = {
       ],
       answer: 2,
       explanation: {
-        en: 'A persona summarises a relevant user group and should reflect research rather than an invented stereotype.',
-        da: 'En persona opsummerer en relevant brugergruppe og skal afspejle research frem for en opfundet stereotype.',
+        en: 'A persona summarises a relevant user group and should reflect research with that group rather than an invented stereotype or decorative details.',
+        da: 'En persona opsummerer en relevant brugergruppe og skal afspejle research med den gruppe frem for en opfundet stereotype eller dekorative detaljer.',
       },
     }),
     b.single({
@@ -353,7 +353,8 @@ export const pool: NotePool = {
         da: 'Learnability handler om at forstå grænsefladen, første gang man møder den. Ikoner uden labels tvinger den besøgende til at gætte.',
       },
     }),
-    b.single({
+    // Retired: pure definition duplicates usability-aspects and efficiency-scenario.
+    { ...b.single({
       slug: 'effectiveness-definition',
       section: 'Usability',
       prompt: {
@@ -374,7 +375,7 @@ export const pool: NotePool = {
         en: 'Effectiveness is whether the task can be completed. Minimal effort is efficiency, a pleasant experience is satisfaction and undoing mistakes belongs to recovery.',
         da: 'Effectiveness handler om, hvorvidt opgaven kan gennemføres. Minimal indsats er efficiency, en behagelig oplevelse er satisfaction, og fortrydelse af fejl hører til recovery.',
       },
-    }),
+    }), retired: true },
 
     // Mental Models and Affordances
     b.single({
@@ -439,7 +440,8 @@ export const pool: NotePool = {
         da: 'En affordance er en handling, der er mulig, så det at trykke på knappen er affordance. En signifier fortæller, at handlingen findes, og det gør den hævede form.',
       },
     }),
-    b.matrix({
+    // Retired: duplicates logo-home-convention and affordance-and-signifier.
+    { ...b.matrix({
       slug: 'mental-model-claims',
       section: 'Mental Models and Affordances',
       prompt: {
@@ -477,7 +479,7 @@ export const pool: NotePool = {
         en: 'Mental models are expectations built from experience; conventions let people reuse them. An affordance is an available action, while a signifier communicates that action rather than hiding it.',
         da: 'Mentale modeller er forventninger bygget på erfaring; konventioner lader folk genbruge dem. En affordance er en mulig handling, mens en signifier fortæller om handlingen i stedet for at skjule den.',
       },
-    }),
+    }), retired: true },
 
     // Improving a Form
     b.single({
@@ -637,7 +639,8 @@ export const pool: NotePool = {
         da: 'Gennemførelse, fejl og frafald viser, om ændringen hjælper brugerne med at gennemføre. Dekorative billeder og CSS-filens alder siger intet om det.',
       },
     }),
-    b.matrix({
+    // Retired: T/F summary repeats daily-contribution, simplified-payback and measurements-that-matter.
+    { ...b.matrix({
       slug: 'measurement-claims',
       section: 'Measuring an Improvement',
       prompt: {
@@ -678,6 +681,6 @@ export const pool: NotePool = {
         en: 'The payback is a simplified estimate built on assumptions. Only measurements of completion, errors and abandonment show whether the change actually helps.',
         da: 'Tilbagebetalingen er et forenklet estimat bygget på antagelser. Kun målinger af gennemførelse, fejl og frafald viser, om ændringen faktisk hjælper.',
       },
-    }),
+    }), retired: true },
   ],
 };

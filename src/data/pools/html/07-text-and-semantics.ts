@@ -33,8 +33,8 @@ export const pool: NotePool = {
       slug: 'paragraph-closed-early',
       section: 'Headings and paragraphs',
       prompt: {
-        en: 'What does the browser do with this markup?',
-        da: 'Hvordan viser browseren denne HTML-kode?',
+        en: 'Which statement describes what the parser does with this markup?',
+        da: 'Hvilket udsagn beskriver, hvad parseren gør med denne markup?',
       },
       code: '<p>Services available to all members. <h2>Printing</h2> Prices are low.</p>',
       language: 'html',
@@ -50,7 +50,7 @@ export const pool: NotePool = {
         da: 'Et p-element må ikke indeholde en overskrift. Når browseren læser <h2>, afslutter den afsnittet, så “Prices are low.” står uden for det oprindelige afsnit.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'heading-hierarchy-facts',
       section: 'Headings and paragraphs',
       prompt: {
@@ -68,7 +68,30 @@ export const pool: NotePool = {
         en: 'Headings carry level and structure, and screen reader users can jump between them, but headings are not ARIA landmarks. Normally one h1 names the page\'s subject; returning one level up is normal, while opening a subsection should not skip levels.',
         da: 'Overskrifter bærer niveau og struktur, og skærmlæsebrugere kan hoppe mellem dem, men overskrifter er ikke ARIA-landmarks. Normalt navngiver én h1 sidens emne; at gå et niveau tilbage er normalt, mens man ikke bør springe niveauer over, når man åbner et underafsnit.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'heading-hierarchy-facts.v2',
+      section: 'Headings and paragraphs',
+      prompt: {
+        en: 'A library page uses the outline below. Which statements about the hierarchy are correct? Select all that apply.',
+        da: 'En biblioteksside bruger overskriftsstrukturen nedenfor. Hvilke udsagn om hierarkiet er korrekte? Vælg alle, der passer.',
+      },
+      code: '<h1>City Library</h1>\n<h2>Borrowing</h2>\n<h3>Renewals</h3>\n<h4>Renewals by post</h4>\n<h2>Printing</h2>',
+      language: 'html',
+      options: [
+        { en: 'The outline skips a level between Renewals and Renewals by post.', da: 'Strukturen springer et niveau over mellem Renewals og Renewals by post.' },
+        { en: 'Printing is a main section at the same level as Borrowing.', da: 'Printing er et hovedafsnit på samme niveau som Borrowing.' },
+        { en: 'Renewals by post is nested under Renewals.', da: 'Renewals by post er et underafsnit til Renewals.' },
+        { en: 'The page has two h2 headings.', da: 'Siden har to h2-overskrifter.' },
+        { en: 'An h4 may only appear after an h3 with the same text.', da: 'En h4 må kun stå efter en h3 med samme tekst.' },
+      ],
+      answers: [1, 2, 3],
+      explanation: {
+        en: 'The outline goes h1, h2 Borrowing, h3 Renewals, h4 Renewals by post, then back to h2 Printing. No level is skipped; the two h2 headings are main sections and the h4 is a subsection of Renewals.',
+        da: 'Strukturen går h1, h2 Borrowing, h3 Renewals, h4 Renewals by post og derefter tilbage til h2 Printing. Der springes intet niveau over; de to h2-overskrifter er hovedafsnit, og h4 er et underafsnit til Renewals.',
+      },
     }),
+
     b.typed({
       slug: 'section-heading-tag',
       section: 'Headings and paragraphs',
@@ -100,7 +123,7 @@ export const pool: NotePool = {
       language: 'html',
       explanation: {
         en: 'em marks stress that changes a sentence\'s nuance; strong would mark importance, and i or b mark neither.',
-        da: 'em markerer betoning, der ændrer sætningens nyance; strong ville markere vigtighed, og i eller b markerer ingen af delene.',
+        da: 'em markerer betoning, der ændrer sætningens nuance; strong ville markere vigtighed, og i eller b markerer ingen af delene.',
       },
     }),
     b.bug({
@@ -114,7 +137,7 @@ export const pool: NotePool = {
       line: 3,
       language: 'html',
       explanation: {
-        en: 'Use strong around “Do not enter” to mark the warning as important. em marks stress on words that changes how you read the sentence.',
+        en: 'Use strong around “Do not enter” to mark the warning as important. em marks stress on words that change how you read the sentence.',
         da: 'Sæt strong om “Do not enter” for at markere advarslen som vigtig. em lægger tryk på ord, så sætningen får en anden nuance.',
       },
     }),
@@ -126,7 +149,7 @@ export const pool: NotePool = {
         da: 'Match hvert element med det, det markerer.',
       },
       pairs: [
-        [{ code: '<em>Tuesday</em>' }, { en: 'Stress emphasis that changes the sentence\'s nuance', da: 'Betoning, der ændrer sætningens nyance' }],
+        [{ code: '<em>Tuesday</em>' }, { en: 'Stress emphasis that changes the sentence\'s nuance', da: 'Betoning, der ændrer sætningens nuance' }],
         [{ code: '<strong>Do not enter</strong>' }, { en: 'Importance, seriousness or urgency', da: 'Vigtighed, alvor eller hastende information' }],
         [{ code: '<i lang="la">in situ</i>' }, { en: 'An alternative voice, such as a foreign phrase', da: 'En alternativ stemme, fx en fremmed frase' }],
         [{ code: '<b>Keyword</b>' }, { en: 'Attention without importance, such as a keyword in a summary', da: 'Opmærksomhed uden vigtighed, fx et nøgleord i et resumé' }],
@@ -137,7 +160,7 @@ export const pool: NotePool = {
         da: 'De fem elementer ligner kursiv, fed og understregning, men hvert af dem markerer en særegen betydning; vælg CSS, når kun udseendet skal ændres.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'emphasis-advice',
       section: 'Emphasis and importance',
       prompt: {
@@ -155,10 +178,33 @@ export const pool: NotePool = {
         en: 'The elements carry meaning, so choose them for meaning and use CSS for appearance alone; underlining non-links can make them look like links. u marks an annotation such as a misspelling, not generic underlining.',
         da: 'Elementerne bærer betydning, så vælg dem efter betydningen og brug CSS til rent udseende; understregning af ikke-links kan få dem til at ligne links. u markerer en anmærkning som en stavefejl, ikke vilkårlig understregning.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'emphasis-advice.v2',
+      section: 'Emphasis and importance',
+      prompt: {
+        en: 'The sentence below uses em and strong. Which statements about the marked words are correct? Select all that apply.',
+        da: 'Sætningen nedenfor bruger em og strong. Hvilke udsagn om de markerede ord er korrekte? Vælg alle, der passer.',
+      },
+      code: '<p>The <em>library</em> is closed on <strong>Monday</strong>.</p>',
+      language: 'html',
+      options: [
+        { en: 'em marks stress that changes how the sentence is read.', da: 'em markerer betoning, der ændrer, hvordan sætningen læses.' },
+        { en: 'strong marks Monday as important.', da: 'strong markerer, at Monday er vigtigt.' },
+        { en: 'b would mark the same importance as strong.', da: 'b ville markere samme vigtighed som strong.' },
+        { en: 'u is the right element for importance.', da: 'u er det rigtige element til vigtighed.' },
+        { en: 'CSS is the right choice when only the appearance should change.', da: 'CSS er det rigtige valg, når kun udseendet skal ændres.' },
+      ],
+      answers: [0, 1, 4],
+      explanation: {
+        en: 'em marks stress on “library”, while strong marks “Monday” as important. b draws attention without importance, u marks an annotation, and CSS belongs to appearance-only changes.',
+        da: 'em markerer betoning af “library”, mens strong markerer “Monday” som vigtigt. b skaber opmærksomhed uden vigtighed, u markerer en anmærkning, og CSS hører til ændringer af udseendet alene.',
+      },
     }),
 
+
     // Quotations and citations
-    b.matrix({
+    { ...b.matrix({
       slug: 'quotation-facts',
       section: 'Quotations and citations',
       prompt: {
@@ -175,7 +221,30 @@ export const pool: NotePool = {
         en: 'blockquote marks an extended quotation, not indentation. The cite attribute only stores the source URL as metadata; add a visible link if readers need one. The cite element identifies the work, and q marks an inline quotation.',
         da: 'blockquote markerer et længere citat, ikke en indrykning. cite-attributten gemmer kun kilde-URL\'en som metadata; tilføj et synligt link, hvis læserne skal bruge et. cite-elementet angiver værket, og q markerer et citat i løbende tekst.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'quotation-facts.v2',
+      section: 'Quotations and citations',
+      prompt: {
+        en: 'The page uses the quotation markup below. Which statements are correct? Select all that apply.',
+        da: 'Siden bruger nedenstående citatmarkup. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<blockquote cite="https://example.com/essay">\n    <p>Clear structure makes information easier to find.</p>\n</blockquote>\n<p>From <cite>An Essay on Structure</cite>.</p>\n<p>She called it <q>a useful improvement</q>.</p>',
+      language: 'html',
+      options: [
+        { en: 'blockquote marks an extended quotation.', da: 'blockquote markerer et længere citat.' },
+        { en: 'The cite attribute creates a visible link to the essay.', da: 'cite-attributten skaber et synligt link til essayet.' },
+        { en: 'The cite element names the essay\'s title.', da: 'cite-elementet angiver essayets titel.' },
+        { en: 'q marks an inline quotation.', da: 'q markerer et citat i løbende tekst.' },
+        { en: 'blockquote is mainly an indentation effect.', da: 'blockquote er primært en indrykningseffekt.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'blockquote marks the extended quotation, cite names the work, and q marks the inline quotation. The cite attribute only stores a source URL as metadata, so it does not create a visible link, and blockquote is not an indentation tool.',
+        da: 'blockquote markerer det længere citat, cite angiver værket, og q markerer citatet i løbende tekst. cite-attributten gemmer kun en kilde-URL som metadata og skaber derfor ikke et synligt link, og blockquote er ikke et indrykningsværktøj.',
+      },
     }),
+
     b.single({
       slug: 'quote-source-link',
       section: 'Quotations and citations',
@@ -262,8 +331,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'html',
       explanation: {
-        en: 'The < character in a code sample must be written as &lt;, so line 3 needs <code>&lt;br&gt;</code>. The first paragraph does it right.',
-        da: 'Skriv <code>&lt;br&gt;</code> på linje 3, så browseren viser <br> som tekst. Det første afsnit bruger allerede den samme teknik.',
+        en: 'The < character in a code sample must be written as &lt;, so line 3 needs `<br>`. The first paragraph does it right.',
+        da: 'Skriv `<br>` på linje 3, så browseren viser <br> som tekst. Det første afsnit bruger allerede den samme teknik.',
       },
     }),
     b.match({
@@ -422,7 +491,7 @@ export const pool: NotePool = {
         da: 'Brug <sub>2</sub> i H₂O til at sænke 2-tallet og <sup>2</sup> i 10 m² til at hæve det.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'editorial-element-groups',
       section: 'Editorial text',
       prompt: {
@@ -444,6 +513,32 @@ export const pool: NotePool = {
         en: 'del and ins record edits; mark highlights relevance, small marks fine print, and s marks expired text.',
         da: 'del og ins registrerer redigeringer; mark fremhæver relevans, small markerer småtryk, og s markerer udløbet tekst.',
       },
+    }), retired: true },
+    b.categorise({
+      slug: 'editorial-element-groups.v2',
+      section: 'Editorial text',
+      prompt: {
+        en: 'A shop page shows a price change, a search match, a legal note and an expired stock label. Sort each element by the job it does.',
+        da: 'En butiksside viser en prisændring, et søgeresultat, en juridisk note og en udløbet lagerstatus. Sortér hvert element efter den opgave, det løser.',
+      },
+      categories: [
+        { en: 'Editorial deletion or insertion (`del` / `ins`)', da: 'Redaktionel sletning eller indsættelse (`del` / `ins`)' },
+        { en: 'Relevance in the current context (`mark`)', da: 'Relevans i den aktuelle kontekst (`mark`)' },
+        { en: 'Fine print (`small`)', da: 'Småtryk (`small`)' },
+        { en: 'Text that is no longer accurate (`s`)', da: 'Tekst, der ikke længere er korrekt (`s`)' },
+      ],
+      items: [
+        [{ en: '<del>30 kr.</del>', da: '<del>30 kr.</del>' }, 0],
+        [{ en: '<ins>25 kr.</ins>', da: '<ins>25 kr.</ins>' }, 0],
+        [{ en: '<mark>library</mark>', da: '<mark>library</mark>' }, 1],
+        [{ en: '<small>Prices include tax.</small>', da: '<small>Priser inkluderer moms.</small>' }, 2],
+        [{ en: '<s>Out of stock</s>', da: '<s>Udsolgt</s>' }, 3],
+      ],
+      explanation: {
+        en: 'del and ins record the price edit, mark highlights the search match, small marks the legal fine print, and s marks the stock label that is no longer accurate.',
+        da: 'del og ins registrerer prisændringen, mark fremhæver søgeresultatet, small markerer det juridiske småtryk, og s markerer lagerstatusen, der ikke længere er korrekt.',
+      },
     }),
+
   ],
 };

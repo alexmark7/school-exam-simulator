@@ -83,8 +83,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'auto assigns no explicit level. Within one context, higher integers paint above lower ones, and ties fall back to painting or source order.',
-        da: 'auto tildeler intet eksplicit niveau. Inden for én kontekst males højere heltal over lavere, og ligestillede falder tilbage på male- eller kilderækkefølgen.',
+        en: 'Negative integers are allowed and place the box behind the zero/auto level. auto assigns no explicit level. Within one context, higher integers paint above lower ones, and ties fall back to painting or source order.',
+        da: 'Negative heltal er tilladt og placerer boksen bag nul-/auto-niveauet. auto tildeler intet eksplicit niveau. Inden for én kontekst males højere heltal over lavere, og ligestillede falder tilbage på male- eller kilderækkefølgen.',
       },
     }),
     b.typed({
@@ -405,7 +405,8 @@ export const pool: NotePool = {
         da: 'Grid-elementer deltager i stacking, så z-index virker på dem uden position: absolute. isolation: isolate holder desuden niveauet for taggene lokalt i .media.',
       },
     }),
-    b.single({
+    // Retired: the stem referred to a pattern the item did not show; replaced by isolation-purpose.v2.
+    { ...b.single({
       slug: 'isolation-purpose',
       section: 'Overlapping grid items',
       prompt: {
@@ -426,8 +427,33 @@ export const pool: NotePool = {
         en: 'isolation: isolate makes .media a stacking context. The tags’ z-index sorts them within .media. Outside it, the browser stacks the whole .media group together.',
         da: 'isolation: isolate gør .media til en stacking context. Mærkernes z-index bestemmer deres rækkefølge inde i .media. Uden for den placerer browseren hele .media som én gruppe.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'isolation-purpose.v2',
+      section: 'Overlapping grid items',
+      prompt: {
+        en: 'The image and `.tags` share the grid area `stack` in `.media`. Why is `isolation: isolate` useful on `.media`?',
+        da: 'Billedet og `.tags` deler grid-området `stack` i `.media`. Hvorfor er `isolation: isolate` nyttig på `.media`?',
+      },
+      code: '.media {\n    display: grid;\n    grid-template-areas: "stack";\n    isolation: isolate;\n}\n.media > img,\n.media > .tags {\n    grid-area: stack;\n}\n.media > .tags {\n    z-index: 1;\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'It creates a local stacking context, so the tags\' level stays local instead of competing with unrelated page elements.',
+          da: 'Det skaber en lokal stacking context, så niveauet for taggene forbliver lokalt i stedet for at konkurrere med urelaterede sideelementer.',
+        },
+        { en: 'It hides the image until the tags load.', da: 'Det skjuler billedet, indtil taggene er indlæst.' },
+        { en: 'It separates the items so they can never overlap.', da: 'Det adskiller elementerne, så de aldrig kan overlappe.' },
+        { en: 'It makes the grid ignore the tags\' z-index.', da: 'Det får gridet til at ignorere z-index på taggene.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'isolation: isolate makes .media a stacking context. The tags\' z-index is resolved inside .media, and the whole .media group is then stacked once among its siblings. It does not hide, separate or disable the items.',
+        da: 'isolation: isolate gør .media til en stacking context. Taggenes z-index afgøres inde i .media, og hele .media-gruppen stables derefter én gang blandt sine søskende. Det skjuler, adskiller eller deaktiverer ikke elementerne.',
+      },
     }),
-    b.matrix({
+    // Retired: rows 3-4 tested subgrid from CSS Grid, not stacking; replaced by grid-stacking-claims.v2.
+    { ...b.matrix({
       slug: 'grid-stacking-claims',
       section: 'Overlapping grid items',
       prompt: {
@@ -456,6 +482,42 @@ export const pool: NotePool = {
         en: 'Shared areas and positionless z-index are both allowed for grid items. subgrid shares the parent tracks; without it the nested grid lays out independently.',
         da: 'Delte områder og z-index uden positionering er begge tilladt for grid-elementer. subgrid deler forældregridets tracks; uden det fastlægger det indlejrede grid sine egne tracks.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'grid-stacking-claims.v2',
+      section: 'Overlapping grid items',
+      prompt: {
+        en: 'In a grid, `img` and `.tags` both use `grid-area: stack`, and `.media` has `isolation: isolate`. Is each statement true or false?',
+        da: 'I et grid bruger `img` og `.tags` begge `grid-area: stack`, og `.media` har `isolation: isolate`. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The two items can occupy the same grid area.', da: 'De to elementer kan optage samme grid-område.' }, 0],
+        [
+          {
+            en: '`.tags` needs `position: absolute` before `z-index` applies to it.',
+            da: '`.tags` kræver `position: absolute`, før `z-index` gælder det.',
+          },
+          1,
+        ],
+        [
+          {
+            en: 'A grid item with a non-auto `z-index` creates a stacking context even when it is static.',
+            da: 'Et grid-element med en ikke-auto `z-index` skaber en stacking context, selv når det er statisk.',
+          },
+          0,
+        ],
+        [
+          {
+            en: '`isolation: isolate` on `.media` keeps a child\'s `z-index` local to `.media`.',
+            da: '`isolation: isolate` på `.media` holder et barns `z-index` lokalt i `.media`.',
+          },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'Grid items may share an area and participate in stacking without positioning. A non-auto z-index on a grid item creates a context; isolation on the container makes that context local.',
+        da: 'Grid-elementer må dele et område og deltager i stacking uden positionering. En ikke-auto z-index på et grid-element skaber en kontekst; isolation på containeren gør konteksten lokal.',
+      },
     }),
 
     // Stacking and clipping
@@ -478,8 +540,8 @@ export const pool: NotePool = {
       slug: 'compare-ancestor-contexts',
       section: 'Stacking and clipping',
       prompt: {
-        en: 'Two elements overlap in an unexpected order. What is the most useful comparison when debugging the stacking?',
-        da: 'To elementer overlapper i en uventet rækkefølge. Hvilken sammenligning er mest nyttig, når man fejlfinder stacking?',
+        en: 'A modal has `z-index: 10` inside a card whose context sits at level 1. A toast has `z-index: 100` outside that card, in a sibling context at level 2. The toast paints above the modal. What is the most useful comparison when debugging the order?',
+        da: 'En modal har `z-index: 10` inde i et kort, hvis kontekst ligger på niveau 1. En toast har `z-index: 100` uden for kortet, i en søskendekontekst på niveau 2. Toasten males over modalen. Hvilken sammenligning er mest nyttig, når man fejlfinder rækkefølgen?',
       },
       options: [
         {
@@ -495,8 +557,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'When two elements overlap unexpectedly, the relevant comparison is between their ancestor contexts at the first shared level. Browser developer tools expose the properties creating those contexts.',
-        da: 'Når to elementer overlapper uventet, er den relevante sammenligning mellem deres forælderkontekster ved det første fælles niveau. Browserens udviklerværktøjer viser egenskaberne, der skaber disse kontekster.',
+        en: 'The modal\'s 10 only orders it inside the card. At the first shared level, the card\'s context (1) is compared with the toast\'s context (2), so the toast group paints above the modal. Compare those ancestor contexts, not the descendants\' numeric values.',
+        da: 'Modalens 10 bestemmer kun rækkefølgen inde i kortet. På det første fælles niveau sammenlignes kortets kontekst (1) med toastens kontekst (2), så toast-gruppen males over modalen. Sammenlign de forfaderkontekster, ikke efterkommernes numeriske værdier.',
       },
     }),
     b.multi({

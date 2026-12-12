@@ -1,14 +1,16 @@
 import { poolBuilder } from '../builders';
 import type { NotePool } from '../types';
+import type { Question } from '../../../domain/types';
 
 const noteId = 'web.js.22-dom';
 const b = poolBuilder('web1', noteId, ['web1.dom-manipulation']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // Nodes and elements
-    b.single({
+    retire(b.single({
       slug: 'document-element',
       section: 'Nodes and elements',
       prompt: {
@@ -25,6 +27,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'document.documentElement is the root <html> element. document.body is the body inside it, and document.root does not exist.',
         da: 'document.documentElement er rod-elementet <html>. document.body er body inde i det, og document.root findes ikke.',
+      },
+    })),
+    b.single({
+      slug: 'document-element-output',
+      section: 'Nodes and elements',
+      prompt: {
+        en: 'The script runs after the page body has been parsed. What do the two console.log calls log, in order?',
+        da: 'Scriptet kører, efter at sidens body er parset. Hvad logger de to console.log-kald, i rækkefølge?',
+      },
+      code: 'console.log(document.documentElement.tagName);\nconsole.log(document.body.tagName);',
+      language: 'javascript',
+      options: [
+        { en: 'HTML\nBODY', da: 'HTML\nBODY' },
+        { en: 'BODY\nHTML', da: 'BODY\nHTML' },
+        { en: 'HTML\nHEAD', da: 'HTML\nHEAD' },
+        { en: 'undefined\nBODY', da: 'undefined\nBODY' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'document.documentElement is the root <html> element, so its tagName is HTML. document.body is the <body> element inside it, so its tagName is BODY. HEAD is a sibling of body, not the body itself.',
+        da: 'document.documentElement er rod-elementet <html>, så dets tagName er HTML. document.body er <body>-elementet inde i det, så dets tagName er BODY. HEAD er et søskende-element til body, ikke body selv.',
       },
     }),
     b.matrix({
@@ -83,8 +106,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'querySelectorAll uses a CSS selector and returns a static NodeList of all matches, which may be empty. It does not update when the page changes.',
-        da: 'querySelectorAll bruger en CSS-selektor og returnerer en statisk NodeList med alle match, som kan være tom. Den opdateres ikke, når siden ændres.',
+        en: 'querySelectorAll uses a CSS selector and returns a static NodeList of all matches, which may be empty. It does not update when the page changes, and it returns every match rather than only the first. Because it takes a CSS selector, an id needs the # prefix.',
+        da: 'querySelectorAll bruger en CSS-selektor og returnerer en statisk NodeList med alle match, som kan være tom. Den opdateres ikke, når siden ændres, og den returnerer alle match i stedet for kun det første. Fordi den tager en CSS-selektor, skal et id have # foran.',
       },
     }),
     b.typed({
@@ -112,8 +135,8 @@ export const pool: NotePool = {
       slug: 'getelementbyid-with-hash',
       section: 'Selecting elements',
       prompt: {
-        en: 'The paragraph exists, but the code throws a TypeError. Mark the line with the bug.',
-        da: 'Afsnittet findes, men koden kaster en TypeError. Markér linjen med fejlen.',
+        en: 'The paragraph has id "title". The code throws a TypeError. Mark the line that passes an id with a leading #.',
+        da: 'Afsnittet har id "title". Koden kaster en TypeError. Markér linjen, der sender et id med et indledende #.',
       },
       code: 'const title = document.getElementById("#title");\ntitle.textContent = "Details";',
       line: 1,
@@ -136,7 +159,7 @@ export const pool: NotePool = {
         da: 'textContent indsætter tekst, så vinkelparenteserne bevares som almindelige tegn, og der oprettes ikke noget strong-element.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'innerhtml-parses-markup',
       section: 'Text and HTML',
       prompt: {
@@ -153,6 +176,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'innerHTML parses markup. textContent and innerText insert text, and value belongs to form controls.',
         da: 'innerHTML parser markup. textContent og innerText indsætter tekst, og value hører til formularfelter.',
+      },
+    })),
+    b.single({
+      slug: 'innerhtml-parsed-output',
+      section: 'Text and HTML',
+      prompt: {
+        en: 'What do the two console.log calls log, in order?',
+        da: 'Hvad logger de to console.log-kald, i rækkefølge?',
+      },
+      code: 'const box = document.createElement("div");\nbox.innerHTML = "<strong>Hello</strong>";\n\nconsole.log(box.children.length);\nconsole.log(box.textContent);',
+      language: 'javascript',
+      options: [
+        { en: '1\nHello', da: '1\nHello' },
+        { en: '0\n<strong>Hello</strong>', da: '0\n<strong>Hello</strong>' },
+        { en: '1\n<strong>Hello</strong>', da: '1\n<strong>Hello</strong>' },
+        { en: '2\nHello', da: '2\nHello' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'innerHTML parses the string as HTML, so the div gets one strong element child; children.length is 1. textContent returns the text without markup, so the second log is Hello, not the tags.',
+        da: 'innerHTML parser strengen som HTML, så div-elementet får ét strong-underelement; children.length er 1. textContent returnerer teksten uden markup, så den anden log er Hello, ikke taggene.',
       },
     }),
     b.single({
@@ -272,8 +316,8 @@ export const pool: NotePool = {
       slug: 'toggle-return-value',
       section: 'Classes and styles',
       prompt: {
-        en: 'panel does not have the class "selected" at first. What do the two console.log statements print, in order?',
-        da: 'panel har først ikke klassen "selected". Hvad udskriver de to console.log-kald, i rækkefølge?',
+        en: 'Assume panel is an existing element. It does not have the class "selected" at first. What do the two console.log statements print, in order?',
+        da: 'Antag, at panel er et eksisterende element. Det har først ikke klassen "selected". Hvad udskriver de to console.log-kald, i rækkefølge?',
       },
       code: 'panel.classList.toggle("selected");\nconsole.log(panel.classList.contains("selected"));\npanel.classList.toggle("selected");\nconsole.log(panel.classList.contains("selected"));',
       options: [
@@ -292,8 +336,8 @@ export const pool: NotePool = {
       slug: 'inline-style-versus-computed',
       section: 'Classes and styles',
       prompt: {
-        en: 'A stylesheet sets a background colour, and the code has not set an inline style. Which call reads the colour that the cascade actually applied?',
-        da: 'Et stylesheet sætter en baggrundsfarve, og koden har ikke sat en inline style. Hvilket kald læser den farve, som cascaden faktisk anvendte?',
+        en: 'Assume panel is an existing element and the stylesheet is loaded. A stylesheet sets a background colour, and the code has not set an inline style. Which call reads the colour that the cascade actually applied?',
+        da: 'Antag, at panel er et eksisterende element, og at stylesheetet er indlæst. Et stylesheet sætter en baggrundsfarve, og koden har ikke sat en inline style. Hvilket kald læser den farve, som cascaden faktisk anvendte?',
       },
       options: [
         { en: 'getComputedStyle(panel).backgroundColor', da: 'getComputedStyle(panel).backgroundColor' },
@@ -325,8 +369,8 @@ export const pool: NotePool = {
       slug: 'append-moves-instead-of-copy',
       section: 'Creating and removing elements',
       prompt: {
-        en: 'The code should add a copy of the item to the second list, but the item disappears from the first list. Mark the line with the bug.',
-        da: 'Koden skal tilføje en kopi af elementet til den anden liste, men elementet forsvinder fra den første liste. Markér linjen med fejlen.',
+        en: 'item is an existing element in the first list, and secondList is an existing list. The code should add a copy of item to secondList, but item disappears from the first list. Mark the line that should create a copy instead of reusing the same node.',
+        da: 'item er et eksisterende element i den første liste, og secondList er en eksisterende liste. Koden skal tilføje en kopi af item til secondList, men item forsvinder fra den første liste. Markér linjen, der skulle oprette en kopi i stedet for at genbruge den samme node.',
       },
       code: 'const copy = item;\nsecondList.append(copy);',
       line: 1,
@@ -390,8 +434,8 @@ export const pool: NotePool = {
         [{ code: 'element.closest(selector)' }, { en: 'The nearest matching element, including itself', da: 'Det nærmeste matchende element, inklusive sig selv' }],
       ],
       explanation: {
-        en: 'children counts only elements, while childNodes counts every node. closest checks the element itself before walking up to its ancestors.',
-        da: 'children tæller kun elementer, mens childNodes tæller alle noder. closest kontrollerer elementet selv, før den går op til dets forfædre.',
+        en: 'parentElement returns the parent element or null; children is a live collection of child elements; childNodes is a live collection including text and comment nodes; nextElementSibling returns the following sibling element or null; closest checks the element itself first and then walks up to the nearest matching ancestor.',
+        da: 'parentElement returnerer forældreelementet eller null; children er en live-samling af barnelementer; childNodes er en live-samling med tekst- og kommentarnoder; nextElementSibling returnerer det følgende søskende-element eller null; closest undersøger først elementet selv og går derefter op til den nærmeste matchende forfader.',
       },
     }),
     { ...b.single({

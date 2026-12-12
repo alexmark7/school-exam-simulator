@@ -118,6 +118,47 @@ test('drops on the edge of a category and drags the placed answer back', async (
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
 
+  test('answers the shared mock functions page and reviews it in both languages', async ({ page }) => {
+    await page.goto('/#/course/web1');
+    await page.getByRole('button', { name: 'Start exam: WEB1 generated mock exam' }).tap();
+    await page.getByRole('button', { name: 'Exam overview' }).tap();
+    await page.getByRole('button', { name: 'Go to page 9, question 1', exact: true }).tap();
+
+    const output = page.getByRole('region', { name: 'Question 1', exact: true });
+    const scope = page.getByRole('region', { name: 'Question 2', exact: true });
+    const roles = page.getByRole('region', { name: 'Question 3', exact: true });
+    const code = await page.locator('[data-material-id] pre code').innerText();
+    const factor = code.match(/return n \* (\d+);/)?.[1];
+    const input = code.match(/\((\d+)\)\)\);/)?.[1];
+    expect(factor).toBeDefined();
+    expect(input).toBeDefined();
+    await output.getByText(`Result: ${Number(factor) * Number(input)}`, { exact: true }).tap();
+    await scope.getByText('"undefined"', { exact: true }).tap();
+
+    const labels = ['Function name', 'Return statement', 'Parameter', 'Function call', 'Argument'];
+    for (const [index, label] of labels.entries()) {
+      const marker = roles.getByRole('group', { name: 'Annotations' }).getByRole('button', { name: label, exact: true });
+      const target = roles.getByRole('button', { name: new RegExp(`^Annotation target ${index + 1}:`) });
+      await marker.tap();
+      await target.tap();
+      await expect(target).toHaveAccessibleDescription(new RegExp(label));
+    }
+    await expect(roles.locator('.annotation-fallback')).toHaveCount(0);
+    await page.reload();
+    await expect(roles.getByText('Answered', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+    await page.getByRole('button', { name: 'Submit exam', exact: true }).tap();
+    await page.getByRole('button', { name: 'Submit exam now' }).tap();
+    await page.getByRole('button', { name: 'Page 9', exact: true }).tap();
+    for (const number of [1, 2, 3]) {
+      const review = page.getByRole('region', { name: `Page 9, Question ${number}`, exact: true });
+      await expect(review.getByText('Points: 1 of 1', { exact: true })).toBeVisible();
+      await expect(review.getByText('Explanation', { exact: true }).locator('..').locator('[lang="da"]')).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  });
+
   test('uses the separate call and argument markers by tapping', async ({ page }) => {
     await page.goto('/#/course/web1');
     await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).tap();

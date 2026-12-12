@@ -19,7 +19,7 @@ export const pool: NotePool = {
         da: 'greet er skrevet i det ydre scope, så navnet name slås op der og logger Alex. Scope er leksikalsk og afhænger ikke af, hvilken funktion der tilfældigvis kalder greet.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'missing-name',
       section: 'The scope chain',
       prompt: {
@@ -37,7 +37,7 @@ export const pool: NotePool = {
         en: 'The scope chain ends at the global environment. If no scope on the way out declares the name, reading it throws ReferenceError; it is not created automatically.',
         da: 'Scope-kæden slutter i det globale miljø. Hvis ingen scope undervejs erklærer navnet, kaster læsningen en ReferenceError; navnet oprettes ikke automatisk.',
       },
-    }),
+    }), retired: true },
 
     // Global, module, function, and block scope
     b.match({
@@ -69,7 +69,7 @@ export const pool: NotePool = {
         da: 'bonus er blokscoped og kan læses inde i if-blokken. total er funktionsscoped via var og overlever blokken. Læsning af bonus efter blokken kaster ReferenceError.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'scope-facts',
       section: 'Global, module, function, and block scope',
       prompt: {
@@ -86,6 +86,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'let and const are block-scoped, var is function-scoped, module top level is not global, and outer bindings are readable from nested code. Classic-script let and const do not become window properties.',
         da: 'let og const er blokscopede, var er funktionsscoped, topniveauet i et modul er ikke globalt, og ydre bindinger kan læses fra indlejret kode. let og const i et klassisk script bliver ikke egenskaber på window.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'scope-facts.v2',
+      section: 'Global, module, function, and block scope',
+      prompt: {
+        en: 'Which statements about the code are true? Select all that apply.',
+        da: 'Hvilke udsagn om koden er sande? Vælg alle, der passer.',
+      },
+      code: 'const appName = "Shop";\n\nfunction show() {\n    var total = 10;\n    if (true) {\n        let bonus = 5;\n        console.log(bonus + total);\n    }\n    console.log(total);\n}\n\nshow();',
+      options: [
+        { en: 'bonus is readable after the if block.', da: 'bonus kan læses efter if-blokken.' },
+        { en: 'total is readable after the if block.', da: 'total kan læses efter if-blokken.' },
+        { en: 'appName is readable inside show.', da: 'appName kan læses inde i show.' },
+        { en: 'appName becomes window.appName in a classic script.', da: 'appName bliver window.appName i et klassisk script.' },
+        { en: 'total is block-scoped to the if.', da: 'total er blokscoped til if-blokken.' },
+      ],
+      answers: [1, 2],
+      explanation: {
+        en: 'bonus is a block-scoped let, so it ends with the if block. total is a var, so it belongs to show. appName is an outer binding and is readable inside show, but a classic-script top-level const does not become a window property.',
+        da: 'bonus er en blokscoped let, så den slutter med if-blokken. total er en var, så den hører til show. appName er en ydre binding og kan læses inde i show, men en topniveau-const i et klassisk script bliver ikke en egenskab på window.',
       },
     }),
     b.single({
@@ -172,7 +193,7 @@ export const pool: NotePool = {
         da: 'limit hører til hele blokken, men dens deklaration er ikke udført endnu. Læsning i den temporale døde zone kaster ReferenceError, før tildelingen kører.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'call-before-declaration',
       section: 'Hoisting and the temporal dead zone',
       prompt: {
@@ -190,7 +211,7 @@ export const pool: NotePool = {
         en: 'Function declarations are hoisted with their body, so they can be called before their position in the source. A function expression assigned to const would not be usable before the assignment.',
         da: 'Funktionsdeklarationer hejses sammen med deres krop, så de kan kaldes før deres placering i kilden. Et funktionsudtryk tildelt en const ville ikke kunne bruges før tildelingen.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'inner-tdz-beats-outer',
       section: 'Hoisting and the temporal dead zone',

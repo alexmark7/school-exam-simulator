@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.21-form-styling';
 const b = poolBuilder('web1', noteId, ['web1.html-forms']);
 
@@ -94,8 +96,8 @@ export const pool: NotePool = {
       slug: 'ios-zoom-16px',
       section: 'Fonts and sizing',
       prompt: {
-        en: 'iPhone users report that the page zooms when they tap the email field. Which fix follows the note?',
-        da: 'iPhone-brugere melder, at siden zoomer, når de trykker på e-mailfeltet. Hvilken løsning følger noten?',
+        en: 'iPhone users report that the page zooms when they tap the email field. The input text is 14px. Which change avoids the zoom while keeping page zoom available?',
+        da: 'iPhone-brugere melder, at siden zoomer, når de trykker på e-mailfeltet. Inputteksten er 14px. Hvilken ændring undgår zoomen, mens sidens zoom forbliver tilgængelig?',
       },
       options: [
         {
@@ -117,8 +119,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'On iOS Safari small input text can trigger zoom on focus; a computed size around 16 CSS pixels or more generally avoids it, and page zoom should stay available. 1rem reaches 16px only when the root is at least that size.',
-        da: 'I iOS Safari kan lille inputtekst udløse zoom ved fokus; en beregnet størrelse på omkring 16 CSS-pixel eller derover undgår det som regel, og sidens zoom skal holdes tilgængelig. 1rem giver først 16px, når roden er mindst den størrelse.',
+        en: 'iOS Safari can zoom on focus when the computed input font size is below about 16px. Raise the input’s computed size to about 16px or more; do not disable page zoom. font: inherit reaches 16px only if the inherited size does.',
+        da: 'iOS Safari kan zoome ved fokus, når inputfeltets beregnede skriftstørrelse er under cirka 16px. Hæv feltets beregnede størrelse til cirka 16px eller mere; slå ikke sidens zoom fra. font: inherit giver kun 16px, hvis den arvede størrelse gør det.',
       },
     }),
     b.multi({
@@ -147,8 +149,8 @@ export const pool: NotePool = {
       slug: 'outline-no-layout-space',
       section: 'Focus indicators',
       prompt: {
-        en: 'Why use an outline for the focus indicator rather than changing the field\'s border?',
-        da: 'Hvorfor bruge en outline som fokusindikator i stedet for at ændre feltets border?',
+        en: 'A focused input grows its border from 1px to 3px, and the fields below jump down. Why is an outline a better focus indicator than changing the border?',
+        da: 'Et fokuseret input ændrer sin border fra 1px til 3px, og felterne nedenunder rykker ned. Hvorfor er en outline en bedre fokusindikator end at ændre border?',
       },
       options: [
         {
@@ -170,8 +172,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An outline is drawn without taking layout space, so neighbouring fields stay where they are when focus moves.',
-        da: 'En outline tegnes uden at optage layoutplads, så nabofelterne bliver stående, når fokus flytter sig.',
+        en: 'An outline is painted without taking layout space, so neighbouring fields stay put when focus moves. A thicker border changes the box’s size unless the layout compensates for it.',
+        da: 'En outline males uden at optage layoutplads, så nabofelterne bliver stående, når fokus flytter sig. En tykkere border ændrer boksens størrelse, medmindre layoutet kompenserer for det.',
       },
     }),
     b.matrix({
@@ -243,8 +245,8 @@ export const pool: NotePool = {
       slug: 'css-selects-not-validates',
       section: 'Validation states',
       prompt: {
-        en: 'The team styles input:invalid with a red border and expects users to know what went wrong. What is missing, according to the note?',
-        da: 'Teamet styler input:invalid med en rød kant og regner med, at brugerne ved, hvad der gik galt. Hvad mangler ifølge noten?',
+        en: 'A team styles input:invalid with a red border and expects users to know what went wrong. What is missing?',
+        da: 'Et team styler input:invalid med en rød kant og regner med, at brugerne ved, hvad der gik galt. Hvad mangler?',
       },
       options: [
         {
@@ -266,8 +268,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'CSS selects the state; it does not validate or explain. Explain errors with text as well as colour, and associate the message with its control, for example through aria-describedby.',
-        da: 'CSS vælger tilstanden; den hverken validerer eller forklarer. Forklar fejl med tekst ud over farven, og kob beskeden til feltet, for eksempel via aria-describedby.',
+        en: 'CSS selects the invalid state; it does not validate or explain. Add error text associated with the control, for example through aria-describedby, and do not rely on colour alone.',
+        da: 'CSS vælger den ugyldige tilstand; den validerer eller forklarer ikke. Tilføj fejltekst, der er koblet til feltet, for eksempel via aria-describedby, og stol ikke kun på farven.',
       },
     }),
     b.single({
@@ -293,8 +295,8 @@ export const pool: NotePool = {
       slug: 'why-user-invalid',
       section: 'Validation states',
       prompt: {
-        en: 'Why does the note prefer :user-invalid for error styling?',
-        da: 'Hvorfor foretrækker noten :user-invalid til fejlstyling?',
+        en: 'A team wants error styling only after the user has interacted with a field or tried to submit. Why is :user-invalid a better choice than :invalid?',
+        da: 'Et team vil først vise fejlstyling, efter at brugeren har interageret med feltet eller forsøgt at sende. Hvorfor er :user-invalid et bedre valg end :invalid?',
       },
       options: [
         {
@@ -316,8 +318,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: ':user-invalid delays the styling until the browser finds it appropriate; its timing is not a guarantee for every keystroke or focus event, and CSS never performs the validation itself.',
-        da: ':user-invalid udskyder stylingen, til browseren finder det passende; tidspunktet er ingen garanti ved hvert tastetryk eller fokus, og CSS udfører aldrig selve valideringen.',
+        en: ':invalid can match an empty required field immediately. :user-invalid lets the browser delay the styling until an appropriate interaction or submission attempt; it does not guarantee feedback on every keystroke, and CSS never performs the validation itself.',
+        da: ':invalid kan ramme et tomt obligatorisk felt med det samme. :user-invalid lader browseren udskyde stylingen, til en passende interaktion eller et forsøg på at sende; det garanterer ikke feedback ved hvert tastetryk, og CSS udfører aldrig selve valideringen.',
       },
     }),
     { ...b.typed({
@@ -354,8 +356,8 @@ export const pool: NotePool = {
       slug: 'placeholder-shown-caveats',
       section: 'Validation states',
       prompt: {
-        en: 'Which caveats does the note give for the :placeholder-shown alternative? Select all that apply.',
-        da: 'Hvilke forbehold nævner noten ved :placeholder-shown-alternativet? Vælg alle, der passer.',
+        en: 'A team considers input:not(:placeholder-shown):invalid as an alternative error style. Which caveats apply? Select all that apply.',
+        da: 'Et team overvejer input:not(:placeholder-shown):invalid som en alternativ fejlstil. Hvilke forbehold gælder? Vælg alle, der passer.',
       },
       options: [
         {
@@ -377,8 +379,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'The alternative needs a placeholder and a supporting control, is not an interaction history, and a placeholder is not a label replacement.',
-        da: 'Alternativet kræver en placeholder og en kontrol, der understøtter det, er ingen interaktionshistorik, og en placeholder erstatter ikke en label.',
+        en: 'The selector needs a placeholder and a control that supports :placeholder-shown. It is not an interaction history: clearing the field can make it look untouched again. A placeholder is also not a replacement for a persistent label.',
+        da: 'Selektoren kræver en placeholder og en kontrol, der understøtter :placeholder-shown. Den er ingen interaktionshistorik: tømmer man feltet, kan det se urørt ud igen. En placeholder erstatter heller ikke en vedvarende label.',
       },
     }),
 
@@ -413,7 +415,7 @@ export const pool: NotePool = {
         da: 'Grundgridet definerer eksplicit én kolonne, så 1 / 3 rækker ud over den sidste eksplicitte linje og skaber en uønsket implicit kolonne. Brug 1 / -1 til at spænde fra den første til den sidste linje i det eksplicitte grid ved begge bredder.',
       },
     }),
-    b.tokens({
+    retire(b.tokens({
       slug: 'full-width-value',
       section: 'Grouping and responsive layout',
       prompt: {
@@ -428,8 +430,24 @@ export const pool: NotePool = {
         en: '1 / -1 spans from the first to the last explicit column in both layouts. 1 / 3 hard-codes two columns, span 2 would force an implicit column in the one-column layout, and auto normally spans one column.',
         da: '1 / -1 spænder fra første til sidste eksplicitte kolonne i begge layouts. 1 / 3 hårdkoder to kolonner, span 2 ville tvinge en implicit kolonne frem i layoutet med én kolonne, og auto spænder normalt over én kolonne.',
       },
+    })),
+    b.tokens({
+      slug: 'full-width-value-v2',
+      section: 'Grouping and responsive layout',
+      prompt: {
+        en: 'The form grid has one explicit column on narrow screens and two at 40rem and wider. Which grid-column value spans all explicit columns at both widths?',
+        da: 'Formulargridet har én eksplicit kolonne på smalle skærme og to ved 40rem og derover. Hvilken grid-column-værdi spænder over alle eksplicitte kolonner ved begge bredder?',
+      },
+      code: '.signup {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);\n  gap: 1rem;\n}\n\n.signup .full-width {\n  grid-column: {{answer}};\n}\n\n@media (min-width: 40rem) {\n  .signup {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n}',
+      language: 'css',
+      tokens: ['1 / -1', '1 / 3', 'span 2', 'auto'],
+      answers: { answer: 0 },
+      explanation: {
+        en: '1 / -1 spans from the first to the last explicit column line in both layouts. 1 / 3 hard-codes two columns, span 2 forces an implicit column in the one-column layout, and auto normally spans one column.',
+        da: '1 / -1 spænder fra første til sidste eksplicitte kolonnelinje i begge layouts. 1 / 3 hårdkoder to kolonner, span 2 tvinger en implicit kolonne frem i layoutet med én kolonne, og auto spænder normalt over én kolonne.',
+      },
     }),
-    b.single({
+    retire(b.single({
       slug: 'fieldset-min-inline-size',
       section: 'Grouping and responsive layout',
       prompt: {
@@ -459,8 +477,41 @@ export const pool: NotePool = {
         en: 'The fieldset\'s usual minimum inline size can otherwise force long content beyond a flex or grid column.',
         da: 'Fieldsettets sædvanlige minimumsbredde kan ellers tvinge langt indhold ud over en flex- eller grid-kolonne.',
       },
-    }),
+    })),
     b.single({
+      slug: 'fieldset-min-inline-size-v2',
+      section: 'Grouping and responsive layout',
+      prompt: {
+        en: 'A two-column signup grid contains a fieldset with a long unbreakable value. The fieldset refuses to shrink and pushes past its grid column. Which declaration fixes the cause?',
+        da: 'Et tospaltet tilmeldingsgrid indeholder et fieldset med en lang ubrydelig værdi. Fieldsettet nægter at skrumpe og skubber ud over sin grid-kolonne. Hvilken deklaration retter årsagen?',
+      },
+      code: '<div class="signup">\n  <fieldset>\n    <legend>Contact</legend>\n    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>\n  </fieldset>\n</div>\n\n<style>\n.signup {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 1rem;\n}\n\nfieldset {\n  border: 1px solid #64748b;\n  padding: 1rem;\n}\n</style>',
+      language: 'html',
+      options: [
+        {
+          en: 'min-inline-size: 0 on the fieldset',
+          da: 'min-inline-size: 0 på fieldsettet',
+        },
+        {
+          en: 'width: 100% on the fieldset',
+          da: 'width: 100% på fieldsettet',
+        },
+        {
+          en: 'overflow: hidden on .signup',
+          da: 'overflow: hidden på .signup',
+        },
+        {
+          en: 'display: block on the fieldset',
+          da: 'display: block på fieldsettet',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A fieldset’s automatic minimum inline size is content-based, so a long unbreakable value can keep it wider than its grid column. min-inline-size: 0 lets it shrink to the column; width: 100% does not override the minimum, overflow: hidden only hides the result, and display does not change the minimum.',
+        da: 'Et fieldsets automatiske minimumsbredde er indholdsbaseret, så en lang ubrydelig værdi kan holde det bredere end sin grid-kolonne. min-inline-size: 0 lader det skrumpe til kolonnen; width: 100% tilsidesætter ikke minimummet, overflow: hidden skjuler kun resultatet, og display ændrer ikke minimummet.',
+      },
+    }),
+    retire(b.single({
       slug: 'grow-vertically',
       section: 'Grouping and responsive layout',
       prompt: {
@@ -490,13 +541,46 @@ export const pool: NotePool = {
         en: 'Let the form grow vertically rather than trapping instructions and errors in a fixed-height box.',
         da: 'Lad formularen vokse lodret i stedet for at indespærre instruktioner og fejl i en boks med fast højde.',
       },
+    })),
+    b.single({
+      slug: 'grow-vertically-v2',
+      section: 'Grouping and responsive layout',
+      prompt: {
+        en: 'A form panel has a fixed height and overflow: hidden so it always fits the page. On a narrow screen the error message is cut off. Which change fixes the cause?',
+        da: 'En formularpanel har fast højde og overflow: hidden, så den altid passer på siden. På en smal skærm bliver fejlmeddelelsen skåret af. Hvilken ændring retter årsagen?',
+      },
+      code: '.panel {\n  height: 12rem;\n  overflow: hidden;\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'Remove the fixed height and let the panel grow vertically.',
+          da: 'Fjern den faste højde, og lad panelet vokse lodret.',
+        },
+        {
+          en: 'Reduce the font size until the error fits.',
+          da: 'Skru skriftstørrelsen ned, indtil fejlen passer.',
+        },
+        {
+          en: 'Show errors only after a second failed submit.',
+          da: 'Vis først fejl efter et andet mislykket forsøg på at sende.',
+        },
+        {
+          en: 'Keep the height and add overflow-y: auto.',
+          da: 'Behold højden, og tilføj overflow-y: auto.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The fixed height traps dynamic instructions and errors. Letting the panel grow vertically keeps the content visible and avoids hiding it. A smaller font or delayed errors hides information; a scrollbar may make content reachable but does not remove the fixed-height cause.',
+        da: 'Den faste højde indespærrer dynamiske instruktioner og fejl. At lade panelet vokse lodret holder indholdet synligt og undgår at skjule det. Mindre skrift eller forsinkede fejl skjuler information; en scrollbar kan gøre indholdet tilgængeligt, men fjerner ikke årsagen med fast højde.',
+      },
     }),
     b.single({
       slug: 'fieldset-legend-group',
       section: 'Grouping and responsive layout',
       prompt: {
-        en: 'A form asks the user to choose a delivery speed with three radio buttons. The note says related controls belong together in a named group. Which pair of elements gives that group?',
-        da: 'En formular beder brugeren vælge leveringshastighed med tre radioknapper. Noten siger, at relaterede kontroller hører sammen i en navngivet gruppe. Hvilket elementpar giver den gruppe?',
+        en: 'A form asks the user to choose a delivery speed with three radio buttons. Which markup gives the group a programmatic name?',
+        da: 'En formular beder brugeren vælge leveringshastighed med tre radioknapper. Hvilken markup giver gruppen et programmatisk navn?',
       },
       options: [
         {
@@ -518,8 +602,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Related controls belong in a fieldset whose legend names the group. A class or a bold paragraph only looks like a heading, and a label names a single control.',
-        da: 'Relaterede kontroller hører i et fieldset, hvis legend navngiver gruppen. En class eller et fedt afsnit ligner kun en overskrift, og en label navngiver en enkelt kontrol.',
+        en: 'Related controls belong in a fieldset whose legend names the group. A class or bold paragraph only looks like a heading, and a label names one control rather than the group.',
+        da: 'Relaterede kontroller hører i et fieldset, hvis legend navngiver gruppen. En class eller et fedt afsnit ligner kun en overskrift, og en label navngiver én kontrol i stedet for gruppen.',
       },
     }),
 
@@ -528,8 +612,8 @@ export const pool: NotePool = {
       slug: 'accent-color-keeps-native',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'What does accent-color: #1d4ed8 do to a native checkbox?',
-        da: 'Hvad gør accent-color: #1d4ed8 ved en native checkbox?',
+        en: 'A team adds accent-color: #1d4ed8 to native checkboxes. What happens to the controls?',
+        da: 'Et team tilføjer accent-color: #1d4ed8 til native checkboxes. Hvad sker der med kontrollerne?',
       },
       options: [
         {
@@ -551,11 +635,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'accent-color themes supported native controls without replacing their keyboard and platform behaviour; appearance: none, display: none and a larger target size are different effects.',
-        da: 'accent-color tematiserer understøttede native kontroller uden at erstatte deres tastatur- og platformsopførsel; appearance: none, display: none og en større målstørrelse er andre effekter.',
+        en: 'accent-color themes supported native controls while their keyboard and platform behaviour stays intact. It does not remove the native appearance or enlarge the target; those require different properties.',
+        da: 'accent-color farver understøttede native kontroller, mens deres tastatur- og platformsopførsel bevares. Den fjerner ikke det native udseende eller forstørrer målet; det kræver andre egenskaber.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'target-size-44px',
       section: 'Checkboxes and radio buttons',
       prompt: {
@@ -585,13 +669,46 @@ export const pool: NotePool = {
         en: 'The associated label increases the clickable area; roughly 44 × 44 CSS pixels is a useful comfortable target, not a universal requirement for the visible checkbox.',
         da: 'Den tilknyttede label forøger det klikbare område; omkring 44 × 44 CSS-pixel er et nyttigt, behageligt mål, ikke et universelt krav til den synlige checkbox.',
       },
+    })),
+    b.single({
+      slug: 'checkbox-label-hit-area-v2',
+      section: 'Checkboxes and radio buttons',
+      prompt: {
+        en: 'The visible checkbox must stay 16 × 16 CSS pixels. The team wants a comfortable touch target without replacing the native control. Which change best increases the clickable area?',
+        da: 'Den synlige checkbox skal forblive 16 × 16 CSS-pixel. Teamet vil have et behageligt berøringsmål uden at erstatte den native kontrol. Hvilken ændring forstørrer det klikbare område bedst?',
+      },
+      code: '<label class="choice">\n  <input type="checkbox" name="updates">\n  Send me updates\n</label>\n\n<style>\n.choice {\n  display: flex;\n  align-items: baseline;\n  gap: 0.5ch;\n}\n\n.choice input {\n  width: 16px;\n  height: 16px;\n  accent-color: #1d4ed8;\n}\n</style>',
+      language: 'html',
+      options: [
+        {
+          en: 'Add vertical padding to .choice and keep the input inside the label.',
+          da: 'Tilføj lodret padding til .choice, og behold inputtet inde i labelen.',
+        },
+        {
+          en: 'Set the input to width: 44px; height: 44px.',
+          da: 'Sæt inputtet til width: 44px; height: 44px.',
+        },
+        {
+          en: 'Set the input to display: none and draw a box with ::before.',
+          da: 'Sæt inputtet til display: none, og tegn en boks med ::before.',
+        },
+        {
+          en: 'Set pointer-events: none on the label.',
+          da: 'Sæt pointer-events: none på labelen.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The associated label is part of the checkbox’s activation area. Padding on the label enlarges that area while the native input stays 16px and keeps its keyboard and platform behaviour. Enlarging the input changes the visible box; display: none removes keyboard access; pointer-events: none disables the label.',
+        da: 'Den tilknyttede label er en del af checkboxens aktiveringsområde. Padding på labelen forstørrer dette område, mens det native input forbliver 16px og beholder sin tastatur- og platformsopførsel. At gøre inputtet større ændrer den synlige boks; display: none fjerner tastaturadgang; pointer-events: none deaktiverer labelen.',
+      },
     }),
     b.single({
       slug: 'appearance-none-replacement',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'The team sets appearance: none on their checkboxes to draw their own. What follows from that, according to the note?',
-        da: 'Teamet sætter appearance: none på deres checkboxes for at tegne dem selv. Hvad følger af det ifølge noten?',
+        en: 'A team sets appearance: none on its checkboxes so it can draw its own box. What must the team supply?',
+        da: 'Et team sætter appearance: none på sine checkboxes for selv at tegne boksen. Hvad skal teamet selv levere?',
       },
       options: [
         {
@@ -613,16 +730,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'appearance: none removes the native appearance and requires replacement styling for all relevant states.',
-        da: 'appearance: none fjerner det native udseende og kræver erstatningsstyling for alle relevante tilstande.',
+        en: 'appearance: none removes the native appearance, so the team must supply replacement styling for all relevant states, including focus, checked, disabled and error. The native look does not remain.',
+        da: 'appearance: none fjerner det native udseende, så teamet selv skal levere erstatningsstyling til alle relevante tilstande, herunder fokus, afkrydset, deaktiveret og fejl. Det native udseende forsvinder.',
       },
     }),
     b.single({
       slug: 'display-none-keyboard',
       section: 'Checkboxes and radio buttons',
       prompt: {
-        en: 'Why does the note warn against hiding the real checkbox input with display: none?',
-        da: 'Hvorfor advarer noten mod at skjule selve checkbox-inputtet med display: none?',
+        en: 'A team hides the real checkbox input with display: none and draws a custom box. Why is that risky?',
+        da: 'Et team skjuler det rigtige checkbox-input med display: none og tegner en egen boks. Hvorfor er det risikabelt?',
       },
       options: [
         {
@@ -644,11 +761,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Hiding with display: none removes the control from ordinary keyboard access, so a custom visual treatment must retain the control\'s semantics and a visible focus indication.',
-        da: 'Skjules kontrollen med display: none, forsvinder den fra almindelig tastaturadgang, så en egen visuel løsning skal bevare kontrollens semantik og en synlig fokusindikering.',
+        en: 'display: none removes the input from ordinary keyboard access. A custom treatment must keep the input’s semantics and a visible focus indication; it should not simply hide the control.',
+        da: 'display: none fjerner inputtet fra almindelig tastaturadgang. En egen visuel løsning skal bevare inputtets semantik og en synlig fokusindikering; den bør ikke bare skjule kontrollen.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'declaration-effects',
       section: 'Checkboxes and radio buttons',
       prompt: {
@@ -677,10 +794,10 @@ export const pool: NotePool = {
         en: 'accent-color themes the control, appearance: none removes the native look, display: none removes keyboard access, and a wrapping label enlarges the clickable area.',
         da: 'accent-color tematiserer kontrollen, appearance: none fjerner det native udseende, display: none fjerner tastaturadgangen, og en indpakket label forstørrer det klikbare område.',
       },
-    }),
+    })),
 
     // Text-edge alignment
-    b.single({
+    retire(b.single({
       slug: 'text-box-trim-effect',
       section: 'Text-edge alignment',
       prompt: {
@@ -710,8 +827,41 @@ export const pool: NotePool = {
         en: 'trim-both trims the font-box space on both edges, and cap alphabetic uses the capital-height edge and the alphabetic baseline.',
         da: 'trim-both beskærer fontboksens mellemrum i begge kanter, og cap alphabetic bruger versalhøjdens kant og den alfabetiske grundlinje.',
       },
+    })),
+    b.single({
+      slug: 'text-box-trim-effect-v2',
+      section: 'Text-edge alignment',
+      prompt: {
+        en: 'A label uses the rule shown as an optional enhancement. What does the rule change about the label’s box?',
+        da: 'En label bruger reglen nedenfor som en valgfri forbedring. Hvad ændrer reglen ved labelens boks?',
+      },
+      code: '@supports (text-box-trim: trim-both) {\n  .field label {\n    text-box-trim: trim-both;\n    text-box-edge: cap alphabetic;\n  }\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'It trims the font-box space above and below, using the capital-height edge and the alphabetic baseline.',
+          da: 'Den beskærer fontboksens mellemrum over og under med versalhøjdens kant og den alfabetiske grundlinje.',
+        },
+        {
+          en: 'It trims only the space above the label, down to the x-height.',
+          da: 'Den beskærer kun mellemrummet over labelen, ned til x-højden.',
+        },
+        {
+          en: 'It adds extra space so accents are never clipped.',
+          da: 'Den tilføjer ekstra mellemrum, så accenttegn aldrig klippes.',
+        },
+        {
+          en: 'It changes the label’s font size to the cap height.',
+          da: 'Den ændrer labelens skriftstørrelse til versalhøjden.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'trim-both trims the font-box space on both edges, and cap alphabetic uses the capital-height edge and the alphabetic baseline. The @supports rule keeps the enhancement optional and does not change the font size.',
+        da: 'trim-both beskærer fontboksens mellemrum i begge kanter, og cap alphabetic bruger versalhøjdens kant og den alfabetiske grundlinje. @supports-reglen holder forbedringen valgfri og ændrer ikke skriftstørrelsen.',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'text-box-true-false',
       section: 'Text-edge alignment',
       prompt: {
@@ -748,6 +898,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'cap alphabetic uses the capital-height edge and the alphabetic baseline, and the enhancement must keep labels readable with accents and other writing systems.',
         da: 'cap alphabetic bruger versalhøjdens kant og den alfabetiske grundlinje, og forbedringen skal holde labels læsbare med accenttegn og andre skriftsystemer.',
+      },
+    })),
+    b.multi({
+      slug: 'text-box-true-false-v2',
+      section: 'Text-edge alignment',
+      prompt: {
+        en: 'A team adds the rule shown as an optional text-edge enhancement. Which statements are true? Select all that apply.',
+        da: 'Et team tilføjer reglen nedenfor som en valgfri forbedring af tekstkanten. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: '@supports (text-box-trim: trim-both) {\n  .field label {\n    text-box-trim: trim-both;\n    text-box-edge: cap alphabetic;\n  }\n}',
+      language: 'css',
+      options: [
+        { en: 'The text-box declarations are an optional visual enhancement.', da: 'Text-box-erklæringerne er en valgfri visuel forbedring.' },
+        {
+          en: 'Labels must remain readable in browsers that ignore these declarations.',
+          da: 'Labels skal forblive læsbare i browsere, der ignorerer disse erklæringer.',
+        },
+        {
+          en: 'cap alphabetic uses the x-height edge and the descender line.',
+          da: 'cap alphabetic bruger x-højdens kant og underlængdelinjen.',
+        },
+        {
+          en: 'Trimming guarantees correct alignment for every writing system.',
+          da: 'Beskæringen garanterer korrekt justering for hvert skriftsystem.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'cap alphabetic uses the capital-height edge and the alphabetic baseline, and the enhancement must keep labels readable with accents and other writing systems. The @supports rule makes the enhancement conditional.',
+        da: 'cap alphabetic bruger versalhøjdens kant og den alfabetiske grundlinje, og forbedringen skal holde labels læsbare med accenttegn og andre skriftsystemer. @supports-reglen gør forbedringen betinget.',
       },
     }),
   ],

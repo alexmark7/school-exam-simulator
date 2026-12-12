@@ -69,7 +69,7 @@ export const pool: NotePool = {
         da: 'Dette punkt er pensioneret, fordi “tømmer valget” ikke angiver nogen API eller returadfærd. Udled ikke null af et uspecificeret tømt valg; brug i stedet resultatet fra en dokumenteret API. Gemte forsøg beholder deres oprindelige point.',
       },
     })),
-    b.single({
+    { ...b.single({
       slug: 'window-prompt-cancelled',
       section: 'Where `undefined` comes from',
       prompt: {
@@ -87,7 +87,7 @@ export const pool: NotePool = {
         en: 'window.prompt() returns null when cancelled. If the user submits the dialog with no text, it returns an empty string instead.',
         da: 'window.prompt() returnerer null, når dialogen annulleres. Hvis brugeren sender dialogen uden tekst, returnerer den i stedet en tom streng.',
       },
-    }),
+    }), retired: true },
 
     // Intentional `null`
     b.single({
@@ -166,7 +166,7 @@ export const pool: NotePool = {
         da: 'value === null matcher kun null. typeof value === "object" matcher også værdier som {} og [], mens value == undefined også matcher undefined.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'equality-rows',
       section: 'Equality checks',
       prompt: {
@@ -183,7 +183,7 @@ export const pool: NotePool = {
         en: 'Loose equality treats null and undefined as a pair, strict equality does not. typeof null returning "object" is a historical quirk — they are separate primitive values.',
         da: 'Løs sammenligning behandler null og undefined som et par; streng sammenligning gør ikke. At typeof null giver "object" er en historisk særhed — de er to separate primitive værdier.',
       },
-    }),
+    }), retired: true },
     b.bug({
       slug: 'typeof-null-bug',
       section: 'Equality checks',

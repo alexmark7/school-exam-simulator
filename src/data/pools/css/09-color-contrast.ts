@@ -46,7 +46,7 @@ export const pool: NotePool = {
         da: 'AA kræver mindst 4,5:1 for almindelig tekst, så 4,2:1 består ikke. Stor tekst har den lavere grænse på 3:1, men dette er almindelig brødtekst.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'ratio-facts',
       section: 'Contrast Ratios',
       prompt: {
@@ -80,6 +80,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Large text has the lower 3:1 limit, and the text is judged against the background actually behind it, including images and overlays. The 1:1–21:1 range and the 4.5:1 limit for normal text are correct.',
         da: 'Stor tekst har den lavere grænse på 3:1, og teksten måles mod den baggrund, der faktisk er bag den, inklusive billeder og overlays. Intervallet 1:1–21:1 og grænsen på 4,5:1 for almindelig tekst er korrekte.',
+      },
+    }), retired: true },
+
+    b.matrix({
+      slug: 'ratio-facts.v2',
+      section: 'Contrast Ratios',
+      prompt: {
+        en: 'A card sets `color: #777777` on `background: #ffffff`; a contrast tool measures the pair at 4.48:1. Classify each statement.',
+        da: 'Et kort sætter `color: #777777` på `background: #ffffff`; et kontrastværktøj måler parret til 4,48:1. Klassificér hvert udsagn.',
+      },
+      rows: [
+        [{ en: 'For normal body text, AA requires at least 4.5:1.', da: 'For almindelig brødtekst kræver AA mindst 4,5:1.' }, 0],
+        [{ en: 'This pair fails AA for normal body text.', da: 'Dette par består ikke AA for almindelig brødtekst.' }, 0],
+        [{ en: 'This pair passes AA for large text.', da: 'Dette par består AA for stor tekst.' }, 0],
+        [{ en: 'The ratio cannot be measured because the background is an image.', da: 'Forholdet kan ikke måles, fordi baggrunden er et billede.' }, 1],
+      ],
+      explanation: {
+        en: '4.48:1 is below the 4.5:1 normal-text threshold, so the pair fails for body text. It is above the 3:1 large-text threshold, so the same pair passes for large text. The background is a declared colour, not an image, and the ratio is calculated from both colours’ relative luminance.',
+        da: '4,48:1 er under grænsen på 4,5:1 for almindelig tekst, så parret består ikke til brødtekst. Det er over grænsen på 3:1 for stor tekst, så samme par består til stor tekst. Baggrunden er en angivet farve, ikke et billede, og forholdet beregnes ud fra begge farvers relative luminans.',
       },
     }),
     b.multi({

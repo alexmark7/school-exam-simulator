@@ -3,6 +3,7 @@ import { withNoteTag } from '../registrations';
 import { withDanish } from '../danish-overlay';
 import { web1AnswersDa } from './answers-da';
 import { poolQuestionsFor } from '../pools';
+import { reviseMockPractice } from './mock-practice-revisions';
 import { WEB1_SCENARIO_QUESTION_IDS } from './scenario-generators';
 import { WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS, web1ReconstructedBank, web1ReconstructedExam } from './reconstructed-exam';
 import { web1ReconstructionArchiveBank } from './repaired-exam';
@@ -107,12 +108,12 @@ const generatedMockBank: QuestionBank = {
 /** Drawn on start from `web1.generated.draw`; the page here is only a placeholder. */
 const generatedMockExam: Exam = {
   ...web1GeneratedMockExam,
-  version: 3,
+  version: 4,
   draw: { kind: 'blueprint', blueprintId: 'web1.generated.draw' },
   pages: [{ id: 'web1.generated.drawn', title: 'Drawn on start', questionIds: [] }],
 };
 
-/** The note pools: drawn by drills and, for exam topics, by the generated mock. */
+/** The note pools for topic practice. */
 const poolBank: QuestionBank = {
   id: 'web1.pools.bank',
   courseId: 'web1',
@@ -129,10 +130,16 @@ export const web1CourseBundle: ImportBundle = {
   ),
   blueprints,
   questionBanks: [
-    ...[reconstructedBank, web1ReconstructionArchiveBank, generatedMockBank].map((bank) => ({
+    ...[reconstructedBank, web1ReconstructionArchiveBank].map((bank) => ({
       ...bank,
       questions: bank.questions.map((question) => ({ ...withDanish(question, web1AnswersDa), ...mockCopy[question.id] })),
     })),
+    {
+      ...generatedMockBank,
+      questions: generatedMockBank.questions.flatMap((question) =>
+        reviseMockPractice({ ...withDanish(question, web1AnswersDa), ...mockCopy[question.id] }),
+      ),
+    },
     ...(poolBank.questions.length > 0 ? [poolBank] : []),
   ],
   exams: [web1ReconstructedExam, generatedMockExam],

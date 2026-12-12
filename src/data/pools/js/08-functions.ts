@@ -30,7 +30,7 @@ export const pool: NotePool = {
         da: 'Arrow-funktionen tildeles square først, når den linje udføres. Kaldes den tidligere, læses bindingen i dens midlertidige døde zone, hvilket kaster en ReferenceError.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'which-can-be-called-early',
       section: 'Declarations, expressions, and arrows',
       prompt: {
@@ -48,7 +48,7 @@ export const pool: NotePool = {
         en: 'A declaration is available throughout its scope. A function expression or arrow is stored in a binding, so it is available only after its initializer runs.',
         da: 'En deklaration er tilgængelig i hele sit scope. Et funktionsudtryk eller en arrow gemmes i en binding og er først tilgængelig, efter initialiseringen er kørt.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'expression-body-return',
       section: 'Declarations, expressions, and arrows',
@@ -238,7 +238,7 @@ export const pool: NotePool = {
         da: 'double(5) kører først og giver 10 til apply. Det giver en TypeError at kalde 10 som en funktion. Giv double videre, så apply kan kalde funktionen.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'callback-facts',
       section: 'Functions as values and callbacks',
       prompt: {
@@ -261,6 +261,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'A callback is simply a function value that another function calls; it can be synchronous and can be an arrow. Adding parentheses calls it immediately instead of passing it.',
         da: 'En callback er blot en funktionsværdi, som en anden funktion kalder; den kan være synkron og kan være en arrow. Parenteser kalder den med det samme i stedet for at give den videre.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'callback-facts.v2',
+      section: 'Functions as values and callbacks',
+      prompt: {
+        en: 'The code calls apply twice. Which statements are true? Select all that apply.',
+        da: 'Koden kalder apply to gange. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: 'function apply(value, operation) {\n    return operation(value);\n}\n\nconst double = (number) => number * 2;\nconsole.log(apply(5, double));\nconsole.log(apply(5, double(5)));',
+      options: [
+        { en: 'double is passed as a callback in the first call.', da: 'double gives videre som en callback i det første kald.' },
+        { en: 'double(5) passes the number 10, not the function.', da: 'double(5) giver tallet 10 videre, ikke funktionen.' },
+        { en: 'The second call throws a TypeError.', da: 'Det andet kald kaster en TypeError.' },
+        { en: 'A callback must be declared with the function keyword.', da: 'En callback skal deklareres med nøgleordet function.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'In the first call, double is passed as a function value, so apply can call it with 5 and log 10. In the second call, double(5) runs first and passes the number 10; apply then tries to call 10 and throws a TypeError. A callback can be an arrow and need not be asynchronous.',
+        da: 'I det første kald gives double videre som en funktionsværdi, så apply kan kalde den med 5 og logge 10. I det andet kald kører double(5) først og giver tallet 10 videre; apply forsøger derefter at kalde 10 og kaster en TypeError. En callback kan være en arrow og behøver ikke være asynkron.',
       },
     }),
 
@@ -287,7 +307,7 @@ export const pool: NotePool = {
         da: 'Hvert kald af makeCounter opretter en ny count-binding. next øger sin egen count to gange, mens den tredje linje kalder en ny tæller, hvis count starter på 0 og bliver 1.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'independent-closures',
       section: 'Closures',
       prompt: {
@@ -304,6 +324,17 @@ export const pool: NotePool = {
       explanation: {
         en: 'A closure captures the bindings of the call that created it. Separate calls mean separate scopes, so the counters advance independently.',
         da: 'En closure fanger bindingerne fra det kald, der oprettede den. Separate kald betyder separate scopes, så tællerne løber uafhængigt.',
+      },
+    }), retired: true },
+    b.output({
+      slug: 'independent-closures.v2',
+      section: 'Closures',
+      code: 'function makeCounter() {\n    let count = 0;\n    return () => ++count;\n}\n\nconst first = makeCounter();\nconst second = makeCounter();\nconsole.log(first(), second(), first());',
+      options: ['1 1 2', '1 2 3', '1 1 1', '2 1 2'],
+      answer: 0,
+      explanation: {
+        en: 'Each makeCounter() call creates a new count binding. The first call increments first to 1; the second call increments the separate second counter to 1; the third call increments first again to 2.',
+        da: 'Hvert kald af makeCounter() opretter en ny count-binding. Det første kald øger first til 1; det andet kald øger den separate second-tæller til 1; det tredje kald øger first igen til 2.',
       },
     }),
 
@@ -350,7 +381,7 @@ export const pool: NotePool = {
         da: 'Arrow-funktioner får ikke this fra kaldestedet; de arver det fra stedet, hvor de er defineret. Til en metode, der har brug for sin modtager, skriv en almindelig funktion eller metode-shorthand.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'this-rules',
       section: 'Methods and `this`',
       prompt: {
@@ -378,6 +409,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'For an ordinary function this comes from the call site, so copying the function changes the receiver. Arrow functions inherit this from where they are defined and never receive a new one.',
         da: 'For en almindelig funktion kommer this fra kaldestedet, så en kopieret funktion skifter modtager. Arrow-funktioner arver this fra stedet, hvor de er defineret, og modtager aldrig en ny.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'this-rules.v2',
+      section: 'Methods and `this`',
+      prompt: {
+        en: 'Which statements about the code are true? Select all that apply.',
+        da: 'Hvilke udsagn om koden er sande? Vælg alle, der passer.',
+      },
+      code: 'const person = {\n    name: "Alex",\n    greet() {\n        return `Hello, ${this.name}`;\n    },\n};\n\nconst other = { name: "Sam", greet: person.greet };',
+      options: [
+        { en: 'person.greet() returns "Hello, Alex".', da: 'person.greet() returnerer "Hello, Alex".' },
+        { en: 'other.greet() returns "Hello, Sam".', da: 'other.greet() returnerer "Hello, Sam".' },
+        { en: 'The same function can produce different names depending on the receiver.', da: 'Den samme funktion kan give forskellige navne afhængigt af modtageren.' },
+        { en: 'this is fixed where the function is defined.', da: 'this er fastlagt der, hvor funktionen defineres.' },
+        { en: 'An arrow function stored as person.greet would still use person as this.', da: 'En arrow-funktion gemt som person.greet ville stadig bruge person som this.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The first two calls use different receivers, so this is person and then other. this is set by the call site, not by where the function was written. An arrow function inherits this from the surrounding scope, so it would not receive person this way.',
+        da: 'De to første kald bruger forskellige modtagere, så this er person og derefter other. this bestemmes af kaldestedet, ikke af hvor funktionen blev skrevet. En arrow-funktion arver this fra det omgivende scope, så den ville ikke modtage person på denne måde.',
       },
     }),
   ],

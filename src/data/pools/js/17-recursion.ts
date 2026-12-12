@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.17-recursion';
 const b = poolBuilder('web1', noteId, ['web1.js-functions']);
@@ -22,6 +25,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'down-and-up-order',
       section: 'The call stack',
+      prompt: {
+        en: 'Give all five lines in order.',
+        da: 'Giv alle fem linjer i rækkefølge.',
+      },
       code: 'function journey(n) {\n    if (n === 0) {\n        console.log("base");\n        return;\n    }\n    console.log("down " + n);\n    journey(n - 1);\n    console.log("up " + n);\n}\n\njourney(2);',
       options: [
         'down 2\ndown 1\nbase\nup 1\nup 2',
@@ -210,6 +217,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'fibonacci-values',
       section: 'Fibonacci and repeated work',
+      prompt: {
+        en: 'Give all three results in order.',
+        da: 'Giv alle tre resultater i rækkefølge.',
+      },
       code: 'function fibonacci(number) {\n    if (number <= 1) return number;\n    return fibonacci(number - 1) + fibonacci(number - 2);\n}\n\nconsole.log(fibonacci(0));\nconsole.log(fibonacci(1));\nconsole.log(fibonacci(6));',
       options: ['0\n1\n8', '1\n1\n8', '0\n1\n13', '0\n0\n8'],
       answer: 0,
@@ -350,7 +361,7 @@ export const pool: NotePool = {
     }),
 
     // Stack limits
-    b.single({
+    retire(b.single({
       slug: 'stack-exhausted-message',
       section: 'Stack limits',
       prompt: {
@@ -367,6 +378,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Chrome commonly reports RangeError: Maximum call stack size exceeded when recursion exhausts the call stack.',
         da: 'Chrome rapporterer typisk RangeError: Maximum call stack size exceeded, når rekursion bruger hele kaldstakken.',
+      },
+    })),
+    b.single({
+      slug: 'missing-base-stack-trace',
+      section: 'Stack limits',
+      prompt: {
+        en: 'What happens when this runs in Chrome?',
+        da: 'Hvad sker der, når dette kører i Chrome?',
+      },
+      code: 'function countDown(n) {\n  console.log(n);\n  countDown(n - 1);\n}\ncountDown(3);',
+      options: [
+        { en: 'It logs 3, 2, 1, 0, -1, ... until the call stack is exhausted and Chrome throws RangeError: Maximum call stack size exceeded.', da: 'Den logger 3, 2, 1, 0, -1, ... indtil kaldstakken er brugt op, og Chrome kaster RangeError: Maximum call stack size exceeded.' },
+        { en: 'It logs 3, 2, 1 and stops when n reaches 0.', da: 'Den logger 3, 2, 1 og stopper, når n når 0.' },
+        { en: 'It throws a SyntaxError before logging anything.', da: 'Den kaster en SyntaxError, før den logger noget.' },
+        { en: 'It logs 3, 2, 1, 0 and returns undefined.', da: 'Den logger 3, 2, 1, 0 og returnerer undefined.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'There is no base case, so every call adds a frame and calls again with n - 1. The output keeps going below zero until the stack limit is hit; Chrome reports RangeError: Maximum call stack size exceeded.',
+        da: 'Der er intet basistilfælde, så hvert kald tilføjer en frame og kalder igen med n - 1. Output fortsætter under nul, indtil stakgrænsen nås; Chrome rapporterer RangeError: Maximum call stack size exceeded.',
       },
     }),
     b.bug({
@@ -387,8 +418,8 @@ export const pool: NotePool = {
       slug: 'deep-data-strategies',
       section: 'Stack limits',
       prompt: {
-        en: 'A recursive function must handle very deep data. Which strategies help? Select all that apply.',
-        da: 'En rekursiv funktion skal håndtere meget dybe data. Hvilke strategier hjælper? Vælg alle, der passer.',
+        en: 'A recursive function must handle very deep or cyclic data. Which strategies help? Select all that apply.',
+        da: 'En rekursiv funktion skal håndtere meget dybe eller cykliske data. Hvilke strategier hjælper? Vælg alle, der passer.',
       },
       options: [
         { en: 'Rewrite the work as a loop.', da: 'Omskriv arbejdet til en løkke.' },
@@ -411,11 +442,11 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Loops and explicit stacks or queues avoid deep call stacks, and cyclic data needs visited-object tracking. Tail-call optimization must not be relied on across environments.',
-        da: 'Løkker og eksplicitte stakke eller køer undgår dybe kaldstakke, og cykliske data kræver registrering af besøgte objekter. Tail-call-optimering må man ikke stole på på tværs af miljøer.',
+        en: 'Loops and explicit stacks or queues avoid deep call stacks, and cyclic data needs visited-object tracking. Tail-call optimization must not be relied on across environments, and engines do not grow the call stack on demand.',
+        da: 'Løkker og eksplicitte stakke eller køer undgår dybe kaldstakke, og cykliske data kræver registrering af besøgte objekter. Tail-call-optimering må man ikke stole på på tværs af miljøer, og motorer udvider ikke kaldstakken efter behov.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'stack-limit-facts',
       section: 'Stack limits',
       prompt: {
@@ -444,6 +475,6 @@ export const pool: NotePool = {
         en: 'Missing a base case or going too deep can exhaust the call stack. Do not assume tail-call optimization. When traversing cyclic data, remember visited objects so you do not follow a cycle forever.',
         da: 'Kaldstakken kan løbe tør, hvis rekursionen mangler et basistilfælde eller går for dybt. Regn ikke med tail-call-optimering. Hold styr på besøgte objekter, så du ikke følger den samme cyklus igen og igen.',
       },
-    }),
+    })),
   ],
 };

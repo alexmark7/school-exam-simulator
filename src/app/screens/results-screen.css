@@ -54,4 +54,9 @@
   .results-page-materials-paired {
     flex-direction: column;
   }
+
+  .results-page-materials-paired > * {
+    flex-basis: auto;
+    max-width: 100%;
+  }
 }

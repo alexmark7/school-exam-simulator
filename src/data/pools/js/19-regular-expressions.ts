@@ -1,8 +1,10 @@
 import { poolBuilder } from '../builders';
 import type { NotePool } from '../types';
+import type { Question } from '../../../domain/types';
 
 const noteId = 'web.js.19-regular-expressions';
 const b = poolBuilder('web1', noteId, ['web1.js-dates-regex-timers']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 export const pool: NotePool = {
   noteId,
@@ -11,6 +13,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'literal-and-constructor',
       section: 'Literals and the constructor',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: String.raw`const literal = /\d+/;
 const constructed = new RegExp("\\d+");
 
@@ -52,8 +58,8 @@ console.log(pattern.source);`,
         [{ en: 'y', da: 'y' }, { en: 'Match exactly at lastIndex.', da: 'Matcher præcis ved lastIndex.' }],
       ],
       explanation: {
-        en: 'Flags follow the closing slash, as in /word/gi; v is the Unicode sets mode and cannot be combined with u.',
-        da: 'Flagene står efter den afsluttende skråstreg, som i /word/gi; v er Unicode set-tilstand og kan ikke kombineres med u.',
+        en: 'g finds every match and updates lastIndex when test() or exec() runs; i ignores case; m lets ^ and $ match line boundaries; s lets . match line terminators; y matches only at lastIndex. Flags follow the closing slash, as in /word/gi.',
+        da: 'g finder alle matches og opdaterer lastIndex, når test() eller exec() kører; i ignorerer store og små bogstaver; m lader ^ og $ matche linjegrænser; s lader . matche linjeskift; y matcher kun ved lastIndex. Flagene står efter den afsluttende skråstreg, som i /word/gi.',
       },
     }),
     b.single({
@@ -78,6 +84,10 @@ console.log(pattern.source);`,
     b.output({
       slug: 'replace-first-vs-all',
       section: 'Flags',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'console.log("a-b-c".replace(/-/, "+"));\nconsole.log("a-b-c".replace(/-/g, "+"));',
       options: ['a+b-c\na+b+c', 'a+b+c\na+b-c', 'a+b+c\na+b+c', 'a+b-c\na-b-c'],
       answer: 0,
@@ -110,6 +120,10 @@ console.log(pattern.source);`,
     b.output({
       slug: 'class-tests',
       section: 'Character classes and escapes',
+      prompt: {
+        en: 'Give all three results in order.',
+        da: 'Giv alle tre resultater i rækkefølge.',
+      },
       code: String.raw`console.log(/[a-z]+/.test("ABC"));
 console.log(/[A-Za-z]+/.test("ABC"));
 console.log(/\d/.test("42"));`,
@@ -135,8 +149,8 @@ console.log(/\d/.test("42"));`,
         [{ en: '.', da: '.' }, { en: 'Any character except a line terminator', da: 'Ethvert tegn undtagen et linjeskift' }],
       ],
       explanation: {
-        en: '\\d matches an ASCII digit. \\w is based on ASCII word characters, but \\s also matches Unicode whitespace. Use \\p{L} with u or v to match Unicode letters.',
-        da: '\\d matcher et ASCII-ciffer. \\w tager udgangspunkt i ASCII-ordtegn, mens \\s også matcher blanktegn fra Unicode. Brug \\p{L} med u eller v til at matche Unicode-bogstaver.',
+        en: '\\d matches one ASCII digit; \\w matches one word character, primarily ASCII-oriented; \\s matches one whitespace character; [^abc] matches one character that is not a, b or c; . matches any character except a line terminator unless the s flag is used. For Unicode letters, use \\p{L} with u or v.',
+        da: '\\d matcher ét ASCII-ciffer; \\w matcher ét ordtegn, primært ASCII-orienteret; \\s matcher ét blanktegn; [^abc] matcher ét tegn, der ikke er a, b eller c; . matcher ethvert tegn undtagen et linjeskift, medmindre flaget s bruges. Til Unicode-bogstaver kan du bruge \\p{L} med u eller v.',
       },
     }),
     b.single({
@@ -163,6 +177,10 @@ console.log(/\d/.test("42"));`,
     b.output({
       slug: 'anchor-tests',
       section: 'Anchors and boundaries',
+      prompt: {
+        en: 'Give all three results in order.',
+        da: 'Giv alle tre resultater i rækkefølge.',
+      },
       code: String.raw`console.log(/^cat$/.test("cats"));
 console.log(/\bcat\b/.test("cats"));
 console.log(/^cat/.test("cats"));`,
@@ -227,6 +245,10 @@ console.log(/^cat/.test("cats"));`,
     b.output({
       slug: 'greedy-vs-lazy',
       section: 'Quantifiers',
+      prompt: {
+        en: 'Give both matches in order.',
+        da: 'Giv begge matches i rækkefølge.',
+      },
       code: 'console.log("<b>text</b>".match(/<.+>/)[0]);\nconsole.log("<b>text</b>".match(/<.+?>/)[0]);',
       options: ['<b>text</b>\n<b>', '<b>\n<b>text</b>', '<b>text</b>\n<b>text</b>', '<b>\n<b>'],
       answer: 0,
@@ -250,8 +272,8 @@ console.log(/^cat/.test("cats"));`,
         [{ en: 'a{2,5}', da: 'a{2,5}' }, { en: 'Between two and five', da: 'To til fem' }],
       ],
       explanation: {
-        en: 'Quantifiers are greedy by default; a{2,} would mean at least two.',
-        da: 'Kvantifikatorer er grådige som standard; a{2,} ville betyde mindst to.',
+        en: 'a* allows zero or more repetitions, a+ one or more, a? zero or one, a{3} exactly three, and a{2,5} between two and five. a{2,} would mean at least two; adding ? makes a quantifier lazy.',
+        da: 'a* tillader nul eller flere gentagelser, a+ én eller flere, a? nul eller ét, a{3} præcis tre, og a{2,5} mellem to og fem. a{2,} ville betyde mindst to; tilføjes ?, bliver kvantifikatoren doven.',
       },
     }),
     b.single({
@@ -278,6 +300,10 @@ console.log(/^cat/.test("cats"));`,
     b.output({
       slug: 'date-groups',
       section: 'Groups and alternatives',
+      prompt: {
+        en: 'Give the three logged values in order.',
+        da: 'Giv de tre loggede værdier i rækkefølge.',
+      },
       code: 'const match = "2026-11-09".match(/(\\d{4})-(\\d{2})-(\\d{2})/);\nconsole.log(match[1]);\nconsole.log(match[2]);\nconsole.log("2026-11-09".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1"));',
       options: ['2026\n11\n09/11/2026', '2026\n11\n09', '11\n09\n2026/11/09', '2026\n09\n09/11/2026'],
       answer: 0,
@@ -289,6 +315,10 @@ console.log(/^cat/.test("cats"));`,
     b.output({
       slug: 'non-capturing-group',
       section: 'Groups and alternatives',
+      prompt: {
+        en: 'Give both logged values in order.',
+        da: 'Giv begge loggede værdier i rækkefølge.',
+      },
       code: 'const match = "ababab".match(/(?:ab)+/);\nconsole.log(match[0]);\nconsole.log(match[1]);',
       options: ['ababab\nundefined', 'ababab\nab', 'ababab\nababab', 'undefined\nundefined'],
       answer: 0,
@@ -346,6 +376,10 @@ console.log(/^cat/.test("cats"));`,
     b.output({
       slug: 'lookaround-examples',
       section: 'Lookarounds',
+      prompt: {
+        en: 'Give both matches in order.',
+        da: 'Giv begge matches i rækkefølge.',
+      },
       code: String.raw`console.log("Price: 49 kr".match(/\d+(?= kr)/)[0]);
 console.log("mail@example".match(/(?<=@)\w+/)[0]);`,
       options: ['49\nexample', '49 kr\n@example', '49\n@example', '49 kr\nexample'],
@@ -355,7 +389,7 @@ console.log("mail@example".match(/(?<=@)\w+/)[0]);`,
         da: 'Lookahead\'en (?= kr) og lookbehind\'en (?<=@) kræver den omliggende tekst uden at tage den med, så der matches kun 49 og example.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'lookaround-not-included',
       section: 'Lookarounds',
       prompt: {
@@ -376,12 +410,16 @@ console.log("mail@example".match(/(?<=@)\w+/)[0]);`,
         en: '(?=...) asserts what follows without consuming it, so the match itself stays 49.',
         da: '(?=...) kræver, hvad der kommer bagefter, uden at bruge det, så selve matchet forbliver 49.',
       },
-    }),
+    })),
 
     // Matching methods
     b.output({
       slug: 'global-test-lastindex',
       section: 'Matching methods',
+      prompt: {
+        en: 'Give both results in order.',
+        da: 'Giv begge resultater i rækkefølge.',
+      },
       code: 'const pattern = /a/g;\nconsole.log(pattern.test("xa"));\nconsole.log(pattern.test("xa"));',
       options: ['true\nfalse', 'true\ntrue', 'false\ntrue', 'false\nfalse'],
       answer: 0,
@@ -438,8 +476,8 @@ console.log(isValid("123"));`,
         ],
       ],
       explanation: {
-        en: 'test answers yes/no, exec and match return match arrays (or null), search returns a position, and split and replace build new values from the text.',
-        da: 'test svarer ja/nej, exec og match returnerer match-arrays (eller null), search returnerer en position, og split og replace bygger nye værdier ud fra teksten.',
+        en: 'test returns true or false; exec returns a match array with captures or null; search returns the index of the first match or -1; split returns an array split at the matches; replace returns a new string and replaces every match when the regex has g.',
+        da: 'test returnerer true eller false; exec returnerer et match-array med grupper eller null; search returnerer indekset for det første match eller -1; split returnerer et array delt ved matchene; replace returnerer en ny streng og erstatter alle matches, når regex\'en har g.',
       },
     }),
     b.output({
@@ -540,7 +578,7 @@ console.log(isValid("123"));`,
         da: 'HTML-mønstre matcher hele værdien, så AB12 fejler, selv om den begynder med to store bogstaver.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'pattern-scope',
       section: 'HTML `pattern`',
       prompt: {
@@ -567,6 +605,43 @@ console.log(isValid("123"));`,
       explanation: {
         en: 'Pattern is only a format check; semantic correctness and security need the right input types and server-side validation.',
         da: 'Pattern er kun et formattjek; semantisk korrekthed og sikkerhed kræver de rigtige inputtyper og validering på serveren.',
+      },
+    })),
+    b.multi({
+      slug: 'pattern-scope-and-limits',
+      section: 'HTML `pattern`',
+      prompt: {
+        en: 'A registration form uses this postal-code field. Which statements about the validation are correct? Select all that apply.',
+        da: 'En registreringsformular bruger dette postnummerfelt. Hvilke udsagn om valideringen er korrekte? Vælg alle, der passer.',
+      },
+      code: '<label for="postal">Postal code</label>\n<input id="postal" name="postal" pattern="\\d{4}" required>',
+      language: 'html',
+      options: [
+        {
+          en: 'The pattern accepts any four digits, including 0000 and 9999.',
+          da: 'Mønstret accepterer alle fire cifre, også 0000 og 9999.',
+        },
+        {
+          en: 'The pattern is matched against the entire nonempty value.',
+          da: 'Mønstret matches mod hele den ikke-tomme værdi.',
+        },
+        {
+          en: 'The server must validate the submitted postal code again.',
+          da: 'Serveren skal validere det indsendte postnummer igen.',
+        },
+        {
+          en: 'The pattern makes server-side validation unnecessary.',
+          da: 'Mønstret gør validering på serveren unødvendig.',
+        },
+        {
+          en: 'The pattern needs /.../ delimiters and flags.',
+          da: 'Mønstret kræver /.../-afgrænsere og flags.',
+        },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '\\d{4} is a format check: 0000 and 9999 pass even if they are not real postal codes, and it must match the whole value. Validation on the server is still required because client-side checks can be bypassed. HTML pattern text has no /.../ delimiters or flags; the browser compiles it in v mode.',
+        da: '\\d{4} er et formattjek: 0000 og 9999 går igennem, selv om de ikke er rigtige postnumre, og mønstret skal matche hele værdien. Validering på serveren er stadig nødvendig, fordi klienttjek kan omgås. HTML-patterntekst har ingen /.../-afgrænsere eller flags; browseren kompilerer den i v-tilstand.',
       },
     }),
   ],

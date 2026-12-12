@@ -1,5 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
+
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 const noteId = 'web.js.04-variables';
 const b = poolBuilder('web1', noteId, ['web1.js-variables-scope']);
@@ -98,7 +101,7 @@ export const pool: NotePool = {
         da: 'const fastlåser bindingen, ikke objektet. Ændring af person.name og push til items ændrer begge de eksisterende værdier, så loggene viser Sam og Pen, Book.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'const-array-binding',
       section: '`const` and mutable values',
       prompt: {
@@ -128,7 +131,7 @@ export const pool: NotePool = {
         en: 'const prevents reassignment of the binding, not mutation of the value. push changes the array, while array = [] would throw.',
         da: 'const forhindrer gentildeling af bindingen, ikke ændring af værdien. push ændrer arrayet, mens array = [] ville kaste en fejl.',
       },
-    }),
+    })),
     b.matrix({
       slug: 'const-guarantees',
       section: '`const` and mutable values',
@@ -269,7 +272,7 @@ export const pool: NotePool = {
     }),
 
     // Global bindings
-    b.single({
+    retire(b.single({
       slug: 'module-top-level-var',
       section: 'Global bindings',
       prompt: {
@@ -287,8 +290,8 @@ export const pool: NotePool = {
         en: 'In a classic browser script, a top-level var normally becomes a window property. Top-level let and const do not, and module declarations stay in module scope.',
         da: 'I et klassisk browserscript bliver en var på topniveau normalt en egenskab på window. let og const på topniveau gør det ikke, og deklarationer i et modul bliver i modulscope.',
       },
-    }),
-    b.single({
+    })),
+    retire(b.single({
       slug: 'undeclared-assignment-mode',
       section: 'Global bindings',
       prompt: {
@@ -306,7 +309,7 @@ export const pool: NotePool = {
         en: 'Strict mode and modules throw a ReferenceError for an undeclared assignment. Only a non-strict classic script can create an unintended global property.',
         da: 'Strict mode og moduler kaster en ReferenceError ved tildeling til et udeklareret navn. Kun et klassisk script uden strict mode kan oprette en utilsigtet global egenskab.',
       },
-    }),
+    })),
     b.multi({
       slug: 'global-binding-rules',
       section: 'Global bindings',

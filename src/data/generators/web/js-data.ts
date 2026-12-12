@@ -4,7 +4,7 @@
 import type { Rng } from '../../../core/random';
 import type { QuestionGenerator } from '../../../domain/types';
 import type { T } from '../../pools/types';
-import { revisedTemplate } from '../template';
+import { revisedTemplate, template } from '../template';
 
 /** Output-prediction prompt, shared by the Node families in this file. */
 const WHAT_IS_LOGGED: T = { en: 'What is logged?', da: 'Hvad bliver logget?' };
@@ -186,11 +186,25 @@ const applyRounding = (method: RoundMethod, value: number): number => {
   }
 };
 
-const METHOD_SENTENCES: Record<RoundMethod, (value: string, result: number, revised: boolean) => T> = {
-  round: (value, result) => ({
-    en: `Math.round(${value}) rounds to the nearest integer, and a .5 tie goes toward positive infinity, so it gives ${result}.`,
-    da: `Math.round(${value}) runder til det nærmeste heltal, og præcis .5 runder op mod positiv uendelig, så resultatet er ${result}.`,
-  }),
+const METHOD_SENTENCES: Record<RoundMethod, (value: string, result: number, revised: boolean, explainValue: boolean) => T> = {
+  round: (value, result, _revised, explainValue) => {
+    if (!explainValue) {
+      return {
+        en: `Math.round(${value}) rounds to the nearest integer, and a .5 tie goes toward positive infinity, so it gives ${result}.`,
+        da: `Math.round(${value}) runder til det nærmeste heltal, og præcis .5 runder op mod positiv uendelig, så resultatet er ${result}.`,
+      };
+    }
+    if (Number.isInteger(Number(value) - 0.5)) {
+      return {
+        en: `Math.round(${value}) gives ${result}. The value is halfway between two integers, so Math.round() chooses the greater one.`,
+        da: `Math.round(${value}) giver ${result}. Værdien ligger præcis mellem to heltal, så Math.round() vælger det største.`,
+      };
+    }
+    return {
+      en: `Math.round(${value}) gives ${result} because ${result} is the nearest integer.`,
+      da: `Math.round(${value}) giver ${result}, fordi ${result} er det nærmeste heltal.`,
+    };
+  },
   floor: (value, result, revised) => ({
     en: revised ? `Math.floor(${value}) gives ${result}, the greatest integer at most ${value}.` : `Math.floor(${value}) rounds down to the integer below, so it gives ${result}.`,
     da: revised ? `Math.floor(${value}) giver ${result}, det største heltal, som højst er ${value}.` : `Math.floor(${value}) runder altid ned til heltallet under, så resultatet er ${result}.`,
@@ -219,10 +233,10 @@ const roundingAlternatives = (method: RoundMethod, value: MathValue, result: num
   return [...new Set([...others, value.text])].slice(0, 2);
 };
 
-type MathBuilder = (rng: Rng, revised: boolean) => MathVariant;
+type MathBuilder = (rng: Rng, revised: boolean, explainValue: boolean) => MathVariant;
 
 // Two Math calls in one console.log, each with its own rounding trap.
-const twoRoundings: MathBuilder = (rng, revised) => {
+const twoRoundings: MathBuilder = (rng, revised, explainValue) => {
   const method1 = rng.pick(ROUND_METHODS);
   const value1 = mathValue(rng, rng.next() < 0.5);
   const method2 = rng.pick(ROUND_METHODS);
@@ -235,10 +249,10 @@ const twoRoundings: MathBuilder = (rng, revised) => {
   return {
     prompt: WHAT_IS_LOGGED,
     explanation: {
-      en: `${METHOD_SENTENCES[method1](value1.text, result1, revised).en} ${METHOD_SENTENCES[method2](value2.text, result2, revised).en} ${negative
+      en: `${METHOD_SENTENCES[method1](value1.text, result1, revised, explainValue).en} ${METHOD_SENTENCES[method2](value2.text, result2, revised, explainValue).en} ${negative
         ? 'For negative values trunc() removes the decimals without rounding down, which is where the tempting option comes from.'
         : 'A rounding method always returns an integer, never the value with its decimals.'}`,
-      da: `${METHOD_SENTENCES[method1](value1.text, result1, revised).da} ${METHOD_SENTENCES[method2](value2.text, result2, revised).da} ${negative
+      da: `${METHOD_SENTENCES[method1](value1.text, result1, revised, explainValue).da} ${METHOD_SENTENCES[method2](value2.text, result2, revised, explainValue).da} ${negative
         ? 'For negative værdier fjerner trunc() decimalerne uden at runde ned, og det er dér, det fristende svar kommer fra.'
         : 'En afrundingsmetode returnerer altid et heltal, aldrig værdien med decimalerne.'}`,
     },
@@ -249,7 +263,7 @@ const twoRoundings: MathBuilder = (rng, revised) => {
 };
 
 // A perfect square plus one rounding call.
-const sqrtAndRounding: MathBuilder = (rng, revised) => {
+const sqrtAndRounding: MathBuilder = (rng, revised, explainValue) => {
   const square = rng.pick(SQUARES);
   const root = Math.sqrt(square);
   const method = rng.pick(ROUND_METHODS);
@@ -259,8 +273,8 @@ const sqrtAndRounding: MathBuilder = (rng, revised) => {
   return {
     prompt: WHAT_IS_LOGGED,
     explanation: {
-      en: `Math.sqrt(${square}) is the non-negative root ${root}; Math.sqrt() never returns the negative root and is not half of the input. ${METHOD_SENTENCES[method](value.text, result, revised).en}`,
-      da: `Math.sqrt(${square}) er den ikke-negative rod ${root}; Math.sqrt() returnerer aldrig den negative rod og er ikke halvdelen af inputtet. ${METHOD_SENTENCES[method](value.text, result, revised).da}`,
+      en: `Math.sqrt(${square}) is the non-negative root ${root}; Math.sqrt() never returns the negative root and is not half of the input. ${METHOD_SENTENCES[method](value.text, result, revised, explainValue).en}`,
+      da: `Math.sqrt(${square}) er den ikke-negative rod ${root}; Math.sqrt() returnerer aldrig den negative rod og er ikke halvdelen af inputtet. ${METHOD_SENTENCES[method](value.text, result, revised, explainValue).da}`,
     },
     answer: `${root} ${result}`,
     distractors: [`${square / 2} ${result}`, `${-root} ${result}`, `${root} ${alt}`],
@@ -646,8 +660,10 @@ export const generators: QuestionGenerator[] = [
     });
   }),
   ...revisedTemplate('math-round', 'web.js.15-numbers-and-math', '`Math` methods', 'javascript', (rng, revised) => {
-    return withDistinctOptions(() => rng.pick(mathBuilders)(rng, revised));
-  }),
+    return withDistinctOptions(() => rng.pick(mathBuilders)(rng, revised, false));
+  }).map((generator) => ({ ...generator, retired: true })),
+  template('math-round', 'web.js.15-numbers-and-math', '`Math` methods', 'javascript', (rng) =>
+    withDistinctOptions(() => rng.pick(mathBuilders)(rng, true, true)), 3),
   ...revisedTemplate('json-roundtrip', 'web.js.20-json', 'Values that do not round-trip', 'javascript', (rng, revised) => {
     return withDistinctOptions(() => rng.pick(jsonBuilders)(rng, revised));
   }),

@@ -74,7 +74,7 @@ export const pool: NotePool = {
         da: 'GET er beregnet til sikre, skrivebeskyttede anmodninger som søgninger og filtre. POST bruges til tilstandsændringer som logind, gemning af ændringer og upload af filer.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'method-properties',
       section: 'GET and POST',
       prompt: {
@@ -92,13 +92,35 @@ export const pool: NotePool = {
         en: 'A `GET` form puts its entries in the URL, which you can bookmark or share. Use it for reading, such as a search. A `POST` form sends its entries in the request body; its response usually is not cached without explicit instructions.',
         da: 'En `GET`-formular lægger felterne i URL’en, som du kan bogmærke eller dele. Brug den til at hente oplysninger, f.eks. en søgning. En `POST`-formular sender felterne i anmodningens indhold; svaret gemmes normalt ikke i cache uden en udtrykkelig instruktion.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'method-properties-code',
+      section: 'GET and POST',
+      prompt: {
+        en: 'The page contains these two forms. Which statements are true? Select all that apply.',
+        da: 'Siden indeholder disse to formularer. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: '<form action="/search" method="get">\n    <label for="q">Search</label>\n    <input id="q" name="q" value="css">\n</form>\n\n<form action="/login" method="post">\n    <label for="user">User</label>\n    <input id="user" name="user">\n</form>',
+      language: 'html',
+      options: [
+        { en: 'The GET result URL can be bookmarked or shared.', da: 'URL’en til GET-resultatet kan bogmærkes eller deles.' },
+        { en: 'The GET form sends its entries in the request body.', da: 'GET-formularen sender sine felter i requestens body.' },
+        { en: 'The GET endpoint is intended for a safe, read-only search.', da: 'GET-endpointet er beregnet til en sikker, skrivebeskyttet søgning.' },
+        { en: 'The POST response is normally cached without explicit caching instructions.', da: 'POST-svaret caches normalt uden udtrykkelige cacheinstruktioner.' },
+        { en: 'The GET endpoint may perform a destructive action such as deleting an account.', da: 'GET-endpointet må udføre en destruktiv handling som at slette en konto.' },
+      ],
+      answers: [0, 2],
+      explanation: {
+        en: 'The search form uses GET, so its entries go in the URL and the result can be bookmarked or shared; a search is safe and read-only. The login form uses POST, whose entries go in the request body. POST responses are not normally cached, and a GET endpoint must not perform a destructive action.',
+        da: 'Søgeformularen bruger GET, så felterne havner i URL’en, og resultatet kan bogmærkes eller deles; en søgning er sikker og skrivebeskyttet. Login-formularen bruger POST, hvis felter havner i request-bodyen. POST-svar caches normalt ikke, og et GET-endpoint må ikke udføre en destruktiv handling.',
+      },
     }),
     b.single({
       slug: 'method-limits',
       section: 'GET and POST',
       prompt: {
-        en: 'Which limits apply to the entries a form submits?',
-        da: 'Hvilke grænser gælder for de felter, en formular indsender?',
+        en: 'A search form uses GET for a long query string, while a photo-upload form uses POST. Which limits apply to the entries each form submits?',
+        da: 'En søgeformular bruger GET til en lang query-streng, mens en formular til billedupload bruger POST. Hvilke grænser gælder for de felter, hver formular indsender?',
       },
       options: [
         {
@@ -120,8 +142,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'GET carries the entries in the URL, so browser and server URL limits apply. POST carries them in the request body, where the server’s request-size limit applies.',
-        da: 'GET bærer felterne i URL’en, så browserens og serverens URL-grænser gælder. POST bærer dem i request-bodyen, hvor serverens grænse for request-størrelsen gælder.',
+        en: 'The search form carries its query in the URL, so browser and server URL limits apply. The upload form carries the photo in the request body, where the server’s request-size limit applies.',
+        da: 'Søgeformularen bærer sin forespørgsel i URL’en, så browserens og serverens URL-grænser gælder. Uploadformularen bærer billedet i request-bodyen, hvor serverens grænse for request-størrelsen gælder.',
       },
     }),
     b.multi({
@@ -157,7 +179,7 @@ export const pool: NotePool = {
     }),
 
     // URL-encoded data
-    b.single({
+    { ...b.single({
       slug: 'default-encoding',
       section: 'URL-encoded data',
       prompt: {
@@ -174,6 +196,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The default form encoding is application/x-www-form-urlencoded. multipart/form-data is used when the form must send file contents.',
         da: 'Standardkodningen for formularer er application/x-www-form-urlencoded. multipart/form-data bruges, når formularen skal sende filindhold.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'default-encoding-code',
+      section: 'URL-encoded data',
+      prompt: {
+        en: 'The form below is submitted with its default encoding. Which Content-Type does the request body use?',
+        da: 'Formularen nedenfor indsendes med sin standardkodning. Hvilken Content-Type bruger requestens body?',
+      },
+      code: '<form action="/subscribe" method="post">\n    <label for="email">Email</label>\n    <input type="email" id="email" name="email" value="ada@example.com">\n    <button type="submit">Subscribe</button>\n</form>',
+      language: 'html',
+      options: [
+        { en: 'application/x-www-form-urlencoded', da: 'application/x-www-form-urlencoded' },
+        { en: 'multipart/form-data', da: 'multipart/form-data' },
+        { en: 'text/plain', da: 'text/plain' },
+        { en: 'application/json', da: 'application/json' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Because the form has no enctype, the default application/x-www-form-urlencoded is used and the body is `email=ada%40example.com`. multipart/form-data is used when the form must send file contents.',
+        da: 'Fordi formularen ikke har nogen enctype, bruges standarden application/x-www-form-urlencoded, og bodyen er `email=ada%40example.com`. multipart/form-data bruges, når formularen skal sende filindhold.',
       },
     }),
     b.single({
@@ -264,7 +307,7 @@ export const pool: NotePool = {
         da: 'Kun afkrydsede checkboxes og radioer bidrager. Tekstfelter bidrager med deres aktuelle værdi, også en tom værdi, når det er tilladt, og skrivebeskyttede kontrolelementer inkluderes. Deaktiverede kontrolelementer udelukkes.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'select-and-buttons',
       section: 'Submitted entries',
       prompt: {
@@ -281,6 +324,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'A select contributes its selected, enabled options. Only the submitter button contributes its name and value, so ordinary and reset buttons never do, and unchecked radios contribute nothing.',
         da: 'En select bidrager med sine valgte, aktiverede options. Kun submit-knappen bidrager med sit name og sin value, så almindelige knapper og reset-knapper gør det aldrig, og ikke-afkrydsede radioer bidrager ikke.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'contributing-control-code',
+      section: 'Submitted entries',
+      prompt: {
+        en: 'The user clicks Submit. Which control contributes an entry to the native form submission?',
+        da: 'Brugeren klikker på Submit. Hvilket kontrolelement bidrager med en post i den native formularindsendelse?',
+      },
+      code: '<form action="/save" method="post">\n    <label for="size">Size</label>\n    <select id="size" name="size">\n        <option value="s">Small</option>\n        <option value="m" selected>Medium</option>\n    </select>\n\n    <button type="button" name="preview" value="1">Preview</button>\n    <input type="reset" name="reset" value="Reset">\n    <input type="radio" name="delivery" value="pickup">\n    <button type="submit">Submit</button>\n</form>',
+      language: 'html',
+      options: [
+        { en: 'The select, with `size=m`.', da: 'Selecten, med `size=m`.' },
+        { en: 'The Preview button, with `preview=1`.', da: 'Preview-knappen, med `preview=1`.' },
+        { en: 'The Reset button, with `reset=Reset`.', da: 'Reset-knappen, med `reset=Reset`.' },
+        { en: 'The unchecked radio, with `delivery=pickup`.', da: 'Den ikke-afkrydsede radio, med `delivery=pickup`.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The select contributes its selected, enabled option, so the entry is `size=m`. Preview is type="button", so it is not a submitter and contributes nothing. Reset buttons do not contribute, and an unchecked radio contributes nothing. The submit button has no name, so it adds no entry of its own.',
+        da: 'Selecten bidrager med sin valgte, aktiverede option, så posten er `size=m`. Preview er type="button" og er derfor ikke submitter og bidrager ikke. Reset-knapper bidrager ikke, og en ikke-afkrydset radio bidrager ikke. Submit-knappen har intet name og tilføjer derfor ingen post.',
       },
     }),
     b.single({
@@ -337,7 +401,7 @@ export const pool: NotePool = {
         da: 'multipart/form-data sender separate dele for felterne og filindholdet. Uden den sender en native formularindsendelse ikke det valgte fils indhold.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'text-plain-encoding',
       section: 'File encoding',
       prompt: {
@@ -366,6 +430,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'text/plain is another form encoding, but it is ambiguous and unsuitable for normal server processing. multipart/form-data is the encoding for file contents.',
         da: 'text/plain er en anden formular-kodning, men den er tvetydig og uegnet til normal serverbehandling. multipart/form-data er kodningen til filindhold.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'text-plain-encoding-code',
+      section: 'File encoding',
+      prompt: {
+        en: 'The form below uses text/plain. Which statement about its submitted body is correct?',
+        da: 'Formularen nedenfor bruger text/plain. Hvilket udsagn om dens indsendte body er korrekt?',
+      },
+      code: '<form action="/feedback" method="post" enctype="text/plain">\n    <label for="name">Name</label>\n    <input id="name" name="name" value="Ada">\n    <label for="comment">Comment</label>\n    <textarea id="comment" name="comment">Hello</textarea>\n    <button type="submit">Send</button>\n</form>',
+      language: 'html',
+      options: [
+        {
+          en: 'It is another form encoding, but it is ambiguous and unsuitable for normal server processing.',
+          da: 'Det er en anden formular-kodning, men den er tvetydig og uegnet til normal serverbehandling.',
+        },
+        {
+          en: 'It is the required encoding for file uploads.',
+          da: 'Det er den krævede kodning til filuploads.',
+        },
+        {
+          en: 'It sends each field as a separate part with its own boundary.',
+          da: 'Den sender hvert felt som en separat del med sin egen boundary.',
+        },
+        {
+          en: 'It is required whenever a form contains a textarea.',
+          da: 'Den er påkrævet, når en formular indeholder et textarea.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'text/plain writes the entries as plain lines, so a value containing a line break or an equals sign is hard to parse reliably. It is unsuitable for normal server processing; multipart/form-data is the encoding for file contents, and a textarea works with the default encoding.',
+        da: 'text/plain skriver felterne som almindelige linjer, så en værdi med et linjeskift eller et lighedstegn er svær at parse pålideligt. Den er uegnet til normal serverbehandling; multipart/form-data er kodningen til filindhold, og et textarea virker med standardkodningen.',
       },
     }),
     b.multi({
@@ -403,8 +500,8 @@ export const pool: NotePool = {
       slug: 'clicked-publish',
       section: 'Submit buttons and overrides',
       prompt: {
-        en: 'The user clicks Publish. Which request is sent?',
-        da: 'Brugeren klikker på Publish. Hvilken request sendes?',
+        en: 'The user clicks Publish. Which destination and clicked-button entry are used?',
+        da: 'Brugeren klikker på Publish. Hvilken destination og hvilken post fra den klikkede knap bruges?',
       },
       code: '<form action="/save" method="post">\n    <label for="message">Message</label>\n    <textarea id="message" name="message">Hello</textarea>\n    <button type="submit" name="intent" value="save">Save draft</button>\n    <button type="submit" name="intent" value="publish" formaction="/publish">Publish</button>\n</form>',
       language: 'html',
@@ -416,11 +513,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The clicked submit button supplies its name and value, so intent=publish is sent. Its formaction changes the destination from /save to /publish, while the form’s method stays POST.',
-        da: 'Den klikkede submit-knap bidrager med sit navn og sin værdi, så intent=publish sendes. Dens formaction ændrer destinationen fra /save til /publish, mens formularens method forbliver POST.',
+        en: 'The clicked submit button supplies its name and value, so `intent=publish` is sent. Its formaction changes the destination from /save to /publish, while the form’s method stays POST. The textarea still contributes `message=Hello` to the body.',
+        da: 'Den klikkede submit-knap bidrager med sit navn og sin værdi, så `intent=publish` sendes. Dens formaction ændrer destinationen fra /save til /publish, mens formularens method forbliver POST. Textareaen bidrager stadig med `message=Hello` til bodyen.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'override-attributes',
       section: 'Submit buttons and overrides',
       prompt: {
@@ -437,6 +534,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'formaction, formmethod, formenctype and formtarget override the form’s corresponding settings for the clicked button. formnovalidate skips constraint validation for that submission.',
         da: 'formaction, formmethod, formenctype og formtarget tilsidesætter formularens tilsvarende indstillinger for den klikkede knap. formnovalidate springer constraint-validering over for den pågældende indsendelse.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'override-attributes-code',
+      section: 'Submit buttons and overrides',
+      prompt: {
+        en: 'The user clicks this button. Which description of the resulting submission is correct?',
+        da: 'Brugeren klikker på denne knap. Hvilken beskrivelse af den resulterende indsendelse er korrekt?',
+      },
+      code: '<form action="/save" method="post">\n    <label for="message">Message</label>\n    <textarea id="message" name="message">Hello</textarea>\n    <button type="submit"\n            name="intent" value="publish"\n            formaction="/publish"\n            formmethod="post"\n            formenctype="multipart/form-data"\n            formtarget="_blank"\n            formnovalidate>Publish</button>\n</form>',
+      language: 'html',
+      options: [
+        {
+          en: 'It posts to /publish as multipart/form-data with `intent=publish`, opens the response in a new browsing context, and skips browser validation.',
+          da: 'Den sender POST til /publish som multipart/form-data med `intent=publish`, åbner svaret i en ny browsing context og springer browserens validering over.',
+        },
+        {
+          en: 'It posts to /save as URL-encoded data with `intent=publish` in the same tab and runs validation.',
+          da: 'Den sender POST til /save som URL-kodet data med `intent=publish` i samme fane og kører validering.',
+        },
+        {
+          en: 'It gets /publish as URL-encoded data with `intent=publish` in a new tab and runs validation.',
+          da: 'Den sender GET til /publish som URL-kodet data med `intent=publish` i en ny fane og kører validering.',
+        },
+        {
+          en: 'It posts to /publish as URL-encoded data with `intent=publish` in the same tab and skips validation.',
+          da: 'Den sender POST til /publish som URL-kodet data med `intent=publish` i samme fane og springer validering over.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The clicked button overrides the form settings: `formaction="/publish"` changes the destination, `formmethod="post"` keeps POST, `formenctype="multipart/form-data"` changes the encoding, and `formtarget="_blank"` displays the response in a new browsing context. Its `name` and `value` add `intent=publish`, the textarea still contributes `message=Hello`, and `formnovalidate` skips browser validation for this submission.',
+        da: 'Den klikkede knap tilsidesætter formularens indstillinger: `formaction="/publish"` ændrer destinationen, `formmethod="post"` beholder POST, `formenctype="multipart/form-data"` ændrer kodningen, og `formtarget="_blank"` viser svaret i en ny browsing context. Dens `name` og `value` tilføjer `intent=publish`, textareaen bidrager stadig med `message=Hello`, og `formnovalidate` springer browserens validering over for denne indsendelse.',
       },
     }),
     b.single({

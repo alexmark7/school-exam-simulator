@@ -30,7 +30,7 @@ export const pool: NotePool = {
         da: 'Et skip link lader en tastaturbruger gå direkte til hovedindholdet i stedet for at gå gennem hvert gentaget navigationslink. Det handler om navigationsarbejde, ikke downloadhastighed eller søgeindeksering.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'skip-link-dom-position',
       section: 'Showing It on Focus',
       prompt: {
@@ -48,7 +48,7 @@ export const pool: NotePool = {
         en: 'Put the link before the repeated menu so keyboard users reach it first. Moving it visually with CSS does not change the usual Tab order.',
         da: 'Placér genvejslinket før den gentagne menu, så tastaturbrugere når det først. At flytte linket visuelt med CSS ændrer ikke den normale Tab-rækkefølge.',
       },
-    }),
+    }), retired: true },
     b.typed({
       slug: 'reveal-on-focus-declaration',
       section: 'Showing It on Focus',
@@ -80,7 +80,7 @@ export const pool: NotePool = {
         da: 'display: none fjerner linket helt fra siden, så det ikke kan få fokus, og :focus-reglen aldrig slår til. Flyt det i stedet ud af skærmen, for eksempel med transform: translateY(-200%), så det forbliver fokuserbart.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'skip-link-behaviour',
       section: 'Showing It on Focus',
       prompt: {
@@ -104,7 +104,7 @@ export const pool: NotePool = {
         en: 'The link waits outside the visible area, appears on Tab, and stays focusable. It complements headings and landmarks rather than replacing them.',
         da: 'Linket venter uden for det synlige område, vises ved Tab og forbliver fokuserbart. Det supplerer overskrifter og landmarks i stedet for at erstatte dem.',
       },
-    }),
+    }), retired: true },
     b.typed({
       slug: 'skip-link-opening-tag',
       section: 'Showing It on Focus',
@@ -147,7 +147,7 @@ export const pool: NotePool = {
     }),
 
     // The Target's `tabindex`
-    b.single({
+    { ...b.single({
       slug: 'tabindex-minus-one-effect',
       section: "The Target's `tabindex`",
       prompt: {
@@ -170,8 +170,8 @@ export const pool: NotePool = {
         en: 'tabindex="-1" makes an element focusable by script or by a fragment link without adding it to the normal tab order. That is why the skip link can move focus to main without turning main into an extra Tab stop.',
         da: 'tabindex="-1" gør et element fokuserbart via script eller et fragmentlink uden at tilføje det til den normale tab-rækkefølge. Derfor kan skip linket flytte fokus til main uden at gøre main til et ekstra Tab-stop.',
       },
-    }),
-    b.single({
+    }), retired: true },
+    { ...b.single({
       slug: 'why-tabindex-on-target',
       section: "The Target's `tabindex`",
       prompt: {
@@ -189,7 +189,7 @@ export const pool: NotePool = {
         en: 'tabindex="-1" lets the target receive focus, which moves the user’s interaction position as well as the view. It does not add an extra stop to normal tab navigation.',
         da: 'tabindex="-1" lader målet få fokus, hvilket flytter brugerens interaktionsposition og ikke kun visningen. Det tilføjer ikke et ekstra stop til den normale tab-navigation.',
       },
-    }),
+    }), retired: true },
     b.typed({
       slug: 'main-target-tag',
       section: "The Target's `tabindex`",
@@ -206,7 +206,7 @@ export const pool: NotePool = {
         da: 'Id’et giver fragmentet noget at pege på, og tabindex="-1" lader elementet få fokus uden at blive et ekstra tab-stop. Attributrækkefølgen er fri.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'tabindex-target-facts',
       section: "The Target's `tabindex`",
       prompt: {
@@ -236,8 +236,39 @@ export const pool: NotePool = {
         en: 'tabindex="-1" makes the target focusable without adding a tab stop, so activation can move focus and the user continues from the main content. A fragment link to a non-focusable element may only scroll the page, which is why the tabindex helps.',
         da: 'tabindex="-1" gør målet fokuserbart uden at tilføje et tab-stop, så aktiveringen kan flytte fokus, og brugeren fortsætter fra hovedindholdet. Et fragmentlink til et ikke-fokuserbart element kan nøjes med at rulle siden, og derfor hjælper tabindex.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'tabindex-target-facts.v2',
+      section: "The Target's `tabindex`",
+      prompt: {
+        en: 'A skip link points to `<main id="main-content" tabindex="-1">`, which contains the page’s `<h1>`. Is each statement true or false?',
+        da: 'Et skip link peger på `<main id="main-content" tabindex="-1">`, som indeholder sidens `<h1>`. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'tabindex="-1" allows the main element to receive focus.', da: 'tabindex="-1" lader main-elementet få fokus.' }, 0],
+        [
+          { en: 'tabindex="-1" makes main an extra stop during normal tab navigation.', da: 'tabindex="-1" gør main til et ekstra stop i den normale tab-navigation.' },
+          1,
+        ],
+        [
+          { en: 'tabindex="-1" helps the link move the interaction position, not only scroll the page.', da: 'tabindex="-1" hjælper linket med at flytte interaktionspositionen og ikke kun rulle siden.' },
+          0,
+        ],
+        [
+          { en: 'Without tabindex, activating the link may only scroll the page instead of moving focus.', da: 'Uden tabindex kan aktivering af linket kun rulle siden i stedet for at flytte fokus.' },
+          0,
+        ],
+        [
+          { en: 'The skip link is still useful alongside the page’s headings and landmarks.', da: 'Skip linket er stadig nyttigt sammen med sidens overskrifter og landmarks.' },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'The tabindex="-1" on main lets the fragment move focus there without adding a tab stop. Without it, the link may only scroll; the skip link still complements the h1 and the page landmarks.',
+        da: 'tabindex="-1" på main lader fragmentet flytte fokus dertil uden at tilføje et tab-stop. Uden det kan linket kun rulle; skip linket supplerer stadig h1 og sidens landmarks.',
+      },
     }),
-    b.annotate({
+    { ...b.annotate({
       slug: 'skip-link-anatomy',
       section: "The Target's `tabindex`",
       prompt: {
@@ -263,8 +294,35 @@ export const pool: NotePool = {
         en: 'The class is the CSS hook, the fragment targets main-content, tabindex makes that target focusable without a tab stop, and aria-label names the nav landmark.',
         da: 'Klassen er CSS-krogen, fragmentet peger på main-content, tabindex gør målet fokuserbart uden et tab-stop, og aria-label navngiver nav-landmarket.',
       },
+    }), retired: true },
+    b.annotate({
+      slug: 'skip-link-anatomy.v2',
+      section: "The Target's `tabindex`",
+      prompt: {
+        en: 'Label each marked part of the skip-link example by its job.',
+        da: 'Sæt den rigtige forklaring på hver markeret del af skip-link-eksemplet ud fra dens opgave.',
+      },
+      code: '<style>\n    .skip-link { position: absolute; transform: translateY(-200%); }\n    .skip-link:focus { transform: translateY(0); }\n</style>\n<a class="skip-link" href="#main-content">Skip to content</a>\n\n<nav aria-label="Main">\n    <a href="index.html">Home</a>\n</nav>\n\n<main id="main-content" tabindex="-1">\n    <h1>About us</h1>\n</main>',
+      language: 'html',
+      targets: [
+        { text: 'class="skip-link"', label: 'the styling hook' },
+        { text: 'href="#main-content"', label: 'the fragment' },
+        { text: 'tabindex="-1"', label: 'the tabindex' },
+        { text: '.skip-link:focus', label: 'the focus rule' },
+      ],
+      annotations: [
+        { en: 'Hooks the link to the CSS that hides and reveals it', da: 'Forbinder linket med den CSS, der skjuler og viser det' },
+        { en: 'Points at the main region’s id', da: 'Peger på hovedområdets id' },
+        { en: 'Lets the target take focus without an extra tab stop', da: 'Lader målet få fokus uden et ekstra tab-stop' },
+        { en: 'Reveals the link when it receives focus', da: 'Viser linket, når det får fokus' },
+      ],
+      answers: [0, 1, 2, 3],
+      explanation: {
+        en: 'The class connects the link to the CSS, the fragment targets main-content, tabindex lets main receive focus without a tab stop, and :focus reveals the link.',
+        da: 'Klassen forbinder linket med CSS’en, fragmentet peger på main-content, tabindex lader main få fokus uden et tab-stop, og :focus viser linket.',
+      },
     }),
-    b.match({
+    { ...b.match({
       slug: 'skip-link-pieces',
       section: "The Target's `tabindex`",
       prompt: {
@@ -281,6 +339,6 @@ export const pool: NotePool = {
         en: 'The fragment names the destination, the transform hides the link, :focus reveals it, and tabindex makes the target focusable without an extra tab stop.',
         da: 'Fragmentet angiver destinationen, transform skjuler linket, :focus viser det, og tabindex gør målet fokuserbart uden et ekstra tab-stop.',
       },
-    }),
+    }), retired: true },
   ],
 };

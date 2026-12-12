@@ -1,14 +1,16 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.css.05-box-model';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // The four areas
-    b.annotate({
+    retire(b.annotate({
       slug: 'box-parts',
       section: 'The four areas',
       prompt: {
@@ -45,6 +47,45 @@ export const pool: NotePool = {
       explanation: {
         en: 'The box is content surrounded by padding, border and margin. With the default content-box, width measures the content alone.',
         da: 'Boksen er indhold omgivet af padding, kant og margin. Med standarden content-box m\u00e5ler width kun indholdet.',
+      },
+    })),
+    b.annotate({
+      slug: 'box-parts.v2',
+      section: 'The four areas',
+      prompt: {
+        en: 'The rule below sets the four box areas. Label each marked declaration with its role.',
+        da: 'Reglen nedenfor sætter de fire boksområder. Sæt den rigtige rolle på hver markeret erklæring.',
+      },
+      code: '.box {\n    width: 300px;\n    padding: 20px;\n    border: 10px solid #1f2937;\n    margin: 16px;\n}',
+      targets: [
+        { text: 'padding: 20px', label: 'marked declaration 1' },
+        { text: 'border: 10px solid #1f2937', label: 'marked declaration 2' },
+        { text: 'margin: 16px', label: 'marked declaration 3' },
+        { text: 'width: 300px', label: 'marked declaration 4' },
+      ],
+      annotations: [
+        {
+          en: 'Space between the content and the border; the background extends through it',
+          da: 'Afstand mellem indholdet og kanten; baggrunden fylder den ud',
+        },
+        {
+          en: 'The edge drawn around content and padding',
+          da: 'Kanten, der tegnes rundt om indhold og padding',
+        },
+        {
+          en: 'Transparent space outside the border',
+          da: 'Gennemsigtig plads uden for kanten',
+        },
+        {
+          en: 'Sizes the content box while box-sizing is content-box',
+          da: 'S\u00e6tter st\u00f8rrelsen af indholdsboksen, s\u00e5 l\u00e6nge box-sizing er content-box',
+        },
+      ],
+      answers: [0, 1, 2, 3],
+      language: 'css',
+      explanation: {
+        en: 'Padding is the space inside the border and outside the content. Border is the edge around content and padding, margin is the transparent space outside it, and width sizes the content box under content-box.',
+        da: 'Padding er pladsen inden for kanten og uden for indholdet. Border er kanten rundt om indhold og padding, margin er den gennemsigtige plads udenfor, og width sætter indholdsboksens størrelse under content-box.',
       },
     }),
     b.match({
@@ -89,7 +130,7 @@ export const pool: NotePool = {
         da: 'Indholdet omgives af padding, derefter kanten, og yderst den gennemsigtige margin.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'background-through-padding',
       section: 'The four areas',
       prompt: {
@@ -115,6 +156,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The background covers the content and padding and can show through a transparent border. The element’s background does not extend into its margin.',
         da: 'Baggrunden dækker indholdet og paddingen og kan ses gennem en gennemsigtig kant. Elementets baggrund fortsætter ikke ud i marginen.',
+      },
+    })),
+    b.single({
+      slug: 'background-through-padding.v2',
+      section: 'The four areas',
+      prompt: {
+        en: 'With the default background-clip, where does the background colour paint?',
+        da: 'Hvor males baggrundsfarven med standardværdien for background-clip?',
+      },
+      code: '.card {\n    background-color: #fde68a;\n    padding: 2rem;\n    border: 1px solid #334155;\n}',
+      language: 'css',
+      options: [
+        { en: 'Through the padding as well, up to the border', da: 'Også gennem paddingen, helt ud til kanten' },
+        { en: 'Only behind the content', da: 'Kun bag indholdet' },
+        { en: 'Through the padding and further out under the margin', da: 'Gennem paddingen og længere ud under marginen' },
+        { en: 'Nowhere — backgrounds ignore padding', da: 'Ingen steder — baggrunde ignorerer padding' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The default background-clip is border-box, so the colour paints behind the content and the 2rem padding up to the border. It does not paint under the margin.',
+        da: 'Standardværdien for background-clip er border-box, så farven males bag indholdet og de 2rem padding helt ud til kanten. Den males ikke under marginen.',
       },
     }),
 
@@ -188,8 +250,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'border-box folds padding and border into the declared width while margins stay outside. Padding and border keep a minimum physical size even at tiny widths.',
-        da: 'border-box folder padding og kant ind i den erkl\u00e6rede bredde, mens marginer bliver uden for. Padding og kant beholder en fysisk minimumsstørrelse selv ved sm\u00e5 bredder.',
+        en: 'border-box folds padding and border into the declared width while margins stay outside. For example, a width:100% input with 10px padding and a 2px border stays inside its parent: the padding and border are counted within 100%. Under content-box they would add 24px and overflow.',
+        da: 'border-box folder padding og kant ind i den erkl\u00e6rede bredde, mens marginer bliver uden for. For eksempel bliver et input med width:100%, 10px padding og en 2px kant inde i sin for\u00e6lder: padding og kant t\u00e6lles med i de 100%. Under content-box ville de l\u00e6gge 24px til og flyde ud.',
       },
     }),
     b.tokens({
@@ -208,7 +270,7 @@ export const pool: NotePool = {
         da: 'Den g\u00e6ngse nulstilling s\u00e6tter box-sizing: border-box p\u00e5 elementer og deres genererede bokse, s\u00e5 erkl\u00e6rede bredder overalt omfatter padding og kant.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'small-width-minimums',
       section: '`box-sizing`',
       prompt: {
@@ -234,6 +296,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'The content width stops at zero. The padding and borders still take up 8 + 8 + 2 + 2 = 20px, so the border box is wider than 4px.',
         da: 'Indholdets bredde kan ikke blive mindre end nul. Padding og kanter fylder stadig 8 + 8 + 2 + 2 = 20px, så kantboksen bliver bredere end 4px.',
+      },
+    })),
+    b.single({
+      slug: 'small-width-minimums.v2',
+      section: '`box-sizing`',
+      prompt: {
+        en: 'What is the badge’s border-box width?',
+        da: 'Hvor bred er badgets border-box?',
+      },
+      code: '.badge {\n    box-sizing: border-box;\n    width: 4px;\n    padding: 8px;\n    border: 2px solid #334155;\n}',
+      language: 'css',
+      options: [
+        { en: '4px', da: '4px' },
+        { en: '20px', da: '20px' },
+        { en: '24px', da: '24px' },
+        { en: '0px', da: '0px' },
+      ],
+      answer: 1,
+      explanation: {
+        en: 'The content width cannot go below zero: 4 − 16 − 4 is negative, so the used content width is 0. Padding and border still take 8 + 8 + 2 + 2 = 20px, so the border box is 20px.',
+        da: 'Indholdets bredde kan ikke blive mindre end nul: 4 − 16 − 4 er negativ, så den brugte indholdsbredde er 0. Padding og kant fylder stadig 8 + 8 + 2 + 2 = 20px, så border-box er 20px.',
       },
     }),
 
@@ -349,7 +432,7 @@ export const pool: NotePool = {
         da: 'auto fylder den vandrette plads for almindelige blokke; min-content er den smalleste st\u00f8rrelse, s\u00e5 den er ikke bredere end max-content; fit-content begr\u00e6nses af den tilg\u00e6ngelige plads.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'min-width-choice',
       section: 'Width constraints and content sizing',
       prompt: {
@@ -367,7 +450,7 @@ export const pool: NotePool = {
         en: 'min() chooses 100% - 2rem in a narrow containing block and 40rem when more space is available. The auto margins split the extra space, giving 1rem on each side at the narrow widths.',
         da: 'min() vælger 100% - 2rem, når den omgivende boks er smal, og 40rem, når der er mere plads. De automatiske marginer deler den resterende plads, så der er 1rem på hver side ved de smalle bredder.',
       },
-    }),
+    })),
 
     // Margin collapsing
     b.single({
@@ -394,7 +477,7 @@ export const pool: NotePool = {
         da: 'St\u00f8dende lodrette marginer p\u00e5 almindelige blok-bokse kollapser: med positive marginer vinder den st\u00f8rste, s\u00e5 afstanden er 24px, ikke 48px.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'collapse-mixed-signs',
       section: 'Margin collapsing',
       prompt: {
@@ -414,6 +497,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'With mixed signs, the largest positive (30) and the most negative (\u221210) combine: 30 + (\u221210) = 20px.',
         da: 'Med blandede fortegn l\u00e6gges den st\u00f8rste positive (30) og den mest negative (\u221210) sammen: 30 + (\u221210) = 20px.',
+      },
+    })),
+    b.single({
+      slug: 'collapse-mixed-signs.v2',
+      section: 'Margin collapsing',
+      prompt: {
+        en: 'The two blocks meet in normal flow. What vertical gap results?',
+        da: 'De to blokke mødes i normalt flow. Hvilken lodret afstand opstår der?',
+      },
+      code: '.first { margin-bottom: 30px; }\n.second { margin-top: -10px; }',
+      language: 'css',
+      options: [
+        { en: '40px — the values add up', da: '40px — værdierne lægges sammen' },
+        { en: '30px — negative margins are ignored', da: '30px — negative marginer ignoreres' },
+        { en: '20px — the largest positive and the most negative combine', da: '20px — den største positive og den mest negative lægges sammen' },
+        { en: '10px — the smaller value wins', da: '10px — den mindste værdi vinder' },
+      ],
+      answer: 2,
+      explanation: {
+        en: 'Adjacent vertical margins collapse. With mixed signs, take the largest positive and the most negative and add them: 30 + (−10) = 20px.',
+        da: 'Tilstødende lodrette marginer falder sammen. Med blandede fortegn tages den største positive og den mest negative, og de lægges sammen: 30 + (−10) = 20px.',
       },
     }),
     b.multi({

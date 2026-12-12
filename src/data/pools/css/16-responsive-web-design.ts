@@ -127,7 +127,8 @@ export const pool: NotePool = {
         da: 'En blok med automatisk bredde krymper allerede med sit containing block. `max-width` begrænser, hvor bred den må blive, uden at tvinge den bredde på en telefon.',
       },
     }),
-    b.single({
+    // Retired: box-sizing arithmetic was inline-only; replaced by border-box-width.v2.
+    { ...b.single({
       slug: 'border-box-width',
       section: 'Flexible widths and constraints',
       prompt: {
@@ -145,8 +146,30 @@ export const pool: NotePool = {
         en: 'With `border-box`, padding and border are counted inside the specified width. With `content-box` they are added outside it, so that box becomes 350px wide.',
         da: 'Med `border-box` tælles padding og border inden i den angivne bredde. Med `content-box` lægges de udenpå, så den boks bliver 350px bred.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'border-box-width.v2',
+      section: 'Flexible widths and constraints',
+      prompt: {
+        en: 'Both boxes below have the same width, padding and border; only `box-sizing` differs. Which box is exactly 300px wide on the outside?',
+        da: 'Begge bokse nedenfor har samme bredde, padding og border; kun `box-sizing` er forskellig. Hvilken boks er præcis 300px bred udvendigt?',
+      },
+      code: '.border-box {\n    box-sizing: border-box;\n    width: 300px;\n    padding: 20px;\n    border: 5px solid;\n}\n\n.content-box {\n    box-sizing: content-box;\n    width: 300px;\n    padding: 20px;\n    border: 5px solid;\n}',
+      language: 'css',
+      options: [
+        { en: 'The `border-box` box', da: '`border-box`-boksen' },
+        { en: 'The `content-box` box', da: '`content-box`-boksen' },
+        { en: 'Both, because padding and border never affect width', da: 'Begge, fordi padding og border aldrig påvirker bredden' },
+        { en: 'Neither, because a border makes the width automatic', da: 'Ingen af dem, fordi en border gør bredden automatisk' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'With `border-box`, padding and border are counted inside the specified width, so the outer width is 300px. With `content-box` they are added outside it, so that box becomes 350px wide.',
+        da: 'Med `border-box` tælles padding og border inden i den angivne bredde, så den udvendige bredde er 300px. Med `content-box` lægges de udenpå, så den boks bliver 350px bred.',
+      },
+    }),
+    // Retired: the fixed-height rule was prose-only; replaced by fixed-height-clips.v2.
+    { ...b.single({
       slug: 'fixed-height-clips',
       section: 'Flexible widths and constraints',
       prompt: {
@@ -166,6 +189,30 @@ export const pool: NotePool = {
       explanation: {
         en: 'With `overflow: hidden`, the longer translated text is clipped by the fixed height. Prose and forms should use content-driven height so they can grow.',
         da: 'Med `overflow: hidden` klippes den længere oversatte tekst af den faste højde. Prosa og formularer bør have en indholdsstyret højde, så de kan vokse.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'fixed-height-clips.v2',
+      section: 'Flexible widths and constraints',
+      prompt: {
+        en: 'The card below has a fixed height and `overflow: hidden`. Its text is translated into a longer language and needs more than 140px. What is the likely result, and what is the better choice?',
+        da: 'Kortet nedenfor har en fast højde og `overflow: hidden`. Dets tekst oversættes til et sprog med længere ord og har brug for mere end 140px. Hvad er det sandsynlige resultat, og hvad er det bedre valg?',
+      },
+      code: '.card {\n    height: 140px;\n    overflow: hidden;\n    padding: 1rem;\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'The text is clipped; let the height follow the content instead.',
+          da: 'Teksten bliver klippet; lad i stedet højden følge indholdet.',
+        },
+        { en: 'The card grows automatically; keep the fixed height.', da: 'Kortet vokser automatisk; behold den faste højde.' },
+        { en: 'The browser shrinks the font until it fits; no change is needed.', da: 'Browseren krymper skriften, til den passer; ingen ændring er nødvendig.' },
+        { en: 'The padding doubles; set `overflow: hidden`.', da: 'Padding fordobles; sæt `overflow: hidden`.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'With `overflow: hidden`, the longer translated text is clipped by the 140px height. Prose and forms should use content-driven height, such as `height: auto`, so they can grow.',
+        da: 'Med `overflow: hidden` klippes den længere oversatte tekst af højden på 140px. Prosa og formularer bør have en indholdsstyret højde, for eksempel `height: auto`, så de kan vokse.',
       },
     }),
     { ...b.typed({
@@ -381,7 +428,8 @@ export const pool: NotePool = {
         da: 'Med det antagne grundlayout på én kolonne tilføjer `min-width`-queryen et bredere layout med to kolonner i forholdet 1:2. At tilføje regler for bredere skærme til en smal standard er mobile-first-tilgangen.',
       },
     }),
-    b.single({
+    // Retired: redundant with media-queries.content-driven-breakpoints.
+    { ...b.single({
       slug: 'choose-breakpoint-content',
       section: 'Structural breakpoints',
       prompt: {
@@ -402,7 +450,7 @@ export const pool: NotePool = {
         en: 'Breakpoints should follow content needs. Device names do not define permanent requirements, and a fixed standard width does not fit every design.',
         da: 'Breakpoints bør følge indholdets behov. Enhedsnavne definerer ikke permanente krav, og en fast standardbredde passer ikke til ethvert design.',
       },
-    }),
+    }), retired: true },
     b.matrix({
       slug: 'breakpoint-practice',
       section: 'Structural breakpoints',
@@ -486,7 +534,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: '`clamp()` gives fluid bounds but does not make scaling accessible by itself. Viewport-only sizing can fight zoom, while root-relative terms can respect font preferences.',
-        da: '`clamp()` giver flydende grænser, men gør ikke skaleringen tilgængelig i sig selv. Kun viewport-størrelse kan modvirke zoom, mens rodrelative værdier kan respektere skriftpræferencer.',
+        da: '`clamp()` giver flydende grænser, men gør ikke skaleringen tilgængelig i sig selv. Ren viewport-størrelse kan modvirke zoom, mens rodrelative værdier kan respektere skriftpræferencer.',
       },
     }),
 
@@ -514,8 +562,8 @@ export const pool: NotePool = {
       slug: 'table-local-scroll',
       section: 'Overflow and reflow',
       prompt: {
-        en: 'A wide two-dimensional table overflows a phone screen. What keeps the page itself from scrolling sideways?',
-        da: 'En bred todimensionel tabel overløber en telefonskærm. Hvad forhindrer, at hele siden ruller sidelæns?',
+        en: 'A wide two-dimensional table overflows a phone screen. Which change lets users reach the whole table without making the page itself scroll sideways or hiding table content?',
+        da: 'En bred todimensionel tabel overløber en telefonskærm. Hvilken ændring giver brugerne adgang til hele tabellen, uden at hele siden ruller sidelæns, og uden at tabelindholdet skjules?',
       },
       options: [
         { en: 'Put the table in a wrapper with `overflow-x: auto`.', da: 'Sæt tabellen i en wrapper med `overflow-x: auto`.' },

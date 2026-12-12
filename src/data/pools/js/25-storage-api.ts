@@ -54,64 +54,109 @@ export const pool: NotePool = {
         da: 'localStorage lever på origin og overlever genindlæsning; sessionStorage holdes pr. fane og slutter normalt med fanens session. En origin er skema, vært og port — stien er ikke en del af den.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'origin-path-does-not-count',
+        section: 'Local and session storage',
+        prompt: {
+          en: 'Page A is at https://notes.example.com/app/index.html and page B at https://notes.example.com/admin/index.html. Page A runs localStorage.setItem("notes:theme", "dark"). What can page B read?',
+          da: 'Side A ligger på https://notes.example.com/app/index.html og side B på https://notes.example.com/admin/index.html. Side A udfører localStorage.setItem("notes:theme", "dark"). Hvad kan side B læse?',
+        },
+        options: [
+          {
+            en: 'It reads "dark", because both pages have the same origin — the path does not count.',
+            da: 'Den læser "dark", fordi begge sider har samme origin — stien tæller ikke.',
+          },
+          {
+            en: 'Nothing, because different directories are different origins.',
+            da: 'Intet, fordi forskellige mapper er forskellige origins.',
+          },
+          {
+            en: 'Nothing, because only the page that wrote a key may read it.',
+            da: 'Intet, fordi kun den side, der skrev en nøgle, må læse den.',
+          },
+          {
+            en: '"dark", but only while both pages are open in the same tab.',
+            da: '"dark", men kun mens begge sider er åbne i samme fane.',
+          },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'An origin is scheme, host and effective port, so pages with the same scheme, host, and effective port share the storage area; paths do not count. That is also why descriptive or namespaced keys are a good idea.',
+          da: 'En origin er skema, vært og effektiv port, så sider med samme skema, vært og effektive port deler storage-området; stier tæller ikke. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'origin-path-does-not-count',
+      slug: 'origin-path-does-not-count.v2',
       section: 'Local and session storage',
       prompt: {
-        en: 'Page A is at https://notes.example.com/app/index.html and page B at https://notes.example.com/admin/index.html. Page A runs localStorage.setItem("notes:theme", "dark"). What can page B read?',
-        da: 'Side A ligger på https://notes.example.com/app/index.html og side B på https://notes.example.com/admin/index.html. Side A udfører localStorage.setItem("notes:theme", "dark"). Hvad kan side B læse?',
+        en: 'Page A is at https://notes.example.com/app/index.html and page B at https://notes.example.com/admin/index.html. Page A runs localStorage.setItem("notes:theme", "dark"). What can page B read from localStorage?',
+        da: 'Side A ligger på https://notes.example.com/app/index.html og side B på https://notes.example.com/admin/index.html. Side A udfører localStorage.setItem("notes:theme", "dark"). Hvad kan side B læse fra localStorage?',
       },
       options: [
-        {
-          en: 'It reads "dark", because both pages have the same origin — the path does not count.',
-          da: 'Den læser "dark", fordi begge sider har samme origin — stien tæller ikke.',
-        },
-        {
-          en: 'Nothing, because different directories are different origins.',
-          da: 'Intet, fordi forskellige mapper er forskellige origins.',
-        },
-        {
-          en: 'Nothing, because only the page that wrote a key may read it.',
-          da: 'Intet, fordi kun den side, der skrev en nøgle, må læse den.',
-        },
-        {
-          en: '"dark", but only while both pages are open in the same tab.',
-          da: '"dark", men kun mens begge sider er åbne i samme fane.',
-        },
+        { en: 'It reads "dark".', da: 'Den læser "dark".' },
+        { en: 'It reads nothing because the directories differ.', da: 'Den læser intet, fordi mapperne er forskellige.' },
+        { en: 'It reads nothing because only the writer can read it.', da: 'Den læser intet, fordi kun skribenten kan læse den.' },
+        { en: 'It reads "dark" only while both pages are in the same tab.', da: 'Den læser "dark" kun, mens begge sider er i samme fane.' },
       ],
       answer: 0,
       explanation: {
-        en: 'An origin is scheme, host and effective port, so pages with the same scheme, host, and effective port share the storage area; paths do not count. That is also why descriptive or namespaced keys are a good idea.',
-        da: 'En origin er skema, vært og effektiv port, så sider med samme skema, vært og effektive port deler storage-området; stier tæller ikke. Det er derfor også en god idé med beskrivende eller navnerumsopdelte nøgler.',
+        en: 'An origin is scheme, host and effective port, so both pages share the storage area; the path does not count. A namespaced key such as `notes:theme` still helps avoid collisions with other apps on the same origin.',
+        da: 'En origin er skema, vært og effektiv port, så begge sider deler storage-området; stien tæller ikke. En navnerumsopdelt nøgle som `notes:theme` hjælper stadig med at undgå kollisioner med andre apps på samme origin.',
       },
     }),
+    {
+      ...b.categorise({
+        slug: 'typical-use',
+        section: 'Local and session storage',
+        prompt: {
+          en: 'Sort each task into the storage area that fits it.',
+          da: 'Sortér hver opgave i det storage-område, der passer til den.',
+        },
+        categories: [
+          { en: 'localStorage', da: 'localStorage' },
+          { en: 'sessionStorage', da: 'sessionStorage' },
+        ],
+        items: [
+          [{ en: 'Remember the chosen language between visits', da: 'Husk det valgte sprog på tværs af besøg' }, 0],
+          [{ en: 'Store the dark/light theme across visits', da: 'Gem det mørke/lyse tema på tværs af besøg' }, 0],
+          [{ en: 'Keep a draft of a comment while the tab is open', da: 'Behold en kommentarklade, mens fanen er åben' }, 1],
+          [
+            { en: 'A temporary form draft that should disappear when the tab closes', da: 'Et midlertidigt udkast i en formular, der skal forsvinde, når fanen lukkes' },
+            1,
+          ],
+        ],
+        explanation: {
+          en: 'Preferences that should normally remain between visits belong in localStorage; data tied to one tab’s page session belongs in sessionStorage.',
+          da: 'Præferencer, der normalt skal bestå på tværs af besøg, hører hjemme i localStorage; data bundet til den enkelte fanes session hører hjemme i sessionStorage.',
+        },
+      }),
+      retired: true,
+    },
     b.categorise({
-      slug: 'typical-use',
+      slug: 'typical-use.v2',
       section: 'Local and session storage',
       prompt: {
-        en: 'Sort each task into the storage area that fits it.',
-        da: 'Sortér hver opgave i det storage-område, der passer til den.',
+        en: 'The notes app stores four pieces of state. Sort each task into the storage area that fits it.',
+        da: 'Notes-appen gemmer fire stykker tilstand. Sortér hver opgave i det storage-område, der passer til den.',
       },
       categories: [
         { en: 'localStorage', da: 'localStorage' },
         { en: 'sessionStorage', da: 'sessionStorage' },
       ],
       items: [
-        [{ en: 'Remember the chosen language between visits', da: 'Husk det valgte sprog på tværs af besøg' }, 0],
-        [{ en: 'Store the dark/light theme across visits', da: 'Gem det mørke/lyse tema på tværs af besøg' }, 0],
-        [{ en: 'Keep a draft of a comment while the tab is open', da: 'Behold en kommentarklade, mens fanen er åben' }, 1],
-        [
-          { en: 'A temporary form draft that should disappear when the tab closes', da: 'Et midlertidigt udkast i en formular, der skal forsvinde, når fanen lukkes' },
-          1,
-        ],
+        [{ en: 'Remember the chosen theme between visits', da: 'Husk det valgte tema på tværs af besøg' }, 0],
+        [{ en: 'Remember the chosen interface language between visits', da: 'Husk det valgte grænsefladesprog på tværs af besøg' }, 0],
+        [{ en: 'Keep an unsent comment draft while the tab is open', da: 'Behold en ikke-sendt kommentarklade, mens fanen er åben' }, 1],
+        [{ en: 'Keep a one-time table filter for the current tab session', da: 'Behold et engangsfilter til tabellen i den aktuelle fanesession' }, 1],
       ],
       explanation: {
-        en: 'Preferences that should normally remain between visits belong in localStorage; data tied to one tab’s page session belongs in sessionStorage.',
-        da: 'Præferencer, der normalt skal bestå på tværs af besøg, hører hjemme i localStorage; data bundet til den enkelte fanes session hører hjemme i sessionStorage.',
+        en: 'Preferences that should survive future visits belong in localStorage. Drafts and one-time view state tied to the current tab session belong in sessionStorage.',
+        da: 'Præferencer, der skal overleve fremtidige besøg, hører hjemme i localStorage. Kladder og midlertidig visningstilstand bundet til den aktuelle fanesession hører hjemme i sessionStorage.',
       },
     }),
-
-    // Storage methods
     b.output({
       slug: 'set-get-remove',
       section: 'Storage methods',
@@ -198,8 +243,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'clear() empties the whole area, so it also deletes other pages’ entries on the same origin. Remove individual keys when that is the intended scope.',
-        da: 'clear() tømmer hele området, så den sletter også andre siders lagerposter på samme origin. Fjern enkelte nøgler, når det er det tilsigtede omfang.',
+        en: '`clear()` empties the whole area, so it also deletes other pages’ entries on the same origin. `length` counts every key in the area, and `key(index)` returns the key at that index or `null` when the index is out of range. Remove individual keys when that is the intended scope.',
+        da: '`clear()` tømmer hele området, så den sletter også andre siders lagerposter på samme origin. `length` tæller alle nøgler i området, og `key(index)` returnerer nøglen på det indeks eller `null`, når indekset er uden for området. Fjern enkelte nøgler, når det er det tilsigtede omfang.',
       },
     }),
 
@@ -416,8 +461,8 @@ export const pool: NotePool = {
       slug: 'failure-facts',
       section: 'Unavailable or invalid storage',
       prompt: {
-        en: 'Is each statement about storage failures true or false?',
-        da: 'Er hvert udsagn om storage-fejl sandt eller falsk?',
+        en: 'A notes app writes a large draft, storage is blocked on a school computer, and the user opens the app in a private window. Is each statement about storage failures true or false?',
+        da: 'En notes-app skriver et stort udkast, storage er blokeret på en skolecomputer, og brugeren åbner appen i et privat vindue. Er hvert udsagn om storage-fejl sandt eller falsk?',
       },
       rows: [
         [{ en: 'A write can fail when it would exceed the storage quota.', da: 'En skrivning kan fejle, når den ville overskride kvoten.' }, 0],
@@ -460,26 +505,48 @@ export const pool: NotePool = {
     }),
 
     // The `storage` event
+    {
+      ...b.single({
+        slug: 'event-fires-elsewhere',
+        section: 'The `storage` event',
+        prompt: {
+          en: 'Tabs A and B share localStorage at https://notes.example.com. Both have a storage listener. The stored notes:theme is "light". Tab A calls localStorage.setItem("notes:theme", "dark"). Where does the listener run?',
+          da: 'Fane A og B deler localStorage på https://notes.example.com. Begge har en storage-lytter. Den gemte værdi for notes:theme er "light". Fane A kalder localStorage.setItem("notes:theme", "dark"). Hvor kører lytteren?',
+        },
+        options: [
+          {
+            en: 'Only in tab B — the event fires in the other documents sharing the changed area.',
+            da: 'Kun i fane B — hændelsen udløses i de andre dokumenter, der deler det ændrede område.',
+          },
+          { en: 'Only in tab A — the page that made the change.', da: 'Kun i fane A — siden, der lavede ændringen.' },
+          { en: 'In both tabs at the same time.', da: 'I begge faner på samme tid.' },
+          { en: 'In neither tab, because localStorage changes do not fire events.', da: 'I ingen af fanerne, fordi localStorage-ændringer ikke udløser hændelser.' },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'The storage event fires in other documents sharing the changed area, never in the document making the change.',
+          da: 'Storage-hændelsen udløses i de andre dokumenter, der deler det ændrede område, aldrig i det dokument, der laver ændringen.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'event-fires-elsewhere',
+      slug: 'event-fires-elsewhere.v2',
       section: 'The `storage` event',
       prompt: {
-        en: 'Tabs A and B share localStorage at https://notes.example.com. Both have a storage listener. The stored notes:theme is "light". Tab A calls localStorage.setItem("notes:theme", "dark"). Where does the listener run?',
-        da: 'Fane A og B deler localStorage på https://notes.example.com. Begge har en storage-lytter. Den gemte værdi for notes:theme er "light". Fane A kalder localStorage.setItem("notes:theme", "dark"). Hvor kører lytteren?',
+        en: 'Tabs A and B share localStorage at https://notes.example.com. Both have a storage listener. The stored notes:theme is "light". Tab A calls localStorage.setItem("notes:theme", "dark"). In which tab does the storage listener run?',
+        da: 'Fane A og B deler localStorage på https://notes.example.com. Begge har en storage-lytter. Den gemte værdi for notes:theme er "light". Fane A kalder localStorage.setItem("notes:theme", "dark"). I hvilken fane kører storage-lytteren?',
       },
       options: [
-        {
-          en: 'Only in tab B — the event fires in the other documents sharing the changed area.',
-          da: 'Kun i fane B — hændelsen udløses i de andre dokumenter, der deler det ændrede område.',
-        },
-        { en: 'Only in tab A — the page that made the change.', da: 'Kun i fane A — siden, der lavede ændringen.' },
-        { en: 'In both tabs at the same time.', da: 'I begge faner på samme tid.' },
-        { en: 'In neither tab, because localStorage changes do not fire events.', da: 'I ingen af fanerne, fordi localStorage-ændringer ikke udløser hændelser.' },
+        { en: 'Only in tab B.', da: 'Kun i fane B.' },
+        { en: 'Only in tab A.', da: 'Kun i fane A.' },
+        { en: 'In both tabs.', da: 'I begge faner.' },
+        { en: 'In neither tab.', da: 'I ingen af fanerne.' },
       ],
       answer: 0,
       explanation: {
-        en: 'The storage event fires in other documents sharing the changed area, never in the document making the change.',
-        da: 'Storage-hændelsen udløses i de andre dokumenter, der deler det ændrede område, aldrig i det dokument, der laver ændringen.',
+        en: 'The `storage` event fires in the other documents that share the changed area, not in the document that made the change. Tab B receives it; tab A does not.',
+        da: '`storage`-hændelsen udløses i de andre dokumenter, der deler det ændrede område, ikke i det dokument, der lavede ændringen. Fane B modtager den; fane A gør ikke.',
       },
     }),
     b.match({
@@ -520,35 +587,57 @@ export const pool: NotePool = {
         da: 'Scripts på samme side kan læse de gemte værdier, og udviklerværktøjerne kan se og redigere dem. Hemmeligheder hører ikke hjemme der; præferencer som det valgte sprog er i orden.',
       },
     }),
+    {
+      ...b.single({
+        slug: 'why-not-passwords',
+        section: 'Visibility and security',
+        prompt: {
+          en: 'A classmate suggests saving the user’s password in localStorage so the login form can fill it in again. Why is that a bad idea?',
+          da: 'En medstuderende foreslår at gemme brugerens adgangskode i localStorage, så login-formularen kan udfylde den igen. Hvorfor er det en dårlig idé?',
+        },
+        options: [
+          {
+            en: 'Any script on the same page can read the value, and the developer tools can show and edit the stored entries.',
+            da: 'Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte lagerposter.',
+          },
+          {
+            en: 'Browsers encrypt localStorage with the user’s password, so it is safe.',
+            da: 'Browsere krypterer localStorage med brugerens adgangskode, så det er sikkert.',
+          },
+          {
+            en: 'localStorage is deleted when the page reloads, so the password would be lost.',
+            da: 'localStorage slettes, når siden genindlæses, så adgangskoden ville gå tabt.',
+          },
+          {
+            en: 'Only the exact statement that wrote the key can read it again.',
+            da: 'Kun den præcise sætning, der skrev nøglen, kan læse den igen.',
+          },
+        ],
+        answer: 0,
+        explanation: {
+          en: 'Web Storage gives no protection against other scripts on the page or against someone inspecting the entries, so secrets must not be stored there.',
+          da: 'Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på lagerposterne, så hemmeligheder må ikke gemmes der.',
+        },
+      }),
+      retired: true,
+    },
     b.single({
-      slug: 'why-not-passwords',
+      slug: 'why-not-passwords.v2',
       section: 'Visibility and security',
       prompt: {
-        en: 'A classmate suggests saving the user’s password in localStorage so the login form can fill it in again. Why is that a bad idea?',
-        da: 'En medstuderende foreslår at gemme brugerens adgangskode i localStorage, så login-formularen kan udfylde den igen. Hvorfor er det en dårlig idé?',
+        en: 'A classmate suggests saving the user’s password in localStorage so the login form can fill it in again. What is the main security problem?',
+        da: 'En medstuderende foreslår at gemme brugerens adgangskode i localStorage, så login-formularen kan udfylde den igen. Hvad er det største sikkerhedsproblem?',
       },
       options: [
-        {
-          en: 'Any script on the same page can read the value, and the developer tools can show and edit the stored entries.',
-          da: 'Ethvert script på samme side kan læse værdien, og udviklerværktøjerne kan vise og redigere de gemte lagerposter.',
-        },
-        {
-          en: 'Browsers encrypt localStorage with the user’s password, so it is safe.',
-          da: 'Browsere krypterer localStorage med brugerens adgangskode, så det er sikkert.',
-        },
-        {
-          en: 'localStorage is deleted when the page reloads, so the password would be lost.',
-          da: 'localStorage slettes, når siden genindlæses, så adgangskoden ville gå tabt.',
-        },
-        {
-          en: 'Only the exact statement that wrote the key can read it again.',
-          da: 'Kun den præcise sætning, der skrev nøglen, kan læse den igen.',
-        },
+        { en: 'Any script on the page can read it.', da: 'Ethvert script på siden kan læse den.' },
+        { en: 'Browsers encrypt localStorage with the password.', da: 'Browsere krypterer localStorage med adgangskoden.' },
+        { en: 'localStorage is deleted on reload.', da: 'localStorage slettes ved genindlæsning.' },
+        { en: 'Only the writing statement can read it.', da: 'Kun den skrivende sætning kan læse den.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Web Storage gives no protection against other scripts on the page or against someone inspecting the entries, so secrets must not be stored there.',
-        da: 'Web Storage giver ingen beskyttelse over for andre scripts på siden eller for en, der kigger på lagerposterne, så hemmeligheder må ikke gemmes der.',
+        en: 'Scripts on the same page can read Web Storage, and the developer tools can inspect and edit the entries. A password stored there is exposed to any injected or third-party script; the browser’s password manager is the appropriate tool.',
+        da: 'Scripts på samme side kan læse Web Storage, og udviklerværktøjerne kan inspicere og redigere lagerposterne. En adgangskode, der gemmes der, er udsat for ethvert injiceret eller tredjeparts-script; browserens adgangskodehåndtering er det rette værktøj.',
       },
     }),
     b.single({

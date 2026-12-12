@@ -121,7 +121,7 @@ export const pool: NotePool = {
         da: 'remaining++ gør værdien større, så remaining > 0 forbliver sandt for altid. Nedtælling kræver remaining--.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'while-facts',
       section: '`while`',
       prompt: {
@@ -138,6 +138,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'while checks first, so the body can be skipped entirely, and the loop only ends when the condition turns falsy or the body exits the loop. An endless synchronous loop freezes the page; checking after the body is what do...while does.',
         da: 'while kontrollerer først, så kroppen kan blive sprunget helt over, og løkken slutter først, når betingelsen bliver falsk, eller kroppen forlader løkken. En uendelig synkron løkke fryser siden; at kontrollere efter kroppen er, hvad do...while gør.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'while-facts.v2',
+      section: '`while`',
+      prompt: {
+        en: 'Which statements are true? Select all that apply.',
+        da: 'Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: 'let attempts = 0;\nwhile (attempts < 3) {\n    attempts++;\n}\nconsole.log(attempts);',
+      options: [
+        { en: 'The body runs three times.', da: 'Kroppen kører tre gange.' },
+        { en: 'The condition is checked before the first iteration.', da: 'Betingelsen kontrolleres før den første iteration.' },
+        { en: 'An endless synchronous loop keeps the page responsive.', da: 'En uendelig synkron løkke holder siden responsiv.' },
+        { en: 'do...while checks the condition after the body.', da: 'do...while kontrollerer betingelsen efter kroppen.' },
+        { en: 'If the body never changed attempts, the loop would end.', da: 'Hvis kroppen aldrig ændrede attempts, ville løkken slutte.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'attempts starts at 0 and is incremented before each condition check, so the body runs for 0, 1, and 2; then 3 < 3 is false and the loop ends with attempts at 3. A synchronous endless loop blocks the page, and do...while checks after the body.',
+        da: 'attempts starter på 0 og øges før hver betingelseskontrol, så kroppen kører for 0, 1 og 2; derefter er 3 < 3 falsk, og løkken slutter med attempts på 3. En synkron uendelig løkke blokerer siden, og do...while kontrollerer efter kroppen.',
       },
     }),
 
@@ -334,7 +355,7 @@ export const pool: NotePool = {
         da: '2 springes over af continue, 5 udløser break, og 6 nås aldrig. Opdateringen kører alligevel efter continue, så løkken går videre til 3.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'continue-update-runs',
       section: '`break` and `continue`',
       prompt: {
@@ -352,7 +373,7 @@ export const pool: NotePool = {
         en: 'continue skips the rest of the body and jumps to the next iteration; in a for loop the update still runs, so i keeps moving.',
         da: 'continue springer resten af kroppen over og springer til næste iteration; i en for-løkke kører opdateringen alligevel, så i bliver ved med at flytte sig.',
       },
-    }),
+    }), retired: true },
     b.typed({
       slug: 'break-on-found',
       section: '`break` and `continue`',

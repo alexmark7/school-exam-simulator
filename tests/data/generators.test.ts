@@ -33,6 +33,19 @@ it('uses the corrected casting feedback in new draws and keeps the shipped versi
   expect(previous.questions[0].explanation).toContain('Rounding would give -4');
 });
 
+it('explains nearest-integer rounding for the shown non-tie without changing the shipped answer', () => {
+  const generators = getCourse('web1')!.generators!;
+  const active = [...generators.values()].find(({ id, retired }) => id.startsWith('web1.gen.math-round@') && !retired)!;
+  const seed = 'template-test-297';
+  const previous = buildGenerated({ generatorId: 'web1.gen.math-round@2', seed }, generators);
+  const current = buildGenerated({ generatorId: active.id, seed }, generators);
+  expect(current.verify).toEqual(previous.verify);
+  expect(current.verify?.expectedOutput).toBe('12 -4');
+  expect(current.questions[0].explanation).toContain('-4 is the nearest integer');
+  expect(current.questions[0].explanationDa).toContain('-4 er det nærmeste heltal');
+  expect(previous.questions[0].explanation).toContain('.5 tie');
+});
+
 describe.each(Object.entries(families))('%s seeded template families', (courseId, names) => {
   it.each(names)('%s is drawable and produces varied, bilingual, gradable questions', (name) => {
     const course = getCourse(courseId)!;

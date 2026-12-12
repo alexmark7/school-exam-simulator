@@ -303,7 +303,7 @@ export const pool: NotePool = {
         da: 'Labelens for="email" matcher ikke noget id på feltet. Tilføj id="email" til feltet, så browseren knytter labelen til feltet og bruger dens tekst som tilgængeligt navn.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'placeholder-labels',
       section: '`id`, `name`, and labels',
       prompt: {
@@ -332,6 +332,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'Placeholders vanish while typing and are not a replacement for labels, so they do not give screen-reader users a stable name; instructions such as required and expected formats should stay visible.',
         da: 'Placeholders forsvinder, mens man taster, og er ikke en erstatning for labels, så de giver ikke skærmlæserbrugere et stabilt navn; instruktioner som required og forventet format bør forblive synlige.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'placeholder-labels.v2',
+      section: '`id`, `name`, and labels',
+      prompt: {
+        en: 'The form below uses only placeholders to name its fields and mark them required. Why is that not enough? Select all that apply.',
+        da: 'Formularen nedenfor bruger kun placeholders til at navngive felterne og markere dem som krævede. Hvorfor er det ikke nok? Vælg alle, der passer.',
+      },
+      code: '<form action="/subscribe" method="post">\n    <input type="email" name="email" placeholder="Email (required)">\n    <input type="text" name="name" placeholder="Full name (required)">\n    <button type="submit">Subscribe</button>\n</form>',
+      language: 'html',
+      options: [
+        {
+          en: 'Placeholders disappear during typing.',
+          da: 'Placeholders forsvinder, mens man taster.',
+        },
+        {
+          en: 'Instructions such as "required" and expected formats should remain visible.',
+          da: 'Instruktioner som "required" og forventet format bør forblive synlige.',
+        },
+        {
+          en: 'A placeholder is enough for screen-reader users.',
+          da: 'En placeholder er nok for skærmlæserbrugere.',
+        },
+        {
+          en: 'A placeholder becomes the submitted field name.',
+          da: 'En placeholder bliver det indsendte feltnavn.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The placeholders vanish as soon as the user types, and the word "required" disappears with them. The form needs visible labels and instructions; placeholders do not name the submitted entries.',
+        da: 'Placeholders forsvinder, så snart brugeren taster, og ordet "required" forsvinder med dem. Formularen har brug for synlige labels og instruktioner; placeholders navngiver ikke de indsendte poster.',
       },
     }),
     b.typed({
@@ -478,7 +511,7 @@ export const pool: NotePool = {
         da: 'form="message-form" peger på formularens id og knytter knappen til den, selv om den er placeret uden for formularelementet. Andre kontroller i samme formular kan bruge samme mekanisme.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'which-buttons-submit',
       section: 'Buttons and form ownership',
       prompt: {
@@ -507,6 +540,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'A button associated with a form normally submits when its type is omitted; type="button" never submits, and a div is not a button — without a submit handler it does nothing, and it has neither button semantics nor keyboard behaviour.',
         da: 'En knap, der hører til en formular, indsender normalt, når dens type er udeladt; type="button" indsender aldrig, og en div er ikke en knap — uden en submit-handler gør den intet, og den har hverken knapsemantik eller tastaturadfærd.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'which-buttons-submit.v2',
+      section: 'Buttons and form ownership',
+      prompt: {
+        en: 'The form below has id="checkout". Which of these controls submit it when clicked? Select all that apply.',
+        da: 'Formularen nedenfor har id="checkout". Hvilke af disse kontroller indsender den ved klik? Vælg alle, der passer.',
+      },
+      code: '<form id="checkout" action="/checkout" method="post">\n    <button type="submit">Pay</button>\n    <button type="button">Cancel</button>\n</form>\n<button form="checkout">Confirm order</button>\n<div class="button">Place order</div>',
+      language: 'html',
+      options: [
+        {
+          en: 'The button inside the form with type="submit".',
+          da: 'Knappen i formularen med type="submit".',
+        },
+        {
+          en: 'The button outside the form with form="checkout" and no type attribute.',
+          da: 'Knappen uden for formularen med form="checkout" og uden type-attribut.',
+        },
+        {
+          en: 'The button inside the form with type="button".',
+          da: 'Knappen i formularen med type="button".',
+        },
+        {
+          en: 'The div styled as a button, without a submit handler.',
+          da: 'Div’en stylet som en knap uden en submit-handler.',
+        },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The type="submit" button submits. The outside button has form="checkout" and no type, so it defaults to submit. type="button" never submits, and the div is not a button.',
+        da: 'Knappen med type="submit" indsender. Knappen uden for formularen har form="checkout" og ingen type, så den er submit som standard. type="button" indsender aldrig, og div’en er ikke en knap.',
       },
     }),
     b.single({
@@ -542,7 +608,7 @@ export const pool: NotePool = {
     }),
 
     // Entries and submission
-    b.matrix({
+    { ...b.matrix({
       slug: 'entry-contribution',
       section: 'Entries and submission',
       prompt: {
@@ -582,6 +648,47 @@ export const pool: NotePool = {
         en: 'The browser gathers named, enabled controls; unchecked checkboxes and radios are omitted, inputs without a name contribute nothing, and a submit button only contributes its name/value when it is the one clicked.',
         da: 'Browseren samler de navngivne, aktiverede kontroller; ikke-afkrydsede checkboxer og radioknapper udelades, inputs uden name bidrager ikke, og en submit-knap bidrager kun med sit navn og sin værdi, når det er den, der klikkes på.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'entry-contribution.v2',
+      section: 'Entries and submission',
+      prompt: {
+        en: 'A form contains a text input with `name="city"`, a checked checkbox with `name="updates" value="yes"`, an unchecked radio with `name="delivery"`, an input with only an id and label, and two submit buttons named `command`, one with value `save` and one with value `delete`. The user clicks the Save button. Is each control included?',
+        da: 'En formular indeholder et tekstinput med `name="city"`, en afkrydset checkbox med `name="updates" value="yes"`, en ikke-valgt radio med `name="delivery"`, et input med kun id og label samt to submit-knapper med navnet `command`, én med value `save` og én med value `delete`. Brugeren klikker på Save-knappen. Bliver hver kontrol medsendt?',
+      },
+      rows: [
+        [
+          { en: 'The text input with name="city", filled in', da: 'Tekstinputtet med name="city", udfyldt' },
+          0,
+        ],
+        [
+          { en: 'The checked checkbox with name="updates" and value="yes"', da: 'Den afkrydsede checkbox med name="updates" og value="yes"' },
+          0,
+        ],
+        [
+          { en: 'The unchecked radio button with name="delivery"', da: 'Den ikke-valgte radioknap med name="delivery"' },
+          1,
+        ],
+        [
+          { en: 'The input with an id and a label but no name attribute', da: 'Inputtet med id og label, men uden name-attribut' },
+          1,
+        ],
+        [
+          {
+            en: 'The submit button that was not clicked, with name="command" value="delete"',
+            da: 'Submit-knappen, der ikke blev klikket på, med name="command" value="delete"',
+          },
+          1,
+        ],
+      ],
+      columns: [
+        { en: 'Is included', da: 'Medsendes' },
+        { en: 'Is left out', da: 'Udelades' },
+      ],
+      explanation: {
+        en: 'The named text input and checked checkbox are included. The unchecked radio, the input without a name, and the submit button that was not clicked are left out.',
+        da: 'Det navngivne tekstinput og den afkrydsede checkbox medsendes. Den ikke-valgte radio, inputtet uden name og submit-knappen, der ikke blev klikket på, udelades.',
+      },
     }),
     b.single({
       slug: 'native-form-endpoint',
@@ -620,8 +727,8 @@ export const pool: NotePool = {
       slug: 'get-vs-post',
       section: 'Entries and submission',
       prompt: {
-        en: 'What is the difference between submitting with get and with post?',
-        da: 'Hvad er forskellen på at indsende med get og med post?',
+        en: 'A login form sends a password, while a search form sends a short query. Which statement about GET and POST is correct?',
+        da: 'En loginformular sender en adgangskode, mens en søgeformular sender en kort forespørgsel. Hvilket udsagn om GET og POST er korrekt?',
       },
       options: [
         {
@@ -643,8 +750,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'GET submission serializes entries into a URL query string, while POST sends them in a request body.',
-        da: 'GET-indsendelse serialiserer posterne i URL’ens query string, mens POST sender dem i en anmodningsbody.',
+        en: 'GET serializes the search query into the URL, where it is visible; POST sends the login password in the request body. The method changes how the entries travel, not whether they are validated.',
+        da: 'GET serialiserer søgeforespørgslen i URL’en, hvor den er synlig; POST sender loginadgangskoden i anmodningens body. Metoden ændrer, hvordan posterne rejser, ikke om de valideres.',
       },
     }),
     b.single({
@@ -782,7 +889,7 @@ export const pool: NotePool = {
         da: 'Giv klikbare mål en komfortabel størrelse; omkring 44 × 44 CSS pixels er et brugbart praktisk mål, hvor det er muligt. Et synligt, men meget lille mål er stadig svært at ramme.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'form-instructions',
       section: 'Instructions and interaction',
       prompt: {
@@ -822,6 +929,48 @@ export const pool: NotePool = {
       explanation: {
         en: 'Visual order should match source and keyboard order; labels belong close to their fields; related fields should be grouped; and a clear focus indicator shows keyboard users where they are.',
         da: 'Visuel rækkefølge bør følge kilde- og tastaturrækkefølgen; labels bør stå tæt på deres felter; relaterede felter bør grupperes; og en tydelig fokusindikator viser tastaturbrugere, hvor de er.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'form-instructions.v2',
+      section: 'Instructions and interaction',
+      prompt: {
+        en: 'A checkout form groups its delivery radios in a `<fieldset>` with a `<legend>`, keeps each label next to its field, and shows a visible focus ring. Is each statement true or false?',
+        da: 'En betalingsformular grupperer sine leveringsradioer i et `<fieldset>` med en `<legend>`, holder hver label tæt på sit felt og viser en synlig fokusring. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [
+          {
+            en: 'Visual order should stay consistent with source and keyboard order.',
+            da: 'Visuel rækkefølge bør følge kilde- og tastaturrækkefølgen.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'A label connected by for can be placed anywhere on the page without hurting usability.',
+            da: 'En label med for kan placeres overalt på siden uden at skade brugervenligheden.',
+          },
+          1,
+        ],
+        [
+          {
+            en: 'Grouping the related radios in a fieldset with a legend is meaningful.',
+            da: 'At gruppere de relaterede radioer i et fieldset med en legend er meningsfuldt.',
+          },
+          0,
+        ],
+        [
+          {
+            en: 'The visible focus ring helps a keyboard user see where they are.',
+            da: 'Den synlige fokusring hjælper en tastaturbruger med at se, hvor de er.',
+          },
+          0,
+        ],
+      ],
+      explanation: {
+        en: 'The fieldset and legend group the radios, the labels stay next to their fields, and the focus ring shows keyboard position. A label still belongs close to its field, so moving it anywhere can hurt usability.',
+        da: 'Fieldset og legend grupperer radioerne, labels bliver ved deres felter, og fokusringen viser tastaturpositionen. En label hører stadig tæt på sit felt, så den kan ikke flyttes overalt uden at skade brugervenligheden.',
       },
     }),
   ],

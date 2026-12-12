@@ -1,14 +1,16 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.css.03-cascade-and-specificity';
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
 export const pool: NotePool = {
   noteId,
   questions: [
     // Origin and importance
-    b.matrix({
+    retire(b.matrix({
       slug: 'origin-ladder-facts',
       section: 'Origin and importance',
       prompt: {
@@ -56,6 +58,27 @@ export const pool: NotePool = {
         en: 'For normal declarations, the site beats the user stylesheet, which beats browser defaults. Keyframe animation values outrank normal declarations. Declarations with !important beat animation values, but a running transition can override even those.',
         da: 'For normale deklarationer har webstedets CSS forrang over brugerens stylesheet, som har forrang over browserens standarder. Værdier fra keyframe-animationer har forrang over normale deklarationer. Deklarationer med !important har forrang over animationer, men en aktiv overgang kan også tilsidesætte dem.',
       },
+    })),
+    b.single({
+      slug: 'origin-ladder-facts.v2',
+      section: 'Origin and importance',
+      prompt: {
+        en: 'All four declarations match the same paragraph. Which colour does the browser use?',
+        da: 'Alle fire erklæringer matcher samme afsnit. Hvilken farve bruger browseren?',
+      },
+      code: '/* Browser default */\np { color: black; }\n\n/* Reader user stylesheet */\np { color: blue; }\n\n/* Site stylesheet */\np { color: green; }\n\n/* Site stylesheet */\np { color: red !important; }',
+      language: 'css',
+      options: [
+        { en: 'Black — the normal user-agent declaration', da: 'Sort — den normale brugeragent-erklæring' },
+        { en: 'Blue — the normal user declaration', da: 'Blå — den normale bruger-erklæring' },
+        { en: 'Green — the normal author declaration', da: 'Grøn — den normale forfatter-erklæring' },
+        { en: 'Red — the important author declaration', da: 'Rød — den vigtige forfatter-erklæring' },
+      ],
+      answer: 3,
+      explanation: {
+        en: 'Importance is compared before origin and specificity. The important author declaration beats all three normal declarations, so red wins; without !important the later green author rule would win.',
+        da: 'Vigtighed sammenlignes før oprindelse og specificitet. Den vigtige forfatter-erklæring slår alle tre normale erklæringer, så rød vinder; uden !important ville den senere grønne forfatterregel vinde.',
+      },
     }),
     b.single({
       slug: 'important-beats-default',
@@ -84,7 +107,7 @@ export const pool: NotePool = {
         da: 'Oprindelse og vigtighed sammenlignes f\u00f8rst: vigtige forfatter-erkl\u00e6ringer sl\u00e5r normale brugeragent-erkl\u00e6ringer, s\u00e5 den m\u00f8rker\u00f8de vinder.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'important-user-wins',
       section: 'Origin and importance',
       prompt: {
@@ -110,6 +133,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Important user declarations sit above important author declarations. The reversed order is exactly what lets a reader\u2019s important override beat the site\u2019s important styling.',
         da: 'Brugerens deklaration med `!important` har forrang over webstedets deklaration med `!important`. Derfor kan læseren tilsidesætte webstedets stil.',
+      },
+    })),
+    b.single({
+      slug: 'important-user-wins.v2',
+      section: 'Origin and importance',
+      prompt: {
+        en: 'The reader\u2019s user stylesheet and the site stylesheet both set body text with !important. Which declaration supplies the body font size?',
+        da: 'Læserens brugerstylesheet og sitets stylesheet sætter begge body-tekst med !important. Hvilken erklæring leverer body\u2019s fontstørrelse?',
+      },
+      code: '/* Reader user stylesheet */\nbody { font-size: 120% !important; }\n\n/* Site stylesheet */\nbody { font-size: 100% !important; }',
+      language: 'css',
+      options: [
+        { en: 'The reader\u2019s 120% important declaration', da: 'Læserens vigtige 120%-erklæring' },
+        { en: 'The site\u2019s 100% important declaration', da: 'Sitets vigtige 100%-erklæring' },
+        { en: 'The later declaration in source order', da: 'Den senere erklæring i kilderækkefølgen' },
+        { en: 'The browser\u2019s default 16px', da: 'Browserens standard på 16px' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Both declarations are important, so origin decides before source order: important user declarations outrank important author declarations. With the 16px browser default, 120% computes to 19.2px.',
+        da: 'Begge erklæringer er vigtige, så oprindelsen afgør før kilderækkefølgen: vigtige brugererklæringer har forrang over vigtige forfattererklæringer. Med browserens standard på 16px beregnes 120% til 19.2px.',
       },
     }),
     b.categorise({
@@ -153,7 +197,7 @@ export const pool: NotePool = {
     }),
 
     // Layers and inline declarations
-    b.single({
+    retire(b.single({
       slug: 'layer-beats-id',
       section: 'Layers and inline declarations',
       prompt: {
@@ -182,8 +226,29 @@ export const pool: NotePool = {
         en: 'The button text is blue. Both declarations are normal site rules, so the later components layer wins before the browser compares #save with button.',
         da: 'Knappens tekst bliver blå. Begge deklarationer er normale regler fra webstedet, så det senere components-lag vinder, før browseren sammenligner #save med button.',
       },
-    }),
+    })),
     b.single({
+      slug: 'layer-beats-id.v2',
+      section: 'Layers and inline declarations',
+      prompt: {
+        en: 'A button with id="save" matches both layer rules. What colour is its text?',
+        da: 'En knap med id="save" matcher begge lagregler. Hvilken farve får dens tekst?',
+      },
+      code: '@layer base, components;\n\n@layer base {\n    #save { color: green; }\n}\n\n@layer components {\n    button { color: blue; }\n}',
+      language: 'css',
+      options: [
+        { en: 'Green — the ID selector is the most specific', da: 'Grøn — ID-selektoren er den mest specifikke' },
+        { en: 'Blue — the later layer wins before specificity is considered', da: 'Blå — det senere lag vinder, før specificiteten ses på' },
+        { en: 'Purple — the two layer rules combine', da: 'Lilla — de to lagregler kombineres' },
+        { en: 'Black — layers disable specificity', da: 'Sort — lag deaktiverer specificitet' },
+      ],
+      answer: 1,
+      explanation: {
+        en: 'Both declarations are normal site rules. The components layer is later, so it wins before the browser compares #save with button; specificity never reaches the ID.',
+        da: 'Begge erklæringer er normale regler fra webstedet. components-laget ligger senere og vinder derfor, før browseren sammenligner #save med button; specificiteten når aldrig ID’et.',
+      },
+    }),
+    retire(b.single({
       slug: 'important-author-beats-inline',
       section: 'Layers and inline declarations',
       prompt: {
@@ -212,8 +277,29 @@ export const pool: NotePool = {
         en: 'A normal inline declaration beats normal stylesheet rules, but importance is compared before that step: an important author rule beats a normal inline declaration.',
         da: 'En normal inline-erkl\u00e6ring sl\u00e5r normale stylesheet-regler, men vigtighed sammenlignes f\u00f8r det trin: en vigtig forfatterregel sl\u00e5r en normal inline-erkl\u00e6ring.',
       },
+    })),
+    b.single({
+      slug: 'important-author-beats-inline.v2',
+      section: 'Layers and inline declarations',
+      prompt: {
+        en: 'The paragraph has an inline style and matches the important stylesheet rule. What colour is its text?',
+        da: 'Afsnittet har en inline-stil og matcher den vigtige stylesheet-regel. Hvilken farve får teksten?',
+      },
+      code: '<style>\n    p { color: red !important; }\n</style>\n<p style="color: purple;">Message</p>',
+      language: 'html',
+      options: [
+        { en: 'Red — the important author rule beats the normal inline declaration', da: 'Rød — den vigtige forfatterregel slår den normale inline-erklæring' },
+        { en: 'Purple — inline declarations always win', da: 'Lilla — inline-erklæringer vinder altid' },
+        { en: 'Blue — the browser default wins', da: 'Blå — browserens standard vinder' },
+        { en: 'Black — the conflict is dropped', da: 'Sort — konflikten droppes' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A normal inline declaration outranks normal stylesheet rules, but importance is compared first. The stylesheet declaration is important, so red wins over the normal purple inline style.',
+        da: 'En normal inline-erklæring har forrang over normale stylesheet-regler, men vigtigheden sammenlignes først. Stylesheet-erklæringen er vigtig, så rød vinder over den normale lilla inline-stil.',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'precedence-pairs',
       section: 'Layers and inline declarations',
       prompt: {
@@ -258,8 +344,29 @@ export const pool: NotePool = {
         en: 'Normal order is inline, unlayered, later layer, earlier layer \u2014 so unlayered beats any layer. Important order reverses to inline, earlier layer, later layer, unlayered.',
         da: 'Normal r\u00e6kkef\u00f8lge er inline, uden for lag, senere lag, tidligere lag \u2014 s\u00e5 uden for lag sl\u00e5r ethvert lag. Vigtig r\u00e6kkef\u00f8lge vender om til inline, tidligere lag, senere lag, uden for lag.',
       },
-    }),
+    })),
     b.single({
+      slug: 'precedence-pairs.v2',
+      section: 'Layers and inline declarations',
+      prompt: {
+        en: 'The paragraph has id="message" and matches both important layer rules. What colour is its text?',
+        da: 'Afsnittet har id="message" og matcher begge vigtige lagregler. Hvilken farve får teksten?',
+      },
+      code: '@layer base, components;\n\n@layer components {\n    p { color: green !important; }\n}\n\n@layer base {\n    #message { color: blue !important; }\n}',
+      language: 'css',
+      options: [
+        { en: 'Green — the later layer wins for important declarations', da: 'Grøn — det senere lag vinder for vigtige erklæringer' },
+        { en: 'Blue — the earlier layer wins for important declarations', da: 'Blå — det tidligere lag vinder for vigtige erklæringer' },
+        { en: 'Purple — the two declarations combine', da: 'Lilla — de to erklæringer kombineres' },
+        { en: 'Black — important declarations inside layers are ignored', da: 'Sort — vigtige erklæringer i lag ignoreres' },
+      ],
+      answer: 1,
+      explanation: {
+        en: 'Important declarations reverse the layer order. The base layer is earlier, so its blue declaration beats the later components layer before specificity is compared; the ID selector is not needed to decide it.',
+        da: 'Vigtige erklæringer vender lagrækkefølgen om. base-laget ligger først, så dets blå erklæring slår det senere components-lag, før specificiteten sammenlignes; ID-selektoren er ikke nødvendig for at afgøre det.',
+      },
+    }),
+    retire(b.single({
       slug: 'inline-important-ceiling',
       section: 'Layers and inline declarations',
       prompt: {
@@ -283,8 +390,29 @@ export const pool: NotePool = {
         en: 'Both declarations are author styles marked !important. Among them, the inline declaration takes priority over stylesheet rules, including rules inside cascade layers.',
         da: 'Begge deklarationer kommer fra webstedets egen kode og bruger !important. Inline-deklarationen har forrang over regler i stylesheetet, også når reglerne står i et kaskadelag.',
       },
+    })),
+    b.single({
+      slug: 'inline-important-ceiling.v2',
+      section: 'Layers and inline declarations',
+      prompt: {
+        en: 'Both declarations are important. What colour is the paragraph text?',
+        da: 'Begge erklæringer er vigtige. Hvilken farve får afsnittets tekst?',
+      },
+      code: '<style>\n    .note { color: plum !important; }\n</style>\n<p class="note" style="color: teal !important;">Message</p>',
+      language: 'html',
+      options: [
+        { en: 'Teal — the inline !important beats the stylesheet !important', da: 'Turkis — inline !important slår stylesheetets !important' },
+        { en: 'Plum — the stylesheet !important beats the inline style', da: 'Lyslilla — stylesheetets !important slår inline-stilen' },
+        { en: 'Red — the conflict resolves to the initial colour', da: 'Rød — konflikten falder tilbage til begyndelsesfarven' },
+        { en: 'Black — the browser default wins', da: 'Sort — browserens standard vinder' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Both rules are in the author origin and important. Inline important declarations outrank important stylesheet declarations, so the paragraph is teal; !important does not make the two declarations cancel.',
+        da: 'Begge regler ligger i forfatteroprindelsen og er vigtige. Vigtige inline-erklæringer har forrang over vigtige stylesheet-erklæringer, så afsnittet bliver turkis; !important får ikke de to erklæringer til at ophæve hinanden.',
+      },
     }),
-    b.annotate({
+    retire(b.annotate({
       slug: 'layer-order-annotated',
       section: 'Layers and inline declarations',
       prompt: {
@@ -317,6 +445,40 @@ export const pool: NotePool = {
         en: 'Cascade layers are grouped and ordered explicitly; the later components layer outranks the earlier reset and base layers for normal declarations.',
         da: 'Kaskadelag grupperes og ordnes eksplicit; det senere components-lag rangerer over de tidligere reset- og base-lag for normale erkl\u00e6ringer.',
       },
+    })),
+    b.annotate({
+      slug: 'layer-order-annotated.v2',
+      section: 'Layers and inline declarations',
+      prompt: {
+        en: 'The layer setup below orders three layers. Label each marked part with its role.',
+        da: 'Lagopsætningen nedenfor ordner tre lag. Sæt den rigtige rolle på hver markeret del.',
+      },
+      code: '@layer reset, base, components;\n\n@layer components {\n    button { color: blue; }\n}',
+      targets: [
+        { text: '@layer reset, base, components', label: 'marked part 1' },
+        { text: '@layer components', label: 'marked part 2' },
+        { text: 'button { color: blue; }', label: 'marked part 3' },
+      ],
+      annotations: [
+        {
+          en: 'Declares the layers and their order: for normal rules, later beats earlier',
+          da: 'Erklærer lagene og deres rækkefølge: for normale regler slår senere tidligere',
+        },
+        {
+          en: 'Puts the rules inside the components layer',
+          da: 'Lægger reglerne ind i components-laget',
+        },
+        {
+          en: 'A normal author declaration that lives in that layer',
+          da: 'En normal forfatter-erklæring, som ligger i det lag',
+        },
+      ],
+      answers: [0, 1, 2],
+      language: 'css',
+      explanation: {
+        en: 'The first mark declares reset, base and components in that order. The second opens the components layer, and the third is the normal author declaration inside it; for normal rules the later components layer wins.',
+        da: 'Den første markering erklærer reset, base og components i den rækkefølge. Den anden åbner components-laget, og den tredje er den normale forfatter-erklæring indeni; for normale regler vinder det senere components-lag.',
+      },
     }),
 
     // Specificity
@@ -336,7 +498,7 @@ export const pool: NotePool = {
         da: 'To type-selektorer giver (0,0,2). Kombinatoren > tilf\u00f8jer intet, og kolonnerne er ikke decimalcifre.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'id-beats-classes',
       section: 'Specificity',
       prompt: {
@@ -362,6 +524,27 @@ export const pool: NotePool = {
         en: 'Specificity (1,0,0) beats (0,3,2): the ID column is compared first and the columns are not decimal digits that carry over.',
         da: 'Specificiteten (1,0,0) sl\u00e5r (0,3,2): ID-kolonnen sammenlignes f\u00f8rst, og kolonnerne er ikke decimalcifre, der kan l\u00e5nes fra.',
       },
+    })),
+    b.single({
+      slug: 'id-beats-classes.v2',
+      section: 'Specificity',
+      prompt: {
+        en: 'The element matches both rules. Which colour wins?',
+        da: 'Elementet matcher begge regler. Hvilken farve vinder?',
+      },
+      code: '#save { color: green; }\n\nmain .card.highlight p:hover { color: blue; }',
+      language: 'css',
+      options: [
+        { en: 'Green — one ID beats any number of classes and pseudo-classes', da: 'Grøn — ét ID slår et vilkårligt antal klasser og pseudoklasser' },
+        { en: 'Blue — two classes and a pseudo-class add up to more than one ID', da: 'Blå — to klasser og en pseudoklasse tæller mere end ét ID' },
+        { en: 'Purple — :hover adds extra power while the pointer is over the element', da: 'Lilla — :hover giver ekstra kraft, mens markøren er over elementet' },
+        { en: 'Black — the two declarations cancel out', da: 'Sort — de to erklæringer ophæver hinanden' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Specificity is compared column by column: (1,0,0) beats (0,3,2). The ID column is decided first, and the B and C counts never carry over to beat it.',
+        da: 'Specificitet sammenlignes kolonne for kolonne: (1,0,0) slår (0,3,2). ID-kolonnen afgøres først, og B- og C-tallene kan aldrig overføres for at slå den.',
+      },
     }),
     b.match({
       slug: 'specificity-match',
@@ -378,8 +561,8 @@ export const pool: NotePool = {
         [{ code: 'a.card[href]:hover' }, { en: '(0,3,1)', da: '(0,3,1)' }],
       ],
       explanation: {
-        en: 'IDs fill column A, classes, attribute selectors and pseudo-classes fill column B, and type selectors and pseudo-elements fill column C. The universal selector adds nothing.',
-        da: 'ID\u2019er fylder kolonne A, klasser, attributselektorer og pseudoklasser fylder kolonne B, og type-selektorer og pseudoelementer fylder kolonne C. Den universelle selektor tilf\u00f8jer intet.',
+        en: 'IDs fill column A; classes, attribute selectors and pseudo-classes fill column B; type selectors and pseudo-elements fill column C. For a.card[href]:hover, a is one type in C, while .card, [href] and :hover are three items in B, giving (0,3,1). The universal selector adds nothing.',
+        da: 'ID’er fylder kolonne A; klasser, attributselektorer og pseudoklasser fylder kolonne B; type-selektorer og pseudoelementer fylder kolonne C. For a.card[href]:hover er a én type i C, mens .card, [href] og :hover er tre elementer i B, hvilket giver (0,3,1). Den universelle selektor tilføjer intet.',
       },
     }),
     b.multi({
@@ -403,7 +586,7 @@ export const pool: NotePool = {
     }),
 
     // Functional pseudo-classes
-    b.single({
+    retire(b.single({
       slug: 'where-zero',
       section: 'Functional pseudo-classes',
       prompt: {
@@ -429,8 +612,29 @@ export const pool: NotePool = {
         en: ':where() contributes zero specificity including its arguments, so :where(.prose) a is just (0,0,1). The .prose a rule at (0,1,1) wins.',
         da: ':where() bidrager med nul specificitet, ogs\u00e5 dens argumenter, s\u00e5 :where(.prose) a er kun (0,0,1). Reglen .prose a med (0,1,1) vinder.',
       },
-    }),
+    })),
     b.single({
+      slug: 'where-zero.v2',
+      section: 'Functional pseudo-classes',
+      prompt: {
+        en: 'The link is inside .prose and matches both rules. What colour is it?',
+        da: 'Linket ligger inde i .prose og matcher begge regler. Hvilken farve får det?',
+      },
+      code: ':where(.prose) a { color: red; }\n\n.prose a { color: blue; }',
+      language: 'css',
+      options: [
+        { en: 'Red — :where() makes the rule stronger', da: 'Rød — :where() gør reglen stærkere' },
+        { en: 'Blue — :where() contributes zero, so the first rule is (0,0,1) against (0,1,1)', da: 'Blå — :where() bidrager med nul, så den første regel er (0,0,1) mod (0,1,1)' },
+        { en: 'Purple — source order decides before specificity', da: 'Lilla — kilderækkefølgen afgør før specificiteten' },
+        { en: 'Black — the rules tie and neither applies', da: 'Sort — reglerne udligner hinanden, og ingen gælder' },
+      ],
+      answer: 1,
+      explanation: {
+        en: ':where() contributes zero specificity, including its argument .prose. The first selector is therefore only (0,0,1), while .prose a is (0,1,1), so blue wins.',
+        da: ':where() bidrager med nul specificitet, også argumentet .prose. Den første selektor er derfor kun (0,0,1), mens .prose a er (0,1,1), så blå vinder.',
+      },
+    }),
+    retire(b.single({
       slug: 'is-id-argument',
       section: 'Functional pseudo-classes',
       prompt: {
@@ -456,8 +660,29 @@ export const pool: NotePool = {
         en: ':is(), :not() and :has() take the specificity of their most specific argument. The ID argument makes the whole selector (1,0,0), which beats h1\u2019s (0,0,1).',
         da: ':is(), :not() og :has() tager specificiteten af deres mest specifikke argument. ID-argumentet g\u00f8r hele selektoren til (1,0,0), som sl\u00e5r h1\u2019s (0,0,1).',
       },
+    })),
+    b.single({
+      slug: 'is-id-argument.v2',
+      section: 'Functional pseudo-classes',
+      prompt: {
+        en: 'An h1 without the id "title" matches both rules. What colour is its text?',
+        da: 'Et h1 uden id’et "title" matcher begge regler. Hvilken farve får dets tekst?',
+      },
+      code: ':is(h1, #title) { color: green; }\n\nh1 { color: gray; }',
+      language: 'css',
+      options: [
+        { en: 'Green — :is() takes the specificity of its most specific argument, (1,0,0)', da: 'Grøn — :is() tager specificiteten af sit mest specifikke argument, (1,0,0)' },
+        { en: 'Gray — only the argument that actually matched counts', da: 'Grå — kun det argument, der faktisk matchede, tæller' },
+        { en: 'Blue — the plain type selector always wins', da: 'Blå — den rene type-selektor vinder altid' },
+        { en: 'Black — the declarations conflict and neither applies', da: 'Sort — erklæringerne strider, og ingen gælder' },
+      ],
+      answer: 0,
+      explanation: {
+        en: ':is() takes the specificity of its most specific argument regardless of which argument matched. The #title argument gives (1,0,0), so the green rule beats the plain h1 rule at (0,0,1).',
+        da: ':is() tager specificiteten af sit mest specifikke argument, uanset hvilket argument der matchede. Argumentet #title giver (1,0,0), så den grønne regel slår den rene h1-regel på (0,0,1).',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'functional-pseudo-matrix',
       section: 'Functional pseudo-classes',
       prompt: {
@@ -498,7 +723,7 @@ export const pool: NotePool = {
         en: ':is(), :not() and :has() take the specificity of their most specific argument and add nothing themselves; :where() contributes zero including its arguments.',
         da: ':is(), :not() og :has() tager specificiteten af deres mest specifikke argument og tilf\u00f8jer intet selv; :where() bidrager med nul, ogs\u00e5 dens argumenter.',
       },
-    }),
+    })),
     b.tokens({
       slug: 'where-tokens',
       section: 'Functional pseudo-classes',
@@ -544,7 +769,7 @@ export const pool: NotePool = {
         da: 'N\u00e5r alle tidligere sammenligninger udligner hinanden, vinder den senere erkl\u00e6ring. Det er dokumentets kilder\u00e6kkef\u00f8lge \u2014 netv\u00e6rkshentningens r\u00e6kkef\u00f8lge afg\u00f8r det ikke.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'scope-proximity',
       section: 'Scoping proximity and source order',
       prompt: {
@@ -568,10 +793,10 @@ export const pool: NotePool = {
         en: 'When specificity ties, @scope proximity counts the ancestor hops to the scoping root and the nearer scope wins. The scope root itself does not add selector specificity.',
         da: 'N\u00e5r specificiteten udligner, t\u00e6ller @scope-n\u00e6rheden antallet af for\u00e6ldrehop til scope-roden, og den n\u00e6rmere vinder. Scope-roden tilf\u00f8jer ikke selv selektorspecificitet.',
       },
-    }),
+    })),
 
     // Inheritance and the cascade
-    b.single({
+    retire(b.single({
       slug: 'inherited-not-competed',
       section: 'Inheritance and the cascade',
       prompt: {
@@ -600,8 +825,29 @@ export const pool: NotePool = {
         en: 'Inherited values are not part of the cascade competition: the a rule matches the link directly, so the link is blue and the class selector\u2019s specificity is irrelevant.',
         da: 'Arvede v\u00e6rdier er ikke en del af kaskadens konkurrence: a-reglen rammer linket direkte, s\u00e5 linket er bl\u00e5t, og klasse-selektorens specificitet er irrelevant.',
       },
+    })),
+    b.single({
+      slug: 'inherited-not-competed.v2',
+      section: 'Inheritance and the cascade',
+      prompt: {
+        en: 'A link inside a .message paragraph has no message class of its own. What colour is the link, and why?',
+        da: 'Et link inde i et .message-afsnit har ikke selv klassen message. Hvilken farve får linket, og hvorfor?',
+      },
+      code: '.message { color: green; }\n\na { color: blue; }',
+      language: 'css',
+      options: [
+        { en: 'Green — the class selector outranks the type selector a', da: 'Grøn — klasse-selektoren rangerer over type-selektoren a' },
+        { en: 'Blue — the link has its own declaration; inherited green does not compete', da: 'Blå — linket har sin egen erklæring; den arvede grønne konkurrerer ikke' },
+        { en: 'Purple — inherited values beat the element’s own declarations', da: 'Lilla — arvede værdier slår elementets egne erklæringer' },
+        { en: 'Black — the rules cancel each other out', da: 'Sort — reglerne ophæver hinanden' },
+      ],
+      answer: 1,
+      explanation: {
+        en: 'The a rule matches the link directly, so it supplies blue. The paragraph’s green is only inherited and never enters the cascade competition, so the class selector’s specificity is irrelevant.',
+        da: 'a-reglen matcher linket direkte og leverer derfor blå. Afsnittets grønne er kun arvet og deltager aldrig i kaskadekonkurrencen, så klasse-selektorens specificitet er irrelevant.',
+      },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'small-selectors-advice',
       section: 'Inheritance and the cascade',
       prompt: {
@@ -628,6 +874,6 @@ export const pool: NotePool = {
         en: 'Small selectors and layers avoid an escalating chain of IDs and !important. The dev tools reveal which rule supplied a value and which were overridden.',
         da: 'Sm\u00e5 selektorer og lag undg\u00e5r en eskalerende k\u00e6de af id\u2019er og !important. Udviklingsv\u00e6rkt\u00f8jerne afsl\u00f8rer, hvilken regel leverede v\u00e6rdien, og hvilke der blev overskrevet.',
       },
-    }),
+    })),
   ],
 };

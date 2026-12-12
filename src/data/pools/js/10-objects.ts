@@ -110,7 +110,7 @@ export const pool: NotePool = {
         da: 'bind opretter en funktion, hvor this er låst til person. En arrow-funktion, der kalder person.greet(), virker også, fordi selve kaldet giver modtageren.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'arrow-has-no-own-this',
       section: 'Methods and `this`',
       prompt: {
@@ -128,7 +128,7 @@ export const pool: NotePool = {
         en: 'Arrow functions inherit this from where they are written, so a method written as an arrow does not get the object as its receiver. Ordinary methods do get the receiver.',
         da: 'Arrow-funktioner arver this fra det sted, hvor de er skrevet, så en metode skrevet som en arrow får ikke objektet som modtager. Almindelige metoder får modtageren.',
       },
-    }),
+    }), retired: true },
 
     // Shorthand and computed keys
     b.output({
@@ -261,7 +261,7 @@ export const pool: NotePool = {
         da: 'Tildeling kopierer referencen, spread kopierer ét niveau, og structuredClone kopierer understøttede indlejrede data dybt.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'copy-facts',
       section: 'References and shallow copies',
       prompt: {
@@ -277,6 +277,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'Only structuredClone (for supported data) is deep here. Assignment shares the whole object, and both spread and Object.assign copy just the outer level.',
         da: 'Kun structuredClone (for understøttede data) er dyb her. Tildeling deler hele objektet, og både spread og Object.assign kopierer kun det ydre niveau.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'copy-facts.v2',
+      section: 'References and shallow copies',
+      prompt: {
+        en: 'The code copies one object in three ways. Which statements are true? Select all that apply.',
+        da: 'Koden kopierer ét objekt på tre måder. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      code: 'const original = { name: "Alex", address: { city: "Horsens" } };\nconst spread = { ...original };\nconst assigned = Object.assign({}, original);\nconst deep = structuredClone(original);',
+      options: [
+        { en: 'Changing spread.name changes original.name.', da: 'Ændring af spread.name ændrer original.name.' },
+        { en: 'Changing spread.address.city changes original.address.city.', da: 'Ændring af spread.address.city ændrer original.address.city.' },
+        { en: 'Changing assigned.address.city changes original.address.city.', da: 'Ændring af assigned.address.city ændrer original.address.city.' },
+        { en: 'Changing deep.address.city changes original.address.city.', da: 'Ændring af deep.address.city ændrer original.address.city.' },
+        { en: 'Object.assign({}, original) creates a new outer object.', da: 'Object.assign({}, original) opretter et nyt ydre objekt.' },
+      ],
+      answers: [1, 2, 4],
+      explanation: {
+        en: '{ ...original } and Object.assign({}, original) both create a new outer object but share address, so nested writes are visible through original. structuredClone copies the nested data too, so deep is independent.',
+        da: '{ ...original } og Object.assign({}, original) opretter begge et nyt ydre objekt, men deler address, så skrivninger i det indlejrede objekt ses gennem original. structuredClone kopierer også de indlejrede data, så deep er uafhængig.',
       },
     }),
 

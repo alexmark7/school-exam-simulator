@@ -49,7 +49,7 @@ export const pool: NotePool = {
         da: 'Et link navigerer et sted hen, mens en knap udfører en handling. Styling ændrer ikke den forskel, så en gemmehandling hører til på en knap og ikke på en span eller et anchor.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'self-explanatory-link-texts',
       section: 'Link Purpose',
       prompt: {
@@ -68,6 +68,28 @@ export const pool: NotePool = {
         en: 'The first two links identify their destination without the surrounding page. The other three leave the reader guessing which page or file will open.',
         da: 'De to første links fortæller, hvor de fører hen, også når de læses i en linkliste. De tre sidste fortæller hverken, hvilken side der åbner, eller hvilken fil der hentes.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'self-explanatory-link-texts.v2',
+      section: 'Link Purpose',
+      prompt: {
+        en: 'Which links in the page below communicate their purpose when read without the surrounding page? Select all that apply.',
+        da: 'Hvilke links på siden nedenfor formidler deres formål, når de læses uden kontekst fra den omgivende side? Vælg alle, der passer.',
+      },
+      code: '<a href="timetable-2025.pdf">Download the 2025 timetable (PDF)</a>\n<a href="team.html">About our team</a>\n<a href="news.html">Read more</a>\n<a href="contact.html">Click here</a>\n<a href="files.html">Download</a>',
+      language: 'html',
+      options: [
+        { en: 'Download the 2025 timetable (PDF)', da: 'Hent 2025-skemaet (PDF)' },
+        { en: 'About our team', da: 'Om vores team' },
+        { en: 'Read more', da: 'Læs mere' },
+        { en: 'Click here', da: 'Klik her' },
+        { en: 'Download', da: 'Hent' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: '“Download the 2025 timetable (PDF)” and “About our team” name their destinations. “Read more”, “Click here” and “Download” do not say which page or file will open.',
+        da: '“Hent 2025-skemaet (PDF)” og “Om vores team” navngiver deres destinationer. “Læs mere”, “Klik her” og “Hent” siger ikke, hvilken side eller fil der åbner.',
+      },
     }),
     b.typed({
       slug: 'write-pdf-link',
@@ -85,7 +107,7 @@ export const pool: NotePool = {
         da: 'Skriv hele a-elementet med href til cv.pdf og den angivne tekst mellem taggene. Vinket om filformatet hjælper brugeren med at forudse, hvad der åbnes.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'link-purpose-facts',
       section: 'Link Purpose',
       prompt: {
@@ -111,6 +133,33 @@ export const pool: NotePool = {
         en: 'Link text is the accessible name and should state the destination. Appearance does not turn a link into a button, and a vague repeated name stays vague. A format hint can be useful.',
         da: 'Linkteksten er det tilgængelige navn og skal angive destinationen. Udseendet gør ikke et link til en knap, og et vagt gentaget navn forbliver vagt. Et vink om filformatet kan være nyttigt.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'link-purpose-facts.v2',
+      section: 'Link Purpose',
+      prompt: {
+        en: 'A page has `<a href="report.pdf">Download</a>`, several `<a href="news.html">Read more</a>` links, and `<a href="about.html">About our team</a>`. Is each statement true or false?',
+        da: 'En side har `<a href="report.pdf">Download</a>`, flere `<a href="news.html">Læs mere</a>`-links og `<a href="about.html">Om vores team</a>`. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [{ en: 'The “About our team” link supplies its own accessible name.', da: 'Linket “Om vores team” giver sit eget tilgængelige navn.' }, 0],
+        [
+          { en: 'The “Download” link and a button look alike, so they mean the same thing.', da: 'Linket “Download” og en knap ser ens ud, så de betyder det samme.' },
+          1,
+        ],
+        [
+          { en: 'Adding “(PDF)” to the report link can help users predict what will open.', da: 'At tilføje “(PDF)” til rapportlinket kan hjælpe brugeren med at forudse, hvad der åbnes.' },
+          0,
+        ],
+        [
+          { en: 'The repeated “Read more” links are clear when read out of context.', da: 'De gentagne “Læs mere”-links er tydelige, når de læses uden kontekst.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'The “About our team” text is the link’s accessible name. A link and a button remain different even when styled alike, “(PDF)” is a useful format hint, and repeated “Read more” names stay vague out of context.',
+        da: 'Teksten “Om vores team” er linkets tilgængelige navn. Et link og en knap forbliver forskellige, selv når de styles ens, “(PDF)” er et nyttigt formatvink, og gentagne “Læs mere”-navne forbliver vage uden kontekst.',
+      },
     }),
 
     // Images with Meaning
@@ -133,7 +182,7 @@ export const pool: NotePool = {
         da: 'Den alternative tekst skal formidle den information, der betyder noget her: stigningen fra 20 til 35 enheder. Et filnavn eller en beskrivelse af farverne formidler ikke det, og en tom alt ville markere diagrammet som dekorativt.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'complex-chart-support',
       section: 'Images with Meaning',
       prompt: {
@@ -151,8 +200,29 @@ export const pool: NotePool = {
         en: 'A complex image may need a short alternative plus a nearby explanation or data table. An empty alt hides the information, and repeating the caption rarely adds anything unless that repetition is genuinely needed.',
         da: 'Et komplekst billede kan have brug for en kort alternativ tekst plus en forklaring eller datatabel i nærheden. En tom alt skjuler informationen, og en gentaget billedtekst tilføjer sjældent noget, medmindre gentagelsen er nødvendig.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'complex-chart-support.v2',
+      section: 'Images with Meaning',
+      prompt: {
+        en: 'The chart below cannot be summarised accurately in one short sentence. Which features of the markup make it accessible? Select all that apply.',
+        da: 'Diagrammet nedenfor kan ikke beskrives præcist i én kort sætning. Hvilke træk ved markupen gør det tilgængeligt? Vælg alle, der passer.',
+      },
+      code: '<figure>\n    <img src="quarterly-sales.png" alt="Quarterly sales rose overall, with a dip in Q3">\n    <figcaption>Quarterly sales</figcaption>\n</figure>\n<table>\n    <caption>Quarterly sales in units</caption>\n    <tr><th>Quarter</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>\n    <tr><th>Units</th><td>20</td><td>28</td><td>24</td><td>35</td></tr>\n</table>',
+      language: 'html',
+      options: [
+        { en: 'The concise alt states the main takeaway.', da: 'Den korte alt angiver hovedpointen.' },
+        { en: 'The nearby data table supplies the figures.', da: 'Den nærliggende datatabel leverer tallene.' },
+        { en: 'The alt is empty because the chart is complex.', da: 'Alten er tom, fordi diagrammet er komplekst.' },
+        { en: 'The alt repeats the visible caption word for word.', da: 'Alten gentager den synlige billedtekst ord for ord.' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'The short alt gives the main takeaway, and the data table supplies the figures the summary leaves out. An empty alt would hide the chart, and repeating the caption adds no new information.',
+        da: 'Den korte alt giver hovedpointen, og datatabellen leverer de tal, som opsummeringen udelader. En tom alt ville skjule diagrammet, og en gentaget billedtekst tilføjer ingen ny information.',
+      },
     }),
-    b.bug({
+    { ...b.bug({
       slug: 'missing-chart-alt',
       section: 'Images with Meaning',
       prompt: {
@@ -165,6 +235,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Line 2 has no alt attribute, so assistive technology may fall back to the file name. The informative image needs an alt that states its message, such as "Revenue rose every quarter".',
         da: 'Linje 2 har ingen alt-attribut, så hjælpemidler kan falde tilbage på filnavnet. Det informative billede har brug for en alt, der angiver budskabet, for eksempel "Omsætningen steg hvert kvartal".',
+      },
+    }), retired: true },
+    b.annotate({
+      slug: 'missing-chart-alt.v2',
+      section: 'Images with Meaning',
+      prompt: {
+        en: 'The chart shows that revenue rose every quarter. Mark the line where the chart’s text alternative belongs.',
+        da: 'Diagrammet viser, at omsætningen steg hvert kvartal. Markér den linje, hvor diagrammets alternative tekst hører til.',
+      },
+      code: '<figure>\n    <img src="revenue.png">\n    <figcaption>Revenue by quarter</figcaption>\n</figure>',
+      language: 'html',
+      targets: [{ text: '<img src="revenue.png">', label: 'the image line' }],
+      annotations: [
+        { en: 'Add the alt text here', da: 'Tilføj den alternative tekst her' },
+      ],
+      answers: [0],
+      explanation: {
+        en: 'The image line needs an alt attribute such as "Revenue rose every quarter". Without it, assistive technology may fall back to the file name instead of the chart’s message.',
+        da: 'Billedlinjen har brug for en alt-attribut som "Omsætningen steg hvert kvartal". Uden den kan hjælpemidler falde tilbage på filnavnet i stedet for diagrammets budskab.',
       },
     }),
     b.single({
@@ -186,7 +275,7 @@ export const pool: NotePool = {
         da: 'Den alternative tekst skal tilføje den information, billedteksten ikke allerede giver, så bådene langs den vestlige kaj er det nyttige indhold. At gentage billedteksten ord for ord er unødvendigt, medmindre gentagelsen er nødvendig.',
       },
     }),
-    b.categorise({
+    { ...b.categorise({
       slug: 'alt-text-roles',
       section: 'Images with Meaning',
       prompt: {
@@ -210,6 +299,31 @@ export const pool: NotePool = {
         en: 'A meaningful alt states the information that matters. An empty alt marks decoration. A filename, a missing alt on an informative image, or an empty alt on the only product image leaves the information unavailable.',
         da: 'En meningsfuld alt angiver den information, der betyder noget. En tom alt markerer dekoration. Et filnavn, en manglende alt på et informativt billede eller en tom alt på det eneste produktbillede gør informationen utilgængelig.',
       },
+    }), retired: true },
+    b.categorise({
+      slug: 'alt-text-roles.v2',
+      section: 'Images with Meaning',
+      prompt: {
+        en: 'A page contains a sales chart, a decorative divider, a receipt image and a product photo. Sort each alternative by what it does for its image.',
+        da: 'En side indeholder et salgsdiagram, en dekorativ skillelinje, et kvitteringsbillede og et produktbillede. Sortér hver alternativ tekst efter, hvad den gør for sit billede.',
+      },
+      categories: [
+        { en: 'Meaningful alternative', da: 'Meningsfuld alternativ tekst' },
+        { en: 'Marks a decorative image', da: 'Markerer et dekorativt billede' },
+        { en: 'Missing or unhelpful alternative', da: 'Manglende eller ubruglig alternativ tekst' },
+      ],
+      items: [
+        [{ en: 'alt="Sales rose from 20 to 35 units between May and June" on the sales chart', da: 'alt="Salget steg fra 20 til 35 enheder mellem maj og juni" på salgsdiagrammet' }, 0],
+        [{ en: 'alt="" on the divider', da: 'alt="" på skillelinjen' }, 1],
+        [{ en: 'alt="divider.svg" on the divider', da: 'alt="divider.svg" på skillelinjen' }, 2],
+        [{ en: 'omitted alt on the sales chart', da: 'udeladt alt på salgsdiagrammet' }, 2],
+        [{ en: 'alt="Invoice total: 1,250 DKK" on the receipt image', da: 'alt="Invoice total: 1,250 DKK" på kvitteringsbilledet' }, 0],
+        [{ en: 'alt="" on the only product photo', da: 'alt="" på det eneste produktbillede' }, 2],
+      ],
+      explanation: {
+        en: 'A meaningful alternative states the information that matters. An empty alt marks decoration. A filename, a missing alt on an informative chart, or an empty alt on the only product photo leaves the information unavailable or noisy.',
+        da: 'En meningsfuld alternativ tekst angiver den information, der betyder noget. En tom alt markerer dekoration. Et filnavn, en manglende alt på et informativt diagram eller en tom alt på det eneste produktbillede gør informationen utilgængelig eller støjende.',
+      },
     }),
 
     // Decorative Images
@@ -232,7 +346,7 @@ export const pool: NotePool = {
         da: 'En tom alt fortæller hjælpemidler, at billedet er dekorativt. At udelade alt er noget andet: en skærmlæser kan læse filnavnet. At beskrive skillelinjen som "divider" eller "decorative" tilføjer støj uden betydning.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'decorative-alt-facts',
       section: 'Decorative Images',
       prompt: {
@@ -248,6 +362,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'An explicit empty alt tells assistive technology to skip the image. A missing alt does not make that statement, and some screen readers then announce the filename. Describing pure decoration only distracts.',
         da: 'En udtrykkelig tom alt fortæller hjælpemidlerne, at billedet skal springes over. En manglende alt siger ikke det samme, og nogle skærmlæsere læser derfor filnavnet. At beskrive ren dekoration skaber kun forstyrrelse.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'decorative-alt-facts.v2',
+      section: 'Decorative Images',
+      prompt: {
+        en: 'A page uses `<img src="divider.svg" alt="">` for a divider and a product photo with no `alt` attribute. Is each statement true or false for these images?',
+        da: 'En side bruger `<img src="divider.svg" alt="">` til en skillelinje og et produktbillede uden `alt`-attribut. Er hvert udsagn sandt eller falsk for disse billeder?',
+      },
+      rows: [
+        [{ en: 'The divider’s empty alt marks it as decorative.', da: 'Skillelinjens tomme alt markerer den som dekorativ.' }, 0],
+        [{ en: 'Omitting alt on the product photo has the same effect as alt="".', da: 'At udelade alt på produktbilledet har samme effekt som alt="".' }, 1],
+        [{ en: 'A screen reader may announce the product photo’s file name because alt is missing.', da: 'En skærmlæser kan læse produktbilledets filnavn, fordi alt mangler.' }, 0],
+        [{ en: 'The divider needs a description of its appearance.', da: 'Skillelinjen har brug for en beskrivelse af sit udseende.' }, 1],
+      ],
+      explanation: {
+        en: 'The explicit empty alt on the divider tells assistive technology to skip it. The product photo has no alt, so a screen reader may announce the filename; that is not the same as alt="". Pure decoration needs no description.',
+        da: 'Den udtrykkelige tomme alt på skillelinjen fortæller hjælpemidlerne at springe den over. Produktbilledet har ingen alt, så en skærmlæser kan læse filnavnet; det er ikke det samme som alt="". Ren dekoration har ikke brug for en beskrivelse.',
       },
     }),
     b.typed({
@@ -268,7 +400,7 @@ export const pool: NotePool = {
     }),
 
     // Linked Images
-    b.single({
+    { ...b.single({
       slug: 'linked-logo-alt',
       section: 'Linked Images',
       prompt: {
@@ -286,6 +418,27 @@ export const pool: NotePool = {
       explanation: {
         en: 'When an image is the only link content, its alternative supplies the link’s purpose. "Example Company home" names both the company and the destination; the filename and the empty alt give no purpose, and the company name alone does not say where the link goes.',
         da: 'Når et billede er linkets eneste indhold, leverer dets alternative tekst linkets formål. "Example Company forside" navngiver både virksomheden og destinationen; filnavnet og den tomme alt giver intet formål, og virksomhedsnavnet alene siger ikke, hvor linket fører hen.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'linked-logo-alt.v2',
+      section: 'Linked Images',
+      prompt: {
+        en: 'The logo is the only content of the home link. Which alt text gives the link a name that identifies both the company and the destination?',
+        da: 'Logoet er det eneste indhold i linket til forsiden. Hvilken alternativ tekst giver linket et navn, der både identificerer virksomheden og destinationen?',
+      },
+      code: '<a href="index.html">\n    <img src="logo.svg" alt="...">\n</a>',
+      language: 'html',
+      options: [
+        { en: 'Example Company home', da: 'Example Company forside' },
+        { en: 'logo.svg', da: 'logo.svg' },
+        { en: 'Example Company', da: 'Example Company' },
+        { en: 'An empty alt attribute', da: 'En tom alt-attribut' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The image is the only link content, so its alt supplies the link’s accessible name. “Example Company home” names the company and the destination; the filename and empty alt give no purpose, and the company name alone does not say where the link goes.',
+        da: 'Billedet er linkets eneste indhold, så dets alt giver linkets tilgængelige navn. “Example Company forside” navngiver virksomheden og destinationen; filnavnet og den tomme alt giver intet formål, og virksomhedsnavnet alene siger ikke, hvor linket fører hen.',
       },
     }),
     b.single({
@@ -307,7 +460,7 @@ export const pool: NotePool = {
         da: 'Den synlige linktekst navngiver allerede destinationen, så ikonet kan være dekorativt med alt="". At gentage "View opening hours" i alt-attributten ville få det tilgængelige navn til at sige det to gange, og alt="clock" tilføjer intet nyttigt.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'linked-image-facts',
       section: 'Linked Images',
       prompt: {
@@ -332,6 +485,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'When a link gets its name from an image alone, the image’s `alt` should describe where the link goes. If visible link text already names the destination, a decorative icon can use `alt=""` to avoid repeating that text.',
         da: 'Når et link kun får sit navn fra et billede, skal billedets `alt` beskrive, hvor linket fører hen. Hvis den synlige linktekst allerede angiver destinationen, kan et dekorativt ikon bruge `alt=""`, så teksten ikke gentages.',
+      },
+    }), retired: true },
+    b.matrix({
+      slug: 'linked-image-facts.v2',
+      section: 'Linked Images',
+      prompt: {
+        en: 'Three links are on a page: an image-only logo link with `alt="Example Company home"`, a link with visible text “View opening hours” plus a clock icon, and an image-only report link with `alt="Download the 2025 report (PDF)"`. Is each statement true or false?',
+        da: 'Tre links er på en side: et logolink med kun et billede og `alt="Example Company forside"`, et link med den synlige tekst “View opening hours” plus et ur-ikon, og et rapportlink med kun et billede og `alt="Download the 2025 report (PDF)"`. Er hvert udsagn sandt eller falsk?',
+      },
+      rows: [
+        [
+          { en: 'The first link’s accessible name comes from its image alt.', da: 'Det første links tilgængelige navn kommer fra dets billede-alt.' },
+          0,
+        ],
+        [
+          { en: 'The clock icon in the second link can use alt="" because the visible text already names the destination.', da: 'Ur-ikonet i det andet link kan bruge alt="", fordi den synlige tekst allerede navngiver destinationen.' },
+          0,
+        ],
+        [
+          { en: 'The third link’s alt text is ignored because the link has an href.', da: 'Det tredje links alt-tekst ignoreres, fordi linket har en href.' },
+          1,
+        ],
+        [
+          { en: 'Repeating “View opening hours” in the clock icon’s alt would make the second link’s name clearer.', da: 'At gentage “View opening hours” i ur-ikonets alt ville gøre det andet links navn tydeligere.' },
+          1,
+        ],
+      ],
+      explanation: {
+        en: 'The first link is image-only, so its alt supplies the name. The second link already has visible text, so the decorative icon can use alt="". The third link is also image-only, so its alt is not ignored. Repeating the text in the icon would duplicate the name.',
+        da: 'Det første link er kun et billede, så dets alt giver navnet. Det andet link har allerede synlig tekst, så det dekorative ikon kan bruge alt="". Det tredje link er også kun et billede, så dets alt ignoreres ikke. At gentage teksten i ikonet ville duplikere navnet.',
       },
     }),
 
@@ -382,7 +565,7 @@ export const pool: NotePool = {
         da: 'Knappen navngives én gang via aria-label, den dekorative SVG skjules for hjælpemidlerne, og type="button" forhindrer kontrollen i at indsende en formular.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'icon-svg-claims',
       section: 'Icons and SVG',
       prompt: {
@@ -409,6 +592,37 @@ export const pool: NotePool = {
       explanation: {
         en: 'Name the button, hide the decorative SVG so it is not announced separately, and give an informative standalone SVG its own name. Coordinates are not a name, and visible repetition is not required.',
         da: 'Navngiv knappen, skjul den dekorative SVG, så den ikke læses separat, og giv en informativ selvstændig SVG sit eget navn. Koordinater er ikke et navn, og synlig gentagelse er ikke påkrævet.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'icon-svg-claims.v2',
+      section: 'Icons and SVG',
+      prompt: {
+        en: 'The button below uses an icon and inline SVG. Which statements about it are correct? Select all that apply.',
+        da: 'Knappen nedenfor bruger et ikon og inline SVG. Hvilke udsagn om den er korrekte? Vælg alle, der passer.',
+      },
+      code: '<button type="button" aria-label="Search">\n    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">\n        <circle cx="8" cy="8" r="5" fill="none" stroke="currentColor"></circle>\n        <path d="M12 12L18 18" stroke="currentColor"></path>\n    </svg>\n</button>',
+      language: 'html',
+      options: [
+        {
+          en: 'The button gets its accessible name from aria-label.',
+          da: 'Knappen får sit tilgængelige navn fra aria-label.',
+        },
+        {
+          en: 'The decorative SVG is hidden from the accessibility tree with aria-hidden="true".',
+          da: 'Den dekorative SVG skjules fra tilgængelighedstræet med aria-hidden="true".',
+        },
+        {
+          en: 'An informative standalone SVG would need its own accessible name.',
+          da: 'En informativ selvstændig SVG ville have brug for sit eget tilgængelige navn.',
+        },
+        { en: 'The circle coordinates are announced as the button name.', da: 'Circle-koordinaterne læses som knappens navn.' },
+        { en: 'The SVG must repeat aria-label as visible text.', da: 'SVG’en skal gentage aria-label som synlig tekst.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'aria-label names the button, and aria-hidden="true" keeps the decorative SVG out of the accessibility tree. A standalone informative SVG needs its own name; coordinates are not a name, and visible repetition is not required.',
+        da: 'aria-label navngiver knappen, og aria-hidden="true" holder den dekorative SVG ude af tilgængelighedstræet. En selvstændig informativ SVG har brug for sit eget navn; koordinater er ikke et navn, og synlig gentagelse er ikke påkrævet.',
       },
     }),
     b.single({

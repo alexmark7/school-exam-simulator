@@ -1,6 +1,8 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
+const retire = (question: Question): Question => ({ ...question, retired: true });
 const noteId = 'web.css.22-transitions-and-animations';
 const b = poolBuilder('web1', noteId, ['web1.css-fundamentals']);
 
@@ -104,7 +106,7 @@ export const pool: NotePool = {
         da: 'Overgangen er kun erklæret i hover-reglen. Læg den i grundreglen, så ændringen animeres i begge retninger.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'transition-all-pitfall',
       section: 'Transition syntax',
       prompt: {
@@ -134,8 +136,41 @@ export const pool: NotePool = {
         en: 'all can also start transitions on other eligible properties, including unrelated later changes. Naming the intended property keeps the effect under control. Properties that cannot transition are still unaffected, and a shorthand without a duration would not animate at all.',
         da: 'all kan også starte overgange på andre egenskaber, der understøtter dem, også senere ændringer, der ikke vedrører overgangen. Navngivning af den tilsigtede egenskab holder effekten under kontrol. Egenskaber, der ikke kan have overgange, påvirkes stadig ikke, og et shorthand uden varighed animerer slet ikke.',
       },
+    })),
+    b.single({
+      slug: 'transition-all-pitfall-v2',
+      section: 'Transition syntax',
+      prompt: {
+        en: 'Only the background should fade when .is-busy is added, but the panel also grows. Which change limits the transition to the background?',
+        da: 'Kun baggrunden skal tone frem, når .is-busy tilføjes, men panelet vokser også. Hvilken ændring begrænser overgangen til baggrunden?',
+      },
+      code: '.panel {\n  width: 12rem;\n  background: #ffffff;\n  transition: all 200ms ease;\n}\n\n.panel.is-busy {\n  width: 16rem;\n  background: #fee2e2;\n}',
+      language: 'css',
+      options: [
+        {
+          en: 'transition: background-color 200ms ease;',
+          da: 'transition: background-color 200ms ease;',
+        },
+        {
+          en: 'transition: none;',
+          da: 'transition: none;',
+        },
+        {
+          en: 'transition: all 0ms ease;',
+          da: 'transition: all 0ms ease;',
+        },
+        {
+          en: 'transition: width 200ms ease;',
+          da: 'transition: width 200ms ease;',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'transition: all watches every animatable property, including width, so the panel grows and fades. Naming background-color keeps the width change immediate. transition: none removes all animation, 0ms makes it instant, and width would animate the wrong property.',
+        da: 'transition: all følger alle animerbare egenskaber, herunder width, så panelet både vokser og toner. Navngivning af background-color holder breddeændringen øjeblikkelig. transition: none fjerner al animation, 0ms gør den øjeblikkelig, og width ville animere den forkerte egenskab.',
+      },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'transition-syntax-claims',
       section: 'Transition syntax',
       prompt: {
@@ -176,7 +211,7 @@ export const pool: NotePool = {
         en: 'The shorthand takes property, duration, timing function and optional delay, and commas separate several transitions. transition: all does the opposite of preventing unrelated changes from animating.',
         da: 'Shorthandet tager egenskab, varighed, timing-funktion og valgfri forsinkelse, og kommaer adskiller flere overgange. transition: all animerer også ændringer af egenskaber, der ikke er nævnt.',
       },
-    }),
+    })),
     { ...b.typed({
       slug: 'write-transition',
       section: 'Transition syntax',
@@ -234,8 +269,8 @@ export const pool: NotePool = {
       slug: 'linear-progress',
       section: 'Timing and interpolation',
       prompt: {
-        en: 'Which timing function makes the property value progress evenly over the duration?',
-        da: 'Hvilken timing-funktion får egenskabens værdi til at udvikle sig jævnt over varigheden?',
+        en: 'A progress bar should advance at a constant rate from 0% to 100%. Which timing function should its transition use?',
+        da: 'En statuslinje skal bevæge sig med konstant hastighed fra 0 % til 100 %. Hvilken timing-funktion skal dens overgang bruge?',
       },
       options: [
         { en: 'ease-in', da: 'ease-in' },
@@ -245,8 +280,8 @@ export const pool: NotePool = {
       ],
       answer: 3,
       explanation: {
-        en: 'linear changes the value at a constant rate. The ease functions change the rate of progress, and steps produces discrete jumps.',
-        da: 'linear ændrer værdien med konstant hastighed. Ease-funktionerne ændrer udviklingens hastighed, og steps giver diskrete spring.',
+        en: 'linear changes the value at a constant rate. ease-in and ease-out change the rate of progress, and steps(3, end) produces discrete jumps rather than even progress.',
+        da: 'linear ændrer værdien med konstant hastighed. ease-in og ease-out ændrer udviklingens hastighed, og steps(3, end) giver diskrete spring i stedet for jævn fremdrift.',
       },
     }),
     b.single({
@@ -352,7 +387,7 @@ export const pool: NotePool = {
     }),
 
     // Keyframes
-    b.single({
+    retire(b.single({
       slug: 'from-and-to-percentages',
       section: 'Keyframes',
       prompt: {
@@ -370,7 +405,7 @@ export const pool: NotePool = {
         en: 'from means 0% and to means 100%. Intermediate percentage keyframes can describe more stages between them.',
         da: 'from betyder 0%, og to betyder 100%. Keyframes med mellemliggende procentdele kan beskrive flere trin imellem.',
       },
-    }),
+    })),
     b.single({
       slug: 'ordinary-style-after-animation',
       section: 'Keyframes',
@@ -501,7 +536,7 @@ export const pool: NotePool = {
       },
     }),
 
-    b.match({
+    retire(b.match({
       slug: 'animation-longhands',
       section: 'Keyframes',
       prompt: {
@@ -536,6 +571,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'The longhand properties split the shorthand into its parts: name, repetitions, direction, play state and fill mode. Duration, delay and timing function are separate longhands as well.',
         da: 'Longhand-egenskaberne deler shorthandet op i dets dele: navn, gentagelser, retning, afspilningstilstand og fill mode. Varighed, forsinkelse og timing-funktion er også selvstændige longhand-egenskaber.',
+      },
+    })),
+    b.annotate({
+      slug: 'animation-shorthand-parts-v2',
+      section: 'Keyframes',
+      prompt: {
+        en: 'Label each part of the animation shorthand.',
+        da: 'Sæt den rigtige betegnelse på hver del af animation-shorthandet.',
+      },
+      code: '.notice {\n  animation: appear 250ms ease-out 100ms infinite alternate both;\n}',
+      language: 'css',
+      targets: [
+        { text: 'appear', label: 'name' },
+        { text: '250ms', label: 'duration' },
+        { text: 'ease-out', label: 'timing function' },
+        { text: '100ms', label: 'delay' },
+        { text: 'infinite', label: 'iteration count' },
+        { text: 'alternate', label: 'direction' },
+        { text: 'both', label: 'fill mode' },
+      ],
+      annotations: [
+        { en: 'Animation name', da: 'Animationsnavn' },
+        { en: 'Duration of one cycle', da: 'Varighed af ét gennemløb' },
+        { en: 'Timing function', da: 'Timing-funktion' },
+        { en: 'Delay before the active interval', da: 'Forsinkelse før det aktive interval' },
+        { en: 'Number of cycles, or infinite', da: 'Antal gennemløb eller infinite' },
+        { en: 'Direction of cycles', da: 'Retning for gennemløbene' },
+        { en: 'Whether values apply outside the active interval', da: 'Om værdier gælder uden for det aktive interval' },
+      ],
+      answers: [0, 1, 2, 3, 4, 5, 6],
+      explanation: {
+        en: 'The shorthand order is name, duration, timing function, delay, iteration count, direction and fill mode. infinite repeats forever; alternate reverses every other cycle; both keeps values before and after the active interval.',
+        da: 'Shorthandets rækkefølge er navn, varighed, timing-funktion, forsinkelse, antal gennemløb, retning og fill mode. infinite gentager for evigt; alternate vender hvert andet gennemløb; both beholder værdier før og efter det aktive interval.',
       },
     }),
 
@@ -573,7 +641,7 @@ export const pool: NotePool = {
         da: 'JavaScript ændrer tilstanden med det samme, men tilføjelsen af en klasse afslutter ikke overgangen synkront. CSS animerer ændringen over dens varighed.',
       },
     }), retired: true },
-    b.single({
+    retire(b.single({
       slug: 'toggle-transition-not-synchronous',
       section: 'Class changes from JavaScript',
       prompt: {
@@ -604,6 +672,39 @@ export const pool: NotePool = {
       explanation: {
         en: 'classList.toggle changes the class synchronously. The browser may recalculate style after the call, then animates the transform change over the transition’s 200ms duration. The class itself does not wait for the animation.',
         da: 'classList.toggle ændrer klassen synkront. Browseren kan genberegne stilen efter kaldet og animerer derefter transform-ændringen over overgangens 200ms. Klassen selv venter ikke på animationen.',
+      },
+    })),
+    b.single({
+      slug: 'toggle-transition-synchronous-v2',
+      section: 'Class changes from JavaScript',
+      prompt: {
+        en: 'The JavaScript runs once and returns. Which statement is true immediately after the call returns?',
+        da: 'JavaScriptet kører én gang og vender tilbage. Hvilket udsagn er sandt lige efter, at kaldet er returneret?',
+      },
+      code: '<div class="panel">Panel</div>\n\n<style>\n.panel {\n  transform: translateX(0);\n  transition: transform 200ms ease;\n}\n\n.panel.is-shifted {\n  transform: translateX(1rem);\n}\n</style>\n\n<script>\nconst panel = document.querySelector(".panel");\npanel.classList.toggle("is-shifted");\n</script>',
+      language: 'html',
+      options: [
+        {
+          en: 'The class has changed; the transform is still animating over the next 200 ms.',
+          da: 'Klassen er ændret; transform animerer stadig over de næste 200 ms.',
+        },
+        {
+          en: 'The class and transform have both changed instantly; no animation runs.',
+          da: 'Både klassen og transform er ændret øjeblikkeligt; der kører ingen animation.',
+        },
+        {
+          en: 'The class changes only after the 200 ms transition ends.',
+          da: 'Klassen ændres først, når overgangen på 200 ms slutter.',
+        },
+        {
+          en: 'The transform changes only if the panel has an inline style.',
+          da: 'Transform ændres kun, hvis panelet har inline style.',
+        },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'classList.toggle changes the class synchronously. The browser may recalculate style after the call, then interpolates the transform from 0 to 1rem over 200 ms. The class itself does not wait for the animation, and inline style is not required.',
+        da: 'classList.toggle ændrer klassen synkront. Browseren kan genberegne stilen efter kaldet og interpolerer derefter transform fra 0 til 1rem over 200 ms. Klassen venter ikke på animationen, og inline style er ikke nødvendig.',
       },
     }),
     b.single({
@@ -704,8 +805,8 @@ export const pool: NotePool = {
       slug: 'reduced-motion-media-feature',
       section: 'Reduced motion',
       prompt: {
-        en: 'Which media feature reports that the user prefers less non-essential movement?',
-        da: 'Hvilken medieegenskab (media feature) fortæller, at brugeren foretrækker mindre unødig bevægelse?',
+        en: 'A user turns on the operating system’s Reduce Motion setting. Which media feature lets CSS detect that preference?',
+        da: 'En bruger slår styresystemets indstilling til reduceret bevægelse til. Hvilken medieegenskab lader CSS registrere den præference?',
       },
       options: [
         { en: 'prefers-color-scheme', da: 'prefers-color-scheme' },
@@ -715,8 +816,8 @@ export const pool: NotePool = {
       ],
       answer: 1,
       explanation: {
-        en: 'prefers-reduced-motion: reduce matches users who prefer reduced motion. The others describe colour preference, viewport width and device orientation.',
-        da: 'prefers-reduced-motion: reduce matcher brugere, der foretrækker reduceret bevægelse. De andre beskriver farvepræference, viewportbredde og enhedsorientering.',
+        en: 'prefers-reduced-motion: reduce matches the user’s request for less motion. prefers-color-scheme, max-width and orientation describe other conditions.',
+        da: 'prefers-reduced-motion: reduce matcher brugerens ønske om mindre bevægelse. prefers-color-scheme, max-width og orientation beskriver andre forhold.',
       },
     }),
     b.single({
@@ -784,7 +885,7 @@ export const pool: NotePool = {
         da: 'Featuren prefers-reduced-motion har værdien reduce, når brugeren ønsker mindre bevægelse. @media-forspændingen står allerede der, og reglerne indeni slår overgange og animationer fra.',
       },
     }),
-    b.multi({
+    retire(b.multi({
       slug: 'reduced-motion-practice',
       section: 'Reduced motion',
       prompt: {
@@ -817,6 +918,41 @@ export const pool: NotePool = {
       explanation: {
         en: 'Reduced motion keeps the meaning without non-essential movement: content stays available, feedback does not rely on animation alone, and continuous motion can be paused. Removing text feedback works against that.',
         da: 'Reduceret bevægelse bevarer betydningen uden unødig bevægelse: indholdet forbliver tilgængeligt, feedback afhænger ikke kun af animation, og vedvarende bevægelse kan pauses. Fjernelse af tekstfeedback virker imod det.',
+      },
+    })),
+    b.multi({
+      slug: 'reduced-motion-practice-v2',
+      section: 'Reduced motion',
+      prompt: {
+        en: 'A team ships a page with a saved-confirmation bounce, a focus-ring transition and a large decorative spinner. It is reviewing its reduced-motion behaviour. Which choices follow good practice? Select all that apply.',
+        da: 'Et team udgiver en side med en hoppende gemt-bekræftelse, en fokusring-overgang og en stor dekorativ spinner. Teamet gennemgår sin adfærd for reduceret bevægelse. Hvilke valg følger god praksis? Vælg alle, der passer.',
+      },
+      options: [
+        {
+          en: 'Keep states and content available without non-essential movement.',
+          da: 'Behold tilstande og indhold uden unødig bevægelse.',
+        },
+        {
+          en: 'Do not make an animation the only way to communicate a saved state or error.',
+          da: 'Gør ikke en animation til den eneste måde at formidle en gemt tilstand eller fejl på.',
+        },
+        {
+          en: 'Offer a way to pause or stop continuous movement.',
+          da: 'Tilbyd en måde at sætte vedvarende bevægelse på pause eller stoppe den.',
+        },
+        {
+          en: 'Remove all transitions, including focus and state feedback, whenever reduced motion is requested.',
+          da: 'Fjern alle overgange, også fokus- og tilstandsfremhævning, når der bedes om reduceret bevægelse.',
+        },
+        {
+          en: 'Keep a large decorative spinner running because it is not part of the task.',
+          da: 'Lad en stor dekorativ spinner køre, fordi den ikke er en del af opgaven.',
+        },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'Reduced motion keeps the meaning without non-essential movement: states and content stay available, feedback does not rely on animation alone, and continuous motion can be paused. Removing necessary focus/state feedback is too broad; decorative motion can be removed.',
+        da: 'Reduceret bevægelse bevarer betydningen uden unødig bevægelse: tilstande og indhold forbliver tilgængelige, feedback afhænger ikke kun af animation, og vedvarende bevægelse kan pauses. At fjerne nødvendig fokus-/tilstandsfremhævning er for bredt; dekorativ bevægelse kan fjernes.',
       },
     }),
     b.matrix({

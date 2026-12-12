@@ -76,6 +76,10 @@ export const pool: NotePool = {
     b.output({
       slug: 'length-and-indexes',
       section: '`length` and indexing',
+      prompt: {
+        en: 'The final console.log prints an empty line.',
+        da: 'Det sidste console.log udskriver en tom linje.',
+      },
       code: 'const text = "Hello";\nconsole.log(text.length);\nconsole.log(text[1]);\nconsole.log(text.at(-1));\nconsole.log(text.charAt(20));',
       options: ['5\ne\no\n', '5\nH\no\nundefined', '4\ne\no\n', '5\ne\nH\n'],
       answer: 0,
@@ -171,7 +175,7 @@ export const pool: NotePool = {
         da: 'Et match på position 0 giver 0, som bliver til false, så betingelsen vælger den falske gren. En manglende delstreng giver -1, som er truthy, så den vælger den sande gren. Sammenlign med !== -1, eller brug includes().',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'search-methods',
       section: 'Searching',
       prompt: {
@@ -189,6 +193,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'includes, startsWith and endsWith return true or false. indexOf returns a number position, and charAt returns a character.',
         da: 'includes, startsWith og endsWith returnerer true eller false. indexOf returnerer en numerisk position, og charAt returnerer et tegn.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'search-methods.v2',
+      section: 'Searching',
+      prompt: {
+        en: 'Which expressions evaluate to true? Select all that apply.',
+        da: 'Hvilke udtryk evaluerer til true? Vælg alle, der passer.',
+      },
+      code: 'const file = "report.pdf";',
+      options: [
+        { en: 'file.startsWith("rep")', da: 'file.startsWith("rep")' },
+        { en: 'file.endsWith(".PDF")', da: 'file.endsWith(".PDF")' },
+        { en: 'file.includes("port")', da: 'file.includes("port")' },
+        { en: 'file.indexOf(".pdf") === 6', da: 'file.indexOf(".pdf") === 6' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'startsWith("rep") is true. endsWith(".PDF") is false because search methods are case-sensitive; the file ends with .pdf. includes("port") is true, and indexOf(".pdf") returns 6, so the equality is true.',
+        da: 'startsWith("rep") er sand. endsWith(".PDF") er falsk, fordi søgningen skelner mellem store og små bogstaver; filen slutter med .pdf. includes("port") er sand, og indexOf(".pdf") returnerer 6, så ligheden er sand.',
       },
     }),
 
@@ -288,7 +312,7 @@ export const pool: NotePool = {
         da: 'trim fjerner kun mellemrum i starten og slutningen. Det dobbelte mellemrum inde i strengen er urørt.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'case-and-whitespace-facts',
       section: 'Case and whitespace',
       prompt: {
@@ -304,6 +328,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'Strings are immutable, so case methods return new strings. trimEnd affects one side only, and toLowerCase leaves digits and other non-letters alone.',
         da: 'Strenge er immutable, så metoder til store og små bogstaver returnerer nye strenge. trimEnd påvirker kun den ene side, og toLowerCase lader cifre og andre ikke-bogstaver være.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'case-and-whitespace-facts.v2',
+      section: 'Case and whitespace',
+      prompt: {
+        en: 'Which statements about the code are true? Select all that apply.',
+        da: 'Hvilke udsagn om koden er sande? Vælg alle, der passer.',
+      },
+      code: 'const text = "  Hello  ";\nconst upper = text.toUpperCase();\nconst trimmed = text.trimEnd();\nconsole.log(text === upper);\nconsole.log(trimmed);\nconsole.log("A1".toLowerCase());',
+      options: [
+        { en: 'text is unchanged after toUpperCase().', da: 'text er uændret efter toUpperCase().' },
+        { en: 'trimEnd() removes the leading spaces.', da: 'trimEnd() fjerner de ledende mellemrum.' },
+        { en: 'trimEnd() removes the trailing spaces.', da: 'trimEnd() fjerner de afsluttende mellemrum.' },
+        { en: '"A1".toLowerCase() returns "a1".', da: '"A1".toLowerCase() returnerer "a1".' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'Strings are immutable, so upper is a new string and text still has its original spaces. trimEnd() removes only the trailing spaces, leaving the leading ones. toLowerCase() changes letters and leaves the digit 1 unchanged.',
+        da: 'Strenge er immutable, så upper er en ny streng, og text har stadig sine oprindelige mellemrum. trimEnd() fjerner kun de afsluttende mellemrum og lader de ledende være. toLowerCase() ændrer bogstaver og lader cifferet 1 være.',
       },
     }),
 

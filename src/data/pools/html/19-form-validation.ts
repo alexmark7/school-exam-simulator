@@ -29,7 +29,7 @@ export const pool: NotePool = {
         da: 'required er en indbygget begrænsning: et tomt felt blokerer den almindelige indsendelse i browseren. Anmodningen når aldrig frem til serveren, og derfor skal serveren stadig tjekke værdien igen.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'constraint-rejects-value',
       section: 'Built-in constraints',
       prompt: {
@@ -46,6 +46,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'Each built-in constraint tests one thing: presence, format, bounds, step and text length. 4.5 lies between the bounds but not on the step, 12 breaks max, and "ab" is shorter than minlength="3".',
         da: 'Hver indbygget begrænsning tester én ting: tilstedeværelse, format, grænser, step og tekstlængde. 4,5 ligger mellem grænserne, men ikke på et trin, 12 overskrider max, og "ab" er kortere end minlength="3".',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'constraint-rejects-values-code',
+      section: 'Built-in constraints',
+      prompt: {
+        en: 'For each value below, assume the other fields contain valid values. Which values does the browser reject? Select all that apply.',
+        da: 'For hver værdi nedenfor antages det, at de øvrige felter indeholder gyldige værdier. Hvilke værdier afviser browseren? Vælg alle, der passer.',
+      },
+      code: '<form action="/join" method="post">\n    <label for="email">Email</label>\n    <input type="email" id="email" name="email" required>\n    <label for="age">Age</label>\n    <input type="number" id="age" name="age" min="1" max="10" step="1" required>\n    <label for="nickname">Nickname</label>\n    <input type="text" id="nickname" name="nickname" minlength="3">\n</form>',
+      language: 'html',
+      options: [
+        { en: 'Email: hello', da: 'E-mail: hello' },
+        { en: 'Age: 12', da: 'Alder: 12' },
+        { en: 'Age: 4.5', da: 'Alder: 4,5' },
+        { en: 'Nickname: Ada', da: 'Kaldenavn: Ada' },
+        { en: 'Age: 5', da: 'Alder: 5' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'The email field rejects `hello` because it is not an email address. The age field rejects `12` because it is above max="10", and `4.5` because step="1" allows only whole increments from min="1". `Ada` satisfies minlength="3", and `5` is inside the age bounds.',
+        da: 'E-mailfeltet afviser `hello`, fordi det ikke er en e-mailadresse. Alderfeltet afviser `12`, fordi værdien er over max="10", og `4,5`, fordi step="1" kun tillader hele trin fra min="1". `Ada` opfylder minlength="3", og `5` ligger inden for aldersgrænserne.',
       },
     }),
     { ...b.typed({
@@ -71,7 +93,7 @@ export const pool: NotePool = {
         da: 'min="18" og max="120" sætter grænserne for værdien, og required gør feltet obligatorisk. Værdien 12 ville fejle på min, 130 ville fejle på max, og et tomt felt ville fejle på required.',
       },
     }), retired: true },
-    b.tokens({
+    { ...b.tokens({
       slug: 'bounds-and-required-attributes',
       section: 'Built-in constraints',
       prompt: {
@@ -84,6 +106,22 @@ export const pool: NotePool = {
       explanation: {
         en: '`min="18"` and `max="120"` set the numeric limits. `required` makes an empty field invalid. The order of these attributes is flexible.',
         da: '`min="18"` og `max="120"` sætter talgrænserne. `required` gør et tomt felt ugyldigt. Attributterne kan stå i vilkårlig rækkefølge.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'bounds-and-required-attributes-html',
+      section: 'Built-in constraints',
+      prompt: {
+        en: 'Choose the attribute set that makes the age field mandatory and limits it to values from 18 through 120.',
+        da: 'Vælg det attributsæt, der gør alderfeltet obligatorisk og begrænser det til værdier fra 18 til 120.',
+      },
+      code: '<label for="age">Age</label>\n<input type="number" id="age" name="age" {{attributes}}>',
+      language: 'html',
+      tokens: ['min="18" max="120" required', 'min="18" max="120"', 'minlength="18" maxlength="120" required', 'min="18" step="120" required'],
+      answers: { attributes: 0 },
+      explanation: {
+        en: '`min="18"` and `max="120"` set the numeric limits, and `required` makes an empty field invalid. The order of these attributes is flexible.',
+        da: '`min="18"` og `max="120"` sætter talgrænserne, og `required` gør et tomt felt ugyldigt. Attributterne kan stå i vilkårlig rækkefølge.',
       },
     }),
     b.bug({
@@ -101,7 +139,7 @@ export const pool: NotePool = {
         da: 'Linje 3: minlength er en grænse for tekstlængde og gælder ikke for type="number". Den numeriske nedre grænse er min="1".',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'constraints-true-false',
       section: 'Built-in constraints',
       prompt: {
@@ -118,6 +156,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The step check starts at its base (usually min), so 4.5 misses the 1, 2, 3 … sequence. A format check does not prove the address exists, an optional empty field stays valid, and client-side checks are no substitute for the server.',
         da: 'Kontrollen af step starter ved sit udgangspunkt (normalt min), så 4,5 ikke rammer rækken 1, 2, 3 …. En formatkontrol beviser ikke, at e-mailadressen findes, et valgfrit tomt felt forbliver gyldigt, og kontrol i klienten erstatter ikke serveren.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'constraint-statements-code',
+      section: 'Built-in constraints',
+      prompt: {
+        en: 'Which statements about this form are true? Select all that apply.',
+        da: 'Hvilke udsagn om denne formular er sande? Vælg alle, der passer.',
+      },
+      code: '<form action="/join" method="post">\n    <label for="email">Email</label>\n    <input type="email" id="email" name="email" required>\n    <label for="age">Age</label>\n    <input type="number" id="age" name="age" min="1" max="10" step="1" required>\n    <label for="nickname">Nickname</label>\n    <input type="text" id="nickname" name="nickname" minlength="3">\n</form>',
+      language: 'html',
+      options: [
+        { en: 'An empty required age field blocks ordinary submission.', da: 'Et tomt, påkrævet alderfelt blokerer den almindelige indsendelse.' },
+        { en: 'The nickname field rejects `ab` because minlength="3" is set.', da: 'Kaldenavnsfeltet afviser `ab`, fordi minlength="3" er sat.' },
+        { en: 'The nickname field rejects an empty value because minlength="3" is set.', da: 'Kaldenavnsfeltet afviser en tom værdi, fordi minlength="3" er sat.' },
+        { en: 'Passing the email format check proves that the address exists.', da: 'Et godkendt e-mailformat beviser, at adressen findes.' },
+        { en: 'The server must validate again because browser checks can be bypassed.', da: 'Serveren skal validere igen, fordi browserens tjek kan omgås.' },
+      ],
+      answers: [0, 1, 4],
+      explanation: {
+        en: 'The required age field blocks an empty submission, and `ab` is shorter than minlength="3". An empty optional nickname stays valid, the email format check does not prove the address exists, and client-side checks can be bypassed, so the server must validate again.',
+        da: 'Det påkrævede alderfelt blokerer en tom indsendelse, og `ab` er kortere end minlength="3". Et tomt, valgfrit kaldenavn forbliver gyldigt, e-mailformatkontrollen beviser ikke, at adressen findes, og klientens tjek kan omgås, så serveren skal validere igen.',
       },
     }),
     b.single({
@@ -164,7 +224,7 @@ export const pool: NotePool = {
         da: 'Mønsteret skal passe på hele værdien: præcis fire cifre. 210 har for få, DK-2100 har bogstaver omkring dem, og 21000 har én for meget.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'pattern-facts',
       section: '`pattern`',
       prompt: {
@@ -180,6 +240,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The attribute holds only the pattern, written in JavaScript regular-expression syntax (v mode); anchors are unnecessary because the match covers the whole value. Explain the format in visible text, not just a tooltip.',
         da: 'Attributten indeholder kun mønsteret, skrevet i syntaksen for JavaScripts regulære udtryk (v-tilstand); forankringer er unødvendige, fordi sammenligningen gælder hele værdien. Forklar formatet i synlig tekst, ikke kun i et tooltip.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'pattern-statements-code',
+      section: '`pattern`',
+      prompt: {
+        en: 'Which statements about this field are true? Select all that apply.',
+        da: 'Hvilke udsagn om dette felt er sande? Vælg alle, der passer.',
+      },
+      code: '<label for="postal">Postal code</label>\n<input type="text" id="postal" name="postal" pattern="[0-9]{4}" required>\n<p id="postal-hint">Four digits, for example 2100.</p>',
+      language: 'html',
+      options: [
+        { en: 'The value `2100` passes the pattern.', da: 'Værdien `2100` består mønsteret.' },
+        { en: 'The value `210` passes because the pattern matches part of the value.', da: 'Værdien `210` består, fordi mønsteret matcher en del af værdien.' },
+        { en: 'The pattern is written with slash delimiters, like `/.../`.', da: 'Mønsteret skrives med skråstreger som afgrænsere, som `/.../`.' },
+        { en: '`^` and `$` are unnecessary because the whole value must match.', da: '`^` og `$` er unødvendige, fordi hele værdien skal matche.' },
+        { en: 'A visible hint is better than relying on a `title` tooltip.', da: 'Et synligt hint er bedre end at stole på en `title`-tooltip.' },
+      ],
+      answers: [0, 3, 4],
+      explanation: {
+        en: '`2100` is exactly four digits, so it passes. The match covers the whole value, which is why `210` fails and `^`/`$` are unnecessary; the attribute takes no slash delimiters. Format guidance belongs in visible text, not only in a tooltip.',
+        da: '`2100` er præcis fire cifre og består derfor. Sammenligningen gælder hele værdien, og derfor fejler `210`, mens `^`/`$` er unødvendige; attributten tager ingen skråstreger som afgrænsere. Formatvejledning hører hjemme i synlig tekst, ikke kun i en tooltip.',
       },
     }),
     { ...b.typed({
@@ -203,7 +285,7 @@ export const pool: NotePool = {
         da: 'Attributten indeholder kun mønsteret, uden skråstregs-afgrænsere eller flag. Browseren kompilerer det som et regulært udtryk i JavaScript med v-flaget, så \\d også betyder ASCII-cifre, og ^ og $ er unødvendige, fordi hele værdien skal passe.',
       },
     }), retired: true },
-    b.tokens({
+    { ...b.tokens({
       slug: 'four-digit-pattern-attribute',
       section: '`pattern`',
       prompt: {
@@ -217,13 +299,29 @@ export const pool: NotePool = {
         en: '`[0-9]{4}` matches four digits. The `pattern` attribute tests the whole value and takes the expression directly, without regex delimiters. `required` already rules out an empty value.',
         da: '`[0-9]{4}` matcher fire cifre. Attributten `pattern` tester hele værdien og får udtrykket direkte uden skråstreger som afgrænsere. `required` udelukker allerede en tom værdi.',
       },
+    }), retired: true },
+    b.tokens({
+      slug: 'four-digit-pattern-attribute-html',
+      section: '`pattern`',
+      prompt: {
+        en: 'Choose the attribute that makes the postal-code field required and accept exactly four digits.',
+        da: 'Vælg den attribut, der gør postnummerfeltet obligatorisk og kun accepterer præcis fire cifre.',
+      },
+      code: '<label for="postal">Danish postal code (four digits)</label>\n<input type="text" id="postal" name="postal" inputmode="numeric"\n       {{pattern}} required>',
+      language: 'html',
+      tokens: ['pattern="[0-9]{4}"', 'pattern="[0-9]+"', 'maxlength="4"', 'pattern="/[0-9]{4}/"'],
+      answers: { pattern: 0 },
+      explanation: {
+        en: '`[0-9]{4}` matches four digits. The `pattern` attribute tests the whole value and takes the expression directly, without regex delimiters. `required` already rules out an empty value.',
+        da: '`[0-9]{4}` matcher fire cifre. Attributten `pattern` tester hele værdien og får udtrykket direkte uden skråstreger som afgrænsere. `required` udelukker allerede en tom værdi.',
+      },
     }),
     b.multi({
       slug: 'pattern-practice',
       section: '`pattern`',
       prompt: {
-        en: 'Which choices keep a pattern appropriate and understandable? Select all that apply.',
-        da: 'Hvilke valg holder et pattern hensigtsmæssigt og forståeligt? Vælg alle, der passer.',
+        en: 'A developer adds `pattern="[0-9]{4}"` to a Danish postal-code field. Which choices keep the pattern appropriate and understandable? Select all that apply.',
+        da: 'En udvikler tilføjer `pattern="[0-9]{4}"` til et dansk postnummerfelt. Hvilke valg holder mønsteret hensigtsmæssigt og forståeligt? Vælg alle, der passer.',
       },
       options: [
         { en: 'Put format instructions in visible text next to the field.', da: 'Skrive formatinstruktioner i synlig tekst ved siden af feltet.' },
@@ -233,13 +331,13 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Visible text explains the format, and narrow patterns rarely fit names, addresses or international phone numbers. A title tooltip alone is not enough, and the attribute takes no slashes or flags.',
-        da: 'Synlig tekst forklarer formatet, og snævre mønstre passer sjældent til navne, adresser eller internationale telefonnumre. En title-tooltip alene er ikke nok, og attributten tager hverken skråstreger eller flag.',
+        en: 'A visible hint can say “Four digits, for example 2100”, and a four-digit restriction fits a Danish postal code. A title tooltip alone is not enough, and the `pattern` attribute takes the expression directly, without slashes or flags.',
+        da: 'Et synligt hint kan sige “Fire cifre, for eksempel 2100”, og en firecifret begrænsning passer til et dansk postnummer. En title-tooltip alene er ikke nok, og attributten `pattern` får udtrykket direkte uden skråstreger eller flag.',
       },
     }),
 
     // Validation states in CSS
-    b.matrix({
+    { ...b.matrix({
       slug: 'css-states-facts',
       section: 'Validation states in CSS',
       prompt: {
@@ -255,6 +353,28 @@ export const pool: NotePool = {
       explanation: {
         en: ':valid and :invalid reflect the current constraint state, even before editing, while :user-valid and :user-invalid wait for interaction. The :placeholder-shown trick only works as intended for fields that actually have a placeholder, and colour needs accompanying text that says how to correct the value.',
         da: ':valid og :invalid afspejler den aktuelle begrænsningstilstand, også før redigering, mens :user-valid og :user-invalid venter på interaktion. :placeholder-shown-tricket virker kun, som det skal, for felter, der faktisk har en placeholder, og farven behøver ledsagende tekst med en forklaring på, hvordan værdien rettes.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'validity-state-values',
+      section: 'Validation states in CSS',
+      prompt: {
+        en: 'The fields below hold the values in the options. Which fields match `:valid` right now? Select all that apply.',
+        da: 'Felterne nedenfor indeholder værdierne i valgmulighederne. Hvilke felter matcher `:valid` lige nu? Vælg alle, der passer.',
+      },
+      code: '<form>\n    <label for="email">Email</label>\n    <input type="email" id="email" name="email" required>\n    <label for="age">Age</label>\n    <input type="number" id="age" name="age" min="18" max="65">\n    <label for="phone">Phone</label>\n    <input type="tel" id="phone" name="phone" pattern="[0-9]{3}-[0-9]{2}-[0-9]{3}">\n</form>',
+      language: 'html',
+      options: [
+        { en: 'Email: ada@example.com', da: 'E-mail: ada@example.com' },
+        { en: 'Email: ada@', da: 'E-mail: ada@' },
+        { en: 'Age: 17', da: 'Alder: 17' },
+        { en: 'Age: 18', da: 'Alder: 18' },
+        { en: 'Phone: 123-45-678', da: 'Telefon: 123-45-678' },
+      ],
+      answers: [0, 3, 4],
+      explanation: {
+        en: '`:valid` reflects the current constraint state. `ada@example.com` is a valid email, while `ada@` is not. Age 17 is below min="18", while 18 is inside the range. `123-45-678` matches the 3-2-3 phone pattern.',
+        da: '`:valid` afspejler den aktuelle begrænsningstilstand. `ada@example.com` er en gyldig e-mailadresse, mens `ada@` ikke er. Alder 17 ligger under min="18", mens 18 er inden for intervallet. `123-45-678` matcher telefonmønsteret 3-2-3.',
       },
     }),
     b.single({
@@ -316,7 +436,7 @@ export const pool: NotePool = {
     }),
 
     // Constraint Validation API
-    b.match({
+    { ...b.match({
       slug: 'validity-flags',
       section: 'Constraint Validation API',
       prompt: {
@@ -333,6 +453,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'The validity object has one flag per constraint plus valid. valueMissing, typeMismatch, tooShort and stepMismatch correspond to required, the type, minlength and step, and customError is true while a custom message is set.',
         da: 'validity-objektet har ét flag pr. begrænsning plus valid. valueMissing, typeMismatch, tooShort og stepMismatch svarer til required, typen, minlength og step, og customError er sand, mens der er sat en tilpasset besked.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'validity-flags-code',
+      section: 'Constraint Validation API',
+      prompt: {
+        en: 'The age field has min="18", max="65", step="1" and required. Its value is set to 16.5. Which statements about `age.validity` are true right now? Select all that apply.',
+        da: 'Alderfeltet har min="18", max="65", step="1" og required. Dets værdi sættes til 16,5. Hvilke udsagn om `age.validity` er sande lige nu? Vælg alle, der passer.',
+      },
+      code: '<label for="age">Age</label>\n<input id="age" type="number" min="18" max="65" step="1" required>\n<script>\n    const age = document.querySelector("#age")\n    age.value = "16.5"\n</script>',
+      language: 'html',
+      options: [
+        { en: '`rangeUnderflow` is true.', da: '`rangeUnderflow` er sand.' },
+        { en: '`stepMismatch` is true.', da: '`stepMismatch` er sand.' },
+        { en: '`valid` is false.', da: '`valid` er falsk.' },
+        { en: '`valueMissing` is true.', da: '`valueMissing` er sand.' },
+        { en: '`typeMismatch` is true.', da: '`typeMismatch` er sand.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '16.5 is below min="18", so `rangeUnderflow` is true. It is not a whole step from 18, so `stepMismatch` is also true. With a failing constraint, `valid` is false. The field has a value, so `valueMissing` is false, and 16.5 is a valid number, so `typeMismatch` is false.',
+        da: '16,5 ligger under min="18", så `rangeUnderflow` er sand. Værdien ligger ikke på et helt trin fra 18, så `stepMismatch` er også sand. Når en begrænsning fejler, er `valid` falsk. Feltet har en værdi, så `valueMissing` er falsk, og 16,5 er et gyldigt tal, så `typeMismatch` er falsk.',
       },
     }),
     b.bug({

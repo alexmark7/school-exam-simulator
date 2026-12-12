@@ -44,7 +44,7 @@ export const pool: NotePool = {
         da: 'Et dokument har normalt ét synligt `main` med sit unikke indhold; det fælles materiale, der går igen på sitet, står uden for. Kolonner er et layoutspørgsmål, ikke separate hovedområder.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'article-header-scope',
       section: '`header`, `main`, and `footer`',
       prompt: {
@@ -62,7 +62,29 @@ export const pool: NotePool = {
         en: 'A `header` inside an `article` belongs to that article and does not provide the same page-level landmark as a header outside sectioning content. It does not replace the page header.',
         da: 'En `header` inde i en `article` hører til den artikel og giver ikke samme landmark på sideniveau som en header uden for sectioning-indhold. Den erstatter ikke sidens header.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'article-header-scope.v2',
+      section: '`header`, `main`, and `footer`',
+      prompt: {
+        en: 'Which statement describes the two headers in the page below?',
+        da: 'Hvilket udsagn beskriver de to headere på siden nedenfor?',
+      },
+      code: '<body>\n    <header><h1>City Library</h1></header>\n    <main>\n        <article>\n            <header><h2>Longer opening hours</h2></header>\n            <p>The library now opens at 08:00.</p>\n        </article>\n    </main>\n</body>',
+      language: 'html',
+      options: [
+        { en: 'The outer header is the page banner; the inner header belongs to the article and is not a page-level landmark.', da: 'Den ydre header er sidens banner; den indre header hører til artiklen og er ikke et landmark på sideniveau.' },
+        { en: 'Both headers are page-level banner landmarks.', da: 'Begge headere er banner-landmarks på sideniveau.' },
+        { en: 'The inner header replaces the outer page header.', da: 'Den indre header erstatter den ydre sideheader.' },
+        { en: 'The inner header is invalid because a page may have only one header.', da: 'Den indre header er ugyldig, fordi en side kun må have én header.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A header directly inside body is the page banner. A header inside an article introduces that article and does not provide a page-level landmark; it does not replace the outer header.',
+        da: 'En header direkte i body er sidens banner. En header inde i en article indleder den pågældende artikel og giver ikke et landmark på sideniveau; den erstatter ikke den ydre header.',
+      },
     }),
+
     b.matrix({
       slug: 'landmark-scope',
       section: '`header`, `main`, and `footer`',
@@ -87,7 +109,7 @@ export const pool: NotePool = {
     }),
 
     // `nav`
-    b.single({
+    { ...b.single({
       slug: 'nav-versus-button',
       section: '`nav`',
       prompt: {
@@ -105,8 +127,30 @@ export const pool: NotePool = {
         en: 'Links navigate and buttons perform actions. A real `button` supplies keyboard activation and focus behaviour; CSS appearance, a click handler on another element, or a role does not add that behaviour.',
         da: 'Links navigerer, og knapper udfører handlinger. En rigtig `button` giver tastaturaktivering og fokusadfærd; CSS-udseende, en click-handler på et andet element eller en rolle tilføjer ikke den adfærd.',
       },
-    }),
+    }), retired: true },
     b.single({
+      slug: 'nav-versus-button.v2',
+      section: '`nav`',
+      prompt: {
+        en: 'The control below navigates to another page. Which replacement is best?',
+        da: 'Kontrollen nedenfor navigerer til en anden side. Hvilken erstatning er bedst?',
+      },
+      code: '<button onclick="location.href=\'hours.html\'">Opening hours</button>',
+      language: 'html',
+      options: [
+        { en: '<a href="hours.html">Opening hours</a>', da: '<a href="hours.html">Opening hours</a>' },
+        { en: 'Keep the button but add role="link".', da: 'Behold knappen, men tilføj role="link".' },
+        { en: 'Wrap the button in a nav element.', da: 'Læg knappen inde i et nav-element.' },
+        { en: 'Add aria-current="page" to the button.', da: 'Tilføj aria-current="page" til knappen.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Navigation is a link\'s job, so use an anchor with href. A button is for actions; role="link", a surrounding nav or aria-current does not turn the button into a real link with normal link behaviour.',
+        da: 'Navigation er et links opgave, så brug et a-element med href. En knap er til handlinger; role="link", et omgivende nav eller aria-current gør ikke knappen til et rigtigt link med normal linkadfærd.',
+      },
+    }),
+
+    { ...b.single({
       slug: 'two-nav-regions',
       section: '`nav`',
       prompt: {
@@ -124,8 +168,30 @@ export const pool: NotePool = {
         en: 'Separate navigation regions need separate names, which `aria-label` gives them. Both already have the navigation role, so changing the role or moving one into the footer does not name them.',
         da: 'Forskellige navigationsområder skal have forskellige navne, og det giver `aria-label`. Begge har allerede navigation-rollen, så en ændret rolle eller flytning til footeren giver dem ikke navne.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'two-nav-regions.v2',
+      section: '`nav`',
+      prompt: {
+        en: 'The legal navigation already contains the heading below. Which start tag gives the nav its accessible name from that heading?',
+        da: 'Den juridiske navigation indeholder allerede overskriften nedenfor. Hvilken starttag giver navigationen sit tilgængelige navn fra overskriften?',
+      },
+      code: '<nav>\n    <h2 id="legal-heading">Legal</h2>\n    <ul>\n        <li><a href="terms.html">Terms</a></li>\n        <li><a href="privacy.html">Privacy</a></li>\n    </ul>\n</nav>',
+      language: 'html',
+      options: [
+        { en: '<nav aria-labelledby="legal-heading">', da: '<nav aria-labelledby="legal-heading">' },
+        { en: '<nav aria-label="Legal">', da: '<nav aria-label="Legal">' },
+        { en: '<nav role="navigation">', da: '<nav role="navigation">' },
+        { en: '<nav title="Legal">', da: '<nav title="Legal">' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'aria-labelledby points at the heading\'s id and reuses that visible text as the nav\'s accessible name. aria-label would create a separate name, the navigation role is already implicit, and title is not the preferred naming mechanism here.',
+        da: 'aria-labelledby peger på overskriftens id og genbruger den synlige tekst som navigationens tilgængelige navn. aria-label ville skabe et separat navn, navigation-rollen er allerede implicit, og title er ikke den foretrukne navngivningsmekanisme her.',
+      },
     }),
-    b.multi({
+
+    { ...b.multi({
       slug: 'nav-guidance',
       section: '`nav`',
       prompt: {
@@ -144,7 +210,30 @@ export const pool: NotePool = {
         en: '`nav` marks major navigation and keeps a predictable order, with `aria-current` for the current page. Small incidental link groups stay ordinary links, and navigation uses links, not buttons.',
         da: '`nav` markerer større navigation og holder en forudsigelig rækkefølge, med `aria-current` til den aktuelle side. Små tilfældige linkgrupper forbliver almindelige links, og navigation bruger links, ikke knapper.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'nav-guidance.v2',
+      section: '`nav`',
+      prompt: {
+        en: 'The page has the navigation below. Which statements are correct? Select all that apply.',
+        da: 'Siden har navigationen nedenfor. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<nav aria-label="Main">\n    <ul>\n        <li><a href="index.html" aria-current="page">Home</a></li>\n        <li><a href="hours.html">Opening hours</a></li>\n        <li><a href="contact.html">Contact</a></li>\n    </ul>\n</nav>',
+      language: 'html',
+      options: [
+        { en: 'The aria-label gives this navigation region a distinct accessible name.', da: 'aria-label giver dette navigationsområde et særskilt tilgængeligt navn.' },
+        { en: 'aria-current="page" marks the Home link as the current page.', da: 'aria-current="page" markerer Home-linket som den aktuelle side.' },
+        { en: 'The ul is required for a nav to be valid.', da: 'Ul er påkrævet, for at et nav er gyldigt.' },
+        { en: 'This nav should be replaced by a button because it contains links.', da: 'Dette nav bør erstattes af en knap, fordi det indeholder links.' },
+        { en: 'A second navigation region on the same page should get a different accessible name.', da: 'Et andet navigationsområde på samme side skal have et andet tilgængeligt navn.' },
+      ],
+      answers: [0, 1, 4],
+      explanation: {
+        en: 'nav marks a major navigation region; aria-label names it, and aria-current="page" identifies the current link. A list is optional, though it is useful when the links form a collection. Links remain links rather than buttons, and separate navigation regions need distinct names.',
+        da: 'nav markerer et større navigationsområde; aria-label giver det et navn, og aria-current="page" angiver det aktuelle link. En liste er valgfri, men nyttig når linkene udgør en samling. Links forbliver links og bliver ikke knapper, og forskellige navigationsområder skal have forskellige navne.',
+      },
     }),
+
     b.bug({
       slug: 'current-page-missing',
       section: '`nav`',
@@ -189,8 +278,8 @@ export const pool: NotePool = {
       slug: 'section-naming',
       section: '`section` and `article`',
       prompt: {
-        en: 'The library news section has `<h2 id="news-heading">Library news</h2>` and needs an accessible name. Which `section` start tag names it from the heading?',
-        da: 'Nyhedssektionen har `<h2 id="news-heading">Library news</h2>` og skal have et tilgængeligt navn. Hvilken `section`-starttag navngiver sektionen ud fra overskriften?',
+        en: 'The library news section has `<h2 id="news-heading">Library news</h2>` and should reuse that visible heading as its accessible name. Which `section` start tag does that?',
+        da: 'Nyhedssektionen har `<h2 id="news-heading">Library news</h2>` og skal genbruge den synlige overskrift som sit tilgængelige navn. Hvilken `section`-starttag gør det?',
       },
       options: [
         { en: '`<section aria-labelledby="news-heading">`', da: '`<section aria-labelledby="news-heading">`' },
@@ -204,7 +293,7 @@ export const pool: NotePool = {
         da: '`aria-labelledby` peger på overskriftens id og tager sektionens tilgængelige navn derfra, så sektionen fremstår som et navngivet område. `aria-label` ville skabe et ekstra, separat navn, der kan komme til at afvige fra den synlige overskrift, og en bar `role="region"` giver slet intet navn.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'article-contains-section',
       section: '`section` and `article`',
       prompt: {
@@ -222,8 +311,30 @@ export const pool: NotePool = {
         en: 'A section may contain articles and an article may contain sections. The parts belong to the same story, so the story stays one `article` with `section` children.',
         da: 'En sektion kan indeholde artikler, og en artikel kan indeholde sektioner. Delene hører til samme historie, så historien forbliver én `article` med `section`-børn.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'article-contains-section.v2',
+      section: '`section` and `article`',
+      prompt: {
+        en: 'Which statement about the structure of this news story is correct?',
+        da: 'Hvilket udsagn om strukturen i denne nyhedshistorie er korrekt?',
+      },
+      code: '<article>\n    <h1>Longer opening hours</h1>\n    <p>The library now opens at 08:00.</p>\n    <section>\n        <h2>Background</h2>\n        <p>The change follows the summer survey.</p>\n    </section>\n    <section>\n        <h2>Conclusion</h2>\n        <p>The new hours start in June.</p>\n    </section>\n</article>',
+      language: 'html',
+      options: [
+        { en: 'An article may contain sections for its parts.', da: 'En article kan indeholde sections til sine dele.' },
+        { en: 'An article may only contain paragraphs, never sections.', da: 'En article må kun indeholde afsnit, aldrig sections.' },
+        { en: 'A section must contain the article, never the other way round.', da: 'En section skal indeholde artiklen, aldrig omvendt.' },
+        { en: 'Each section should be a separate article because it has a heading.', da: 'Hver section bør være en separat article, fordi den har en overskrift.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The parts belong to the same story, so one article contains sections for background and conclusion. A heading does not by itself make a part an independent article.',
+        da: 'Delene hører til samme historie, så én article indeholder sections til baggrund og konklusion. En overskrift gør ikke i sig selv en del til en selvstændig article.',
+      },
     }),
-    b.matrix({
+
+    { ...b.matrix({
       slug: 'section-article-facts',
       section: '`section` and `article`',
       prompt: {
@@ -241,10 +352,33 @@ export const pool: NotePool = {
         en: 'Sections and articles nest in both directions and a section normally has a heading. Layout-only wrappers do not need to become landmarks; that is what `div` is for.',
         da: 'Sektioner og artikler kan indlejres i begge retninger, og en sektion har normalt en overskrift. Wrappere, der kun bruges til layout, behøver ikke blive landmarks; det er netop, hvad `div` er til.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'section-article-facts.v2',
+      section: '`section` and `article`',
+      prompt: {
+        en: 'The page uses the section and article below. Which statements are correct? Select all that apply.',
+        da: 'Siden bruger section og article nedenfor. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<section aria-labelledby="news-heading">\n    <h2 id="news-heading">Library news</h2>\n    <article>\n        <h3>Longer opening hours</h3>\n        <p>The library now opens at 08:00.</p>\n    </article>\n</section>',
+      language: 'html',
+      options: [
+        { en: 'The section groups content around a theme.', da: 'Section grupperer indhold omkring et tema.' },
+        { en: 'The article is self-contained and could make sense on its own.', da: 'Artiklen er selvstændig og giver mening alene.' },
+        { en: 'The section contains the article.', da: 'Section indeholder artiklen.' },
+        { en: 'Every wrapper on the page should become a landmark.', da: 'Hver wrapper på siden bør blive et landmark.' },
+        { en: 'A layout-only container should be a div.', da: 'En container, der kun bruges til layout, bør være en div.' },
+      ],
+      answers: [0, 1, 2, 4],
+      explanation: {
+        en: 'The section groups the news theme around a heading, and the article is a self-contained story inside it. Layout-only wrappers do not need to become landmarks; that is what div is for.',
+        da: 'Section grupperer nyhedstemaet omkring en overskrift, og artiklen er en selvstændig historie inde i den. Wrappere, der kun bruges til layout, behøver ikke blive landmarks; det er netop, hvad div er til.',
+      },
     }),
 
+
     // `aside`
-    b.single({
+    { ...b.single({
       slug: 'aside-meaning',
       section: '`aside`',
       prompt: {
@@ -262,7 +396,29 @@ export const pool: NotePool = {
         en: 'An aside is related to its surroundings but separate from the main flow. It does not mean “the right-hand column”; CSS decides where it appears.',
         da: 'En aside er relateret til omgivelserne men adskilt fra hovedforløbet. Det betyder ikke “den højre kolonne”; CSS bestemmer, hvor den vises.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'aside-meaning.v2',
+      section: '`aside`',
+      prompt: {
+        en: 'The related-reading panel is useful background but not part of the article\'s main message. Which element should replace the div?',
+        da: 'Panelet med relateret læsning er nyttig baggrund, men ikke en del af artiklens hovedbudskab. Hvilket element bør erstatte div?',
+      },
+      code: '<article>\n    <h1>Longer opening hours</h1>\n    <p>The library now opens at 08:00.</p>\n    <div class="related">\n        <h2>Related reading</h2>\n        <p>How the summer survey shaped the decision.</p>\n    </div>\n</article>',
+      language: 'html',
+      options: [
+        { en: '<aside>', da: '<aside>' },
+        { en: '<main>', da: '<main>' },
+        { en: '<footer>', da: '<footer>' },
+        { en: '<nav>', da: '<nav>' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'Use aside for related information that is separate from the main flow. main is the page\'s unique content, footer closes the page or article, and nav is for navigation.',
+        da: 'Brug aside til relateret information, der er adskilt fra hovedforløbet. Main er sidens unikke indhold, footer afslutter siden eller artiklen, og nav er til navigation.',
+      },
     }),
+
     b.single({
       slug: 'getting-here-aside',
       section: '`aside`',
@@ -282,7 +438,7 @@ export const pool: NotePool = {
         da: 'Brug aside til relaterede oplysninger, du kan læse uafhængigt af åbningstiderne. Elementet kan stå i sidens main-område; CSS bestemmer, hvor det vises.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'aside-placement',
       section: '`aside`',
       prompt: {
@@ -299,10 +455,33 @@ export const pool: NotePool = {
         en: 'An aside is related but separate, and its placement is a CSS decision. Nothing about the element forces a right-hand column.',
         da: 'En aside er relateret men adskilt, og placeringen er en CSS-beslutning. Intet ved elementet tvinger en højre kolonne.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'aside-placement.v2',
+      section: '`aside`',
+      prompt: {
+        en: 'The page uses the aside and CSS below. Which statements are correct? Select all that apply.',
+        da: 'Siden bruger aside og CSS\'en nedenfor. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<style>\n    main { display: grid; grid-template-columns: 2fr 1fr; }\n    aside { grid-column: 2; }\n</style>\n<main>\n    <h1>Opening hours</h1>\n    <p>Monday to Friday, 09:00–18:00.</p>\n    <aside aria-labelledby="travel-heading">\n        <h2 id="travel-heading">Getting here</h2>\n        <p>The nearest bus stop is Library Square.</p>\n    </aside>\n</main>',
+      language: 'html',
+      options: [
+        { en: 'The aside is related to the page content.', da: 'Asiden er relateret til sidens indhold.' },
+        { en: 'CSS places the aside in the second column.', da: 'CSS placerer asiden i den anden kolonne.' },
+        { en: 'aside guarantees a right-hand column without CSS.', da: 'Aside garanterer en højre kolonne uden CSS.' },
+        { en: 'The aside can be skipped without losing the main opening-hours message.', da: 'Asiden kan springes over uden at miste åbningstidernes hovedbudskab.' },
+        { en: 'The aside is the page\'s main content region.', da: 'Asiden er sidens primære indholdsområde.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'The aside is related background, and the CSS grid places it in the second column. Nothing about aside forces a right-hand column, and the main opening-hours message remains in main without it.',
+        da: 'Asiden er relateret baggrund, og CSS-griden placerer den i den anden kolonne. Intet ved aside tvinger en højre kolonne, og åbningstidernes hovedbudskab står stadig i main uden den.',
+      },
     }),
 
+
     // `div` and `span`
-    b.single({
+    { ...b.single({
       slug: 'div-versus-span-display',
       section: '`div` and `span`',
       prompt: {
@@ -320,7 +499,29 @@ export const pool: NotePool = {
         en: 'Neither element adds special content meaning; their default display differs, with `div` block-level and `span` inline. `span` is not restricted to paragraphs.',
         da: 'Ingen af elementerne tilføjer særlig indholdsmæssig betydning; deres standardvisning er forskellig, med `div` som block-level og `span` som inline. `span` er ikke begrænset til afsnit.',
       },
+    }), retired: true },
+    b.single({
+      slug: 'div-versus-span-display.v2',
+      section: '`div` and `span`',
+      prompt: {
+        en: 'What is wrong with this markup?',
+        da: 'Hvad er der galt med denne markup?',
+      },
+      code: '<p>Status: <div class="badge">Open</div> until 18:00.</p>',
+      language: 'html',
+      options: [
+        { en: 'div is block-level and cannot sit inside p; the parser closes the paragraph before it.', da: 'div er block-level og må ikke stå inde i p; parseren afslutter afsnittet før den.' },
+        { en: 'span should be used because div carries more meaning than p.', da: 'Span bør bruges, fordi div bærer mere betydning end p.' },
+        { en: 'div is inline and therefore disappears inside p.', da: 'Div er inline og forsvinder derfor inde i p.' },
+        { en: 'Nothing; div and span are interchangeable inside p.', da: 'Intet; div og span kan bruges frit om hinanden inde i p.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A p element contains phrasing content, while div is block-level flow content. The parser closes the p before the div, so the badge breaks the sentence. Use span for an inline badge.',
+        da: 'Et p-element indeholder phrasing-indhold, mens div er block-level flow-indhold. Parseren afslutter p før div, så badge-elementet bryder sætningen. Brug span til en inline-badge.',
+      },
     }),
+
     b.single({
       slug: 'badge-span',
       section: '`div` and `span`',
@@ -359,7 +560,7 @@ export const pool: NotePool = {
         da: 'En rolle beskriver, hvad et element er, men tilføjer ikke adfærd. En rigtig `button` giver allerede tastaturaktivering og fokus; en `div` med en rolle gør ikke.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'meaningless-elements',
       section: '`div` and `span`',
       prompt: {
@@ -378,7 +579,30 @@ export const pool: NotePool = {
         en: '`div` and `span` are generic grouping elements, block-level and inline respectively, for when nothing more meaningful fits. CSS display does not change meaning, and a headed thematic group belongs in `section`.',
         da: '`div` og `span` er generiske grupperingselementer, henholdsvis block-level og inline, til når intet mere meningsfuldt passer. CSS-display ændrer ikke betydningen, og en temagruppe med overskrift hører i `section`.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'meaningless-elements.v2',
+      section: '`div` and `span`',
+      prompt: {
+        en: 'The page uses the div and span below. Which statements are correct? Select all that apply.',
+        da: 'Siden bruger div og span nedenfor. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<div class="notice">\n    <p><span class="badge">New</span> Saturday opening starts in June.</p>\n</div>',
+      language: 'html',
+      options: [
+        { en: 'They add no special content meaning.', da: 'De tilføjer ingen særlig indholdsmæssig betydning.' },
+        { en: 'They are for grouping or styling when no more meaningful element fits.', da: 'De er til gruppering eller styling, når intet mere meningsfuldt element passer.' },
+        { en: 'Changing CSS display changes their semantics.', da: 'At ændre CSS-display ændrer deres semantik.' },
+        { en: 'The span is inline by default.', da: 'Span er inline som standard.' },
+        { en: 'The div should be replaced by section because it contains a paragraph.', da: 'Div bør erstattes af section, fordi den indeholder et afsnit.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'div and span are generic grouping elements with no special content meaning; div is block-level and span is inline by default. CSS display does not change semantics, and containing a paragraph does not make a wrapper a section.',
+        da: 'div og span er generiske grupperingselementer uden særlig indholdsmæssig betydning; div er block-level, og span er inline som standard. CSS-display ændrer ikke semantikken, og det gør ikke en wrapper til en section, at den indeholder et afsnit.',
+      },
     }),
+
 
     // Headings and reading order
     { ...b.tokens({
@@ -413,7 +637,8 @@ export const pool: NotePool = {
         da: 'Brug h1 til sidens hovedoverskrift. Opening hours bruger h2, så underafsnittet Holiday hours får en h3-overskrift.',
       },
     }),
-    b.single({
+    // Retired: covered by library-heading-levels and heading-practice.v2.
+    { ...b.single({
       slug: 'section-heading-level',
       section: 'Headings and reading order',
       prompt: {
@@ -431,7 +656,7 @@ export const pool: NotePool = {
         en: 'The subsection sits one level below its `h2` section, so it is an `h3`. A `section` element does not restart the heading count, so `h1` or `h2` would misrepresent the structure.',
         da: 'Undersektionen ligger et niveau under sin `h2`-sektion, så den er en `h3`. Et `section`-element starter ikke overskriftsniveauet forfra, så `h1` eller `h2` ville give en forkert struktur.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'source-order-reflow',
       section: 'Headings and reading order',
@@ -451,7 +676,7 @@ export const pool: NotePool = {
         da: 'Placér overskrifter, indhold og kontroller i en rækkefølge i kildekoden, der giver mening i sig selv. CSS kan flytte sidepanelet uden at ændre den rækkefølge, en skærmlæser eller tastaturbruger møder.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'heading-practice',
       section: 'Headings and reading order',
       prompt: {
@@ -468,6 +693,29 @@ export const pool: NotePool = {
         en: 'One `h1` introduces the page, with `h2` for main sections and `h3` for subsections. A `section` does not reset the level, and the source should stay meaningful regardless of the visual layout.',
         da: 'Én `h1` introducerer siden, med `h2` til hovedsektioner og `h3` til undersektioner. En `section` nulstiller ikke niveauet, og kilden bør give mening uafhængigt af det visuelle layout.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'heading-practice.v2',
+      section: 'Headings and reading order',
+      prompt: {
+        en: 'The library page uses the outline below. Which statements about headings and reading order are correct? Select all that apply.',
+        da: 'Bibliotekssiden bruger overskriftsstrukturen nedenfor. Hvilke udsagn om overskrifter og læserækkefølge er korrekte? Vælg alle, der passer.',
+      },
+      code: '<h1>City Library</h1>\n<h2>Opening hours</h2>\n<h3>Holiday hours</h3>\n<h2>Contact</h2>',
+      language: 'html',
+      options: [
+        { en: 'One h1 introduces the page.', da: 'Én h1 introducerer siden.' },
+        { en: 'A new section resets heading levels to h1.', da: 'En ny section nulstiller overskriftsniveauerne til h1.' },
+        { en: 'Holiday hours is a subsection of Opening hours.', da: 'Holiday hours er et underafsnit til Opening hours.' },
+        { en: 'Contact is a main section at the same level as Opening hours.', da: 'Contact er et hovedafsnit på samme niveau som Opening hours.' },
+        { en: 'Visual positioning should decide the source order.', da: 'Visuel placering bør bestemme kildeordenen.' },
+      ],
+      answers: [0, 2, 3],
+      explanation: {
+        en: 'The h1 introduces the page, the h2 headings are main sections, and Holiday hours is an h3 subsection of Opening hours. A section does not reset the heading level, and the source order should remain meaningful regardless of the visual layout.',
+        da: 'H1 introducerer siden, h2-overskrifterne er hovedafsnit, og Holiday hours er en h3-undersektion til Opening hours. En section nulstiller ikke overskriftsniveauet, og kildeordenen bør give mening uafhængigt af det visuelle layout.',
+      },
     }),
+
   ],
 };

@@ -1,8 +1,10 @@
 import { poolBuilder } from '../builders';
+import type { Question } from '../../../domain/types';
 import type { NotePool } from '../types';
 
 const noteId = 'web.js.29-timing-functions';
 const b = poolBuilder('web1', noteId, ['web1.js-dates-regex-timers']);
+const retire = (question: Question): Question => ({ ...question, retired: true });
 
 export const pool: NotePool = {
   noteId,
@@ -34,8 +36,8 @@ export const pool: NotePool = {
       slug: 'passed-call-runs-now',
       section: '`setTimeout()`',
       prompt: {
-        en: 'The draft should be saved 500 ms after the change. What does this line actually do?',
-        da: 'Kladden skal gemmes 500 ms efter ændringen. Hvad gør denne linje i virkeligheden?',
+        en: 'The draft should be saved 500 ms after the change. Assume saveDraft is defined and returns a value. What does this line actually do?',
+        da: 'Kladden skal gemmes 500 ms efter ændringen. Antag, at saveDraft er defineret og returnerer en værdi. Hvad gør denne linje i virkeligheden?',
       },
       code: 'setTimeout(saveDraft(), 500);',
       options: [
@@ -159,7 +161,7 @@ export const pool: NotePool = {
         da: 'Intervallet logger 1, 2 og 3; når count er 3, annullerer det sig selv, så intet mere gentages.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'stop-the-interval',
       section: '`setInterval()`',
       prompt: {
@@ -176,6 +178,26 @@ export const pool: NotePool = {
       explanation: {
         en: '`clearInterval(tickerId)` is the conventional match for `setInterval()`. The two browser cancellation functions share timer IDs, so match the function names to show which kind of timer you are stopping.',
         da: '`clearInterval(tickerId)` er det normale modstykke til `setInterval()`. De to stopfunktioner i browseren deler timer-id’er. Når navnene svarer til hinanden, kan læseren se, hvilken slags timer du stopper.',
+      },
+    })),
+    b.single({
+      slug: 'stop-the-interval.v2',
+      section: '`setInterval()`',
+      prompt: {
+        en: 'What is logged during the next three seconds?',
+        da: 'Hvad bliver logget i de næste tre sekunder?',
+      },
+      code: 'const tickerId = setInterval(() => {\n    console.log("tick");\n}, 1000);\n\nclearInterval(tickerId);',
+      options: [
+        { en: 'Nothing', da: 'Intet' },
+        { en: '`tick` once, after one second', da: '`tick` én gang efter et sekund' },
+        { en: '`tick` three times, once per second', da: '`tick` tre gange, én gang i sekundet' },
+        { en: '`tick` forever, once per second', da: '`tick` for evigt, én gang i sekundet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`setInterval` schedules the first callback after 1000 ms, but `clearInterval(tickerId)` runs synchronously before that time. The pending interval is cancelled, so nothing is logged; no later repetition is scheduled either.',
+        da: '`setInterval` planlægger det første tilbagekald efter 1000 ms, men `clearInterval(tickerId)` kører synkront før det. Det ventende interval annulleres, så der logges intet; der planlægges heller ingen senere gentagelse.',
       },
     }),
     b.single({
@@ -252,7 +274,7 @@ export const pool: NotePool = {
         da: 'En forsinkelse er en planlægningstærskel, ikke et præcist kørselstidspunkt; optaget JavaScript, begrænsning af baggrundsfaner og strømbesparelse kan få tilbagekaldet til at køre senere.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'nested-timer-clamp',
       section: 'Delay thresholds',
       prompt: {
@@ -273,7 +295,7 @@ export const pool: NotePool = {
         en: 'Browsers clamp deeply nested short timers to a minimum delay, commonly 4 ms after the nesting threshold; background tabs can face much stronger throttling.',
         da: 'Browsere begrænser dybt indlejrede korte timere til en mindste forsinkelse, typisk 4 ms efter tærsklen for indlejring; baggrundsfaner kan blive udsat for meget kraftigere begrænsning.',
       },
-    }),
+    })),
     b.match({
       slug: 'choose-the-timing-tool',
       section: 'Delay thresholds',

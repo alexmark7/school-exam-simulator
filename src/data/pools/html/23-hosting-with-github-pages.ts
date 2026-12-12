@@ -12,8 +12,8 @@ export const pool: NotePool = {
       slug: 'pages-serves-static',
       section: 'Publishing a Branch',
       prompt: {
-        en: 'What does GitHub Pages serve?',
-        da: 'Hvad serverer GitHub Pages?',
+        en: 'A student pushes `index.html`, `css/style.css` and `app.js` to a GitHub repository and enables Pages for the repository root. What does GitHub Pages serve from that deployment?',
+        da: 'En studerende sender `index.html`, `css/style.css` og `app.js` til et GitHub-repository og aktiverer Pages for repositoryets rod. Hvad serverer GitHub Pages fra den udrulning?',
       },
       options: [
         { en: 'Static website files from a GitHub repository.', da: 'Statiske webfiler fra et GitHub-repository.' },
@@ -23,16 +23,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'GitHub Pages serves static website files from a GitHub repository: HTML, CSS, JavaScript and assets. It does not run a custom backend for storing accounts or processing a login form.',
-        da: 'GitHub Pages serverer statiske webfiler fra et GitHub-repository: HTML, CSS, JavaScript og andre filer. Den kører ikke en egen backend til at gemme konti eller behandle en log ind-formular.',
+        en: 'Pages serves the static files in the selected branch and folder: the HTML, CSS, JavaScript and assets. It does not run a database or a custom backend, and it does not compile Markdown on request.',
+        da: 'Pages serverer de statiske filer i den valgte branch og mappe: HTML, CSS, JavaScript og ressourcer. Den kører hverken en database eller en egen backend og kompilerer ikke Markdown ved anmodning.',
       },
     }),
     b.single({
       slug: 'settings-pages-source',
       section: 'Publishing a Branch',
       prompt: {
-        en: 'Where are the branch and folder for a simple deployment selected?',
-        da: 'Hvor vælges branch og mappe til en simpel udrulning?',
+        en: 'A student wants a simple deployment from the main branch root. Where are the branch and folder selected?',
+        da: 'En studerende vil lave en simpel udrulning fra main-branchens rod. Hvor vælges branch og mappe?',
       },
       options: [
         { en: 'Settings → Pages', da: 'Settings → Pages' },
@@ -42,8 +42,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A simple deployment uses a branch and folder selected in Settings → Pages, for example main with / (root).',
-        da: 'En simpel udrulning bruger en branch og mappe, der vælges i Settings → Pages, for eksempel main med / (root).',
+        en: 'The student selects the branch and folder in Settings → Pages; for an index.html at the repository root, main with / (root) is the simple source.',
+        da: 'Den studerende vælger branch og mappe i Settings → Pages; for en index.html i repositoryets rod er main med / (root) den simple kilde.',
       },
     }),
     b.single({
@@ -107,8 +107,8 @@ export const pool: NotePool = {
       slug: 'deployment-source-parts',
       section: 'Publishing a Branch',
       prompt: {
-        en: 'Match each piece of the deployment to its role.',
-        da: 'Match hver del af udrulningen med dens rolle.',
+        en: 'A student compares a simple Pages deployment with a build-based one. Match each piece to its role.',
+        da: 'En studerende sammenligner en simpel Pages-udrulning med en build-baseret. Match hver del med dens rolle.',
       },
       pairs: [
         [{ code: 'Settings → Pages' }, { en: 'Where the branch and folder are chosen.', da: 'Hvor branch og mappe vælges.' }],
@@ -124,8 +124,8 @@ export const pool: NotePool = {
       slug: 'pages-facts',
       section: 'Publishing a Branch',
       prompt: {
-        en: 'Is each statement about GitHub Pages true or false?',
-        da: 'Er hvert udsagn om GitHub Pages sandt eller falsk?',
+        en: 'A student deploys a repository with `index.html` and a CSS file from the `main` branch. Is each statement about GitHub Pages true or false?',
+        da: 'En studerende udgiver et repository med `index.html` og en CSS-fil fra `main`-branchen. Er hvert udsagn om GitHub Pages sandt eller falsk?',
       },
       rows: [
         [{ en: 'GitHub Pages runs a custom backend for storing accounts.', da: 'GitHub Pages kører en egen backend til at gemme konti.' }, 1],
@@ -134,8 +134,8 @@ export const pool: NotePool = {
         [{ en: 'Sites that need a build step can deploy with GitHub Actions.', da: 'Sites, der behøver et byggetrin, kan udrulles med GitHub Actions.' }, 0],
       ],
       explanation: {
-        en: 'Pages serves files; it runs no custom backend. Any selected branch can be the deployment source — main is just the common choice — and GitHub Actions covers sites that need a build.',
-        da: 'Pages serverer filer; den kører ingen egen backend. Enhver valgt branch kan være udrulningskilde — main er blot det almindelige valg — og GitHub Actions dækker sites, der skal bygges.',
+        en: 'The deployed site is served as files: Pages runs no custom backend. Any selected branch can be the deployment source — main is just the common choice — and GitHub Actions covers sites that need a build.',
+        da: 'Det udgivne site serveres som filer: Pages kører ingen egen backend. Enhver valgt branch kan være udrulningskilde — main er blot det almindelige valg — og GitHub Actions dækker sites, der skal bygges.',
       },
     }),
 
@@ -299,8 +299,8 @@ export const pool: NotePool = {
       slug: 'other-hosts',
       section: 'Static Hosting Alternatives',
       prompt: {
-        en: 'What do other static hosts have in common with GitHub Pages for the class site?',
-        da: 'Hvad har andre tjenester til hosting af statiske websteder til fælles med GitHub Pages, når klassen udgiver sit websted?',
+        en: 'The class considers moving its static site from GitHub Pages to another static host. What do the hosts have in common for that site?',
+        da: 'Klassen overvejer at flytte sit statiske site fra GitHub Pages til en anden statisk hostingtjeneste. Hvad har tjenesterne til fælles for det site?',
       },
       options: [
         { en: 'They can serve the same static files.', da: 'De kan servere de samme statiske filer.' },
@@ -310,8 +310,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Other static hosts can serve the same files. None of them automatically supplies the server-side functionality a static form might need.',
-        da: 'Andre statiske hosts kan servere de samme filer. Ingen af dem leverer automatisk den funktionalitet på serveren, en statisk formular måtte mangle.',
+        en: 'Another static host can serve the same files. None of them automatically supplies the server-side functionality a static form might need.',
+        da: 'En anden statisk host kan servere de samme filer. Ingen af dem leverer automatisk den funktionalitet på serveren, en statisk formular måtte mangle.',
       },
     }),
     b.categorise({

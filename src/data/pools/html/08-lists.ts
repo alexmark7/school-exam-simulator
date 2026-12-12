@@ -51,7 +51,7 @@ export const pool: NotePool = {
         da: 'Placeringerne er en del af rangeringen, så brug ol. Hvis du skriver tallene i en ul, er listen stadig uordnet i HTML, selv om læserne kan læse tallene som tekst.',
       },
     }),
-    b.multi({
+    { ...b.multi({
       slug: 'list-choice-statements',
       section: 'Ordered lists',
       prompt: {
@@ -73,7 +73,30 @@ export const pool: NotePool = {
         en: 'Use ol when the order changes the meaning, as in instructions or rankings. Use ul when the order does not matter. Both use li for each item.',
         da: 'Brug ol, når rækkefølgen ændrer betydningen, fx i en vejledning eller rangliste. Brug ul, når rækkefølgen er uden betydning. Begge bruger li til hvert punkt.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'list-choice-statements.v2',
+      section: 'Ordered lists',
+      prompt: {
+        en: 'The page shows a recipe step list and an ingredient list. Which statements about the two lists are correct? Select all that apply.',
+        da: 'Siden viser en trinliste til en opskrift og en ingrediensliste. Hvilke udsagn om de to lister er korrekte? Vælg alle, der passer.',
+      },
+      code: '<ol>\n    <li>Boil the water.</li>\n    <li>Add the pasta.</li>\n</ol>\n<ul>\n    <li>Salt</li>\n    <li>Pepper</li>\n</ul>',
+      language: 'html',
+      options: [
+        { en: 'The first list is ordered because the steps must be followed in sequence.', da: 'Den første liste er ordnet, fordi trinene skal følges i rækkefølge.' },
+        { en: 'The second list is unordered because the ingredients\' order does not change the meaning.', da: 'Den anden liste er uordnet, fordi ingrediensernes rækkefølge ikke ændrer betydningen.' },
+        { en: 'The second list should be an ol because its items could be numbered.', da: 'Den anden liste bør være en ol, fordi punkterne kan nummereres.' },
+        { en: 'Both lists use li for their items.', da: 'Begge lister bruger li til deres punkter.' },
+        { en: 'The first list should be a ul because it appears before the ingredients.', da: 'Den første liste bør være en ul, fordi den står før ingredienserne.' },
+      ],
+      answers: [0, 1, 3],
+      explanation: {
+        en: 'The recipe steps form a sequence, so they use ol; the ingredient order is irrelevant, so they use ul. Both use li, and the ability to number an item does not make a list ordered.',
+        da: 'Opskriftens trin udgør en rækkefølge og bruger derfor ol; ingrediensernes rækkefølge er uden betydning og bruger derfor ul. Begge bruger li, og muligheden for at nummerere et punkt gør ikke listen ordnet.',
+      },
     }),
+
 
     // Numbering
     b.single({
@@ -118,7 +141,7 @@ export const pool: NotePool = {
         da: 'Med reversed og uden start-værdi begynder nummereringen ved antallet af punkter: 3, 2, 1. Bronze står stadig først, fordi reversed ændrer numrene, ikke rækkefølgen.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'numbering-attributes',
       section: 'Numbering',
       prompt: {
@@ -136,7 +159,30 @@ export const pool: NotePool = {
         en: '`start`, `reversed` and `value` all affect numbering. `type` changes only the marker style, such as letters or Roman numerals, and CSS `list-style-type` only presents the marker; neither changes the list into a `ul`.',
         da: '`start`, `reversed` og `value` påvirker alle nummereringen. `type` ændrer kun markørens stil, for eksempel bogstaver eller romertal, og CSS `list-style-type` styrer kun markørens udseende; ingen af dem gør listen til en `ul`.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'numbering-attributes.v2',
+      section: 'Numbering',
+      prompt: {
+        en: 'The list below uses start and reversed. Which statements about the numbering are correct? Select all that apply.',
+        da: 'Listen nedenfor bruger start og reversed. Hvilke udsagn om nummereringen er korrekte? Vælg alle, der passer.',
+      },
+      code: '<ol reversed start="5">\n    <li>Bronze</li>\n    <li>Silver</li>\n    <li>Gold</li>\n</ol>',
+      language: 'html',
+      options: [
+        { en: 'The first item is numbered 5.', da: 'Det første punkt er nummer 5.' },
+        { en: 'The second item is numbered 4.', da: 'Det andet punkt er nummer 4.' },
+        { en: 'The third item is numbered 3.', da: 'Det tredje punkt er nummer 3.' },
+        { en: '`type="a"` would change the list into a ul.', da: '`type="a"` ville gøre listen til en ul.' },
+        { en: 'CSS `list-style-type` decides whether the list is ordered.', da: 'CSS `list-style-type` afgør, om listen er ordnet.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'start="5" sets the first number, and reversed counts down from it: 5, 4, 3. type and list-style-type change only the marker style, not whether the list is ordered.',
+        da: 'start="5" sætter det første tal, og reversed tæller ned derfra: 5, 4, 3. type og list-style-type ændrer kun markørens stil, ikke om listen er ordnet.',
+      },
     }),
+
     b.typed({
       slug: 'value-resets-numbering',
       section: 'Numbering',
@@ -189,7 +235,7 @@ export const pool: NotePool = {
         da: 'Separate punkter er separate `li`-elementer, ikke `br` inde i ét punkt. Linje 2 skal blive til tre `li`-elementer, så hver dagligvare er sit eget listepunkt.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'nested-list-rules',
       section: 'Nested lists',
       prompt: {
@@ -206,10 +252,33 @@ export const pool: NotePool = {
         en: 'A nested list is content of its parent item, and an item may hold paragraphs and other content. `br` does not create list items, and a list placed between items is outside every item.',
         da: 'En indlejret liste er indhold i sit overordnede punkt, og et punkt kan indeholde afsnit og andet indhold. `br` opretter ikke listepunkter, og en liste mellem punkterne står uden for alle punkter.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'nested-list-rules.v2',
+      section: 'Nested lists',
+      prompt: {
+        en: 'The list below nests a ul inside an ol. Which statements about the structure are correct? Select all that apply.',
+        da: 'Listen nedenfor indlejrer en ul i en ol. Hvilke udsagn om strukturen er korrekte? Vælg alle, der passer.',
+      },
+      code: '<ol>\n    <li>\n        Prepare the ingredients.\n        <ul>\n            <li>Chop the garlic.</li>\n            <li>Dice the pepper.</li>\n        </ul>\n    </li>\n    <li>Cook everything.</li>\n</ol>',
+      language: 'html',
+      options: [
+        { en: 'The nested ul is inside the first li.', da: 'Den indlejrede ul ligger inde i det første li.' },
+        { en: 'The nested ul is a sibling of the first li.', da: 'Den indlejrede ul er et søskende-element til det første li.' },
+        { en: 'The nested list belongs to the “Prepare the ingredients” step.', da: 'Den indlejrede liste hører til trinnet “Prepare the ingredients”.' },
+        { en: 'The nested list items should be simulated with br.', da: 'De indlejrede listepunkter bør simuleres med br.' },
+        { en: 'An li may contain paragraphs as well as text.', da: 'Et li kan indeholde både afsnit og tekst.' },
+      ],
+      answers: [0, 2, 4],
+      explanation: {
+        en: 'The nested ul is content of the first li and belongs to its step. A ul placed directly between the outer li elements would be a child of the outer ol instead. br does not create list items, and an li may hold paragraphs and other content.',
+        da: 'Den indlejrede ul er indhold i det første li og hører til dets trin. En ul placeret direkte mellem de ydre li-elementer ville være barn af den ydre ol i stedet. br opretter ikke listepunkter, og et li kan indeholde afsnit og andet indhold.',
+      },
     }),
 
+
     // Description lists
-    b.match({
+    { ...b.match({
       slug: 'description-list-parts',
       section: 'Description lists',
       prompt: {
@@ -225,7 +294,23 @@ export const pool: NotePool = {
         en: '`dl` wraps the whole description list, `dt` holds the term or name, and `dd` holds its description or value.',
         da: '`dl` omslutter hele beskrivelseslisten, `dt` indeholder termen eller navnet, og `dd` indeholder dens beskrivelse eller værdi.',
       },
+    }), retired: true },
+    b.bug({
+      slug: 'description-list-parts.v2',
+      section: 'Description lists',
+      prompt: {
+        en: 'The glossary should pair each term with its definition. Mark the line that uses the wrong element.',
+        da: 'Ordlisten skal knytte hver term til sin definition. Markér den linje, der bruger det forkerte element.',
+      },
+      code: '<dl>\n    <dt>HTML</dt>\n    <dd>Describes the structure and meaning of web content.</dd>\n    <dt>CSS</dt>\n    <dt>Controls presentation and layout.</dt>\n</dl>',
+      line: 5,
+      language: 'html',
+      explanation: {
+        en: 'dt holds the term and dd holds its description. The CSS definition on line 5 is another dt, so it is marked as a second term instead of the description of CSS. Change it to <dd>Controls presentation and layout.</dd>.',
+        da: 'dt indeholder termen, og dd indeholder beskrivelsen. CSS-definitionen på linje 5 er endnu et dt, så den markeres som en ekstra term i stedet for som beskrivelsen af CSS. Ret den til <dd>Controls presentation and layout.</dd>.',
+      },
     }),
+
     b.single({
       slug: 'glossary-choice',
       section: 'Description lists',
@@ -245,7 +330,7 @@ export const pool: NotePool = {
         da: 'En ordliste er et egentligt navn/værdi-forhold, og det er netop, hvad `dl` udtrykker. `ul` og `ol` grupperer blot punkter, og `p` forbinder ikke en term med dens definition.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'description-grouping',
       section: 'Description lists',
       prompt: {
@@ -262,10 +347,34 @@ export const pool: NotePool = {
         en: 'A term may have several descriptions, and several terms may share one. `dl` is for real name/value relationships, not for indentation or as a substitute for headings.',
         da: 'En term kan have flere beskrivelser, og flere termer kan dele én. `dl` er til egentlige navn/værdi-forhold, ikke til indrykning eller som erstatning for overskrifter.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'description-grouping.v2',
+      section: 'Description lists',
+      prompt: {
+        en: 'The glossary below uses a description list. Which statements about the groupings are correct? Select all that apply.',
+        da: 'Ordlisten nedenfor bruger en beskrivelsesliste. Hvilke udsagn om grupperingerne er korrekte? Vælg alle, der passer.',
+      },
+      code: '<dl>\n    <dt>HTML</dt>\n    <dd>Describes the structure and meaning of web content.</dd>\n    <dd>Uses elements and attributes.</dd>\n    <dt>CSS</dt>\n    <dt>Stylesheets</dt>\n    <dd>Controls presentation and layout.</dd>\n</dl>',
+      language: 'html',
+      options: [
+        { en: 'HTML has two descriptions.', da: 'HTML har to beskrivelser.' },
+        { en: 'CSS and Stylesheets share one description.', da: 'CSS og Stylesheets deler én beskrivelse.' },
+        { en: 'dl is a good way to indent arbitrary content.', da: 'dl er god til at indrykke vilkårligt indhold.' },
+        { en: 'dl can replace headings for section titles.', da: 'dl kan erstatte overskrifter for afsnitstitler.' },
+        { en: 'A dt can have several dd elements.', da: 'En dt kan have flere dd-elementer.' },
+      ],
+      answers: [0, 1, 4],
+      explanation: {
+        en: 'The first dt (HTML) is followed by two dd elements, and the two dt elements CSS and Stylesheets share the final dd. A description list is for real name/value relationships, not indentation or a replacement for headings.',
+        da: 'Den første dt (HTML) følges af to dd-elementer, og de to dt-elementer CSS og Stylesheets deler den sidste dd. En beskrivelsesliste er til egentlige navn/værdi-forhold, ikke indrykning eller erstatning for overskrifter.',
+      },
     }),
 
+
     // Navigation and marker styling
-    b.single({
+    // Retired: duplicate nav-naming scenario; 12-document-structuring.two-nav-regions.v2 keeps it.
+    { ...b.single({
       slug: 'distinct-nav-names',
       section: 'Navigation and marker styling',
       prompt: {
@@ -283,8 +392,9 @@ export const pool: NotePool = {
         en: 'Different navigation regions need distinct accessible names, which `aria-label` supplies. `nav` already has the navigation role, and `aria-current` marks the current page rather than naming a region.',
         da: 'Forskellige navigationsområder skal have forskellige tilgængelige navne, og det giver `aria-label`. `nav` har allerede navigation-rollen, og `aria-current` markerer den aktuelle side frem for at navngive et område.',
       },
-    }),
-    b.single({
+    }), retired: true },
+    // Retired: aria-current is covered by 09-links.current-page-marker and 12-document-structuring.current-page-missing.
+    { ...b.single({
       slug: 'current-page-attribute',
       section: 'Navigation and marker styling',
       prompt: {
@@ -302,7 +412,7 @@ export const pool: NotePool = {
         en: 'Put aria-current="page" on the link to the current page. Use CSS to mark the same link visually. aria-label changes the accessible name without marking the link as current.',
         da: 'Sæt aria-current="page" på linket til den aktuelle side. Brug CSS til at fremhæve det samme link visuelt. aria-label ændrer det tilgængelige navn uden at markere linket som aktuelt.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'reset-list-decoration',
       section: 'Navigation and marker styling',
@@ -376,7 +486,7 @@ export const pool: NotePool = {
         da: '`role="list"` kan genskabe listesemantikken, når fjernelsen af markører også fjerner annonceringen. `display: inline` fjerner også markørernes visning, og `listitem`-roller alene genskaber ikke listen.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'navigation-rules',
       section: 'Navigation and marker styling',
       prompt: {
@@ -394,6 +504,29 @@ export const pool: NotePool = {
         en: 'A `nav` may hold links directly, and a list helps when they form a collection. Removing markers can hide the list announcement, which `role="list"` can restore. `display: inline` removes marker rendering, and flex layout avoids that workaround.',
         da: 'En `nav` kan indeholde links direkte, og en liste hjælper, når de udgør en samling. Fjernelse af markører kan skjule listeannonceringen, som `role="list"` kan genskabe. `display: inline` fjerner markørvisningen, og flex-layout undgår det trick.',
       },
+    }), retired: true },
+    b.multi({
+      slug: 'navigation-rules.v2',
+      section: 'Navigation and marker styling',
+      prompt: {
+        en: 'The navigation below uses the stylesheet shown with it. Which statements are correct? Select all that apply.',
+        da: 'Navigationen nedenfor bruger det viste stylesheet. Hvilke udsagn er korrekte? Vælg alle, der passer.',
+      },
+      code: '<style>\n    nav ul { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; }\n</style>\n<nav aria-label="Main">\n    <ul>\n        <li><a href="index.html" aria-current="page">Home</a></li>\n        <li><a href="hours.html">Opening hours</a></li>\n    </ul>\n</nav>',
+      language: 'html',
+      options: [
+        { en: 'The nav has the accessible name “Main”.', da: 'Navigationen har det tilgængelige navn “Main”.' },
+        { en: 'The list markers are removed.', da: 'Listens markører er fjernet.' },
+        { en: 'aria-current="page" marks Home as the current page.', da: 'aria-current="page" markerer Home som den aktuelle side.' },
+        { en: 'display: inline on the li elements is required for this flex layout.', da: 'display: inline på li-elementerne er nødvendig for dette flex-layout.' },
+        { en: 'Removing markers always removes the list announcement in every browser.', da: 'Fjernelse af markører fjerner altid listeannonceringen i alle browsere.' },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: 'aria-label names the nav, list-style: none removes the markers, and aria-current marks Home. Flex layout does not need display: inline on the items, and marker removal affects list announcements only in some browser and assistive-technology combinations.',
+        da: 'aria-label giver navigationen et navn, list-style: none fjerner markørerne, og aria-current markerer Home. Flex-layout kræver ikke display: inline på punkterne, og fjernelse af markører påvirker kun listeannonceringen i nogle kombinationer af browser og hjælpemiddel.',
+      },
     }),
+
   ],
 };

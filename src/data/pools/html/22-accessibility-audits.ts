@@ -31,8 +31,8 @@ export const pool: NotePool = {
       slug: 'lighthouse-finding-contents',
       section: 'Lighthouse',
       prompt: {
-        en: 'Lighthouse reports an accessibility issue. What does the issue normally identify?',
-        da: 'Lighthouse rapporterer et tilgængelighedsproblem. Hvad identificerer problemet normalt?',
+        en: 'Lighthouse reports “Form elements do not have associated labels” for the search input on the page. What does the issue normally identify?',
+        da: 'Lighthouse rapporterer “Form elements do not have associated labels” om søgefeltet på siden. Hvad identificerer problemet normalt?',
       },
       options: [
         {
@@ -54,8 +54,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An issue normally identifies the affected elements and the rule that failed. Correcting the HTML or CSS addresses the underlying condition; changing an unrelated visual detail does not.',
-        da: 'Et problem identificerer normalt de berørte elementer og den regel, der fejlede. At rette HTML eller CSS løser den underliggende årsag; en ændring af en uvedkommende visuel detalje gør det ikke.',
+        en: 'The issue identifies the affected search input and the rule that failed: the input has no associated label. Correcting the label addresses the underlying condition; changing an unrelated visual detail does not.',
+        da: 'Problemet identificerer det berørte søgefelt og den regel, der fejlede: feltet har ingen tilknyttet label. At rette labelen løser den underliggende årsag; en ændring af en uvedkommende visuel detalje gør det ikke.',
       },
     }),
     b.single({
@@ -189,8 +189,8 @@ export const pool: NotePool = {
       slug: 'keys-and-controls',
       section: 'Keyboard Interaction',
       prompt: {
-        en: 'Match each key to the control behaviour it is normally used to exercise.',
-        da: 'Match hver tast med den kontrolelementadfærd, den normalt bruges til at afprøve.',
+        en: 'Match each key to the control behaviour it is normally used to exercise. For Space, the focused control is a checkbox.',
+        da: 'Match hver tast med den kontrolelementadfærd, den normalt bruges til at afprøve. For Space er det fokuserede kontrolelement en checkbox.',
       },
       pairs: [
         [{ code: 'Tab' }, { en: 'Moves focus to the next control', da: 'Flytter fokus til næste kontrolelement' }],
@@ -200,8 +200,8 @@ export const pool: NotePool = {
         [{ code: 'Escape' }, { en: 'Closes a dialog or menu', da: 'Lukker en dialog eller menu' }],
       ],
       explanation: {
-        en: 'Enter, Space, the arrow keys and Escape exercise the expected behaviours of the relevant controls. Tab only moves focus from control to control.',
-        da: 'Enter, Space, piletasterne og Escape afprøver den forventede adfærd for de relevante kontrolelementer. Tab flytter kun fokus fra kontrolelement til kontrolelement.',
+        en: 'Tab moves focus from control to control. Enter activates a link, Space toggles a focused checkbox, the arrow keys move within a radio group or menu, and Escape closes a dialog or menu.',
+        da: 'Tab flytter fokus fra kontrolelement til kontrolelement. Enter aktiverer et link, Space slår en fokuseret checkbox til eller fra, piletasterne flytter inden for en radiogruppe eller menu, og Escape lukker en dialog eller menu.',
       },
     }),
     b.single({
@@ -272,8 +272,8 @@ export const pool: NotePool = {
       slug: 'screen-reader-source',
       section: 'Screen Readers',
       prompt: {
-        en: 'What does a screen reader use to announce names, roles, states and content?',
-        da: 'Hvad bruger en skærmlæser til at oplæse navne, roller, tilstande og indhold?',
+        en: 'A screen reader encounters a heading and a button on a page. What does it use to announce their names, roles, states and content?',
+        da: 'En skærmlæser møder en overskrift og en knap på en side. Hvad bruger den til at oplæse deres navne, roller, tilstande og indhold?',
       },
       options: [
         { en: 'The browser’s accessibility information', da: 'Browserens tilgængelighedsoplysninger' },
@@ -283,16 +283,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Screen readers use the browser’s accessibility information to announce names, roles, states and content. Semantic HTML feeds that information.',
-        da: 'Skærmlæsere bruger browserens tilgængelighedsoplysninger til at oplæse navne, roller, tilstande og indhold. Semantisk HTML leverer disse oplysninger.',
+        en: 'Screen readers use the browser’s accessibility information to announce the heading and button, including their names, roles, states and content. Semantic HTML feeds that information.',
+        da: 'Skærmlæsere bruger browserens tilgængelighedsoplysninger til at oplæse overskriften og knappen, herunder deres navne, roller, tilstande og indhold. Semantisk HTML leverer disse oplysninger.',
       },
     }),
     b.matrix({
       slug: 'screen-reader-navigation',
       section: 'Screen Readers',
       prompt: {
-        en: 'Is each statement about screen-reader navigation true or false?',
-        da: 'Er hvert udsagn om skærmlæser-navigation sandt eller falsk?',
+        en: 'A page has headings, landmarks and form controls. Is each statement about how a screen reader navigates it true or false?',
+        da: 'En side har overskrifter, landmarks og formularfelter. Er hvert udsagn om, hvordan en skærmlæser navigerer i den, sandt eller falsk?',
       },
       rows: [
         [{ en: 'Headings give a navigation route beyond Tab.', da: 'Overskrifter giver en navigationsvej ud over Tab.' }, 0],
@@ -301,8 +301,8 @@ export const pool: NotePool = {
         [{ en: 'A screen reader finds headings only by pressing Tab.', da: 'En skærmlæser finder kun overskrifter ved at trykke Tab.' }, 1],
       ],
       explanation: {
-        en: 'Headings, landmarks and form controls provide navigation routes beyond Tab, and a heading can be encountered without being a normal keyboard tab stop.',
-        da: 'Overskrifter, landmarks og formularfelter giver navigationsveje ud over Tab, og en overskrift kan stødes på uden at være et normalt tastatur-tabstop.',
+        en: 'Headings, landmarks and form controls on the page provide navigation routes beyond Tab, and a heading can be encountered without being a normal keyboard tab stop.',
+        da: 'Overskrifter, landmarks og formularfelter på siden giver navigationsveje ud over Tab, og en overskrift kan stødes på uden at være et normalt tastatur-tabstop.',
       },
     }),
     b.single({
@@ -342,8 +342,8 @@ export const pool: NotePool = {
       slug: 'screen-reader-routes',
       section: 'Screen Readers',
       prompt: {
-        en: 'Which page structures give screen-reader users navigation routes beyond Tab? Select all that apply.',
-        da: 'Hvilke sidestrukturer giver skærmlæserbrugere navigationsveje ud over Tab? Vælg alle, der passer.',
+        en: 'A page uses headings, landmarks, form controls, decorative background images and a CSS colour palette. Which structures give screen-reader users navigation routes beyond Tab? Select all that apply.',
+        da: 'En side bruger overskrifter, landmarks, formularfelter, dekorative baggrundsbilleder og en CSS-farvepalet. Hvilke strukturer giver skærmlæserbrugere navigationsveje ud over Tab? Vælg alle, der passer.',
       },
       options: [
         { en: 'Headings', da: 'Overskrifter' },
@@ -354,8 +354,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Headings, landmarks and form controls provide navigation routes beyond Tab. Decorative images and colours do not create such routes.',
-        da: 'Overskrifter, landmarks og formularfelter giver navigationsveje ud over Tab. Dekorative billeder og farver skaber ikke sådanne veje.',
+        en: 'Headings, landmarks and form controls on the page provide navigation routes beyond Tab. Decorative background images and a colour palette do not create such routes.',
+        da: 'Overskrifter, landmarks og formularfelter på siden giver navigationsveje ud over Tab. Dekorative baggrundsbilleder og en farvepalet skaber ikke sådanne veje.',
       },
     }),
 
@@ -384,7 +384,7 @@ export const pool: NotePool = {
         da: 'Forstørrelse afslører afskåret tekst, overlappende kontrolelementer og vandret overflow. Kontrast og farvebaseret information skal undersøges i sammenhæng, fordi de også afhænger af farveopfattelse.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'zoom-purpose',
       section: 'Zoom and Visual Presentation',
       prompt: {
@@ -414,7 +414,7 @@ export const pool: NotePool = {
         en: 'Enlargement can reveal clipped text, overlapping controls and horizontal overflow. It is a visual presentation check, not a performance or validity test.',
         da: 'Forstørrelse kan afsløre afskåret tekst, overlappende kontrolelementer og vandret overflow. Det er en kontrol af den visuelle præsentation, ikke en ydeevne- eller gyldighedstest.',
       },
-    }),
+    }), retired: true },
     b.single({
       slug: 'simulation-limit',
       section: 'Zoom and Visual Presentation',

@@ -2,8 +2,7 @@ import { generateWeb1Mock } from '../generate-web1-mock';
 
 /**
  * A reproducible WEB1 bank and page layout from a recorded seed.
- * The live mock is assembled by drawExam using versioned page scenarios
- * and questions from the topic pools.
+ * Saved legacy attempts and the note pools still reference its question IDs.
  */
 export const WEB1_GENERATED_MOCK_SEED = 'web1-generated-mock-v1';
 
