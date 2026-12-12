@@ -129,14 +129,14 @@ export const pool: NotePool = {
       slug: 'declaration-assignment-facts-initializer',
       section: 'Declaration and assignment',
       prompt: {
-        en: 'Is each statement about declaration and assignment true or false? This time the statements distinguish a declaration with an initializer from a plain assignment.',
-        da: 'Er hvert udsagn om deklaration og tildeling sandt eller falsk? Denne gang skelner udsagnene mellem en deklaration med initialisering og en ren tildeling.',
+        en: 'Are these statements about declaration, initialization and assignment true or false?',
+        da: 'Er udsagnene om deklaration, initialisering og tildeling sande eller falske?',
       },
       rows: [
         [{ en: 'A declaration creates a variable and sets its type.', da: 'En deklaration opretter en variabel og fastsætter dens type.' }, 0],
         [{ en: 'An assignment gives a variable a value.', da: 'En tildeling giver en variabel en værdi.' }, 0],
         [
-          { en: 'int x = 5; declares x without initializing it.', da: 'int x = 5; erklærer x uden at initialisere den.' },
+          { en: 'int x = 5; declares x without initializing it.', da: 'int x = 5; deklarerer x uden at initialisere den.' },
           1,
         ],
         [{ en: 'x = 5; declares x as an int.', da: 'x = 5; deklarerer x som en int.' }, 1],
@@ -285,8 +285,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'The declaration is String name, which creates the variable and fixes its type. The part after the name, = "Alice", is the initializer portion that gives the variable its first value.',
-        da: 'Deklarationen er String name, som opretter variablen og fastsætter dens type. Delen efter navnet, = "Alice", er den initialiserende del, der giver variablen sin første værdi.',
+        en: 'The whole line declares the variable. String is its type, name is its name, and = "Alice" supplies its first value.',
+        da: 'Hele linjen deklarerer variablen. String er typen, name er navnet, og = "Alice" giver variablen dens første værdi.',
       },
     }),
     b.tokens({
@@ -308,8 +308,8 @@ export const pool: NotePool = {
       slug: 'assignment-without-declaration',
       section: 'Declaration and assignment',
       prompt: {
-        en: 'The method should declare a variable age and store 17 in it, but the code does not compile. Mark the line with the bug.',
-        da: 'Metoden skal deklarere en variabel age og gemme 17 i den, men koden kan ikke kompilere. Markér linjen med fejlen.',
+        en: 'The method should store and print the local variable age, but age has not been declared. Mark the first line that uses age.',
+        da: 'Metoden skal gemme og udskrive værdien i den lokale variabel age, men age er ikke deklareret. Markér den første linje, der bruger age.',
       },
       code: 'static void showAge() {\n    age = 17;\n    System.out.println(age);\n}',
       line: 2,

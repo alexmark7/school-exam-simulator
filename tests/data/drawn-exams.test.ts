@@ -358,11 +358,10 @@ describe('note drills', () => {
 });
 
 describe('reconstructed WEB1 exam', () => {
-  it('is unchanged from its committed fixture', () => {
+  it('resolves the archived exam snapshot with the original questions and grades', () => {
     const fixture = JSON.parse(
       readFileSync('tests/data/fixtures/web1-reconstructed-exam.json', 'utf8'),
     );
-    const exam = examOf(web1(), 'web1.reconstructed.exam');
     const strip = (question: Question) => {
       const copy = { ...question };
       delete copy.retired;
@@ -372,13 +371,20 @@ describe('reconstructed WEB1 exam', () => {
     const withoutDanish = (key: string, value: unknown) => (/Da$/.test(key) ? undefined : value);
     expect(
       JSON.parse(
-        JSON.stringify({
-          exam,
-          blueprint: web1().blueprints.find((blueprint) => blueprint.id === exam.blueprintId),
-          questions: resolveExamQuestions(exam, web1().questionBanks).map(strip),
-        }),
+        JSON.stringify(resolveExamQuestions(fixture.exam, web1().questionBanks).map(strip)),
         withoutDanish,
       ),
-    ).toEqual(JSON.parse(JSON.stringify(fixture), withoutDanish));
+    ).toEqual(JSON.parse(JSON.stringify(fixture.questions), withoutDanish));
+
+    const exam = examOf(web1(), 'web1.reconstructed.exam');
+    const pages = fixture.exam.pages.map((page: Exam['pages'][number]) => ({
+      ...page,
+      questionIds: page.questionIds.map((id) => id === 'web1.p09.q03' ? 'web1.p09.q03.v2' : id),
+    }));
+    expect(JSON.parse(JSON.stringify(exam, withoutDanish))).toEqual({ ...fixture.exam, version: 2, pages });
+    expect(web1().blueprints.find(({ id }) => id === exam.blueprintId)).toEqual({
+      ...fixture.blueprint,
+      pageQuestionIds: pages.map((page: Exam['pages'][number]) => page.questionIds),
+    });
   });
 });

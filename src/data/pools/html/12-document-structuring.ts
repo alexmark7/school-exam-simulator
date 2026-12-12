@@ -81,8 +81,8 @@ export const pool: NotePool = {
         { en: 'Belongs to the article', da: 'Hører til artiklen' },
       ],
       explanation: {
-        en: 'Headers and footers outside sectioning content become page-level landmarks. Inside an `article` they belong to that article instead.',
-        da: 'Headere og footere uden for sectioning-indhold bliver landmarks på sideniveau. Inde i en `article` hører de i stedet til den artikel.',
+        en: 'Directly inside body, header and footer give the page banner and contentinfo landmarks. Inside article, they introduce or close that article.',
+        da: 'Direkte i body giver header og footer sidens landmarks med rollerne banner og contentinfo. Inde i article indleder eller afslutter de den pågældende artikel.',
       },
     }),
 
@@ -149,8 +149,8 @@ export const pool: NotePool = {
       slug: 'current-page-missing',
       section: '`nav`',
       prompt: {
-        en: 'The home link is on the current page, but assistive technology cannot tell. Mark the line that is missing its attribute.',
-        da: 'Hjem-linket er på den aktuelle side, men hjælpemidler kan ikke se det. Markér den linje, hvor attributtet mangler.',
+        en: 'You are viewing index.html. Mark the line that needs an attribute to identify its link as the current page.',
+        da: 'Du står på index.html. Markér den linje, hvor linket mangler en attribut, der angiver den aktuelle side.',
       },
       code: '<nav aria-label="Main">\n    <ul>\n        <li><a href="index.html">Home</a></li>\n        <li><a href="hours.html">Opening hours</a></li>\n    </ul>\n</nav>',
       line: 3,
@@ -278,8 +278,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The travel information supports the page but is separate from its main flow, which is what `aside` expresses. `main` is for the page’s unique main content, not for side information.',
-        da: 'Rejseinformationen understøtter siden men er adskilt fra dens hovedforløb, og det udtrykker `aside`. `main` er til sidens unikke hovedindhold, ikke til sideinformation.',
+        en: 'Use aside for related information you can read separately from the opening hours. It can sit inside the page’s main region; CSS controls where it appears.',
+        da: 'Brug aside til relaterede oplysninger, du kan læse uafhængigt af åbningstiderne. Elementet kan stå i sidens main-område; CSS bestemmer, hvor det vises.',
       },
     }),
     b.matrix({
@@ -336,8 +336,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A `span` is inline, so it stays inside the flow of the sentence, and it adds no meaning that would mislead. `div` and the other elements are block-level and would break the paragraph.',
-        da: 'En `span` er inline, så den bliver i sætningens flow, og den tilføjer ingen betydning, der vildleder. `div` og de andre elementer er block-level og ville bryde afsnittet.',
+        en: 'span is inline by default and is valid inside p. div, section and aside are not allowed inside p, even if you make them look inline with CSS.',
+        da: 'span er inline som standard og må stå i p. div, section og aside må ikke stå i p, heller ikke hvis CSS får dem til at se ud som inline-elementer.',
       },
     }),
     b.single({
@@ -447,8 +447,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The source should stay meaningful when read linearly or reached by keyboard, because visual layout, screen readers and narrow screens do not follow the CSS columns. Placing content by visual position alone can confuse that order.',
-        da: 'Kilden skal give mening, når den læses lineært eller nås med tastaturet, fordi det visuelle layout, skærmlæsere og smalle skærme ikke følger CSS-kolonnerne. At placere indhold efter visuel position alene kan forvirre den rækkefølge.',
+        en: 'Put headings, content and controls in a source order that makes sense on its own. Moving the sidebar with CSS need not change the order a screen reader or keyboard user encounters.',
+        da: 'Placér overskrifter, indhold og kontroller i en rækkefølge i kildekoden, der giver mening i sig selv. CSS kan flytte sidepanelet uden at ændre den rækkefølge, en skærmlæser eller tastaturbruger møder.',
       },
     }),
     b.matrix({

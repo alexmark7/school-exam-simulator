@@ -168,7 +168,7 @@ describe('exam selection: topic practice', () => {
       web1ReconstructedBank.questions,
     );
     const answers: Record<string, AnswerValue> = {};
-    web1ReconstructedBank.questions.forEach((question) => {
+    resolveExamQuestions(reconstructedExam(), [web1ReconstructedBank]).forEach((question) => {
       answers[question.id] = buildCorrectAnswer(question);
     });
     const result = gradeExam(practice, answers, web1ReconstructedBank.questions);

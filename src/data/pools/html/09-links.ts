@@ -127,8 +127,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Relative URLs normally resolve against the document\'s base URL, which is normally its own URL, but a base element can change that base.',
-        da: 'Relative URL\'er løses normalt i forhold til dokumentets base-URL, som normalt er dens egen URL, men et base-element kan ændre den base.',
+        en: 'The base element makes /library/ the starting path for relative URLs. The browser resolves hours.html to /library/hours.html on the same origin.',
+        da: 'base-elementet gør /library/ til udgangspunktet for relative URL’er. Browseren fortolker derfor hours.html som /library/hours.html på samme origin.',
       },
     }),
     b.single({
@@ -165,8 +165,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Without a canonical redirect, /news and /news/ give different base URLs: the first is treated as a file in the parent folder, the second as a folder. Relative links resolve against that base.',
-        da: 'Uden en kanonisk omdirigering giver /news og /news/ forskellige base-URL\'er: den første behandles som en fil i den overordnede mappe, den anden som en mappe. Relative links løses i forhold til den base.',
+        en: 'From /news, story.html resolves to /story.html. From /news/, it resolves to /news/story.html. The browser follows the URL structure even if the server returns the same page at both addresses.',
+        da: 'Fra /news peger story.html på /story.html. Fra /news/ peger det på /news/story.html. Browseren følger URL-strukturen, også hvis serveren viser samme side på begge adresser.',
       },
     }),
 
@@ -196,8 +196,8 @@ export const pool: NotePool = {
       slug: 'heading-id-for-fragment',
       section: 'Fragments',
       prompt: {
-        en: 'Complete the heading so the fragment link #contact can find it.',
-        da: 'Udfyld overskriften, så fragmentlinket #contact kan finde den.',
+        en: 'Add a quoted ID to the heading so the fragment link #contact points to it.',
+        da: 'Tilføj et id med anførselstegn om værdien, så fragmentlinket #contact peger på overskriften.',
       },
       code: '<h2 {{answer}}>Contact</h2>',
       expected: 'id="contact"',
@@ -274,8 +274,8 @@ export const pool: NotePool = {
       slug: 'decorative-image-in-link',
       section: 'Link content and accessible names',
       prompt: {
-        en: 'The code wraps a poster and a heading in one link. What belongs in the img\'s alt attribute?',
-        da: 'Koden lægger en plakat og en overskrift i samme link. Hvad skal alt-attributten på img indeholde?',
+        en: 'The poster adds decoration but no information beyond the heading. Both are in one link. What belongs in the image’s alt attribute?',
+        da: 'Plakaten pynter, men tilføjer ingen oplysninger ud over overskriften. Begge ligger i samme link. Hvad skal billedets alt-attribut indeholde?',
       },
       code: '<a href="exhibition.html">\n    <img src="images/exhibition.jpg" width="400" height="250">\n    <h2>Summer exhibition</h2>\n</a>',
       language: 'html',
@@ -401,8 +401,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'download suggests downloading and may name the file, mostly for same-origin, blob: and data: URLs. noopener prevents window.opener access; modern browsers often imply it, but _blank alone is not a safe guarantee.',
-        da: 'download foreslår download og kan navngive filen, mest for URL\'er på samme origin samt blob: og data:-URL\'er. noopener forhindrer window.opener-adgang; moderne browsere tilføjer det ofte implicit, men _blank alene er ikke en sikker garanti.',
+        en: 'download can suggest a filename and normally works for same-origin, blob: and data: URLs. Modern browsers imply noopener for target="_blank", but older browsers may not. noreferrer also suppresses the referrer.',
+        da: 'download kan foreslå et filnavn og virker normalt for URL’er på samme origin og for blob:- og data:-URL’er. Moderne browsere bruger implicit noopener ved target="_blank", men ældre browsere gør det ikke nødvendigvis. noreferrer skjuler også referrer-oplysningerne.',
       },
     }),
     b.single({

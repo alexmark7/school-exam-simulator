@@ -931,17 +931,19 @@ describe('grading: stable IDs through shuffled options and targets', () => {
     );
     if (!exam || !bank) throw new Error('WEB1 exam or bank missing');
     const answers: Record<string, AnswerValue> = {};
-    bank.questions.forEach((question) => {
+    const examIds = new Set(exam.pages.flatMap(({ questionIds }) => questionIds));
+    const questions = bank.questions.filter(({ id }) => examIds.has(id));
+    questions.forEach((question) => {
       answers[question.id] = buildCorrectAnswer(question);
     });
     const result = gradeExam(exam, answers, bank.questions);
-    const expectedMax = bank.questions.reduce(
+    const expectedMax = questions.reduce(
       (total, question) => total + question.grading.maxPoints,
       0,
     );
     expect(result.maxPoints).toBe(expectedMax);
     expect(result.points).toBe(expectedMax);
-    expect(result.correctCount).toBe(bank.questions.length);
+    expect(result.correctCount).toBe(40);
     expect(result.unansweredCount).toBe(0);
     expect(result.ignoredAnswerIds).toEqual([]);
   });

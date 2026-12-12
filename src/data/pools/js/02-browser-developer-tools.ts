@@ -93,8 +93,8 @@ export const pool: NotePool = {
       slug: 'styles-edit-refresh',
       section: 'Elements and Styles',
       prompt: {
-        en: 'You change a color in the Styles panel and then refresh the page. What happens?',
-        da: 'Du ændrer en farve i Styles-panelet og genindlæser derefter siden. Hvad sker der?',
+        en: 'You make a temporary color edit in the Styles panel, then refresh. What happens?',
+        da: 'Du ændrer midlertidigt en farve i Styles-panelet og genindlæser siden. Hvad sker der?',
       },
       options: [
         {
@@ -116,8 +116,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Edits in Styles change only the live page, not the CSS file. Refreshing normally discards them.',
-        da: 'Ændringer i Styles påvirker kun den aktuelle side, ikke CSS-filen. Genindlæsning kaster dem normalt væk.',
+        en: 'The edit changes the current page. When you refresh, the browser uses the original CSS again.',
+        da: 'Ændringen gælder den aktuelle side. Når du genindlæser, bruger browseren den oprindelige CSS igen.',
       },
     }),
     b.single({
@@ -135,8 +135,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Styles lists the matching rules, while Computed shows the resolved value that won. Elements shows the DOM, not resolved CSS values.',
-        da: 'Styles viser de matchende regler, mens Computed viser den løste værdi, der vandt. Elements viser DOM, ikke de løste CSS-værdier.',
+        en: 'Styles lists the rules that match the element. Computed shows the resolved value, including any inheritance or unit conversion.',
+        da: 'Styles viser de regler, der matcher elementet. Computed viser den beregnede værdi efter eventuel nedarvning eller omregning af enheder.',
       },
     }),
     b.single({
@@ -275,8 +275,8 @@ export const pool: NotePool = {
       slug: 'console-content',
       section: 'Console',
       prompt: {
-        en: 'What can the Console display? Select all that apply.',
-        da: 'Hvad kan Console vise? Vælg alle, der passer.',
+        en: 'Which of these does the Console normally show from the running page without you entering commands? Select all that apply.',
+        da: 'Hvilke af disse oplysninger viser Console normalt fra den kørende side, uden at du selv indtaster kommandoer? Vælg alle, der passer.',
       },
       options: [
         { en: 'Values written with console.log', da: 'Værdier skrevet med console.log' },
@@ -286,8 +286,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'The Console shows logged values and errors. Matched CSS rules belong in Styles, and response headers belong in Network.',
-        da: 'Console viser loggede værdier og fejl. Matchede CSS-regler hører i Styles, og svarheadere hører i Network.',
+        en: 'The Console shows logged values and uncaught errors. To inspect an element’s CSS rules or a response’s headers directly, use Styles or Network, respectively.',
+        da: 'Console viser loggede værdier og fejl, der ikke bliver fanget. Brug Styles til at se et elements CSS-regler og Network til at se et svars headere.',
       },
     }),
 
@@ -339,7 +339,7 @@ export const pool: NotePool = {
         da: 'Mens programmet er på pause, viser debuggeren det aktuelle scope og dets lokale variabler. Boxmodellen og timing-fanen i Network beskriver layout og anmodninger, ikke variabler.',
       },
     }),
-    b.matrix({
+    { ...b.matrix({
       slug: 'sources-facts',
       section: 'Sources',
       prompt: {
@@ -374,6 +374,24 @@ export const pool: NotePool = {
         en: 'Step over runs a call without entering it; step into follows the call. A breakpoint pauses before the line and exposes the call stack.',
         da: 'Step over kører et kald uden at gå ind i det; step into følger kaldet. Et breakpoint sætter udførelsen på pause før linjen og viser kaldstakken.',
       },
+    }), retired: true },
+    b.matrix({
+      slug: 'sources-facts-debugger-steps',
+      section: 'Sources',
+      prompt: {
+        en: 'Which statements describe how the Sources debugger pauses and steps through code?',
+        da: 'Hvilke udsagn beskriver, hvordan debuggeren i Sources sætter koden på pause og går videre trin for trin?',
+      },
+      rows: [
+        [{ en: 'A line breakpoint pauses before its executable statement runs.', da: 'Et breakpoint på en linje sætter koden på pause, før sætningen på linjen kører.' }, 0],
+        [{ en: 'Step over enters the called function.', da: 'Step over går ind i den kaldte funktion.' }, 1],
+        [{ en: 'A paused program exposes its call stack.', da: 'Når programmet er på pause, kan du se kaldstakken.' }, 0],
+        [{ en: 'Stepping runs the code until the debugger reaches the next stop for that command.', da: 'Koden kører frem til det næste stop, som den valgte trinkommando bestemmer.' }, 0],
+      ],
+      explanation: {
+        en: 'A breakpoint lets you inspect the call stack before continuing. Step over can run an entire function call before pausing again. Step into can pause inside the called function.',
+        da: 'Et breakpoint lader dig se kaldstakken, før du fortsætter. Step over kan køre et helt funktionskald, før koden sættes på pause igen. Step into kan stoppe inde i den kaldte funktion.',
+      },
     }),
 
     // Network
@@ -381,8 +399,8 @@ export const pool: NotePool = {
       slug: 'network-missing-stylesheet',
       section: 'Network',
       prompt: {
-        en: 'A stylesheet is missing from the page. What does the Network panel usually show for its request?',
-        da: 'Et stylesheet mangler på siden. Hvad viser Network-panelet normalt for dens anmodning?',
+        en: 'The page requests a stylesheet at a URL where the server cannot find it. What status does Network usually show?',
+        da: 'Siden anmoder om et stylesheet på en URL, hvor serveren ikke kan finde det. Hvilken status viser Network normalt?',
       },
       options: [
         { en: 'Status 404', da: 'Status 404' },
@@ -392,8 +410,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A missing file normally produces a 404. A 200 means the request succeeded, which is not the case for a file the server does not have.',
-        da: 'En manglende fil giver normalt en 404. En 200 betyder, at anmodningen lykkedes, hvilket ikke er tilfældet for en fil, serveren ikke har.',
+        en: '404 means Not Found: the server could not find a resource at the requested URL.',
+        da: '404 betyder Not Found: Serveren kunne ikke finde en ressource på den URL, siden bad om.',
       },
     }),
     b.single({

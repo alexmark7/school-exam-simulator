@@ -84,8 +84,8 @@ export const pool: NotePool = {
       slug: 'declare-float-price-literal-syntax',
       section: 'Decimal Numbers',
       prompt: {
-        en: 'Declare a float variable named price and initialise it to 3.14. Use the explicit type float and the f suffix on the literal, and leave the variable open for a new value.',
-        da: 'Deklarér en float-variabel med navnet price, og initialisér den til 3.14. Brug den eksplicitte type float og suffikset f på literalet, og lad variablen være åben for en ny værdi.',
+        en: 'Declare price with the explicit type float and start it at 3.14f (uppercase F also works). It must be possible to reassign price later.',
+        da: 'Deklarér price med typen float, og giv den startværdien 3.14f (stort F virker også). Det skal være muligt at tildele price en ny værdi senere.',
       },
       code: 'static void printPrice() {\n{{answer}}\n    System.out.println(price);\n}',
       expected: 'float price = 3.14f;',
@@ -111,8 +111,8 @@ export const pool: NotePool = {
         [{ en: 'A double can store a decimal number such as 3.14.', da: 'En double kan gemme et kommatal som 3.14.' }, 0],
       ],
       explanation: {
-        en: 'double is the 64-bit and more precise decimal type, while float is 32-bit and less precise. Both store a decimal number as an approximation, so neither of them stores 3.14 exactly.',
-        da: 'double er den 64-bit store og mere præcise kommataltype, mens float er 32-bit og mindre præcis. Begge gemmer et kommatal som en tilnærmelse, så ingen af dem gemmer 3.14 præcist.',
+        en: 'A double uses 64 bits and has more precision than a 32-bit float. Some values, such as 0.5, are exact in both types. Both approximate 3.14.',
+        da: 'En double bruger 64 bit og har større præcision end en float på 32 bit. Nogle værdier, som 0.5, gemmes præcist i begge typer. Begge gemmer en tilnærmelse til 3.14.',
       },
     }),
 
@@ -190,7 +190,7 @@ export const pool: NotePool = {
       },
       code: "char initials = 'AB';\nSystem.out.println(initials);",
       options: [
-        { en: 'It does not compile, because a char holds exactly one character.', da: 'Den kan ikke kompilere, fordi en char indeholder præcis ét tegn.' },
+        { en: 'It does not compile, because a char holds exactly one character.', da: 'Koden kan ikke kompileres: Et `char`-literal må kun repræsentere én UTF-16-kodeenhed.' },
         { en: 'It prints AB.', da: 'Den udskriver AB.' },
         { en: 'It prints A and ignores the B.', da: 'Den udskriver A og ignorerer B.' },
         { en: 'It prints 65.', da: 'Den udskriver 65.' },
@@ -324,8 +324,8 @@ export const pool: NotePool = {
       options: ['-2147483648', '2147483648', '-2147483647', '0'],
       answer: 0,
       explanation: {
-        en: 'An int calculation that exceeds its range continues with the next values, so Integer.MAX_VALUE + 1 becomes Integer.MIN_VALUE, -2147483648. It does not grow into a long.',
-        da: 'Når man lægger 1 til den største int-værdi, bliver resultatet den mindste int-værdi, -2147483648. En int-beregning, der overskrider sit interval, fortsætter med de næste værdier, så den vokser ikke til en long.',
+        en: 'Adding 1 to Integer.MAX_VALUE wraps around to Integer.MIN_VALUE, which is -2147483648. The result is still an int.',
+        da: 'Når du lægger 1 til Integer.MAX_VALUE, slår resultatet om til Integer.MIN_VALUE, som er -2147483648. Resultatet er stadig en int.',
       },
     }),
     b.single({
@@ -336,15 +336,15 @@ export const pool: NotePool = {
         da: 'Variablerne a og b er begge int. Hvad gør Math.addExact(a, b), når a + b er for stor til en int?',
       },
       options: [
-        { en: 'It throws an exception instead of returning a wrapped value.', da: 'Den kaster en undtagelse i stedet for at returnere en værdi, der fortsætter med de næste værdier.' },
+        { en: 'It throws an exception instead of returning a wrapped value.', da: 'Den kaster en undtagelse i stedet for at lade resultatet slå om.' },
         { en: 'It returns the wrapped negative value, just like +.', da: 'Den returnerer den negative værdi, som + giver, når intervallet overskrides.' },
         { en: 'It converts the result to a long and returns it.', da: 'Den konverterer resultatet til en long og returnerer det.' },
         { en: 'It returns 0 and prints a warning.', da: 'Den returnerer 0 og udskriver en advarsel.' },
       ],
       answer: 0,
       explanation: {
-        en: 'Math.addExact reports an overflow by throwing an ArithmeticException, so the error is not silently hidden. Plain + would continue with the next values inside the 32 bits instead.',
-        da: 'Math.addExact melder en overflow ved at kaste en ArithmeticException, så fejlen ikke skjules stille. Almindelig + ville fortsætte med de næste værdier inden for de 32 bit i stedet.',
+        en: 'Math.addExact throws an ArithmeticException when the sum is outside the int range. With plain +, the result would wrap around within that range.',
+        da: 'Math.addExact kaster en ArithmeticException, når summen er uden for int-intervallet. Med almindeligt + ville resultatet slå om og blive inden for intervallet.',
       },
     }),
     b.single({
@@ -375,15 +375,15 @@ export const pool: NotePool = {
         da: 'Er hvert udsagn om overflow sandt eller falsk?',
       },
       rows: [
-        [{ en: 'An int calculation that exceeds its range wraps around.', da: 'En int-beregning, der overskrider sit interval, fortsætter med de næste værdier.' }, 0],
+        [{ en: 'An int calculation that exceeds its range wraps around.', da: 'Hvis resultatet falder uden for intervallet for `int`, slår værdien om.' }, 0],
         [{ en: 'Integer.MAX_VALUE + 1 becomes -2147483648.', da: 'Integer.MAX_VALUE + 1 bliver -2147483648.' }, 0],
         [{ en: 'An overflowing int calculation automatically becomes a long.', da: 'En int-beregning med overflow bliver automatisk en long.' }, 1],
         [{ en: 'Math.addExact throws an exception on overflow.', da: 'Math.addExact kaster en undtagelse ved overflow.' }, 0],
         [{ en: 'A long has a larger range than an int.', da: 'En long har et større interval end en int.' }, 0],
       ],
       explanation: {
-        en: 'An overflowing int continues with the next values inside its 32 bits; it does not become a long. long has a wider range, and Math.addExact is the variant that throws an ArithmeticException on overflow.',
-        da: 'En int med overflow fortsætter med de næste værdier inden for sine 32 bit; den bliver ikke en long. long har et bredere interval, og Math.addExact er varianten, der kaster en ArithmeticException ved overflow.',
+        en: 'An int wraps around on overflow. A long has a wider range, but Java does not switch types when an int overflows. Math.addExact throws an ArithmeticException instead of wrapping around.',
+        da: 'Ved overflow slår en int om. En long har et større interval, men Java skifter ikke type, når en int får overflow. Math.addExact kaster en ArithmeticException, når summen ikke kan være i en int.',
       },
     }),
   ],

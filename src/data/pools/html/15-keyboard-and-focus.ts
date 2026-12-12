@@ -100,8 +100,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A custom widget must implement the behaviour its semantics promise; ARIA roles describe the widget but do not add key handling, and the expected keys depend on the control.',
-        da: 'En custom widget skal implementere den adfærd, dens semantik lover; ARIA-roller beskriver widgeten, men tilføjer ikke tastaturhåndtering, og de forventede taster afhænger af kontrollen.',
+        en: 'ARIA roles tell assistive technology what a widget is; they do not make keys work. The team must script the keys the role promises.',
+        da: 'ARIA-roller fortæller hjælpemidler, hvad en widget er; de får ikke taster til at virke. Teamet skal kode de taster, som rollen lover.',
       },
     }),
     b.single({
@@ -248,8 +248,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Positive tabindex values create a separate priority order and are usually unnecessary — the normal DOM order already handles the sequence. A high value does not make the element the last stop, and the number need not match its DOM position.',
-        da: 'Positive tabindex-værdier skaber en separat prioriteret rækkefølge og er normalt unødvendige — den almindelige DOM-rækkefølge klarer sekvensen i forvejen. Et højt tal gør ikke elementet til det sidste stop, og tallet behøver ikke at svare til dets DOM-position.',
+        en: 'Positive tabindex values form a separate sequence that runs before the normal DOM order. That quickly becomes hard to maintain. Rely on DOM order instead.',
+        da: 'Positive tabindex-værdier danner en separat sekvens, der køres igennem før den normale DOM-rækkefølge. Det er hurtigt svært at vedligeholde. Brug DOM-rækkefølgen i stedet.',
       },
     }),
 

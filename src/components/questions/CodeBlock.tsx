@@ -1,18 +1,48 @@
+import { useMemo, type ReactNode } from 'react';
 import type { BrowserPreviewMaterial, Material } from '../../domain/types';
 import { Bilingual } from './answer-controls';
+import { highlightCode, type CodeToken } from './code-syntax';
 import { browserTileStyle } from './drag-state';
 import { UmlDiagram } from './UmlDiagram';
+import './code-syntax.css';
 
-/**
- * Code and material rendering.
- *
- * Code is always rendered as inert text data inside a `<pre><code>` element.
- * React escapes every character, the content is never parsed as HTML, never
- * highlighted through injected markup, and never executed. The language is a
- * visible text label taken from the data, with `code` as the documented
- * default when a payload carries no language metadata.
- */
+/** Renders source text, clipping the original token ranges to this slice. */
+export function CodeText({
+  code,
+  tokens,
+  start = 0,
+}: {
+  code: string;
+  tokens?: readonly CodeToken[];
+  start?: number;
+}) {
+  if (!code || !tokens?.length) return code;
 
+  const end = start + code.length;
+  const pieces: ReactNode[] = [];
+  let cursor = 0;
+
+  for (const token of tokens) {
+    if (token.end <= start) continue;
+    if (token.start >= end) break;
+
+    const from = Math.max(start, token.start) - start;
+    const to = Math.min(end, token.end) - start;
+    if (cursor < from) pieces.push(code.slice(cursor, from));
+    pieces.push(
+      <span className={token.className} key={token.start}>
+        {code.slice(from, to)}
+      </span>,
+    );
+    cursor = to;
+  }
+
+  if (!pieces.length) return code;
+  if (cursor < code.length) pieces.push(code.slice(cursor));
+  return pieces;
+}
+
+/** Displays code as inert React text and preserves the original language label. */
 export function CodeBlock({
   code,
   language,
@@ -25,6 +55,7 @@ export function CodeBlock({
   idPrefix?: string;
 }) {
   const label = language ?? 'code';
+  const tokens = useMemo(() => highlightCode(code, language), [code, language]);
   return (
     <figure className="code-frame" data-language={label} data-material-id={idPrefix}>
       <figcaption className="code-caption">
@@ -32,7 +63,7 @@ export function CodeBlock({
         <span className="code-language">{label}</span>
       </figcaption>
       <pre className="code-pre">
-        <code>{code}</code>
+        <code><CodeText code={code} tokens={tokens} /></code>
       </pre>
     </figure>
   );
@@ -41,7 +72,7 @@ export function CodeBlock({
 /**
  * A before-state browser window, rendered from `browser-preview` material
  * data: visible text, colour, and size tiles. A `control: 'button'` tile
- * renders as a disabled button preview. Nothing here runs scripts or applies
+ * renders as a labelled, static button preview. Nothing here runs scripts or applies
  * an after state; the learner composes the after state themselves.
  */
 export function BrowserPreview({
@@ -79,9 +110,9 @@ export function BrowserPreview({
           return (
             <li key={key} className="browser-tile-row">
               {control === 'button' ? (
-                <button type="button" className="preview-button" disabled tabIndex={-1} aria-hidden="true">
-                  {text}
-                </button>
+                <span className="preview-button">
+                  {text}<span className="sr-only"> (button preview)</span>
+                </span>
               ) : (
                 <span className="tile-text" style={browserTileStyle(color, size)}>
                   {text}

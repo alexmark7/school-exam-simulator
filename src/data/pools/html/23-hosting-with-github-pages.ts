@@ -233,8 +233,8 @@ export const pool: NotePool = {
       ],
       answer: 1,
       explanation: {
-        en: 'The leading / targets the account root: https://alex.github.io/about.html, outside the repository subpath. Without the slash, the link would stay inside my-site/.',
-        da: 'Den indledende / peger på kontoens rod: https://alex.github.io/about.html, uden for repositoryets delsti. Uden skråstregen ville linket forblive inde i my-site/.',
+        en: 'A leading / resolves from the domain root, not the repository subpath. The browser requests https://alex.github.io/about.html, which is outside my-site/.',
+        da: 'En indledende / fortolkes fra domænets rod, ikke repositoryets delsti. Browseren anmoder om https://alex.github.io/about.html, som er uden for my-site/.',
       },
     }),
     b.typed({

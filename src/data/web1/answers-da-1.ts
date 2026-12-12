@@ -20,7 +20,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: From /courses/web1/index.html, which href links to /courses/assets/guide.pdf without starting at the site root?
   "web1.gen.p01.q05": {
     // EN: The first .. moves from /courses/web1/ to /courses/. The remaining segments select the PDF.
-    "explanationDa": 'Det første .. flytter fra /courses/web1/ til /courses/. De resterende segmenter udvælger PDF-filen.',
+    "explanationDa": '`..` går ét niveau op, fra `/courses/web1/` til `/courses/`. Derefter peger `assets/guide.pdf` på PDF-filen.',
     // EN: ../../assets/guide.pdf
     "options.opt-1413469565": '../../assets/guide.pdf',
     // EN: ./assets/guide.pdf
@@ -132,7 +132,7 @@ export const web1AnswersDa1: DanishOverlay = {
   // Prompt: A form contains a named, disabled input whose current value is Ada. What does native form submission include for this input?
   "web1.gen.p05.q04": {
     // EN: Disabled controls are excluded when the browser constructs the form data.
-    "explanationDa": 'Deaktiverede kontroller udelades, når browseren konstruerer formulardataene.',
+    "explanationDa": 'Deaktiverede felter medtages ikke, når browseren samler formulardataene.',
     // EN: No entry
     "options.opt-2659770390": 'Ingen post',
     // EN: The value Ada

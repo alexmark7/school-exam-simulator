@@ -15,6 +15,7 @@ export const pool: NotePool = {
       section: '`if`',
       code: 'int age = 17;\nif (age >= 18) {\n    System.out.println("Adult");\n}\nSystem.out.println("Done");',
       options: ['Done', 'Adult\nDone', 'Adult', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: '17 is not at least 18, so the block is skipped and only the println after it runs. Execution continues after an if whose condition is false.',
@@ -85,19 +86,16 @@ export const pool: NotePool = {
         'public class Main {\n    static boolean isCold(int temperature) {\n        if ({{answer}}) {\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        if (!isCold(9)) throw new AssertionError("9 should be cold");\n        if (!isCold(-20)) throw new AssertionError("-20 should be cold");\n        if (isCold(10)) throw new AssertionError("10 must not be cold");\n        if (isCold(25)) throw new AssertionError("25 must not be cold");\n    }\n}',
       explanation: {
         en: 'Below 10 means strictly less than 10. Choosing <= 10 would wrongly make 10 itself cold, so the boundary is what matters. The negated form !(temperature >= 10) says the same thing for an int temperature.',
-        da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret. Den negationerede form !(temperature >= 10) siger det samme for en int-temperature.',
+        da: 'Under 10 betyder strengt mindre end 10. Vælger man <= 10, bliver 10 selv regnet som koldt, så det er grænsen, der afgør svaret. Den negerede form !(temperature >= 10) siger det samme for en int-temperature.',
       },
     }),
 
     b.output({
       slug: 'whole-block-runs',
       section: '`if`',
-      prompt: {
-        en: 'age is 20.',
-        da: 'age er 20.',
-      },
       code: 'int age = 20;\nif (age >= 18) {\n    System.out.println("Welcome");\n    System.out.println("You may enter");\n}',
       options: ['Welcome\nYou may enter', 'Welcome', 'You may enter', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: 'The condition is true, so the whole block runs from the first statement to the last. Braces group both println calls into the body of the if.',
@@ -111,6 +109,7 @@ export const pool: NotePool = {
       section: '`if` and `else`',
       code: 'int score = 50;\nif (score >= 60) {\n    System.out.println("Pass");\n} else {\n    System.out.println("Fail");\n}',
       options: ['Fail', 'Pass', 'Pass\nFail', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: 'score is 50, so score >= 60 is false and the else branch runs. An if and its else are exclusive: exactly one block runs.',
@@ -231,10 +230,6 @@ export const pool: NotePool = {
     b.output({
       slug: 'falls-through-to-else',
       section: '`else if`',
-      prompt: {
-        en: 'score is 49.',
-        da: 'score er 49.',
-      },
       code: 'int score = 49;\nif (score >= 90) {\n    System.out.println("Top");\n} else if (score >= 50) {\n    System.out.println("Middle");\n} else {\n    System.out.println("Low");\n}',
       options: ['Low', 'Middle', 'Top', 'Low\nMiddle'],
       answer: 0,
@@ -338,6 +333,7 @@ export const pool: NotePool = {
       section: 'Logical Operators',
       code: 'int age = 20;\nboolean hasLicense = false;\nif (age >= 18 && hasLicense) {\n    System.out.println("Can drive");\n} else {\n    System.out.println("Cannot drive");\n}',
       options: ['Cannot drive', 'Can drive', 'Can drive\nCannot drive', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: 'age >= 18 is true, but hasLicense is false, and && needs both sides true. The else branch therefore runs.',
@@ -349,6 +345,7 @@ export const pool: NotePool = {
       section: 'Logical Operators',
       code: 'int day = 3;\nif (day == 6 || day == 7) {\n    System.out.println("Weekend");\n} else {\n    System.out.println("Weekday");\n}',
       options: ['Weekday', 'Weekend', 'Weekend\nWeekday', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: 'day is 3, so neither day == 6 nor day == 7 is true. || needs only one true side, so the else branch runs and prints Weekday.',
@@ -370,8 +367,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '!(age >= 18) is true exactly when age is below 18. age <= 18 would still be true for 18, and age != 18 is true for 20 as well. This holds for an int age: for a floating-point NaN, !(age >= 18) is true while age < 18 is false.',
-        da: '!(age >= 18) er sand præcis når age er under 18. age <= 18 ville stadig være sand for 18, og age != 18 er også sand for 20. Det gælder for en int-age: for et flydende NaN er !(age >= 18) sand, mens age < 18 er falsk.',
+        en: '!(age >= 18) is true exactly when age is below 18. age <= 18 would still be true for 18, and age != 18 is true for 20 as well.',
+        da: '!(age >= 18) er sand præcis når age er under 18. age <= 18 ville stadig være sand for 18, og age != 18 er også sand for 20.',
       },
     }),
     b.multi({
@@ -494,6 +491,7 @@ export const pool: NotePool = {
       section: 'Strings in `if` Statements',
       code: 'String password = "secret";\nif (password.equals("Secret")) {\n    System.out.println("Access granted");\n} else {\n    System.out.println("Access denied");\n}',
       options: ['Access denied', 'Access granted', 'Access granted\nAccess denied', 'Nothing is printed'],
+      optionLabelsDa: { 'Nothing is printed': 'Intet bliver udskrevet' },
       answer: 0,
       explanation: {
         en: 'equals is case-sensitive, so "secret" does not equal "Secret". The else branch therefore prints Access denied.',

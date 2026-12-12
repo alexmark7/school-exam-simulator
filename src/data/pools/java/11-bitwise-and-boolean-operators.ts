@@ -153,8 +153,8 @@ export const pool: NotePool = {
       slug: 'guard-first-is-five-equivalents',
       section: 'Short-circuit evaluation',
       prompt: {
-        en: 'Write the return expression: true when the array is not empty and its first element is 5. The list is not null. Put the length check on the left of && so an empty array is safe. Use list.length.',
-        da: 'Skriv returudtrykket: true når arrayet list ikke er tomt, og dets første element er 5. Listet er ikke null. Sæt længdetjekket til venstre for &&, så et tomt array er sikkert. Brug list.length.',
+        en: 'Return true if list has a first element and that element is 5. Assume list is not null. Put the check using list.length before && and the check of list[0] after it.',
+        da: 'Returnér true, hvis list har et første element, og det er 5. Antag, at list ikke er null. Sæt tjekket med list.length før && og tjekket af list[0] efter.',
       },
       code: 'static boolean firstIsFive(int[] list) {\n    return {{answer}};\n}',
       expected: 'list.length > 0 && list[0] == 5',
@@ -169,10 +169,10 @@ export const pool: NotePool = {
         '(list.length > 0) && (list[0] == 5)',
       ],
       codeCheck:
-        'public class Main {\n    static boolean firstIsFive(int[] list) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!firstIsFive(new int[] {5})) throw new AssertionError("single 5");\n        if (!firstIsFive(new int[] {5, 9})) throw new AssertionError("first of two");\n        if (firstIsFive(new int[] {})) throw new AssertionError("empty list must be false");\n        if (firstIsFive(new int[] {4})) throw new AssertionError("wrong first value");\n    }\n}',
+        'public class Main {\n    static boolean firstIsFive(int[] list) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!firstIsFive(new int[] {5})) throw new AssertionError("single 5");\n        if (!firstIsFive(new int[] {5, 9})) throw new AssertionError("first of two");\n        if (firstIsFive(new int[] {})) throw new AssertionError("empty list must be false");\n        if (firstIsFive(new int[] {4}) || firstIsFive(new int[] {6})) throw new AssertionError("wrong first value");\n    }\n}',
       explanation: {
-        en: '&& skips its right side when the left side is false, so list[0] is only read when the array has at least one element. The reversed order would crash on an empty array. The length check and the element check can be written in either order, and the list is never null, so the length is safe to read.',
-        da: '&& springer sin højre side over, når venstre side er false, så list[0] læses kun, når arrayet har mindst ét element. I omvendt rækkefølge ville udtrykket gå ned ved et tomt array. Længdetjekket og elementtjekket kan skrives i begge rækkefølger, og listet er aldrig null, så længden kan læses sikkert.',
+        en: 'Check the length first. When the array is empty, the left side is false and && skips list[0]. Reading list[0] before checking the length would throw an exception.',
+        da: 'Tjek længden først. Når arrayet er tomt, er venstre side false, og && springer list[0] over. Hvis list[0] læses før længdetjekket, opstår der en undtagelse.',
       },
     }),
     b.bug({
@@ -276,10 +276,10 @@ export const pool: NotePool = {
       section: 'Short-circuit evaluation',
       prompt: {
         en: 'For two boolean operands, what is the difference between & and &&? Consider the case where both operands return normally.',
-        da: 'For to boolean-operander, hvad er forskellen på & og &&? Tænk på tilfældet, hvor begge operander returnerer normalt.',
+        da: 'Hvad er forskellen på `&` og `&&`, når begge boolean-operander kan evalueres uden at kaste en undtagelse?',
       },
       options: [
-        { en: 'The truth table is the same when both operands return normally, but & always evaluates both sides.', da: 'Sandhedstabellen er den samme, når begge operander returnerer normalt, men & evaluerer altid begge sider.' },
+        { en: 'The truth table is the same when both operands return normally, but & always evaluates both sides.', da: 'Sandhedstabellen er den samme, når begge operander evalueres uden at kaste en undtagelse, men `&` evaluerer begge sider, selv når den venstre er falsk.' },
         { en: '& gives a different result when the left side is false.', da: '& giver et andet resultat, når venstre side er false.' },
         { en: '& cannot be used on booleans; it is only for integers.', da: '& kan ikke bruges på booleaner; den er kun til heltal.' },
         { en: '&& always evaluates both sides, so it is the safer choice.', da: '&& evaluerer altid begge sider, så det er det sikre valg.' },
@@ -287,7 +287,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'On booleans, & and && follow the same truth table when both operands return normally. The difference is evaluation: & evaluates its right operand after the left one, while && can skip it, which can crash code that would otherwise be protected.',
-        da: 'På booleaner følger & og && samme sandhedstabel, når begge operander returnerer normalt. Forskellen er evalueringen: & evaluerer sin højre operand efter den venstre, mens && kan springe den over, hvilket kan få kode, der ellers ville være beskyttet, til at gå ned.',
+        da: '`&` og `&&` giver samme boolean-resultat, når begge operander evalueres uden at kaste en undtagelse. Hvis venstre side er `false`, evaluerer `&` stadig højre side. `&&` springer den over. Derfor kan `&&` beskytte et arrayopslag med et længdetjek.',
       },
     }),
 
@@ -426,7 +426,7 @@ export const pool: NotePool = {
         '(4 & flags) == 4',
       ],
       codeCheck:
-        'public class Main {\n    static boolean hasRead(int flags) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!hasRead(0b0100)) throw new AssertionError("only READ");\n        if (!hasRead(0b0110)) throw new AssertionError("READ among others");\n        if (hasRead(0b0000)) throw new AssertionError("no flags");\n        if (hasRead(0b1011)) throw new AssertionError("no READ bit");\n    }\n}',
+        'public class Main {\n    static boolean hasRead(int flags) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!hasRead(0b0100)) throw new AssertionError("only READ");\n        if (!hasRead(0b0110) || !hasRead(0b0101)) throw new AssertionError("READ among others");\n        if (hasRead(0b0000)) throw new AssertionError("no flags");\n        if (hasRead(0b1011)) throw new AssertionError("no READ bit");\n    }\n}',
       explanation: {
         en: 'flags & 0b0100 keeps only the READ bit; comparing it with != 0 turns that into a boolean: true when the bit is set, false when it is not. The parentheses make the order of operations clear. The mask can be written 4 or 0b0100, and the order of the two operands does not change the result.',
         da: 'flags & 0b0100 beholder kun READ-bitten; sammenligningen != 0 gør det til en boolean: true, når bitten er sat, og false, når den ikke er. Parenteserne gør rækkefølgen tydelig. Masken kan skrives 4 eller 0b0100, og rækkefølgen af de to operander ændrer ikke resultatet.',
@@ -436,8 +436,8 @@ export const pool: NotePool = {
       slug: 'and-binds-before-or',
       section: 'Bitwise operators',
       prompt: {
-        en: '&& binds tighter than ||. Which expression is equivalent to a || b && c?',
-        da: '&& binder stærkere end ||. Hvilket udtryk svarer til a || b && c?',
+        en: 'Which parentheses show how Java groups a || b && c? Assume a, b and c are boolean variables.',
+        da: 'Hvilke parenteser viser, hvordan Java grupperer a || b && c? Antag, at a, b og c er boolean-variabler.',
       },
       options: [
         { en: '(a || b) && c', da: '(a || b) && c' },

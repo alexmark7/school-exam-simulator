@@ -1,7 +1,10 @@
 import type { DragEvent, ReactNode } from 'react';
 import type { MatchingTile } from '../../domain/types';
 import { danish } from './danish';
+import { FormattedText } from './FormattedText';
+import { plainLabel } from './code-syntax';
 import { browserTileStyle, SAFE_TILE_COLORS } from './drag-state';
+import type { DropProps } from './drag-state';
 
 /**
  * Native controls shared by every drag-capable question family.
@@ -22,22 +25,23 @@ export interface BilingualProps {
   enId?: string;
   daId?: string;
   className?: string;
+  formatCode?: boolean;
 }
 
 /** English text with its Danish translation beneath it, when one exists. */
-export function Bilingual({ en, da, as = 'span', enId, daId, className }: BilingualProps) {
+export function Bilingual({ en, da, as = 'span', enId, daId, className, formatCode }: BilingualProps) {
   const Tag = as;
   const shown = danish(en, da);
   return (
     <Tag className={className === undefined ? 'bi' : `bi ${className}`}>
       <span className="bi-en" id={enId}>
-        {en}
+        {formatCode && typeof en === 'string' ? <FormattedText text={en} /> : en}
       </span>
       {shown ? (
         <>
           {' '}
           <span className="bi-da" lang="da" id={daId}>
-            {shown}
+            {formatCode ? <FormattedText text={shown} /> : shown}
           </span>
         </>
       ) : null}
@@ -60,6 +64,7 @@ export interface TileButtonProps {
   label: string;
   /** Danish text shown under the default label; never part of the accessible name. */
   labelDa?: string;
+  formatCode?: boolean;
   selected: boolean;
   /** True when the tile currently holds an assignment somewhere. */
   usedSomewhere: boolean;
@@ -75,6 +80,7 @@ export function TileButton({
   tileId,
   label,
   labelDa,
+  formatCode,
   selected,
   usedSomewhere,
   onSelect,
@@ -91,7 +97,7 @@ export function TileButton({
       data-used={usedSomewhere || undefined}
       draggable
       aria-pressed={selected}
-      aria-label={label}
+      aria-label={formatCode ? plainLabel(label) : label}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
@@ -101,7 +107,7 @@ export function TileButton({
       }}
       onDragStart={onDragStart}
     >
-      {children ?? <Bilingual en={label} da={labelDa} />}
+      {children ?? <Bilingual en={label} da={labelDa} formatCode={formatCode} />}
     </button>
   );
 }
@@ -116,10 +122,10 @@ export interface ZoneButtonProps {
   removable?: boolean;
   hasSelection: boolean;
   onPlace: () => void;
-  onDropItem: (event: DragEvent<HTMLButtonElement>) => void;
+  dropProps?: DropProps;
   onDragStart?: (event: DragEvent<HTMLButtonElement>) => void;
   onRemove: () => void;
-  /** Clicking a filled inline blank with no selected tile can return it. */
+  /** Clicking a filled answer with no selected tile can return it. */
   clickToRemove?: boolean;
   onCancelSelection: () => void;
   /** Clicking an empty zone with no selection. */
@@ -139,7 +145,7 @@ export function ZoneButton({
   removable = true,
   hasSelection,
   onPlace,
-  onDropItem,
+  dropProps,
   onDragStart,
   onRemove,
   clickToRemove = false,
@@ -179,8 +185,7 @@ export function ZoneButton({
           onRemove();
         }
       }}
-      onDragOver={(event) => event.preventDefault()}
-      onDrop={onDropItem}
+      {...dropProps}
     >
       {children}
     </button>

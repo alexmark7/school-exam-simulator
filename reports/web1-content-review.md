@@ -8,7 +8,7 @@ Sources: `reference/web1/source/WEB1_Test_Exam_Consolidated.md` (primary reconst
 
 - 12 pages in photographed order with question counts `[5, 5, 1, 5, 5, 3, 2, 2, 3, 1, 3, 5]` and 40 stable question IDs `web1.p01.q01` … `web1.p12.q05`.
 - 30 questions keep `reconstructed` provenance with their visible content intact; 10 carry `repaired` provenance because visible answer content was cropped, malformed, or ambiguous.
-- 8 unrepaired originals of the content repairs are kept in the separate archive bank `web1-reconstruction-archive-v1`; two metadata-only repairs (`web1.p06.q03` version qualification, `web1.p09.q03` pointer-diagram conversion) are documented in provenance without an archive duplicate because their visible answer options are unchanged.
+- The separate archive bank `web1-reconstruction-archive-v1` keeps eight unrepaired originals. The Lighthouse version qualification did not change the answer choices. Page 9 question 3 originally used a matching table; the fixed exam now uses `web1.p09.q03.v2` for new attempts and keeps the original matching record for version 1 attempts.
 - The Page 5 Question 1 First Name row is ungraded, carries a source note, and is excluded from the maximum score (3 points over 3 graded rows).
 
 ## Page-by-page findings
@@ -30,7 +30,7 @@ Sources: `reference/web1/source/WEB1_Test_Exam_Consolidated.md` (primary reconst
 | q01 | External CSS is reusable across pages. | Fully visible. |
 | q02 | element < class < id < inline specificity. | Fully visible. |
 | q03 | Inline `color: red` beats the stylesheet; `#mission p` stays blue. | Answer-choice wording omits `p` after `#awesomeProducts` (retained as photographed). |
-| q04 | 100 + 2×10 + 2×5 = 130px (content-box). | Fully visible. |
+| q04 | 100 + 2×10 + 2×5 = 130px (content-box). | Results show the corrected calculation. The archived English explanation contains the transcription `100 + 20 + 20 = 130px`. |
 | q05 | `#mission h2`. | Fully visible. |
 
 ### Page 3 - Responsive Design
@@ -65,7 +65,7 @@ Sources: `reference/web1/source/WEB1_Test_Exam_Consolidated.md` (primary reconst
 | --- | --- | --- |
 | q01 | Skip links jump to important content. | Fully visible. |
 | q02 | Only-blind false; source order true; contrast true; removing CSS true. | "blind user" wording retained as photographed. |
-| q03 | Poor contrast, generic link text, missing alt. | Lighthouse version caveat recorded with the key (metadata repair). |
+| q03 | Poor contrast, generic link text, missing alt. | The reconstructed key includes generic link text. Lighthouse documents descriptive link text as an SEO audit, while contrast and missing alternative text are accessibility audits. The reconstructed question retains its key. |
 
 ### Page 7 - JavaScript Variable Scope
 
@@ -87,7 +87,9 @@ Sources: `reference/web1/source/WEB1_Test_Exam_Consolidated.md` (primary reconst
 | --- | --- | --- |
 | q01 | `calculate(5)` → 10 → `"Result: 10"`. | Fully visible. |
 | q02 | The global `x` keeps 10. | Fully visible. |
-| q03 | Function name, return statement, parameter, function call, argument. | Pointer diagram converted to a matching table (representation repair, documented). |
+| q03 | Function name, return statement, parameter, function call, argument. | New attempts use `web1.p09.q03.v2`. Saved version 1 attempts use the original matching table and key. |
+
+The consolidated source places the pointers on `calculate` in the function declaration, `return x;`, `value` in the parameter list, the start of `calculate(5)`, and its argument `5`. The call marker covers the identifier so it has a separate hit area from the argument. Questions 1 and 2 use the shared code above the questions. Question 3 displays the same code with its interactive markers.
 
 ### Page 10 - DOM Manipulation
 

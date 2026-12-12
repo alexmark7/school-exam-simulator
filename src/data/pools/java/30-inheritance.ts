@@ -243,7 +243,7 @@ export const pool: NotePool = {
         { en: 'The name field is part of the object, but Dog’s code must use getName() to read it.', da: 'name-feltet er en del af objektet, men Dog-klassens kode skal bruge getName() for at læse det.' },
         { en: 'The name field is not part of the object, because private members are not inherited.', da: 'name-feltet er ikke en del af objektet, fordi private medlemmer ikke nedarves.' },
         { en: 'Dog’s code can read name directly because it inherits the field.', da: 'Dog-klassens kode kan læse name direkte, fordi den arver feltet.' },
-        { en: 'Dog must redeclare name, because private fields are copied separately into each subclass.', da: 'Dog skal genoprette name, fordi private felter kopieres separat ind i hver subklasse.' },
+        { en: 'Dog must redeclare name, because private fields are copied separately into each subclass.', da: 'Dog skal erklære feltet name igen, fordi private felter kopieres separat ind i hver subklasse.' },
       ],
       answer: 0,
       explanation: {
@@ -316,11 +316,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Every Java class ultimately inherits from Object, directly or indirectly, so a class with no extends clause is effectively class Person extends Object.',
-        da: 'Enhver Java-klasse arver direkte eller indirekte fra Object, så en klasse uden extends er reelt class Person extends Object.',
+        en: '`Person` has no explicit superclass, so it extends `Object`. That is where it gets methods such as `toString()`, `equals()` and `hashCode()`.',
+        da: '`Person` har ingen udtrykkeligt angivet superklasse, så den arver fra `Object`. Derfra får den metoder som `toString()`, `equals()` og `hashCode()`.',
       },
     }),
-    b.matrix({
+    retire(b.matrix({
       slug: 'single-inheritance-rules',
       section: 'Inheritance in UML',
       prompt: {
@@ -337,6 +337,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'Java has single inheritance for classes: one direct superclass only. Multiple inheritance of types is possible through interfaces, and a class may combine one extends with several implements.',
         da: 'Java har enkeltarv for klasser: kun én direkte superklasse. Multipel arv af typer er mulig gennem interfaces, og en klasse kan kombinere én extends med flere implements.',
+      },
+    })),
+    b.matrix({
+      slug: 'single-inheritance-rules-constructors',
+      section: 'Inheritance in UML',
+      prompt: {
+        en: 'What can a Java subclass inherit or implement? Mark each statement true or false.',
+        da: 'Hvad kan en Java-subklasse arve eller implementere? Markér hvert udsagn som sandt eller falsk.',
+      },
+      rows: [
+        [{ en: 'A Java class can extend two classes in one declaration.', da: 'En Java-klasse kan arve fra to klasser i én erklæring.' }, 1],
+        [{ en: 'A subclass inherits the constructors of its superclass.', da: 'En subklasse arver sin superklasses konstruktører.' }, 1],
+        [{ en: 'A Java class can implement several interfaces.', da: 'En Java-klasse kan implementere flere interfaces.' }, 0],
+        [{ en: 'A class can extend one class and implement several interfaces.', da: 'En klasse kan arve fra én klasse og implementere flere interfaces.' }, 0],
+        [{ en: 'Multiple inheritance of types is possible through interfaces.', da: 'Multipel arv af typer er mulig gennem interfaces.' }, 0],
+      ],
+      explanation: {
+        en: 'A class can extend only one class but can implement several interfaces. A subclass does not inherit constructors. Its own constructor can call a superclass constructor through `super(...)`.',
+        da: 'En klasse kan kun arve fra én klasse, men den kan implementere flere interfaces. En subklasse arver ingen konstruktører. Dens egen konstruktør kan kalde en konstruktør i superklassen med `super(...)`.',
       },
     }),
 
@@ -384,8 +403,8 @@ export const pool: NotePool = {
       slug: 'protected-access-receiver-restriction',
       section: 'Access Modifiers in Inheritance',
       prompt: {
-        en: 'Which statements about the protected modifier are true? Select all that apply. Remember the extra rule for access from another package.',
-        da: 'Hvilke udsagn om protected er sande? Vælg alle, der passer. Husk den ekstra regel for adgang fra en anden pakke.',
+        en: 'Which statements about access to a `protected` instance field through a variable are true? Select all that apply.',
+        da: 'Hvilke udsagn om adgang til et `protected` instansfelt gennem en variabel er sande? Vælg alle, der passer.',
       },
       options: [
         { en: 'It allows access inside the declaring class itself.', da: 'Det giver adgang inde i den klasse, der erklærer medlemmet.' },
@@ -399,8 +418,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'protected sits between package-private and public: same package plus subclasses anywhere. Across packages, a subclass may only use the member through a reference whose type is the subclass or a subtype of it (JLS §6.6.2.1). It is less restrictive than private, not more, and unrelated classes in other packages cannot use it.',
-        da: 'protected ligger mellem package-private og public: samme pakke plus subklasser overalt. På tværs af pakker må en subklasse kun bruge medlemmet gennem en reference, hvis type er subklassen eller en subtype af den (JLS §6.6.2.1). Det er mindre restriktivt end private, ikke mere, og uafhængige klasser i andre pakker kan ikke bruge det.',
+        en: 'Code in the declaring class and its package can access the field. In a subclass in a different package, the variable’s declared type must be that subclass or one of its subtypes (JLS §6.6.2.1). This receiver rule applies to instance members.',
+        da: 'Klassen, der erklærer feltet, og andre klasser i samme pakke kan bruge det. I en subklasse i en anden pakke skal variablens erklærede type være subklassen eller en af dens undertyper (JLS §6.6.2.1). Den regel gælder for instansmedlemmer.',
       },
     }),
     b.single({
@@ -545,8 +564,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The superclass constructor runs before the subclass constructor body, and both run during new. The surrounding prints therefore bracket the two constructor prints.',
-        da: 'Superklassens konstruktør kører før subklassens konstruktørkrop, og begge kører under new. Udskrifterne omkring new rammer derfor ind om de to konstruktørudskrifter.',
+        en: '`new Dog()` enters the `Dog` constructor. Its first statement, `super();`, prints the `Animal` message before control returns to print the `Dog` message. Both happen between “Before new” and “After new”.',
+        da: '`new Dog()` starter konstruktøren i `Dog`. Den første sætning, `super();`, udskriver beskeden fra `Animal`, før koden går tilbage og udskriver beskeden fra `Dog`. Begge beskeder kommer mellem “Before new” og “After new”.',
       },
     }),
 
@@ -687,14 +706,14 @@ export const pool: NotePool = {
       slug: 'private-method-not-overridden',
       section: 'Method Overriding',
       prompt: {
-        en: 'Animal has a private help() method and a public run() that calls help(). Dog declares its own private help() with the same signature. What does dog.run() print?',
-        da: 'Animal har en privat help()-metode og en offentlig run(), som kalder help(). Dog erklærer sin egen private help() med samme signatur. Hvad udskriver dog.run()?',
+        en: 'Assume the last line runs inside `main`. What does `new Dog().run()` print?',
+        da: 'Antag, at sidste linje køres inde i `main`. Hvad udskriver `new Dog().run()`?',
       },
       code: 'class Animal {\n    private void help() {\n        System.out.println("Animal help");\n    }\n\n    public void run() {\n        help();\n    }\n}\n\nclass Dog extends Animal {\n    private void help() {\n        System.out.println("Dog help");\n    }\n}\n\nnew Dog().run();',
       options: [
         { en: 'Animal help, because private methods are not overridden.', da: 'Animal help, fordi private metoder ikke overskrives.' },
         { en: 'Dog help, because Dog’s help() replaces the inherited one.', da: 'Dog help, fordi Dog-klassens help() erstatter den arvede.' },
-        { en: 'Compile error, because Dog redeclares a private method.', da: 'Kompileringsfejl, fordi Dog genopretter en privat metode.' },
+        { en: 'Compile error, because Dog redeclares a private method.', da: 'Kompileringsfejl, fordi Dog erklærer en privat metode med samme navn.' },
         { en: 'Both lines, first Animal help and then Dog help.', da: 'Begge linjer, først Animal help og derefter Dog help.' },
       ],
       answer: 0,
@@ -898,8 +917,8 @@ export const pool: NotePool = {
       slug: 'invalid-cast',
       section: 'Casting and `instanceof`',
       prompt: {
-        en: 'Assume Dog and Cat both extend Animal. What happens at runtime?',
-        da: 'Antag, at Dog og Cat begge arver fra Animal. Hvad sker der ved kørsel?',
+        en: '`Dog` and `Cat` both extend `Animal` directly. What happens at runtime?',
+        da: '`Dog` og `Cat` arver begge direkte fra `Animal`. Hvad sker der ved kørsel?',
       },
       code: 'Animal animal = new Cat();\nDog dog = (Dog) animal;',
       options: [
@@ -910,8 +929,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The compiler accepts the downcast because Dog and Cat share the Animal supertype, but at runtime the object is a Cat and cannot be treated as a Dog.',
-        da: 'Compileren accepterer nedkonverteringen, fordi Dog og Cat deler supertypen Animal, men ved kørsel er objektet en Cat og kan ikke behandles som en Dog.',
+        en: 'The variable has type `Animal`, so the compiler allows the cast to its subtype `Dog`. At runtime the object is a `Cat`, so the cast throws `ClassCastException`.',
+        da: 'Variablen har typen `Animal`, så compileren tillader et cast til undertypen `Dog`. Ved kørsel er objektet en `Cat`, så castet kaster en `ClassCastException`.',
       },
     }),
     b.output({
@@ -1024,18 +1043,18 @@ export const pool: NotePool = {
       expected: 'public abstract double getArea();',
       alternatives: ['abstract double getArea();', 'protected abstract double getArea();', 'abstract public double getArea();'],
       codeCheck:
-        'abstract class Shape {\n    {{answer}}\n}\n\nclass Rectangle extends Shape {\n    @Override\n    public double getArea() {\n        return 6.0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Shape shape = new Rectangle();\n        if (shape.getArea() != 6.0) throw new AssertionError("area");\n    }\n}',
+        'abstract class Shape {\n    {{answer}}\n}\n\nclass Rectangle extends Shape {\n    @Override\n    public double getArea() {\n        return 6.0;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) throws NoSuchMethodException {\n        int modifiers = Shape.class.getDeclaredMethod("getArea").getModifiers();\n        if (!java.lang.reflect.Modifier.isAbstract(modifiers)) throw new AssertionError("method must be abstract");\n        Shape shape = new Rectangle();\n        if (shape.getArea() != 6.0) throw new AssertionError("area");\n    }\n}',
       explanation: {
-        en: 'An abstract method ends with a semicolon instead of a body, and it may be public or protected. Rectangle’s public override then supplies the implementation.',
-        da: 'En abstrakt metode slutter med et semikolon i stedet for en krop, og den må være public eller protected. Rectangle-klassens offentlige overskrivning leverer derefter implementeringen.',
+        en: 'Declare `getArea()` with `abstract`, a `double` return type and a semicolon. Public, protected and package access all work here. `Rectangle` supplies the implementation.',
+        da: 'Erklær `getArea()` med `abstract`, returtypen `double` og et semikolon. Public, protected og pakkeadgang virker alle her. `Rectangle` leverer implementeringen.',
       },
     }),
     b.single({
       slug: 'uml-abstract-marker',
       section: 'Abstract Classes',
       prompt: {
-        en: 'A UML class box contains the line <<abstract>>. What does it tell you?',
-        da: 'En UML-klasseboks indeholder linjen <<abstract>>. Hvad fortæller det?',
+        en: 'A Mermaid class diagram uses the annotation `<<abstract>>`. What does it indicate?',
+        da: 'Et Mermaid-klassediagram bruger markeringen `<<abstract>>`. Hvad betyder den?',
       },
       options: [
         { en: 'The class is abstract and cannot be instantiated directly.', da: 'Klassen er abstrakt og kan ikke instantieres direkte.' },
@@ -1045,8 +1064,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The <<abstract>> stereotype marks an abstract class, which may still have fields, constructors and concrete methods. It only says that the class itself cannot be instantiated.',
-        da: 'Stereotypen <<abstract>> markerer en abstrakt klasse, som stadig kan have felter, konstruktører og konkrete metoder. Den siger kun, at klassen selv ikke kan instantieres.',
+        en: 'Mermaid uses `<<abstract>>` to mark an abstract class. The class can still have fields, constructors and concrete methods. Create an instance through a concrete subclass.',
+        da: 'Mermaid markerer en abstrakt klasse med `<<abstract>>`. Klassen kan stadig have felter, konstruktører og konkrete metoder. Opret et objekt via en konkret subklasse.',
       },
     }),
     b.matrix({

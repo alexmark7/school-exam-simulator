@@ -89,8 +89,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Number("") is the one exception to "the whole string must be numeric": empty and whitespace-only strings become 0. Check for an empty field before converting.',
-        da: 'Number("") er den eneste undtagelse fra "hele strengen skal være numerisk": tomme strenge og strenge med kun mellemrum bliver 0. Tjek for et tomt felt, før du konverterer.',
+        en: 'Number("") returns 0. A string containing only whitespace also becomes 0. To treat blank input as missing, check text.trim() === "" before converting.',
+        da: 'Number("") giver 0. En streng med kun blanktegn bliver også til 0. Hvis blankt input skal tælle som manglende, så test text.trim() === "" før konverteringen.',
       },
     }),
     b.typed({
@@ -162,8 +162,8 @@ export const pool: NotePool = {
         [{ en: '1 / 0 throws an error', da: '1 / 0 kaster en fejl' }, 1],
       ],
       explanation: {
-        en: 'Number.isFinite() rejects both infinities and NaN and does not coerce strings, so "10" is rejected. Division by zero gives Infinity, not an error.',
-        da: 'Number.isFinite() afviser både uendeligheder og NaN og tvinger ikke strenge til tal, så "10" afvises. Division med nul giver Infinity, ikke en fejl.',
+        en: 'Number.isFinite() returns false for infinities, NaN and strings such as "10". With these Number operands, 1 / 0 gives Infinity, and 0 / 0 gives NaN.',
+        da: 'Number.isFinite() giver false for uendeligheder, NaN og strenge som "10". Med disse number-værdier giver 1 / 0 Infinity, og 0 / 0 giver NaN.',
       },
     }),
 
@@ -324,8 +324,8 @@ export const pool: NotePool = {
       slug: 'random-integer-formula',
       section: 'Random numbers',
       prompt: {
-        en: 'Complete the function so it returns a whole number from min to max, both included, using Math.random().',
-        da: 'Udfyld funktionen, så den returnerer et helt tal fra min til max, begge med, ved hjælp af Math.random().',
+        en: 'Assume min and max are small integers with min <= max. Use Math.random() to return an integer from min through max, including both endpoints.',
+        da: 'Antag, at min og max er små heltal, og at min <= max. Brug Math.random() til at returnere et heltal fra min til max, begge inklusive.',
       },
       code: 'function randomInteger(min, max) {\n    return {{answer}};\n}',
       expected: 'Math.floor(Math.random() * (max - min + 1)) + min',

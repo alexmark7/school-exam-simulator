@@ -3,6 +3,7 @@ import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
 import { danish } from './danish';
 import { formatOptionLetter } from './drag-state';
+import { OptionText } from './FormattedText';
 
 /**
  * Multi-select renderer: native, independent checkboxes over stable option
@@ -19,6 +20,7 @@ export function MultiSelectQuestion({
   const selected = Array.isArray(answer)
     ? answer.filter((value): value is string => typeof value === 'string')
     : [];
+  const language = question.material?.type === 'code' ? question.material.language : undefined;
 
   const toggle = (optionId: string) => {
     const chosen = new Set(selected);
@@ -61,8 +63,8 @@ export function MultiSelectQuestion({
               ) : null}
               <Bilingual
                 className="option-label"
-                en={option.label}
-                da={option.labelDa}
+                en={<OptionText text={option.label} language={language} />}
+                da={danish(option.label, option.labelDa)}
                 enId={`${inputId}-en`}
                 daId={`${inputId}-da`}
               />

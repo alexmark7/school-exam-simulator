@@ -17,7 +17,7 @@ const positiveNumberCondition = {
   expected: 'number <= 0',
   alternatives: ['number < 1', '0 >= number', '1 > number'],
   codeCheck:
-    'public class Main {\n    static int ask(int[] values) {\n        int index = 0;\n        int number;\n        do {\n            number = values[index];\n            index++;\n            if (index > values.length) throw new AssertionError("runaway");\n        } while ({{answer}});\n        return number;\n    }\n\n    public static void main(String[] args) {\n        if (ask(new int[] {7}) != 7) throw new AssertionError("positive first");\n        if (ask(new int[] {-1, 0, 4}) != 4) throw new AssertionError("negative and zero");\n        if (ask(new int[] {0, 0, 2}) != 2) throw new AssertionError("zeroes");\n    }\n}',
+    'public class Main {\n    static int ask(int[] values) {\n        int index = 0;\n        int number;\n        do {\n            if (index == values.length) throw new AssertionError("read past end of input");\n            number = values[index];\n            index++;\n        } while ({{answer}});\n        return number;\n    }\n\n    public static void main(String[] args) {\n        if (ask(new int[] {1}) != 1) throw new AssertionError("smallest positive first");\n        if (ask(new int[] {7}) != 7) throw new AssertionError("positive first");\n        if (ask(new int[] {-1, 0, 4}) != 4) throw new AssertionError("negative and zero");\n        if (ask(new int[] {0, 0, 2}) != 2) throw new AssertionError("zeroes");\n    }\n}',
   explanation: {
     en: 'The loop must repeat while the value is not positive, which is the same as number <= 0. That covers both zero and negative values; number < 0 would accept zero.',
     da: 'Løkken skal gentages, så længe værdien ikke er positiv, hvilket er det samme som number <= 0. Det dækker både nul og negative værdier; number < 0 ville acceptere nul.',
@@ -35,7 +35,7 @@ const evenNumbersSkipped = {
   expected: 'i % 2 == 0',
   alternatives: ['0 == i % 2', 'i % 2 != 1', 'i % 2 < 1'],
   codeCheck:
-    'public class Main {\n    static int oddSum() {\n        int sum = 0;\n        for (int i = 1; i <= 10; i++) {\n            if ({{answer}}) {\n                continue;\n            }\n            sum += i;\n        }\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        if (oddSum() != 25) throw new AssertionError("odd sum " + oddSum());\n    }\n}',
+    'public class Main {\n    static String oddValues() {\n        StringBuilder values = new StringBuilder();\n        for (int i = 1; i <= 10; i++) {\n            if ({{answer}}) {\n                continue;\n            }\n            values.append(i).append(\',\');\n        }\n        return values.toString();\n    }\n\n    public static void main(String[] args) {\n        String values = oddValues();\n        if (!values.equals("1,3,5,7,9,")) throw new AssertionError("included values " + values);\n    }\n}',
   explanation: {
     en: 'An even number has remainder 0 when divided by 2, so i % 2 == 0 identifies the values to skip. continue then leaves that iteration, and the sum becomes 1 + 3 + 5 + 7 + 9 = 25.',
     da: 'Et lige tal har resten 0 ved division med 2, så i % 2 == 0 udpeger de værdier, der skal springes over. continue forlader derefter gennemløbet, og summen bliver 1 + 3 + 5 + 7 + 9 = 25.',
@@ -162,8 +162,8 @@ export const pool: NotePool = {
       slug: 'hello-world-case-sensitive',
       section: 'While with User Input',
       prompt: {
-        en: 'The user types hello world in lowercase, and each read returns a non-null String. What happens in this loop?',
-        da: 'Brugeren skriver hello world med små bogstaver, og hver læsning returnerer en ikke-null String. Hvad sker der i denne løkke?',
+        en: 'The user types “hello world” in lowercase. What happens when the loop reads that line?',
+        da: 'Brugeren skriver “hello world” med små bogstaver. Hvad sker der, når løkken læser linjen?',
       },
       code: 'boolean keepGoing = true;\n\nwhile (keepGoing) {\n    String input = IO.readln("Enter \'Hello World\': ");\n\n    if (input.equals("Hello World")) {\n        keepGoing = false;\n    } else {\n        IO.println("Incorrect input, try again.");\n    }\n}',
       options: [
@@ -174,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'String.equals compares the characters exactly, including case. Only the exact text Hello World sets keepGoing to false; other input takes the else branch and repeats. Each read here returns a non-null String; at the end of the input IO.readln can return null, and then input.equals would throw a NullPointerException.',
-        da: 'String.equals sammenligner tegnene præcist, også store og små bogstaver. Kun den præcise tekst Hello World sætter keepGoing til false; enhver anden indtastning tager else-grenen og gentages. Hver læsning giver her en ikke-null String; ved slutningen af inputtet kan IO.readln returnere null, og så ville input.equals kaste en NullPointerException.',
+        en: 'String.equals distinguishes uppercase from lowercase. “hello world” does not match “Hello World”, so the loop prints the error and asks again.',
+        da: 'String.equals skelner mellem store og små bogstaver. “hello world” matcher ikke “Hello World”, så løkken udskriver fejlbeskeden og spørger igen.',
       },
     }),
     b.match({
@@ -235,8 +235,8 @@ export const pool: NotePool = {
       slug: 'hello-flag-never-cleared',
       section: 'While with User Input',
       prompt: {
-        en: 'The loop should end when Hello World is typed, but it keeps asking forever. Mark the line with the bug.',
-        da: 'Løkken skal slutte, når der indtastes Hello World, men den bliver ved med at spørge for evigt. Markér linjen med fejlen.',
+        en: 'The loop should stop when the user types “Hello World”, but it asks again. Mark the line with the bug.',
+        da: 'Løkken skal stoppe, når brugeren skriver “Hello World”, men den spørger igen. Markér linjen med fejlen.',
       },
       code: 'boolean keepGoing = true;\nwhile (keepGoing) {\n    String input = IO.readln("Enter \'Hello World\': ");\n    if (input.equals("Hello World")) {\n        keepGoing = true;\n    } else {\n        IO.println("Incorrect input, try again.");\n    }\n}\nIO.println("Success!");',
       line: 5,
@@ -535,8 +535,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'continue skips only the negative number, so the loop still reads all four inputs. The sum is 5 + 4 + 2 = 11; 8 would mean the negative number was subtracted, and 5 would mean the loop had stopped at it.',
-        da: 'continue springer kun det negative tal over, så løkken læser stadig alle fire værdier. Summen er 5 + 4 + 2 = 11; 8 ville betyde, at det negative tal blev trukket fra, og 5 ville betyde, at løkken var stoppet ved det.',
+        en: 'When the user enters -3, continue skips sum += number. The loop still reads 4 and 2, so the sum is 5 + 4 + 2 = 11.',
+        da: 'Når brugeren indtaster -3, springer continue sum += number over. Løkken læser stadig 4 og 2, så summen er 5 + 4 + 2 = 11.',
       },
     }),
     retire(b.typed(evenNumbersSkipped)),
@@ -576,8 +576,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'When i is 2, continue jumps back to the condition and skips i++, so i stays 2 forever. In a for loop the update would still run, but in a while loop the update must happen before continue.',
-        da: 'Når i er 2, springer continue tilbage til betingelsen og springer i++ over, så i bliver ved med at være 2. I en for-løkke ville opdateringen stadig køre, men i en while-løkke skal opdateringen ske før continue.',
+        en: 'At i = 2, continue returns to the condition without running i++. The condition is still true and i stays at 2, so the loop never ends.',
+        da: 'Ved i = 2 vender continue tilbage til betingelsen uden at køre i++. Betingelsen er stadig sand, og i bliver på 2, så løkken slutter aldrig.',
       },
     }),
     b.output({
@@ -592,8 +592,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'attempts is incremented at the top of each pass, before continue. continue skips only the print for attempt 2, so the third pass still runs and the loop ends with attempts at 3.',
-        da: 'attempts øges i starten af hvert gennemløb, før continue. continue springer kun udskriften for forsøg 2 over, så det tredje gennemløb kører stadig, og løkken slutter med attempts på 3.',
+        en: 'On attempt 2, the loop prints “Invalid input.” and skips the “Valid number” line. attempts++ runs before continue, so the loop reaches attempt 3 and then ends.',
+        da: 'Ved forsøg 2 udskriver løkken “Invalid input.” og springer linjen med “Valid number” over. attempts++ kører før continue, så løkken når forsøg 3 og stopper derefter.',
       },
     }),
     b.output({
@@ -642,8 +642,8 @@ export const pool: NotePool = {
       options: ['1\n3\n5', '1\n3\n5\n7', '1\n3\n5\n7\n9', '1\n2\n3\n4\n5\n6'],
       answer: 0,
       explanation: {
-        en: 'continue removes every even number, and break stops the loop when i reaches 7, before 7 is printed. So only 1, 3 and 5 are printed.',
-        da: 'continue fjerner alle lige tal, og break stopper løkken, når i når 7, før 7 udskrives. Derfor udskrives kun 1, 3 og 5.',
+        en: 'continue skips the print on even values of i. At 7, break stops the loop before it can print 7. The loop prints 1, 3 and 5.',
+        da: 'continue springer udskriften over, når i er lige. Ved 7 stopper break løkken, før den udskriver 7. Løkken udskriver 1, 3 og 5.',
       },
     }),
     b.tokens({
@@ -689,8 +689,8 @@ export const pool: NotePool = {
         { en: 'Ends the loop as soon as the input is valid', da: 'Afslutter løkken, så snart indtastningen er gyldig' },
       ],
       explanation: {
-        en: 'The counter increments before each read. continue returns to the loop condition, so the loop asks again only if attempts remain. break ends the loop after a valid number has been printed.',
-        da: 'Tælleren øges før hver indlæsning. continue vender tilbage til løkkens betingelse, så løkken kun spørger igen, hvis der er flere forsøg tilbage. break afslutter løkken, efter at et gyldigt tal er udskrevet.',
+        en: '`attempts++` counts each input before reading it. After an invalid input, `continue` returns to `attempts < 5`. A fifth invalid input ends the loop. A valid number is printed and `break` ends the loop immediately.',
+        da: '`attempts++` tæller hvert forsøg, før værdien læses. Efter en ugyldig indtastning vender `continue` tilbage til `attempts < 5`. Den femte ugyldige indtastning afslutter løkken. Et gyldigt tal udskrives, og `break` afslutter straks løkken.',
       },
     }),
   ],

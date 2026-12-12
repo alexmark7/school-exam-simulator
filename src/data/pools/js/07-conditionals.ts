@@ -183,8 +183,8 @@ export const pool: NotePool = {
       options: ['true\ntrue\nfalse', 'true\nfalse\nfalse', 'false\ntrue\ntrue', 'true\ntrue\ntrue'],
       answer: 0,
       explanation: {
-        en: '&& is true when both sides are true, || when at least one is, and ! flips the value: !true is false.',
-        da: '&& er true, når begge sider er true, || når mindst én er, og ! vender værdien: !true er false.',
+        en: 'Here the operands are booleans. true && true gives true, false || true gives true, and !true gives false.',
+        da: 'Her er operanderne booleske værdier. true && true giver true, false || true giver true, og !true giver false.',
       },
     }),
     b.single({
@@ -234,8 +234,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Combining ?? with && or || requires parentheses, because the order would otherwise be unclear. Without them the line is a syntax error.',
-        da: 'At kombinere ?? med && eller || kræver parenteser, fordi rækkefølgen ellers ville være uklar. Uden dem er linjen en syntaksfejl.',
+        en: 'JavaScript requires parentheses when you mix ?? with && or ||. Without them the code raises a SyntaxError before console.log runs.',
+        da: 'JavaScript kræver parenteser, når du blander ?? med && eller ||. Uden dem giver koden en SyntaxError, før console.log kører.',
       },
     }),
 

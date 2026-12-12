@@ -93,8 +93,8 @@ export const pool: NotePool = {
       slug: 'background-through-padding',
       section: 'The four areas',
       prompt: {
-        en: 'An element has a background colour and 2rem of padding. Where does the background paint?',
-        da: 'Et element har en baggrundsfarve og 2rem padding. Hvor fylder baggrunden ud?',
+        en: 'An element has a background colour and 2rem of padding. With the default background-clip, where does the colour appear?',
+        da: 'Et element har en baggrundsfarve og 2rem padding. Hvor vises farven med standardværdien for background-clip?',
       },
       options: [
         {
@@ -113,8 +113,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Padding is space between the content and the border, and the background extends through it. The margin stays transparent.',
-        da: 'Padding er afstanden mellem indholdet og kanten, og baggrunden fylder den ud. Marginen forbliver gennemsigtig.',
+        en: 'The background covers the content and padding and can show through a transparent border. The element’s background does not extend into its margin.',
+        da: 'Baggrunden dækker indholdet og paddingen og kan ses gennem en gennemsigtig kant. Elementets baggrund fortsætter ikke ud i marginen.',
       },
     }),
 
@@ -232,8 +232,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Padding and borders still have a minimum physical size: an extremely small declared width cannot make them disappear.',
-        da: 'Padding og kanter har stadig en fysisk minimumsstørrelse: en ekstrem lille erkl\u00e6ret bredde kan ikke f\u00e5 dem til at forsvinde.',
+        en: 'The content width stops at zero. The padding and borders still take up 8 + 8 + 2 + 2 = 20px, so the border box is wider than 4px.',
+        da: 'Indholdets bredde kan ikke blive mindre end nul. Padding og kanter fylder stadig 8 + 8 + 2 + 2 = 20px, så kantboksen bliver bredere end 4px.',
       },
     }),
 
@@ -242,8 +242,8 @@ export const pool: NotePool = {
       slug: 'min-container-surplus',
       section: 'Width constraints and content sizing',
       prompt: {
-        en: 'The page is much wider than 70rem. How wide is the container, and where does the leftover inline space go?',
-        da: 'Siden er meget bredere end 70rem. Hvor bred er containeren, og hvor g\u00e5r den ledige vandrette plads hen?',
+        en: 'The container is a block in normal flow inside a 90rem-wide containing block, with no padding or border of its own. Which statement describes its width limit and the leftover space?',
+        da: 'Containeren er en blok i normalt flow i en containing block på 90rem, uden egen padding eller kant. Hvilket udsagn beskriver breddegrænsen og den overskydende plads?',
       },
       code: '.container {\n    width: min(100% - 2rem, 70rem);\n    margin-inline: auto;\n}',
       language: 'css',
@@ -261,8 +261,8 @@ export const pool: NotePool = {
       ],
       answer: 2,
       explanation: {
-        en: 'The container is at most 70rem wide, and automatic inline margins share the surplus inline space so the box centres.',
-        da: 'Containeren er h\u00f8jst 70rem bred, og de automatiske vandrette marginer deler overskuddet, s\u00e5 boksen bliver centreret.',
+        en: '`min()` chooses `70rem` because `90rem − 2rem` is larger. The two auto margins split the remaining `20rem`, so there is `10rem` on each side.',
+        da: '`min()` vælger `70rem`, fordi `90rem − 2rem` er større. De to automatiske margener deler de sidste `20rem`, så der er `10rem` på hver side.',
       },
     }),
     b.match({
@@ -303,8 +303,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'min-content and max-content measure the content itself, fit-content caps it with the available space, and auto follows the layout rules \u2014 usually full width for a block.',
-        da: 'min-content og max-content m\u00e5ler indholdet selv, fit-content begr\u00e6nser det med den tilg\u00e6ngelige plads, og auto f\u00f8lger layoutreglerne \u2014 normalt fuld bredde for en blok.',
+        en: 'min-content uses available wrapping opportunities; max-content does not use soft wraps. fit-content uses the available space within those two bounds. auto follows the layout rules.',
+        da: 'min-content bruger de tilgængelige muligheder for ombrydning; max-content bruger ikke bløde linjeskift. fit-content bruger den tilgængelige plads inden for de to grænser. auto følger layoutreglerne.',
       },
     }),
     b.matrix({
@@ -353,8 +353,8 @@ export const pool: NotePool = {
       slug: 'min-width-choice',
       section: 'Width constraints and content sizing',
       prompt: {
-        en: 'Which width makes the section never wider than 40rem and still leaves 1rem of room on each side on small screens?',
-        da: 'Hvilken bredde gør, at sektionen aldrig bliver bredere end 40rem, men stadig efterlader 1rem plads på hver side på smalle skærme?',
+        en: 'A section is centred with margin-inline: auto and has no padding or border. Which width caps it at 40rem and leaves 1rem on each side when the containing block is between 2rem and 42rem wide?',
+        da: 'En sektion er centreret med margin-inline: auto og har hverken padding eller kant. Hvilken bredde begrænser den til 40rem og giver 1rem plads på hver side, når dens containing block er mellem 2rem og 42rem bred?',
       },
       options: [
         { en: 'min(100% - 2rem, 40rem)', da: 'min(100% - 2rem, 40rem)' },
@@ -364,8 +364,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'min() takes the smaller argument: the 40rem cap on wide screens and the full width minus 2rem on narrow ones. The 2rem is 1rem on each side.',
-        da: 'min() tager det mindste argument: grænsen på 40rem på brede skærme og hele bredden minus 2rem på smalle. De 2rem er 1rem på hver side.',
+        en: 'min() chooses 100% - 2rem in a narrow containing block and 40rem when more space is available. The auto margins split the extra space, giving 1rem on each side at the narrow widths.',
+        da: 'min() vælger 100% - 2rem, når den omgivende boks er smal, og 40rem, når der er mere plads. De automatiske marginer deler den resterende plads, så der er 1rem på hver side ved de smalle bredder.',
       },
     }),
 
@@ -443,8 +443,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Vertical margins of adjacent block boxes collapse, including parent\u2013first-child. Horizontal margins never collapse, and margins between flex or grid items never do.',
-        da: 'Lodrette marginer p\u00e5 st\u00f8dende blok-bokse kollapser, ogs\u00e5 mellem for\u00e6lder og f\u00f8rste barn. Vandrette marginer kollapser aldrig, og heller ikke marginer mellem flex- eller grid-elementer.',
+        en: 'In normal block flow, adjacent vertical margins can collapse, including between a parent and its first child if no border or padding separates them. Margins between flex or grid items do not collapse.',
+        da: 'I almindeligt blokflow kan tilstødende lodrette marginer falde sammen, også mellem en forælder og dens første barn, hvis ingen kant eller padding adskiller dem. Marginer mellem flex- eller grid-elementer falder ikke sammen.',
       },
     }),
     b.single({

@@ -23,7 +23,7 @@ export function template(
   section: string,
   language: NonNullable<GeneratedInstance['verify']>['language'],
   build: (rng: Rng) => TemplateQuestion,
-  version: 1 | 2 = 1,
+  version: 1 | 2 | 3 = 1,
 ): QuestionGenerator {
   const note = notesManifest.find(({ id }) => id === noteId);
   if (!note) throw new Error(`Unknown source note ${noteId} for ${family}`);

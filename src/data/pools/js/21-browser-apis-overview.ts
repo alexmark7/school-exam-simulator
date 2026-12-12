@@ -87,8 +87,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Page scripts get the globals without imports, but module declarations stay module-local, and workers run without window or the DOM document.',
-        da: 'Script på siden får de globale objekter uden import, men deklarationer i moduler forbliver lokale for modulet, og workers kører uden window og DOM-dokumentet.',
+        en: 'Page scripts get the browser globals without any import statement. A variable declared at the top level of a module is local to that module, not global. Workers run without window and without the DOM document.',
+        da: 'Scripts på siden får de globale browser-objekter uden nogen import-sætning. En variabel, der erklæres på øverste niveau i et modul, er lokal for det modul og ikke global. Workers kører uden window og uden DOM-dokumentet.',
       },
     }),
     b.single({

@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { getQuestionRenderer, type QuestionRendererProps } from './renderer-registry';
 import { MaterialView } from './CodeBlock';
 import { AnswerReview } from '../results/AnswerReview';
+import { FormattedText } from './FormattedText';
 
 /**
  * The generic question shell.
@@ -22,14 +23,36 @@ export function QuestionRenderer({
 }: QuestionRendererProps) {
   const prefix = idPrefix ?? question.id;
   const FamilyRenderer = getQuestionRenderer(question.type);
+  const language = 'language' in question ? question.language
+    : question.material?.type === 'code' ? question.material.language : undefined;
+  const interaction = FamilyRenderer !== undefined
+    ? createElement(FamilyRenderer, {
+        question,
+        answer,
+        onChange,
+        mode,
+        feedback: mode === 'review' ? feedback : undefined,
+        idPrefix: prefix,
+      })
+    : (
+      <p
+        role="note"
+        className="unsupported-question"
+        aria-label="This question type is not supported by this version of the app, so it cannot be answered here."
+      >
+        This question type is not supported by this version of the app, so it cannot be answered here.
+      </p>
+    );
 
   return (
     <article className="question" data-question-id={question.id} data-question-type={question.type} data-mode={mode}>
       <h3 className="question-prompt" id={`${prefix}-prompt`}>
-        {question.prompt}
+        <FormattedText text={question.prompt} language={language} />
       </h3>
       {question.promptDa ? (
-        <p className="question-prompt-translation" lang="da">{question.promptDa}</p>
+        <p className="question-prompt-translation" lang="da">
+          <FormattedText text={question.promptDa} language={language} />
+        </p>
       ) : null}
       {question.material !== undefined ? (
         <MaterialView material={question.material} idPrefix={`${prefix}-material`} />
@@ -37,31 +60,12 @@ export function QuestionRenderer({
       {(question.materials ?? []).map((material) => (
         <MaterialView key={material.id} material={material} idPrefix={`${prefix}-material-${material.id}`} />
       ))}
-      {/* The family renderer is a stable, module-level component resolved
-          from the registry; rendering it through createElement keeps the
-          lookup dynamic without creating a component during render. */}
-      {FamilyRenderer !== undefined
-        ? createElement(FamilyRenderer, {
-            question,
-            answer,
-            onChange,
-            mode,
-            // Strict exam mode drops feedback at this boundary: family
-            // renderers never even receive it before submission. Every family
-            // additionally gates on its own `mode === 'review'`.
-            feedback: mode === 'review' ? feedback : undefined,
-            idPrefix: prefix,
-          })
-        : (
-          <p
-            role="note"
-            className="unsupported-question"
-            aria-label="This question type is not supported by this version of the app, so it cannot be answered here."
-          >
-            This question type is not supported by this version of the app, so it cannot be answered
-            here.
-          </p>
-        )}
+      {mode === 'review' ? (
+        <fieldset className="review-controls" disabled onDragStartCapture={(event) => event.preventDefault()}>
+          <legend className="sr-only">Submitted answers</legend>
+          {interaction}
+        </fieldset>
+      ) : interaction}
       {mode === 'review' && feedback !== undefined ? (
         <AnswerReview question={question} feedback={feedback} />
       ) : null}

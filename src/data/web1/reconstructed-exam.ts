@@ -1,4 +1,4 @@
-import type { Material, Question, QuestionBank, Exam } from '../../domain/types';
+import type { AnnotationTarget, CodeAnnotationQuestion, Material, Question, QuestionBank, Exam } from '../../domain/types';
 import { applyWeb1AnswerKeys } from './answer-key-notes';
 import { WEB1_PAGE_TOPICS } from './topics';
 import {
@@ -239,7 +239,7 @@ greet();
 console.log(message);`,
 };
 
-const p09JsMaterial: Material = {
+const p09JsMaterial = {
   id: 'web1.p09.mat.js',
   type: 'code',
   language: 'javascript',
@@ -259,7 +259,7 @@ let result = display(calculate(5));
 
 console.log(result);
 console.log(x);`,
-};
+} satisfies Material;
 
 const p10HtmlMaterial: Material = {
   id: 'web1.p10.mat.html',
@@ -1255,6 +1255,56 @@ const p09: Question[] = [
   }),
 ];
 
+const originalFunctionRolesId = 'web1.p09.q03';
+const functionRolesCode = p09JsMaterial.content;
+
+function functionRoleTarget(id: string, context: string, label: string, anchor = label): AnnotationTarget {
+  const contextStart = functionRolesCode.indexOf(context);
+  const anchorStart = context.lastIndexOf(anchor);
+  if (contextStart < 0 || anchorStart < 0) throw new Error(`Missing WEB1 function-role anchor: ${id}`);
+  const start = contextStart + anchorStart;
+  return { id, label, start, end: start + anchor.length };
+}
+
+// Keep the v1 matching record intact for existing drafts and results.
+const functionRolesWithPointers: CodeAnnotationQuestion = {
+  id: 'web1.p09.q03.v2',
+  courseId: 'web1',
+  type: 'code-annotation',
+  prompt: 'Match each marked part of the code with its role.',
+  promptDa: 'Match hver markeret del af koden med dens rolle.',
+  topics: [...WEB1_PAGE_TOPICS[8]],
+  provenance: web1Provenance(REPAIRED, 'Restores the five pointers shown on the photographed JavaScript Functions page.'),
+  difficulty: 'intermediate',
+  code: functionRolesCode,
+  language: p09JsMaterial.language,
+  targets: [
+    functionRoleTarget('frag-calculate-name', 'function calculate(a)', 'calculate'),
+    functionRoleTarget('frag-return-x', 'return x;', 'return x;'),
+    functionRoleTarget('frag-parameter-value', 'function display(value)', 'value'),
+    functionRoleTarget('frag-function-call', 'display(calculate(5))', 'calculate(5)', 'calculate'),
+    functionRoleTarget('frag-argument-5', 'calculate(5)', '5'),
+  ],
+  annotations: [
+    { id: 'target-return-statement', label: 'Return statement', labelDa: 'Return-sætning' },
+    { id: 'target-function-call', label: 'Function call', labelDa: 'Funktionskald' },
+    { id: 'target-argument', label: 'Argument', labelDa: 'Argument' },
+    { id: 'target-parameter', label: 'Parameter', labelDa: 'Parameter' },
+    { id: 'target-function-name', label: 'Function name', labelDa: 'Funktionsnavn' },
+  ],
+  grading: web1Grading('annotation', 1, {
+    expected: {
+      'frag-calculate-name': 'target-function-name',
+      'frag-return-x': 'target-return-statement',
+      'frag-parameter-value': 'target-parameter',
+      'frag-function-call': 'target-function-call',
+      'frag-argument-5': 'target-argument',
+    },
+  }),
+  explanation: 'The declaration names the function `calculate`. `return x;` sends back its local value. `value` is the parameter in the `display` declaration. `calculate(5)` calls `calculate`, and `5` is the argument passed to it.',
+  explanationDa: 'Deklarationen giver funktionen navnet `calculate`. `return x;` sender den lokale værdi tilbage. `value` er parameteren i deklarationen af `display`. `calculate(5)` kalder `calculate`, og `5` er argumentet, der sendes ind.',
+};
+
 /* ------------------------------------------------------------------ *
  * Page 10 - DOM Manipulation
  * ------------------------------------------------------------------ */
@@ -1479,7 +1529,7 @@ export const web1ReconstructedQuestions: Question[] = applyWeb1AnswerKeys([
   ...p12,
 ]);
 
-/** Question IDs per page, in the photographed order. */
+/** Question IDs per page for new attempts, in the photographed order. */
 export const WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS: string[][] = [
   p01.map((question) => question.id),
   p02.map((question) => question.id),
@@ -1489,7 +1539,7 @@ export const WEB1_RECONSTRUCTED_PAGE_QUESTION_IDS: string[][] = [
   p06.map((question) => question.id),
   p07.map((question) => question.id),
   p08.map((question) => question.id),
-  p09.map((question) => question.id),
+  p09.map(({ id }) => id === originalFunctionRolesId ? functionRolesWithPointers.id : id),
   p10.map((question) => question.id),
   p11.map((question) => question.id),
   p12.map((question) => question.id),
@@ -1528,10 +1578,10 @@ const WEB1_PAGE_MATERIALS: Material[][] = [
 
 export const web1ReconstructedBank: QuestionBank = web1Bank(
   'web1-reconstructed-v1',
-  web1ReconstructedQuestions,
+  [...web1ReconstructedQuestions, functionRolesWithPointers],
 );
 
-export const web1ReconstructedExam: Exam = web1Exam(
+const reconstructedDefinition = web1Exam(
   'web1.reconstructed.exam',
   'web1.reconstructed.blueprint',
   'WEB1 reconstructed test exam',
@@ -1544,3 +1594,5 @@ export const web1ReconstructedExam: Exam = web1Exam(
     ),
   ),
 );
+
+export const web1ReconstructedExam: Exam = { ...reconstructedDefinition, version: 2 };

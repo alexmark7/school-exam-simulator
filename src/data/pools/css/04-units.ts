@@ -23,8 +23,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A CSS inch is 96px and 1pt is 1/72 of an inch, so 1pt is 96/72 px. 12pt is therefore 16px. 12px would treat points and pixels as equal.',
-        da: 'En CSS-inch er 96px, og 1pt er 1/72 af en inch, så 1pt er 96/72 px. Derfor er 12pt 16px. 12px ville behandle point og pixels som ens.',
+        en: '12pt equals 16 CSS pixels. One CSS inch is 72pt or 96px, so multiply 12 by 96/72.',
+        da: '12pt svarer til 16 CSS-pixels. En CSS-tomme er 72pt eller 96px, så gang 12 med 96/72.',
       },
     }),
     b.matrix({
@@ -91,8 +91,8 @@ export const pool: NotePool = {
       slug: 'percentage-height-indefinite-parent',
       section: 'Percentages',
       prompt: {
-        en: 'The parent has no set height. What happens to the child’s height: 50%?',
-        da: 'Forælderen har ingen fastsat højde. Hvad sker der med barnets height: 50%?',
+        en: 'These are ordinary blocks in normal flow. The parent’s height depends on its content. How does the child’s height: 50% behave?',
+        da: 'Boksene er almindelige blokke i normalt flow. Forælderens højde afhænger af indholdet. Hvordan virker height: 50% på barnet?',
       },
       code: '.parent {\n    width: 400px;\n}\n\n.child {\n    height: 50%;\n}',
       language: 'css',
@@ -112,8 +112,8 @@ export const pool: NotePool = {
       slug: 'percentage-reference-by-property',
       section: 'Percentages',
       prompt: {
-        en: 'Sort each percentage declaration by what it is usually measured against.',
-        da: 'Sortér hver procentdeklaration efter, hvad den normalt måles imod.',
+        en: 'Assume horizontal writing, a positioned element, and a containing block with a definite width and height. Sort each percentage by what it uses as 100%.',
+        da: 'Antag vandret tekstretning, et positioneret element og en containing block med en fastlagt bredde og højde. Sortér hver procentværdi efter, hvad den bruger som 100 %.',
       },
       categories: [
         { en: 'Containing block’s width', da: 'Containing blockets bredde' },
@@ -128,8 +128,8 @@ export const pool: NotePool = {
         [{ en: 'top: 50%', da: 'top: 50%' }, 1],
       ],
       explanation: {
-        en: 'Percentages have property-specific references. Width and vertical padding use the containing block’s inline size, height and top use its height, and a percentage font-size uses the parent’s computed font size.',
-        da: 'Procenter har egenskabsspecifikke referencer. Bredde og lodret padding bruger containing blockets inline-størrelse, højde og top bruger dets højde, og en procentvis font-size bruger forælderens beregnede fontstørrelse.',
+        en: 'With horizontal writing, `width` and `padding-top` are percentages of the containing block’s width. `height` and `top` use its height. A percentage `font-size` uses the parent’s computed font size.',
+        da: 'Med vandret tekstretning bruger `width` og `padding-top` bredden af den containing block, elementet ligger i. `height` og `top` bruger højden. En procentværdi i `font-size` bruger forælderens beregnede skriftstørrelse.',
       },
     }),
 
@@ -196,8 +196,8 @@ export const pool: NotePool = {
       slug: 'root-relative-heading-size',
       section: '`rem`',
       prompt: {
-        en: 'Write the value that makes the h1 font size twice the root font size.',
-        da: 'Skriv den værdi, der gør h1’s fontstørrelse dobbelt så stor som rodens fontstørrelse.',
+        en: 'Enter a length in rem that makes the h1 font size twice the root font size.',
+        da: 'Skriv en længde i rem, der gør skriftstørrelsen på h1 dobbelt så stor som rodelementets.',
       },
       language: 'css',
       code: 'h1 {\n    font-size: {{answer}};\n}',
@@ -258,8 +258,8 @@ export const pool: NotePool = {
       slug: 'dynamic-hero-height',
       section: 'Viewport units',
       prompt: {
-        en: 'A mobile hero must fill exactly the area that is visible right now, even as browser controls expand and retract. Which unit fits best?',
-        da: 'En hero på mobilen skal fylde præcis det område, der er synligt lige nu, også når browsernes kontrolelementer udvides og trækkes sammen. Hvilken enhed passer bedst?',
+        en: 'A full-height hero on mobile should resize as the browser’s address bar expands or retracts. Which unit fits best?',
+        da: 'Et topbanner på mobilen skal følge visningsområdets højde, når browserens adresselinje vises eller skjules. Hvilken enhed passer bedst?',
       },
       options: [
         { en: 'dvh', da: 'dvh' },
@@ -341,15 +341,15 @@ export const pool: NotePool = {
         da: 'Match hver fontmetrisk enhed med dens reference.',
       },
       pairs: [
-        [{ code: 'ch' }, { en: 'Advance width of the 0 glyph', da: 'Advancebredden af 0-tegnet' }],
+        [{ code: 'ch' }, { en: 'Advance width of the 0 glyph', da: 'Den bredde, teksten rykker frem for tegnet 0' }],
         [{ code: 'ex' }, { en: 'The font’s x-height', da: 'Fontens x-højde' }],
-        [{ code: 'cap' }, { en: 'The font’s capital height', da: 'Fontens kapitalhøjde' }],
+        [{ code: 'cap' }, { en: 'The font’s capital height', da: 'Højden på skrifttypens store bogstaver' }],
         [{ code: 'lh' }, { en: 'The element’s computed line height', da: 'Elementets beregnede line-height' }],
         [{ code: 'rlh' }, { en: 'The root’s computed line height', da: 'Rodens beregnede line-height' }],
       ],
       explanation: {
-        en: 'These units are defined by font metrics: glyph widths and heights, or a computed line height. lh belongs to the element and rlh to the root.',
-        da: 'Disse enheder defineres af fontmetrik: tegnbredder og -højder eller en beregnet line-height. lh hører til elementet, og rlh til roden.',
+        en: '`ch`, `ex`, and `cap` use measurements from the font. `lh` uses the element’s computed `line-height` converted to a length, and `rlh` does the same for the root. For example, `1.5` with a `16px` font gives `24px`.',
+        da: '`ch`, `ex` og `cap` bruger mål fra skrifttypen. `lh` bruger elementets beregnede `line-height` omregnet til en længde, og `rlh` gør det samme for rodelementet. F.eks. giver `1.5` med en skriftstørrelse på `16px` en linjehøjde på `24px`.',
       },
     }),
 
@@ -407,8 +407,8 @@ export const pool: NotePool = {
       code: '.title {\n    font-size: calc(1.2rem+2vw);\n}',
       line: 2,
       explanation: {
-        en: 'calc() requires spaces around + and -. Without them the expression cannot be parsed, so the declaration is dropped and the title keeps its inherited size.',
-        da: 'calc() kræver mellemrum omkring + og -. Uden dem kan udtrykket ikke parses, så deklarationen forkastes, og titlen beholder sin nedarvede størrelse.',
+        en: 'Add spaces on both sides of +: calc(1.2rem + 2vw). The missing spaces make this declaration invalid, so the browser uses another applicable font-size declaration or inherits the size.',
+        da: 'Sæt mellemrum på begge sider af +: calc(1.2rem + 2vw). Uden mellemrum er deklarationen ugyldig, så browseren bruger en anden gældende font-size-deklaration eller arver størrelsen.',
       },
     }),
 
@@ -417,8 +417,8 @@ export const pool: NotePool = {
       slug: 'unitless-line-height-inherits-factor',
       section: 'Unitless numbers',
       prompt: {
-        en: 'The lead paragraph has font-size: 32px. What line box height does it get from the inherited line height?',
-        da: 'Lead-afsnittet har font-size: 32px. Hvilken line box-højde får det fra den nedarvede line-height?',
+        en: 'The lead paragraph has font-size: 32px. What is its used line-height in pixels?',
+        da: 'Indledningsafsnittet har font-size: 32px. Hvilken line-height bruger det, målt i pixels?',
       },
       code: 'body {\n    font-size: 16px;\n    line-height: 1.6;\n}\n\n.lead {\n    font-size: 32px;\n}',
       language: 'css',
@@ -450,8 +450,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'line-height, opacity and flex-grow are number-valued. width and margin need a length, so a bare number would be invalid there.',
-        da: 'line-height, opacity og flex-grow tager tal. width og margin kræver en længde, så et bart tal ville være ugyldigt der.',
+        en: 'line-height, opacity and flex-grow all accept unitless numbers, such as 1.6, 0.8 and 1. A nonzero width or margin cannot be written as a bare number.',
+        da: 'line-height, opacity og flex-grow accepterer alle tal uden enhed, som 1.6, 0.8 og 1. En bredde eller margin forskellig fra nul kan ikke skrives som et tal uden enhed.',
       },
     }),
   ],

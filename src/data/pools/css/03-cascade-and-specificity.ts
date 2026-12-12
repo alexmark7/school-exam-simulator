@@ -53,8 +53,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'The origin ladder runs user-agent, user, author for normal declarations, with keyframe and important steps above. !important changes importance, not specificity, and running transitions sit above even important declarations.',
-        da: 'Oprindelsesstigen l\u00f8ber brugeragent, bruger, forfatter for normale erkl\u00e6ringer, med keyframe- og vigtige trin over. !important \u00e6ndrer vigtighed, ikke specificitet, og k\u00f8rende transitions ligger over selv vigtige erkl\u00e6ringer.',
+        en: 'For normal declarations, the site beats the user stylesheet, which beats browser defaults. Keyframe animation values outrank normal declarations. Declarations with !important beat animation values, but a running transition can override even those.',
+        da: 'For normale deklarationer har webstedets CSS forrang over brugerens stylesheet, som har forrang over browserens standarder. Værdier fra keyframe-animationer har forrang over normale deklarationer. Deklarationer med !important har forrang over animationer, men en aktiv overgang kan også tilsidesætte dem.',
       },
     }),
     b.single({
@@ -109,15 +109,15 @@ export const pool: NotePool = {
       answer: 2,
       explanation: {
         en: 'Important user declarations sit above important author declarations. The reversed order is exactly what lets a reader\u2019s important override beat the site\u2019s important styling.',
-        da: 'Vigtige bruger-erkl\u00e6ringer ligger over vigtige forfatter-erkl\u00e6ringer. Den omvendte r\u00e6kkef\u00f8lge er netop det, der lader l\u00e6serens vigtige override sl\u00e5 sitets vigtige styling.',
+        da: 'Brugerens deklaration med `!important` har forrang over webstedets deklaration med `!important`. Derfor kan læseren tilsidesætte webstedets stil.',
       },
     }),
     b.categorise({
       slug: 'origin-sort',
       section: 'Origin and importance',
       prompt: {
-        en: 'Sort each declaration by its origin in the cascade.',
-        da: 'Sortér hver erkl\u00e6ring efter dens oprindelse i kaskaden.',
+        en: 'Sort each declaration by cascade origin. The browser applies the reader’s custom stylesheet and enabled override at user origin.',
+        da: 'Sortér hver deklaration efter dens oprindelse i kaskaden. Browseren anvender læserens eget stylesheet og den aktiverede tilsidesættelse som bruger-CSS.',
       },
       categories: [
         { en: 'User-agent (the browser)', da: 'Brugeragent (browseren)' },
@@ -179,8 +179,8 @@ export const pool: NotePool = {
       ],
       answer: 1,
       explanation: {
-        en: 'Within the author origin, layer order is settled before specificity: the later components layer beats the base layer, so the ID in base cannot save the green.',
-        da: 'Inden for forfatter-oprindelsen afg\u00f8res lagr\u00e6kkef\u00f8lgen, f\u00f8r specificitet: det senere components-lag sl\u00e5r base-laget, s\u00e5 ID\u2019et i base kan ikke redde den gr\u00f8nne.',
+        en: 'The button text is blue. Both declarations are normal site rules, so the later components layer wins before the browser compares #save with button.',
+        da: 'Knappens tekst bliver blå. Begge deklarationer er normale regler fra webstedet, så det senere components-lag vinder, før browseren sammenligner #save med button.',
       },
     }),
     b.single({
@@ -217,8 +217,8 @@ export const pool: NotePool = {
       slug: 'precedence-pairs',
       section: 'Layers and inline declarations',
       prompt: {
-        en: 'Each row pits two declarations of the same property against each other. Which one wins?',
-        da: 'Hver r\u00e6kke s\u00e6tter to erkl\u00e6ringer af samme egenskab op mod hinanden. Hvilken vinder?',
+        en: 'Both declarations in each row apply to the same property and element, in the same author origin and encapsulation context. Which declaration wins?',
+        da: 'Begge deklarationer på hver række gælder samme egenskab og element, i samme forfatteroprindelse og indkapslingskontekst. Hvilken deklaration vinder?',
       },
       columns: [
         { en: 'The first one wins', da: 'Den f\u00f8rste vinder' },
@@ -575,8 +575,8 @@ export const pool: NotePool = {
       slug: 'inherited-not-competed',
       section: 'Inheritance and the cascade',
       prompt: {
-        en: 'A link sits inside a paragraph of class message. What colour is the link, and why?',
-        da: 'Et link ligger inde i et afsnit af klassen message. Hvilken farve f\u00e5r linket, og hvorfor?',
+        en: 'A link without the message class sits inside a paragraph with that class. What colour is the link, and why?',
+        da: 'Et link uden klassen message ligger i et afsnit med den klasse. Hvilken farve får linket, og hvorfor?',
       },
       code: '.message { color: green; }\n\na { color: blue; }',
       language: 'css',

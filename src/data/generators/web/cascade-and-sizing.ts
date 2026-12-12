@@ -453,7 +453,7 @@ function specificityBuilder(rng: Rng, revised: boolean): Variant {
 /* Note 04: units, focused on em                                       */
 /* ------------------------------------------------------------------ */
 
-function unitBuilder(rng: Rng, revised: boolean): Variant {
+function unitBuilder(rng: Rng, revised: boolean, explicitRoot = false): Variant {
   const variant = rng.int(16);
   const parentPx = rng.pick([16, 20, 24, 32]);
 
@@ -741,8 +741,8 @@ function unitBuilder(rng: Rng, revised: boolean): Variant {
     ]);
     return {
       prompt: {
-        en: `The parent is ${containerWidth}px wide. ${revised ? 'What is the resulting width in pixels?' : 'What computed width does the container get?'}`,
-        da: `Forælderen er ${containerWidth}px bred. ${revised ? 'Hvor bred bliver containeren i pixels?' : 'Hvilken beregnet bredde får containeren?'}`,
+        en: `The parent is ${containerWidth}px wide. ${explicitRoot ? 'The root font size is 16px. ' : ''}${revised ? 'What is the resulting width in pixels?' : 'What computed width does the container get?'}`,
+        da: `Forælderen er ${containerWidth}px bred. ${explicitRoot ? 'Rodelementets fontstørrelse er 16px. ' : ''}${revised ? 'Hvor bred bliver containeren i pixels?' : 'Hvilken beregnet bredde får containeren?'}`,
       },
       explanation: {
         en: `min() picks the smaller of the two values. 100% − 2rem is ${containerWidth - 2 * ROOT_FONT}px, ${cap}rem is ${cap * ROOT_FONT}px, so the result is ${answer}px.`,
@@ -1239,7 +1239,11 @@ export const generators: QuestionGenerator[] = [
   ...revisedTemplate('units', 'web.css.04-units', '`em`', 'browser', (rng, revised) => ({
     ...unitBuilder(rng, revised),
     language: 'css',
-  })),
+  })).map((generator) => ({ ...generator, retired: true })),
+  template('units', 'web.css.04-units', '`em`', 'browser', (rng) => ({
+    ...unitBuilder(rng, true, true),
+    language: 'css',
+  }), 3),
   template('box-size', 'web.css.05-box-model', '`box-sizing`', 'browser', (rng) => ({
     ...boxBuilder(rng),
     language: 'css',

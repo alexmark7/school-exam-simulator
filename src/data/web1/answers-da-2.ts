@@ -301,13 +301,13 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Classify each statement according to whether it applies to const, let, or var. (Answer options can be reused.)
   "web1.p08.q01": {
     // EN: const cannot be reassigned after initialization, var has function scope rather than block scope, and let can be reassigned while staying block-scoped.
-    "explanationDa": 'const kan ikke tildeles en ny værdi efter initialiseringen, var har funktions-scope i stedet for blok-scope, og let kan tildeles en ny værdi, men har blok-scope.',
+    "explanationDa": '`const` kan ikke tildeles en ny værdi efter initialiseringen. Inde i en funktion gælder `var` i hele funktionen, også uden for den blok, hvor den blev erklæret. `let` kan tildeles en ny værdi og har blokscope.',
     // EN: Cannot be reassigned after initialization
     "fragments.frag-cannot-reassign": 'Kan ikke tildeles en ny værdi efter initialiseringen',
     // EN: Has function scope rather than block scope
-    "fragments.frag-function-scope": 'Har funktions-scope i stedet for blok-scope',
+    "fragments.frag-function-scope": 'Har funktionsscope inde i en funktion, også når deklarationen står i en blok',
     // EN: Can be reassigned, but is block-scoped
-    "fragments.frag-reassignable-block": 'Kan tildeles en ny værdi, men har blok-scope',
+    "fragments.frag-reassignable-block": 'Kan tildeles en ny værdi, men har blokscope',
     // EN: const
     "targets.target-const": 'const',
     // EN: var
@@ -425,7 +425,7 @@ export const web1AnswersDa2: DanishOverlay = {
   // Prompt: Match each code fragment with its role.
   "web1.p11.q03": {
     // EN: function () {} is the event handler, addEventListener() registers the event listener, "click" is the event type, and updating .textContent changes the content on the page.
-    "explanationDa": 'function () {} er hændelseshåndteringen, addEventListener() registrerer hændelseslytteren, "click" er hændelsestypen, og opdatering af .textContent ændrer indholdet på siden.',
+    "explanationDa": '`function () {}` er funktionen, der håndterer klikket. `addEventListener()` registrerer lytteren for hændelsestypen `"click"`, og en tildeling til `.textContent` ændrer sidens tekst.',
     // EN: function () {}
     "fragments.frag-anonymous-function": 'function () {}',
     // EN: addEventListener()
@@ -439,7 +439,7 @@ export const web1AnswersDa2: DanishOverlay = {
     // EN: Registers an event listener
     "targets.target-registers-listener": 'Registrerer en hændelseslytter',
     // EN: Event handler
-    "targets.target-event-handler": 'Hændelseshåndtering',
+    "targets.target-event-handler": 'Hændelseshandler',
     // EN: Updates content on the page
     "targets.target-updates-content": 'Opdaterer indholdet på siden',
   },

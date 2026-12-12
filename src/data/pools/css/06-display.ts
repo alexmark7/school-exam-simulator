@@ -96,7 +96,7 @@ export const pool: NotePool = {
       section: 'Inline boxes',
       prompt: {
         en: 'A highlighted phrase is an ordinary non-replaced inline box. What happens to the declared width and height?',
-        da: 'En markeret sætning er en almindelig ikke-replaced inline-boks. Hvad sker der med de angivne width og height?',
+        da: 'Et almindeligt `span` markerer en del af en sætning. Hvad sker der med de angivne værdier for `width` og `height`?',
       },
       code: '.highlight {\n    display: inline;\n    width: 10rem;\n    height: 2rem;\n}',
       language: 'css',
@@ -109,7 +109,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'An ordinary non-replaced inline box flows with text and may split across lines. width and height do not set its box dimensions.',
-        da: 'En almindelig ikke-replaced inline-boks flyder med teksten og kan deles over linjer. width og height sætter ikke dens boksdimensioner.',
+        da: 'Et almindeligt `span` følger teksten og kan deles over flere linjer. `width` og `height` fastsætter ikke størrelsen på dets inline-boks.',
       },
     }),
     b.single({
@@ -152,8 +152,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'inline-block combines inline placement with an independently sized box: the badge stays on the line and can be sized and padded like a block.',
-        da: 'inline-block kombinerer inline-placering med en selvstændigt dimensioneret boks: badget bliver på linjen og kan dimensioneres og paddes som en blok.',
+        en: 'The badge fits into the line as one box. You can set its width, height and padding, and the whole badge can wrap to the next line if it needs more room.',
+        da: 'Mærket indgår i tekstlinjen som én boks. Du kan angive bredde, højde og padding, og hele mærket kan rykke ned på næste linje, hvis der ikke er plads.',
       },
     }),
     b.single({
@@ -300,11 +300,11 @@ export const pool: NotePool = {
         [{ en: 'display: none is a safe visually-hidden technique for accessible labels.', da: 'display: none er en sikker visually-hidden-teknik til tilgængelige labels.' }, 1],
       ],
       explanation: {
-        en: 'display: none removes the box and normally also the accessibility tree entry, so it is not a visually-hidden pattern. opacity: 0 keeps content focusable and clickable.',
-        da: 'display: none fjerner boksen og normalt også posten i tilgængelighedstræet, så det er ikke et visually-hidden-mønster. opacity: 0 holder indholdet fokuserbart og klikbart.',
+        en: 'display: none removes the box and normally hides its content from assistive technology. visibility: hidden keeps the layout space. opacity: 0 makes the content transparent without disabling focus or pointer interaction.',
+        da: 'display: none fjerner boksen og skjuler normalt indholdet for hjælpeteknologi. visibility: hidden bevarer pladsen i layoutet. opacity: 0 gør indholdet gennemsigtigt uden at slå fokus eller markørinteraktion fra.',
       },
     }),
-    b.single({
+    retire(b.single({
       slug: 'visually-hidden-pattern',
       section: 'Removing or hiding a box',
       prompt: {
@@ -321,6 +321,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'display: none and visibility: hidden normally remove content from assistive technology. A visually hidden pattern hides it only visually, which is what screen-reader-only text needs.',
         da: 'display: none og visibility: hidden fjerner normalt indhold fra hjælpeteknologi. Et visually-hidden-mønster skjuler det kun visuelt, hvilket er det, tekst kun for skærmlæsere kræver.',
+      },
+    })),
+    b.single({
+      slug: 'visually-hidden-pattern-accessible-heading',
+      section: 'Removing or hiding a box',
+      prompt: {
+        en: 'How can a heading stay readable to screen readers without being visible or taking up space in the layout?',
+        da: 'Hvordan kan en overskrift stadig læses af skærmlæsere uden at være synlig eller optage plads i layoutet?',
+      },
+      options: [
+        { en: 'Use a visually hidden style that keeps the heading available to assistive technology.', da: 'Brug CSS, der skjuler overskriften visuelt, men stadig gør den tilgængelig for hjælpemidler.' },
+        { en: 'Use display: none on the heading.', da: 'Brug display: none på overskriften.' },
+        { en: 'Use visibility: hidden on the heading.', da: 'Brug visibility: hidden på overskriften.' },
+        { en: 'Set opacity: 0 and keep the heading in normal flow.', da: 'Sæt opacity: 0, og behold overskriften i normalt flow.' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'A visually hidden style takes the heading out of normal flow and clips it, while its heading information remains available to screen readers. `display: none` and `visibility: hidden` normally hide it from screen readers too. `opacity: 0` alone still leaves it in the layout.',
+        da: 'CSS kan tage overskriften ud af normalt flow og beskære den, mens skærmlæsere stadig kan læse den som en overskrift. `display: none` og `visibility: hidden` skjuler den normalt også for skærmlæsere. `opacity: 0` alene lader den stadig optage plads.',
       },
     }),
 
@@ -371,8 +390,8 @@ export const pool: NotePool = {
       slug: 'contents-children-participate',
       section: '`display: contents`',
       prompt: {
-        en: 'A wrapper around three cards gets display: contents. What happens to the layout?',
-        da: 'En wrapper omkring tre kort får display: contents. Hvad sker der med layoutet?',
+        en: 'The outer .grid uses display: grid, and its .wrapper child gets display: contents. What happens to the three cards?',
+        da: 'Den ydre .grid bruger display: grid, og dens barn .wrapper får display: contents. Hvad sker der med de tre kort?',
       },
       code: '<div class="grid">\n    <div class="wrapper">\n        <article class="card">A</article>\n        <article class="card">B</article>\n        <article class="card">C</article>\n    </div>\n</div>',
       language: 'html',

@@ -14,8 +14,8 @@ export const pool: NotePool = {
       slug: 'compact-implicit-class',
       section: 'Compact source files (Java 25+)',
       prompt: {
-        en: 'This file has no class declaration, yet it compiles and runs. Why?',
-        da: 'Denne fil har ingen klasseerklæring, men den kompilerer og kører alligevel. Hvorfor?',
+        en: 'On Java 25, why does this file run without a class declaration?',
+        da: 'Hvorfor kan filen køre på Java 25 uden en klassedeklaration?',
       },
       code: 'void main() {\n    IO.println("Hello, world!");\n}',
       options: [
@@ -26,8 +26,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'In a compact source file the compiler writes the surrounding class for you. The file is still compiled into a normal class; neither the file name nor IO.println has anything to do with it.',
-        da: 'I en kompakt kildefil skriver compileren den omgivende klasse for dig. Filen kompileres stadig til en almindelig klasse; hverken filnavnet eller IO.println har noget med det at gøre.',
+        en: 'The compiler supplies the class around main. The file does not have to be named Main.java, and IO.println only prints the message.',
+        da: 'Compileren opretter klassen omkring main. Filen behøver ikke hedde Main.java, og IO.println udskriver kun beskeden.',
       },
     }),
     retire(b.multi({
@@ -75,8 +75,8 @@ export const pool: NotePool = {
       slug: 'compact-version',
       section: 'Compact source files (Java 25+)',
       prompt: {
-        en: 'A student with Java 21 and preview features disabled writes this file and runs it. What happens?',
-        da: 'En studerende med Java 21 og uden preview-funktioner skriver denne fil og kører den. Hvad sker der?',
+        en: 'What happens if you try to run this file on Java 21 without preview features?',
+        da: 'Hvad sker der, hvis du prøver at køre filen på Java 21 uden preview-funktioner?',
       },
       code: 'void main() {\n    IO.println("Hello, world!");\n}',
       options: [
@@ -87,8 +87,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The compact form and the java.lang.IO API became standard in Java 25. Java 21 has neither, so this file does not compile: it needs a named class and System.out.println. Java 21 offered an early preview of unnamed classes, but not this API, so the available form depends on the Java version and its preview features.',
-        da: 'Den kompakte form og API’en java.lang.IO blev standard i Java 25. Java 21 har hverken eller det andet, så denne fil kan ikke kompilere: den kræver en navngiven klasse og System.out.println. Java 21 havde en tidlig preview af navnløse klasser, men ikke dette API, så den tilgængelige form afhænger af Java-versionen og dens preview-funktioner.',
+        en: 'This file does not compile on Java 21. Without preview features, use a named class and public static void main(String[] args). Use System.out.println because Java 21 does not have IO.println.',
+        da: 'Filen kompilerer ikke på Java 21. Uden preview-funktioner skal du bruge en navngiven klasse og public static void main(String[] args). Brug System.out.println, fordi Java 21 ikke har IO.println.',
       },
     }),
     b.output({
@@ -261,14 +261,14 @@ export const pool: NotePool = {
       slug: 'wrong-return-type',
       section: 'Traditional class-based form',
       prompt: {
-        en: 'This class compiles, but `java Timer` refuses to start it because main has the wrong return type. The exact launcher message depends on the JDK version. Mark the method declaration whose return type prevents launching.',
-        da: 'Denne klasse kompilerer, men `java Timer` nægter at starte den, fordi main har den forkerte returtype. Den præcise melding fra java-kommandoen afhænger af JDK-versionen. Markér metodeerklæringen, hvis returtype forhindrer start.',
+        en: 'The class compiles, but `java Timer` cannot start it. Mark the line that declares the wrong return type for main.',
+        da: 'Klassen kompilerer, men `java Timer` kan ikke starte den. Markér den linje, hvor main er deklareret med en forkert returtype.',
       },
       code: 'public class Timer {\n    public static int main(String[] args) {\n        System.out.println("Starting");\n        return 0;\n    }\n}',
       line: 2,
       explanation: {
-        en: 'Line 2 declares int as the return type, but a launchable main returns nothing: void means no value. With int the JVM does not recognise the method as its entry point. To repair the class, change the return type to void and also remove the return 0; on line 4, because a void method cannot return a value.',
-        da: 'Linje 2 erklærer int som returværditype, men en main, der kan startes, returnerer ingenting: void betyder ingen værdi. Med int genkender JVM’en ikke metoden som sit indgangspunkt. For at reparere klassen skal returtypen ændres til void, og return 0; på linje 4 skal også fjernes, fordi en void-metode ikke kan returnere en værdi.',
+        en: 'A main method that Java can launch must return void. Change int to void on line 2 and remove return 0; on line 4, since a void method cannot return a value.',
+        da: 'En main-metode, som Java kan starte, skal have returtypen void. Skift int til void på linje 2, og fjern return 0; på linje 4, fordi en void-metode ikke kan returnere en værdi.',
       },
     }),
     b.output({
@@ -279,7 +279,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The JVM starts the program at main. main prints M and never calls other, so only M is printed. Static initializers would run before main, but this class has none.',
-        da: 'JVM’en starter programmet ved main. main udskriver M og kalder aldrig other, så kun M bliver udskrevet. Statiske initialisere kører før main, men denne klasse har ingen.',
+        da: 'JVM’en starter programmet i `main`. Den udskriver `M` og kalder aldrig `other`. Statiske initialiseringsblokke ville køre før `main`, men klassen har ingen.',
       },
     }),
   ],

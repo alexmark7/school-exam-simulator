@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CSSProperties, DragEvent } from 'react';
+import type { CSSProperties, DragEvent, HTMLAttributes } from 'react';
 import type { AnswerValue, MatchingTile } from '../../domain/types';
 
 /**
@@ -87,6 +87,7 @@ export function assignPlacement(
   options: AssignOptions,
   zoneId: string,
   itemId: string,
+  fromZoneId?: string,
 ): AssignResult {
   if (options.direction === 'item-keyed') {
     const currentZone = record[itemId];
@@ -101,7 +102,7 @@ export function assignPlacement(
   const next: AnswerRecord = {};
   let movedFromZoneId: string | undefined;
   for (const [key, value] of Object.entries(record)) {
-    if (!options.reuseAllowed && value === itemId && key !== zoneId) {
+    if (value === itemId && key !== zoneId && (!options.reuseAllowed || key === fromZoneId)) {
       movedFromZoneId = key;
       continue;
     }
@@ -213,27 +214,52 @@ export function returnedMessage(itemLabel: string, zoneLabel: string): string {
   return `Returned "${itemLabel}" from "${zoneLabel}" to the tile bank.`;
 }
 
-/** A placed block carries its source slot only within its own question. */
-export function placedBlockDrag(questionInstanceId: string, onReturn: (zoneId: string) => void) {
-  const type = `application/x-school-block-${encodeURIComponent(questionInstanceId).toLowerCase()}`;
-  const sourceOf = (event: DragEvent) => event.dataTransfer.getData(type);
+export type DropProps = Pick<HTMLAttributes<HTMLElement>, 'onDragOver' | 'onDragLeave' | 'onDrop'>;
+
+/** Bank and placed items are scoped to one rendered question, even when IDs repeat. */
+export function questionDrag(instanceId: string, onReturn: (source: string) => void) {
+  const suffix = encodeURIComponent(instanceId).toLowerCase();
+  const placedType = `application/x-school-placed-${suffix}`;
+  const bankType = `application/x-school-option-${suffix}`;
+  const sourceOf = (event: DragEvent) => event.dataTransfer.getData(placedType);
+  const optionOf = (event: DragEvent) => event.dataTransfer.getData(bankType);
+
+  const dropProps = (onDrop: (event: DragEvent<HTMLElement>) => void, bank = false): DropProps => ({
+    onDragOver(event) {
+      const placed = event.dataTransfer.types.includes(placedType);
+      if (!placed && (bank || !event.dataTransfer.types.includes(bankType))) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = placed ? 'move' : 'copy';
+      event.currentTarget.dataset.dragOver = 'true';
+    },
+    onDragLeave(event) {
+      if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return;
+      delete event.currentTarget.dataset.dragOver;
+    },
+    onDrop(event) {
+      delete event.currentTarget.dataset.dragOver;
+      onDrop(event);
+    },
+  });
+
   return {
     sourceOf,
+    optionOf,
+    dropProps,
+    startFromBank(event: DragEvent, itemId: string) {
+      event.dataTransfer.setData(bankType, itemId);
+      event.dataTransfer.effectAllowed = 'copy';
+    },
     start(event: DragEvent, zoneId: string) {
-      event.dataTransfer.setData(type, zoneId);
+      event.dataTransfer.setData(placedType, zoneId);
       event.dataTransfer.effectAllowed = 'move';
     },
-    bankProps: {
-      onDragOver(event: DragEvent) {
-        if (event.dataTransfer.types.includes(type)) event.preventDefault();
-      },
-      onDrop(event: DragEvent) {
-        const zoneId = sourceOf(event);
-        if (!zoneId) return;
-        event.preventDefault();
-        onReturn(zoneId);
-      },
-    },
+    bankProps: dropProps((event) => {
+      const source = sourceOf(event);
+      if (!source) return;
+      event.preventDefault();
+      onReturn(source);
+    }, true),
   };
 }
 

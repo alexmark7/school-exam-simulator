@@ -23,7 +23,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'ok is true for 200–299 and status is the numeric code. json() returns a promise, so it must be awaited. url is the final URL after redirects.',
-        da: 'ok er true for 200–299, og statuskoden er det numeriske kode. json() returnerer et løfte og skal derfor afventes. url er den endelige URL efter omdirigeringer.',
+        da: '`ok` er `true` ved status 200–299, og `status` er den numeriske statuskode. `json()` returnerer et løfte. `url` er den endelige URL efter omdirigeringer.',
       },
     }),
     {
@@ -151,8 +151,8 @@ export const pool: NotePool = {
       slug: 'resolve-or-reject',
       section: 'HTTP errors and rejected requests',
       prompt: {
-        en: 'Sort each situation by how fetch normally reports it.',
-        da: 'Sortér hver situation efter, hvordan fetch normalt rapporterer den.',
+        en: 'Sort each situation by what happens to the pending `fetch()` promise. Assume any failure or abort occurs before `fetch()` has provided a response.',
+        da: 'Sortér hver situation efter, hvad der sker med det ventende `fetch()`-løfte. Antag, at fejl og annulleringer sker, før `fetch()` har leveret et svar.',
       },
       categories: [
         { en: 'Promise resolves', da: 'Løftet opfyldes' },
@@ -166,8 +166,8 @@ export const pool: NotePool = {
         [{ en: 'The request is aborted with an AbortSignal', da: 'Anmodningen annulleres med et AbortSignal' }, 1],
       ],
       explanation: {
-        en: 'HTTP error statuses still produce a Response, so the promise resolves and the code inspects ok or status. Network failures, CORS blocks and aborts reject the promise. An abort before the fetch promise fulfills rejects that promise; an abort during body consumption rejects the body read instead.',
-        da: 'HTTP-fejlstatusser giver stadig et Response-objekt, så løftet opfyldes, og koden undersøger ok eller statuskoden. Netværksfejl, CORS-blokeringer og annulleringer afviser løftet. En annullering, før fetch-løftet opfyldes, afviser dette løfte; en annullering under læsningen af svarindholdet afviser i stedet læsningen.',
+        en: 'HTTP error statuses still produce a `Response`. Inspect `ok` or `status` on it. A network failure, CORS block or abort before the response rejects the pending `fetch()` promise. Once `fetch()` has fulfilled, an abort during body consumption rejects the body-read promise.',
+        da: 'HTTP-fejlstatusser giver stadig et `Response`-objekt. Brug `ok` eller `status` til at undersøge svaret. En netværksfejl, CORS-blokering eller annullering før svaret afviser det ventende `fetch()`-løfte. Når `fetch()` har leveret et svar, afviser en annullering under læsning af svarindholdet løftet for selve læsningen.',
       },
     }),
     b.bug({
@@ -318,8 +318,8 @@ export const pool: NotePool = {
       slug: 'body-method-pairing',
       section: 'Sending JSON',
       prompt: {
-        en: 'Which request is well formed?',
-        da: 'Hvilken anmodning er korrekt sammensat?',
+        en: 'Which of these requests can you make with `fetch()`?',
+        da: 'Hvilken af disse anmodninger kan du lave med `fetch()`?',
       },
       options: [
         { en: 'POST with a JSON body', da: 'POST med en JSON-body' },
@@ -329,8 +329,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A body belongs with methods such as POST. GET and HEAD request content and cannot carry a request body; fetch throws a TypeError if one is supplied.',
-        da: 'Et request-body hører til metoder som POST. GET og HEAD anmoder om indhold og kan ikke have et request-body; fetch kaster en TypeError, hvis man sender et med.',
+        en: '`fetch()` allows a request body with `POST`. If you supply a body with `GET` or `HEAD`, `fetch()` returns a promise that rejects with a `TypeError`.',
+        da: '`fetch()` tillader indhold i en `POST`-anmodning. Hvis du giver en `GET`- eller `HEAD`-anmodning indhold, returnerer `fetch()` et løfte, der afvises med en `TypeError`.',
       },
     }),
 
@@ -407,8 +407,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The signal option takes the controller’s signal, not the controller itself. Aborting that signal rejects the pending request with an AbortError.',
-        da: 'signal-indstillingen tager controllerens signal, ikke controlleren selv. Annulleres signalet, afvises den afventende anmodning med en AbortError.',
+        en: 'Use `controller.signal` as the `signal` option so `fetch()` can react to cancellation. Calling `controller.abort()` without an argument rejects a still-pending fetch promise with an `AbortError`.',
+        da: 'Giv `controller.signal` som indstillingen `signal`, så `fetch()` kan reagere på afbrydelsen. Et kald til `controller.abort()` uden argument afviser et afventende fetch-løfte med en `AbortError`.',
       },
     }),
     b.output({

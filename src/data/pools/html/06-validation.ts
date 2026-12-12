@@ -165,15 +165,15 @@ export const pool: NotePool = {
       slug: 'duplicate-id-input',
       section: 'HTML Validation',
       prompt: {
-        en: 'Each control should have its own unique id, but the validator reports a duplicate ID. Mark the line with the bug.',
-        da: 'Hver kontrol skal have sit eget unikke id, men validatoren rapporterer et dobbelt id. Markér linjen med fejlen.',
+        en: 'The label and email field should keep their current connection. Which line reuses an ID that is already in use?',
+        da: 'Labelen og e-mailfeltet skal forblive knyttet sammen. Hvilken linje genbruger et id, der allerede er i brug?',
       },
       code: '<label for="email">Email</label>\n<input id="email" name="email" type="email">\n<input id="email" name="phone" type="tel">',
       line: 3,
       language: 'html',
       explanation: {
-        en: 'Line 3 reuses id="email", which is already on the input above. Give the phone control a different id and update its label.',
-        da: 'Linje 3 genbruger id="email", som allerede findes på inputfeltet ovenfor. Giv telefonfeltet et andet id, og opdatér dets label.',
+        en: 'Line 3 reuses id="email". Give the phone input a distinct ID, such as id="phone". The existing label still points to the email input.',
+        da: 'Linje 3 genbruger id="email". Giv telefonfeltet et andet id, fx id="phone". Den eksisterende label peger stadig på e-mailfeltet.',
       },
     }),
     b.bug({
@@ -191,7 +191,7 @@ export const pool: NotePool = {
         da: 'Sæt </strong> før </p>: <strong> står inde i <p> og skal derfor lukkes først.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'validation-reports',
       section: 'HTML Validation',
       prompt: {
@@ -229,13 +229,31 @@ export const pool: NotePool = {
         en: 'Each report points at a rule: unique ids, reverse-order closing, units on lengths, and validator profiles that lag browser features.',
         da: 'Hver rapport peger på en regel: unikke id’er, lukning i omvendt rækkefølge, enheder på længder og validatorprofiler, der er bagud i forhold til browserfunktioner.',
       },
+    }), retired: true },
+    b.match({
+      slug: 'validation-reports-unique-ids',
+      section: 'HTML Validation',
+      prompt: {
+        en: 'Match each validator report to its meaning.',
+        da: 'Match hver rapport fra validatoren med dens betydning.',
+      },
+      pairs: [
+        [{ en: 'Duplicate ID "email"', da: 'Duplikeret ID "email"' }, { en: 'An ID must be unique within the document', da: 'Et ID skal være unikt i dokumentet' }],
+        [{ code: '<p><em>HTML</p></em>' }, { en: 'The tags overlap instead of closing in reverse order', da: 'Taggene overlapper i stedet for at lukke i omvendt rækkefølge' }],
+        [{ code: 'font-size: 16' }, { en: 'A nonzero length is missing a unit', da: 'En længde, der ikke er nul, mangler en enhed' }],
+        [{ en: 'Unknown property: view-transition-name', da: 'Ukendt egenskab: view-transition-name' }, { en: 'The validator’s profile may lag a newer browser feature', da: 'Validatorens profil kan være bagud i forhold til en nyere browserfunktion' }],
+      ],
+      explanation: {
+        en: 'Use a unique `id` for each element. Close nested tags from the inside out. CSS lengths such as `16px` need a unit when they are nonzero. An older validator profile may flag a newer property that browsers support.',
+        da: 'Brug et unikt `id` for hvert element. Luk indlejrede tags indefra og ud. CSS-længder som `16px` kræver en enhed, når værdien ikke er nul. En ældre validatorprofil kan markere en nyere egenskab, som browsere understøtter.',
+      },
     }),
     b.typed({
       slug: 'label-for-attribute',
       section: 'HTML Validation',
       prompt: {
-        en: 'Write the attribute that connects the label to the input with id email.',
-        da: 'Skriv attributten, der forbinder labelen med inputfeltet med id email.',
+        en: 'Write the attribute that connects the label to the input with id email. Put the value in quotes.',
+        da: 'Skriv attributten, der forbinder labelen med inputfeltet med id email. Sæt værdien i anførselstegn.',
       },
       code: '<label {{answer}}>Email</label>\n<input id="email" name="email" type="email">',
       expected: 'for="email"',

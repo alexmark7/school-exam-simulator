@@ -147,10 +147,10 @@ describe('browser preview material rendering', () => {
       'max-width: 360px',
     );
 
-    const buttonPreview = screen.getByText('Change') as HTMLButtonElement;
+    const buttonPreview = screen.getByText('Change');
     expect(buttonPreview.className).toBe('preview-button');
-    expect(buttonPreview.disabled).toBe(true);
-    expect(buttonPreview.getAttribute('aria-hidden')).toBe('true');
+    expect(buttonPreview).toHaveTextContent('Change (button preview)');
+    expect(screen.queryByRole('button', { name: /Change/ })).not.toBeInTheDocument();
 
     expect(screen.getByText('Ready')).toBeInTheDocument();
 

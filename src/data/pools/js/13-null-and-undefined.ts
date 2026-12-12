@@ -22,8 +22,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A missing property, a missing array index and a function without a return value all give undefined. The call printMessage() also logs undefined because the argument message is missing.',
-        da: 'En manglende egenskab, et manglende array-indeks og en funktion uden returværdi giver alle undefined. Kaldet printMessage() logger også undefined, fordi argumentet message mangler.',
+        en: 'The missing property and array element each give undefined. printMessage() logs undefined because no argument was passed. The function also returns undefined, so the final log prints it again.',
+        da: 'Den manglende egenskab og det manglende arrayelement giver hver undefined. printMessage() logger undefined, fordi kaldet ikke får et argument. Funktionen returnerer også undefined, som den sidste linje så logger.',
       },
     }),
     b.single({
@@ -162,8 +162,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '=== null is true only for null. typeof value === "object" is also true for every object (typeof null is "object" too), and == undefined also accepts undefined.',
-        da: '=== null er kun sandt for null. typeof value === "object" er også sandt for alle objekter (typeof null er jo "object"), og == undefined accepterer også undefined.',
+        en: 'value === null matches only null. typeof value === "object" also matches values such as {} and [], while value == undefined matches undefined too.',
+        da: 'value === null matcher kun null. typeof value === "object" matcher også værdier som {} og [], mens value == undefined også matcher undefined.',
       },
     }),
     b.matrix({
@@ -194,8 +194,8 @@ export const pool: NotePool = {
       code: 'function isNothing(value) {\n    return typeof value === "object";\n}\n\nconsole.log(isNothing(null), isNothing({}));',
       line: 2,
       explanation: {
-        en: 'typeof null is "object" — a historical quirk — so the check matches every object as well. Test for null with value === null.',
-        da: 'typeof null er "object" — en historisk særhed — så kontrollen rammer også alle objekter. Test for null med value === null.',
+        en: 'typeof returns "object" for null, {} and []. Use value === null to match only null.',
+        da: 'typeof giver "object" for null, {} og []. Brug value === null, så kun null matcher.',
       },
     }),
 
@@ -205,8 +205,8 @@ export const pool: NotePool = {
       section: 'Nullish coalescing: `??`',
       code: 'console.log("" ?? "Guest");\nconsole.log(0 ?? 10);\nconsole.log(null ?? "Guest");',
       prompt: {
-        en: 'What does the program print? Printing an empty string produces a blank line.',
-        da: 'Hvad udskriver programmet? Når en tom streng udskrives, bliver linjen tom.',
+        en: 'Printing an empty string produces a blank line.',
+        da: 'Når en tom streng udskrives, bliver linjen tom.',
       },
       options: ['\n0\nGuest', 'Guest\n0\nGuest', '0\n0\nGuest', 'Guest\nGuest\nGuest'],
       answer: 0,

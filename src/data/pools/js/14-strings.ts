@@ -48,8 +48,8 @@ export const pool: NotePool = {
       code: 'const name = "Alex";\nconst greeting = \'Hi, ${name}!\';\nconsole.log(greeting);',
       line: 2,
       explanation: {
-        en: 'Interpolation only happens in backticks. With single quotes the ${name} is plain text, so the line needs `Hi, ${name}!`.',
-        da: 'Interpolation sker kun i backticks. Med enkelte anførselstegn er ${name} ren tekst, så linjen skal være `Hi, ${name}!`.',
+        en: 'With single quotes, `${name}` is printed as text. Replace both single quotes around the greeting with backticks so JavaScript inserts the value of `name`.',
+        da: 'Med enkelte anførselstegn udskrives `${name}` som tekst. Erstat begge anførselstegn omkring hilsenen med backticks, så JavaScript indsætter værdien af `name`.',
       },
     }),
     b.single({
@@ -148,8 +148,8 @@ export const pool: NotePool = {
       options: ['false\ntrue\n6\n-1', 'true\ntrue\n6\n-1', 'false\ntrue\n-1\n-1', 'false\ntrue\n6\n0'],
       answer: 0,
       explanation: {
-        en: 'Searching is case-sensitive, so "World" does not match "world" and indexOf finds the lowercase word at 6. A missing word gives -1, not 0.',
-        da: 'Søgning skelner mellem store og små bogstaver, så "World" matcher ikke "world", og indexOf finder det lille ord på 6. Et ord, der mangler, giver -1 og ikke 0.',
+        en: 'The searches are case-sensitive. "World" does not match "world", and "He" matches the start. indexOf finds "world" at index 6 and returns -1 for the missing "Java".',
+        da: 'Søgningerne skelner mellem store og små bogstaver. "World" matcher ikke "world", og "He" matcher starten. indexOf finder "world" ved indeks 6 og giver -1, fordi "Java" mangler.',
       },
     }),
     b.single({
@@ -397,8 +397,8 @@ export const pool: NotePool = {
       codeCheck:
         'const text = "one two three";\nconst words = {{answer}};\nif (!Array.isArray(words) || words.length !== 3 || words[2] !== "three") throw new Error("split words");',
       explanation: {
-        en: 'split(" ") cuts at each space and returns the pieces as an array. Reverse the two sides and join would rebuild the string.',
-        da: 'split(" ") skærer ved hvert mellemrum og returnerer delene som et array. Bytter man om, kan join samle strengen igen.',
+        en: 'text.split(" ") splits at each space and returns the pieces in an array. words.join(" ") puts one space between the pieces to rebuild the original string.',
+        da: 'text.split(" ") deler teksten ved hvert mellemrum og returnerer delene i et array. words.join(" ") sætter et mellemrum mellem delene og samler den oprindelige streng igen.',
       },
     }),
 
@@ -450,8 +450,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 2],
       explanation: {
-        en: 'padEnd(5) and padStart(5) fill to a total of five characters. repeat(5) makes "ababababab" (length 10), repeat(3) makes "ababab" (length 6), and padEnd(3) stops at "abx" (length 3), so none of them returns a string of length 5.',
-        da: 'padEnd(5) og padStart(5) fylder op til fem tegn i alt. repeat(5) giver "ababababab" (længde 10), repeat(3) giver "ababab" (længde 6), og padEnd(3) stopper ved "abx" (længde 3), så ingen af dem returnerer en streng på 5 tegn.',
+        en: 'padEnd(5, "x") gives "abxxx" and padStart(5, "0") gives "000ab". padEnd(3, "x") gives three characters. repeat(5) and repeat(3) give ten and six, respectively.',
+        da: 'padEnd(5, "x") giver "abxxx", og padStart(5, "0") giver "000ab". padEnd(3, "x") giver tre tegn. repeat(5) og repeat(3) giver henholdsvis ti og seks.',
       },
     }),
 

@@ -53,19 +53,25 @@ export function ExamOverview({
                 Page {page.pageIndex + 1}: {page.title}
               </h3>
               <ul className="overview-questions">
-                {page.questions.map((question) => (
+                {page.questions.map((question) => {
+                  const statusId = `overview-status-${page.pageIndex}-${question.localNumber}`;
+                  return (
                   <li key={question.localNumber}>
                     <button
                       type="button"
                       className="overview-jump"
                       aria-label={`Go to page ${page.pageIndex + 1}, question ${question.localNumber}`}
+                      aria-describedby={statusId}
                       onClick={() => onJumpTo(page.pageIndex, question.localNumber)}
                     >
                       <span>Question {question.localNumber}</span>
-                      <QuestionStatus progress={question.progress} flagged={question.flagged} />
+                      <span id={statusId}>
+                        <QuestionStatus progress={question.progress} flagged={question.flagged} />
+                      </span>
                     </button>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </section>
           ))}

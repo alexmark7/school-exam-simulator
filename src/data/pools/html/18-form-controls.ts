@@ -80,8 +80,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The displayed format can be localised, but the value is always YYYY-MM-DD. Read the value rather than parsing what the user sees.',
-        da: 'Det viste format kan være lokaliseret, men værdien er altid YYYY-MM-DD. Læs værdien i stedet for at parse det, som brugeren ser.',
+        en: 'The browser may display `02-12-2026`, but the field value is `2026-12-02`. Read `input.value` rather than the displayed date. A blank field has an empty value.',
+        da: 'Browseren kan vise `02-12-2026`, men feltets værdi er `2026-12-02`. Læs `input.value` i stedet for den dato, der vises. Et tomt felt har en tom værdi.',
       },
     }),
     b.matrix({
@@ -256,8 +256,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Radio buttons in the same form group share a name, and that shared name is what restricts the choice to one. The values must differ so the submitted entry can say which one was chosen.',
-        da: 'Radio-knapper i samme formulargruppe deler et name, og det fælles name er det, der begrænser valget til én. Værdierne skal være forskellige, så den indsendte post kan sige, hvilken der blev valgt.',
+        en: 'Give the two radio buttons in this form the same `name` so only one can be checked. Give them different `value` strings so the server can tell which one was chosen.',
+        da: 'Giv de to radioknapper i formularen samme `name`, så kun én kan vælges. Giv dem forskellige `value`-værdier, så serveren kan se, hvilken der blev valgt.',
       },
     }),
     b.single({
@@ -398,8 +398,8 @@ export const pool: NotePool = {
       language: 'html',
       line: 2,
       explanation: {
-        en: 'An input is connected to a datalist through the list attribute, not data. Line 2 must read list="cities" for the suggestions to appear.',
-        da: 'Et input forbindes til en datalist gennem list-attributten, ikke data. Linje 2 skal være list="cities", for at forslagene vises.',
+        en: 'Replace `data="cities"` with `list="cities"` on line 2. `list` points to the datalist’s `id`, so the browser can show its suggestions.',
+        da: 'Erstat `data="cities"` med `list="cities"` på linje 2. `list` peger på datalistens `id`, så browseren kan vise forslagene.',
       },
     }),
 

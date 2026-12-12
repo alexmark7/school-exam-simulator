@@ -46,8 +46,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'java.lang.IO became standard in Java 25; Java 23 and 24 had it as a preview. System.out.println works on Java 17 too, so it is the safe choice. System has no println member, and Java has no console variable, so the last two lines do not exist in Java.',
-        da: 'java.lang.IO blev standard i Java 25; i Java 23 og 24 var den en preview. System.out.println virker også på Java 17, så det er det sikre valg. System har ikke noget println-medlem, og Java har ingen console-variabel, så de to sidste linjer findes ikke i Java.',
+        en: 'Java 17 can print with System.out.println. It does not have the IO class, System has no println method of its own, and this example declares no console variable.',
+        da: 'Java 17 kan udskrive med System.out.println. Den har ingen IO-klasse, System har ikke selv en println-metode, og eksemplet deklarerer ingen variabel med navnet console.',
       },
     }),
     retire(b.typed({
@@ -106,8 +106,8 @@ export const pool: NotePool = {
       code: 'static double half(int n) {\n    /* divide by two\n    return n / 2.0;\n}',
       line: 2,
       explanation: {
-        en: 'The block comment opened on line 2 is never closed with */, so the return statement and the closing brace become part of the comment and the method has no return statement.',
-        da: 'Blokkommentaren fra linje 2 bliver aldrig lukket med */, så return-sætningen og den afsluttende klamme bliver en del af kommentaren, og metoden mangler sin return-sætning.',
+        en: 'Line 2 opens a block comment with /* but never closes it. Add */ after the comment text so the compiler can read the return statement and the closing brace.',
+        da: 'Linje 2 åbner en blokkommentar med /*, men lukker den aldrig. Tilføj */ efter kommentarteksten, så compileren kan læse return-sætningen og den afsluttende klammeparentes.',
       },
     }),
     b.matrix({
@@ -152,8 +152,8 @@ export const pool: NotePool = {
       slug: 'parse-input-int',
       section: 'Input and conversion',
       prompt: {
-        en: 'Complete the line that turns the user’s input into an int. The program uses java.lang.IO, so it runs on Java 25 or later.',
-        da: 'Udfyld linjen, der gør brugerens input om til en int. Programmet bruger java.lang.IO, så det kører på Java 25 eller senere.',
+        en: 'The user enters a valid whole number. Complete the expression that parses input as an int. Assume Java 25 or later.',
+        da: 'Brugeren indtaster et gyldigt heltal. Udfyld udtrykket, der læser input som en int. Antag Java 25 eller nyere.',
       },
       code: 'String input = IO.readln("Enter your age: ");\nint age = {{answer}};',
       expected: 'Integer.parseInt(input)',
@@ -258,8 +258,8 @@ export const pool: NotePool = {
       code: 'String input = IO.readln("Enter your age: ");\ndouble age = Double.parseDouble(input);\nSystem.out.println("Age: " + age);',
       line: 2,
       explanation: {
-        en: 'The age should be an int parsed with Integer.parseInt. Double.parseDouble gives a double, and a double is printed with decimals, so 25 becomes 25.0.',
-        da: 'Alderen skal være en int, der er konverteret med Integer.parseInt. Double.parseDouble giver en double, og en double udskrives med decimaler, så 25 bliver til 25.0.',
+        en: 'Double.parseDouble reads "25" as the double 25.0. Use int age = Integer.parseInt(input); to print the age as 25.',
+        da: 'Double.parseDouble læser "25" som double-værdien 25.0. Brug int age = Integer.parseInt(input); for at udskrive alderen som 25.',
       },
     }),
     b.matrix({

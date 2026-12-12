@@ -25,8 +25,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The literal represents the path, and it prints that path only when it is passed to a print call. Every backslash in the path is written as \\\\ in the literal, so C:\\\\temp\\\\notes represents C:\\temp\\notes. With single backslashes, \\t becomes a tab and \\n starts a new line instead.',
-        da: 'Literalen repræsenterer stien, og den udskriver stien, når den gives til et udskriftskald. Hver omvendt skråstreg i stien skrives som \\\\ i literalen, så C:\\\\temp\\\\notes repræsenterer C:\\temp\\notes. Med enkelte omvendt skråstreger bliver \\t til en tabulator, og \\n starter en ny linje i stedet.',
+        en: 'Write each backslash as \\\\ in the String literal. A single backslash would make \\t a tab and \\n a line break.',
+        da: 'Skriv hver omvendt skråstreg som \\\\ i strenglitteralen. Med én omvendt skråstreg bliver \\t til en tabulator og \\n til et linjeskift.',
       },
     }),
     b.output({
@@ -41,8 +41,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '\\" is replaced by an ordinary double quote, and each \\\\ by one backslash, so the escaped backslashes disappear from the output. Nothing is printed with the backslash still in front of the quote or the path.',
-        da: '\\" erstattes af et almindeligt dobbelt anførselstegn, og hver \\\\ af én omvendt skråstreg, så de escapede omvendt skråstreger forsvinder fra outputtet. Intet udskrives med den omvendte skråstreg foran anførselstegnet eller stien.',
+        en: '\\" represents one double quote. Each \\\\ in the path represents one backslash, so the output still has one between C: and Java and one between Java and bin.',
+        da: '\\" står for ét dobbelt anførselstegn. Hvert \\\\ i stien står for én omvendt skråstreg, så der udskrives én mellem C: og Java og én mellem Java og bin.',
       },
     }),
     b.output({
@@ -53,7 +53,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'In "A\\\\nB" the first backslash escapes the second, so one backslash is printed and the n is an ordinary letter. Only the single \\n in the second line is the newline escape.',
-        da: 'I "A\\\\nB" escaper den første omvendt skråstreg den anden, så der udskrives én omvendt skråstreg, og n er et almindeligt bogstav. Kun det enkelte \\n på den anden linje er escape-sekvensen for en ny linje.',
+        da: 'I `"A\\\\nB"` står de to omvendte skråstreger for én skråstreg i den viste tekst. `n` er derfor et almindeligt bogstav. På den anden linje giver `\\n` et linjeskift.',
       },
     }),
     b.typed({
@@ -68,8 +68,8 @@ export const pool: NotePool = {
       codeCheck:
         "public class Main {\n    static void printApostrophe() {\n        {{answer}}\n        if (apostrophe != '\\'') throw new AssertionError(\"apostrophe\");\n        System.out.println(apostrophe);\n    }\n\n    public static void main(String[] args) {\n        printApostrophe();\n    }\n}",
       explanation: {
-        en: "A char literal is wrapped in single quotes, so the straight apostrophe itself must be escaped as \\'. Writing ''' would leave an empty char literal and an extra quote.",
-        da: 'Et tegnliteral er omgivet af enkelte anførselstegn, så det enkelte lige anførselstegn skal skrives som \'. Skriver man \'\'\', får man et tomt tegnliteral og et ekstra anførselstegn.',
+        en: "A char literal starts and ends with a single quote. Write the apostrophe inside it as \\' so Java does not read it as the closing quote.",
+        da: "En tegnlitteral begynder og slutter med et enkelt anførselstegn. Skriv apostroffen indeni som \\', så Java ikke læser den som det afsluttende anførselstegn.",
       },
     }),
     b.typed({
@@ -98,8 +98,8 @@ export const pool: NotePool = {
       code: 'static void printQuote() {\n    System.out.println("She said, "Hello!"");\n    System.out.println("Done");\n}',
       line: 2,
       explanation: {
-        en: 'The compiler reads the String as "She said, " because the unescaped quote closes the literal before Hello!. The inner quotes must be escaped as \\"Hello!\\". A semicolon cannot follow the literal directly inside the call. The last println is fine.',
-        da: 'Compileren læser Stringen som "She said, ", fordi det ikke-escapede anførselstegn afslutter literalen før Hello!. De indre anførselstegn skal skrives som \\"Hello!\\". Et semikolon kan ikke følge direkte efter literalen inde i kaldet. Den sidste println er korrekt.',
+        en: 'The quote before Hello! ends the String too early. Write \\"Hello!\\" inside the literal to include both double quotes in the output.',
+        da: 'Anførselstegnet før Hello! afslutter strengen for tidligt. Skriv \\"Hello!\\" inde i litteralen for at få begge dobbelte anførselstegn med i udskriften.',
       },
     }),
     b.match({
@@ -216,8 +216,8 @@ export const pool: NotePool = {
         [{ en: '"String last = "Ends with \\"";', da: '"String last = "Ends with \\"";' }, 1],
       ],
       explanation: {
-        en: "The escapes \\n, \\' and \\\\ are legal, and \\t is legal too, so the declaration with \"C:\\temp\" compiles even though it does not print the path. The empty char literal and the String whose closing quote is escaped do not compile.",
-        da: "Escape-sekvenserne \\n, \\' og \\\\ er lovlige, og \\t er også lovlig, så deklarationen med \"C:\\temp\" kompilerer, selv om den ikke udskriver stien. Det tomme tegnliteral og den String, hvor det afsluttende anførselstegn er escapet, kan ikke kompilere.",
+        en: "The escapes \\n, \\t and \\\\ are valid. In \"C:\\temp\", \\t gives a tab. The char declaration does not escape its apostrophe, and the declaration of last has an extra double quote before String.",
+        da: "Escape-sekvenserne \\n, \\t og \\\\ er gyldige. I \"C:\\temp\" giver \\t en tabulator. Char-deklarationen mangler en omvendt skråstreg før apostroffen, og deklarationen af last har et ekstra dobbelt anførselstegn før String.",
       },
     }),
     b.annotate({
@@ -272,8 +272,8 @@ export const pool: NotePool = {
       slug: 'length-of-double-backslash-n',
       section: 'Common Escape Characters',
       prompt: {
-        en: 'How many characters does the String literal "\\\\n" contain?',
-        da: 'Hvor mange tegn indeholder String-literalen "\\\\n"?',
+        en: 'How many characters are stored in `text`?',
+        da: 'Hvor mange tegn er der gemt i `text`?',
       },
       code: 'String text = "\\\\n";',
       options: [
@@ -285,7 +285,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The first backslash escapes the second, so the String holds one backslash followed by an ordinary n. Only a single \\n would be the one-character newline escape.',
-        da: 'Den første omvendt skråstreg escaper den anden, så Stringen indeholder én omvendt skråstreg efterfulgt af et almindeligt n. Kun et enkelt \\n ville være escape-sekvensen for ét linjeskifttegn.',
+        da: 'De to omvendte skråstreger i koden bliver til én omvendt skråstreg i strengen. Bogstavet `n` er det andet tegn. En enkelt skråstreg efterfulgt af `n` ville give ét linjeskift.',
       },
     }),
     b.bug({

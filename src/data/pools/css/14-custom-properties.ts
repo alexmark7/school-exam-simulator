@@ -250,8 +250,8 @@ export const pool: NotePool = {
       slug: 'dependency-cycle',
       section: 'Fallback values',
       prompt: {
-        en: 'What colour is the box?',
-        da: 'Hvilken farve får boksen?',
+        en: 'What text colour does .box get?',
+        da: 'Hvilken tekstfarve får .box?',
       },
       code: ':root {\n    --a: var(--b);\n    --b: var(--a);\n}\n\n.box {\n    color: var(--a, red);\n}',
       language: 'css',
@@ -350,8 +350,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Custom properties cannot substitute into a media-query condition. The breakpoint has to be written as a literal value such as `48rem`.',
-        da: 'Custom properties kan ikke indsættes i en media query-betingelse. Breakpointet skal skrives som en konkret værdi som `48rem`.',
+        en: 'The media query cannot read `--breakpoint` from `:root`. Use a valid width value such as `48rem` or `calc(24rem * 2)`. The original question’s requirement for a literal was too narrow.',
+        da: 'Medieforespørgslen kan ikke læse `--breakpoint` fra `:root`. Brug en gyldig breddeværdi som `48rem` eller `calc(24rem * 2)`. Det oprindelige spørgsmål krævede med urette en værdi uden beregninger.',
       },
     }), retired: true },
     b.single({
@@ -423,8 +423,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Semantic role names, an overriding selector and an inherited attribute on the root all make themes possible. Hard-coded colours block theming, and custom properties do update at runtime.',
-        da: 'Semantiske rollenavne, en tilsidesættende selector og en nedarvet attribut på roden gør alle temaer mulige. Hårdkodede farver blokerer tematisering, og custom properties opdateres faktisk ved runtime.',
+        en: 'Set data-theme="dark" on the root to select a different palette. Descendants inherit the custom property values, not the attribute. Names like --text describe what the colours are used for in either theme.',
+        da: 'Sæt data-theme="dark" på rodelementet for at vælge en anden palet. Efterkommerne arver værdierne af de brugerdefinerede egenskaber, ikke attributten. Navne som --text beskriver farvernes rolle i begge temaer.',
       },
     }),
     b.single({

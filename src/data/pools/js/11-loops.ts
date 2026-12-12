@@ -52,8 +52,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'let i is scoped to the loop, so the name i is gone once the loop ends.',
-        da: 'let i er afgrænset til løkken, så navnet i er væk, når løkken er slut.',
+        en: 'let i is scoped to the loop. The last line is outside that scope, so reading i raises a ReferenceError.',
+        da: 'let i hører til løkkens scope. Den sidste linje er uden for det scope, så læsning af i giver en ReferenceError.',
       },
     }),
     b.match({
@@ -125,8 +125,8 @@ export const pool: NotePool = {
       slug: 'while-facts',
       section: '`while`',
       prompt: {
-        en: 'Is each statement about while true or false?',
-        da: 'Er hvert udsagn om while sandt eller falsk?',
+        en: 'Consider a synchronous while loop on the browser’s main thread. Its condition only reads values. Is each statement true or false?',
+        da: 'Se på en synkron while-løkke på browserens hovedtråd. Betingelsen læser kun værdier. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: "A while loop's body can run zero times.", da: 'En while-løkkes krop kan køre nul gange.' }, 0],
@@ -250,16 +250,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'for...in reads the enumerable string keys. For an array those are the indexes "0" and "1"; to read the values, use for...of.',
-        da: 'for...in læser de enumerable nøgler som strenge. For et array er det indekserne "0" og "1"; til værdierne bruges for...of.',
+        en: 'For this array, for...in visits the property keys "0" and "1". It can also visit other enumerable string keys if present. Use for...of to read the values.',
+        da: 'For dette array gennemløber for...in egenskabsnøglerne "0" og "1". Den kan også gennemløbe andre opregnelige strengnøgler, hvis de findes. Brug for...of til at læse værdierne.',
       },
     }),
     b.single({
       slug: 'for-in-has-own',
       section: '`for...in`',
       prompt: {
-        en: "for...in also visits inherited properties. Which line inside the loop keeps only the object's own properties?",
-        da: 'for...in besøger også nedarvede egenskaber. Hvilken linje i løkken beholder kun objektets egne egenskaber?',
+        en: "`for...in` also visits inherited enumerable properties. Which line inside the loop keeps only the object's own properties?",
+        da: '`for...in` besøger også nedarvede egenskaber, der kan opregnes. Hvilken linje i løkken beholder kun objektets egne egenskaber?',
       },
       options: [
         { en: 'if (Object.hasOwn(person, key))', da: 'if (Object.hasOwn(person, key))' },

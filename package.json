@@ -26,6 +26,7 @@
     "@vitejs/plugin-react": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "refractor": "^5.0.0",
     "vite": "latest",
     "zod": "^4.6.7"
   },

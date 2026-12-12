@@ -125,8 +125,8 @@ export const pool: NotePool = {
       slug: 'usage-syntax-valid',
       section: 'Classes',
       prompt: {
-        en: 'Person has the constructor Person(String name) and the instance method greet(). Check each line on its own, so a line that uses person assumes a variable named person of type Person is already in scope. Is each line valid?',
-        da: 'Person har konstruktøren Person(String name) og instansmetoden greet(). Tjek hver linje for sig, så en linje, der bruger person, antager, at en variabel ved navn person af typen Person allerede er i scope. Er hver linje gyldig?',
+        en: '`Person` has a public constructor `Person(String name)` and a public instance method `greet()`. Check each line on its own. If it uses `person`, assume that variable already refers to a `Person` object. Which lines compile?',
+        da: '`Person` har den offentlige konstruktør `Person(String name)` og den offentlige instansmetode `greet()`. Se på hver linje for sig. Hvis den bruger `person`, så antag, at variablen allerede henviser til et `Person`-objekt. Hvilke linjer kan kompileres?',
       },
       rows: [
         [{ en: 'Person person = new Person("Alice");', da: 'Person person = new Person("Alice");' }, 0],
@@ -140,8 +140,8 @@ export const pool: NotePool = {
         { en: 'Does not compile', da: 'Kompilerer ikke' },
       ],
       explanation: {
-        en: 'Objects are created with new, and an instance method is called on the object with parentheses: person.greet(). Person.greet() calls an instance method on the class name, and person.greet without parentheses is not a call.',
-        da: 'Objekter oprettes med new, og en instansmetode kaldes på objektet med parenteser: person.greet(). Person.greet() kalder en instansmetode på klassenavnet, og person.greet uden parenteser er ikke et kald.',
+        en: 'Use new to create the object. Call the instance method with person.greet(): person refers to the object, and the parentheses make it a method call. Person.greet() does not compile because greet() is not static.',
+        da: 'Brug new til at oprette objektet. Kald instansmetoden med person.greet(): person henviser til objektet, og parenteserne gør det til et metodekald. Person.greet() kompilerer ikke, fordi greet() ikke er statisk.',
       },
     }),
     b.output({
@@ -226,8 +226,8 @@ export const pool: NotePool = {
       slug: 'constructor-header-access-levels',
       section: 'Classes',
       prompt: {
-        en: 'Complete the constructor header so a new Person receives the name it should store. The Person class is used from code in the same package, so any access level works.',
-        da: 'Udfyld konstruktørerklæringen, så en ny Person modtager det navn, den skal gemme. Person-klassen bruges fra kode i samme pakke, så ethvert adgangsniveau virker.',
+        en: 'Complete the constructor declaration so a new Person can receive a name. The constructor must be callable from a separate class in the same package.',
+        da: 'Udfyld konstruktørens deklaration, så et nyt Person-objekt kan modtage et navn. Konstruktøren skal kunne kaldes fra en anden klasse i samme pakke.',
       },
       code: 'public class Person {\n    private String name;\n\n{{answer}} {\n        this.name = name;\n    }\n}',
       expected: 'public Person(String name)',
@@ -235,8 +235,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static class Person {\n        private String name;\n\n        {{answer}} {\n            this.name = name;\n        }\n\n        String name() {\n            return name;\n        }\n    }\n\n    public static void main(String[] args) {\n        Person first = new Person("Alice");\n        if (!"Alice".equals(first.name())) throw new AssertionError("first name");\n        Person second = new Person("Bob");\n        if (!"Bob".equals(second.name())) throw new AssertionError("second name");\n    }\n}',
       explanation: {
-        en: 'A constructor has the class name, no return type and a parameter list. Person(String name) receives the argument, and the body copies it into the field with this.name = name. The access level can be public, protected or the package-private default, because the class is used from the same package.',
-        da: 'En konstruktør har klassens navn, ingen returtype og en parameterliste. Person(String name) modtager argumentet, og kroppen kopierer det ind i feltet med this.name = name. Adgangsniveauet kan være public, protected eller pakkeniveauets standard, fordi klassen bruges fra samme pakke.',
+        en: 'Person(String name) takes the name and has no return type. The constructor stores the name with this.name = name. A separate class in the same package can call it if it is public, protected or has no access modifier.',
+        da: 'Person(String name) modtager navnet og har ingen returtype. Konstruktøren gemmer navnet med this.name = name. En anden klasse i samme pakke kan kalde den, hvis den er public, protected eller ikke har en adgangsmodifikator.',
       },
     }),
     retire(b.typed({
@@ -256,7 +256,7 @@ export const pool: NotePool = {
         da: 'Feltdeklarationen kræver en type og et navn. private String name; gemmer tekst og skjuler feltet for kode uden for klassen, mens konstruktøren stadig kan tildele det.',
       },
     })),
-    b.typed({
+    retire(b.typed({
       slug: 'private-name-field-final-allowed',
       section: 'Classes',
       prompt: {
@@ -272,13 +272,28 @@ export const pool: NotePool = {
         en: 'The field declaration needs a type and a name. private String name; stores text and hides the field from code outside the class, while the constructor can still assign it. A final field works too, because the constructor assigns it exactly once and the field never changes afterwards.',
         da: 'Feltdeklarationen kræver en type og et navn. private String name; gemmer tekst og skjuler feltet for kode uden for klassen, mens konstruktøren stadig kan tildele det. Et final felt virker også, fordi konstruktøren tildeler det præcis én gang, og feltet ændrer sig aldrig bagefter.',
       },
+    })),
+    b.tokens({
+      slug: 'private-name-field-final-allowed-blocks',
+      section: 'Classes',
+      prompt: {
+        en: 'Complete the declaration of a private field named `name` that stores the text passed to the constructor.',
+        da: 'Fuldfør deklarationen af det private felt `name`, som gemmer teksten fra konstruktøren.',
+      },
+      code: 'public class Person {\n    {{access}} {{type}} name;\n\n    public Person(String name) {\n        this.name = name;\n    }\n}',
+      tokens: ['private', 'public', 'static', 'String', 'int', 'void'],
+      answers: { access: 0, type: 3 },
+      explanation: {
+        en: '`String` stores text and `private` keeps the field accessible only inside the class. The constructor can still assign the field with `this.name = name;`.',
+        da: '`String` gemmer tekst, og `private` skjuler feltet for kode uden for klassen. Konstruktøren kan stadig tildele feltet med `this.name = name;`.',
+      },
     }),
     b.categorise({
       slug: 'definition-or-usage',
       section: 'Classes',
       prompt: {
-        en: 'Sort each line by whether it is part of the illustrated Person implementation or part of separate caller code that uses a Person object.',
-        da: 'Sortér hver linje efter, om den er en del af den viste Person-implementering eller en del af separat kalderkode, der bruger et Person-objekt.',
+        en: 'Which lines define Person in this example, and which belong to the separate code that uses a Person object?',
+        da: 'Hvilke linjer hører til definitionen af Person i eksemplet, og hvilke hører til den separate kode, der bruger et Person-objekt?',
       },
       categories: [
         { en: 'Inside the class definition', da: 'Inde i klassedefinitionen' },

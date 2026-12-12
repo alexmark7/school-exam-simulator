@@ -194,8 +194,8 @@ export const pool: NotePool = {
       slug: 'set-page-parameter',
       section: 'Query parameters with `URL`',
       prompt: {
-        en: 'Write the statement that sets the query parameter page to 2 while keeping category. Start from url, use searchParams.set, use double quotes around both string values, and end with a semicolon.',
-        da: 'Skriv sætningen, der sætter query-parameteren page til 2 og beholder category. Tag udgangspunkt i url, brug searchParams.set, brug dobbelte anførselstegn om begge strengværdier, og afslut med et semikolon.',
+        en: 'Use `url.searchParams` to add the `page=2` query parameter and keep `category=books`.',
+        da: 'Brug `url.searchParams` til at tilføje parameteren `page=2` og beholde `category=books`.',
       },
       code: 'const url = new URL("https://api.example.com/v1/items");\nurl.searchParams.set("category", "books");\n{{answer}}\nconsole.log(url.toString());',
       expected: 'url.searchParams.set("page", "2");',

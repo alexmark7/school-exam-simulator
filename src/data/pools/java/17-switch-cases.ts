@@ -240,7 +240,7 @@ export const pool: NotePool = {
       expected: 'case 3 -> System.out.println("Wednesday");',
       alternatives: ['case 3 -> { System.out.println("Wednesday"); }'],
       codeCheck:
-        'public class Main {\n    static void run(int day) {\n        switch (day) {\n            {{answer}}\n        }\n    }\n\n    static String captured(int day) {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        try {\n            run(day);\n        } finally {\n            System.setOut(original);\n        }\n        return buffer.toString();\n    }\n\n    public static void main(String[] args) {\n        if (!captured(3).equals("Wednesday\\n")) throw new AssertionError("day 3 must print Wednesday");\n        if (!captured(4).isEmpty()) throw new AssertionError("day 4 must print nothing");\n    }\n}',
+        'public class Main {\n    static void run(int day) {\n        switch (day) {\n            {{answer}}\n        }\n    }\n\n    static String captured(int day) {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        try {\n            run(day);\n        } finally {\n            System.setOut(original);\n        }\n        return buffer.toString();\n    }\n\n    public static void main(String[] args) {\n        for (int day = 1; day <= 7; day++) {\n            String expected = day == 3 ? "Wednesday\\n" : "";\n            if (!captured(day).equals(expected)) throw new AssertionError("unexpected output for day " + day);\n        }\n    }\n}',
       explanation: {
         en: 'The arrow replaces both the colon and the break: the body after -> runs only when day is 3, and the switch ends there.',
         da: 'Pilen erstatter både kolon og break: kroppen efter -> kører kun, når day er 3, og derefter slutter switchen.',
@@ -273,7 +273,7 @@ export const pool: NotePool = {
       section: 'Multiple Cases',
       prompt: {
         en: 'Complete the switch so both Saturday (6) and Sunday (7) print "Weekend" from one arrow case. The order of the labels and the braces around the body are both free.',
-        da: 'Udfyld switchen, så både lørdag (6) og søndag (7) udskriver "Weekend" fra én case med pil. Rækkefølgen af labels og klammerne omkring kroppen er begge fri.',
+        da: 'Fuldfør `switch`, så lørdag (6) og søndag (7) begge udskriver `"Weekend"` fra én `case` med pil. Tallene kan stå i begge rækkefølger, og kroppen kan skrives med eller uden klammeparenteser.',
       },
       code: 'switch (day) {\n    case 1, 2, 3, 4, 5 -> System.out.println("Weekday");\n    {{answer}}\n    default -> System.out.println("Invalid day");\n}',
       expected: 'case 6, 7 -> System.out.println("Weekend");',
@@ -283,7 +283,7 @@ export const pool: NotePool = {
         'case 7, 6 -> { System.out.println("Weekend"); }',
       ],
       codeCheck:
-        'public class Main {\n    static void print(int day) {\n        switch (day) {\n            case 1, 2, 3, 4, 5 -> System.out.println("Weekday");\n            {{answer}}\n            default -> System.out.println("Invalid day");\n        }\n    }\n\n    static String captured(int day) {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        try {\n            print(day);\n        } finally {\n            System.setOut(original);\n        }\n        return buffer.toString();\n    }\n\n    public static void main(String[] args) {\n        if (!captured(1).equals("Weekday\\n")) throw new AssertionError("day 1 must print Weekday");\n        if (!captured(6).equals("Weekend\\n")) throw new AssertionError("day 6 must print Weekend");\n        if (!captured(7).equals("Weekend\\n")) throw new AssertionError("day 7 must print Weekend");\n        if (!captured(9).equals("Invalid day\\n")) throw new AssertionError("day 9 must print Invalid day");\n    }\n}',
+        'public class Main {\n    static void print(int day) {\n        switch (day) {\n            case 1, 2, 3, 4, 5 -> System.out.println("Weekday");\n            {{answer}}\n            default -> System.out.println("Invalid day");\n        }\n    }\n\n    static String captured(int day) {\n        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();\n        java.io.PrintStream original = System.out;\n        System.setOut(new java.io.PrintStream(buffer));\n        try {\n            print(day);\n        } finally {\n            System.setOut(original);\n        }\n        return buffer.toString();\n    }\n\n    public static void main(String[] args) {\n        if (!captured(1).equals("Weekday\\n")) throw new AssertionError("day 1 must print Weekday");\n        if (!captured(6).equals("Weekend\\n")) throw new AssertionError("day 6 must print Weekend");\n        if (!captured(7).equals("Weekend\\n")) throw new AssertionError("day 7 must print Weekend");\n        for (int day : new int[] {0, 8, 9, 10}) {\n            if (!captured(day).equals("Invalid day\\n")) throw new AssertionError("invalid day " + day);\n        }\n    }\n}',
       explanation: {
         en: 'Values separated by commas share one case: both 6 and 7 run the same arrow body, so no duplicate case is needed. The labels may be written in either order, and the body may stand on its own or in braces.',
         da: 'Værdier adskilt af kommaer deler én case: både 6 og 7 kører samme krop efter ->, så der skal ikke en ekstra case til. Labels kan stå i begge rækkefølger, og kroppen kan stå alene eller i klammeparenteser.',
@@ -370,7 +370,7 @@ export const pool: NotePool = {
         da: 'Switch-udtrykket er selv den værdi, der returneres: hver case i pil-form giver en String tilbage, og hele udtrykket slutter med et semikolon efter den afsluttende klamme.',
       },
     })),
-    b.typed({
+    retire(b.typed({
       slug: 'return-switch-expression-equivalents',
       section: 'Switch Expressions',
       prompt: {
@@ -388,6 +388,26 @@ export const pool: NotePool = {
       explanation: {
         en: 'The switch expression itself is the value being returned: each rule hands back a String, either directly after the arrow or with yield inside a block. The rules may also be written in another order, and the whole expression ends with a semicolon after the closing brace — that semicolon belongs to the return statement.',
         da: 'Switch-udtrykket er selv den værdi, der returneres: hver regel giver en String tilbage, enten direkte efter pilen eller med yield inde i en blok. Reglerne må også skrives i en anden rækkefølge, og hele udtrykket slutter med et semikolon efter den afsluttende klamme — det semikolon hører til return-sætningen.',
+      },
+    })),
+    b.tokens({
+      slug: 'return-switch-expression-weekend-rule',
+      section: 'Switch Expressions',
+      prompt: {
+        en: 'Complete the switch expression so days 1–5 give `"Weekday"`, days 6 and 7 give `"Weekend"`, and every other number gives `"Invalid"`.',
+        da: 'Fuldfør `switch`-udtrykket, så dag 1–5 giver `"Weekday"`, dag 6 og 7 giver `"Weekend"`, og alle andre tal giver `"Invalid"`.',
+      },
+      code: 'static String dayType(int day) {\n    return switch (day) {\n        case 1, 2, 3, 4, 5 -> "Weekday";\n        {{weekendRule}}\n        default -> "Invalid";\n    };\n}',
+      tokens: [
+        'case 6, 7 -> { yield "Weekend"; }',
+        'case 6 -> { yield "Weekend"; }',
+        'case 7, 8 -> { yield "Weekend"; }',
+        'case 6, 7 -> { yield "Weekday"; }',
+      ],
+      answers: { weekendRule: 0 },
+      explanation: {
+        en: 'The comma groups days 6 and 7 in one rule. `yield "Weekend"` provides the value of the switch expression for either day. `default` handles numbers with no matching case.',
+        da: 'Kommaet samler dag 6 og 7 i én regel. `yield "Weekend"` giver `switch`-udtrykket værdien `"Weekend"` for begge dage. `default` håndterer tal, der ikke matcher en `case`.',
       },
     }),
     b.single({
@@ -460,7 +480,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'For the simple numeric ranges taught here, a switch compares one value against specific options, while a compound condition like score >= 50 && score <= 100 belongs in an if. Recent Java versions add pattern matching and guards to switch, so this is the introductory idiom rather than a permanent limit of the language.',
-        da: 'Til de simple talintervaller, der læres her, sammenligner en switch én værdi med specifikke muligheder, mens en sammensat betingelse som score >= 50 && score <= 100 hører hjemme i en if. Nyere Java-versioner føjer mønstermatching og guards til switch, så dette er den indførende idi og ikke en permanent begrænsning af sproget.',
+        da: '`if (score >= 50 && score <= 100)` kontrollerer begge grænser for intervallet i én betingelse. En simpel `switch` med konstante `case`-værdier sammenligner en værdi med hvert af de anførte tilfælde. Nyere Java-versioner understøtter også mønstre og betingelser i `switch`.',
       },
     }),
     b.match({
@@ -477,7 +497,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'For the simple options taught here, switch suits one value compared against specific options, if suits flexible conditions, and a switch expression produces a value to store. Recent Java versions add pattern matching and guards to switch, so this division of work is the introductory one.',
-        da: 'Til de simple muligheder, der læres her, egner switch sig til én værdi, der sammenlignes med specifikke muligheder, if til fleksible betingelser, og et switch-udtryk fremstiller en værdi at gemme. Nyere Java-versioner føjer mønstermatching og guards til switch, så denne opdeling er den indførende.',
+        da: 'En simpel `switch` vælger mellem konkrete værdier. `if` kan afprøve en sammensat betingelse, og et `switch`-udtryk giver en værdi, der kan gemmes i en variabel.',
       },
     }),
   ],

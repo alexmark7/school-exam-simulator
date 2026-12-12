@@ -90,7 +90,7 @@ export const pool: NotePool = {
         da: 'For hvilke eksempler er 3:1 det gældende minimumskrav til kontrast ved WCAG AA? Antag, at kontrolelementet er aktivt. Vælg alle relevante svar.',
       },
       options: [
-        { en: 'Large text (18pt regular or 14pt bold)', da: 'Stor tekst (18pt regular eller 14pt bold)' },
+        { en: 'Large text (18pt regular or 14pt bold)', da: 'Stor tekst (18 pt med normal skriftvægt eller 14 pt med fed skrift)' },
         { en: 'Normal body text', da: 'Almindelig brødtekst' },
         { en: 'Visual information that identifies a control', da: 'Visuel information, der identificerer et kontrolelement' },
         { en: 'A company logo', da: 'En virksomheds logo' },
@@ -98,16 +98,16 @@ export const pool: NotePool = {
       ],
       answers: [0, 2],
       explanation: {
-        en: 'Large text and visual information needed to identify an active control or meaningful graphic get the 3:1 minimum. Normal text needs 4.5:1; inactive controls, incidental text and logos are exceptions.',
-        da: 'Stor tekst og visuel information, der er nødvendig for at identificere et aktivt kontrolelement eller meningsfuld grafik, har minimumskravet på 3:1. Almindelig tekst kræver 4,5:1; inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser.',
+        en: 'WCAG 1.4.3 requires 3:1 for large text and 4.5:1 for ordinary text. The separate non-text rule (1.4.11) also requires 3:1 for visual information needed to identify an active control. Text in inactive controls and logotypes are exempt from the text minimum.',
+        da: 'WCAG 1.4.3 kræver 3:1 for stor tekst og 4,5:1 for almindelig tekst. Den særskilte regel for andet end tekst (1.4.11) kræver også 3:1 for den visuelle information, der er nødvendig for at genkende et aktivt kontrolelement. Tekst i inaktive kontrolelementer og logotyper er undtaget fra tekstkravet.',
       },
     }),
     b.match({
       slug: 'threshold-match',
       section: 'Contrast Ratios',
       prompt: {
-        en: 'Match each case to the ratio that applies to it at WCAG AA.',
-        da: 'Match hvert tilfælde med det forhold, der gælder for det ved WCAG AA.',
+        en: 'Match each example with its WCAG AA minimum or, where both colours are specified, its measured contrast ratio.',
+        da: 'Match hvert eksempel med dets WCAG AA-minimum, eller med det målte kontrastforhold, når begge farver er beskrevet.',
       },
       pairs: [
         [{ en: 'Normal body text', da: 'Almindelig brødtekst' }, { en: 'At least 4.5:1', da: 'Mindst 4,5:1' }],
@@ -130,13 +130,13 @@ export const pool: NotePool = {
       slug: 'aa-exceptions',
       section: 'Contrast Ratios',
       prompt: {
-        en: 'Is each statement about the AA exceptions true or false?',
-        da: 'Er hvert udsagn om AA-undtagelserne sandt eller falsk?',
+        en: 'Are these statements about WCAG AA text contrast (1.4.3) true or false? Incidental text includes decorative text, invisible text, and text in a picture with substantial other visual content.',
+        da: 'Er disse udsagn om tekstkontrast i WCAG AA (1.4.3) sande eller falske? Underordnet tekst omfatter pyntetekst, usynlig tekst og tekst i et billede med væsentligt andet visuelt indhold.',
       },
       rows: [
         [{ en: 'Inactive controls are among the exceptions.', da: 'Inaktive kontrolelementer er blandt undtagelserne.' }, 0],
         [{ en: 'Logos are exempt.', da: 'Logoer er undtaget.' }, 0],
-        [{ en: 'Incidental text is exempt.', da: 'Tekst uden reel betydning er undtaget.' }, 0],
+        [{ en: 'Incidental text is exempt.', da: 'Underordnet tekst som beskrevet ovenfor er undtaget.' }, 0],
         [
           {
             en: 'The exceptions make it acceptable to set ordinary text in a faint colour.',
@@ -146,8 +146,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Inactive controls, incidental text and logos are exceptions, but they are not permission to make ordinary text faint.',
-        da: 'Inaktive kontrolelementer, tekst uden reel betydning og logoer er undtagelser, men de er ikke en tilladelse til at gøre almindelig tekst bleg.',
+        en: 'The text contrast rule exempts text in inactive controls, purely decorative or invisible text, text in pictures with substantial other visual content, and words in logos or brand names. Ordinary text still needs the required contrast.',
+        da: 'Reglen om tekstkontrast undtager tekst i inaktive kontrolelementer, ren pyntetekst eller usynlig tekst, tekst i billeder med væsentligt andet visuelt indhold og ord i logoer eller mærkenavne. Almindelig tekst skal stadig opfylde kontrastkravet.',
       },
     }),
 
@@ -160,15 +160,15 @@ export const pool: NotePool = {
         da: 'Hvilken af disse tæller som stor tekst ved AA-kontrastgrænserne?',
       },
       options: [
-        { en: 'A paragraph rendered at 24px regular', da: 'Et p-element, der rendres med 24px regular' },
-        { en: 'An h1 rendered at 16px regular', da: 'Et h1-element, der rendres med 16px regular' },
-        { en: 'A paragraph rendered at 20px regular', da: 'Et p-element, der rendres med 20px regular' },
+        { en: 'A paragraph rendered at 24px regular', da: 'Et afsnit vist med 24 px i normal skriftvægt' },
+        { en: 'An h1 rendered at 16px regular', da: 'En h1-overskrift vist med 16 px i normal skriftvægt' },
+        { en: 'A paragraph rendered at 20px regular', da: 'Et afsnit vist med 20 px i normal skriftvægt' },
         { en: 'A button label rendered at 18px bold', da: 'En knaptekst, der rendres med 18px bold' },
       ],
       answer: 0,
       explanation: {
         en: 'Large text is at least 18pt (≈24 CSS px) regular or 14pt (≈18.67 CSS px) bold. 24px regular qualifies; the others are too small, whatever the element is called.',
-        da: 'Stor tekst er mindst 18pt (≈24 CSS px) regular eller 14pt (≈18,67 CSS px) bold. 24px regular kvalificerer; de andre er for små, uanset hvad elementet hedder.',
+        da: 'Stor tekst er mindst 18 pt (ca. 24 CSS-px) i normal skriftvægt eller 14 pt (ca. 18,67 CSS-px) i fed skrift. Afsnittet på 24 px når grænsen. Elementets navn ændrer ikke den viste størrelse.',
       },
     }),
     b.single({
@@ -198,16 +198,16 @@ export const pool: NotePool = {
         da: 'Hvilke kombinationer af størrelse og vægt gør teksten "stor" ved AA-grænserne? Vælg alle, der passer.',
       },
       options: [
-        { en: '18pt regular', da: '18pt regular' },
-        { en: '14pt bold', da: '14pt bold' },
-        { en: '18px regular', da: '18px regular' },
-        { en: '16px bold', da: '16px bold' },
-        { en: '24px regular', da: '24px regular' },
+        { en: '18pt regular', da: '18 pt i normal skriftvægt' },
+        { en: '14pt bold', da: '14 pt i fed skrift' },
+        { en: '18px regular', da: '18 px i normal skriftvægt' },
+        { en: '16px bold', da: '16 px i fed skrift' },
+        { en: '24px regular', da: '24 px i normal skriftvægt' },
       ],
       answers: [0, 1, 4],
       explanation: {
         en: 'The limits are 18pt (≈24 CSS px) regular and 14pt (≈18.67 CSS px) bold. 24px regular equals the 18pt limit; 18px regular and 16px bold fall below both.',
-        da: 'Grænserne er 18pt (≈24 CSS px) regular og 14pt (≈18,67 CSS px) bold. 24px regular svarer til grænsen på 18pt; 18px regular og 16px bold ligger under begge.',
+        da: 'Grænserne er 18 pt (24 CSS-px) i normal skriftvægt og 14 pt (ca. 18,67 CSS-px) i fed skrift. 24 px i normal skriftvægt når grænsen. 18 px i normal skriftvægt og 16 px i fed skrift er begge for små.',
       },
     }),
 
@@ -230,8 +230,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The overlay darkens the area under the text, so the effective background stays dark wherever the text lands. It does not improve the photo itself or hide it.',
-        da: 'Overlaget gør området under teksten mørkere, så den effektive baggrund forbliver mørk, uanset hvor teksten lander. Det forbedrer ikke fotoet i sig selv og skjuler det ikke.',
+        en: 'The overlay darkens the image behind the white text, making the background more predictable. Check the contrast where the text actually sits, including when the image crops.',
+        da: 'Det mørke lag dæmper billedet bag den hvide tekst og gør baggrunden mere forudsigelig. Mål kontrasten dér, hvor teksten står, også når billedet beskæres.',
       },
     }),
     b.single({
@@ -317,7 +317,7 @@ export const pool: NotePool = {
       section: 'Colour and Meaning',
       prompt: {
         en: 'An error message is shown in red: "Error: enter a valid email address." A user cannot distinguish the red from the surrounding text. What still communicates the problem?',
-        da: 'En fejlbesked vises i rødt: "Error: enter a valid email address." En bruger kan ikke skelne den røde farve fra den omgivende tekst. Hvad kommunikerer stadig problemet?',
+        da: 'En fejlbesked vises i rødt: "Fejl: Indtast en gyldig e-mailadresse." En bruger kan ikke skelne den røde farve fra den omgivende tekst. Hvad gør stadig problemet tydeligt?',
       },
       options: [
         { en: 'The word "Error" and the instruction text.', da: 'Ordet "Error" og instruktionsteksten.' },
@@ -344,7 +344,7 @@ export const pool: NotePool = {
       ],
       items: [
         [
-          { en: 'An error message that reads "Error: enter a valid email address."', da: 'En fejlbesked, der lyder "Error: enter a valid email address."' },
+          { en: 'An error message that reads "Error: enter a valid email address."', da: 'En fejlbesked, der lyder "Fejl: Indtast en gyldig e-mailadresse."' },
           0,
         ],
         [

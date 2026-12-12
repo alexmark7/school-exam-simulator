@@ -1,0 +1,82 @@
+.page-nav-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  gap: 0.4rem;
+  padding: 0.45rem max(0.5rem, env(safe-area-inset-right)) max(0.45rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem 0.85rem 0 0;
+  box-shadow: 0 -0.25rem 1rem #16212e10;
+}
+
+.page-nav-bar .app-button {
+  min-height: 2.75rem;
+}
+
+.exam-screen :is(button, input, select, textarea) {
+  scroll-margin-bottom: 6rem;
+}
+
+.page-materials[data-pair='true'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .page-materials[data-pair='true'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 32rem) {
+  .page-nav-bar .app-button {
+    padding-inline: 0.55rem;
+    font-size: 0.85rem;
+  }
+}
+
+.dialog-backdrop {
+  overscroll-behavior: contain;
+}
+
+.submission-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: min(90dvh, 44rem);
+}
+
+.submission-dialog > p {
+  margin: 0.25rem 0;
+}
+
+.submission-dialog .dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.submission-dialog .dialog-actions {
+  flex-shrink: 0;
+  margin: 0.6rem 0 0;
+}
+
+.submission-jump {
+  display: block;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body.dialog-open {
+  overflow: hidden;
+}

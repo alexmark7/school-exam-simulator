@@ -143,8 +143,8 @@ export const pool: NotePool = {
       slug: 'trace-contents-message',
       section: 'Stack Traces',
       prompt: {
-        en: 'Which pieces of information can you read in the displayed stack trace? Select all that apply.',
-        da: 'Hvilke oplysninger kan du læse i den viste stack trace? Vælg alle, der passer.',
+        en: 'Which details can a typical Java stack trace show? Select all that apply.',
+        da: 'Hvilke oplysninger kan et typisk stakspor (stack trace) i Java vise? Vælg alle, der passer.',
       },
       options: [
         { en: 'The type of exception', da: 'Undtagelsens type' },
@@ -155,8 +155,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'A stack trace shows the exception type, the message if the exception has one, where it happened and the call chain. It does not show variable values or how to fix the problem.',
-        da: 'En stack trace viser undtagelsens type, meddelelsen hvis undtagelsen har en, hvor det skete, og kaldkæden. Den viser ikke variablernes værdier eller hvordan problemet rettes.',
+        en: 'A stack trace can tell you what exception occurred, its message if it has one, and which calls led to it. It does not list local variable values or tell you how to fix the bug.',
+        da: 'Et stakspor kan vise, hvilken undtagelse der opstod, dens eventuelle meddelelse, og hvilke kald der førte til den. Det viser ikke de lokale variablers værdier eller en løsning på fejlen.',
       },
     }),
 

@@ -1,7 +1,11 @@
-import type { Question } from '../../domain/types';
+import type { CodeCompletionQuestion, JsonValue, Question } from '../../domain/types';
 import type { KeyedAssignmentGrade, MatrixRowGrade, QuestionGradeResult } from '../../core/grading/result-types';
 import { Bilingual } from '../questions/answer-controls';
+import { annotationLineDa, layoutAnnotationLines } from '../questions/annotation-layout';
 import { describeBrowserTile, humanizeLabel } from '../questions/drag-state';
+import { CodeBlock } from '../questions/CodeBlock';
+import { FormattedText } from '../questions/FormattedText';
+import { danish } from '../questions/danish';
 
 /**
  * Review-mode answer feedback, built exclusively from the Task 4
@@ -10,17 +14,11 @@ import { describeBrowserTile, humanizeLabel } from '../questions/drag-state';
  * This component is rendered only in review mode (the `QuestionRenderer`
  * shell gates it), where revealing the accepted answer is the point. It shows
  * points, a correctness status, the submitted and accepted answer
- * descriptions, the explanation, the provenance note, and per-row /
+ * descriptions, the explanation, and per-row /
  * per-assignment detail including ungraded-row messaging. It never reads the
  * question's own grading rule - everything scored comes from the feedback
  * payload; the question is consulted only for display labels.
  */
-
-const SOURCE_LABELS = {
-  reconstructed: 'Reconstructed',
-  repaired: 'Repaired',
-  generated: 'Generated practice',
-} as const;
 
 interface LabelEntry {
   en: string;
@@ -31,11 +29,13 @@ interface LabelIndex {
   byId: Map<string, LabelEntry>;
   /** English label text → Danish label text, for translating grader descriptions. */
   daByEnglish: Map<string, string>;
+  displayedKeys: Map<string, string>;
 }
 
 function buildLabelIndex(question: Question): LabelIndex {
   const byId = new Map<string, LabelEntry>();
   const daByEnglish = new Map<string, string>();
+  const displayedKeys = new Map<string, string>();
   const add = (id: string, en: string, da?: string) => {
     if (!byId.has(id)) byId.set(id, { en, ...(da === undefined ? {} : { da }) });
     if (da !== undefined && da.trim() !== '' && !daByEnglish.has(en)) {
@@ -71,9 +71,13 @@ function buildLabelIndex(question: Question): LabelIndex {
       (question.tokens ?? []).forEach((token) => add(token.id, token.label, token.labelDa));
       break;
     case 'code-annotation': {
+      const layout = layoutAnnotationLines(question);
+      const displayLabels = new Map(layout?.lines.flatMap(({ entry }) => entry ? [[entry.target.id, entry.target.label]] : []));
       question.targets.forEach((target, index) => {
-        const labelDa = typeof target.labelDa === 'string' ? target.labelDa : undefined;
-        add(target.id, target.label ?? `Target ${index + 1}`, labelDa);
+        const label = displayLabels.get(target.id) ?? target.label ?? `Target ${index + 1}`;
+        const labelDa = annotationLineDa(label) ?? (typeof target.labelDa === 'string' ? target.labelDa : undefined);
+        if (target.label && label !== target.label) displayedKeys.set(target.label, label);
+        add(target.id, label, labelDa);
       });
       question.annotations.forEach((annotation) => add(annotation.id, annotation.label, annotation.labelDa));
       break;
@@ -90,7 +94,15 @@ function buildLabelIndex(question: Question): LabelIndex {
       break;
   }
 
-  return { byId, daByEnglish };
+  return { byId, daByEnglish, displayedKeys };
+}
+
+function displayDescription(description: string, labels: LabelIndex): string {
+  if (!labels.displayedKeys.size) return description;
+  return description.replace(/(^|; )([^;]+?)(?= → )/g, (original, separator: string, key: string) => {
+    const displayed = labels.displayedKeys.get(key);
+    return displayed ? `${separator}${displayed}` : original;
+  });
 }
 
 /**
@@ -107,7 +119,7 @@ function danishDescription(
   if (direct !== undefined) return direct;
 
   const separator = matrix ? ': ' : ' → ';
-  const segments = description.split('; ');
+  const segments = matrix ? description.split('; ') : description.split(/; (?!→ )/);
   let translated = false;
   const localized = segments.map((segment) => {
     const whole = labels.daByEnglish.get(segment);
@@ -136,6 +148,29 @@ function localesFor(labels: LabelIndex, id: string, humanize = false): LabelEntr
 function AnswerLabel({ labels, id }: { labels: LabelIndex; id: string }) {
   const label = localesFor(labels, id);
   return <Bilingual en={label.en} da={label.da} />;
+}
+
+function completeExample(question: CodeCompletionQuestion, answer: JsonValue | undefined): string | undefined {
+  if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return undefined;
+  const slots = new Set(question.slots.map(({ id }) => id));
+  const tokens = new Map(question.tokens?.map(({ id, label }) => [id, label]));
+  let filled = false;
+  let incomplete = false;
+  const code = question.code.replace(/\{\{([^{}]+)\}\}/g, (original, key: string) => {
+    const id = key.trim();
+    if (!slots.has(id)) return original;
+    const value = Object.hasOwn(answer, id) ? answer[id] : undefined;
+    const snippet = typeof value === 'string'
+      ? question.inputMode === 'typed' ? value : tokens.get(value)
+      : undefined;
+    if (snippet === undefined) {
+      incomplete = true;
+      return original;
+    }
+    filled = true;
+    return snippet;
+  });
+  return filled && !incomplete ? code : undefined;
 }
 
 function reviewStatus(feedback: QuestionGradeResult): { status: string; label: string } {
@@ -238,14 +273,34 @@ export function AnswerReview({
   const labels = buildLabelIndex(question);
   const matrix = question.type === 'matrix';
   const acceptedDescriptions = feedback.acceptedDescriptions ?? [];
+  const acceptedAnswers = feedback.acceptedAnswers ?? [];
+  const reviewLanguage = 'language' in question ? question.language
+    : question.material?.type === 'code' ? question.material.language : undefined;
   const acceptedHeading =
     question.type === 'code-completion' && question.inputMode === 'typed'
       ? 'Example solution'
       : 'Accepted answer';
-  const submittedDa =
-    feedback.submittedDescription === undefined
-      ? undefined
-      : danishDescription(feedback.submittedDescription, labels, matrix);
+  const submittedDescription = feedback.submittedDescription === undefined
+    ? undefined : displayDescription(feedback.submittedDescription, labels);
+  const submittedDa = submittedDescription === undefined ? undefined : danishDescription(submittedDescription, labels, matrix);
+  const canShowExample = question.type === 'code-completion'
+    && completeExample(question, acceptedAnswers[0]) !== undefined;
+  const solution = (description: string, index: number) => {
+    const example = question.type === 'code-completion' ? completeExample(question, acceptedAnswers[index]) : undefined;
+    const shown = displayDescription(description, labels);
+    return (
+      <li key={index}>
+        {example === undefined ? (
+          <Bilingual en={<FormattedText text={shown} language={reviewLanguage} />} da={danishDescription(shown, labels, matrix)} />
+        ) : <CodeBlock code={example} language={reviewLanguage} />}
+      </li>
+    );
+  };
+  // Keep the historical transcription intact while giving learners the correct calculation.
+  const explanation = question.id === 'web1.p02.q04'
+    ? 'The total is 130px: 100px of content, 10px of padding on each side, and a 5px border on each side.'
+    : feedback.explanation;
+  const explanationDa = danish(explanation, question.explanationDa);
 
   return (
     <section className="answer-review" aria-label="Answer review">
@@ -263,50 +318,46 @@ export function AnswerReview({
         <div className="review-fact">
           <dt>Your answer</dt>
           <dd>
-            {feedback.submittedDescription === undefined ? (
+            {submittedDescription === undefined ? (
               'No answer submitted.'
             ) : (
-              <Bilingual en={feedback.submittedDescription} da={submittedDa} />
+              <Bilingual en={submittedDescription} da={submittedDa} />
             )}
           </dd>
         </div>
         <div className="review-fact">
           <dt>{acceptedHeading}</dt>
           <dd>
-            {acceptedDescriptions.length > 0 ? (
-              <ul className="accepted-list">
-                {acceptedDescriptions.map((description, index) => (
-                  <li key={index}>
-                    <Bilingual
-                      en={description}
-                      da={danishDescription(description, labels, matrix)}
-                    />
-                  </li>
-                ))}
+            {canShowExample && acceptedDescriptions.length > 1 ? (
+              <>
+                <ul className="accepted-list accepted-code-list">{solution(acceptedDescriptions[0], 0)}</ul>
+                <details className="accepted-alternatives">
+                  <summary><Bilingual en="Other accepted examples" da="Andre accepterede eksempler" /></summary>
+                  <ul className="accepted-list accepted-code-list">
+                    {acceptedDescriptions.slice(1).map((description, index) => solution(description, index + 1))}
+                  </ul>
+                </details>
+              </>
+            ) : acceptedDescriptions.length > 0 ? (
+              <ul className={`accepted-list${canShowExample ? ' accepted-code-list' : ''}`}>
+                {acceptedDescriptions.map(solution)}
               </ul>
             ) : (
               <span>Not recorded.</span>
             )}
           </dd>
         </div>
-        {feedback.explanation !== undefined ? (
+        {explanation !== undefined ? (
           <div className="review-fact">
             <dt>Explanation</dt>
             <dd>
-              <Bilingual as="div" en={feedback.explanation} da={question.explanationDa} />
+              <div className="review-explanation">
+                <p><FormattedText text={explanation} language={reviewLanguage} /></p>
+                {explanationDa ? <p className="bi-da" lang="da"><FormattedText text={explanationDa} language={reviewLanguage} /></p> : null}
+              </div>
             </dd>
           </div>
         ) : null}
-        <div className="review-fact">
-          <dt>Source</dt>
-          <dd>
-            {SOURCE_LABELS[feedback.provenance.source]}
-            {feedback.provenance.confidence !== undefined ? ` (${feedback.provenance.confidence} confidence)` : ''}
-            {feedback.provenance.note !== undefined ? (
-              <span className="review-provenance-note"> {feedback.provenance.note}</span>
-            ) : null}
-          </dd>
-        </div>
       </dl>
       {feedback.rows !== undefined && feedback.rows.length > 0 ? (
         <div className="review-rows">

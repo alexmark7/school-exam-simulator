@@ -46,8 +46,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The parser can close the paragraph early, so a heading may not sit inside a p. Links and other phrasing content are allowed inside a paragraph.',
-        da: 'Parseren kan afslutte afsnittet for tidligt, så en overskrift må ikke ligge i et p-element. Links og andet inline-indhold må gerne ligge i et afsnit.',
+        en: 'A p element cannot contain a heading. When the browser reads <h2>, it closes the paragraph, so “Prices are low.” is outside the original paragraph.',
+        da: 'Et p-element må ikke indeholde en overskrift. Når browseren læser <h2>, afslutter den afsnittet, så “Prices are low.” står uden for det oprindelige afsnit.',
       },
     }),
     b.matrix({
@@ -114,8 +114,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'html',
       explanation: {
-        en: 'Importance, seriousness or urgency is strong\'s job; em marks stress emphasis that changes nuance. Nothing here is being stressed — it is a warning that must stand out.',
-        da: 'Vigtighed, alvor eller hastende information er strongs opgave; em markerer betoning, der ændrer nyancen. Intet her er betonet — det er en advarsel, der skal stikke ud.',
+        en: 'Use strong around “Do not enter” to mark the warning as important. em marks stress on words that changes how you read the sentence.',
+        da: 'Sæt strong om “Do not enter” for at markere advarslen som vigtig. em lægger tryk på ord, så sætningen får en anden nuance.',
       },
     }),
     b.match({
@@ -239,16 +239,16 @@ export const pool: NotePool = {
       slug: 'escape-paragraph-name',
       section: 'Code, input, and output',
       prompt: {
-        en: 'Complete the code sample so the browser shows the paragraph element\'s name instead of creating a paragraph.',
-        da: 'Udfyld kodeeksemplet, så browseren viser afsnitselementets navn i stedet for at lave et afsnit.',
+        en: 'Complete the sample so it shows the opening tag <p> as text. Use character references with semicolons for both angle brackets.',
+        da: 'Udfyld eksemplet, så det viser åbningstagget <p> som tekst. Brug tegnreferencer med semikolon til begge vinkelparenteser.',
       },
       code: '<p>Use <code>{{answer}}</code> for a paragraph.</p>',
       expected: '&lt;p&gt;',
       alternatives: ['&#60;p&#62;'],
       language: 'html',
       explanation: {
-        en: 'The < character in an HTML code sample must be written as &lt;, so &lt;p&gt; displays as <p>.',
-        da: 'Tegnet < i et HTML-kodeeksempel skal skrives som &lt;, så &lt;p&gt; vises som <p>.',
+        en: 'Write &lt;p&gt; to display <p>. The browser decodes both references as text, so it displays the tag instead of opening a paragraph.',
+        da: 'Skriv &lt;p&gt; for at vise <p>. Browseren læser tegnreferencerne som tekst og viser derfor tagget i stedet for at åbne et afsnit.',
       },
     }),
     b.bug({
@@ -355,15 +355,15 @@ export const pool: NotePool = {
       slug: 'repeated-br-spacing',
       section: 'Line breaks and thematic breaks',
       prompt: {
-        en: 'The two sentences in the last paragraph should have normal spacing between them. Mark the line with the bug.',
-        da: 'De to sætninger i sidste afsnit skal have normal afstand imellem sig. Markér linjen med fejlen.',
+        en: 'The opening hours should appear as one paragraph without manual line breaks. Mark the line with the bug.',
+        da: 'Åbningstiderne skal vises i ét afsnit uden manuelle linjeskift. Markér linjen med fejlen.',
       },
       code: '<h1>Opening hours</h1>\n<p>City Library<br>12 Market Street</p>\n<p>Doors open at 10.<br><br><br>Lunch break at 12.</p>',
       line: 3,
       language: 'html',
       explanation: {
-        en: 'Repeated br elements create layout spacing; use CSS margins or padding instead. The single br in the address is a legitimate content line break.',
-        da: 'Gentagne br-elementer skaber afstand i layoutet; brug i stedet CSS margins eller padding. Det enkelte br i adressen er et legitimt linjeskift i indholdet.',
+        en: 'Replace the three br tags with a space so the browser wraps the two sentences normally. Keep the br in the address, where the line break is part of the content.',
+        da: 'Erstat de tre br-tags med et mellemrum, så browseren kan ombryde de to sætninger normalt. Behold br i adressen, hvor linjeskiftet hører til indholdet.',
       },
     }),
 

@@ -31,8 +31,8 @@ export const pool: NotePool = {
       slug: 'allowed-json-values',
       section: 'JSON values and syntax',
       prompt: {
-        en: 'Which values can JSON represent? Select all that apply.',
-        da: 'Hvilke værdier kan JSON repræsentere? Vælg alle, der passer.',
+        en: 'Which of these values can JSON represent? Select all that apply.',
+        da: 'Hvilke af disse værdier kan JSON repræsentere? Vælg alle, der passer.',
       },
       options: [
         { en: 'An object', da: 'Et objekt' },
@@ -211,8 +211,8 @@ export const pool: NotePool = {
       options: ['{"name":"Alex","age":20}', '{ name: "Alex", age: 20 }', '{"name": "Alex", "age": 20}', '{"name":"Alex","age":"20"}'],
       answer: 0,
       explanation: {
-        en: 'JSON.stringify with no extra arguments produces compact JSON: double-quoted keys, no spaces, and numbers without quotes.',
-        da: 'JSON.stringify uden ekstra argumenter giver kompakt JSON: nøgler i dobbelte anførselstegn, ingen mellemrum og tal uden anførselstegn.',
+        en: 'Without an indentation argument, stringify adds no spaces between JSON tokens. It quotes the keys and the string "Alex" but leaves the number 20 unquoted.',
+        da: 'Uden et argument til indrykning tilføjer stringify ikke mellemrum mellem delene af JSON-teksten. Den sætter nøglerne og strengen "Alex" i anførselstegn, men ikke tallet 20.',
       },
     }),
     b.output({
@@ -294,8 +294,8 @@ export const pool: NotePool = {
       slug: 'serialization-fates',
       section: 'Values that do not round-trip',
       prompt: {
-        en: 'Is each statement about serialising values true or false?',
-        da: 'Er hvert udsagn om serialisering af værdier sandt eller falsk?',
+        en: 'Use JSON.stringify() and JSON.parse() without a replacer, reviver or custom toJSON. Is each statement true or false?',
+        da: 'Brug JSON.stringify() og JSON.parse() uden replacer, reviver eller en brugerdefineret toJSON-metode. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: 'A function value in an object is omitted from the JSON text.', da: 'En funktionsværdi i et objekt udelades fra JSON-teksten.' }, 0],
@@ -313,8 +313,8 @@ export const pool: NotePool = {
       slug: 'round-trip-or-not',
       section: 'Values that do not round-trip',
       prompt: {
-        en: 'Sort each value by what happens when it goes through JSON.stringify and JSON.parse.',
-        da: 'Sortér hver værdi efter, hvad der sker, når den går gennem JSON.stringify og JSON.parse.',
+        en: 'Sort each value by whether it keeps the same data and types after JSON.stringify and JSON.parse. Compare contents, not object identity. Assume ordinary finite numbers in the plain object.',
+        da: 'Sortér hver værdi efter, om den bevarer data og typer efter JSON.stringify og JSON.parse. Sammenlign indhold frem for objektidentitet. Antag, at det almindelige objekt kun indeholder almindelige endelige tal som talværdier.',
       },
       categories: [
         { en: 'Comes back equivalent', da: 'Kommer tilbage som en tilsvarende værdi' },
@@ -329,8 +329,8 @@ export const pool: NotePool = {
         [{ en: 'undefined in an array position', da: 'undefined i en arrayposition' }, 1],
       ],
       explanation: {
-        en: 'Objects, arrays, strings, numbers, booleans and null survive. NaN becomes null, Dates become strings, functions disappear and undefined becomes null in arrays.',
-        da: 'Objekter, arrays, strenge, tal, booleans og null overlever. NaN bliver null, Dates bliver strenge, funktioner forsvinder, og undefined bliver null i arrays.',
+        en: 'The plain object and the boolean array keep their data. NaN becomes null, a valid Date becomes an ISO string, function-valued properties disappear, and undefined becomes null in an array.',
+        da: 'Det almindelige objekt og arrayet med booleske værdier bevarer deres data. NaN bliver null, en gyldig Date bliver en ISO-streng, egenskaber med funktioner udelades, og undefined bliver null i et array.',
       },
     }),
 
@@ -358,8 +358,8 @@ export const pool: NotePool = {
       slug: 'response-json-already-parsed',
       section: 'JSON from storage or a response',
       prompt: {
-        en: 'response.json() has already been awaited. What should the code do with its result?',
-        da: 'response.json() er allerede blevet awaited. Hvad skal koden gøre med resultatet?',
+        en: 'await response.json() succeeded. Does the returned value need any more parsing?',
+        da: 'await response.json() lykkedes. Skal du parse den returnerede værdi igen?',
       },
       options: [
         { en: 'Use it directly, because it is already the parsed value.', da: 'Bruge det direkte, fordi det allerede er den parsede værdi.' },

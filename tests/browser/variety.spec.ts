@@ -62,7 +62,7 @@ test('warns when a submitted result could only be kept in the current tab', asyn
 });
 
 for (const modal of [
-  { button: 'Submit exam', dialog: 'Submit this exam', first: 'Submit exam now', last: 'Keep working' },
+  { button: 'Submit exam', dialog: 'Submit this exam', first: 'Submit exam now', last: 'Page 12, Question 4' },
   { button: 'Exam overview', dialog: 'Exam overview', first: 'Go to page 1, question 1', last: 'Close overview' },
 ]) {
   test(`keeps keyboard focus in ${modal.dialog} and restores the opener`, async ({ page }) => {

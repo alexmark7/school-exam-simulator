@@ -8,6 +8,7 @@ export function PageNavigator({
   onNext,
   onFinish,
   practice,
+  onOverview,
 }: {
   pageIndex: number;
   pageCount: number;
@@ -15,11 +16,12 @@ export function PageNavigator({
   onNext: () => void;
   onFinish: () => void;
   practice: boolean;
+  onOverview: () => void;
 }) {
   const lastPage = pageIndex === pageCount - 1;
   const finishLabel = practice ? 'Finish practice' : 'Finish exam';
   return (
-    <nav className="page-navigator" aria-label="Page navigation">
+    <nav className="page-navigator page-nav-bar" aria-label="Page navigation">
       <button
         type="button"
         className="app-button is-quiet"
@@ -32,6 +34,11 @@ export function PageNavigator({
       <span aria-hidden="true" className="page-counter">
         Page {pageIndex + 1} of {pageCount}
       </span>
+      {pageCount > 1 ? (
+        <button type="button" className="app-button is-quiet" onClick={onOverview} aria-label="Open page overview">
+          Overview
+        </button>
+      ) : null}
       <button
         type="button"
         className={lastPage ? 'app-button' : 'app-button is-quiet'}

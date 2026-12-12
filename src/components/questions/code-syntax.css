@@ -1,0 +1,65 @@
+/* Familiar Obsidian token colours, adapted for the code panel and light inline snippets. */
+.code-pre {
+  --syntax-comment: #a4b8ce;
+  --syntax-keyword: #f5a8df;
+  --syntax-string: #a3e6ba;
+  --syntax-function: #ffe08a;
+  --syntax-property: #84def4;
+  --syntax-value: #d3b8ff;
+  --syntax-tag: #ffa8a8;
+  --syntax-important: #ffc598;
+  --syntax-punctuation: #b5c6e1;
+}
+
+.syntax-comment {
+  color: var(--syntax-comment, #4f6173);
+}
+
+.syntax-keyword,
+.syntax-atrule {
+  color: var(--syntax-keyword, #8c1f75);
+}
+
+.syntax-string,
+.syntax-char,
+.syntax-attr-value,
+.syntax-url {
+  color: var(--syntax-string, #21663d);
+}
+
+.syntax-function,
+.syntax-class-name {
+  color: var(--syntax-function, #744b00);
+}
+
+.syntax-property,
+.syntax-attr-name,
+.syntax-builtin {
+  color: var(--syntax-property, #075d70);
+}
+
+.syntax-value,
+.syntax-boolean,
+.syntax-constant,
+.syntax-entity,
+.syntax-number {
+  color: var(--syntax-value, #5c4095);
+}
+
+.syntax-tag,
+.syntax-selector,
+.syntax-namespace,
+.syntax-operator {
+  color: var(--syntax-tag, #a22f3e);
+}
+
+.syntax-important,
+.syntax-doctype,
+.syntax-regex,
+.syntax-annotation {
+  color: var(--syntax-important, #8b3e00);
+}
+
+.syntax-punctuation {
+  color: var(--syntax-punctuation, #4e6078);
+}

@@ -3,6 +3,7 @@ import type { QuestionRendererProps } from './renderer-registry';
 import { Bilingual } from './answer-controls';
 import { danish } from './danish';
 import { formatOptionLetter } from './drag-state';
+import { OptionText } from './FormattedText';
 
 /**
  * Single-select renderer: a native radio group over stable option IDs.
@@ -20,6 +21,7 @@ export function SingleSelectQuestion({
 }: QuestionRendererProps<SingleSelectModel>) {
   const prefix = idPrefix ?? question.id;
   const selected = typeof answer === 'string' ? answer : null;
+  const language = question.material?.type === 'code' ? question.material.language : undefined;
 
   return (
     <div className="option-list" role="radiogroup" aria-labelledby={`${prefix}-prompt`}>
@@ -52,8 +54,8 @@ export function SingleSelectQuestion({
               ) : null}
               <Bilingual
                 className="option-label"
-                en={option.label}
-                da={option.labelDa}
+                en={<OptionText text={option.label} language={language} />}
+                da={danish(option.label, option.labelDa)}
                 enId={`${inputId}-en`}
                 daId={`${inputId}-da`}
               />

@@ -13,11 +13,11 @@ export function QuestionStatus({
   flagged?: boolean;
 }) {
   return (
-    <p className="question-status">
+    <span className="question-status">
       <span className="status-chip" data-progress={progress}>
         {answerProgressLabel(progress)}
       </span>
       {flagged ? <span className="status-chip is-flag">Flagged for review</span> : null}
-    </p>
+    </span>
   );
 }

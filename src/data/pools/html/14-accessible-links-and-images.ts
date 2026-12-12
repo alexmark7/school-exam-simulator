@@ -65,8 +65,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'A link name should describe its destination. "Download the 2025 timetable (PDF)" and "About our team" do; "Read more", "Click here" and the bare "Download" do not say what will open.',
-        da: 'Et linknavn skal beskrive destinationen. "Hent 2025-skemaet (PDF)" og "Om vores team" gør det; "Læs mere", "Klik her" og den blotte "Hent" siger ikke, hvad der åbnes.',
+        en: 'The first two links identify their destination without the surrounding page. The other three leave the reader guessing which page or file will open.',
+        da: 'De to første links fortæller, hvor de fører hen, også når de læses i en linkliste. De tre sidste fortæller hverken, hvilken side der åbner, eller hvilken fil der hentes.',
       },
     }),
     b.typed({
@@ -81,8 +81,8 @@ export const pool: NotePool = {
       expected: '<a href="cv.pdf">Download Alex\'s CV (PDF)</a>',
       alternatives: ["<a href='cv.pdf'>Download Alex's CV (PDF)</a>", "<a href=cv.pdf>Download Alex's CV (PDF)</a>"],
       explanation: {
-        en: 'The link text names what the user gets, and the file format in the text helps them predict what will open. The destination belongs in href, not in the link text.',
-        da: 'Linkteksten fortæller, hvad brugeren får, og filformatet i teksten hjælper med at forudse, hvad der åbnes. Destinationen hører til i href, ikke i linkteksten.',
+        en: 'Write the full a element with href pointing to cv.pdf and the given text between the tags. The file format hint in the text helps users predict what will open.',
+        da: 'Skriv hele a-elementet med href til cv.pdf og den angivne tekst mellem taggene. Vinket om filformatet hjælper brugeren med at forudse, hvad der åbnes.',
       },
     }),
     b.matrix({

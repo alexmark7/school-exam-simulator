@@ -474,8 +474,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The form attribute associates the external button with the form’s id; controls can use the same mechanism.',
-        da: 'Form-attributten forbinder den eksterne knap med formularens id; kontroller kan bruge samme mekanisme.',
+        en: 'form="message-form" points to the form\'s id, associating the button with that form even though it sits outside the element. Other controls in the same form can use the same mechanism.',
+        da: 'form="message-form" peger på formularens id og knytter knappen til den, selv om den er placeret uden for formularelementet. Andre kontroller i samme formular kan bruge samme mekanisme.',
       },
     }),
     b.multi({

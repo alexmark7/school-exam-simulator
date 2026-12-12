@@ -45,8 +45,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'int, double and boolean accept 20, 3.14 and true. A character literal uses single quotes around exactly one character, and "true" in quotes is a String, not a boolean. A char can also get its value from another expression, such as a conversion.',
-        da: 'int, double og boolean accepterer 20, 3.14 og true. Et tegnliteral bruger enkelte anførselstegn om præcis ét tegn, og "true" i anførselstegn er en String, ikke en boolean. En char kan også få sin værdi fra et andet udtryk, for eksempel en konvertering.',
+        en: '20, 3.14 and true fit the declared types. Write \'A\' in single quotes for a char. Both "A" and "true" are Strings because they use double quotes.',
+        da: '20, 3.14 og true passer til de deklarerede typer. Skriv \'A\' med enkelte anførselstegn for en char. Både "A" og "true" er strenge, fordi de står i dobbelte anførselstegn.',
       },
     }),
     b.tokens({
@@ -112,8 +112,8 @@ export const pool: NotePool = {
       slug: 'sort-types-by-value',
       section: 'Common types',
       prompt: {
-        en: 'Sort each type by the kind of value it stores.',
-        da: 'Sortér hver type efter, hvilken slags værdi den gemmer.',
+        en: 'Sort these types by what you would use them to store: whole numbers, decimal numbers, or another kind of value.',
+        da: 'Sortér typerne efter, hvad du ville bruge dem til at gemme: heltal, kommatal eller en anden slags værdi.',
       },
       categories: [
         { en: 'Whole numbers', da: 'Heltal' },
@@ -131,8 +131,8 @@ export const pool: NotePool = {
         [{ en: 'boolean', da: 'boolean' }, 2],
       ],
       explanation: {
-        en: 'int, long, short and byte are whole-number types; double and float are decimal types. char stores a character and boolean stores true or false, so neither is a number.',
-        da: 'int, long, short og byte er heltalstyper; double og float er kommatalstyper. char gemmer et tegn, og boolean gemmer true eller false, så ingen af dem er tal.',
+        en: 'Use int, long, short and byte for whole numbers, and double or float for decimal numbers. Use char for one UTF-16 code unit and boolean for true or false. Java classifies char as an integral type even though its usual job is storing part of a string.',
+        da: 'Brug int, long, short og byte til heltal og double eller float til kommatal. Brug char til én UTF-16-kodeenhed og boolean til true eller false. Java regner char som en heltalstype, selv om den normalt bruges til at gemme en del af en streng.',
       },
     }), retired: true },
     b.categorise({
@@ -177,8 +177,8 @@ export const pool: NotePool = {
         [{ en: 'A double can hold true or false.', da: 'En double kan gemme true eller false.' }, 1],
       ],
       explanation: {
-        en: 'long is 64-bit, short is 16-bit and byte is 8-bit. char holds one character, while true and false belong to boolean, never to double.',
-        da: 'long er 64-bit, short er 16-bit og byte er 8-bit. char gemmer ét tegn, mens true og false hører til boolean og aldrig til double.',
+        en: 'long is 64-bit, short is 16-bit and byte is 8-bit. More precisely, char holds one UTF-16 code unit: a letter such as A fits in one, but some Unicode characters need two. Only boolean holds true or false.',
+        da: 'long er 64 bit, short er 16 bit, og byte er 8 bit. Mere præcist gemmer char én UTF-16-kodeenhed: et bogstav som A fylder én, men nogle Unicode-tegn kræver to. Kun boolean gemmer true eller false.',
       },
     }), retired: true },
     b.matrix({
@@ -239,16 +239,16 @@ export const pool: NotePool = {
       code: 'static void showTotal() {\n    int total = 0;\n    if (true) {\n        int bonus = 5;\n        total += bonus;\n    }\n    System.out.println(bonus);\n}',
       line: 7,
       explanation: {
-        en: 'bonus is declared inside the if block and stops existing at its closing brace, so line 7 cannot read it. It should print total, which is still in scope.',
-        da: 'bonus er deklareret inde i if-blokken og ophører med at eksistere ved dens afsluttende klamme, så linje 7 kan ikke læse den. Den skal udskrive total, som stadig er i scope.',
+        en: 'bonus is only in scope inside the if block, so line 7 cannot read it. Print total instead: it was declared outside the block and is still in scope.',
+        da: 'bonus kan kun bruges inde i if-blokken, så linje 7 kan ikke læse den. Udskriv i stedet total: den er deklareret uden for blokken og kan stadig bruges.',
       },
     }),
     b.matrix({
       slug: 'scope-statements',
       section: 'Scope and lifetime',
       prompt: {
-        en: 'Is each statement about scope and lifetime true or false?',
-        da: 'Er hvert udsagn om scope og levetid sandt eller falsk?',
+        en: 'Is each statement about scope and lifetime true or false? The other method mentioned below is declared outside `main` and its local scope.',
+        da: 'Er hvert udsagn om scope og levetid sandt eller falsk? Den anden metode nedenfor er erklæret uden for `main` og dens lokale scope.',
       },
       rows: [
         [{ en: 'A local variable can only be used inside the block where it is declared.', da: 'En lokal variabel kan kun bruges inde i den blok, hvor den er deklareret.' }, 0],
@@ -259,7 +259,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'A local variable lives from its declaration to the end of its block and is invisible outside it, so another method cannot read it. Fields are the members that belong to objects or classes.',
-        da: 'En lokal variabel lever fra sin deklaration til slutningen af sin blok og er usynlig uden for den, så en anden metode kan ikke læse den. Felter er de medlemmer, der tilhører objekter eller klasser.',
+        da: 'En lokal variabel kan bruges fra sin deklaration til slutningen af blokken. En metode uden for den blok kan ikke læse den. Felter tilhører derimod et objekt eller en klasse.',
       },
     }),
     b.single({
@@ -336,7 +336,7 @@ export const pool: NotePool = {
       answers: [0, 1, 2],
       explanation: {
         en: 'total is declared in main’s block, so it lasts until main ends. bonus is declared inside the if block and disappears at its closing brace, but total += bonus; can still reach the outer total.',
-        da: 'total er deklareret i main-blokken og lever derfor, indtil main slutter. bonus er deklareret inde i if-blokken og forsvinder ved dens afsluttende klamme, men total += bonus; kan stadig nå den ydre total.',
+        da: '`total` er deklareret i `main` og kan bruges, indtil metoden slutter. `bonus` kan kun bruges i `if`-blokken. Linjen `total += bonus;` kan bruge begge variabler, fordi den står inde i blokken.',
       },
     }),
     b.single({

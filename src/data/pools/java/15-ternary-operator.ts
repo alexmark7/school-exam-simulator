@@ -153,8 +153,8 @@ export const pool: NotePool = {
       slug: 'tokens-even-condition',
       section: 'When to Use It',
       prompt: {
-        en: 'Fill in the condition so the ternary checks whether number is even.',
-        da: 'Udfyld betingelsen, så den betingede operator `?:` undersøger, om number er et lige tal. number er et heltal.',
+        en: '`number` is an integer. Complete the condition so the ternary checks whether `number` is even.',
+        da: '`number` er et heltal. Udfyld betingelsen, så operatoren `?:` undersøger, om `number` er lige.',
       },
       code: 'String label = {{cond}} ? "Even" : "Odd";',
       tokens: ['number % 2 == 0', 'number % 2 = 0', '"number % 2 == 0"', 'number / 2 == 0'],

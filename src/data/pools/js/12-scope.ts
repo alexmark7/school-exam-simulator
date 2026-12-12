@@ -23,8 +23,8 @@ export const pool: NotePool = {
       slug: 'missing-name',
       section: 'The scope chain',
       prompt: {
-        en: 'A function reads a name that is declared neither locally nor in any surrounding scope. What happens?',
-        da: 'En funktion læser et navn, der hverken er deklareret lokalt eller i nogen omgivende scope. Hvad sker der?',
+        en: 'A function tries to read a variable whose name is not defined in any scope it can access. What happens?',
+        da: 'En funktion forsøger at læse en variabel, hvis navn ikke er defineret i noget scope, som funktionen har adgang til. Hvad sker der?',
       },
       options: [
         { en: 'A ReferenceError is thrown, because no binding for the name exists.', da: 'Der kastes en ReferenceError, fordi der ikke findes nogen binding med navnet.' },
@@ -111,8 +111,8 @@ export const pool: NotePool = {
       slug: 'block-scoped-log',
       section: 'Global, module, function, and block scope',
       prompt: {
-        en: 'The code should log 5, but it throws a ReferenceError. Mark the line with the bug.',
-        da: 'Koden skal logge 5, men den kaster en ReferenceError. Markér linjen med fejlen.',
+        en: 'Suppose you call `calculate()`. Which line throws a `ReferenceError` by trying to read `bonus` outside its block?',
+        da: 'Antag, at du kalder `calculate()`. Hvilken linje giver en `ReferenceError`, fordi den forsøger at læse `bonus` uden for dens blok?',
       },
       code: 'function calculate() {\n  if (true) {\n    const bonus = 5;\n  }\n  console.log(bonus);\n}',
       line: 5,
@@ -207,8 +207,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The inner let flag shadows the outer one for the whole block. Before its declaration executes it is in the temporal dead zone, so the log throws instead of reaching the outer true.',
-        da: 'Den indre let flag overskygger den ydre i hele blokken. Før dens deklaration udføres, er den i den temporale døde zone, så logningen kaster i stedet for at nå den ydre true.',
+        en: 'The block’s let flag takes precedence throughout the block. The read happens before that binding is initialized, so it throws a ReferenceError instead of reading the outer flag.',
+        da: 'Blokkens let flag skjuler den ydre variabel i hele blokken. Koden læser flag, før den indre variabel har fået sin startværdi, så læsningen giver en ReferenceError.',
       },
     }),
 
@@ -250,8 +250,8 @@ export const pool: NotePool = {
       slug: 'make-adder',
       section: 'Closures',
       prompt: {
-        en: 'Complete makeAdder with one parameter named value. Use either an arrow function with an expression body for the sum, or a function expression that returns value + amount.',
-        da: 'Udfyld makeAdder med én parameter ved navn value. Brug enten en arrow-funktion med summen som udtryk, eller et funktionsudtryk, der returnerer value + amount.',
+        en: 'Complete the return statement with a function that takes a number named value and adds amount to it. Use an arrow with an expression body or a function expression that returns value + amount.',
+        da: 'Udfyld return-sætningen med en funktion, der tager et tal med navnet value og lægger amount til. Brug en arrow-funktion med summen som udtryk eller et funktionsudtryk, der returnerer value + amount.',
       },
       code: 'function makeAdder(amount) {\n  return {{answer}};\n}',
       expected: '(value) => value + amount',
@@ -272,8 +272,8 @@ export const pool: NotePool = {
       options: ['3,3,3', '0,1,2', '0,0,0', '2,2,2'],
       answer: 0,
       explanation: {
-        en: 'var creates one i binding for the whole function, shared by every closure. After the loop i is 3, so all three readers return 3.',
-        da: 'var opretter én i-binding for hele funktionen, som alle closures deler. Efter løkken er i 3, så alle tre readers returnerer 3.',
+        en: 'var creates one i binding outside the loop body. All three functions read that same binding after the loop, when i is 3.',
+        da: 'var opretter én i-binding uden for løkkens krop. Alle tre funktioner læser den samme binding efter løkken, hvor i er 3.',
       },
     }),
     b.typed({

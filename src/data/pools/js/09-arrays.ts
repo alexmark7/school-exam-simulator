@@ -200,8 +200,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'forEach() performs the callback for every element and returns undefined, so it cannot be interrupted with break. for...of walks the values and supports break.',
-        da: 'forEach() kalder tilbagekaldsfunktionen for hvert element og returnerer undefined, så den kan ikke afbrydes med break. for...of gennemløber værdierne og understøtter break.',
+        en: 'forEach() calls a callback for each present element and returns undefined. The callback is a separate function, so break cannot stop forEach(). A for...of loop does support break.',
+        da: 'forEach() kalder en callback for hvert element, der findes, og returnerer undefined. Callbacken er en separat funktion, så break kan ikke stoppe forEach(). I en for...of-løkke virker break.',
       },
     }),
     b.single({
@@ -250,8 +250,8 @@ export const pool: NotePool = {
       options: ['true\n2\n12\ntrue', 'true\n1\n12\ntrue', 'true\n2\n12\nfalse', 'false\n2\n12\ntrue'],
       answer: 0,
       explanation: {
-        en: '8 is at index 1 and 12 at index 2; find() returns the first value over 10, which is 12; every() is true because all values are positive.',
-        da: '8 har indeks 1 og 12 indeks 2; find() returnerer den første værdi over 10, altså 12; every() er sandt, fordi alle værdier er positive.',
+        en: 'includes(8) returns true because 8 is present. indexOf(12) returns 2, and find() returns the first value over 10: 12. every() returns true because all the numbers are positive.',
+        da: 'includes(8) giver true, fordi 8 findes. indexOf(12) giver 2, og find() giver den første værdi over 10: 12. every() giver true, fordi alle tallene er positive.',
       },
     }),
     b.single({
@@ -350,8 +350,8 @@ export const pool: NotePool = {
       slug: 'new-array-or-mutate',
       section: 'Copying and identifying arrays',
       prompt: {
-        en: 'Does each call leave the original array unchanged or change it?',
-        da: 'Lader hvert kald det oprindelige array være, eller ændrer det arrayet?',
+        en: 'Which operations can change the original array? Classify each by what it can do, regardless of the array contents.',
+        da: 'Hvilke operationer kan ændre det oprindelige array? Sortér dem efter, hvad de kan gøre, uanset arrayets indhold.',
       },
       rows: [
         [{ en: '[...array]', da: '[...array]' }, 0],
@@ -365,8 +365,8 @@ export const pool: NotePool = {
         { en: 'Changes the original', da: 'Ændrer det oprindelige array' },
       ],
       explanation: {
-        en: 'The spread copy and slice() leave the original alone. splice(), sort() and reverse() change the array they are called on.',
-        da: 'Spread-kopien og slice() lader det oprindelige array være. splice(), sort() og reverse() ændrer det array, de kaldes på.',
+        en: 'Spread and slice() make new arrays. splice(), sort() and reverse() operate directly on the original. For example, sort() may leave the order unchanged if it is already sorted.',
+        da: 'Spread og slice() laver nye arrays. splice(), sort() og reverse() arbejder direkte på det oprindelige array. For eksempel kan sort() bevare rækkefølgen, hvis arrayet allerede er sorteret.',
       },
     }),
     b.single({

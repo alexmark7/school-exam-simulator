@@ -1,4 +1,4 @@
-import type { DragEvent } from 'react';
+import { useId, type DragEvent } from 'react';
 import type {
   LayoutCell,
   MatchingTile,
@@ -11,6 +11,7 @@ import {
   emitZoneKeyedAnswer,
   findKeyForValue,
   placementMessage,
+  questionDrag,
   readAnswerRecord,
   removalMessage,
   removeZoneAssignment,
@@ -63,6 +64,7 @@ export function VisualCompletionQuestion({
   feedback,
 }: QuestionRendererProps<VisualCompletionModel>) {
   const record = readAnswerRecord(answer);
+  const instanceId = useId();
   const selection = useDragSelection();
   const review = mode === 'review' ? feedback : undefined;
 
@@ -95,16 +97,17 @@ export function VisualCompletionQuestion({
     selection.clear();
   };
 
-  const dropPlace = (event: DragEvent<HTMLButtonElement>, cellId: string) => {
-    event.preventDefault();
-    const tileId = event.dataTransfer.getData('text/plain');
-    if (!tileById.has(tileId)) {
+  const dropPlace = (event: DragEvent, cellId: string) => {
+    const from = drag.sourceOf(event);
+    if (from === cellId) return;
+    const tileId = from ? record[from] : drag.optionOf(event);
+    if (!tileId || !tileById.has(tileId)) {
       selection.announce('That tile does not belong to this question.');
       return;
     }
+    event.preventDefault();
     place(cellId, tileId);
   };
-
   const remove = (cellId: string) => {
     const removed = removeZoneAssignment(record, cellId);
     if (removed.removedItemId === undefined) return;
@@ -114,6 +117,7 @@ export function VisualCompletionQuestion({
       removalMessage(tile !== undefined ? describeBrowserTile(tile) : removed.removedItemId, zoneLabel(cellId)),
     );
   };
+  const drag = questionDrag(instanceId, remove);
 
   return (
     <div className="visual-completion">
@@ -143,6 +147,7 @@ export function VisualCompletionQuestion({
                 key={cell.id}
                 className="completion-cell"
                 data-cell-id={cell.id}
+                {...drag.dropProps((event) => dropPlace(event, cell.id))}
                 style={{
                   gridRow: `${cell.row + 1} / span ${isUsableSpan(cell.rowSpan) ? cell.rowSpan : 1}`,
                   gridColumn: `${cell.column + 1} / span ${isUsableSpan(cell.columnSpan) ? cell.columnSpan : 1}`,
@@ -162,8 +167,9 @@ export function VisualCompletionQuestion({
                       place(cell.id, selected);
                     }
                   }}
-                  onDropItem={(event) => dropPlace(event, cell.id)}
+                  onDragStart={placedTileId ? (event) => drag.start(event, cell.id) : undefined}
                   onRemove={() => remove(cell.id)}
+                  clickToRemove
                   onCancelSelection={selection.cancel}
                   onEmptyClick={() => selection.announce('Select a tile first.')}
                   reviewState={reviewState}
@@ -189,8 +195,8 @@ export function VisualCompletionQuestion({
           })}
         </div>
       </div>
-      <div className="tile-bank">
-        <p className="bank-title">Tiles</p>
+      <div className="tile-bank" role="group" aria-label="Tiles" {...drag.bankProps}>
+        <p className="bank-title"><Bilingual en="Tiles" da="Brikker" /></p>
         <ul className="tile-list">
           {question.tiles.map((tile) => {
             const used = findKeyForValue(record, tile.id) !== undefined;
@@ -203,10 +209,7 @@ export function VisualCompletionQuestion({
                   usedSomewhere={used}
                   onSelect={() => selection.select(tile.id, describeBrowserTile(tile))}
                   onCancel={selection.cancel}
-                  onDragStart={(event) => {
-                    event.dataTransfer.setData('text/plain', tile.id);
-                    event.dataTransfer.effectAllowed = 'copy';
-                  }}
+                  onDragStart={(event) => drag.startFromBank(event, tile.id)}
                 >
                   <BrowserTileContent tile={tile} />
                 </TileButton>

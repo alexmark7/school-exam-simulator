@@ -1,6 +1,7 @@
 import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { gradeQuestion } from '../../src/core/grading/grader';
+import { pool as tables } from '../../src/data/pools/html/11-tables';
 import { pool as textAndSemantics } from '../../src/data/pools/html/07-text-and-semantics';
 import {
   annotationFixture,
@@ -254,6 +255,23 @@ describe('categorisation interactions', () => {
     expect(semantic?.querySelectorAll('.placed-tile')).toHaveLength(2);
   });
 
+  it('accepts a drop on the category heading and lets the placed tile be dragged back', () => {
+    const rendered = renderQuestion(categorisationQ);
+    const bank = screen.getByRole('button', { name: '<div>' }).closest('.tile-bank')!;
+    const transfer = makeDataTransfer();
+    fireEvent.dragStart(within(bank as HTMLElement).getByRole('button', { name: '<div>' }), { dataTransfer: transfer });
+    const heading = screen.getByRole('heading', { name: /^Semantic\b/ });
+    fireEvent.drop(heading, { dataTransfer: transfer });
+    expect(rendered.latestAnswer()).toEqual({ 'tile-div': 'category-semantic' });
+
+    const placed = heading.parentElement?.querySelector('.placed-tile') as HTMLElement;
+    expect(placed).toHaveAttribute('draggable', 'true');
+    const returned = makeDataTransfer();
+    fireEvent.dragStart(placed, { dataTransfer: returned });
+    fireEvent.drop(bank, { dataTransfer: returned });
+    expect(rendered.latestAnswer()).toEqual({});
+  });
+
   it('does not bind Delete on the category zone: removal happens per placed tile', async () => {
     const rendered = renderQuestion(categorisationQ, { answer: { 'tile-div': 'category-semantic' } });
 
@@ -410,6 +428,7 @@ describe('code annotation interactions (synthetic fixture)', () => {
     await selectAndPlace(rendered, 'Function name', ranged);
     const rangedButton = screen.getByRole('button', { name: ranged });
     expect(rangedButton).toHaveAccessibleDescription('Function name Funktionsnavn');
+    expect(rangedButton).toHaveTextContent('greet');
     expect(within(rangedButton).getByText('Funktionsnavn')).toHaveAttribute('lang', 'da');
     expect(rendered.latestAnswer()).toEqual({ 'target-function-name': 'annotation-function-name' });
 
@@ -549,6 +568,28 @@ describe('code annotation interactions (synthetic fixture)', () => {
     expect(graded.correct).toBe(true);
     expect(graded.assignments).toHaveLength(3);
   });
+});
+
+it('shows each table cell on its own line and grades the same row after marking it', async () => {
+  const bug = tables.questions.find((question) => question.id.endsWith('.spanned-cell-repeated'))!;
+  const rendered = renderQuestion(bug);
+  const repeatedRow = screen.getByRole('button', { name: /Lines 7–11/ });
+  const expectedCode = '    <tr>\n        <th scope="rowgroup">Tuesday</th>\n        <td>14:00</td>\n        <td>15:00</td>\n    </tr>';
+  expect(repeatedRow.querySelector('code')?.textContent).toBe(expectedCode);
+
+  await rendered.user.click(screen.getByRole('button', { name: 'The bug is here' }));
+  await rendered.user.click(repeatedRow);
+
+  expect(repeatedRow.querySelector('code')?.textContent).toBe(expectedCode);
+  expect(repeatedRow).toHaveAccessibleDescription('The bug is here Fejlen er her');
+  expect(rendered.latestAnswer()).toEqual({ 'line-3': 'bug' });
+  const feedback = gradeQuestion(bug, rendered.latestAnswer());
+  expect(feedback.correct).toBe(true);
+  rendered.unmount();
+  renderQuestion(bug, { answer: { 'line-3': 'bug' }, mode: 'review', feedback });
+  const review = screen.getByRole('region', { name: 'Answer review' });
+  expect(within(review).getAllByText('Lines 7–11 → The bug is here')).toHaveLength(2);
+  expect(within(review).queryByText('Line 3 → The bug is here')).not.toBeInTheDocument();
 });
 
 describe('visual completion interactions', () => {

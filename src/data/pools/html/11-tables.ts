@@ -23,8 +23,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'caption names the table and belongs directly inside table, before its other content; that context is what a visual heading alone may not associate with the table.',
-        da: 'caption navngiver tabellen og hører direkte inde i table, før dets øvrige indhold; en visuel overskrift alene giver ikke nødvendigvis den samme tilknytning til tabellen.',
+        en: 'Put caption first inside table. It gives the table a name that assistive technology can associate with it.',
+        da: 'Sæt caption først i table. Det giver tabellen et navn, som hjælpemidler kan knytte til tabellen.',
       },
     }),
     b.matrix({
@@ -60,8 +60,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Header relationships let screen readers announce context as users move between cells; complex spanning tables may need explicit id and headers associations, while simpler structures are usually easier to read.',
-        da: 'Header-relationer gør det muligt for skærmlæsere at læse konteksten op, når brugerne flytter sig mellem celler; komplekse tabeller med spans kan behøve eksplicitte id- og headers-forbindelser, mens enklere strukturer normalt er lettere at læse.',
+        en: 'If scope cannot describe a complex cell’s headers, give each header an id. List those IDs in the data cell’s headers attribute so assistive technology can identify the relevant headers.',
+        da: 'Hvis scope ikke kan beskrive, hvilke overskrifter der hører til en celle, så giv hver overskrift et id. Angiv disse id’er i datacellens headers-attribut, så hjælpemidler kan finde de relevante overskrifter.',
       },
     }),
     b.bug({
@@ -176,8 +176,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The groups support styling and can help browsers repeat headers in printed tables; they are optional and do not affect validation or span attributes.',
-        da: 'Grupperne understøtter styling og kan hjælpe browsere med at gentage headers i udskrevne tabeller; de er valgfrie og har ingen betydning for validering eller span-attributter.',
+        en: 'Row groups let you style headers, data and totals separately. A browser can also repeat the thead rows on each printed page.',
+        da: 'Med rækkegrupper kan du give overskrifter, data og totaler hver sin stil. Browseren kan også gentage rækkerne i thead på hver udskrevet side.',
       },
     }),
 
@@ -249,8 +249,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'html',
       explanation: {
-        en: 'The second row repeats the day although the rowspan already covers that cell; cells covered by a span are not repeated in the affected row.',
-        da: 'Anden række gentager dagen, selv om rowspan\'et allerede dækker den celle; celler dækket af et span gentages ikke i den berørte række.',
+        en: 'The first Tuesday cell spans both rows. Remove the extra Tuesday header from the second row so it starts with 14:00.',
+        da: 'Den første Tuesday-celle dækker begge rækker. Fjern den ekstra Tuesday-overskrift fra anden række, så rækken begynder med 14:00.',
       },
     }),
     b.single({
@@ -268,8 +268,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Spans should stay as simple as the data allows; overlapping or mismatched spans make the header relationships difficult to follow.',
-        da: 'Span bør holdes så enkle som dataene tillader; overlappende eller uoverensstemmende span gør header-relationerne svære at følge.',
+        en: 'Two cells must not occupy the same position in the table grid. Use the fewest spans you need so each data cell’s headers are clear.',
+        da: 'To celler må ikke optage samme plads i tabellens gitter. Brug kun de nødvendige spænd, så det er tydeligt, hvilke overskrifter der hører til hver datacelle.',
       },
     }),
     b.single({
@@ -327,8 +327,8 @@ export const pool: NotePool = {
         [{ en: 'scope="colgroup" identifies a header for a column group.', da: 'scope="colgroup" angiver en header for en kolonnegruppe.' }, 0],
       ],
       explanation: {
-        en: 'col and colgroup reach a limited set of CSS properties such as width and background; ordinary inherited properties like text colour do not flow from col to td, and cell or row backgrounds can cover a column background. scope="colgroup" applies to a column group.',
-        da: 'col og colgroup når en begrænset mængde CSS-egenskaber som width og background; almindelige nedarvede egenskaber som tekstfarve flyder ikke fra col til td, og celle- eller rækkebaggrunde kan dække kolonnens baggrund. scope="colgroup" gælder for en kolonnegruppe.',
+        en: 'A col can set a column background. A cell or row background can cover it. Cells are not children of col, so they do not inherit its text colour. Use scope="colgroup" on a header for a column group.',
+        da: 'Et col-element kan angive kolonnens baggrund. En celle- eller rækkebaggrund kan dække den. Cellerne ligger ikke inde i col og arver derfor ikke dets tekstfarve. Brug scope="colgroup" på en overskrift for en kolonnegruppe.',
       },
     }),
 
@@ -383,8 +383,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A wide table can sit inside a scrollable wrapper; preserve the row/column relationships rather than clipping data or shrinking text excessively, and make the overflow discoverable and keyboard-accessible.',
-        da: 'En bred tabel kan ligge i en rullebar indpakning; bevar række/kolonne-forholdene i stedet for at klippe data eller skrumpe tekst for meget, og gør overløbet opdageligt og tastaturtilgængeligt.',
+        en: 'Wrap the table in a container with overflow-x: auto. This keeps the text and table structure intact. Make it clear that the table can scroll, and check that it scrolls with the keyboard.',
+        da: 'Læg tabellen i en beholder med overflow-x: auto, så tekst og tabelstruktur bevares. Gør det tydeligt, at tabellen kan rulles vandret, og kontrollér, at det virker med tastaturet.',
       },
     }),
     b.single({

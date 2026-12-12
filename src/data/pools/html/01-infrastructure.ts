@@ -12,8 +12,8 @@ export const pool: NotePool = {
       slug: 'dns-before-contact',
       section: 'Addresses and DNS',
       prompt: {
-        en: 'A student types example.com into the browser. What has to happen before the browser can contact the web server?',
-        da: 'En student skriver example.com i browseren. Hvad skal der ske, før browseren kan kontakte webserveren?',
+        en: 'You open example.com. The browser has no connection or cached address for it. What does it need before it can connect to the web server?',
+        da: 'Du åbner example.com. Browseren har hverken en forbindelse eller en adresse i cachen. Hvad skal den bruge for at oprette forbindelse til webserveren?',
       },
       options: [
         { en: 'DNS must resolve the name to address information.', da: 'DNS skal oversætte navnet til adresseoplysninger.' },
@@ -23,8 +23,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'DNS resolves names such as example.com to address information, so the browser knows where to send the request. Certificates only come into play later, when the connection is set up.',
-        da: 'DNS oversætter navne som example.com til adresseoplysninger, så browseren ved, hvor anmodningen skal sendes hen. Certifikater kommer først senere, når forbindelsen oprettes.',
+        en: 'DNS finds address information for example.com. The browser can then connect to that address. For HTTPS, it checks the server certificate when establishing the protected connection.',
+        da: 'DNS finder adresseoplysninger for example.com. Browseren kan derefter oprette forbindelse til adressen. Ved HTTPS kontrollerer den serverens certifikat, når den opretter den beskyttede forbindelse.',
       },
     }),
     b.categorise({
@@ -158,8 +158,8 @@ export const pool: NotePool = {
       slug: 'device-roles',
       section: 'Moving Data',
       prompt: {
-        en: 'Match each piece of network equipment to its job.',
-        da: 'Match hvert stykke netværksudstyr med dets opgave.',
+        en: 'Match each network term to its role.',
+        da: 'Match hvert netværksbegreb med dets rolle.',
       },
       pairs: [
         [
@@ -183,8 +183,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'A switch works inside a local network with MAC addresses, a router moves IP packets between networks, and an ISP connects customers to other networks. A home router often does all three jobs at once.',
-        da: 'En switch arbejder inden for et lokalt netværk med MAC-adresser, en router flytter IP-pakker mellem netværk, og en udbyder forbinder kunder med andre netværk. En hjemmerouter klarer ofte alle tre opgaver på én gang.',
+        en: 'A switch forwards frames within a local network. A router forwards IP packets between networks. An ISP connects customers to other networks. A home router often combines a router, a switch and a Wi-Fi access point.',
+        da: 'En switch videresender rammer i et lokalt netværk. En router videresender IP-pakker mellem netværk. En internetudbyder forbinder kunder med andre netværk. En hjemmerouter kombinerer ofte en router, en switch og et Wi-Fi-adgangspunkt.',
       },
     }),
     b.multi({

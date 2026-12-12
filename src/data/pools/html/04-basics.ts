@@ -60,8 +60,8 @@ export const pool: NotePool = {
         [{ en: 'HTML is a programming language.', da: 'HTML er et programmeringssprog.' }, 1],
       ],
       explanation: {
-        en: 'Tag names are case-insensitive, though lowercase is conventional. An element is the tags plus their content; class="intro" is an attribute, not content. HTML is a markup language, not a programming language.',
-        da: 'Tagnavne skelner ikke mellem store og små bogstaver, men små bogstaver er konventionen. Et element er tags plus deres indhold; class="intro" er en attribut, ikke indhold. HTML er et markup-sprog, ikke et programmeringssprog.',
+        en: 'HTML tag names are case-insensitive; lowercase is conventional. In a paragraph, the tags enclose the content, and class="intro" is an attribute on the opening tag. HTML is a markup language.',
+        da: 'HTML-tagnavne skelner ikke mellem store og små bogstaver; små bogstaver er konventionen. Et p-elements tags omslutter indholdet, og class="intro" er en attribut i åbningstagget. HTML er et opmærkningssprog.',
       },
     }),
     b.single({
@@ -138,8 +138,8 @@ export const pool: NotePool = {
       line: 2,
       language: 'html',
       explanation: {
-        en: 'Line 2 closes p before em, so the tags overlap. The inner em must close before the outer p: <em>HTML</em></p>.',
-        da: 'Linje 2 lukker p før em, så taggene overlapper. Det indre em skal lukkes før det ydre p: <em>HTML</em></p>.',
+        en: 'On line 2, put </em> after HTML and </p> after today. Close the inner element first and keep the full sentence in the paragraph.',
+        da: 'Sæt </em> efter HTML og </p> efter today på linje 2. Luk det inderste element først, og behold hele sætningen i afsnittet.',
       },
     }),
     b.matrix({
@@ -215,8 +215,8 @@ export const pool: NotePool = {
       slug: 'void-or-closing-tag',
       section: 'Void elements',
       prompt: {
-        en: 'Sort each element by whether it is void or needs a closing tag.',
-        da: 'Sortér hvert element efter, om det er et void-element, eller om det skal have et lukketag.',
+        en: 'Sort each element by whether it is void or takes a closing tag when both tags are written out.',
+        da: 'Sortér elementerne efter, om de er void-elementer eller har et lukketag, når man skriver begge tags helt ud.',
       },
       categories: [
         { en: 'Void: no closing tag', da: 'Void: intet lukketag' },
@@ -233,8 +233,8 @@ export const pool: NotePool = {
         [{ en: 'script', da: 'script' }, 1],
       ],
       explanation: {
-        en: 'Void elements such as br, img, input, hr, meta, and link have no content or closing tag. p and script are ordinary elements and must be closed.',
-        da: 'Void-elementer som br, img, input, hr, meta og link har intet indhold og intet lukketag. p og script er almindelige elementer og skal lukkes.',
+        en: 'Void elements have no child content or closing tag. p and script are non-void. You can omit </p> in certain contexts, but a script element needs </script>.',
+        da: 'Void-elementer har hverken underliggende indhold eller lukketag. p og script er ikke void-elementer. I visse sammenhænge må du udelade </p>, men et script-element kræver </script>.',
       },
     }),
     b.single({
@@ -331,8 +331,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A boolean attribute is true whenever it is present, so disabled="false" still disables the button. Remove the attribute to enable it.',
-        da: 'En boolean-attribut er sand, når den er til stede, så disabled="false" deaktiverer stadig knappen. Fjern attributten for at aktivere den.',
+        en: 'The value "false" is invalid for disabled, but the browser still disables the button because the attribute is present. Remove disabled to enable this button.',
+        da: 'Værdien "false" er ugyldig for disabled, men browseren deaktiverer stadig knappen, fordi attributten står der. Fjern disabled for at aktivere knappen.',
       },
     }),
     b.bug({
@@ -375,8 +375,8 @@ export const pool: NotePool = {
       slug: 'write-opening-tag',
       section: 'Attributes',
       prompt: {
-        en: 'Write the opening paragraph tag that gives the element the class intro.',
-        da: 'Skriv åbningstagget til et p-element, der giver elementet klassen intro.',
+        en: 'Write the opening tag for a paragraph with the class intro. Put the attribute value in quotes.',
+        da: 'Skriv åbningstagget til et p-element med klassen intro. Sæt attributværdien i anførselstegn.',
       },
       code: '{{answer}}\nHello, web!\n</p>',
       expected: '<p class="intro">',

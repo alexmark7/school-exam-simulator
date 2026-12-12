@@ -54,8 +54,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Some console displays expand the object lazily and reflect later changes. Logging individual properties or a suitable snapshot captures the value you actually want to inspect.',
-        da: 'Nogle konsolvisninger udvider objektet dovent og afspejler senere ændringer. Logning af enkelte egenskaber eller et passende snapshot fanger den værdi, du faktisk vil undersøge.',
+        en: 'Some consoles read the properties when you expand the object, so you see later changes. To see the earlier value, log the property itself if it is a primitive, or log a suitable copy.',
+        da: 'Nogle konsoller læser egenskaberne, når du folder objektet ud. Derfor ser du senere ændringer. Log selve egenskaben, hvis den har en primitiv værdi, eller log en passende kopi.',
       },
     }),
 
@@ -264,8 +264,8 @@ export const pool: NotePool = {
       slug: 'range-error-stack',
       section: 'Error types and stack traces',
       prompt: {
-        en: 'A recursive function calls itself with no stopping condition. Which error type is most likely when the stack runs out?',
-        da: 'En rekursiv funktion kalder sig selv uden stopbetingelse. Hvilken fejltype er mest sandsynlig, når stakken løber tør?',
+        en: 'A recursive function in Chrome calls itself until it runs out of call stack space. Which error type does Chrome report?',
+        da: 'En rekursiv funktion i Chrome kalder sig selv, indtil der ikke er mere plads på kaldstakken. Hvilken fejltype viser Chrome?',
       },
       options: [
         { en: 'RangeError', da: 'RangeError' },
@@ -275,8 +275,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The note lists RangeError for a value outside its allowed range, including recursion that exhausts the stack. There is no built-in JSONError.',
-        da: 'Noten nævner RangeError for en værdi uden for det tilladte interval, herunder rekursion, der tømmer stakken. Der findes ingen indbygget JSONError.',
+        en: 'Each nested call uses call stack space. When Chrome reaches its stack limit, it throws a RangeError.',
+        da: 'Hvert indlejret kald bruger plads på kaldstakken. Når Chrome når grænsen for stakken, giver den en RangeError.',
       },
     }),
 
@@ -307,8 +307,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'finally runs on every path through the try statement. catch runs only when an exception is thrown and matches, so it cannot guarantee cleanup.',
-        da: 'finally kører på alle forløb gennem try-sætningen. catch kører kun, når en undtagelse kastes og passer, så den kan ikke garantere oprydning.',
+        en: 'finally runs when execution leaves the try statement, whether the code succeeds, throws or returns early. catch runs only to handle an exception from try.',
+        da: 'finally kører, når programmet forlader try-sætningen, uanset om koden lykkes, giver en fejl eller returnerer tidligt. catch kører kun for at håndtere en undtagelse fra try.',
       },
     }),
     b.bug({
@@ -407,8 +407,8 @@ export const pool: NotePool = {
       slug: 'missing-response-ok',
       section: 'Asynchronous errors',
       prompt: {
-        en: 'A 500 response is treated as success and the code breaks on the missing field. Mark the line with the bug.',
-        da: 'Et 500-svar behandles som succes, og koden fejler på det manglende felt. Markér linjen med fejlen.',
+        en: 'The function should throw an HTTP error for a 500 response. Instead, it tries to read the error response as if it were a successful result. Mark the line with the bug.',
+        da: 'Funktionen skal give en HTTP-fejl ved et 500-svar. I stedet forsøger den at læse fejlsvaret som et vellykket resultat. Markér linjen med fejlen.',
       },
       code: 'async function loadUser() {\n  const response = await fetch("/api/user");\n  if (response.ok) throw new Error(`HTTP ${response.status}`);\n  const data = await response.json();\n  return data.name;\n}',
       line: 3,
@@ -447,13 +447,13 @@ export const pool: NotePool = {
       },
       rows: [
         [{ en: 'fetch() rejects automatically when the response has status 404.', da: 'fetch() afviser automatisk, når svaret har status 404.' }, 1],
-        [{ en: 'response.ok is true for status codes in the 200 range.', da: 'response.ok er true for statuskoder i 200-området.' }, 0],
+        [{ en: 'response.ok is true for status codes in the 200 range.', da: '`response.ok` er `true` for statuskoder fra 200 til 299.' }, 0],
         [{ en: 'The Network panel can show the response body of a request.', da: 'Network-panelet kan vise svarindholdet for en anmodning.' }, 0],
         [{ en: 'A malformed JSON body is the same problem as a 500 status.', da: 'Et ugyldigt JSON-svarindhold er det samme problem som en 500-status.' }, 1],
       ],
       explanation: {
-        en: 'fetch resolves for HTTP error statuses, so code checks response.ok. The Network panel distinguishes status, body and parsing problems, which are different failures.',
-        da: 'fetch fuldføres for HTTP-fejlstatusser, så koden kontrollerer response.ok. Network-panelet skelner mellem status-, svarindholds- og parseproblemer, som er forskellige fejl.',
+        en: '`fetch()` still returns a response for an HTTP error status. `response.ok` is true only for 200 through 299. Use the Network panel to inspect the status and body when the request or JSON parsing fails.',
+        da: '`fetch()` leverer også et svar ved en HTTP-fejlstatus. `response.ok` er kun `true` for statuskoder fra 200 til 299. Brug Network-panelet til at se statuskoden og svarets indhold, hvis anmodningen eller fortolkningen af JSON mislykkes.',
       },
     }),
     b.single({
@@ -471,16 +471,16 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A successful status says the request worked, not that the body has the expected format. If the body is HTML or plain text, json() rejects with a parse error.',
-        da: 'En successtatus siger, at anmodningen virkede, ikke at svarindholdet har det forventede format. Hvis svarindholdet er HTML eller ren tekst, afvises json() med en parsefejl.',
+        en: 'Status 200 does not guarantee valid JSON. For example, an HTML page in the response body makes response.json() reject with a syntax error.',
+        da: 'Status 200 garanterer ikke gyldig JSON. Hvis svaret f.eks. indeholder en HTML-side, afviser response.json() sit promise med en syntaksfejl.',
       },
     }),
     b.annotate({
       slug: 'label-debug-parts',
       section: 'Network responses',
       prompt: {
-        en: 'Label each marked part of this debugging code.',
-        da: 'Sæt den rigtige forklaring på hver markeret del af koden.',
+        en: 'This code is inside an async function. Label each marked part.',
+        da: 'Koden står inde i en async-funktion. Sæt den rigtige forklaring på hver markeret del.',
       },
       code: 'try {\n  const response = await fetch("/data.json");\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  return await response.json();\n} catch (error) {\n  console.error("Could not load data:", error);\n}',
       targets: [

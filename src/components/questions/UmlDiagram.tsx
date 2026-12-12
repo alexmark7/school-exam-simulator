@@ -143,7 +143,7 @@ export function UmlDiagram({ material }: { material: UmlMaterial }) {
   return (
     <figure className="uml-figure">
       <figcaption>{material.title}</figcaption>
-      <div className="uml-scroll" tabIndex={0} role="region" aria-label="Scrollable UML diagram">
+      <div className="uml-scroll" tabIndex={0} role="region" aria-label="Scrollable UML diagram / Rulbart UML-diagram">
         <svg
           role="img"
           aria-labelledby={`${id}-title`}

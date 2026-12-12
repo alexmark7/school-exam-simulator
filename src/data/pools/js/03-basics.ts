@@ -58,8 +58,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'JavaScript can insert semicolons automatically, but a newline does not always end a statement: when the next line starts with (, the lines are read together. Explicit semicolons avoid this.',
-        da: 'JavaScript kan indsætte semikoloner automatisk, men et linjeskift afslutter ikke altid en sætning: starter næste linje med (, læses linjerne sammen. Eksplicitte semikoloner undgår det.',
+        en: 'Here the newline does not end the declaration: JavaScript reads it as let c = a(b). Since a is a number, the call throws a TypeError. A semicolon after a would separate the lines.',
+        da: 'Her afslutter linjeskiftet ikke deklarationen: JavaScript læser den som let c = a(b). Da a er et tal, giver kaldet en TypeError. Et semikolon efter a ville adskille linjerne.',
       },
     }),
 
@@ -99,8 +99,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Reserved words such as if and class cannot be variable names. let is contextual: in a sloppy classic script it can be an identifier, though using it that way is confusing. The quotes and the value are irrelevant here.',
-        da: 'Reserverede ord som if og class kan ikke bruges som variabelnavne. let er kontekstafhængigt: i et klassisk script uden strict mode kan det bruges som identifikator, men det er forvirrende. Citationstegnene og værdien spiller ingen rolle her.',
+        en: 'class is reserved for class syntax. Use a different name, such as className. The string "3B" is valid.',
+        da: 'class er reserveret til klassesyntaks. Brug et andet navn, f.eks. className. Strengen "3B" er gyldig.',
       },
     }),
     b.multi({
@@ -164,8 +164,8 @@ export const pool: NotePool = {
       slug: 'remainder-expression',
       section: 'Arithmetic and assignment',
       prompt: {
-        en: 'Write the expression that gives how many tickets are left over when total is divided into groups of size tickets. Example: 47 tickets in groups of 6 leave 5.',
-        da: 'Skriv udtrykket, der giver, hvor mange billetter der er tilbage, når total deles i grupper på tickets. Eksempel: 47 billetter i grupper på 6 giver 5 tilbage.',
+        en: 'There are total tickets and each group takes tickets of them. Use the remainder operator to find how many are left over. For 47 tickets in groups of 6, the answer is 5.',
+        da: 'Der er total billetter, og der skal tickets billetter i hver gruppe. Brug restoperatoren til at finde ud af, hvor mange der er tilovers. Ved 47 billetter i grupper på 6 er der 5 tilovers.',
       },
       code: 'const total = 47;\nconst tickets = 6;\nconst leftover = {{answer}};',
       expected: 'total % tickets',
@@ -316,8 +316,8 @@ export const pool: NotePool = {
       options: ['3\n3', '1\n3', '3\n1', '1\n1'],
       answer: 0,
       explanation: {
-        en: 'The block can read and change the outer count, so both logs show 3. Only declarations inside the block are limited to it.',
-        da: 'Blokken kan læse og ændre den ydre count, så begge logs viser 3. Kun erklæringer inde i blokken er begrænsede til den.',
+        en: 'The block updates the existing `count` from `1` to `3`, so both logs show `3`. A new variable declared with `let` or `const` inside the block would only be visible there.',
+        da: 'Blokken ændrer den eksisterende `count` fra `1` til `3`, så begge loglinjer viser `3`. En ny variabel erklæret med `let` eller `const` inde i blokken ville kun være synlig dér.',
       },
     }),
     b.single({

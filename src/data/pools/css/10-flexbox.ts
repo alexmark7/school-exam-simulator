@@ -117,8 +117,8 @@ export const pool: NotePool = {
       slug: 'nowrap-default',
       section: 'Wrapping and gaps',
       prompt: {
-        en: 'A row of cards uses the default `flex-wrap: nowrap`, and the line is too narrow for the cards at their natural size. What happens?',
-        da: 'En række kort bruger standarden `flex-wrap: nowrap`, og linjen er for smal til kortene i deres naturlige størrelse. Hvad sker der?',
+        en: 'A flex row uses `flex-wrap: nowrap`. The cards are too wide at their starting sizes, but they can shrink to fit. What happens?',
+        da: 'En flex-række bruger `flex-wrap: nowrap`. Kortene er for brede i deres udgangsstørrelse, men kan blive smalle nok til at være der. Hvad sker der?',
       },
       options: [
         {
@@ -140,8 +140,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`nowrap` keeps all items on one line and allows them to shrink. Only items that cannot shrink below their content minimum overflow.',
-        da: '`nowrap` holder alle elementer på én linje og tillader dem at krympe. Kun elementer, der ikke kan krympe under deres indholdsminimum, overløber.',
+        en: '`nowrap` keeps every card on one line. The cards shrink if their flex-shrink and minimum sizes allow it. If they still cannot fit, the line overflows.',
+        da: '`nowrap` holder alle kort på én linje. Kortene bliver smallere, hvis flex-shrink og deres minimumsstørrelser tillader det. Hvis de stadig ikke kan være der, rager linjen ud over containeren.',
       },
     }),
     b.single({
@@ -238,8 +238,8 @@ export const pool: NotePool = {
       slug: 'toolbar-space-between',
       section: 'Alignment',
       prompt: {
-        en: 'A toolbar contains three buttons. How are they arranged?',
-        da: 'En værktøjslinje indeholder tre knapper. Hvordan er de placeret?',
+        en: 'A horizontal toolbar has three buttons and free space left over after sizing them. How are the buttons arranged?',
+        da: 'En vandret værktøjslinje har tre knapper og ledig plads tilbage, efter at knappernes bredder er beregnet. Hvordan placeres knapperne?',
       },
       code: '.toolbar {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n}',
       language: 'css',
@@ -466,8 +466,8 @@ export const pool: NotePool = {
       alternatives: ['min-width: 0', 'min-width: 0px;', 'min-width: 0px'],
       language: 'css',
       explanation: {
-        en: 'A flex item has an automatic minimum main size, so it refuses to shrink below the title’s content width. `min-width: 0` removes that floor, and the other declarations display the ellipsis.',
-        da: 'Et flex-element har en automatisk minimumsstørrelse på hovedaksen og nægter derfor at krympe under titlens indholdsbredde. `min-width: 0` fjerner den grænse, og de øvrige deklarationer viser ellipsen.',
+        en: 'This retired question put overflow: hidden on the flex item itself, so its automatic minimum width was already zero. The active example puts the title inside the flex item, where min-width: 0 on the outer item makes a difference.',
+        da: 'Dette udgåede spørgsmål satte overflow: hidden på selve flex-elementet, så dets automatiske minimumsbredde allerede var nul. Det aktive eksempel placerer titlen inde i flex-elementet, hvor min-width: 0 på det ydre element gør en forskel.',
       },
     }), retired: true },
     b.typed({
@@ -515,8 +515,8 @@ export const pool: NotePool = {
       line: 3,
       language: 'css',
       explanation: {
-        en: '`min-width: auto` keeps the automatic minimum content size, so the item cannot shrink below the title. It must be `min-width: 0` for the ellipsis to appear.',
-        da: '`min-width: auto` beholder den automatiske minimumsstørrelse, så elementet ikke kan krympe under titlen. Der skal stå `min-width: 0`, før ellipsen vises.',
+        en: 'This retired question marked a valid line as a bug. Because overflow: hidden is on the flex item itself, min-width: auto already allows it to shrink below its content width.',
+        da: 'Dette udgåede spørgsmål markerede en gyldig linje som en fejl. Fordi overflow: hidden står på selve flex-elementet, kan min-width: auto allerede lade elementet blive smallere end indholdet.',
       },
     }), retired: true },
     b.bug({
@@ -573,8 +573,8 @@ export const pool: NotePool = {
       slug: 'auto-margin-before-justify',
       section: 'Automatic margins',
       prompt: {
-        en: 'A row with free space has `justify-content: center`, and one item also has `margin-inline-start: auto`. Which rule decides the result?',
-        da: 'En række med fri plads har `justify-content: center`, og ét element har også `margin-inline-start: auto`. Hvilken regel afgør resultatet?',
+        en: 'A flex row has `justify-content: center` and free space. Only the last item has `margin-inline-start: auto`. Which rule determines where that item sits?',
+        da: 'En flex-række har `justify-content: center` og ledig plads. Kun det sidste element har `margin-inline-start: auto`. Hvilken regel afgør, hvor det ender?',
       },
       options: [
         {
@@ -604,8 +604,8 @@ export const pool: NotePool = {
       slug: 'account-auto-margin',
       section: 'Automatic margins',
       prompt: {
-        en: 'Write the logical declaration that pushes `.account` to the right-hand end of a left-to-right toolbar without changing the other items.',
-        da: 'Skriv den logiske deklaration, der skubber `.account` til højre ende af en venstre-til-højre-værktøjslinje uden at ændre de andre elementer.',
+        en: '`.account` is the last item in a left-to-right flex toolbar with free space. Write the logical margin declaration on `.account` that absorbs the space before it.',
+        da: '`.account` er det sidste element på en flex-værktøjslinje fra venstre mod højre med ledig plads. Skriv den logiske margin-deklaration på `.account`, som bruger pladsen foran det.',
       },
       code: '.toolbar .account {\n{{answer}}\n}',
       expected: 'margin-inline-start: auto;',

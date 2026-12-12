@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { gradeQuestion } from '../../src/core/grading/grader';
 import { web1CourseBundle } from '../../src/data/web1/course';
 import type { Question } from '../../src/domain/types';
 import {
@@ -543,6 +544,32 @@ describe('WEB1 accuracy: JavaScript variables and functions', () => {
     expect(expectedLabel(target, expected['frag-parameter-value'])).toBe('Parameter');
     expect(expectedLabel(target, expected['frag-function-call'])).toBe('Function call');
     expect(expectedLabel(target, expected['frag-argument-5'])).toBe('Argument');
+  });
+
+  it('starts fresh page 9 attempts with five pointers in the shared JavaScript', () => {
+    const exam = web1CourseBundle.exams.find((entry) => entry.id === 'web1.reconstructed.exam');
+    const questionId = exam?.pages[8].questionIds[2];
+    expect(questionId).toBe('web1.p09.q03.v2');
+    if (!questionId) throw new Error('Missing page 9 question 3');
+    const target = question(questionId);
+    if (target.type !== 'code-annotation') throw new Error('Expected pointers in the code');
+    expect(target.code).toBe(pageMaterialText('web1.reconstructed.page-09', 'web1.p09.mat.js'));
+    const expected = target.grading.expected as Record<string, string>;
+    expect(target.targets.map(({ id, start, end }) => [
+      target.code.slice(start, end),
+      target.code.slice(0, start).split('\n').length,
+      expectedLabel(target, expected[id]),
+    ])).toEqual([
+      ['calculate', 3, 'Function name'],
+      ['return x;', 5, 'Return statement'],
+      ['value', 8, 'Parameter'],
+      ['calculate', 12, 'Function call'],
+      ['5', 12, 'Argument'],
+    ]);
+    expect(target.targets.every(({ start }, index) => index === 0 || start! >= target.targets[index - 1].end!)).toBe(true);
+    expect(gradeQuestion(target, expected)).toMatchObject({ points: 1, maxPoints: 1, correct: true });
+    expect(gradeQuestion(target, { ...expected, 'frag-argument-5': 'target-function-call' }).points).toBeLessThan(1);
+    expect(question('web1.p09.q03')).toMatchObject({ type: 'matching', retired: true });
   });
 });
 

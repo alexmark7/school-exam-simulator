@@ -25,8 +25,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '.card matches any element with the class token card, and a class may be reused. #card targets an ID, which must be unique, so it cannot style all three.',
-        da: '.card matcher ethvert element med class-tokenet card, og en klasse kan genbruges. #card rammer et ID, som skal være unikt, så det kan ikke style alle tre.',
+        en: '.card matches all three articles because each has card as a separate class name. #card looks for id="card", which none of them has.',
+        da: '.card matcher alle tre artikler, fordi de hver især har card som et selvstændigt klassenavn. #card leder efter id="card", som ingen af dem har.',
       },
     }),
     b.match({
@@ -34,7 +34,7 @@ export const pool: NotePool = {
       section: 'Type, class, ID, and universal selectors',
       prompt: {
         en: 'Match each simple selector with what it selects.',
-        da: 'Match hver enkel selektor med det, den vælger.',
+        da: 'Match hver simpel selektor med det, den vælger.',
       },
       pairs: [
         [{ code: 'p' }, { en: 'Every paragraph element', da: 'Alle p-elementer' }],
@@ -83,8 +83,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Two compound parts written without a space must both match one element. A space makes .featured a descendant of .card, the comma makes two independent selectors, and > requires a child.',
-        da: 'To sammensatte dele uden mellemrum skal begge matche samme element. Et mellemrum gør .featured til et efterkommerelement af .card, kommaet giver to uafhængige selektorer, og > kræver et barn.',
+        en: '.card.featured requires both classes on one element. With a space, .featured can be nested anywhere inside .card. With >, it must be a direct child. A comma matches either class.',
+        da: '.card.featured kræver begge klasser på samme element. Med mellemrum kan .featured ligge hvor som helst inde i .card. Med > skal det være et direkte barn. Et komma matcher den ene eller den anden klasse.',
       },
     }),
     b.single({
@@ -92,7 +92,7 @@ export const pool: NotePool = {
       section: 'Compound selectors and lists',
       prompt: {
         en: 'This rule sits in a stylesheet, but the middle selector misspells the pseudo-class. What does the browser do with the rule?',
-        da: 'Denne regel ligger i et stylesheet, men den midterste selektor staver pseudo-klassen forkert. Hvad gør browseren med reglen?',
+        da: 'Denne regel ligger i et stylesheet, men den midterste selektor staver pseudoklassen forkert. Hvad gør browseren med reglen?',
       },
       code: 'h1,\nh2:hoover,\nh3 {\n    line-height: 1.2;\n}',
       language: 'css',
@@ -208,7 +208,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'The operator inside the brackets chooses the comparison: prefix, suffix, substring or whole word.',
-        da: 'Operatoren inde i parenteserne vælger sammenligningen: præfiks, suffiks, delstreng eller helt ord.',
+        da: 'Operatoren mellem de kantede parenteser vælger sammenligningen: præfiks, suffiks, delstreng eller helt ord.',
       },
     }),
     b.single({
@@ -254,8 +254,8 @@ export const pool: NotePool = {
       slug: 'keyboard-focus-style',
       section: 'State pseudo-classes',
       prompt: {
-        en: 'This link has a clear hover effect but no visible keyboard focus style. Which pseudo-class should the stylesheet add?',
-        da: 'Dette link har en tydelig hover-effekt, men ingen synlig tastaturfokus-stil. Hvilken pseudo-klasse bør stylesheetet tilføje?',
+        en: 'The stylesheet sets a hover effect for this link. Which pseudo-class should it add to style keyboard focus?',
+        da: 'Stylesheetet giver dette link en hover-effekt. Hvilken pseudoklasse skal det tilføje for at style tastaturfokus?',
       },
       code: 'a {\n    color: #1d4ed8;\n}\n\na:hover {\n    text-decoration-thickness: 2px;\n}',
       language: 'css',
@@ -267,8 +267,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: ':focus-visible matches when the browser judges that a focus indicator is appropriate, which is exactly the keyboard case. Hover styling alone does not communicate focus.',
-        da: ':focus-visible matcher, når browseren vurderer, at en fokusindikator er passende, hvilket netop er tastaturtilfældet. Hover-styling alene formidler ikke fokus.',
+        en: 'Use a:focus-visible to style the focused link when the browser expects a visible focus indicator, such as when you reach it with Tab. A hover rule only reacts to the pointer.',
+        da: 'Brug a:focus-visible til at style linket, når det har fokus, og browseren forventer en synlig fokusindikator, for eksempel når du når linket med Tab. En hover-regel reagerer kun på markøren.',
       },
     }),
     b.single({
@@ -297,7 +297,7 @@ export const pool: NotePool = {
       section: 'State pseudo-classes',
       prompt: {
         en: 'Which of these are state pseudo-classes that match a user or interaction state? Select all that apply.',
-        da: 'Hvilke af disse er tilstands-pseudo-klasser, der matcher en bruger- eller interaktionstilstand? Vælg alle, der passer.',
+        da: 'Hvilke pseudoklasser matcher en bruger- eller interaktionstilstand? Vælg alle, der passer.',
       },
       options: [
         { en: ':hover', da: ':hover' },
@@ -340,7 +340,7 @@ export const pool: NotePool = {
       section: 'Structural pseudo-classes',
       prompt: {
         en: 'Is each statement about structural pseudo-classes true or false?',
-        da: 'Er hvert udsagn om strukturelle pseudo-klasser sandt eller falsk?',
+        da: 'Er hvert udsagn om strukturelle pseudoklasser sandt eller falsk?',
       },
       rows: [
         [{ en: ':nth-child() counts element siblings starting at 1.', da: ':nth-child() tæller elementer blandt søskende og starter ved 1.' }, 0],
@@ -377,7 +377,7 @@ export const pool: NotePool = {
         da: ':has() forankrer en relativ selektor i det element, der matches, så selve labelen vælges, når den indeholder et fokuseret inputfelt. .field input:focus styler derimod inputfeltet.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'functional-pseudo-class-roles',
       section: '`:is()`, `:where()`, `:not()`, and `:has()`',
       prompt: {
@@ -394,6 +394,25 @@ export const pool: NotePool = {
       explanation: {
         en: ':is() offers alternatives, :where() does the same with zero specificity, :not() subtracts matches, and :has() looks at related elements from the anchor outward, including siblings, as in h2:has(+ p).',
         da: ':is() giver alternativer, :where() gør det samme med nul specificitet, :not() trækker matches fra, og :has() ser på relaterede elementer ud fra ankeret, også søskende, som i h2:has(+ p).',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'functional-pseudo-class-roles-specific-matches',
+      section: '`:is()`, `:where()`, `:not()`, and `:has()`',
+      prompt: {
+        en: 'Match each selector to what it matches and, where relevant, how it affects specificity.',
+        da: 'Match hver selektor med det, den vælger, og hvordan den eventuelt påvirker specificiteten.',
+      },
+      pairs: [
+        [{ code: ':is(h1, h2, h3)' }, { en: 'Matches an h1, h2 or h3', da: 'Matcher et h1-, h2- eller h3-element' }],
+        [{ code: ':where(.prose) p' }, { en: 'Matches paragraphs inside .prose, with specificity only from p', da: 'Matcher afsnit inde i .prose, hvor kun p giver specificitet' }],
+        [{ code: '.card:not(.featured)' }, { en: 'Matches cards that do not have the featured class', da: 'Matcher kort uden klassen featured' }],
+        [{ code: '.field:has(input:focus)' }, { en: 'Matches fields that contain a focused input', da: 'Matcher felter, der indeholder et input med fokus' }],
+        [{ code: 'h2:has(+ p)' }, { en: 'Matches an h2 immediately followed by a p', da: 'Matcher et h2-element lige før et p-element' }],
+      ],
+      explanation: {
+        en: '`:is()` accepts any of its listed selectors. `:where(.prose)` adds no specificity, but the `p` outside it still counts. `:not()` excludes matches. `:has()` checks related elements, such as a descendant or the next sibling.',
+        da: '`:is()` matcher, hvis en af selektorerne i listen matcher. `:where(.prose)` giver ingen specificitet, men `p` udenfor tæller stadig. `:not()` udelukker matches. `:has()` ser på relaterede elementer, f.eks. en efterkommer eller den næste søskende.',
       },
     }),
     { ...b.typed({
@@ -445,7 +464,7 @@ export const pool: NotePool = {
       line: 2,
       explanation: {
         en: 'content: none generates no box for ::before. A pseudo-element needs a content value, even an empty string: content: "".',
-        da: 'content: none genererer ingen boks til ::before. Et pseudo-element kræver en content-værdi, selv en tom streng: content: "".',
+        da: '`content: none` gør, at `::before` ikke danner en boks. Sæt `content` til en tom streng (`content: ""`) for at danne en boks uden tekst.',
       },
     }),
     b.single({
@@ -463,8 +482,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '::marker is a pseudo-element for the list marker. A single colon would name a pseudo-class, and ::before generates a separate box rather than styling the marker.',
-        da: '::marker er et pseudo-element til listemarkøren. Et enkelt kolon ville navngive en pseudo-klasse, og ::before genererer en separat boks i stedet for at style markøren.',
+        en: '`::marker` selects the list marker. It requires two colons. `::before` can generate a separate box before the list item’s content.',
+        da: '`::marker` vælger listens markør og kræver to koloner. `::before` kan danne en separat boks før listeelementets indhold.',
       },
     }),
     b.single({
@@ -482,8 +501,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'input::placeholder styles the placeholder text and ::selection styles selected text; both are pseudo-elements and take the double colon. A single colon would name a pseudo-class.',
-        da: 'input::placeholder styler pladsholder-teksten, og ::selection styler markeret tekst; begge er pseudo-elementer og tager dobbelt kolon. Et enkelt kolon ville navngive en pseudo-klasse.',
+        en: '`input::placeholder` styles the placeholder text. `::selection` styles selected text. Both pseudo-elements require two colons.',
+        da: '`input::placeholder` styler pladsholderteksten. `::selection` styler markeret tekst. Begge pseudoelementer kræver to koloner.',
       },
     }),
   ],

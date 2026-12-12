@@ -66,8 +66,8 @@ export const pool: NotePool = {
       slug: 'call-stack-facts',
       section: 'The call stack',
       prompt: {
-        en: 'Is each statement about the recursive calls true or false?',
-        da: 'Er hvert udsagn om de rekursive kald sandt eller falsk?',
+        en: 'sumTo returns 0 when number === 0. Otherwise it returns number + sumTo(number - 1). Is each statement true or false?',
+        da: 'sumTo returnerer 0, når number === 0. Ellers returnerer den number + sumTo(number - 1). Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [
@@ -182,8 +182,8 @@ export const pool: NotePool = {
       slug: 'factorial-facts',
       section: 'Factorial',
       prompt: {
-        en: 'Is each statement about factorial true or false?',
-        da: 'Er hvert udsagn om fakultet sandt eller falsk?',
+        en: 'Assume factorial uses JavaScript numbers and throws a RangeError for inputs that are not nonnegative integers. Is each statement true or false?',
+        da: 'Antag, at factorial bruger JavaScript-typen number og giver en RangeError ved input, der ikke er ikke-negative heltal. Er hvert udsagn sandt eller falsk?',
       },
       rows: [
         [{ en: '0! is 1.', da: '0! er 1.' }, 0],
@@ -441,8 +441,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'Missing base cases, steps that never approach them and very deep recursion all exhaust the stack; tail-call optimization must not be assumed.',
-        da: 'Manglende basistilfælde, træk der aldrig nærmer sig dem, og meget dyb rekursion bruger hele stakken op; man må ikke regne med tail-call-optimering.',
+        en: 'Missing a base case or going too deep can exhaust the call stack. Do not assume tail-call optimization. When traversing cyclic data, remember visited objects so you do not follow a cycle forever.',
+        da: 'Kaldstakken kan løbe tør, hvis rekursionen mangler et basistilfælde eller går for dybt. Regn ikke med tail-call-optimering. Hold styr på besøgte objekter, så du ikke følger den samme cyklus igen og igen.',
       },
     }),
   ],

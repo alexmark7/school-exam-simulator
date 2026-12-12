@@ -44,8 +44,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The role communicates button semantics, and tabindex="0" makes the div focusable, but the role supplies none of the behaviour: click, Enter and Space must be scripted. A native button provides all of it.',
-        da: 'Rollen udtrykker button-semantik, og tabindex="0" gør div-elementet fokuserbart, men rollen leverer ingen adfærd: klik, Enter og Space skal kodes. En native button leverer det hele.',
+        en: '`role="button"` tells assistive technology that this is a button. `tabindex="0"` makes it reachable with Tab. A real `<button>` turns Enter or Space into activation; for this `div` you would have to add that behavior yourself.',
+        da: '`role="button"` fortæller hjælpemidler, at elementet er en knap. Med `tabindex="0"` kan du nå det med Tab. En almindelig `<button>` kan aktiveres med Enter eller mellemrum; på dette `div` skal du selv tilføje den adfærd.',
       },
     }),
     b.multi({
@@ -65,8 +65,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'A native button already provides a role, focusability and expected keyboard activation. It does not open anything by itself — JavaScript must do that and keep the ARIA state in sync.',
-        da: 'En native button leverer allerede en rolle, mulighed for at få fokus og forventet tastaturaktivering. Den åbner ikke noget af sig selv — JavaScript skal gøre det og holde ARIA-tilstanden opdateret.',
+        en: 'A `<button>` is announced as a button, can receive focus, and responds to Enter and Space. This button has no panel-opening behavior configured.',
+        da: 'En `<button>` bliver læst op som en knap, kan få fokus og reagerer på Enter og mellemrum. Denne knap er ikke sat op til at åbne et panel.',
       },
     }),
     b.matrix({

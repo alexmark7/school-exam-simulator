@@ -16,7 +16,7 @@ The reconstructed exam has 12 pages and 40 questions with counts `[5, 5, 1, 5, 5
 | 6 | Web Accessibility | `web1.p06.q01`–`q03` |
 | 7 | JavaScript Variable Scope | `web1.p07.q01`–`q02` |
 | 8 | JavaScript Variable Declarations | `web1.p08.q01`–`q02` |
-| 9 | JavaScript Functions | `web1.p09.q01`–`q03` |
+| 9 | JavaScript Functions | `web1.p09.q01`, `web1.p09.q02`, `web1.p09.q03.v2` |
 | 10 | DOM Manipulation | `web1.p10.q01` |
 | 11 | JavaScript Event Handling | `web1.p11.q01`–`q03` |
 | 12 | JSON and Fetch API | `web1.p12.q01`–`q05` |
@@ -29,6 +29,7 @@ The reconstructed exam has 12 pages and 40 questions with counts `[5, 5, 1, 5, 5
 - `matching` covers one-to-one and reusable target assignments.
 - `categorisation` covers HTML semantic element grouping.
 - `code-completion` covers nesting and table token banks. Page 1 Q5 needs reusable tokens. Page 1 Q4 needs structural nesting metadata.
+- `code-annotation` covers the five pointers on Page 9 Q3.
 - `visual-choice` covers Page 4 grid alternatives. Each choice needs its own layout cells, positions, spans, and labels.
 - `visual-completion` covers Page 10 browser-output tiles with stable output-cell IDs.
 
@@ -43,7 +44,7 @@ Stable IDs should use `web1.pNN.qNN` for questions and explicit IDs for every op
 - `web1.p05.q02` assumes default GET behavior because opening form attributes are missing.
 - `web1.p05.q03` is repaired as multi-select because the optional textarea accepts both an empty value and a value meeting `minlength`.
 - `web1.p06.q03` is repaired and version-qualified because Lighthouse classifications can vary.
-- `web1.p09.q03` converts a pointer diagram into a matching representation.
+- `web1.p09.q03.v2` places the five pointers in the JavaScript for new attempts. The original matching item, `web1.p09.q03`, remains available to saved version 1 attempts under its original grading.
 - `web1.p10.q01` adds stable tile labels and visual metadata.
 - `web1.p12.q03` preserves the ambiguity around outer quotes in `JSON.stringify` output.
 - `web1.p12.q05` explains that `.catch()` handles rejected promises while `response.ok` is required for HTTP-status handling.

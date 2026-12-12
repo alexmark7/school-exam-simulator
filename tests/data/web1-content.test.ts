@@ -46,7 +46,7 @@ const EXPECTED_QUESTION_IDS_BY_PAGE = [
   ['web1.p06.q01', 'web1.p06.q02', 'web1.p06.q03'],
   ['web1.p07.q01', 'web1.p07.q02'],
   ['web1.p08.q01', 'web1.p08.q02'],
-  ['web1.p09.q01', 'web1.p09.q02', 'web1.p09.q03'],
+  ['web1.p09.q01', 'web1.p09.q02', 'web1.p09.q03.v2'],
   ['web1.p10.q01'],
   ['web1.p11.q01', 'web1.p11.q02', 'web1.p11.q03'],
   [
@@ -114,10 +114,10 @@ describe('WEB1 course bundle structure', () => {
     expect(RECONSTRUCTED_EXAM?.pages.map((page) => page.questionIds)).toEqual(
       EXPECTED_QUESTION_IDS_BY_PAGE,
     );
-    expect(RECONSTRUCTED_BANK?.questions).toHaveLength(40);
+    expect(RECONSTRUCTED_BANK?.questions).toHaveLength(41);
     expect(
       RECONSTRUCTED_BANK?.questions.map((question) => question.id).every((id) =>
-        /^web1\.p\d{2}\.q\d{2}$/.test(id),
+        /^web1\.p\d{2}\.q\d{2}(?:\.v2)?$/.test(id),
       ),
     ).toBe(true);
 
@@ -178,7 +178,7 @@ describe('WEB1 course bundle structure', () => {
       expect(['reconstructed', 'repaired', 'generated']).toContain(question.provenance.source);
       if (question.provenance.source === 'repaired') repairedIds.push(question.id);
     });
-    expect(repairedIds.sort()).toEqual([...EXPECTED_REPAIRED_IDS].sort());
+    expect(repairedIds.sort()).toEqual([...EXPECTED_REPAIRED_IDS, 'web1.p09.q03.v2'].sort());
 
     EXPECTED_REPAIRED_IDS.forEach((id) => {
       expect(byId.get(id)?.provenance.note?.length ?? 0).toBeGreaterThan(0);
@@ -207,7 +207,11 @@ describe('WEB1 course bundle structure', () => {
   it('gives every reconstructed question an answer-key explanation', () => {
     (RECONSTRUCTED_BANK?.questions ?? []).forEach((question) => {
       expect(question.explanation?.length ?? 0).toBeGreaterThan(0);
-      expect(WEB1_ANSWER_KEY_NOTES[question.id]?.explanation).toBe(question.explanation);
+      if (question.id === 'web1.p09.q03.v2') {
+        expect(question.explanationDa).toBeTruthy();
+      } else {
+        expect(WEB1_ANSWER_KEY_NOTES[question.id]?.explanation).toBe(question.explanation);
+      }
     });
     expect(Object.keys(WEB1_ANSWER_KEY_NOTES)).toHaveLength(40);
   });

@@ -157,7 +157,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'A record is a template, and every new ... creates a separate instance from it. The declaration itself stores no data, and the call follows the component order. A record can also be declared inside a method body, but then it is local to that method.',
-        da: 'En record er en skabelon, og hvert new ... opretter en separat instans ud fra den. Selve deklarationen gemmer ingen data, og kaldet følger komponenternes rækkefølge. En record kan også erklæres inde i en metoderump, men så er den lokal for den metode.',
+        da: 'En record er en skabelon, og hvert `new` opretter en separat instans ud fra den. Konstruktørens argumenter følger komponenternes rækkefølge. En record, der erklæres i en metodekrop, er lokal for den metode.',
       },
     }),
     b.annotate({
@@ -469,12 +469,12 @@ export const pool: NotePool = {
         da: 'En record er kun overfladisk uforanderlig: en kopi af listen beskytter listen selv, men foranderlige elementer inde i den skal stadig kopieres hver for sig.',
       },
     })),
-    b.multi({
+    retire(b.multi({
       slug: 'mutable-component-statements-list-component',
       section: 'Mutable Components',
       prompt: {
-        en: 'A record Team has a List<String> component, and the caller passes an ArrayList<String> to the constructor. Which statements are true? Select all that apply.',
-        da: 'En record Team har en List<String>-komponent, og den kaldende kode sender en ArrayList<String> ind i konstruktøren. Hvilke udsagn er sande? Vælg alle, der passer.',
+        en: 'A `Team` record has a `List<String>` component named `members`. The caller passes an `ArrayList<String>` with no null elements. Which statements are true about storing the original list or storing a copy? Select all that apply.',
+        da: 'En `Team`-record har komponenten `members` af typen `List<String>`. Den kaldende kode giver konstruktøren en `ArrayList<String>` uden null-elementer. Hvilke udsagn er sande om at gemme den oprindelige liste eller en kopi? Vælg alle, der passer.',
       },
       options: [
         {
@@ -483,7 +483,7 @@ export const pool: NotePool = {
         },
         {
           en: 'In the compact constructor, members = List.copyOf(members); assigns the copy to the component.',
-          da: 'I den kompakte konstruktør tildeler members = List.copyOf(members); kopien til komponenten.',
+          da: 'Med `members = List.copyOf(members);` i den kompakte konstruktør ender kopien i komponenten.',
         },
         {
           en: 'The record\u2019s List component can be assigned a new list after construction.',
@@ -500,8 +500,27 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'A record is only shallowly immutable: copying the list protects the list itself, but mutable elements inside it still need their own copies. List.copyOf returns a new unmodifiable list; it is the assignment to members that stores it in the record.',
-        da: 'En record er kun overfladisk uforanderlig: en kopi af listen beskytter listen selv, men foranderlige elementer inde i den skal stadig kopieres hver for sig. List.copyOf returnerer en ny uforanderlig liste; det er tildelingen til members, der gemmer den i recorden.',
+        en: 'If `Team` stores the original list, later edits are visible through `team.members()`. Assigning `List.copyOf(members)` changes the constructor parameter; at the end of the compact constructor Java stores that value in the field. The stored list cannot be edited and does not track the original list. A list copy does not copy mutable elements.',
+        da: 'Hvis `Team` gemmer den oprindelige liste, kan senere ændringer ses gennem `team.members()`. Tildelingen med `List.copyOf(members)` ændrer konstruktørens parameter. Når den kompakte konstruktør slutter, gemmer Java værdien i feltet. Den gemte liste kan ikke ændres og følger ikke ændringer i den oprindelige liste. En listekopi kopierer ikke foranderlige elementer.',
+      },
+    })),
+    b.multi({
+      slug: 'mutable-component-statements-list-component-copy-parameter',
+      section: 'Mutable Components',
+      prompt: {
+        en: 'A `Team` record has a `List<String>` component named `members`. The caller passes an `ArrayList<String>` with no null elements. Which statements are true? Select all that apply.',
+        da: 'En `Team`-record har komponenten `members` af typen `List<String>`. Konstruktøren får en `ArrayList<String>` uden null-elementer. Hvilke udsagn er sande? Vælg alle, der passer.',
+      },
+      options: [
+        { en: 'If the record stores the original list, the caller can add names that team.members() will then show.', da: 'Hvis recorden gemmer den oprindelige liste, kan kaldende kode tilføje navne, som derefter ses via team.members().' },
+        { en: 'In a compact constructor, members = List.copyOf(members); replaces the parameter value before Java initializes the field.', da: 'I en kompakt konstruktør erstatter members = List.copyOf(members); parameterens værdi, før Java initialiserer feltet.' },
+        { en: 'An existing Team can be given a new members list by reassigning its field.', da: 'En eksisterende Team-record kan få en ny liste ved at tildele feltet members en ny værdi.' },
+        { en: 'List.copyOf returns a list that the caller can append names to through team.members().', da: 'List.copyOf returnerer en liste, som kaldende kode kan tilføje navne til via team.members().' },
+      ],
+      answers: [0, 1],
+      explanation: {
+        en: 'A record’s component field is final, but a stored `ArrayList` can still change. `List.copyOf` gives an unmodifiable list. The assignment inside the compact constructor changes the parameter, and Java initializes the field from that parameter when the constructor body ends.',
+        da: 'Feltet for en record-komponent er `final`, men en gemt `ArrayList` kan stadig ændres. `List.copyOf` giver en liste, der ikke kan ændres. Tildelingen i den kompakte konstruktør ændrer parameteren. Java initialiserer feltet med parameterens værdi, når konstruktørens krop slutter.',
       },
     }),
 

@@ -100,8 +100,8 @@ export const pool: NotePool = {
       slug: 'own-file-concatenation',
       section: 'Enum in Its Own File',
       prompt: {
-        en: 'The enum Day is declared in its own file, Day.java. The program file contains the code below. Both files are in the same package, and the example uses Java 25. What is printed?',
-        da: 'Enum’en Day er erklæret i sin egen fil, Day.java. Programmets fil indeholder koden nedenfor. Begge filer er i samme pakke, og eksemplet bruger Java 25. Hvad bliver udskrevet?',
+        en: 'The enum `Day` is declared in `Day.java`, in the same package as the Java 25 program below.',
+        da: 'Enum’en `Day` er deklareret i `Day.java`, i samme pakke som Java 25-programmet nedenfor.',
       },
       code: 'void main() {\n    Day today = Day.MONDAY;\n\n    IO.println("Today is: " + today);\n}',
       run: 'enum Day {\n    MONDAY,\n    TUESDAY,\n    WEDNESDAY\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Day today = Day.MONDAY;\n        System.out.println("Today is: " + today);\n    }\n}',
@@ -146,8 +146,8 @@ export const pool: NotePool = {
         [{ en: 'The enum can only be used by the main method in the same file as the enum.', da: 'Enum’en kan kun bruges af main-metoden i samme fil som enum’en.' }, 1],
       ],
       explanation: {
-        en: 'An enum often lives in its own file named after the type, and another source file in the same package can then use Day.MONDAY. Belonging to the same project is not enough on its own: the file has to be in the same package. The enum does not need to sit inside the class that uses it, and constants are normally uppercase.',
-        da: 'En enum ligger ofte i sin egen fil opkaldt efter typen, og en anden kildefil i samme pakke kan derefter bruge Day.MONDAY. At høre til samme projekt er ikke nok i sig selv: filen skal være i samme pakke. Enum’en behøver ikke ligge inde i klassen, der bruger den, og konstanterne skrives normalt med store bogstaver.',
+        en: 'An enum often lives in a file named after the type, such as `Day.java`. A top-level `enum Day` with no access modifier is accessible in the same package. A `public` enum can also be imported by code in another package. Enum constant names are normally uppercase.',
+        da: 'En enum ligger ofte i en fil opkaldt efter typen, f.eks. `Day.java`. En `enum Day` på øverste niveau uden adgangsmodifikator kan bruges i samme pakke. En `public` enum kan også importeres af kode i en anden pakke. Enum-konstanters navne skrives normalt med store bogstaver.',
       },
     }),
 
@@ -262,7 +262,7 @@ export const pool: NotePool = {
       section: 'String to Enum — `valueOf()`',
       prompt: {
         en: 'Complete the method so input in any case, such as "friday", becomes a Day even when the default locale is Turkish. Use the toUpperCase overload that takes java.util.Locale.ROOT. The input is a day name that is not null, uses only ASCII letters, and can be written in any case. Do not trim the text.',
-        da: 'Fuldfør metoden, så input med uanset brugen af store og små bogstaver, for eksempel "friday", bliver til en Day, også når standardlokaliteten er tyrkisk. Brug den toUpperCase-overload, der tager java.util.Locale.ROOT. Inputtet er et dagnavn, der ikke er null, kun består af ASCII-bogstaver og kan skrives med vilkårlig store og små bogstaver. Teksten skal ikke trimmes.',
+        da: 'Fuldfør metoden, så et dagnavn som `"friday"` bliver til en `Day`, også når standardlokaliteten er tyrkisk. Brug `toUpperCase` med `java.util.Locale.ROOT`. Inputtet består af store og små ASCII-bogstaver i vilkårlig kombination og er aldrig `null`. Behold teksten uden at trimme den.',
       },
       code: 'static Day parseInput(String input) {\n    return {{answer}};\n}',
       expected: 'Day.valueOf(input.toUpperCase(java.util.Locale.ROOT))',
@@ -496,7 +496,7 @@ export const pool: NotePool = {
       expected: 'case SATURDAY, SUNDAY -> "Weekend";',
       alternatives: ['case SATURDAY, SUNDAY -> { yield "Weekend"; }'],
       codeCheck:
-        'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static String typeOf(Day day) {\n        return switch (day) {\n            {{answer}}\n            default -> "Weekday";\n        };\n    }\n\n    public static void main(String[] args) {\n        if (!"Weekend".equals(typeOf(Day.SATURDAY))) throw new AssertionError("SATURDAY");\n        if (!"Weekend".equals(typeOf(Day.SUNDAY))) throw new AssertionError("SUNDAY");\n        if (!"Weekday".equals(typeOf(Day.WEDNESDAY))) throw new AssertionError("WEDNESDAY");\n        if (!"Weekday".equals(typeOf(Day.MONDAY))) throw new AssertionError("MONDAY");\n    }\n}',
+        'public class Main {\n    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }\n\n    static String typeOf(Day day) {\n        return switch (day) {\n            {{answer}}\n            default -> "Weekday";\n        };\n    }\n\n    public static void main(String[] args) {\n        for (Day day : Day.values()) {\n            String expected = day == Day.SATURDAY || day == Day.SUNDAY ? "Weekend" : "Weekday";\n            if (!expected.equals(typeOf(day))) throw new AssertionError(day.toString());\n        }\n    }\n}',
       explanation: {
         en: 'One case can list several constants separated by commas, and the arrow gives the value for all of them. default covers the remaining weekdays. Java 21 and later also accept the constants in the other order or written as Day.SATURDAY, but this exercise asks for the plain form.',
         da: 'Én case kan liste flere konstanter adskilt af kommaer, og pilen giver værdien for dem alle. default dækker de resterende hverdage. Java 21 og nyere accepterer også konstanterne i modsat rækkefølge eller skrevet som Day.SATURDAY, men dette spørgsmål beder om den rene form.',

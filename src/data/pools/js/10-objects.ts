@@ -34,8 +34,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Bracket syntax takes a string expression, so it can hold spaces. Dot syntax needs an identifier, and an unquoted bracket looks up a variable instead of a property name.',
-        da: 'Klammer-syntaks tager et strengudtryk og kan derfor indeholde mellemrum. Punkt-syntaks kræver et gyldigt navn, og en klamme uden anførselstegn slår en variabel op i stedet for et egenskabsnavn.',
+        en: 'Use square brackets and the string "home town" as the key. An unquoted name like town would refer to a variable. Dot notation cannot include a space in the property name.',
+        da: 'Brug firkantede parenteser med strengen "home town" som nøgle. Et navn uden anførselstegn, f.eks. town, ville henvise til en variabel. Med punktnotation kan egenskabsnavnet ikke indeholde mellemrum.',
       },
     }),
     b.bug({
@@ -97,8 +97,8 @@ export const pool: NotePool = {
       slug: 'bind-method',
       section: 'Methods and `this`',
       prompt: {
-        en: 'Complete the line so greet() keeps person as its receiver and logs Hello, Alex.',
-        da: 'Udfyld linjen, så greet() beholder person som modtager og logger Hello, Alex.',
+        en: 'person.greet() uses this.name and returns "Hello, Alex". Fill in the blank so a separate call to greet() still uses person as this.',
+        da: 'person.greet() bruger this.name og returnerer "Hello, Alex". Udfyld feltet, så et separat kald til greet() stadig bruger person som this.',
       },
       code: 'const greet = {{answer}};',
       expected: 'person.greet.bind(person)',
@@ -167,8 +167,8 @@ export const pool: NotePool = {
       options: ['Sam 22 Unknown', 'Sam 22 undefined', 'undefined 22 Unknown', 'Sam undefined Unknown'],
       answer: 0,
       explanation: {
-        en: 'name: firstName renames the binding, age reads the age property, and city falls back to Unknown because the property is undefined (missing).',
-        da: 'name: firstName giver bindingen et nyt navn, age læser egenskaben age, og city falder tilbage til Unknown, fordi egenskaben er undefined (mangler).',
+        en: 'name: firstName stores data.name in the local variable firstName. age reads data.age. There is no city property, so city uses the default "Unknown".',
+        da: 'name: firstName gemmer data.name i den lokale variabel firstName. age læser data.age. Der er ingen city-egenskab, så city får standardværdien "Unknown".',
       },
     }),
     b.single({
@@ -229,8 +229,8 @@ export const pool: NotePool = {
       slug: 'structured-clone-functions',
       section: 'References and shallow copies',
       prompt: {
-        en: 'original has a name, a nested address object and a greet method. What is true about structuredClone(original)?',
-        da: 'original har et name, et indlejret address-objekt og en greet-metode. Hvad er rigtigt om structuredClone(original)?',
+        en: 'In an object literal, original defines name, a nested address object and a greet() method. What happens when you call structuredClone(original)?',
+        da: 'Objektet original er skrevet som et objektliteral med name, et indlejret address-objekt og en greet()-metode. Hvad sker der, når du kalder structuredClone(original)?',
       },
       options: [
         { en: 'It cannot clone the greet function, so structuredClone is not suitable for this object.', da: 'Den kan ikke klone greet-funktionen, så structuredClone passer ikke til dette objekt.' },
@@ -353,8 +353,8 @@ export const pool: NotePool = {
       slug: 'parse-creates-new-object',
       section: 'JSON representation',
       prompt: {
-        en: 'const copy = JSON.parse(JSON.stringify(original)); What does copy === original evaluate to, and why?',
-        da: 'const copy = JSON.parse(JSON.stringify(original)); Hvad evaluerer copy === original til, og hvorfor?',
+        en: 'Suppose `original` is a plain object containing JSON-compatible data. What does `copy === original` give after `const copy = JSON.parse(JSON.stringify(original));`? Why?',
+        da: 'Antag, at `original` er et almindeligt objekt med data, der kan gemmes i JSON. Hvad giver `copy === original` efter `const copy = JSON.parse(JSON.stringify(original));`? Hvorfor?',
       },
       options: [
         { en: 'false, because JSON.parse creates a new object', da: 'false, fordi JSON.parse opretter et nyt objekt' },

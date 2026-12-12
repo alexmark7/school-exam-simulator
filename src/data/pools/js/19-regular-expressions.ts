@@ -135,8 +135,8 @@ console.log(/\d/.test("42"));`,
         [{ en: '.', da: '.' }, { en: 'Any character except a line terminator', da: 'Ethvert tegn undtagen et linjeskift' }],
       ],
       explanation: {
-        en: 'The shorthand classes are ASCII-oriented; for broader Unicode letters use property escapes such as \\p{L} in u or v mode.',
-        da: 'Kortklasserne er ASCII-orienterede; til bredere Unicode-bogstaver bruges property escapes som \\p{L} i u- eller v-tilstand.',
+        en: '\\d matches an ASCII digit. \\w is based on ASCII word characters, but \\s also matches Unicode whitespace. Use \\p{L} with u or v to match Unicode letters.',
+        da: '\\d matcher et ASCII-ciffer. \\w tager udgangspunkt i ASCII-ordtegn, mens \\s også matcher blanktegn fra Unicode. Brug \\p{L} med u eller v til at matche Unicode-bogstaver.',
       },
     }),
     b.single({
@@ -154,8 +154,8 @@ console.log(/\d/.test("42"));`,
       ],
       answer: 0,
       explanation: {
-        en: 'Property escapes such as \\p{L} work in u or v mode and match letters from any alphabet; [A-Za-z] and \\w are ASCII-oriented, and without u the escape is not Unicode-aware.',
-        da: 'Property escapes som \\p{L} virker i u- eller v-tilstand og matcher bogstaver fra alle alfabeter; [A-Za-z] og \\w er ASCII-orienterede, og uden u er escape\'en ikke Unicode-bevidst.',
+        en: 'With `u` or `v`, `\\p{L}` matches Unicode letters. Without either flag, this pattern matches the literal text `p{L}`. `[A-Za-z]` and `\\w` in the other choices only match ASCII characters.',
+        da: 'Med `u` eller `v` matcher `\\p{L}` Unicode-bogstaver. Uden et af de to flag matcher mønstret den bogstavelige tekst `p{L}`. `[A-Za-z]` og `\\w` i de andre svarmuligheder matcher kun ASCII-tegn.',
       },
     }),
 
@@ -169,8 +169,8 @@ console.log(/^cat/.test("cats"));`,
       options: ['false\nfalse\ntrue', 'true\nfalse\ntrue', 'false\ntrue\ntrue', 'true\ntrue\nfalse'],
       answer: 0,
       explanation: {
-        en: '^cat$ demands that the whole text is cat; ^cat only anchors the start, so cats matches it.',
-        da: '^cat$ kræver, at hele teksten er cat; ^cat forankrer kun begyndelsen, så cats matcher den.',
+        en: '^cat$ requires the entire input to be cat. \\bcat\\b fails because there is no word boundary between t and s in cats. ^cat only checks the start, so it matches.',
+        da: '^cat$ kræver, at hele teksten er cat. \\bcat\\b matcher ikke, fordi der ikke er en ordgrænse mellem t og s i cats. ^cat tjekker kun starten og matcher derfor.',
       },
     }),
     b.single({
@@ -269,8 +269,8 @@ console.log(/^cat/.test("cats"));`,
       ],
       answer: 0,
       explanation: {
-        en: 'A trailing ? makes + lazy: it prefers the shortest match that still lets the rest of the pattern match. Because + must consume at least one character, a > immediately after < cannot end the match, but the first later > can. For example, /<.+?>/.exec("<>text>") returns "<>text>".',
-        da: 'Et afsluttende ? gør + doven: den foretrækker det korteste match, hvor resten af mønsteret stadig kan matche. Fordi + mindst skal forbruge ét tegn, kan et > umiddelbart efter < ikke afslutte matchet, men det første senere > kan. For eksempel giver /<.+?>/.exec("<>text>") "<>text>".',
+        en: '+? takes as few characters as it can while still letting the final > match. It must take at least one character, so in "<>text>" the first > cannot end the match.',
+        da: '+? matcher så få tegn som muligt, så længe det afsluttende > stadig kan matche. Det skal matche mindst ét tegn, så det første > i "<>text>" kan ikke afslutte matchet.',
       },
     }),
 
@@ -426,7 +426,7 @@ console.log(isValid("123"));`,
         ],
         [
           { en: 'text.search(regex)', da: 'text.search(regex)' },
-          { en: 'The index of the first match, or -1', da: 'Indeksen for det første match, eller -1' },
+          { en: 'The index of the first match, or -1', da: 'Indekset for det første match eller -1' },
         ],
         [
           { en: 'text.split(regex)', da: 'text.split(regex)' },
@@ -468,8 +468,8 @@ console.log(isValid("123"));`,
       ],
       answer: 0,
       explanation: {
-        en: 'matchAll must know that every match is wanted, so a regex without g throws a TypeError.',
-        da: 'matchAll skal vide, at alle matches ønskes, så et regex uden g kaster en TypeError.',
+        en: 'When you pass a regular expression to matchAll(), it must have the g flag. Use /b/g to get an iterator of matches.',
+        da: 'Når du giver matchAll() et regulært udtryk, skal det have flaget g. Brug /b/g for at få en iterator over matchene.',
       },
     }),
 
@@ -519,8 +519,8 @@ console.log(isValid("123"));`,
       slug: 'pattern-entire-value',
       section: 'HTML `pattern`',
       prompt: {
-        en: 'An input has pattern="[A-Z]{2}". The user types AB12. What does the browser do?',
-        da: 'Et inputfelt har pattern="[A-Z]{2}". Brugeren skriver AB12. Hvad gør browseren?',
+        en: 'A text input has pattern="[A-Z]{2}". The user types AB12 and submits the form with validation enabled. What happens?',
+        da: 'Et tekstfelt har pattern="[A-Z]{2}". Brugeren skriver AB12 og indsender formularen med validering slået til. Hvad sker der?',
       },
       options: [
         {

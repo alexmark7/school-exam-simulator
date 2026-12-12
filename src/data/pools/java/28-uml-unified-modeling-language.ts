@@ -123,8 +123,8 @@ export const pool: NotePool = {
       slug: 'visibility-symbols',
       section: 'Class Structure',
       prompt: {
-        en: 'Match each UML visibility symbol with the access it gives.',
-        da: 'Match hvert UML-synlighedssymbol med den adgang, det giver.',
+        en: 'Match each UML visibility symbol to the access it represents when the diagram describes Java code.',
+        da: 'Match hvert UML-symbol med den adgang, det repræsenterer i et diagram over Java-kode.',
       },
       pairs: [
         [{ code: '+' }, { en: 'Public: other classes can use it', da: 'Public: andre klasser kan bruge den' }],
@@ -133,8 +133,8 @@ export const pool: NotePool = {
         [{ code: '~' }, { en: 'Package-private: no modifier, the package can use it', da: 'Package-private: ingen modifikator, pakken kan bruge den' }],
       ],
       explanation: {
-        en: 'The four symbols map to public, private, protected and no modifier. Private fields support encapsulation, while public methods give controlled access.',
-        da: 'De fire symboler svarer til public, private, protected og ingen modifikator. Private felter understøtter encapsulation, mens public metoder giver kontrolleret adgang.',
+        en: '`+` means public, `-` means private, `#` means protected, and `~` means package visibility. In Java, `protected` also allows access from the same package, and a member with no access modifier normally has package access.',
+        da: '`+` betyder public, `-` betyder private, `#` betyder protected, og `~` betyder pakkesynlighed. I Java giver `protected` også adgang fra samme pakke, og et medlem uden adgangsmodifikator har normalt pakkeadgang.',
       },
     }),
     b.single({
@@ -457,8 +457,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    public static void main(String[] args) {\n        Printable p = new Report();\n        p.print();\n        if (!(p instanceof Printable)) throw new AssertionError("type");\n    }\n}\n\ninterface Printable {\n    {{answer}}\n}\n\nclass Report implements Printable {\n    public void print() {\n        System.out.println("Printing report...");\n    }\n}',
       explanation: {
-        en: 'An interface method has no body and ends with a semicolon, and it is public by default, so void print(); is enough. The return type void stays, unlike a constructor, which has none.',
-        da: 'En interface-metode har ingen krop og slutter med et semikolon, og den er public som standard, så void print(); er nok. Returtypen void bliver, i modsætning til en konstruktør, som ingen har.',
+        en: '`void print();` declares the operation without implementing it. In this interface, that declaration is implicitly `public abstract`. `Report` supplies the method body.',
+        da: '`void print();` erklærer operationen uden at implementere den. I dette interface er erklæringen implicit `public abstract`. Selve metoden er implementeret i `Report`.',
       },
     }),
     b.match({
@@ -807,7 +807,7 @@ export const pool: NotePool = {
         da: 'Standard-UML bruger kursiv i klassens navn eller notationen {abstract}. En udfyldt diamant markerer komposition på en relation.',
       },
     }),
-    b.bug({
+    retire(b.bug({
       slug: 'abstract-method-with-body',
       section: 'Abstract Classes and Enums',
       prompt: {
@@ -819,6 +819,28 @@ export const pool: NotePool = {
       explanation: {
         en: 'An abstract method is declared without a body, so it must end with a semicolon. Line 2 gives it a body with return 0, which the compiler rejects; removing abstract would make it an ordinary method.',
         da: 'En abstrakt metode erklæres uden krop, så den skal slutte med et semikolon. Linje 2 giver den en krop med return 0, hvilket compileren afviser; fjernes abstract, bliver den en almindelig metode.',
+      },
+    })),
+    b.bug({
+      slug: 'abstract-method-with-body-in-abstract-class',
+      section: 'Abstract Classes and Enums',
+      prompt: {
+        en: '`Shape` declares `getArea()` for subclasses to implement. Mark the line where the abstract method is incorrectly declared.',
+        da: '`Shape` erklærer `getArea()`, som underklasserne skal implementere. Markér linjen, hvor den abstrakte metode er forkert erklæret.',
+      },
+      code: `abstract class Shape {
+    public abstract double getArea() {
+        return 0;
+    }
+
+    public String getName() {
+        return "shape";
+    }
+}`,
+      line: 2,
+      explanation: {
+        en: '`Shape` can declare an abstract method because the class is abstract. Replace lines 2–4 with `public abstract double getArea();`. Concrete subclasses supply the method body.',
+        da: '`Shape` kan erklære en abstrakt metode, fordi klassen selv er abstrakt. Erstat linje 2–4 med `public abstract double getArea();`. Konkrete underklasser leverer metodens krop.',
       },
     }),
     b.single({

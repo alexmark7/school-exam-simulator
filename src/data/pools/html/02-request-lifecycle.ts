@@ -35,8 +35,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The browser must find the server and establish a connection before it can send the request. Only then can the response arrive.',
-        da: 'Browseren skal finde serveren og oprette en forbindelse, før den kan sende requesten. Først derefter kan svaret ankomme.',
+        en: 'The browser locates the server and opens or reuses a connection. It sends the HTTP request over that connection and then receives the response.',
+        da: 'Browseren finder serveren og opretter eller genbruger en forbindelse. Den sender HTTP-anmodningen over forbindelsen og modtager derefter svaret.',
       },
     }),
     b.single({
@@ -250,23 +250,23 @@ export const pool: NotePool = {
         [{ en: 'body', da: 'body' }, 1],
       ],
       explanation: {
-        en: 'The scheme, hostname, and path make up the URL. The server’s status, headers, and body form the HTTP response.',
-        da: 'Scheme, hostname og sti udgør URL’en. Serverens status, headere og body udgør HTTP-svaret.',
+        en: 'The scheme, hostname and path belong to the URL. The HTTP response contains a status and headers. It can also contain a body.',
+        da: 'Skemaet, værtsnavnet og stien hører til URL’en. HTTP-svaret indeholder en status og svarheadere. Det kan også indeholde en body.',
       },
     }),
     b.bug({
       slug: 'wrong-host-header',
       section: 'Sending a Request',
       prompt: {
-        en: 'The request should tell the server which host it is for, but the Host header repeats the path. Mark the line with the bug.',
-        da: 'Requesten skal fortælle serveren, hvilket host den gælder, men Host-headeren gentager stien. Markér linjen med fejlen.',
+        en: 'This HTTP/1.1 request should retrieve /about.html from example.com. Mark the line with the bug.',
+        da: 'Denne HTTP/1.1-anmodning skal hente /about.html fra example.com. Markér linjen med fejlen.',
       },
       code: 'GET /about.html HTTP/1.1\nHost: /about.html\nAccept: text/html',
       line: 2,
       language: 'html',
       explanation: {
-        en: 'Host names the host being requested, here example.com, not the request target. Line 2 puts the path where the hostname belongs.',
-        da: 'Host angiver det host, der bliver anmodet om, her example.com, ikke request-targetet. Linje 2 sætter stien, hvor hostnamet skal stå.',
+        en: 'Line 2 should read Host: example.com. The path /about.html belongs in the request line after GET.',
+        da: 'Linje 2 skal være Host: example.com. Stien /about.html hører til på anmodningens første linje efter GET.',
       },
     }),
 
@@ -340,8 +340,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'Images, stylesheets, fonts, and scripts can each cause another request; a page is normally assembled from several resources. The HTML already arrived, and a cached DNS answer avoids a lookup rather than requesting a resource.',
-        da: 'Billeder, stylesheets, fonte og scripts kan hver især forårsage en ekstra request; en side bliver normalt samlet af flere ressourcer. HTML’en er allerede ankommet, og et cachet DNS-svar undgår et opslag i stedet for at anmode om en ressource.',
+        en: 'The browser can make separate requests for images, stylesheets and scripts referenced by the page. A cached DNS answer can save a lookup; it does not fetch another page resource.',
+        da: 'Browseren kan sende separate anmodninger efter billeder, stylesheets og scripts, som siden henviser til. Et DNS-svar i cachen kan spare et opslag; det henter ingen ekstra sideressource.',
       },
     }),
     b.single({

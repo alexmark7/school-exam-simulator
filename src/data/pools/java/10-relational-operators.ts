@@ -64,8 +64,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Relational operators also compare decimal types. 19.99 is less than 20.0, so price < budget is true. price > budget, price >= budget and budget <= price all require price to be at least as large as budget, which it is not.',
-        da: 'Relationsoperatorer sammenligner også kommataltyper. 19.99 er mindre end 20.0, så price < budget er sand. price > budget, price >= budget og budget <= price kræver alle, at price mindst er lige så stor som budget, hvilket den ikke er.',
+        en: '`price < budget` is true because `19.99` is less than `20.0`. Both `price >= budget` and `budget <= price` require the price to meet or exceed the budget. `price > budget` requires it to exceed the budget.',
+        da: '`price < budget` er sandt, fordi `19.99` er mindre end `20.0`. Både `price >= budget` og `budget <= price` kræver, at prisen mindst svarer til budgettet. `price > budget` kræver, at prisen er højere.',
       },
     }),
     b.output({
@@ -166,17 +166,17 @@ export const pool: NotePool = {
       slug: 'declare-too-fast-strict-comparison',
       section: 'Operators',
       prompt: {
-        en: 'Declare a boolean variable named tooFast that is true when speed is greater than limit. Use the explicit type boolean and one comparison with a strict operator (> or <), and leave the variable open for a new value.',
-        da: 'Deklarér en boolean-variabel med navnet tooFast, som er true, når speed er større end limit. Brug den eksplicitte type boolean og én sammenligning med en streng operator (> eller <), og lad variablen være åben for en ny værdi.',
+        en: 'Declare and initialize a reassignable `boolean` named `tooFast` in one statement. Use `speed > limit` or `limit < speed` directly as its initializer.',
+        da: 'Deklarér og initialisér en `boolean` med navnet `tooFast` i én sætning, så den kan tildeles en ny værdi senere. Brug `speed > limit` eller `limit < speed` direkte som startværdi.',
       },
       code: 'static boolean checkSpeed(int speed, int limit) {\n{{answer}}\n    return tooFast;\n}',
       expected: 'boolean tooFast = speed > limit;',
       alternatives: ['boolean tooFast = limit < speed;'],
       codeCheck:
-        'public class Main {\n    static boolean checkSpeed(int speed, int limit) {\n        {{answer}}\n        boolean result = tooFast;\n        tooFast = false;\n        if (tooFast) throw new AssertionError("not a variable");\n        return result;\n    }\n\n    public static void main(String[] args) {\n        if (!checkSpeed(60, 50)) throw new AssertionError("60 is over 50");\n        if (checkSpeed(50, 50)) throw new AssertionError("equal is not over");\n        if (checkSpeed(40, 50)) throw new AssertionError("40 is not over 50");\n    }\n}',
+        'public class Main {\n    static boolean checkSpeed(int speed, int limit) {\n        {{answer}}\n        boolean result = tooFast;\n        tooFast = false;\n        if (tooFast) throw new AssertionError("not a variable");\n        return result;\n    }\n\n    public static void main(String[] args) {\n        if (!checkSpeed(60, 50)) throw new AssertionError("60 is over 50");\n        if (checkSpeed(50, 50)) throw new AssertionError("equal is not over");\n        if (checkSpeed(40, 50)) throw new AssertionError("40 is not over 50");\n        if (checkSpeed(51, 55)) throw new AssertionError("51 is not over 55");\n        if (!checkSpeed(56, 55)) throw new AssertionError("56 is over 55");\n    }\n}',
       explanation: {
         en: 'The declaration needs the type boolean, the name tooFast and one strict comparison, such as speed > limit. The strict operator keeps equal values from counting as too fast. The variable is not final, because it must be possible to reassign it later.',
-        da: 'Deklarationen kræver typen boolean, navnet tooFast og én streng sammenligning, som speed > limit. Den strenge operator gør, at ens værdier ikke tæller som for hurtige. Variablen er ikke final, fordi den skal kunne tildeles en ny værdi senere.',
+        da: 'Deklarationen bruger typen `boolean`, navnet `tooFast` og sammenligningen `speed > limit` eller `limit < speed`. Begge sammenligninger giver `false`, når værdierne er ens. Uden `final` kan variablen tildeles en ny værdi.',
       },
     }),
     retire(b.typed({
@@ -209,8 +209,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static boolean canAfford(double price, double budget) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (!canAfford(80.0, 100.0)) throw new AssertionError("budget covers the price");\n        if (canAfford(100.0, 80.0)) throw new AssertionError("budget is too small");\n        if (!canAfford(75.5, 75.5)) throw new AssertionError("equal should pass");\n    }\n}',
       explanation: {
-        en: 'The budget is the value that must be large enough, so budget >= price states the rule, and price <= budget states the same rule in the other direction. Both directions are correct, because the comparison is symmetric, and both include the case where the two values are equal.',
-        da: 'Budgettet er den værdi, der skal være stor nok, så budget >= price formulerer reglen, og price <= budget formulerer den samme regel i modsat retning. Begge retninger er korrekte, fordi sammenligningen er symmetrisk, og begge medtager det tilfælde, hvor de to værdier er ens.',
+        en: 'budget >= price checks that the budget covers the price. If you swap the two operands, also swap >= for <=: price <= budget means the same thing. Both include equal values.',
+        da: 'budget >= price tjekker, om budgettet dækker prisen. Hvis du bytter om på værdierne, skal du også skifte >= til <=: price <= budget betyder det samme. Begge giver true, når værdierne er ens.',
       },
     }),
     b.multi({

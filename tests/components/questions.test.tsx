@@ -14,6 +14,7 @@ import {
   type QuestionRendererProps,
 } from '../../src/components/questions/renderer-registry';
 import { MaterialView } from '../../src/components/questions/CodeBlock';
+import { pool as htmlListsPool } from '../../src/data/pools/html/08-lists';
 import { pool as jsDomPool } from '../../src/data/pools/js/22-dom';
 import {
   annotationFixture,
@@ -198,6 +199,14 @@ describe('multi-select rendering', () => {
 });
 
 describe('matrix rendering', () => {
+  it('formats inline HTML code in the visible row and its accessible name', () => {
+    const question = htmlListsPool.questions.find(({ id }) => id.endsWith('.numbering-attributes'))!;
+    const { container } = renderQuestion(question);
+
+    expect(container.querySelector('.matrix-row code')).toHaveTextContent('start="3"');
+    expect(screen.getByRole('group', { name: /start="3"/ })).toHaveAccessibleName(expect.not.stringContaining('`'));
+  });
+
   it('uses shared True/False columns without changing the saved values from practice pools', async () => {
     const matrix = { ...matrixQ, columns: ['True', 'False'] };
     const rendered = renderQuestion(matrix);
@@ -419,7 +428,31 @@ describe('strict exam mode leaks nothing before submission', () => {
 });
 
 describe('review mode feedback from QuestionGradeResult', () => {
-  it('marks matrix rows, reveals ungraded rows, and shows points, explanation, and provenance', () => {
+  it('keeps the WEB1 return statement intact in the Danish answer summary', () => {
+    const question = findWeb1Question('web1.p09.q03.v2', 'code-annotation');
+    const answer = correctAnswerFor(question);
+    const feedback = gradeQuestion(question, answer);
+    const { container } = renderQuestion(question, { answer, mode: 'review', feedback });
+
+    expect(container.querySelectorAll('.annotation-target')).toHaveLength(5);
+    expect(container.querySelector('.review-facts dd [lang="da"]')).toHaveTextContent('return x; → Return-sætning');
+  });
+
+  it('keeps submitted choices visible but prevents selecting another answer in review', async () => {
+    const answer = 'opt-reusable';
+    const rendered = renderQuestion(singleQ, { answer, mode: 'review', feedback: gradeQuestion(singleQ, answer) });
+    const radios = screen.getAllByRole('radio');
+    const submitted = radios.find((radio) => (radio as HTMLInputElement).checked);
+    const other = radios.find((radio) => radio !== submitted)!;
+
+    expect(submitted).toBeChecked();
+    expect(other).toBeDisabled();
+    await rendered.user.click(other);
+    expect(submitted).toBeChecked();
+    expect(rendered.onChangeSpy).not.toHaveBeenCalled();
+  });
+
+  it('shows scores and explanations without exposing source or provenance', () => {
     const answer = {
       'row-email-format': 'true',
       'row-age-above-65': 'true',
@@ -435,7 +468,8 @@ describe('review mode feedback from QuestionGradeResult', () => {
     expect(screen.getByText('Accepted answer')).toBeInTheDocument();
     expect(screen.getByText('Your answer')).toBeInTheDocument();
     expect(screen.getByText(/browser checks the format/)).toBeInTheDocument();
-    expect(screen.getByText(/First Name source is missing/)).toBeInTheDocument();
+    expect(screen.queryByText('Source', { exact: true })).not.toBeInTheDocument();
+    expect(screen.queryByText(/First Name source is missing/)).not.toBeInTheDocument();
 
     // The row label legitimately appears twice in review mode: once as the
     // matrix row legend and once in the AnswerReview summary. Scope these
@@ -525,7 +559,8 @@ describe('review mode feedback from QuestionGradeResult', () => {
     const accepted = review.querySelector('.accepted-list') as HTMLElement;
     expect(within(review).getByText('Example solution')).toBeInTheDocument();
     expect(within(review).queryByText('Accepted answer')).not.toBeInTheDocument();
-    expect(within(accepted).getByText(/document\.querySelector\("#title"\)/)).toBeInTheDocument();
+    expect(accepted.querySelector('pre code')).toHaveTextContent('document.querySelector("#title")');
+    expect(accepted.querySelector('[class*="syntax-"]')).toBeInTheDocument();
   });
 });
 

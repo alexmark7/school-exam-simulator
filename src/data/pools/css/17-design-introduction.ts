@@ -97,7 +97,7 @@ export const pool: NotePool = {
       ],
       explanation: {
         en: 'Size and weight, spacing, contrast, and position and alignment all help show which elements are most important.',
-        da: 'Noten nævner størrelse og vægt, mellemrum, kontrast samt placering og justering som de værktøjer, der gør hierarkiet synligt; sidste række benægter én af dem.',
+        da: 'Størrelse og vægt, mellemrum, kontrast samt placering og justering hjælper alle med at vise, hvilke elementer der er vigtigst.',
       },
     }),
     b.match({
@@ -505,8 +505,8 @@ export const pool: NotePool = {
       slug: 'visible-results',
       section: 'Consistency and Feedback',
       prompt: {
-        en: "A user clicks 'Export'. Which outcomes give the user visible feedback? Select all that apply.",
-        da: "En bruger klikker på 'Eksportér'. Hvilke udfald giver brugeren en synlig tilbagemelding? Vælg alle, der passer.",
+        en: 'A user selects a row or exports a file. Which outcomes visibly acknowledge the selection or show the export status? Select all that apply.',
+        da: 'En bruger vælger en række eller eksporterer en fil. Hvilke udfald viser, at rækken er valgt, eller hvor langt eksporten er nået? Vælg alle, der passer.',
       },
       options: [
         {
@@ -528,8 +528,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'An action needs a visible result such as a changed selection, a loading message or a confirmation; a silent success explains nothing about what happened.',
-        da: 'En handling kræver et synligt resultat som et ændret valg, en besked om, at der arbejdes, eller en bekræftelse; en lydløs succes forklarer intet om, hvad der skete.',
+        en: 'A change to the selected row confirms the selection. A loading message shows the export is in progress, and a confirmation shows it is complete.',
+        da: 'Når den valgte række skifter udseende, bekræfter det valget. En statusbesked viser, at eksporten er i gang, og en bekræftelse viser, at den er færdig.',
       },
     }),
     b.single({

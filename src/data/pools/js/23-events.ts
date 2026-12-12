@@ -24,8 +24,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Pass the function itself; greet() calls it at once and registers its return value instead.',
-        da: 'Giv funktionen selv med; greet() kalder den med det samme og registrerer dens returværdi i stedet.',
+        en: 'Pass `greet` without parentheses so the browser can call it on a click. `greet()` runs immediately and returns `undefined`, so it adds no listener.',
+        da: 'Giv `greet` uden parenteser, så browseren kan kalde funktionen ved et klik. `greet()` kører straks og returnerer `undefined`, så der tilføjes ingen lytter.',
       },
     }),
     b.bug({
@@ -77,8 +77,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'addEventListener stacks listeners; the onclick property holds only one handler and replaces it, and the options are optional.',
-        da: 'addEventListener stabler lyttere; onclick-egenskaben rummer kun én handler og udskifter den, og indstillingerne er valgfrie.',
+        en: '`addEventListener()` can add several different listeners for a click. Assigning to `onclick` replaces that property’s handler. The options argument is optional.',
+        da: '`addEventListener()` kan tilføje flere forskellige lyttere til et klik. En tildeling til `onclick` erstatter funktionen i den egenskab. Argumentet med indstillinger kan udelades.',
       },
     }),
 
@@ -87,8 +87,8 @@ export const pool: NotePool = {
       slug: 'event-object-fields',
       section: 'The event object',
       prompt: {
-        en: 'After the button is clicked.',
-        da: 'Efter at der er klikket på knappen.',
+        en: 'The user clicks the button once.',
+        da: 'Brugeren klikker én gang på knappen.',
       },
       code: '// button: an existing button element\nbutton.addEventListener("click", (event) => {\n    console.log(event.type);\n    console.log(event.currentTarget === button);\n});',
       run: false,
@@ -216,7 +216,7 @@ export const pool: NotePool = {
     }),
 
     // Event delegation
-    b.output({
+    { ...b.output({
       slug: 'delegated-click',
       section: 'Event delegation',
       prompt: {
@@ -230,6 +230,45 @@ export const pool: NotePool = {
       explanation: {
         en: 'One listener on the ul handles clicks from all its buttons; closest() finds the button even when inner content was clicked, and dataset.name reads data-name.',
         da: 'Én lytter på ul håndterer klik fra alle dens knapper; closest() finder knappen, selv om der blev klikket på indhold inde i den, og dataset.name læser data-name.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'delegated-click-on-list',
+      section: 'Event delegation',
+      prompt: {
+        en: 'What is logged when the user clicks Select Book?',
+        da: 'Hvad bliver logget, når brugeren klikker på Select Book?',
+      },
+      language: 'html',
+      code: `<ul id="items">
+    <li>
+        <button data-name="Book">Select Book</button>
+    </li>
+    <li>
+        <button data-name="Pen">Select Pen</button>
+    </li>
+</ul>
+
+<script>
+    const list = document.querySelector("#items");
+
+    list.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const button = event.target.closest("button[data-name]");
+        if (!button || !list.contains(button)) return;
+        console.log(button.dataset.name);
+    });
+</script>`,
+      options: [
+        { en: 'Book', da: 'Book' },
+        { en: 'Pen', da: 'Pen' },
+        { en: 'Select Book', da: 'Select Book' },
+        { en: 'button', da: 'button' },
+      ],
+      answer: 0,
+      explanation: {
+        en: 'The click bubbles to the list. `closest()` finds the clicked button, and `dataset.name` reads its `data-name` attribute, which contains `Book`.',
+        da: 'Klikhændelsen bobler op til listen. `closest()` finder knappen, og `dataset.name` læser dens `data-name`-attribut, som indeholder `Book`.',
       },
     }),
     b.single({
@@ -438,7 +477,7 @@ export const pool: NotePool = {
         da: 'focusin bobler, når et felt får fokus, og focusout bobler, når det mister fokus. focus og blur bobler ikke. En lytter på formularen kan i stedet opfange dem i opsamlingsfasen.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'enter-key-check',
       section: 'Input, keyboard, and pointer events',
       prompt: {
@@ -456,6 +495,25 @@ export const pool: NotePool = {
       explanation: {
         en: 'keydown exposes the key through event.key, and Enter arrives as the string "Enter".',
         da: 'keydown viser tasten gennem event.key, og Enter kommer som strengen "Enter".',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'enter-key-check-condition',
+      section: 'Input, keyboard, and pointer events',
+      prompt: {
+        en: 'Complete the condition so the search runs when the user presses Enter.',
+        da: 'Fuldfør betingelsen, så søgningen kører, når brugeren trykker Enter.',
+      },
+      code: `field.addEventListener("keydown", (event) => {
+    if ({{condition}}) {
+        runSearch();
+    }
+});`,
+      tokens: ['event.key === "Enter"', 'event.type === "Enter"', 'event.enter', 'event.key === 13'],
+      answers: { condition: 0 },
+      explanation: {
+        en: '`event.key` names the key that was pressed. Enter produces the string `"Enter"`. `event.type` identifies the kind of event, which is `"keydown"` here.',
+        da: '`event.key` angiver den tast, der blev trykket på. Enter giver strengen `"Enter"`. `event.type` angiver hændelsestypen, som her er `"keydown"`.',
       },
     }),
 

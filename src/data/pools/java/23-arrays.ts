@@ -302,8 +302,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {10, 20, 30, 40, 50};\n        int total = 0;\n        for (int i = 0; {{answer}}; i++) {\n            total += numbers[i];\n        }\n        if (total != 150) throw new AssertionError("total: " + total);\n    }\n}',
       explanation: {
-        en: 'Valid indexes run from 0 to length − 1, so the condition is `i < numbers.length`. With `<=` the last round would read numbers[5], which is out of bounds.',
-        da: 'Gyldige indekser løber fra 0 til length − 1, så betingelsen er `i < numbers.length`. Med `<=` ville den sidste runde læse numbers[5], som er uden for grænserne.',
+        en: '`i < numbers.length` stops before the first invalid index. `i <= numbers.length - 1` is equivalent. Using `i <= numbers.length` would also try `numbers[5]` in this example, but the last valid index is `4`.',
+        da: '`i < numbers.length` stopper før det første ugyldige indeks. `i <= numbers.length - 1` giver samme resultat. Med `i <= numbers.length` ville koden også forsøge at læse `numbers[5]`, men det sidste gyldige indeks her er `4`.',
       },
     }),
 
@@ -458,8 +458,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An array holds one element type, so a `String[]` cannot hold grades and an `int[]` cannot hold a name. The name and the grades go in separate arrays (or, later, in a record or an ArrayList of objects). An `Object[]` can hold all of them, but then the element type is `Object`, and every value has to be cast back before it is used.',
-        da: 'Et array har én elementtype, så et `String[]` ikke kan rumme karakterer, og et `int[]` ikke kan rumme et navn. Navnet og karaktererne lægges i to forskellige arrays (eller senere i en record eller en ArrayList af objekter). Et `Object[]` kan rumme alle værdier, men så er elementtypen `Object`, og hver værdi skal castes tilbage, før den bruges.',
+        en: 'A `String[]` holds text and an `int[]` holds integers. Keep the name as a `String` and the grades in an `int[]`, or put both in a record. An `Object[]` can hold a name and boxed grades, but reading an element gives you the type `Object`.',
+        da: 'Et `String[]` indeholder tekst, og et `int[]` indeholder heltal. Gem navnet som en `String` og karaktererne i et `int[]`, eller læg begge dele i en record. Et `Object[]` kan indeholde et navn og karakterer pakket som `Integer`, men når du læser et element, har det typen `Object`.',
       },
     }),
 
@@ -531,7 +531,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'The total starts at 0 and grows by each price as the loop runs through all of them: 19.50 + 25.50 + 12.75 = 57.75. The loop variable price is a new value each round, not one that overwrites the total.',
-        da: 'Totalen starter på 0 og vokser med hver pris, efterhånden som løkken løber gennem dem alle: 19,50 + 25,50 + 12,75 = 57,75. Løkkevariablen price er en ny værdi hver runde, ikke en, der overskriver totalen.',
+        da: 'Totalen starter på 0. Løkken lægger hver pris til: 19,50 + 25,50 + 12,75 = 57,75. Java udskriver `57.75` med punktum.',
       },
     }),
     b.output({
@@ -640,8 +640,8 @@ export const pool: NotePool = {
       slug: 'for-vs-foreach-next-element',
       section: 'Enhanced For-Loop / For-Each',
       prompt: {
-        en: 'Which loop fits each job? Think about which element the job needs besides the current one.',
-        da: 'Hvilken løkke passer til hver opgave? Tænk på, hvilket element opgaven har brug for ud over det aktuelle.',
+        en: 'Which loop fits each job best without keeping a separate index or storing an earlier element? When comparing with the next element, skip the last position.',
+        da: 'Hvilken løkke passer bedst til hver opgave uden at gemme et separat indeks eller et tidligere element? Spring den sidste position over, når du sammenligner med det næste element.',
       },
       rows: [
         [{ en: 'Only the values are needed, not their indexes.', da: 'Kun værdierne skal bruges, ikke deres indekser.' }, 0],
@@ -661,8 +661,8 @@ export const pool: NotePool = {
         { en: 'Regular `for` loop', da: 'Almindelig `for`-løkke' },
       ],
       explanation: {
-        en: 'For-each fits when only the values matter: reading, sums and counts. A regular for loop is needed to modify elements, to go backwards, or to find the element that follows the current one. Comparing each element with the one before it is also possible in a for-each loop, if you remember the previous value.',
-        da: 'For-each passer, når kun værdierne betyder noget: læsning, summer og optælling. En almindelig for-løkke skal bruges til at ændre elementer, gå baglæns, eller til at finde det element, der følger det aktuelle. At sammenligne hvert element med det foregående kan også lade sig gøre i en for-each-løkke, hvis du husker den forrige værdi.',
+        en: 'Use for-each when you only need the values. A regular `for` loop gives you an index to replace an element, move backwards, or read the element that follows it from `array[i + 1]`. A for-each loop can also compare neighbours if it saves the previous value.',
+        da: 'Brug for-each, når du kun skal bruge værdierne. En almindelig `for`-løkke giver et indeks, som du kan bruge til at erstatte et element, gå baglæns eller læse det næste element med `array[i + 1]`. En for-each-løkke kan også sammenligne naboer, hvis den gemmer den foregående værdi.',
       },
     }),
     b.annotate({
@@ -755,8 +755,8 @@ export const pool: NotePool = {
       slug: 'direct-print-hash-code',
       section: 'Printing Arrays',
       prompt: {
-        en: 'What does printing an array variable directly print?',
-        da: 'Hvad udskriver det at udskrive en array-variabel direkte?',
+        en: 'What does this call to `println()` print?',
+        da: 'Hvad udskriver dette kald til `println()`?',
       },
       code: 'int[] numbers = {1, 2, 3, 4, 5};\n\nSystem.out.println(numbers);',
       options: [
@@ -767,8 +767,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Printing the array variable directly does not show the contents — you get the internal type and a hexadecimal hash code, something like [I@1b6d3586. To print the values nicely, use Arrays.toString(numbers).',
-        da: 'Udskriver man array-variablen direkte, vises indholdet ikke — man får den interne type og en hashkode i hexadecimal form, noget som [I@1b6d3586. Skal værdierne udskrives pænt, bruges Arrays.toString(numbers).',
+        en: 'For this `int[]`, `println()` shows a type identifier and a hexadecimal hash code, such as `[I@1b6d3586`. Use `Arrays.toString(numbers)` to display the elements.',
+        da: 'For dette `int[]` viser `println()` en typebetegnelse og en hashkode i hexadecimal form, f.eks. `[I@1b6d3586`. Brug `Arrays.toString(numbers)` for at vise elementerne.',
       },
     }),
     b.output({
@@ -779,7 +779,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Arrays.toString(numbers) formats the whole array as one String: the elements in square brackets, separated by ", ". In a real program the class needs `import java.util.Arrays;`.',
-        da: 'Arrays.toString(numbers) formaterer hele arrayet som én streng: elementerne i klammer, adskilt af ", ". I et rigtigt program skal klassen have `import java.util.Arrays;`.',
+        da: '`Arrays.toString(numbers)` samler alle elementerne i én streng med kantede parenteser og komma mellem værdierne. Importér `java.util.Arrays` for at bruge det korte klassenavn.',
       },
     }),
     b.typed({

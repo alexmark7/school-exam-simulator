@@ -206,7 +206,7 @@ export const pool: NotePool = {
     }),
 
     // Fluid images and video
-    b.multi({
+    { ...b.multi({
       slug: 'fluid-media-rules',
       section: 'Fluid images and video',
       prompt: {
@@ -237,6 +237,39 @@ export const pool: NotePool = {
       explanation: {
         en: '`max-width` allows shrinking without forcing enlargement, `height: auto` keeps the ratio, and `display: block` removes the inline baseline gap. A small image is not enlarged by `max-width` alone, so the last statement is wrong.',
         da: '`max-width` tillader krympning uden at tvinge forstørrelse, `height: auto` bevarer forholdet, og `display: block` fjerner inline-baselineafstanden. Et lille billede forstørres ikke af `max-width` alene, så det sidste udsagn er forkert.',
+      },
+    }), retired: true },
+    b.multi({
+      slug: 'fluid-media-rules-v2',
+      section: 'Fluid images and video',
+      prompt: {
+        en: 'These declarations size images and video. Which statements about them are true? Select all that apply.',
+        da: 'Disse deklarationer styrer størrelsen af billeder og video. Hvilke udsagn om dem er sande? Vælg alle, der passer.',
+      },
+      code: 'img,\nvideo {\n    display: block;\n    max-width: 100%;\n    height: auto;\n}',
+      language: 'css',
+      options: [
+        {
+          en: '`max-width: 100%` allows a large image to shrink to fit its container.',
+          da: '`max-width: 100%` lader et stort billede krympe til sin container.',
+        },
+        {
+          en: '`height: auto` preserves the intrinsic aspect ratio when the width changes.',
+          da: '`height: auto` bevarer det indbyggede højde-bredde-forhold, når bredden ændres.',
+        },
+        {
+          en: '`display: block` removes the baseline space that appears below inline images.',
+          da: '`display: block` fjerner den baseline-plads, der vises under inline-billeder.',
+        },
+        {
+          en: '`max-width: 100%` forces a small image to fill its container.',
+          da: '`max-width: 100%` tvinger et lille billede til at fylde sin container.',
+        },
+      ],
+      answers: [0, 1, 2],
+      explanation: {
+        en: '`max-width: 100%` allows large media to shrink but does not force a small image to fill the container — that would need `width: 100%`. `height: auto` keeps the ratio, and `display: block` removes the inline baseline gap.',
+        da: '`max-width: 100%` lader store medier krympe, men tvinger ikke et lille billede til at fylde containeren — det kræver `width: 100%`. `height: auto` bevarer forholdet, og `display: block` fjerner inline-baselineafstanden.',
       },
     }),
     b.match({

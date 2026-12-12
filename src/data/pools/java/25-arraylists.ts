@@ -63,7 +63,7 @@ export const pool: NotePool = {
         '{{answer}}\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ArrayList<String> names = new ArrayList<>();\n        names.add("Ada");\n        if (!names.get(0).equals("Ada")) throw new AssertionError("ArrayList not usable");\n    }\n}',
       explanation: {
         en: 'This class uses the short name ArrayList, so add the import for java.util.ArrayList. Classes from java.lang, classes in the current package and fully qualified names need no import. In a compact source file (Java 25+) the public top-level classes of java.base are imported implicitly.',
-        da: 'Klassen bruger det korte navn `ArrayList`. Importér derfor `java.util.ArrayList`. Klasses fra java.lang, klasser i den nuværende pakke og fuldt kvalificerede navne kræver ingen import. I en kompakt kildefil (Java 25+) importeres de offentlige klasser på øverste niveau fra java.base automatisk.',
+        da: 'Klassen bruger det korte navn `ArrayList`. Importér derfor `java.util.ArrayList`. Klasser fra `java.lang`, klasser i den nuværende pakke og fuldt kvalificerede navne kræver ingen import. I en kompakt kildefil (Java 25+) importeres de offentlige klasser på øverste niveau fra `java.base` automatisk.',
       },
     }),
 
@@ -72,8 +72,8 @@ export const pool: NotePool = {
       slug: 'declare-string-list',
       section: 'Creating an ArrayList',
       prompt: {
-        en: 'Write the declaration that creates an empty ArrayList able to hold String values. The variable must be called names.',
-        da: 'Skriv erklæringen, der opretter en tom ArrayList til String-værdier. Variablen skal hedde names.',
+        en: 'Declare a variable named `names` with the explicit type `ArrayList<String>` and initialize it to an empty list.',
+        da: 'Erklær variablen `names` med den eksplicitte type `ArrayList<String>`, og initialisér den med en tom liste.',
       },
       code: '{{answer}}\n// names is now an empty ArrayList<String>',
       expected: 'ArrayList<String> names = new ArrayList<>();',
@@ -297,8 +297,8 @@ export const pool: NotePool = {
       slug: 'set-not-add',
       section: 'Replacing Elements — `set()`',
       prompt: {
-        en: 'The code should replace the element at index 1 with "Milk", but the cart ends with three elements: [Bread, Milk, Eggs]. Mark the buggy line.',
-        da: 'Koden skal erstatte elementet på indeks 1 med "Milk", men kurven ender med tre elementer: [Bread, Milk, Eggs]. Markér linjen med fejlen.',
+        en: 'The code should replace `Eggs` at index 1 with `Milk`, leaving `[Bread, Milk]`. It produces `[Bread, Milk, Eggs]`. Mark the line with the bug.',
+        da: 'Koden skal erstatte `Eggs` på indeks 1 med `Milk`, så listen bliver `[Bread, Milk]`. Den giver `[Bread, Milk, Eggs]`. Markér linjen med fejlen.',
       },
       code: 'ArrayList<String> cart = new ArrayList<>();\ncart.add("Bread");\ncart.add("Eggs");\ncart.add(1, "Milk");',
       line: 4,
@@ -477,8 +477,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'contains(name) is true when the name exists, so the condition is negated with !. indexOf(name) > 0 rejects new names (-1) and lets through duplicates at positions 1 and higher, and get() takes an index as its argument, not a name.',
-        da: 'contains(name) er true, når navnet findes, så betingelsen negeres med !. indexOf(name) > 0 afviser nye navne (-1) og lader dubletter på indeks 1 og derover slippe igennem, og get() tager et indeks som argument, ikke et navn.',
+        en: '`!usernames.contains(name)` is true only for a new name. `indexOf(name) > 0` skips new names (`-1`) and the name at index 0, but lets duplicates at higher indexes through. `get()` takes an integer index.',
+        da: '`!usernames.contains(name)` er kun `true` ved et nyt navn. `indexOf(name) > 0` springer nye navne (`-1`) og navnet på indeks 0 over, men tillader dubletter på højere indekser. `get()` tager et heltalsindeks.',
       },
     }),
 
@@ -519,8 +519,8 @@ export const pool: NotePool = {
       slug: 'method-purposes',
       section: 'Common ArrayList Methods',
       prompt: {
-        en: 'Match each call with what it does to the list fruits.',
-        da: 'Match hvert kald med, hvad det gør ved listen fruits.',
+        en: 'Match each call with what it does to the list `fruits`. Assume the given indexes are valid.',
+        da: 'Match hvert kald med, hvad det gør ved listen `fruits`. Antag, at de viste indekser er gyldige.',
       },
       pairs: [
         [{ code: 'fruits.add("Kiwi")' }, { en: 'Adds Kiwi at the end of the list', da: 'Tilføjer Kiwi til sidst i listen' }],
@@ -538,8 +538,8 @@ export const pool: NotePool = {
       slug: 'changes-vs-reads',
       section: 'Common ArrayList Methods',
       prompt: {
-        en: 'Sort each call by whether it changes the list or only reads from it.',
-        da: 'Sortér hvert kald efter, om det ændrer listen eller kun læser fra den.',
+        en: 'Sort each call by whether it changes the list or only reads from it. Before each call, `fruits` contains `"Apple"`, `"Banana"` and `"Pear"` in that order.',
+        da: 'Sortér hvert kald efter, om det ændrer listen eller kun læser fra den. Før hvert kald indeholder `fruits` værdierne `"Apple"`, `"Banana"` og `"Pear"` i den rækkefølge.',
       },
       categories: [
         { en: 'Changes the list', da: 'Ændrer listen' },

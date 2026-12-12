@@ -117,8 +117,8 @@ public class Main {
       section: 'Fields (Instance Variables)',
       topics: S10,
       prompt: {
-        en: 'Two separate Item objects are created as shown. What does b.getStock() return?',
-        da: 'To adskilte Item-objekter oprettes som vist. Hvad returnerer b.getStock()?',
+        en: '`Item` has an `int` instance field called `stock` that starts at its default value. What does `b.getStock()` return?',
+        da: '`Item` har instansfeltet `stock` af typen `int`, som starter med sin standardværdi. Hvad returnerer `b.getStock()`?',
       },
       code: `Item a = new Item();
 a.setStock(3);
@@ -158,8 +158,8 @@ Item b = new Item();`,
         [{ en: 'private double radius;', da: 'private double radius;' }, 1],
       ],
       explanation: {
-        en: 'Members without static belong to each object; every object has its own copy. static members exist once for the whole class and are shared by all objects.',
-        da: 'Medlemmer uden static hører til hvert objekt; alle objekter har deres egen kopi. static-medlemmer findes kun én gang for hele klassen og deles af alle objekter.',
+        en: 'Each object has its own value for an instance field and can call an instance method on itself. A `static` field is shared by the class, and a `static` method can be called without an object.',
+        da: 'Hvert objekt har sin egen værdi for et instansfelt, og en instansmetode kaldes på et objekt. Et `static` felt deles af klassen, og en `static` metode kan kaldes uden et objekt.',
       },
     }),
     b.output({
@@ -301,8 +301,8 @@ public class Main {
       ],
       answer: 0,
       explanation: {
-        en: 'A copy constructor takes an object of the same class and initialises the new object from its fields. other keeps its values; the result is a second, independent object.',
-        da: 'En kopi-konstruktør tager et objekt af samme klasse og initialiserer det nye objekt ud fra dets felter. other beholder sine værdier; resultatet er et andet, uafhængigt objekt.',
+        en: 'This copy constructor copies the two `int` values from `other` into the new rectangle. The two objects are separate: changing one rectangle’s width or height does not change the other.',
+        da: 'Denne kopikonstruktør kopierer de to `int`-værdier fra `other` til det nye rektangel. Objekterne er adskilte: En ændring af det ene rektangels bredde eller højde ændrer ikke det andet.',
       },
     }),
     { ...b.matrix({
@@ -549,8 +549,8 @@ public class Main {
       section: 'Constructor Chaining — `this()`',
       topics: S11,
       prompt: {
-        en: 'In this class, what do the two marked statements do?',
-        da: 'I denne klasse, hvad gør de to markerede sætninger?',
+        en: 'What do `this("Unknown", 0);` and `this.name = name;` do in this class?',
+        da: 'Hvad gør `this("Unknown", 0);` og `this.name = name;` i denne klasse?',
       },
       code: `public class Person {
     private String name;
@@ -1102,8 +1102,8 @@ public class Main {
       ],
       answer: 0,
       explanation: {
-        en: 'Printing an object automatically calls toString(). The inherited default returns the class name, an @ and a hash-like value, not the fields.',
-        da: 'At udskrive et objekt kalder automatisk toString(). Den nedarvede standardversion returnerer klassenavnet, et @ og en hash-agtig værdi, ikke felterne.',
+        en: 'Printing this `Person` uses the inherited `Object.toString()`. It shows the class name, `@`, and the hash code in hexadecimal. To show the field values, override `toString()`.',
+        da: 'Når dette `Person`-objekt udskrives, bruges den nedarvede `Object.toString()`. Den viser klassenavnet, `@` og hashkoden i hexadecimal form. Tilsidesæt `toString()` for at vise feltværdierne.',
       },
     }),
 
@@ -1487,6 +1487,7 @@ person.age = -5;`,
             p.setAge(-1);
             throw new AssertionError("negative age accepted");
         } catch (IllegalArgumentException e) {
+            if (!"Age cannot be negative".equals(e.getMessage())) throw new AssertionError("exception message");
             if (p.getAge() != 42) throw new AssertionError("age changed by invalid call");
         }
     }
@@ -1894,7 +1895,7 @@ public class Main {
       answer: 0,
       explanation: {
         en: 'The constructor stores 25, addHobby grows the list, and setAge(26) replaces the age before printing. println uses toString(), which shows the current values.',
-        da: 'Konstruktøren gemmer 25, `addHobby` tilføjer en hobby til listen, og setAge(26) erstatter alderen inden udskrivning. println bruker toString(), som viser de aktuelle værdier.',
+        da: 'Konstruktøren gemmer 25, `addHobby` tilføjer en hobby til listen, og setAge(26) erstatter alderen inden udskrivning. println bruger toString(), som viser de aktuelle værdier.',
       },
     }),
     b.match({

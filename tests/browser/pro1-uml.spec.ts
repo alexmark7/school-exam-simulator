@@ -29,7 +29,7 @@ test('solves bilingual UML cases inside the 40-question PRO1 mock, a different c
     .getByRole('region', { name: 'Question 1', exact: true })
     .getByRole('button', { name: 'Vis UML-diagram / View UML diagram' })
     .click();
-  const diagramScroller = page.getByRole('region', { name: 'Scrollable UML diagram' });
+  const diagramScroller = page.getByRole('region', { name: 'Scrollable UML diagram / Rulbart UML-diagram' });
   await expect(diagramScroller).toBeFocused();
   expect(
     await diagramScroller.evaluate((element) => element.scrollWidth > element.clientWidth),

@@ -17,12 +17,28 @@ test('runs the WEB1 reconstructed exam through reload, submission, results, and 
   for (let pageNumber = 1; pageNumber < 12; pageNumber += 1) {
     await page.getByRole('button', { name: 'Go to next page' }).click();
     await expect(page.locator('header').getByText(`Page ${pageNumber + 1} of 12`)).toBeVisible();
+    await expect(page.locator('.page-title')).toBeFocused();
     if (pageNumber + 1 === 7) {
       const question = page.getByRole('region', { name: 'Question 1', exact: true });
       await expect(question.getByText('What is printed first?', { exact: true })).toBeVisible();
       await expect(question.getByText('Hvad bliver udskrevet først?', { exact: true })).toHaveAttribute('lang', 'da');
       await question.getByRole('radio', { name: 'Hi', exact: true }).check();
       await question.getByRole('button', { name: 'Flag question 1 for review' }).click();
+    }
+    if (pageNumber + 1 === 9) {
+      const question = page.getByRole('region', { name: 'Question 3', exact: true });
+      await expect(question.locator('.annotation-target')).toHaveCount(5);
+      await expect(question.locator('.annotation-fallback')).toHaveCount(0);
+      const bank = question.getByRole('group', { name: 'Annotations' });
+      const argumentLabel = bank.getByRole('button', { name: 'Argument', exact: true });
+      const argument = question.getByRole('button', { name: 'Annotation target 5: 5', exact: true });
+      await argumentLabel.dragTo(argument);
+      await expect(argument).toHaveAccessibleDescription(/Argument/);
+      await argument.dragTo(bank);
+      await expect(argument).not.toHaveAttribute('data-occupied');
+      await argumentLabel.press('Space');
+      await argument.press('Enter');
+      await expect(argument).toHaveAccessibleDescription(/Argument/);
     }
   }
 
@@ -34,10 +50,18 @@ test('runs the WEB1 reconstructed exam through reload, submission, results, and 
   await expect(page.getByRole('dialog', { name: 'Submit this exam' })).toBeVisible();
   await expect(page.getByText(/questions are unanswered/)).toBeVisible();
   await expect(page.getByText('1 question is flagged for review.')).toBeVisible();
+  await page.getByRole('button', { name: 'Page 7, Question 1', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Question 1', exact: true })).toBeFocused();
+  await page.getByRole('button', { name: 'Submit exam', exact: true }).click();
   await page.getByRole('button', { name: 'Submit exam now' }).click();
 
-  await expect(page.getByRole('heading', { name: 'WEB1 reconstructed test exam' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'WEB1 reconstructed test exam' })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Question review' })).toBeVisible();
+  await page.getByRole('button', { name: 'Page 2', exact: true }).click();
+  const secondPage = page.getByRole('heading', { name: /^Page 2 —/ });
+  await expect(secondPage).toBeFocused();
+  await expect(secondPage.locator('..').locator('[data-material-id]')).toHaveCount(2);
+  await expect(page.getByRole('region', { name: 'Page 2, Question 1', exact: true })).toBeVisible();
   await expect(page.getByText('Hvad bliver udskrevet først?', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Retry exam: WEB1 reconstructed test exam' }).click();
   await expect(page.locator('header').getByText('Page 1 of 12')).toBeVisible();
@@ -75,8 +99,43 @@ test('moves a placed HTML tag back to the bank with the mouse', async ({ page })
   await expect(blank).toHaveCSS('outline-color', 'rgb(240, 164, 0)');
 });
 
+test('drops on the edge of a category and drags the placed answer back', async ({ page }) => {
+  await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).click();
+  await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).click();
+  const question = page.getByRole('region', { name: 'Question 1', exact: true });
+  const category = question.locator('[data-category-id="category-semantic"]');
+  const bank = question.getByRole('group', { name: 'Tiles' });
+  const tile = bank.getByRole('button', { name: '<nav>', exact: true });
+
+  await tile.dragTo(category, { targetPosition: { x: 8, y: 8 } });
+  const placed = category.locator('.placed-tile').filter({ hasText: '<nav>' });
+  await expect(placed).toBeVisible();
+  await placed.dragTo(bank, { targetPosition: { x: 8, y: 8 } });
+  await expect(placed).toHaveCount(0);
+  await expect(tile).not.toHaveAttribute('data-used');
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+
+  test('uses the separate call and argument markers by tapping', async ({ page }) => {
+    await page.goto('/#/course/web1');
+    await page.getByRole('button', { name: 'Start exam: WEB1 reconstructed test exam' }).tap();
+    await page.getByRole('button', { name: 'Exam overview' }).tap();
+    await page.getByRole('button', { name: 'Go to page 9, question 3', exact: true }).tap();
+
+    const question = page.getByRole('region', { name: 'Question 3', exact: true });
+    const call = question.getByRole('button', { name: 'Annotation target 4: calculate(5)', exact: true });
+    const argument = question.getByRole('button', { name: 'Annotation target 5: 5', exact: true });
+    await question.getByRole('button', { name: 'Function call', exact: true }).tap();
+    await call.tap();
+    await question.getByRole('button', { name: 'Argument', exact: true }).tap();
+    await argument.tap();
+    await expect(call).toHaveAccessibleDescription(/Function call/);
+    await expect(argument).toHaveAccessibleDescription(/Argument/);
+    await expect(question.locator('[data-target-id="frag-argument-5"]')).toContainText('5');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  });
 
   test('answers True/False and places and clears an HTML tag by tapping', async ({ page }) => {
     await page.getByRole('link', { name: 'Open course: WEB1 Web Development' }).tap();
@@ -96,6 +155,34 @@ test.describe('on a phone', () => {
     await expect(blank).toHaveAccessibleDescription('<u>');
     await blank.tap();
     await expect(blank).not.toHaveAttribute('data-occupied');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  });
+
+  test('keeps the expanded table code readable under a placed bug marker', async ({ page }) => {
+    await page.goto('/#/course/web1');
+    await page.getByRole('checkbox', { name: 'Select topic: HTML Fundamentals' }).check();
+    await page.getByRole('button', { name: 'Start topic practice' }).tap();
+    await page.waitForURL('**/practice');
+    await page.evaluate(() => {
+      const key = 'ses:attempts:v1:web1';
+      const state = JSON.parse(localStorage.getItem(key)!);
+      state.practice.examSnapshot.pages[0].questionIds = ['web1.web.html.11-tables.spanned-cell-repeated'];
+      delete state.practice.examSnapshot.order;
+      delete state.practice.examSnapshot.generated;
+      localStorage.setItem(key, JSON.stringify(state));
+    });
+    await page.reload();
+
+    await page.getByRole('button', { name: 'The bug is here', exact: true }).tap();
+    const row = page.getByRole('button', { name: /Lines 7–11/ });
+    await row.tap();
+    await expect(row.getByText('The bug is here', { exact: true })).toBeVisible();
+    await expect(row.locator('code')).toContainText('14:00');
+    await expect(row.locator('code .syntax-tag').first()).toBeVisible();
+    await expect(row.locator('code .syntax-attr-name').first()).toBeVisible();
+    await page.reload();
+    await expect(row.getByText('The bug is here', { exact: true })).toBeVisible();
+    await expect(row.locator('code')).toContainText('15:00');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   });
 });

@@ -12,8 +12,8 @@ export const pool: NotePool = {
       slug: 'column-line-count',
       section: 'Lines, tracks, and areas',
       prompt: {
-        en: 'A grid defines three explicit columns. How many column lines does it have?',
-        da: 'Et grid definerer tre eksplicitte kolonner. Hvor mange kolonnelinjer har det?',
+        en: 'A grid defines three explicit columns. How many column lines bound those three tracks?',
+        da: 'Et grid definerer tre eksplicitte kolonner. Hvor mange kolonnelinjer afgrænser de tre kolonner?',
       },
       options: [
         { en: '3', da: '3' },
@@ -136,8 +136,8 @@ export const pool: NotePool = {
         [{ en: '2fr', da: '2fr' }, 2],
       ],
       explanation: {
-        en: 'Lengths fix the track. auto, min-content and max-content derive the size from the content. fr units share out the space that is left.',
-        da: 'Længder fastsætter tracket. auto, min-content og max-content udleder størrelsen af indholdet. fr-enheder deler den plads, der er tilbage.',
+        en: 'Lengths fix the track size. `auto`, `min-content` and `max-content` use the content in their sizing. An `auto` track can also stretch into extra space. `fr` tracks divide the remaining space according to their fractions.',
+        da: 'Længder fastsætter sporets størrelse. `auto`, `min-content` og `max-content` bruger indholdet til at finde størrelsen. Et spor med `auto` kan også strækkes, hvis der er ekstra plads. `fr`-spor deler den resterende plads efter deres brøkdele.',
       },
     }),
     b.single({
@@ -301,8 +301,8 @@ export const pool: NotePool = {
       slug: 'span-whole-grid',
       section: 'Placing items',
       prompt: {
-        en: 'The page grid defines four explicit columns. Write the grid-column value that spans the whole explicit grid, whatever its future column count.',
-        da: 'Sidens grid definerer fire eksplicitte kolonner. Skriv grid-column-værdien, der spænder over hele det eksplicitte grid, uanset det fremtidige kolonneantal.',
+        en: 'Write the grid-column value as two line numbers: the first explicit line, then a negative number for the last explicit line. The grid has four columns today, but the value must still work if more are added.',
+        da: 'Skriv grid-column-værdien som to linjenumre: først den første eksplicitte linje, så et negativt tal for den sidste eksplicitte linje. Gridet har fire kolonner nu, men værdien skal også virke, hvis der kommer flere.',
       },
       code: '.banner {\n    grid-column: {{answer}};\n}',
       expected: '1 / -1',
@@ -442,8 +442,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Auto-placement fills the two explicit rows (four cells) and then creates implicit rows for the rest. grid-auto-rows sizes them — here a minimum of 8rem.',
-        da: 'Auto-placering fylder de to eksplicitte rækker (fire celler) og skaber derefter implicitte rækker til resten. grid-auto-rows sætter størrelse på dem — her et minimum på 8rem.',
+        en: 'The fifth item starts a third row because the first two rows have only four cells. This new row is implicit, so minmax(8rem, auto) gives it a minimum height of 8rem.',
+        da: 'Det femte element starter en tredje række, fordi de første to rækker kun har fire celler. Den nye række er implicit, så minmax(8rem, auto) giver den en minimumshøjde på 8rem.',
       },
     }),
     b.single({

@@ -4,6 +4,9 @@ import { useEffect, useRef, type RefObject } from 'react';
  * Shared dialog keyboard behaviour: focus the dialog when it opens, close on
  * Escape, and keep Tab cycling inside while it is open. No external dialog
  * dependency; reduced-motion friendly because nothing animates by default.
+ *
+ * Also locks body scroll while the dialog is open (prevents background page
+ * scrolling through the backdrop) and restores it on close.
  */
 export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElement | null> {
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -18,6 +21,9 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
     if (!dialog) return;
     const opener = document.activeElement;
     dialog.focus();
+
+    // Lock background scroll while the dialog is open.
+    document.body.classList.add('dialog-open');
 
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
@@ -43,6 +49,7 @@ export function useDialogBehaviour(onClose: () => void): RefObject<HTMLDivElemen
     document.addEventListener('keydown', handleKeyDown, true);
     return () => {
       document.removeEventListener('keydown', handleKeyDown, true);
+      document.body.classList.remove('dialog-open');
       const active = document.activeElement;
       // An overview jump can already have focused its destination.
       if (opener instanceof HTMLElement && opener.isConnected && (active === document.body || dialog.contains(active))) {

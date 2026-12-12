@@ -69,12 +69,17 @@ const ACTIVE_PER_POOL: Record<string, number> = {
 
 /** Retired original and the unique replacement that carries its correction. */
 const REPLACED: Array<[string, string]> = [
+  ['pro1.java.19-for-loop.cd-write-header', 'pro1.java.19-for-loop.cd-write-header-block'],
+  ['pro1.java.20-nested-loops.inner-header-six-columns', 'pro1.java.20-nested-loops.inner-header-six-columns-block'],
+  ['pro1.java.20-nested-loops.inner-header-row-bound', 'pro1.java.20-nested-loops.inner-header-row-bound-block'],
+  ['pro1.java.20-nested-loops.typed-tab-before-column', 'pro1.java.20-nested-loops.typed-tab-before-column-condition'],
   ['pro1.java.20-nested-loops.for-loop-roles', 'pro1.java.20-nested-loops.for-loop-roles-grid'],
   ['pro1.java.20-nested-loops.nested-or-single-task', 'pro1.java.20-nested-loops.nested-or-single-task-fit'],
   ['pro1.java.20-nested-loops.while-reset-and-nesting', 'pro1.java.20-nested-loops.while-reset-and-nesting-declared-outside'],
   ['pro1.java.20-nested-loops.break-continue-rules', 'pro1.java.20-nested-loops.break-continue-rules-inner-scope'],
   ['pro1.java.21-loops.pick-the-loop', 'pro1.java.21-loops.pick-the-loop-fixed-counts'],
   ['pro1.java.21-loops.loop-facts', 'pro1.java.21-loops.loop-facts-condition-recheck'],
+  ['pro1.java.21-loops.for-header-one-to-five', 'pro1.java.21-loops.for-header-one-to-five-block'],
   ['pro1.java.22-incrementing-and-decrementing.postfix-facts', 'pro1.java.22-incrementing-and-decrementing.postfix-facts-update-order'],
   ['pro1.java.22-incrementing-and-decrementing.expression-orders', 'pro1.java.22-incrementing-and-decrementing.expression-orders-return-and-update'],
   ['pro1.java.23-arrays.creation-forms', 'pro1.java.23-arrays.creation-forms-default-values'],
@@ -88,7 +93,7 @@ const REPLACED: Array<[string, string]> = [
   ['pro1.java.23-arrays.2d-facts', 'pro1.java.23-arrays.2d-facts-row-length'],
   ['pro1.java.24-records.record-declaration-facts', 'pro1.java.24-records.record-declaration-facts-scope'],
   ['pro1.java.24-records.defensive-copy-purpose', 'pro1.java.24-records.defensive-copy-purpose-unmodifiable-list'],
-  ['pro1.java.24-records.mutable-component-statements', 'pro1.java.24-records.mutable-component-statements-list-component'],
+  ['pro1.java.24-records.mutable-component-statements-list-component', 'pro1.java.24-records.mutable-component-statements-list-component-copy-parameter'],
   ['pro1.java.24-records.printed-form-contents', 'pro1.java.24-records.printed-form-contents-jdk'],
   ['pro1.java.25-arraylists.arraylist-int-not-allowed', 'pro1.java.25-arraylists.arraylist-int-not-allowed-reference-type'],
   ['pro1.java.25-arraylists.regular-for-use-cases', 'pro1.java.25-arraylists.regular-for-use-cases-index-loop'],
@@ -103,10 +108,13 @@ const REPLACED: Array<[string, string]> = [
   ['pro1.java.28-uml-unified-modeling-language.uml-java-correspondence', 'pro1.java.28-uml-unified-modeling-language.uml-java-correspondence-class-diagram'],
   ['pro1.java.29-relationships.multiplicity-vs-type', 'pro1.java.29-relationships.multiplicity-vs-type-plain-association'],
   ['pro1.java.29-relationships.omitted-multiplicity', 'pro1.java.29-relationships.omitted-multiplicity-no-basis'],
+  ['pro1.java.28-uml-unified-modeling-language.abstract-method-with-body', 'pro1.java.28-uml-unified-modeling-language.abstract-method-with-body-in-abstract-class'],
   ['pro1.java.29-relationships.safe-to-share', 'pro1.java.29-relationships.safe-to-share-immutable-vs-copy'],
+  ['pro1.java.30-inheritance.single-inheritance-rules', 'pro1.java.30-inheritance.single-inheritance-rules-constructors'],
   ['pro1.java.30-inheritance.protected-access', 'pro1.java.30-inheritance.protected-access-receiver-restriction'],
   ['pro1.java.30-inheritance.overload-vs-override-resolution', 'pro1.java.30-inheritance.overload-vs-override-resolution-compile-time'],
   ['pro1.java.31-abstract-classes-interfaces.interface-facts', 'pro1.java.31-abstract-classes-interfaces.interface-facts-null-reference'],
+  ['pro1.java.31-abstract-classes-interfaces.interface-member-meanings', 'pro1.java.31-abstract-classes-interfaces.interface-member-meanings-inherited'],
   ['pro1.java.31-abstract-classes-interfaces.contract-change-ripples', 'pro1.java.31-abstract-classes-interfaces.contract-change-ripples-inheritance-chain'],
   ['pro1.java.32-lambda-expressions.annotation-and-inheritance', 'pro1.java.32-lambda-expressions.annotation-and-inheritance-contract'],
   ['pro1.java.33-streams.unboxing-facts', 'pro1.java.33-streams.unboxing-facts-mapper'],
@@ -117,6 +125,7 @@ const REPLACED: Array<[string, string]> = [
 /** Retired by the earlier pass, before this re-audit, with their own replacements. */
 const EARLIER_RETIREMENTS = [
   'pro1.java.21-loops.terminating-whiles',
+  'pro1.java.24-records.mutable-component-statements',
   'pro1.java.27-objects.final-facts',
   'pro1.java.28-uml-unified-modeling-language.abstract-class-marking',
   'pro1.java.30-inheritance.payroll-design',
@@ -252,6 +261,15 @@ describe('late Java pool re-audit (19–34)', () => {
   it('uses the standard UML abstract marking and keeps the Mermaid markers', () => {
     expect(textOf(find('pro1.java.28-uml-unified-modeling-language.standard-uml-abstract-class'))).toContain('{abstract}');
     expect(textOf(find('pro1.java.28-uml-unified-modeling-language.mermaid-markers'))).toContain('<<abstract>>');
+  });
+
+  it('puts the faulty abstract method inside an already abstract class', () => {
+    const question = find('pro1.java.28-uml-unified-modeling-language.abstract-method-with-body-in-abstract-class');
+    expect(question).toMatchObject({
+      type: 'code-annotation',
+      code: expect.stringContaining('abstract class Shape {\n    public abstract double getArea() {'),
+      grading: { expected: { 'line-2': 'bug' } },
+    });
   });
 
   it('says plain association, and that an omitted multiplicity gives no basis', () => {

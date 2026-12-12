@@ -26,6 +26,7 @@ export function SubmissionDialog({
   flagged,
   onConfirm,
   onCancel,
+  onJumpTo,
 }: {
   kind: AttemptKind;
   unanswered: SubmissionEntry[];
@@ -33,12 +34,25 @@ export function SubmissionDialog({
   flagged: SubmissionEntry[];
   onConfirm: () => void;
   onCancel: () => void;
+  onJumpTo: (entry: SubmissionEntry) => void;
 }) {
   const dialogRef = useDialogBehaviour(onCancel);
   const practice = kind === 'practice';
 
   const entryLabel = (entry: SubmissionEntry): string =>
     `Page ${entry.pageIndex + 1}, Question ${entry.localNumber}`;
+  const list = (title: string, entries: SubmissionEntry[]) => entries.length > 0 ? (
+    <section>
+      <h3>{title}</h3>
+      <ul className="submission-list">
+        {entries.map((entry) => (
+          <li key={`${entry.pageIndex}-${entry.localNumber}`}>
+            <button type="button" className="submission-jump" onClick={() => onJumpTo(entry)}>{entryLabel(entry)}</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null;
 
   return (
     <div
@@ -61,37 +75,6 @@ export function SubmissionDialog({
         <p>{partial.length === 0 ? 'No question is partly answered.' : countLine(partial.length, 'partly answered')}</p>
         <p>{flagged.length === 0 ? 'No question is flagged for review.' : countLine(flagged.length, 'flagged for review')}</p>
 
-        {unanswered.length > 0 ? (
-          <section>
-            <h3>Unanswered questions</h3>
-            <ul className="submission-list">
-              {unanswered.map((entry) => (
-                <li key={`unanswered-${entry.pageIndex}-${entry.localNumber}`}>{entryLabel(entry)}</li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-        {partial.length > 0 ? (
-          <section>
-            <h3>Partly answered questions</h3>
-            <ul className="submission-list">
-              {partial.map((entry) => (
-                <li key={`partial-${entry.pageIndex}-${entry.localNumber}`}>{entryLabel(entry)}</li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-        {flagged.length > 0 ? (
-          <section>
-            <h3>Flagged for review</h3>
-            <ul className="submission-list">
-              {flagged.map((entry) => (
-                <li key={`flagged-${entry.pageIndex}-${entry.localNumber}`}>{entryLabel(entry)}</li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
         <div className="dialog-actions">
           <button
             type="button"
@@ -107,6 +90,11 @@ export function SubmissionDialog({
           <button type="button" className="app-button is-quiet" onClick={onCancel}>
             Keep working
           </button>
+        </div>
+        <div className="dialog-body">
+          {list('Unanswered questions', unanswered)}
+          {list('Partly answered questions', partial)}
+          {list('Flagged for review', flagged)}
         </div>
       </div>
     </div>

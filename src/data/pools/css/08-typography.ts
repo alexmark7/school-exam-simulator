@@ -25,11 +25,11 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The browser tries the families in order and uses the first available one. system-ui comes before the generic sans-serif fallback, so it wins when Inter is missing.',
-        da: 'Browseren prøver skriftfamilierne i rækkefølge og bruger den første, der findes. system-ui står før den generiske sans-serif-fallback, så den vinder, når Inter mangler.',
+        en: 'The browser tries system-ui next because Inter is unavailable. It can try further down the list for individual characters missing from a font.',
+        da: 'Browseren prøver system-ui som det næste, fordi Inter ikke er tilgængelig. Hvis en skrifttype mangler et bestemt tegn, kan browseren gå længere ned på listen for netop det tegn.',
       },
     }),
-    b.match({
+    { ...b.match({
       slug: 'font-stack-roles',
       section: 'Font families and fallbacks',
       prompt: {
@@ -45,6 +45,24 @@ export const pool: NotePool = {
       explanation: {
         en: 'Each stack ends in the generic family that matches its purpose. Names containing spaces are quoted, and system fonts require no download.',
         da: 'Hver stack slutter med den generiske familie, der passer til formålet. Navne med mellemrum står i citationstegn, og systemfonte kræver ingen download.',
+      },
+    }), retired: true },
+    b.match({
+      slug: 'font-stack-roles-first-choice',
+      section: 'Font families and fallbacks',
+      prompt: {
+        en: 'Match each font stack with the family it tries first and its fallback.',
+        da: 'Match hver liste med den skrifttype, den prøver først, og det, den falder tilbage på.',
+      },
+      pairs: [
+        [{ code: '"Inter", system-ui, sans-serif' }, { en: 'Inter first, then the system UI font', da: 'Inter først, derefter systemets brugerfladeskrift' }],
+        [{ code: 'Georgia, "Times New Roman", serif' }, { en: 'Georgia first, ending in a generic serif', da: 'Georgia først, til sidst en generisk serifskrift' }],
+        [{ code: 'Consolas, "Liberation Mono", monospace' }, { en: 'Consolas first, ending in a generic monospace', da: 'Consolas først, til sidst en generisk skrift med fast tegnbredde' }],
+        [{ code: 'system-ui, sans-serif' }, { en: 'The system UI font first, with no named family', da: 'Systemets brugerfladeskrift først uden en navngiven skrifttype' }],
+      ],
+      explanation: {
+        en: 'The browser tries the families in the order listed. A generic family at the end gives it a fallback if the earlier choices are unavailable.',
+        da: 'Browseren prøver skrifttyperne i den angivne rækkefølge. En generisk skrifttype til sidst giver browseren et alternativ, hvis de tidligere valg ikke er tilgængelige.',
       },
     }),
     { ...b.single({
@@ -181,8 +199,8 @@ export const pool: NotePool = {
       slug: 'unitless-line-height-child',
       section: 'Line height and measure',
       prompt: {
-        en: 'The note paragraph has font-size: 20px. What line box height does it get from the inherited line height?',
-        da: 'Noteafsnittet har font-size: 20px. Hvilken line box-højde får det fra den nedarvede line-height?',
+        en: 'The note paragraph has font-size: 20px. What is its used line-height in pixels?',
+        da: 'Noteafsnittet har font-size: 20px. Hvilken line-height bruger det, målt i pixels?',
       },
       code: 'body {\n    font-size: 16px;\n    line-height: 1.6;\n}\n\n.note {\n    font-size: 20px;\n}',
       language: 'css',
@@ -376,8 +394,8 @@ export const pool: NotePool = {
       slug: 'long-url-overflow',
       section: 'Alignment and wrapping',
       prompt: {
-        en: 'A long URL forces the prose column wider than its max-width. Which declaration helps?',
-        da: 'En lang URL tvinger tekstkolonnen bredere end dens max-width. Hvilken deklaration hjælper?',
+        en: 'A long URL does not fit inside this prose column and overflows its edge. Which declaration lets the URL wrap?',
+        da: 'En lang URL kan ikke være i tekstkolonnen og fortsætter ud over kanten. Hvilken deklaration lader browseren ombryde URL’en?',
       },
       code: '.prose {\n    max-width: 65ch;\n}',
       language: 'css',
@@ -389,8 +407,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'overflow-wrap: anywhere lets a long unbreakable string break so it cannot force the column wider. balance changes line distribution, not the width of an unbreakable token.',
-        da: 'overflow-wrap: anywhere lader en lang streng, der ikke kan brydes, bryde op, så den ikke tvinger kolonnen bredere. balance ændrer fordelingen af linjer, ikke bredden af et ubrydeligt ord.',
+        en: 'overflow-wrap: anywhere lets the browser break a string that otherwise would not fit on a line. text-wrap: balance redistributes text across existing break opportunities.',
+        da: 'overflow-wrap: anywhere lader browseren bryde en streng, der ellers ikke kan være på linjen. text-wrap: balance fordeler teksten ved de linjeskift, der allerede er mulige.',
       },
     }),
 
@@ -420,16 +438,16 @@ export const pool: NotePool = {
       slug: 'font-display-swap',
       section: 'Web fonts',
       prompt: {
-        en: 'Complete the descriptor so fallback text is shown immediately while the font loads and the font swaps in when ready.',
-        da: 'Udfyld deskriptoren, så fallback-tekst vises med det samme, mens fonten indlæses, og fonten skifter ind, når den er klar.',
+        en: 'Choose the value with a very short text-blocking period that still lets the downloaded font replace the fallback whenever it is ready.',
+        da: 'Vælg værdien, der kun skjuler teksten kortvarigt og lader den hentede skrifttype erstatte den midlertidige, når den er klar.',
       },
       language: 'css',
       code: '@font-face {\n    font-family: "Inter";\n    src: url("inter.woff2") format("woff2");\n    font-display: {{value}};\n}',
       tokens: ['swap', 'block', 'fallback', 'optional'],
       answers: { value: 0 },
       explanation: {
-        en: 'font-display: swap shows fallback text during loading and swaps in the downloaded font when it is available. The other values change when or whether the font is shown.',
-        da: 'font-display: swap viser fallback-tekst under indlæsningen og skifter til den downloadede font, når den findes. De andre værdier ændrer, hvornår eller om fonten vises.',
+        en: '`font-display: swap` has a very short block period. After it, the browser shows the fallback if the font is still loading and can replace it whenever the font becomes available.',
+        da: '`font-display: swap` skjuler kun teksten i et meget kort tidsrum. Derefter bruger browseren en midlertidig skrifttype, hvis den ønskede stadig hentes, og skifter, når den er klar.',
       },
     }),
     b.bug({
@@ -443,8 +461,8 @@ export const pool: NotePool = {
       code: '@font-face {\n    font-family: "Inter";\n    src: url("inter-regular.woff2") format("woff2");\n    font-weight: 100 900;\n}',
       line: 4,
       explanation: {
-        en: 'A range such as 100 900 assumes a variable font that contains those weights. A static face should declare its actual weight, here 400.',
-        da: 'Et interval som 100 900 forudsætter en variabel font, der indeholder vægtene. En statisk vægt skal angive sin faktiske vægt, her 400.',
+        en: '100 900 advertises this face for an entire weight range. It does not create new weights in the file. Declare font-weight: 400 for this regular face so the browser can match it correctly.',
+        da: '100 900 fortæller browseren, at den kan vælge denne font til et helt vægtinterval. Det skaber ikke nye vægte i filen. Angiv font-weight: 400, så browseren kan matche den faktiske vægt.',
       },
     }),
     b.multi({
@@ -457,7 +475,7 @@ export const pool: NotePool = {
       options: [
         { en: 'Load only the families, styles and weights the design actually needs.', da: 'Indlæs kun de familier, stilarter og vægte, designet faktisk behøver.' },
         { en: 'The font’s licence must permit web use.', da: 'Fontens licens skal tillade brug på nettet.' },
-        { en: 'Different font metrics can change line wrapping and layout.', da: 'Forskellige fontmetrik kan ændre linjebrydning og layout.' },
+        { en: 'Different font metrics can change line wrapping and layout.', da: 'Forskelle i skrifttypernes mål kan ændre linjeombrydning og layout.' },
         { en: 'A web font always wraps text exactly like the fallback font.', da: 'En webfont bryder altid teksten på præcis samme steder som fallback-fonten.' },
         { en: 'Any font file found online may be used freely.', da: 'Enhver fontfil, der findes på nettet, må bruges frit.' },
       ],

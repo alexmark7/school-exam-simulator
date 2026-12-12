@@ -530,8 +530,8 @@ export const pool: NotePool = {
       slug: 'javadoc-does-not-prove-contract',
       section: 'Writing an accurate contract',
       prompt: {
-        en: 'The documentation promises the sum, but the body returns left - right. The class is generated with `javadoc -d docs -Xdoclint:all -Werror IntegerMath.java`. Which statement is correct?',
-        da: 'Dokumentationen lover summen, men kroppen returnerer left - right. Klassen genereres med `javadoc -d docs -Xdoclint:all -Werror IntegerMath.java`. Hvilket udsagn er korrekt?',
+        en: 'The comment promises the sum, but the method returns `left - right`. Generate the documentation with `javadoc -d docs -Xdoclint:all,-missing -Werror IntegerMath.java`. What does the resulting page document?',
+        da: 'Kommentaren lover summen, men metoden returnerer `left - right`. Generér dokumentationen med `javadoc -d docs -Xdoclint:all,-missing -Werror IntegerMath.java`. Hvad står der på den genererede side?',
       },
       code: '/**\n * Provides integer arithmetic.\n */\npublic final class IntegerMath {\n    /**\n     * Returns the sum of two integers.\n     *\n     * @param left the first integer\n     * @param right the second integer\n     * @return the sum of left and right\n     */\n    public static int add(int left, int right) {\n        return left - right;\n    }\n}',
       options: [

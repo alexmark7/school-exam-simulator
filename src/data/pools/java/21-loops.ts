@@ -25,8 +25,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Ten repetitions is a known count, which is exactly what the for loop is for. while and do-while are for open-ended conditions, and for-each walks through the elements of an array or collection.',
-        da: 'Ti gentagelser er et kendt antal, og det er netop, hvad for-løkken er til. while og do-while bruges til åbne betingelser, og for-each gennemløber elementerne i et array eller en samling.',
+        en: 'Use a for loop when you know the count: one repetition per temperature, ten in total.',
+        da: 'Brug en for-løkke, når du kender antallet: ét gennemløb pr. temperatur, ti i alt.',
       },
     }),
     b.match({
@@ -88,8 +88,8 @@ export const pool: NotePool = {
       slug: 'pick-the-loop-fixed-counts',
       section: 'Loops',
       prompt: {
-        en: 'Each job below goes into a new program. Sort them under the loop type that fits best: a fixed number of repetitions, every element of a collection, or an open-ended condition.',
-        da: 'Hvert job nedenfor skal ind i et nyt program. Sortér dem under den løkketype, der passer bedst: et fast antal gentagelser, hvert element i en samling eller en åben betingelse.',
+        en: 'Sort each task under the loop type that fits best.',
+        da: 'Sortér hver opgave under den løkketype, der passer bedst.',
       },
       categories: [
         { en: 'for — a known number of repetitions', da: 'for — et kendt antal gentagelser' },
@@ -200,8 +200,8 @@ export const pool: NotePool = {
       slug: 'menu-until-quit',
       section: 'Loops',
       prompt: {
-        en: 'The helper method readChoice() returns the user’s menu choice. Complete the do-while loop so it keeps showing the menu until readChoice() returns 4.',
-        da: 'Hjælpemetoden readChoice() returnerer brugerens menupunkt. Udfyld do-while-løkken, så den bliver ved med at vise menuen, indtil readChoice() returnerer 4.',
+        en: 'readChoice() shows the menu and returns the user’s choice. Complete the condition so the loop stops when the user chooses 4.',
+        da: 'readChoice() viser menuen og returnerer brugerens valg. Fuldfør betingelsen, så løkken stopper, når brugeren vælger 4.',
       },
       code: 'int choice;\ndo {\n    choice = readChoice();\n} while ({{answer}});',
       expected: 'choice != 4',
@@ -209,13 +209,13 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static int[] picks = {1, 3, 4};\n    static int at = 0;\n\n    static int readChoice() {\n        return picks[at++];\n    }\n\n    public static void main(String[] args) {\n        int runs = 0;\n        int choice;\n        do {\n            choice = readChoice();\n            runs++;\n        } while ({{answer}});\n        if (runs != 3) throw new AssertionError("runs=" + runs);\n        if (choice != 4) throw new AssertionError("stopped on choice " + choice);\n    }\n}',
       explanation: {
-        en: 'The loop must continue while the choice is anything other than the menu point for quitting: choice != 4. A condition such as choice == 4 would stop the loop at once, even before the user has chosen to quit. The code prints nothing itself, so readChoice() must be the one that shows the menu.',
-        da: 'Løkken skal fortsætte, mens valget er noget andet end menupunktet for at afslutte: choice != 4. En betingelse som choice == 4 ville stoppe løkken med det samme, selv før brugeren har valgt at afslutte. Koden udskriver intet selv, så det er readChoice(), der viser menuen.',
+        en: 'choice != 4 stays true for any choice other than 4. When the user chooses 4, the condition becomes false and the loop stops.',
+        da: 'choice != 4 er sand for alle andre valg end 4. Når brugeren vælger 4, bliver betingelsen falsk, og løkken stopper.',
       },
     }),
 
     // for
-    b.typed({
+    { ...b.typed({
       slug: 'for-header-one-to-five',
       section: 'Loops',
       prompt: {
@@ -236,6 +236,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'i must start at 1 and the condition must let i reach 5: i <= 5 (or i < 6) stops after printing 5. Starting at 0 or stopping at i < 5 would add or miss a number.',
         da: 'i skal starte på 1, og betingelsen skal tillade, at i når 5: i <= 5 (eller i < 6) stopper, efter at 5 er udskrevet. Startes der på 0, eller stoppes der ved i < 5, kommer der et tal ekstra eller et mangler.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'for-header-one-to-five-block',
+      section: 'Loops',
+      prompt: {
+        en: 'Complete the loop header so the code prints 1 through 5, one number per line.',
+        da: 'Fuldfør løkkens hoved, så koden udskriver 1 til og med 5, ét tal pr. linje.',
+      },
+      code: 'for ({{header}}) {\n    System.out.println(i);\n}',
+      tokens: ['int i = 1; i <= 5; i++', 'int i = 1; i < 5; i++', 'int i = 0; i <= 5; i++', 'int i = 1; i <= 5; i += 2'],
+      answers: { header: 0 },
+      explanation: {
+        en: '`i` starts at 1 and increases by 1 after each print. `i <= 5` lets the loop print 5 before stopping at 6.',
+        da: '`i` starter ved 1 og stiger med 1 efter hver udskrift. `i <= 5` lader løkken udskrive 5, før den stopper ved 6.',
       },
     }),
 

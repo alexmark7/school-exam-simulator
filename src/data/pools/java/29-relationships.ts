@@ -47,8 +47,8 @@ export const pool: NotePool = {
       section: 'One-to-One and One-to-Many',
       topics: ['pro1.s12'],
       prompt: {
-        en: 'Which statements about one-to-one and one-to-many relationships are true? Select all that apply.',
-        da: 'Hvilke udsagn om en-til-en- og en-til-mange-relationer er sande? Vælg alle, der passer.',
+        en: 'In the Java examples, a field stores either a reference to one object or a list of references. Which statements describe these implementations? Select all that apply.',
+        da: 'I Java-eksemplerne gemmer et felt enten en reference til ét objekt eller en liste af referencer. Hvilke udsagn beskriver disse måder at implementere relationerne på? Vælg alle, der passer.',
       },
       options: [
         {
@@ -70,8 +70,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'One-to-one means one reference; one-to-many is normally an ArrayList holding the references. A single ArrayList field can hold any number of players.',
-        da: 'En-til-en betyder én reference; en-til-mange er normalt en ArrayList, der holder referencerne. Et enkelt ArrayList-felt kan rumme et vilkårligt antal spillere.',
+        en: 'A single reference field can point to at most one object. That field alone does not enforce how many other objects can point back. An `ArrayList<Player>` can hold several player references in one field.',
+        da: 'Et enkelt referencefelt kan henvise til højst ét objekt. Feltet bestemmer ikke i sig selv, hvor mange andre objekter der kan henvise tilbage. En `ArrayList<Player>` kan gemme referencer til flere spillere i ét felt.',
       },
     }),
     retire(b.single({
@@ -230,8 +230,8 @@ export const pool: NotePool = {
       section: 'Multiplicity in UML',
       topics: ['pro1.s12'],
       prompt: {
-        en: 'In a strict UML class diagram, a relationship end has no multiplicity written. What can you conclude about the multiplicity?',
-        da: 'I et strengt UML-klassediagram er der ikke skrevet en multiplicitet ved et relationsende. Hvad kan du slutte om multipliciteten?',
+        en: 'An association end in a UML class diagram shows no multiplicity label. What can you conclude about its multiplicity from the diagram alone?',
+        da: 'Ved den ene ende af en association i et UML-klassediagram mangler en multiplicitetsetiket. Hvad kan du udlede om multipliciteten ud fra diagrammet alene?',
       },
       options: [
         {
@@ -253,8 +253,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'In simple examples the 1 is often left out, but strictly speaking an omitted multiplicity is unspecified rather than automatically one (OMG UML §11.5.4).',
-        da: 'I enkle eksempler udelades 1 ofte, men strengt taget er en udeladt multiplicitet uspecificeret og ikke automatisk 1 (OMG UML §11.5.4).',
+        en: 'UML allows a class diagram to hide the multiplicity of an association end. Check the model for its value. The default of `1` applies when the bounds themselves are unspecified in the model.',
+        da: 'I UML må et klassediagram udelade multipliciteten ved en associationsende. Slå værdien op i modellen. Standardværdien `1` gælder, når selve grænserne mangler i modellen.',
       },
     }),
     b.single({
@@ -1101,8 +1101,8 @@ export const pool: NotePool = {
       section: 'Shallow vs Deep Copy',
       topics: ['pro1.s13'],
       prompt: {
-        en: 'An object is being copied. Which of these can the original and the copy share without trouble? Select all that apply. Think about what is copied by value and what can be shared.',
-        da: 'Et objekt bliver kopieret. Hvilke af disse kan originalen og kopien dele uden problemer? Vælg alle, der passer. Tænk på, hvad der kopieres som værdi, og hvad der kan deles.',
+        en: 'A shallow copy copies each field value. Which fields can be copied this way without introducing shared mutable state? Select all that apply.',
+        da: 'En overfladisk kopi kopierer værdien i hvert felt. Hvilke felter kan kopieres på den måde uden at dele foranderlige data? Vælg alle, der passer.',
       },
       options: [
         {

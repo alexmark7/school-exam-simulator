@@ -29,8 +29,8 @@ export const pool: NotePool = {
       section: 'Creating a promise',
       code: 'new Promise((resolve) => {\n    resolve("first");\n    resolve("second");\n}).then((value) => console.log(value));',
       prompt: {
-        en: 'The executor settles the promise twice. What does the .then handler receive?',
-        da: 'Eksekveringsfunktionen afgør løftet to gange. Hvad modtager .then-håndteringen?',
+        en: 'The executor calls `resolve()` twice. What value does the `.then()` handler receive?',
+        da: 'Funktionen i `new Promise()` kalder `resolve()` to gange. Hvilken værdi modtager funktionen i `.then()`?',
       },
       options: [
         { en: 'first', da: 'first' },
@@ -40,8 +40,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Only the first settlement takes effect. The second resolve() call is ignored, but the executor keeps running after the first call.',
-        da: 'Kun den første afgørelse har virkning. Det andet resolve()-kald ignoreres, men eksekveringsfunktionen fortsætter efter det første kald.',
+        en: 'The first `resolve()` fulfills the promise with `"first"`. The executor keeps running, but its second `resolve()` call cannot change the outcome.',
+        da: 'Det første kald til `resolve()` opfylder løftet med `"first"`. Funktionen fortsætter, men det andet kald til `resolve()` kan ikke ændre resultatet.',
       },
     }),
     { ...b.typed({
@@ -78,8 +78,8 @@ export const pool: NotePool = {
       codeCheck:
         'function wait(milliseconds) {\n  return new Promise((resolve) => {\n    {{answer}}\n  });\n}\n\nconst started = Date.now();\nconst promise = wait(30);\nif (!(promise instanceof Promise)) throw new Error("wait must return a promise");\nconst value = await promise;\nif (value !== undefined) throw new Error("the promise must fulfill without a value");\nif (Date.now() - started < 20) throw new Error("the promise fulfilled too early");',
       explanation: {
-        en: 'The executor runs immediately and ignores whatever it returns. Here it schedules setTimeout(resolve, milliseconds), so the promise stays pending until the timer calls resolve. The promise is created and returned by wait, not by the executor.',
-        da: 'Eksekveringsfunktionen kører straks og ignorerer, hvad den returnerer. Her planlægger den setTimeout(resolve, milliseconds), så løftet er afventende, indtil timeren kalder resolve. Løftet oprettes og returneres af wait, ikke af eksekveringsfunktionen.',
+        en: '`wait` returns the new promise right away. The code inside `new Promise()` starts the timer with `setTimeout(resolve, milliseconds)`. The promise stays pending until the timer calls `resolve`.',
+        da: '`wait` returnerer det nye løfte med det samme. Koden i `new Promise()` starter timeren med `setTimeout(resolve, milliseconds)`. Løftet venter, indtil timeren kalder `resolve`.',
       },
     }),
     b.matrix({
@@ -120,8 +120,8 @@ export const pool: NotePool = {
         [{ en: 'new Promise((resolve, reject) => reject("no"))', da: 'new Promise((resolve, reject) => reject("no"))' }, 2],
       ],
       explanation: {
-        en: 'A promise starts pending until something settles it. Promise.resolve() creates a fulfilled promise and Promise.reject() a rejected one; fulfilled and rejected are both settled.',
-        da: 'Et løfte starter som afventende, indtil noget afgør det. Promise.resolve() opretter et opfyldt løfte og Promise.reject() et afvist et; opfyldt og afvist er begge afgjorte.',
+        en: 'The first two promises are still pending: one has no code to finish it, and the other is waiting for a timer. `Promise.resolve(5)` fulfills immediately with `5`. The last two examples reject immediately.',
+        da: 'De første to løfter er stadig afventende: Det ene har ingen kode, der afslutter det, og det andet venter på en timer. `Promise.resolve(5)` opfyldes straks med `5`. De sidste to eksempler afvises straks.',
       },
     }),
     b.single({
@@ -255,14 +255,14 @@ export const pool: NotePool = {
       slug: 'catch-before-throwing-step',
       section: 'Rejections and `.catch()`',
       prompt: {
-        en: 'An HTTP error in the second step should be logged, but the console stays empty. Mark the line with the bug.',
-        da: 'En HTTP-fejl i det andet trin skulle blive logget, men konsollen forbliver tom. Markér linjen med fejlen.',
+        en: 'The request returns a response with an HTTP error. The `.catch()` handler should log the error that the code throws, but never runs. Mark the line with the bug.',
+        da: 'Anmodningen får et svar med en HTTP-fejl. Funktionen i `.catch()` skal logge den fejl, koden kaster, men bliver aldrig kaldt. Markér linjen med fejlen.',
       },
       code: 'loadData()\n    .catch((error) => console.error(error))\n    .then((response) => {\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        return response.json();\n    })\n    .then((data) => console.log(data));',
       line: 2,
       explanation: {
-        en: 'The catch handler is attached before the step that throws, so it cannot see that rejection. Move .catch() to the end of the chain.',
-        da: 'Catch-håndteringen er knyttet før det trin, der kaster, så den kan ikke se afvisningen. .catch() skal flyttes til slutningen af kæden.',
+        en: 'The error is thrown after `.catch()`, so that handler never receives the rejection. Move `.catch()` to the end of the chain, after the step that can throw.',
+        da: 'Fejlen kastes efter `.catch()`, så funktionen dér modtager aldrig afvisningen. Flyt `.catch()` til slutningen af kæden efter det trin, der kan kaste en fejl.',
       },
     }),
 

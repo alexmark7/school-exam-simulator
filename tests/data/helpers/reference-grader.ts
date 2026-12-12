@@ -116,6 +116,7 @@ export function gradeAnswer(question: Question, answer: AnswerValue): GradeResul
     case 'matching':
     case 'categorisation':
     case 'code-slots':
+    case 'annotation':
     case 'visual-completion': {
       const alternatives = [expected, ...(question.grading.acceptedAlternatives ?? [])];
       const correct =
@@ -175,6 +176,7 @@ export function shuffleQuestion(question: Question, rng: () => number): Question
   if ('tiles' in shuffled) shuffled.tiles = shuffle(shuffled.tiles);
   if ('categories' in shuffled) shuffled.categories = shuffle(shuffled.categories);
   if ('tokens' in shuffled && shuffled.tokens) shuffled.tokens = shuffle(shuffled.tokens);
+  if ('annotations' in shuffled) shuffled.annotations = shuffle(shuffled.annotations);
   if ('choices' in shuffled) shuffled.choices = shuffle(shuffled.choices);
   return shuffled;
 }
@@ -192,6 +194,7 @@ export function answerableCollections(question: Question): Array<{ kind: string;
   collect('tiles', 'tiles' in question ? question.tiles : undefined);
   collect('categories', 'categories' in question ? question.categories : undefined);
   collect('tokens', 'tokens' in question ? question.tokens : undefined);
+  collect('annotations', 'annotations' in question ? question.annotations : undefined);
   collect('choices', 'choices' in question ? question.choices : undefined);
   collect('cells', 'cells' in question ? question.cells : undefined);
   return collections;

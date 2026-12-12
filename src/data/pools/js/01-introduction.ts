@@ -24,8 +24,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Node runs the language itself: 2 + 3 logs 5. But document is a browser interface, and Node does not provide it, so the second line fails.',
-        da: 'Node kører selve sproget: 2 + 3 logger 5. Men document er en browsergrænseflade, som Node ikke stiller til rådighed, så den anden linje fejler.',
+        en: 'The first line logs 5. Node.js has no built-in browser document, so the second line throws a ReferenceError.',
+        da: 'Den første linje logger 5. Node.js har ikke browserens indbyggede document, så den anden linje giver en ReferenceError.',
       },
     }),
     b.single({
@@ -52,8 +52,8 @@ export const pool: NotePool = {
       slug: 'language-or-browser',
       section: 'JavaScript and the browser',
       prompt: {
-        en: 'The language and the browser each supply their own tools. Sort each of these.',
-        da: 'Sproget og browseren leverer hver sine værktøjer. Sortér hvert af disse.',
+        en: 'Sort each item: is it part of JavaScript or an API provided by the browser?',
+        da: 'Sortér hvert punkt: Er det en del af JavaScript eller et API, som browseren tilbyder?',
       },
       categories: [
         { en: 'Part of the JavaScript language', da: 'Del af JavaScript-sproget' },
@@ -91,8 +91,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An inline script runs where it stands in the HTML. Placed above the paragraph, it runs before the paragraph is parsed, so #message does not exist yet. Put the script after the element it needs.',
-        da: 'Et inline-script kører, der hvor det står i HTML\'en. Står det over afsnittet, kører det, før afsnittet er fortolket, så #message endnu ikke findes. Placér scriptet efter det element, det skal bruge.',
+        en: 'This classic inline script runs before the browser reaches the paragraph. querySelector returns null, and setting textContent on null throws. Put the script after the paragraph.',
+        da: 'Det klassiske inline-script kører, før browseren når afsnittet. querySelector returnerer null, og det giver en fejl at sætte textContent på null. Placér scriptet efter afsnittet.',
       },
     }),
     b.single({
@@ -120,8 +120,8 @@ export const pool: NotePool = {
       slug: 'inline-facts',
       section: 'Inline scripts',
       prompt: {
-        en: 'Which statements about inline scripts are correct? Select all that apply.',
-        da: 'Hvilke udsagn om inline-scripts er korrekte? Vælg alle, der passer.',
+        en: 'Which statements about classic inline scripts in HTML are correct? Select all that apply.',
+        da: 'Hvilke udsagn om klassiske inline-scripts i HTML er korrekte? Vælg alle, der passer.',
       },
       options: [
         { en: 'They sit inside a <script> element in the HTML document.', da: 'De står inde i et <script>-element i HTML-dokumentet.' },
@@ -131,8 +131,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1],
       explanation: {
-        en: 'Inline JavaScript lives directly in a <script> element and runs after everything above it has been parsed. src is for external files, and script tags inside scripts make no sense.',
-        da: 'Inline-JavaScript ligger direkte i et <script>-element og kører, efter alt over det er fortolket. src bruges til eksterne filer, og script-tags inde i scripts giver ingen mening.',
+        en: 'Write inline JavaScript directly inside <script>. A classic inline script can select elements the browser has already parsed. Use src to load an external file; do not nest script elements.',
+        da: 'Skriv inline-JavaScript direkte i <script>. Et klassisk inline-script kan finde de elementer, som browseren allerede har læst. Brug src til at indlæse en ekstern fil, og indlejr ikke script-elementer i hinanden.',
       },
     }),
 
@@ -172,8 +172,8 @@ export const pool: NotePool = {
       slug: 'relative-src-resolution',
       section: 'External scripts',
       prompt: {
-        en: 'The page https://example.com/web1/page.html loads a script. From which URL is script.js fetched?',
-        da: 'Siden https://example.com/web1/page.html indlæser et script. Fra hvilken URL hentes script.js?',
+        en: 'The page uses https://example.com/web1/page.html as its base URL. From which URL does the browser fetch script.js?',
+        da: 'Siden bruger https://example.com/web1/page.html som base-URL. Fra hvilken URL henter browseren script.js?',
       },
       code: '<script src="script.js" defer></script>',
       language: 'html',
@@ -195,8 +195,8 @@ export const pool: NotePool = {
       slug: 'loading-modes-true-false',
       section: '`defer` and `async`',
       prompt: {
-        en: 'Is each statement about script loading true or false?',
-        da: 'Er hvert udsagn om script-indlæsning sandt eller falsk?',
+        en: 'For classic scripts, is each statement about loading and execution true or false?',
+        da: 'For klassiske scripts: Er hvert udsagn om indlæsning og kørsel sandt eller falsk?',
       },
       rows: [
         [{ en: 'A classic script without either attribute normally pauses HTML parsing while it loads and runs.', da: 'Et klassisk script uden nogen af attributterne stopper normalt HTML-parsingen, mens det indlæses og kører.' }, 0],
@@ -205,16 +205,16 @@ export const pool: NotePool = {
         [{ en: 'defer changes when an inline classic script runs.', da: 'defer ændrer, hvornår et klassisk inline-script kører.' }, 1],
       ],
       explanation: {
-        en: 'defer loads alongside parsing and runs after parsing, in document order; async runs as soon as it is ready, with no order guarantee. defer has no effect on inline classic scripts.',
-        da: 'defer indlæses under parsingen og kører efter parsingen, i dokumentrækkefølge; async kører, så snart den er klar, uden rækkefølgegaranti. defer har ingen effekt på klassiske inline-scripts.',
+        en: 'The browser downloads external scripts with `defer` while reading HTML, then runs them in document order. Scripts with `async` run when ready, with no guaranteed order. `defer` has no effect on inline classic scripts.',
+        da: 'Scripts med `defer` hentes, mens browseren læser HTML, og kører derefter i dokumentets rækkefølge. Scripts med `async` kører, så snart de er klar, uden en garanteret rækkefølge. `defer` har ingen effekt på klassiske inline-scripts.',
       },
     }),
     b.single({
       slug: 'choose-defer',
       section: '`defer` and `async`',
       prompt: {
-        en: 'Two external scripts both need the finished DOM, and scriptB.js must never run before scriptA.js. How should they be loaded?',
-        da: 'To eksterne scripts skal begge bruge den færdige DOM, og scriptB.js må aldrig køre før scriptA.js. Hvordan skal de indlæses?',
+        en: 'Two external classic scripts in the document head need the parsed DOM. scriptA.js must run before scriptB.js. How should you load them?',
+        da: 'To eksterne klassiske scripts i dokumentets head skal bruge den færdige DOM. scriptA.js skal køre før scriptB.js. Hvordan skal du indlæse dem?',
       },
       options: [
         { en: 'Both with defer, in the right order in the HTML.', da: 'Begge med defer, i den rigtige rækkefølge i HTML\'en.' },
@@ -224,8 +224,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Scripts with defer run after parsing, which suits code that needs the parsed DOM, and they keep document order; so both with defer satisfies both requirements. async gives no order guarantee, and without an attribute parsing pauses.',
-        da: 'Scripts med defer kører efter parsingen, hvilket passer til kode, der skal bruge den færdige DOM, og de følger dokumentrækkefølgen; så begge med defer opfylder begge krav. async giver ingen rækkefølgegaranti, og uden attribut standser parsingen.',
+        en: 'Use defer on both scripts and put scriptA.js first. The browser runs them in that order after it parses the HTML. async does not guarantee their order.',
+        da: 'Brug defer på begge scripts, og sæt scriptA.js først. Browseren kører dem i den rækkefølge, når den har læst HTML-koden. async garanterer ikke rækkefølgen.',
       },
     }),
     b.typed({
@@ -248,8 +248,8 @@ export const pool: NotePool = {
       slug: 'loading-mode-choice',
       section: '`defer` and `async`',
       prompt: {
-        en: 'Match each situation to the right loading mode.',
-        da: 'Match hver situation med den rigtige indlæsningsmåde.',
+        en: 'All three examples use classic scripts (not modules). Match each situation to its loading mode.',
+        da: 'Alle tre eksempler bruger klassiske scripts (ikke moduler). Match hver situation med dens indlæsningsmåde.',
       },
       pairs: [
         [{ en: 'An external script that reads DOM elements and must run after another script', da: 'Et eksternt script, der læser DOM-elementer og skal køre efter et andet script' }, { en: 'defer', da: 'defer' }],

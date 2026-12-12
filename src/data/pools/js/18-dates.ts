@@ -70,8 +70,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The +01:00 offset means the instant is one hour before 13:30 UTC, so toISOString() shows 12:30 UTC with a Z.',
-        da: '+01:00-offsettet betyder, at tidspunktet er en time før 13:30 UTC, så toISOString() viser 12:30 UTC med et Z.',
+        en: '+01:00 means the written clock time is one hour ahead of UTC. Subtract an hour: 13:30 at +01:00 is 12:30Z.',
+        da: '+01:00 betyder, at det skrevne klokkeslæt er en time foran UTC. Træk en time fra: 13:30 ved +01:00 er 12:30Z.',
       },
     }),
     b.output({
@@ -127,8 +127,8 @@ export const pool: NotePool = {
       slug: 'getter-ranges',
       section: 'Getters and setters',
       prompt: {
-        en: 'Is each statement about Date getters true or false?',
-        da: 'Er hvert udsagn om Date-getters sandt eller falsk?',
+        en: 'For a valid Date, is each statement about its getters true or false?',
+        da: 'Er hvert udsagn om metoderne på et gyldigt Date-objekt sandt eller falsk?',
       },
       rows: [
         [{ en: 'getMonth() returns 0 for January.', da: 'getMonth() returnerer 0 for januar.' }, 0],
@@ -229,8 +229,8 @@ export const pool: NotePool = {
       slug: 'dst-milliseconds',
       section: 'Calendar days and daylight saving',
       prompt: {
-        en: 'A local day has a daylight-saving transition. A developer adds 86,400,000 milliseconds to a Date. What is guaranteed?',
-        da: 'En lokal dag har en overgang til eller fra sommertid. En udvikler lægger 86.400.000 millisekunder til en Date. Hvad er garanteret?',
+        en: 'When you add 86,400,000 milliseconds to a Date’s timestamp around a daylight-saving transition, what is guaranteed?',
+        da: 'Når du lægger 86.400.000 millisekunder til et Date-tidsstempel omkring et skift til eller fra sommertid, hvad er så garanteret?',
       },
       options: [
         {

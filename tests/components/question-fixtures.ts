@@ -6,16 +6,14 @@ import type { AnswerValue, CodeAnnotationQuestion, Question } from '../../src/do
 import type { QuestionGradeResult } from '../../src/core/grading/result-types';
 import type { RendererMode } from '../../src/components/questions/renderer-registry';
 import { QuestionRenderer } from '../../src/components/questions/QuestionRenderer';
-import { web1ReconstructedQuestions } from '../../src/data/web1/reconstructed-exam';
+import { web1ReconstructedBank } from '../../src/data/web1/reconstructed-exam';
 
 /**
  * Shared component-test fixtures.
  *
  * Questions come from the shipped WEB1 reconstructed payloads wherever one
- * exists, so the renderers are tested against real domain data. WEB1 ships no
- * photographed code-annotation item, so `annotationFixture` is a clearly
- * labelled synthetic fixture: it lives only in tests, is registered in no
- * course or exam, and is never presented as authentic WEB1 content.
+ * exists, so the renderers are tested against real domain data. The synthetic
+ * `annotationFixture` covers both in-place and fallback markers.
  */
 
 /** Finds one reconstructed WEB1 question and narrows it to its question type. */
@@ -23,7 +21,7 @@ export function findWeb1Question<T extends Question['type']>(
   id: string,
   type: T,
 ): Extract<Question, { type: T }> {
-  const found = web1ReconstructedQuestions.find((question) => question.id === id && question.type === type);
+  const found = web1ReconstructedBank.questions.find((question) => question.id === id && question.type === type);
   if (found === undefined) {
     throw new Error(`Missing reconstructed WEB1 question ${id} of type ${type}`);
   }
@@ -94,7 +92,7 @@ export function renderQuestion(
 }
 
 /**
- * Synthetic code-annotation fixture (WEB1 has no real annotation item).
+ * Synthetic code-annotation fixture for mixed marker layouts.
  * One target carries a valid character range for in-place highlighting; one
  * has no offsets and exercises the labelled-marker fallback.
  */

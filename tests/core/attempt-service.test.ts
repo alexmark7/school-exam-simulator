@@ -10,11 +10,13 @@ import { validateImport } from '../../src/domain/validate-import';
 import { getCourse } from '../../src/domain/course-registry';
 import { createAttemptService, type AttemptService } from '../../src/core/attempts/attempt-service';
 import { attemptStorageKey, type AttemptStore } from '../../src/core/attempts/storage';
+import { resolveExamQuestions } from '../../src/core/exams/exam-selection';
 import { selectTopicPractice } from '../../src/core/exams/topic-practice';
 import { web1CourseBundle } from '../../src/data/web1/course';
 import { web1ReconstructedBank } from '../../src/data/web1/reconstructed-exam';
 import { generateWeb1Mock } from '../../src/data/generate-web1-mock';
 import { WEB1_GENERATED_MOCK_SEED } from '../../src/data/web1/generated-mock-exam';
+import originalWeb1 from '../data/fixtures/web1-reconstructed-exam.json';
 import { buildCorrectAnswer } from '../data/helpers/reference-grader';
 import { registerDemoCourses } from '../helpers/demo-courses';
 
@@ -96,6 +98,37 @@ const web1ReconstructedExam = () => {
 const javaAnswers = (): Record<string, AnswerValue> => ({
   'synthetic-java.q1': 'integer',
   'synthetic-java.q2': { 'prints-two-values': 'true', 'starts-at-one': 'false' },
+});
+
+it('resumes and grades the saved WEB1 matching question using its original snapshot', () => {
+  const { service, store } = createHarness();
+  const attempt = service.createAttempt(web1ReconstructedExam());
+  store.rawWrite(WEB1_COURSE, JSON.stringify({
+    version: 1,
+    courseId: WEB1_COURSE,
+    current: {
+      ...attempt,
+      examVersion: originalWeb1.exam.version,
+      examSnapshot: originalWeb1.exam,
+      answers: {
+        'web1.p09.q03': {
+          'frag-calculate-name': 'target-function-name',
+          'frag-return-x': 'target-return-statement',
+          'frag-parameter-value': 'target-parameter',
+          'frag-function-call': 'target-function-call',
+          'frag-argument-5': 'target-argument',
+        },
+      },
+    },
+    submitted: [],
+  }));
+  const restored = service.restoreAttempt(WEB1_COURSE).attempt;
+  expect(restored?.examSnapshot?.pages[8].questionIds[2]).toBe('web1.p09.q03');
+  if (!restored) throw new Error('Saved WEB1 draft did not reopen');
+  const submitted = service.submitAttempt(restored, true);
+  expect(submitted.result).toMatchObject({ points: 1, maxPoints: 60 });
+  expect(service.getSubmittedAttempt(WEB1_COURSE, submitted.id)?.result).toEqual(submitted.result);
+  expect(service.retryAttempt(submitted).examSnapshot?.pages[8].questionIds[2]).toBe('web1.p09.q03');
 });
 
 describe('attempt service: createAttempt', () => {
@@ -590,7 +623,7 @@ describe('attempt service: topic practice', () => {
     const { service } = createHarness();
     const practice = practiceExam();
     const allAnswers: Record<string, AnswerValue> = {};
-    web1ReconstructedBank.questions.forEach((question) => {
+    resolveExamQuestions(web1ReconstructedExam(), [web1ReconstructedBank]).forEach((question) => {
       allAnswers[question.id] = buildCorrectAnswer(question);
     });
     const submitted = service.submitAttempt({
@@ -618,11 +651,18 @@ describe('attempt service: seeded generated exams', () => {
       (bank) => bank.id === 'web1-generated-mock-v1',
     );
     expect(registered).toBeDefined();
-    // Registration adds draw metadata and display-only Danish to the seeded bank.
+    // Registration adds draw metadata, translations, and display-only copy.
     const withoutDisplayMetadata = (questions: Question[] = []) => JSON.parse(JSON.stringify(questions),
-      (key, value: unknown) => /Da$/.test(key) || ['retired', 'noteId', 'noteSection'].includes(key) ? undefined : value,
+      (key, value: unknown) => /Da$/.test(key) || ['retired', 'noteId', 'noteSection', 'explanation'].includes(key) ? undefined : value,
     );
-    expect(withoutDisplayMetadata(registered?.questions)).toEqual(withoutDisplayMetadata(first.bank.questions));
+    const withStaticPrompt = first.bank.questions.map((question) => question.id === 'web1.gen.p12.q05'
+      ? { ...question, prompt: 'Inside an async function, which expression reads and parses the JSON body from the Fetch Response named `response`?' }
+      : question);
+    expect(withoutDisplayMetadata(registered?.questions)).toEqual(withoutDisplayMetadata(withStaticPrompt));
+    expect(registered?.questions.find(({ id }) => id === 'web1.gen.p12.q02')).toMatchObject({
+      explanation: expect.stringContaining('response.ok'),
+      explanationDa: expect.stringContaining('response.ok'),
+    });
   });
 
   it('produces a changed but valid variation for a different seed', () => {

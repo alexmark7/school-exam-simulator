@@ -323,7 +323,7 @@ describe('exam flow: results, retry, and history', () => {
     expect(screen.getAllByText('Accepted answer').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Correct').length).toBeGreaterThan(0);
     expect(screen.getByText('Partially correct')).toBeInTheDocument();
-    expect(screen.getAllByText('Generated practice').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Generated practice')).not.toBeInTheDocument();
   });
 
   it('retries from the results screen and keeps the previous submission', async () => {

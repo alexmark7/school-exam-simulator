@@ -245,8 +245,8 @@ export const pool: NotePool = {
       slug: 'rgb-legacy-comma',
       section: 'RGB',
       prompt: {
-        en: 'Which declaration uses the older comma syntax correctly for black at half opacity?',
-        da: 'Hvilken erkl\u00e6ring bruger den \u00e6ldre kommasyntaks korrekt til sort med halv gennemsigtighed?',
+        en: 'Which value uses the older comma syntax for black at 50% opacity?',
+        da: 'Hvilken værdi bruger den ældre kommasyntaks til sort med 50 % opacitet?',
       },
       options: [
         { en: 'rgba(0, 0, 0, 0.5)', da: 'rgba(0, 0, 0, 0.5)' },
@@ -256,8 +256,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The legacy form separates the channels and alpha with commas. rgb() and rgba() are aliases. An alpha of 0.5 gives half opacity; the space-separated form uses a slash before alpha.',
-        da: 'Den ældre syntaks bruger kommaer mellem kanalerne og før alfa. rgb() og rgba() er synonymer. Alfa på 0.5 giver halv opacitet. Syntaksen med mellemrum bruger en skråstreg før alfa.',
+        en: 'rgba(0, 0, 0, 0.5) gives black at 50% opacity. The older syntax uses commas before alpha as well as between channels. An alpha of 50 without a percent sign is clamped to 1, which is fully opaque.',
+        da: 'rgba(0, 0, 0, 0.5) giver sort med 50% opacitet. Den ældre syntaks bruger komma før alfa og mellem kanalerne. Alfa på 50 uden procenttegn begrænses til 1, som er helt uigennemsigtig.',
       },
     }),
     { ...b.typed({
@@ -365,8 +365,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The hover rule keeps hue 215 and saturation 80% and lowers lightness from 45% to 35%, so the same colour family gets darker. HSL makes such variations easy.',
-        da: 'Hover-reglen beholder farvetone 215 og m\u00e6tning 80% og s\u00e6nker lysheden fra 45% til 35%, s\u00e5 samme farvefamilie bliver m\u00f8rkere. HSL g\u00f8r s\u00e5danne variationer lette.',
+        en: 'The button gets darker on hover. The rule lowers only lightness, from 45% to 35%, and keeps the hue at 215 and saturation at 80%.',
+        da: 'Knappen bliver mørkere, når markøren er over den. Reglen sænker kun lysheden fra 45% til 35% og beholder farvetonen på 215 og mætningen på 80%.',
       },
     }),
     b.matrix({

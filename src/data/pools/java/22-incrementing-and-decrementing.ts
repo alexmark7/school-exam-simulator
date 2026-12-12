@@ -35,16 +35,16 @@ export const pool: NotePool = {
         [{ code: 'number /= 2;' }, { en: 'number = number / 2;', da: 'number = number / 2;' }],
       ],
       explanation: {
-        en: 'A compound assignment applies the operator to the variable itself and stores the result back in it, so for an int, number += 2 means number = number + 2. With a byte the two are not equivalent, because the arithmetic is done in int and then converted back.',
-        da: 'En sammensat tildeling anvender operatoren på variablen selv og gemmer resultatet tilbage i den, så for en int betyder number += 2, at number = number + 2. Med en byte er de to ikke ens, fordi regnestykket laves i int og derefter laves om tilbage.',
+        en: 'A compound assignment calculates a new value and stores it in the same variable. For an int, number += 2 has the same effect as number = number + 2.',
+        da: 'En sammensat tildeling beregner en ny værdi og gemmer den i samme variabel. For en int gør number += 2 det samme som number = number + 2.',
       },
     }),
     b.multi({
       slug: 'increase-by-one',
       section: 'Operation and Assignment',
       prompt: {
-        en: 'Which statements increase number by exactly 1? Select all that apply.',
-        da: 'Hvilke sætninger øger number med præcis 1? Vælg alle, der passer.',
+        en: 'number is an int with value 5. Which statements increase it by 1? Select all that apply.',
+        da: 'number er en int med værdien 5. Hvilke sætninger øger værdien med 1? Vælg alle, der passer.',
       },
       options: [
         { en: 'number++;', da: 'number++;' },
@@ -259,8 +259,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 4],
       explanation: {
-        en: 'All three increase a before it is printed: println(++a) increments inside the call, and the other two increment in one statement and print in the next. println(a++) prints the old value first, and printing before a++ prints it too early.',
-        da: 'Alle tre øger a, før den udskrives: println(++a) øger inde i kaldet, og de to andre øger i én sætning og udskriver i den næste. println(a++) udskriver den gamle værdi først, og udskrift før a++ udskriver den for tidligt.',
+        en: '++a gives println the new value. The two correct sequences with separate statements update a before calling println. With a++ as the argument, println receives the old value.',
+        da: '++a giver println den nye værdi. I de to rigtige svar med separate sætninger opdateres a før kaldet til println. Med a++ som argument får println den gamle værdi.',
       },
     }),
     b.bug({

@@ -45,8 +45,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The file is named after the class: MyClass.java holds public class MyClass. The class name keeps its PascalCase, so the file name does too.',
-        da: 'Filen opkaldes efter klassen: MyClass.java indeholder public class MyClass. Klassenavnet beholder sin PascalCase, og det gør filnavnet derfor også.',
+        en: 'The file name must match the public class name, including capital letters. Save public class InvoicePrinter in InvoicePrinter.java.',
+        da: 'Filnavnet skal svare til den offentlige klasses navn, også hvad angår store og små bogstaver. Gem public class InvoicePrinter i InvoicePrinter.java.',
       },
     }),
     b.categorise({
@@ -163,8 +163,8 @@ export const pool: NotePool = {
       slug: 'package-declaration',
       section: 'Package Names',
       prompt: {
-        en: 'Which package declaration follows the convention for package names?',
-        da: 'Hvilken pakkedeklaration følger konventionen for pakkenavne?',
+        en: 'The team writes package names using lowercase letters and dots. Which declaration follows that style?',
+        da: 'Teamet skriver pakkenavne med små bogstaver og punktummer. Hvilken deklaration følger den stil?',
       },
       options: [
         { en: 'package com.example.myapp;', da: 'package com.example.myapp;' },
@@ -174,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'This example writes the package name as lowercase segments separated by dots: com.example.myapp. A capital letter breaks that style, and so does an underscore.',
-        da: 'Dette eksempel skriver pakkenavnet som segmenter med små bogstaver adskilt af punkter: com.example.myapp. Et stort bogstav bryder den stil, og det gør en understreg også.',
+        en: 'com.example.myapp uses lowercase letters and dots. Java allows other spellings, but capitals and underscores do not follow the style asked for here.',
+        da: 'com.example.myapp bruger små bogstaver og punktummer. Java tillader andre skrivemåder, men store bogstaver og understregninger følger ikke stilen i opgaven.',
       },
     }),
     b.tokens({

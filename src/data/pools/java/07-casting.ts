@@ -79,8 +79,8 @@ export const pool: NotePool = {
         ],
       ],
       explanation: {
-        en: 'int to double is exact, but widening is not always: 9_007_199_254_740_993L converts to the double 9_007_199_254_740_992.0, because a double can only hold values that are far enough apart at that size. The issue is the spacing between the representable values, not the range of double. The conversion produces a new double value; myInt keeps the type int.',
-        da: 'int til double er præcis, men widening er ikke altid: 9_007_199_254_740_993L konverteres til double-tallet 9_007_199_254_740_992.0, fordi en double kun kan gemme værdier, der ligger langt nok fra hinanden ved den størrelse. Det handler om afstanden mellem de repræsenterbare værdier, ikke om doubles interval. Konverteringen laver en ny double-værdi; myInt beholder typen int.',
+        en: 'Every int fits exactly in a double. At larger sizes a double cannot represent every whole number: 9_007_199_254_740_993L becomes 9_007_199_254_740_992.0. Assigning myInt to a double converts the value, but myInt keeps its type.',
+        da: 'En double kan gemme enhver int-værdi præcist. Ved større tal kan en double ikke gemme hvert eneste heltal: 9_007_199_254_740_993L bliver til 9_007_199_254_740_992.0. Når myInt tildeles en double-variabel, konverteres værdien, men myInt beholder sin type.',
       },
     }),
     b.categorise({
@@ -202,8 +202,8 @@ export const pool: NotePool = {
       slug: 'cast-to-int',
       section: 'Narrowing primitive conversions',
       prompt: {
-        en: 'wholePart must return the integer part of measurement, truncated toward zero. Write the expression that converts measurement to an int with an explicit cast.',
-        da: 'wholePart skal returnere heltalsdelen af measurement, trunkeret mod nul. Skriv udtrykket, der konverterer measurement til en int med en eksplicit cast.',
+        en: 'Write an explicit cast that turns measurement into an int. For example, 7.9 should become 7 and -2.9 should become -2.',
+        da: 'Skriv et eksplicit cast, der gør measurement til en int. For eksempel skal 7.9 blive til 7 og -2.9 til -2.',
       },
       code: 'static int wholePart(double measurement) {\n    return {{answer}};\n}',
       expected: '(int) measurement',
@@ -211,8 +211,8 @@ export const pool: NotePool = {
       codeCheck:
         'public class Main {\n    static int wholePart(double measurement) {\n        return {{answer}};\n    }\n\n    public static void main(String[] args) {\n        if (wholePart(7.9) != 7) throw new AssertionError("positive value");\n        if (wholePart(-2.9) != -2) throw new AssertionError("negative value");\n        if (wholePart(4.0) != 4) throw new AssertionError("whole number");\n    }\n}',
       explanation: {
-        en: 'The cast (int) measurement truncates toward zero: 7.9 becomes 7 and -2.9 becomes -2. These examples assume finite values whose integer part is inside the int range; a value outside that range is saturated to the nearest limit, and NaN becomes 0. Rounding to the nearest integer would give -3 for -2.9.',
-        da: 'Casten (int) measurement trunkerer mod nul: 7.9 bliver til 7, og -2.9 bliver til -2. Eksemplerne antager endelige værdier, hvis heltalsdel ligger inden for int-intervallet; en værdi uden for intervallet mættes til nærmeste grænse, og NaN bliver 0. Afrunding til nærmeste heltal ville give -3 for -2.9.',
+        en: '(int) measurement drops the fractional part toward zero. If the remaining number falls outside the int range, Java uses the nearest int limit. NaN becomes 0.',
+        da: '(int) measurement fjerner decimaldelen mod nul. Hvis tallet derefter er uden for int-intervallet, bruger Java den nærmeste int-grænse. NaN bliver til 0.',
       },
     }),
     b.match({
@@ -255,13 +255,13 @@ export const pool: NotePool = {
         },
         {
           en: 'The cast rounds to the nearest int, so the result is off by one.',
-          da: 'Casten runder til nærmeste int, så resultatet rammer ved siden af.',
+          da: 'Castet runder til nærmeste int, så resultatet afviger med 1.',
         },
       ],
       answer: 0,
       explanation: {
-        en: 'A double to int cast always succeeds, however extreme the value: 1.0E30 becomes Integer.MAX_VALUE. Casting is not a safe way to validate. Compare the value with the limits and check that it is finite, because NaN passes a two-sided comparison against the limits.',
-        da: 'En cast fra double til int lykkes altid, uanset hvor ekstrem værdien er: 1.0E30 bliver Integer.MAX_VALUE. At caste er ikke en sikker måde at validere på. Sammenlign værdien med grænserne, og tjek at den er endelig, fordi NaN passerer en tosidig sammenligning med grænserne.',
+        en: 'The cast converts 1.0E30 to Integer.MAX_VALUE without reporting an error. If you need to validate the input, check that it is finite and within the range your program allows before casting. NaN is neither less than the lower limit nor greater than the upper limit.',
+        da: 'Castet konverterer 1.0E30 til Integer.MAX_VALUE uden at melde fejl. Hvis inputtet skal valideres, så tjek inden castet, at værdien er endelig og ligger i det interval, programmet tillader. NaN er hverken mindre end den nedre grænse eller større end den øvre.',
       },
     }),
     b.bug({
@@ -352,8 +352,8 @@ export const pool: NotePool = {
       slug: 'downcast-expression',
       section: 'Object casting',
       prompt: {
-        en: 'makeItFetch receives an Animal that is actually a Dog. Write the downcast expression that gives d the type Dog, so fetch() can be called.',
-        da: 'makeItFetch modtager et Animal, der i virkeligheden er en Dog. Skriv downcast-udtrykket, der giver d typen Dog, så fetch() kan kaldes.',
+        en: 'animal refers to a Dog. Write the downcast that lets you store that reference in d and call fetch().',
+        da: 'animal henviser til et Dog-objekt. Skriv det downcast, der gør det muligt at gemme referencen i d og kalde fetch().',
       },
       code: 'class Animal { }\nclass Dog extends Animal {\n    void fetch() { }\n}\n\nstatic void makeItFetch(Animal animal) {\n    Dog d = {{answer}};\n    d.fetch();\n}',
       expected: '(Dog) animal',

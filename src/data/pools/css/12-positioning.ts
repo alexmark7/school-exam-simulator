@@ -143,8 +143,8 @@ export const pool: NotePool = {
       slug: 'move-label-down',
       section: '`relative`',
       prompt: {
-        en: 'Write the declaration that moves this relatively positioned label 0.5rem downward from its normal position. Use the physical property.',
-        da: 'Skriv deklarationen, der flytter denne relativt positionerede label 0.5rem ned fra sin normale plads. Brug den fysiske egenskab.',
+        en: 'Write a top declaration that moves this relatively positioned label 0.5rem down from its normal position.',
+        da: 'Skriv en top-deklaration, der flytter denne relativt positionerede label 0.5rem ned fra sin normale plads.',
       },
       code: '.label {\n    position: relative;\n    left: 1rem;\n{{answer}}\n}',
       expected: 'top: 0.5rem;',
@@ -207,8 +207,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The nearest positioned ancestor establishes the containing block, not the outermost one. `.card` is closer to the badge than `.panel`.',
-        da: 'Den nærmeste positionerede forfader etablerer containing blocket, ikke den yderste. `.card` er tættere på badge-elementet end `.panel`.',
+        en: 'The badge uses `.card` as its containing block. Both ancestors establish one through position: relative, but `.card` is closer to the badge.',
+        da: 'Mærket bruger `.card` som containing block. Begge forfædre etablerer et containing block med position: relative, men `.card` er tættest på mærket.',
       },
     }),
     b.single({
@@ -361,8 +361,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The `left` percentage resolves against the containing block, while a translate percentage uses the element’s own box. Together they centre the tooltip and leave a gap above the trigger.',
-        da: '`left`-procenten løses mod containing blocket, mens en translate-procent bruger elementets egen boks. Sammen centrerer de værktøjstippet og efterlader et mellemrum over udløseren.',
+        en: '`left: 50%` puts the tooltip’s left edge halfway across the trigger. `translate` moves it back by half its own width, centring it. The `bottom` value leaves the 0.5rem gap above the trigger.',
+        da: '`left: 50%` placerer værktøjstippets venstre kant midt på udløseren. `translate` flytter det en halv egen bredde tilbage, så det ligger midt over udløseren. `bottom` giver en afstand på 0.5rem over udløseren.',
       },
     }),
     b.single({

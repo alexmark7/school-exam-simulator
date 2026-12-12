@@ -99,8 +99,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A <link> with rel="stylesheet" in the head loads the .css file. <style> has no src attribute and holds inline CSS; <a> is for navigation.',
-        da: 'Et <link> med rel="stylesheet" i head henter .css-filen. <style> har ingen src-attribut og indeholder inline-CSS; <a> er til navigation.',
+        en: 'Use <link rel="stylesheet"> in the head to load a .css file. A <style> element holds CSS in the HTML document itself. Inline CSS goes in an element’s style attribute.',
+        da: 'Brug <link rel="stylesheet"> i head til at indlæse en .css-fil. Et <style>-element indeholder CSS i selve HTML-dokumentet. Inline-CSS står i elementets style-attribut.',
       },
     }),
     { ...b.multi({
@@ -124,8 +124,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'The .css file contains rules, not a <style> element; sharing and caching are the point of the external file, and href resolves against the document\u2019s URL.',
-        da: '.css-filen indeholder regler, ikke et <style>-element; deling og caching er netop meningen med den eksterne fil, og href fortolkes ud fra dokumentets URL.',
+        en: 'Pages can share a .css file, and the browser can cache it. The original answer about href assumes a relative URL and no <base href>. With <base href>, a relative href resolves against the base URL instead.',
+        da: 'Flere sider kan dele en .css-fil, og browseren kan gemme den i sin cache. Det oprindelige svar om href forudsætter en relativ URL og intet <base href>. Med <base href> fortolkes en relativ href i stedet ud fra basis-URL’en.',
       },
     }), retired: true },
     b.multi({
@@ -149,8 +149,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 3],
       explanation: {
-        en: 'The .css file contains rules, not a <style> element; sharing and caching are the point of the external file. A relative href resolves against the document\u2019s base URL, which is its own URL unless a <base href> changes it.',
-        da: '.css-filen indeholder regler, ikke et <style>-element; deling og caching er netop meningen med den eksterne fil. En relativ href opløses ud fra dokumentets base-URL, som er dokumentets egen URL, medmindre et <base href> ændrer den.',
+        en: 'Pages can share a .css file, and the browser can cache it. Write CSS rules directly in the file, without a <style> element. A relative href uses the document’s base URL: normally the document’s own URL, unless <base href> changes it.',
+        da: 'Flere sider kan dele en .css-fil, og browseren kan gemme den i sin cache. Skriv CSS-reglerne direkte i filen uden et <style>-element. En relativ href bruger dokumentets basis-URL: normalt dets egen URL, medmindre <base href> ændrer den.',
       },
     }),
     b.typed({
@@ -227,8 +227,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The cascade treats inline declarations as their own precedence step, not as a selector. Saying they are \u201cthe most specific selector\u201d misunderstands how they win.',
-        da: 'Kaskaden behandler inline-erklæringer som deres eget led i forrangen, ikke som en selektor. At kalde dem \u201cden mest specifikke selektor\u201d misforstår, hvordan de vinder.',
+        en: 'An inline declaration applies directly to the element and has no selector. It outranks normal site stylesheet rules, but a site rule marked !important can override a normal inline declaration.',
+        da: 'En inline-deklaration gælder direkte for elementet og har ingen selektor. Den har forrang over normale regler i webstedets stylesheet, men en regel med !important kan tilsidesætte en normal inline-deklaration.',
       },
     }),
     b.single({
@@ -516,8 +516,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'min() calculates a value from its arguments and picks the smallest, so the container caps at 70rem while still leaving room on narrow screens.',
-        da: 'min() beregner en værdi af sine argumenter og vælger den mindste, så containeren højst bliver 70rem bred og stadig efterlader plads på smalle skærme.',
+        en: 'The container is 70rem wide. Here 100% is 90rem, so min() compares 88rem with 70rem and picks 70rem.',
+        da: 'Containeren bliver 70rem bred. Her er 100% lig med 90rem, så min() sammenligner 88rem med 70rem og vælger 70rem.',
       },
     }),
     b.single({

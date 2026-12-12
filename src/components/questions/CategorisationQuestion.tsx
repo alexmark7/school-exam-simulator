@@ -1,9 +1,10 @@
-import type { DragEvent } from 'react';
+import { useId, type DragEvent } from 'react';
 import type { CategorisationQuestion as CategorisationModel } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
 import {
   assignPlacement,
   placementMessage,
+  questionDrag,
   readAnswerRecord,
   removeItemAssignment,
   returnedMessage,
@@ -11,6 +12,8 @@ import {
   writeAnswerRecord,
 } from './drag-state';
 import { Announcer, Bilingual, RemoveButton, TileButton, ZoneButton } from './answer-controls';
+import { FormattedText } from './FormattedText';
+import { plainLabel } from './code-syntax';
 
 /**
  * Categorisation renderer: categories as drop zones that list their placed
@@ -31,6 +34,7 @@ export function CategorisationQuestion({
   feedback,
 }: QuestionRendererProps<CategorisationModel>) {
   const record = readAnswerRecord(answer);
+  const instanceId = useId();
   const selection = useDragSelection();
   const review = mode === 'review' ? feedback : undefined;
 
@@ -60,16 +64,15 @@ export function CategorisationQuestion({
     selection.clear();
   };
 
-  const dropPlace = (event: DragEvent<HTMLButtonElement>, categoryId: string) => {
-    event.preventDefault();
-    const tileId = event.dataTransfer.getData('text/plain');
+  const dropPlace = (event: DragEvent, categoryId: string) => {
+    const tileId = drag.sourceOf(event) || drag.optionOf(event);
     if (!tileById.has(tileId)) {
       selection.announce('That tile does not belong to this question.');
       return;
     }
+    event.preventDefault();
     place(tileId, categoryId);
   };
-
   const returnToBank = (tileId: string) => {
     const removed = removeItemAssignment(record, tileId);
     if (removed.fromZoneId === undefined) return;
@@ -81,6 +84,7 @@ export function CategorisationQuestion({
       ),
     );
   };
+  const drag = questionDrag(instanceId, returnToBank);
 
   return (
     <div className="categorisation-question">
@@ -88,13 +92,18 @@ export function CategorisationQuestion({
         {question.categories.map((category) => {
           const placed = placedIn(category.id);
           return (
-            <li key={category.id} className="category-zone" data-category-id={category.id}>
+            <li
+              key={category.id}
+              className="category-zone"
+              data-category-id={category.id}
+              {...drag.dropProps((event) => dropPlace(event, category.id))}
+            >
               <h4 className="category-title">
-                <Bilingual en={category.label} da={category.labelDa} />
+                <Bilingual en={category.label} da={category.labelDa} formatCode />
               </h4>
               <ZoneButton
                 zoneId={category.id}
-                name={`Category ${category.label}`}
+                name={`Category ${plainLabel(category.label)}`}
                 occupied={placed.length > 0}
                 removable={false}
                 hasSelection={selection.selectedItemId !== null}
@@ -104,7 +113,6 @@ export function CategorisationQuestion({
                     place(selected, category.id);
                   }
                 }}
-                onDropItem={(event) => dropPlace(event, category.id)}
                 onRemove={() => undefined}
                 onCancelSelection={selection.cancel}
                 onEmptyClick={() => selection.announce('Select a tile first.')}
@@ -119,6 +127,8 @@ export function CategorisationQuestion({
                       <li
                         key={tile.id}
                         className="placed-tile"
+                        draggable
+                        onDragStart={(event) => drag.start(event, tile.id)}
                         data-correct={
                           assignment === undefined
                             ? undefined
@@ -129,9 +139,9 @@ export function CategorisationQuestion({
                                 : undefined
                         }
                       >
-                        <Bilingual className="placed-tile-label" en={tile.label} da={tile.labelDa} />
+                        <Bilingual className="placed-tile-label" en={tile.label} da={tile.labelDa} formatCode />
                         <RemoveButton
-                          name={`Return ${tile.label} to the tile bank`}
+                          name={`Return ${plainLabel(tile.label)} to the tile bank`}
                           onRemove={() => returnToBank(tile.id)}
                         >
                           Return to bank
@@ -143,7 +153,8 @@ export function CategorisationQuestion({
                                 ? 'Correct'
                                 : 'Incorrect'
                               : 'Not answered'}
-                            {` · Expected: ${categoryLabels.get(assignment.expected) ?? assignment.expected}`}
+                            {' · Expected: '}
+                            <FormattedText text={categoryLabels.get(assignment.expected) ?? assignment.expected} />
                           </span>
                         ) : null}
                       </li>
@@ -155,14 +166,15 @@ export function CategorisationQuestion({
           );
         })}
       </ul>
-      <div className="tile-bank">
-        <p className="bank-title">Tiles</p>
+      <div className="tile-bank" role="group" aria-label="Tiles" {...drag.bankProps}>
+        <p className="bank-title"><Bilingual en="Tiles" da="Brikker" /></p>
         <ul className="tile-list">
           {question.tiles.map((tile) => {
             const used = record[tile.id] !== undefined;
             return (
               <li key={tile.id}>
                 <TileButton
+                  formatCode
                   tileId={tile.id}
                   label={tile.label}
                   labelDa={tile.labelDa}
@@ -170,16 +182,18 @@ export function CategorisationQuestion({
                   usedSomewhere={used}
                   onSelect={() => selection.select(tile.id, tile.label)}
                   onCancel={selection.cancel}
-                  onDragStart={(event) => {
-                    event.dataTransfer.setData('text/plain', tile.id);
-                    event.dataTransfer.effectAllowed = 'copy';
-                  }}
+                  onDragStart={(event) => drag.startFromBank(event, tile.id)}
                 />
               </li>
             );
           })}
         </ul>
-        <p className="bank-hint">Each tile belongs to exactly one category.</p>
+        <p className="bank-hint">
+          <Bilingual
+            en="Drag a tile into a category, or select the tile then choose its category. Drag it back here to return it."
+            da="Træk en brik til en kategori, eller vælg brikken og derefter kategorien. Træk brikken tilbage hertil for at fjerne den."
+          />
+        </p>
       </div>
       <Announcer message={selection.announcement} />
     </div>

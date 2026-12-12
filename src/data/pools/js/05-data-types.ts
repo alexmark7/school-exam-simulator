@@ -81,8 +81,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'bigint holds integers of arbitrary size, written with an n such as 123n. The number type covers most values, including NaN and infinities, but not arbitrarily large integers.',
-        da: 'bigint holder heltal af vilkårlig størrelse, skrevet med et n som 123n. Typen number dækker de fleste værdier, inklusive NaN og uendeligheder, men ikke vilkårligt store heltal.',
+        en: 'Use bigint for exact integer counts beyond Number.MAX_SAFE_INTEGER. A bigint literal ends in n, as in 123n.',
+        da: 'Brug bigint til at tælle præcist med heltal over Number.MAX_SAFE_INTEGER. Et bigint-literal ender på n, som i 123n.',
       },
     }),
 
@@ -227,8 +227,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A binding can hold different types over time: typeof always reports the type of the current value, first "string" then "boolean".',
-        da: 'En binding kan indeholde forskellige typer over tid: typeof melder altid den aktuelle værdis type, først "string" og derefter "boolean".',
+        en: 'The type belongs to the current value. Here typeof gives "string" for "five" and "boolean" for true.',
+        da: 'Typen hører til den aktuelle værdi. Her giver typeof "string" for "five" og "boolean" for true.',
       },
     }),
     b.match({
@@ -344,8 +344,8 @@ export const pool: NotePool = {
       options: ['2', '1', 'undefined', 'An error'],
       answer: 0,
       explanation: {
-        en: 'Assignment copies the object reference, not a separate object, so first and second are the same object. Changing one is seen by both.',
-        da: 'Tildeling kopierer objektreferencen, ikke et separat objekt, så first og second er samme objekt. Ændrer man det ene, ses det af begge.',
+        en: 'The assignment copies the reference, so both names refer to the same object. Setting second.count changes the property that first.count reads.',
+        da: 'Tildelingen kopierer referencen, så begge navne peger på samme objekt. Når du sætter second.count, ændrer du den egenskab, som first.count læser.',
       },
     }),
     b.single({
@@ -384,8 +384,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Assignment of a primitive copies the value itself, so b gets its own 5 and changing it leaves a at 5. Only objects are shared by reference.',
-        da: 'Tildeling af en primitiv værdi kopierer selve værdien, så b får sin egen 5, og at ændre den efterlader a på 5. Kun objekter deles via reference.',
+        en: '`b` receives the number `5` from `a`. The next assignment gives only `b` the value `10`, so `a` still holds `5`.',
+        da: '`b` får tallet `5` fra `a`. Den næste tildeling giver kun `b` værdien `10`, så `a` stadig har værdien `5`.',
       },
     }),
   ],

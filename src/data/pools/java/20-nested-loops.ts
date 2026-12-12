@@ -228,7 +228,7 @@ export const pool: NotePool = {
         da: 'Den indre løkke stopper ved col 3, så der udskrives kun tre stjerner pr. række. Betingelsen på linje 2 skal være col <= 4 for at fylde 4 gange 4-gridet.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'inner-header-six-columns',
       section: 'Nested `for` Loops',
       prompt: {
@@ -248,6 +248,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The inner header must print six stars per row, so col runs from 1 to 6 inclusive. A bound such as col <= 5 gives five stars, and col < 7 is the same count written differently.',
         da: 'Det indre hoved skal udskrive seks stjerner pr. række, så col går fra 1 til og med 6. En grænse som col <= 5 giver fem stjerner, og col < 7 er samme antal skrevet på en anden måde.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'inner-header-six-columns-block',
+      section: 'Nested `for` Loops',
+      prompt: {
+        en: 'Complete the inner loop header so each of the three rows contains six stars.',
+        da: 'Fuldfør hovedet på den indre løkke, så hver af de tre rækker indeholder seks stjerner.',
+      },
+      code: 'for (int row = 1; row <= 3; row++) {\n    for ({{header}}) {\n        System.out.print("*");\n    }\n    System.out.println();\n}',
+      tokens: ['int col = 1; col <= 6; col++', 'int col = 1; col < 6; col++', 'int col = 0; col <= 6; col++', 'int col = 1; col <= row; col++'],
+      answers: { header: 0 },
+      explanation: {
+        en: 'The inner loop runs for `col` values 1 through 6 and prints one star each time. The outer loop then starts a new line and repeats.',
+        da: 'Den indre løkke kører med `col` fra 1 til og med 6 og udskriver én stjerne hver gang. Den ydre løkke starter derefter en ny linje og gentager forløbet.',
       },
     }),
 
@@ -438,7 +453,7 @@ export const pool: NotePool = {
         da: 'Den indre løkkes indhold lægger row × col sammen for (1,1), (1,2), (2,1), (2,2), (3,1) og (3,2): 1 + 2 + 2 + 4 + 3 + 6 = 18. total er deklareret før løkkerne, så den akkumulerer på tværs af alle rækker.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'inner-header-row-bound',
       section: 'Nested `for` Loops',
       prompt: {
@@ -457,6 +472,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The inner loop must use the outer counter in its condition, so col runs from 1 up to and including row. A fixed bound such as col <= 3 would print a rectangle instead of a triangle.',
         da: 'Den indre løkke skal bruge den ydre tæller i sin betingelse, så col går fra 1 til og med row. En fast grænse som col <= 3 ville udskrive et rektangel i stedet for en trekant.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'inner-header-row-bound-block',
+      section: 'Nested `for` Loops',
+      prompt: {
+        en: 'Complete the inner loop header so the three rows contain one, two, and three stars respectively.',
+        da: 'Fuldfør hovedet på den indre løkke, så de tre rækker indeholder henholdsvis én, to og tre stjerner.',
+      },
+      code: 'for (int row = 1; row <= 3; row++) {\n    for ({{header}}) {\n        System.out.print("*");\n    }\n    System.out.println();\n}',
+      tokens: ['int col = 1; col <= row; col++', 'int col = 1; col < row; col++', 'int col = 0; col <= row; col++', 'int col = 1; col <= 3; col++'],
+      answers: { header: 0 },
+      explanation: {
+        en: 'Starting at 1 and continuing through `row` prints exactly `row` stars on each line. A fixed limit of 3 would print three stars on every line.',
+        da: 'Løkken starter ved 1 og fortsætter til og med `row`, så der udskrives præcis `row` stjerner på hver linje. En fast grænse på 3 ville give tre stjerner på alle linjer.',
       },
     }),
 
@@ -572,7 +602,7 @@ export const pool: NotePool = {
         da: 'Den ydre grænse bestemmer antallet af rækker, og den indre grænse bestemmer kolonnerne, så begge skal være 6. Ændres kun den ene, får man en 6 gange 5- eller 5 gange 6-tabel, og i + j ville ændre værdierne, ikke størrelsen.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'typed-tab-before-column',
       section: 'Multiplication Table',
       prompt: {
@@ -593,6 +623,21 @@ export const pool: NotePool = {
         en: 'The first column (j equal to 1) needs no tab, so the tab is printed only when j > 1. With j > 0 or no check, every row begins with a tab and the alignment is wrong.',
         da: 'Den første kolonne (j lig med 1) skal ikke have en tabulator, så tabulatoren udskrives kun, når j > 1. Med j > 0 eller uden et tjek begynder hver række med en tabulator, og justeringen bliver forkert.',
       },
+    }), retired: true },
+    b.tokens({
+      slug: 'typed-tab-before-column-condition',
+      section: 'Multiplication Table',
+      prompt: {
+        en: 'Complete the condition so the code prints a tab before each number except the first number in each row.',
+        da: 'Fuldfør betingelsen, så koden udskriver en tabulator før hvert tal undtagen det første tal i hver række.',
+      },
+      code: 'for (int i = 1; i <= 3; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if ({{condition}}) {\n            System.out.print("\\t");\n        }\n        System.out.print(i * j);\n    }\n    System.out.println();\n}',
+      tokens: ['j > 1', 'j > 0', 'j == 1', 'i > 1'],
+      answers: { condition: 0 },
+      explanation: {
+        en: '`j` starts at 1 in each row. `j > 1` skips the tab at the start of the row and prints it before the second and third numbers.',
+        da: '`j` starter ved 1 i hver række. `j > 1` springer tabulatoren over i starten af rækken og udskriver den før andet og tredje tal.',
+      },
     }),
 
     // Mixing Loop Types
@@ -600,8 +645,8 @@ export const pool: NotePool = {
       slug: 'mixed-header-tokens',
       section: 'Mixing Loop Types',
       prompt: {
-        en: 'Complete the code so every row prints the three values j: 1, j: 2, j: 3, and the outer loop runs exactly three times.',
-        da: 'Udfyld koden, så hver række udskriver de tre værdier j: 1, j: 2, j: 3, og den ydre løkke kører præcis tre gange.',
+        en: 'Complete the code so the outer loop runs three times. For each value of `i`, print one line for each `j` from 1 through 3.',
+        da: 'Udfyld koden, så den ydre løkke kører tre gange. Udskriv for hver værdi af `i` én linje for hver værdi af `j` fra 1 til og med 3.',
       },
       code: 'for (int i = 1; i <= {{bound}}; i++) {\n    int j = {{start}};\n    while (j {{compare}} 3) {\n        System.out.println("i: " + i + ", j: " + j);\n        j++;\n    }\n}',
       tokens: ['3', '1', '<=', '<', '0', '4'],
@@ -765,8 +810,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'An unlabelled break or continue affects only the innermost loop; a break inside a switch statement leaves that switch. The inner loop ends or skips one iteration, and the outer loop continues normally afterwards.',
-        da: 'Et break eller continue uden label påvirker kun den inderste løkke; et break i en switch-sætning forlader denne switch. Den indre løkke slutter eller springer én iteration over, og den ydre løkke fortsætter normalt bagefter.',
+        en: 'An unlabeled `break` exits the nearest enclosing loop or `switch` statement. Here it exits the inner loop and runs any code after it in the current outer iteration. An unlabeled `continue` skips the rest of the nearest loop’s current iteration.',
+        da: 'Et `break` uden label forlader den nærmeste omgivende løkke eller `switch`-sætning. Her forlader det den indre løkke, og koden efter den kører stadig i den aktuelle ydre iteration. Et `continue` uden label springer resten af den nærmeste løkkes aktuelle iteration over.',
       },
     }),
     b.single({

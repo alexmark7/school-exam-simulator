@@ -109,8 +109,8 @@ export const pool: NotePool = {
       slug: 'missing-charset',
       section: 'Character encoding and viewport',
       prompt: {
-        en: 'A Danish page shows “æ” and “ø” as strange symbols. The file is saved as UTF-8. What is missing?',
-        da: 'En dansk side viser “æ” og “ø” som mærkelige symboler. Filen er gemt som UTF-8. Hvad mangler?',
+        en: 'A page saved as UTF-8 displays “æ” and “ø” incorrectly. The server does not declare an encoding. What should the HTML declare?',
+        da: 'En side gemt som UTF-8 viser “æ” og “ø” forkert. Serveren angiver ingen tegnkodning. Hvad skal HTML-koden angive?',
       },
       options: [
         { en: 'The encoding declaration <meta charset="utf-8"> early in head.', da: 'Tegnkodningserklæringen <meta charset="utf-8"> tidligt i head.' },
@@ -226,8 +226,8 @@ export const pool: NotePool = {
       slug: 'title-vs-h1',
       section: 'Title and metadata',
       prompt: {
-        en: 'Why does a page need both <title> and <h1>, when they can contain the same words?',
-        da: 'Hvorfor skal en side have både <title> og <h1>, når de kan indeholde de samme ord?',
+        en: 'What are the roles of <title> and <h1> when they contain the same words?',
+        da: 'Hvilke roller har <title> og <h1>, når de indeholder de samme ord?',
       },
       options: [
         {
@@ -411,8 +411,8 @@ export const pool: NotePool = {
       line: 4,
       language: 'html',
       explanation: {
-        en: 'Line 4 has no defer, so the classic script blocks parsing and runs at once. Adding defer lets parsing continue and runs the script after parsing.',
-        da: 'Linje 4 har ingen defer, så scriptet blokerer parsingen og kører med det samme. Hvis defer tilføjes, fortsætter parsingen, og scriptet kører bagefter.',
+        en: 'Add defer to the script tag on line 4. The browser can then keep parsing HTML while it downloads the script and run the script after parsing.',
+        da: 'Tilføj defer til script-tagget på linje 4. Så kan browseren fortsætte med at fortolke HTML-koden under hentningen og køre scriptet bagefter.',
       },
     }),
 

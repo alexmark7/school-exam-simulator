@@ -46,8 +46,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'saveDraft() is called immediately while the argument is built; its return value (normally undefined) is what setTimeout receives. Pass the function itself: setTimeout(saveDraft, 500).',
-        da: 'saveDraft() kaldes med det samme, mens argumentet bygges; dens returværdi (normalt undefined) er det, setTimeout modtager. Giv funktionen selv videre: setTimeout(saveDraft, 500).',
+        en: '`saveDraft()` calls the function immediately and passes its result to `setTimeout()`. Use `setTimeout(saveDraft, 500)` to pass the function itself so the browser can call it later.',
+        da: '`saveDraft()` kalder funktionen med det samme og giver resultatet til `setTimeout()`. Brug `setTimeout(saveDraft, 500)` for at give selve funktionen videre, så browseren kan kalde den senere.',
       },
     }),
     b.typed({
@@ -174,8 +174,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Use clearInterval(tickerId) for a timer started with setInterval(). Browsers share timer IDs between clearInterval() and clearTimeout(), so either can cancel it. A call without an ID does not cancel every timer.',
-        da: 'Brug clearInterval(tickerId) til en timer startet med setInterval(). Browseren deler timer-id’er mellem clearInterval() og clearTimeout(), så begge kan stoppe den. Et kald uden id stopper ikke alle timere.',
+        en: '`clearInterval(tickerId)` is the conventional match for `setInterval()`. The two browser cancellation functions share timer IDs, so match the function names to show which kind of timer you are stopping.',
+        da: '`clearInterval(tickerId)` er det normale modstykke til `setInterval()`. De to stopfunktioner i browseren deler timer-id’er. Når navnene svarer til hinanden, kan læseren se, hvilken slags timer du stopper.',
       },
     }),
     b.single({
@@ -446,8 +446,8 @@ export const pool: NotePool = {
       slug: 'stop-leaves-inflight',
       section: 'Asynchronous polling',
       prompt: {
-        en: 'A status request is in flight when the user leaves the view and stopPolling() runs. What happens to that request?',
-        da: 'En statusanmodning er undervejs, når brugeren forlader visningen, og stopPolling() køres. Hvad sker der med den anmodning?',
+        en: 'A status request is in flight when the user leaves the view and `stopPolling()` runs. Does stopping the poll affect the request that already started?',
+        da: 'En statusanmodning er undervejs, når brugeren forlader visningen, og `stopPolling()` kører. Påvirker det den anmodning, der allerede er startet?',
       },
       options: [
         {
@@ -463,8 +463,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Stopping only prevents future polls; an in-flight request keeps going. Use AbortController if that request also needs canceling.',
-        da: 'Det at stoppe forhindrer kun fremtidige polls; en anmodning undervejs fortsætter. Brug AbortController, hvis den anmodning også skal annulleres.',
+        en: '`stopPolling()` stops future polls. The request that has already started can still succeed or fail. To cancel that request too, pass an `AbortController` signal to `fetch()` and abort it.',
+        da: '`stopPolling()` stopper fremtidige forespørgsler. En anmodning, der allerede er startet, kan stadig lykkes eller mislykkes. For også at afbryde den skal du give `fetch()` et signal fra en `AbortController` og kalde `abort()`.',
       },
     }),
     b.match({

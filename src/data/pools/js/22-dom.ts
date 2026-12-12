@@ -63,8 +63,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'querySelector returns the first match or null. An empty NodeList comes from querySelectorAll, and undefined is not returned.',
-        da: 'querySelector returnerer det første match eller null. En tom NodeList kommer fra querySelectorAll, og undefined returneres ikke.',
+        en: 'querySelector returns the first matching element, or null when nothing matches. querySelectorAll always returns a NodeList — never null — which is empty when nothing matches, and neither method returns undefined.',
+        da: 'querySelector returnerer det første matchende element eller null, hvis intet matcher. querySelectorAll returnerer altid en NodeList — aldrig null — som er tom, hvis intet matcher, og ingen af metoderne returnerer undefined.',
       },
     }),
     b.multi({
@@ -394,7 +394,7 @@ export const pool: NotePool = {
         da: 'children tæller kun elementer, mens childNodes tæller alle noder. closest kontrollerer elementet selv, før den går op til dets forfædre.',
       },
     }),
-    b.single({
+    { ...b.single({
       slug: 'closest-on-a-button',
       section: 'Traversal',
       prompt: {
@@ -412,6 +412,36 @@ export const pool: NotePool = {
       explanation: {
         en: 'closest starts at the element itself and walks up until it finds a match. The button is not a card, but its parent div is.',
         da: 'closest starter ved elementet selv og går op, indtil den finder et match. Knappen er ikke et card, men dens forælder-div er.',
+      },
+    }), retired: true },
+    b.single({
+      slug: 'closest-on-a-button-in-handler',
+      section: 'Traversal',
+      prompt: {
+        en: 'When the user clicks Delete, which element does `closest(".card")` return?',
+        da: 'Når brugeren klikker på Delete, hvilket element returnerer `closest(".card")`?',
+      },
+      language: 'html',
+      code: `<div class="card">
+    <button class="delete">Delete</button>
+</div>
+
+<script>
+    const button = document.querySelector(".delete");
+    button.addEventListener("click", (event) => {
+        const card = event.target.closest(".card");
+    });
+</script>`,
+      options: [
+        { en: 'The div with class card', da: 'Div-elementet med klassen card' },
+        { en: 'The button', da: 'Knappen' },
+        { en: 'null, because the button is not a card', da: 'null, fordi knappen ikke er et card' },
+        { en: 'The document', da: 'Dokumentet' },
+      ],
+      answer: 0,
+      explanation: {
+        en: '`closest()` tests the clicked button first and then its ancestors. The parent `div` is the first element with the `card` class.',
+        da: '`closest()` undersøger først den knap, der blev klikket på, og derefter dens forfædre. Det omgivende `div`-element er det første med klassen `card`.',
       },
     }),
     b.single({
@@ -439,8 +469,8 @@ export const pool: NotePool = {
       slug: 'script-in-head-too-early',
       section: 'Script timing',
       prompt: {
-        en: 'A plain script in <head> runs before the paragraph exists, so querySelector returns null. Which change fixes the timing?',
-        da: 'Et almindeligt script i <head> kører, før afsnittet findes, så querySelector returnerer null. Hvilken ændring retter tidspunktet?',
+        en: 'A classic external script is loaded with `<script src="page.js">` in `<head>`. It runs before the paragraph exists, so `querySelector()` returns `null`. Which change fixes the timing?',
+        da: 'Et klassisk eksternt script indlæses med `<script src="page.js">` i `<head>`. Det kører, før afsnittet findes, så `querySelector()` returnerer `null`. Hvilken ændring retter tidspunktet?',
       },
       options: [
         { en: 'Load the script with defer, or move it after the paragraph.', da: 'Indlæs scriptet med defer, eller flyt det efter afsnittet.' },
@@ -450,8 +480,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An element cannot be selected before it is parsed. defer, a module script, a script after the markup, or DOMContentLoaded waits until the document is ready.',
-        da: 'Et element kan ikke vælges, før det er parset. defer, et module-script, et script efter markupen eller DOMContentLoaded venter, indtil dokumentet er klar.',
+        en: 'With `defer`, the browser runs this external script after parsing the HTML. Putting the script after the paragraph also works because the browser has already created the element.',
+        da: 'Med `defer` kører browseren det eksterne script efter at have læst HTML-koden. Det virker også at sætte scriptet efter afsnittet, fordi browseren da allerede har oprettet elementet.',
       },
     }),
     b.matrix({

@@ -89,8 +89,8 @@ export const pool: NotePool = {
         [{ en: 'A GET endpoint may perform a destructive action such as deleting an account.', da: 'Et GET-endpoint må udføre en destruktiv handling som at slette en konto.' }, 1],
       ],
       explanation: {
-        en: 'GET puts the entries in the URL, so the result can be shared, and it must stay safe and read-only. POST sends data in the body and its responses are not normally cached without explicit instructions.',
-        da: 'GET lægger felterne i URL’en, så resultatet kan deles, og metoden skal forblive sikker og skrivebeskyttet. POST sender data i bodyen, og svarene caches normalt ikke uden udtrykkelige instruktioner.',
+        en: 'A `GET` form puts its entries in the URL, which you can bookmark or share. Use it for reading, such as a search. A `POST` form sends its entries in the request body; its response usually is not cached without explicit instructions.',
+        da: 'En `GET`-formular lægger felterne i URL’en, som du kan bogmærke eller dele. Brug den til at hente oplysninger, f.eks. en søgning. En `POST`-formular sender felterne i anmodningens indhold; svaret gemmes normalt ikke i cache uden en udtrykkelig instruktion.',
       },
     }),
     b.single({
@@ -237,8 +237,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Repeated names produce repeated entries. How the server framework exposes them as a list or array is up to the server; they are not automatically one comma-separated string.',
-        da: 'Gentagne navne giver gentagne felter. Hvordan serverens framework viser dem som en liste eller et array, afhænger af serveren; de bliver ikke automatisk én kommasepareret streng.',
+        en: 'Each selected value gets its own entry with the same name: `topics=html&topics=css`. How the server groups those entries depends on the framework.',
+        da: 'Hver valgt værdi får sit eget felt med samme navn: `topics=html&topics=css`. Hvordan felterne grupperes på serveren, afhænger af det anvendte framework.',
       },
     }),
     b.matrix({

@@ -37,18 +37,18 @@ export const pool: NotePool = {
         da: 'En formular har et e-mail-felt (type="email"), et talfelt med min="1", max="10", step="1" og required samt et tekstfelt med minlength="3". Match hver begrænsning med en værdi, den afviser.',
       },
       pairs: [
-        [{ code: 'required' }, { en: 'Fails when the required number field is left empty.', da: 'Fejler, når det påkrævede talfelt lades tomt.' }],
-        [{ code: 'type="email"' }, { en: 'Fails for a value such as "hello".', da: 'Fejler ved en værdi som "hello".' }],
-        [{ code: 'max="10"' }, { en: 'Fails for the value 12.', da: 'Fejler ved værdien 12.' }],
-        [{ code: 'step="1"' }, { en: 'Fails for the value 4.5.', da: 'Fejler ved værdien 4,5.' }],
-        [{ code: 'minlength="3"' }, { en: 'Fails for the text "ab".', da: 'Fejler ved teksten "ab".' }],
+        [{ code: 'required' }, { en: 'Fails when the required number field is left empty.', da: 'Afviser et tomt talfelt.' }],
+        [{ code: 'type="email"' }, { en: 'Fails for a value such as "hello".', da: 'Afviser en værdi som "hello".' }],
+        [{ code: 'max="10"' }, { en: 'Fails for the value 12.', da: 'Afviser værdien 12.' }],
+        [{ code: 'step="1"' }, { en: 'Fails for the value 4.5.', da: 'Afviser værdien 4,5.' }],
+        [{ code: 'minlength="3"' }, { en: 'Fails for the text "ab".', da: 'Afviser teksten "ab".' }],
       ],
       explanation: {
         en: 'Each built-in constraint tests one thing: presence, format, bounds, step and text length. 4.5 lies between the bounds but not on the step, 12 breaks max, and "ab" is shorter than minlength="3".',
         da: 'Hver indbygget begrænsning tester én ting: tilstedeværelse, format, grænser, step og tekstlængde. 4,5 ligger mellem grænserne, men ikke på et trin, 12 overskrider max, og "ab" er kortere end minlength="3".',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'bounds-and-required',
       section: 'Built-in constraints',
       prompt: {
@@ -69,6 +69,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'min="18" and max="120" bound the value, and required makes the field mandatory. A value of 12 would fail min, 130 would fail max, and an empty field would fail required.',
         da: 'min="18" og max="120" sætter grænserne for værdien, og required gør feltet obligatorisk. Værdien 12 ville fejle på min, 130 ville fejle på max, og et tomt felt ville fejle på required.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'bounds-and-required-attributes',
+      section: 'Built-in constraints',
+      prompt: {
+        en: 'Choose the attributes that make this field required with a minimum of 18 and a maximum of 120.',
+        da: 'Vælg de attributter, der gør feltet obligatorisk med en nedre grænse på 18 og en øvre grænse på 120.',
+      },
+      code: '<label for="age">Age</label>\n<input type="number" id="age" name="age" {{attributes}}>',
+      tokens: ['min="18" max="120" required', 'min="18" max="120"', 'minlength="18" maxlength="120" required', 'min="18" step="120" required'],
+      answers: { attributes: 0 },
+      explanation: {
+        en: '`min="18"` and `max="120"` set the numeric limits. `required` makes an empty field invalid. The order of these attributes is flexible.',
+        da: '`min="18"` og `max="120"` sætter talgrænserne. `required` gør et tomt felt ugyldigt. Attributterne kan stå i vilkårlig rækkefølge.',
       },
     }),
     b.bug({
@@ -167,7 +182,7 @@ export const pool: NotePool = {
         da: 'Attributten indeholder kun mønsteret, skrevet i syntaksen for JavaScripts regulære udtryk (v-tilstand); forankringer er unødvendige, fordi sammenligningen gælder hele værdien. Forklar formatet i synlig tekst, ikke kun i et tooltip.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'four-digit-pattern',
       section: '`pattern`',
       prompt: {
@@ -186,6 +201,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'The attribute holds only the pattern, without slash delimiters or flags. The browser compiles it as a JavaScript regular expression in v mode, so \\d also means ASCII digits, and ^ and $ are unnecessary because the whole value must match.',
         da: 'Attributten indeholder kun mønsteret, uden skråstregs-afgrænsere eller flag. Browseren kompilerer det som et regulært udtryk i JavaScript med v-flaget, så \\d også betyder ASCII-cifre, og ^ og $ er unødvendige, fordi hele værdien skal passe.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'four-digit-pattern-attribute',
+      section: '`pattern`',
+      prompt: {
+        en: 'Choose the attribute that makes the required field accept exactly four digits.',
+        da: 'Vælg den attribut, der får det obligatoriske felt til kun at acceptere præcis fire cifre.',
+      },
+      code: '<label for="postal">Danish postal code (four digits)</label>\n<input type="text" id="postal" name="postal" inputmode="numeric"\n       {{pattern}} required>',
+      tokens: ['pattern="[0-9]{4}"', 'pattern="[0-9]+"', 'maxlength="4"', 'pattern="/[0-9]{4}/"'],
+      answers: { pattern: 0 },
+      explanation: {
+        en: '`[0-9]{4}` matches four digits. The `pattern` attribute tests the whole value and takes the expression directly, without regex delimiters. `required` already rules out an empty value.',
+        da: '`[0-9]{4}` matcher fire cifre. Attributten `pattern` tester hele værdien og får udtrykket direkte uden skråstreger som afgrænsere. `required` udelukker allerede en tom værdi.',
       },
     }),
     b.multi({

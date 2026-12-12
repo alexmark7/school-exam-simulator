@@ -41,7 +41,7 @@ export function MatrixQuestion({
           const answered = rowGrade !== undefined && rowGrade.graded && rowGrade.answered;
           const rowId = `${prefix}-row-${row.id}`;
           const rowDa = danish(row.label, row.labelDa);
-          const rowLabel = <Bilingual en={row.label} da={rowDa} enId={`${rowId}-en`} daId={`${rowId}-da`} />;
+          const rowLabel = <Bilingual en={row.label} da={rowDa} enId={`${rowId}-en`} daId={`${rowId}-da`} formatCode />;
           return (
             <li
               key={row.id}

@@ -45,6 +45,45 @@ const blueprints = [web1ReconstructedBlueprint, web1GeneratedMockBlueprint, earl
 
 const retire = (question: Question): Question => ({ ...question, retired: true });
 
+const mockCopy: Readonly<Record<string, Partial<Pick<Question, 'prompt' | 'promptDa' | 'explanation' | 'explanationDa'>>>> = {
+  'web1.gen.p01.q05': {
+    explanation: 'The `..` moves from `/courses/web1/` to `/courses/`. The rest of the path, `assets/guide.pdf`, selects the PDF.',
+  },
+  'web1.gen.p02.q02': {
+    explanation: 'A child inherits `color` from its parent when it has no color of its own. It does not inherit `width`, `padding`, or `border` by default.',
+    explanationDa: 'Et barn arver `color` fra sin forælder, når det ikke selv har en farve. `width`, `padding` og `border` arves ikke som standard.',
+  },
+  'web1.gen.p03.q02': {
+    explanation: '`flex-wrap: wrap` starts a new flex line for items that do not fit. `display: flex` alone keeps them on one line by default.',
+    explanationDa: '`flex-wrap: wrap` starter en ny flexlinje for elementer, der ikke kan være på den første. `display: flex` alene beholder dem som standard på én linje.',
+  },
+  'web1.gen.p06.q02': {
+    explanation: 'A native `<button>` can receive focus with Tab and activate with Enter or Space. The other elements do not have that behavior by default.',
+    explanationDa: 'En almindelig `<button>` kan få fokus med Tab og aktiveres med Enter eller mellemrum. De andre elementer har ikke den adfærd som standard.',
+  },
+  'web1.gen.p10.q02': {
+    explanation: '`textContent` displays the input as literal text. `innerHTML` parses it as markup instead.',
+    explanationDa: '`textContent` viser inputtet som almindelig tekst. `innerHTML` fortolker det derimod som HTML.',
+  },
+  'web1.gen.p11.q02': {
+    promptDa: 'Klikhåndteringen skal stoppe, når brugeren forlader afsnittet. Hvilken metode fjerner en hændelseslytter, der er registreret med `addEventListener()`?',
+    explanation: 'Call `removeEventListener()` with the same event type, listener function, and capture setting used to add it.',
+    explanationDa: 'Kald `removeEventListener()` med samme hændelsestype, lytterfunktion og capture-indstilling som da lytteren blev tilføjet.',
+  },
+  'web1.gen.p12.q02': {
+    explanation: 'Check `response.ok`: it is false for a 404. Fetch still returns a response for an HTTP error, so `catch` alone is not enough.',
+    explanationDa: 'Tjek `response.ok`: Den er falsk ved 404. Fetch giver stadig et svar ved en HTTP-fejl, så `catch` er ikke nok alene.',
+  },
+  'web1.gen.p12.q03': {
+    explanation: 'The first `await` gives you the response. The second waits for `response.json()` to read the body and return the parsed value.',
+    explanationDa: 'Det første `await` giver dig svaret. Det andet venter på, at `response.json()` læser indholdet og giver den fortolkede værdi.',
+  },
+  'web1.gen.p12.q05': {
+    prompt: 'Inside an async function, which expression reads and parses the JSON body from the Fetch Response named `response`?',
+    promptDa: 'Hvilket udtryk i en async-funktion læser og fortolker JSON-indholdet fra Fetch-svaret `response`?',
+  },
+};
+
 /**
  * The reconstructed exam stays a fixed, unseen benchmark: its questions are
  * never drawn into drills or the generated mock.
@@ -92,7 +131,7 @@ export const web1CourseBundle: ImportBundle = {
   questionBanks: [
     ...[reconstructedBank, web1ReconstructionArchiveBank, generatedMockBank].map((bank) => ({
       ...bank,
-      questions: bank.questions.map((question) => withDanish(question, web1AnswersDa)),
+      questions: bank.questions.map((question) => ({ ...withDanish(question, web1AnswersDa), ...mockCopy[question.id] })),
     })),
     ...(poolBank.questions.length > 0 ? [poolBank] : []),
   ],

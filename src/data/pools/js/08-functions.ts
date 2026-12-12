@@ -81,8 +81,8 @@ export const pool: NotePool = {
       codeCheck:
         'const makeUser = () => {{answer}};\n\nconst user = makeUser();\nif (user.active !== true) throw new Error("active is not true");\nif (Object.keys(user).length !== 1) throw new Error("wrong shape");',
       explanation: {
-        en: 'An expression body that starts with { is read as a block, so the object literal needs parentheses. Without them active: becomes a label and the function returns undefined, not the object.',
-        da: 'En udtrykskrop, der starter med {, læses som en blok, så objektliteralet skal have parenteser. Uden dem bliver active: en label, og funktionen returnerer undefined, ikke objektet.',
+        en: 'Wrap the object in parentheses: ({ active: true }). Without them JavaScript reads { active: true } as a block with a label, and the function returns undefined.',
+        da: 'Sæt parenteser om objektet: ({ active: true }). Uden parenteserne læser JavaScript { active: true } som en blok med et mærke, og funktionen returnerer undefined.',
       },
     }),
 
@@ -94,8 +94,8 @@ export const pool: NotePool = {
       options: ['Hello, Guest\nHello, Guest\nHello, null', 'Hello, Guest\nHello, null\nHello, null', 'Hello, Guest\nHello, Guest\nHello, Guest', 'Hello, undefined\nHello, undefined\nHello, null'],
       answer: 0,
       explanation: {
-        en: 'A default applies when the argument is omitted or undefined, not when it is null. null is a real value, so it is used as the name.',
-        da: 'En standardværdi bruges, når argumentet udelades eller er undefined, ikke når det er null. null er en rigtig værdi og bruges derfor som navn.',
+        en: 'The default applies if you omit the argument or pass undefined. If you pass null, name is null and the template inserts the text "null".',
+        da: 'Funktionen bruger standardværdien, hvis du udelader argumentet eller giver undefined. Giver du null, bliver name til null, og skabelonstrengen indsætter teksten "null".',
       },
     }),
     b.output({
@@ -122,8 +122,8 @@ export const pool: NotePool = {
       codeCheck:
         'function greet(name = {{answer}}) {\n    return `Hello, ${name}`;\n}\n\nif (greet() !== "Hello, Guest") throw new Error("missing default");\nif (greet(undefined) !== "Hello, Guest") throw new Error("undefined should use default");\nif (greet("Alex") !== "Hello, Alex") throw new Error("argument ignored");',
       explanation: {
-        en: 'The default is written after = in the parameter list. A supplied argument, such as "Alex", replaces the default.',
-        da: 'Standardværdien skrives efter = i parameterlisten. Et angivet argument, som "Alex", erstatter standardværdien.',
+        en: 'Write the default after = in the parameter list. The function uses "Guest" if you omit the argument or pass undefined. greet("Alex") uses "Alex".',
+        da: 'Skriv standardværdien efter = i parameterlisten. Funktionen bruger "Guest", hvis du udelader argumentet eller giver undefined. greet("Alex") bruger "Alex".',
       },
     }),
     b.typed({
@@ -234,8 +234,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Parentheses call the function at once, so double(5) evaluates to 10. Pass double without parentheses when the function itself should be called later.',
-        da: 'Parenteser kalder funktionen med det samme, så double(5) giver 10. Giv double videre uden parenteser, når funktionen selv skal kaldes senere.',
+        en: 'double(5) runs first and passes 10 to apply. Calling 10 as a function then throws a TypeError. Pass double so apply can call it.',
+        da: 'double(5) kører først og giver 10 til apply. Det giver en TypeError at kalde 10 som en funktion. Giv double videre, så apply kan kalde funktionen.',
       },
     }),
     b.multi({

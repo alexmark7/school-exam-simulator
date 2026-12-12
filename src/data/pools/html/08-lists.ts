@@ -47,8 +47,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A ranking depends on sequence, so the list is ordered. Typing the numbers into a `ul` imitates the look but hides the order from assistive technology, and `dl` is for term and description pairs.',
-        da: 'En rangering afhænger af rækkefølgen, så listen skal være ordnet. At skrive tallene ind i en `ul` efterligner udseendet men skjuler rækkefølgen for hjælpemidler, og `dl` er til term- og beskrivelsespar.',
+        en: 'The positions are part of the ranking, so use ol. Typing numbers into a ul leaves the list semantically unordered, even though readers can still read the numbers as text.',
+        da: 'Placeringerne er en del af rangeringen, så brug ol. Hvis du skriver tallene i en ul, er listen stadig uordnet i HTML, selv om læserne kan læse tallene som tekst.',
       },
     }),
     b.multi({
@@ -70,8 +70,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 4],
       explanation: {
-        en: 'Numbers are not the reason to choose `ol`; a real sequence is. The third option confuses “can be numbered” with “order matters”, and the fourth reverses the rule. Both lists mark items with `li`.',
-        da: 'Tal er ikke grunden til at vælge `ol`; det er en egentlig rækkefølge. Det tredje udsagn forveksler “kan nummereres” med “rækkefølgen betyder noget”, og det fjerde vender reglen om. Begge lister markerer punkter med `li`.',
+        en: 'Use ol when the order changes the meaning, as in instructions or rankings. Use ul when the order does not matter. Both use li for each item.',
+        da: 'Brug ol, når rækkefølgen ændrer betydningen, fx i en vejledning eller rangliste. Brug ul, når rækkefølgen er uden betydning. Begge bruger li til hvert punkt.',
       },
     }),
 
@@ -114,8 +114,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`reversed` makes the list count down from the number of items, so the markers are 3, 2 and 1. The content stays in source order: Bronze is still the first item.',
-        da: '`reversed` får listen til at tælle ned fra antallet af punkter, så markørerne er 3, 2 og 1. Indholdet bliver i kildeordenen: Bronze er stadig det første punkt.',
+        en: 'With reversed and no start value, counting begins at the number of items: 3, 2, 1. Bronze still appears first because reversed changes the numbering, not the item order.',
+        da: 'Med reversed og uden start-værdi begynder nummereringen ved antallet af punkter: 3, 2, 1. Bronze står stadig først, fordi reversed ændrer numrene, ikke rækkefølgen.',
       },
     }),
     b.matrix({
@@ -299,8 +299,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`aria-current="page"` identifies the current page in a set of links, and CSS can also give it a visible active style. `aria-label` would replace the link text, and the other two attributes do not exist for this purpose.',
-        da: '`aria-current="page"` angiver den aktuelle side i en samling links, og CSS kan samtidig give den en synlig aktiv stil. `aria-label` ville erstatte linkteksten, og de to andre attributter findes ikke til formålet.',
+        en: 'Put aria-current="page" on the link to the current page. Use CSS to mark the same link visually. aria-label changes the accessible name without marking the link as current.',
+        da: 'Sæt aria-current="page" på linket til den aktuelle side. Brug CSS til at fremhæve det samme link visuelt. aria-label ændrer det tilgængelige navn uden at markere linket som aktuelt.',
       },
     }),
     b.single({

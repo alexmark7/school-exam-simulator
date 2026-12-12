@@ -45,8 +45,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The skip link must come before the repeated navigation in DOM order; otherwise the user has to traverse the navigation to reach it, which defeats its purpose.',
-        da: 'Skip linket skal stå før den gentagne navigation i DOM-rækkefølgen; ellers skal brugeren gennem navigationen for at nå det, og så virker genvejen ikke.',
+        en: 'Put the link before the repeated menu so keyboard users reach it first. Moving it visually with CSS does not change the usual Tab order.',
+        da: 'Placér genvejslinket før den gentagne menu, så tastaturbrugere når det først. At flytte linket visuelt med CSS ændrer ikke den normale Tab-rækkefølge.',
       },
     }),
     b.typed({
@@ -61,8 +61,8 @@ export const pool: NotePool = {
       expected: 'transform: translateY(0);',
       alternatives: ['transform: translateY(0)', 'transform: translateY(0%);', 'transform: none;', 'transform: none'],
       explanation: {
-        en: 'The hidden state is moved up by 200%, so the focus state returns it to its normal position with translateY(0). Keeping the link in the layout is what lets it be focused at all.',
-        da: 'Den skjulte tilstand er flyttet 200% op, så fokustilstanden bringer den tilbage til sin normale position med translateY(0). At linket bliver i layoutet, er netop det, der gør det muligt at fokusere det.',
+        en: 'Use `transform: translateY(0);` when the link gets focus. Moving it off-screen keeps it reachable with Tab; `display: none` would remove it from the Tab order.',
+        da: 'Brug `transform: translateY(0);`, når linket får fokus. Når det flyttes uden for skærmen, kan det stadig nås med Tab. `display: none` ville fjerne det fra Tab-rækkefølgen.',
       },
     }),
     b.bug({

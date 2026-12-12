@@ -70,7 +70,7 @@ export const pool: NotePool = {
         da: 'En nedtælling kræver opdateringen i--, ikke i++. Med i++ tæller i op i stedet for ned, så løkken udskriver ikke den ønskede talrække.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'cd-write-header',
       section: 'Counting Down',
       prompt: {
@@ -87,18 +87,33 @@ export const pool: NotePool = {
         'for (int i = 100; i > 0; i -= 1)',
       ],
       codeCheck:
-        'public class Main {\n    public static void main(String[] args) {\n        int count = 0;\n        int last = 0;\n        {{answer}} {\n            count++;\n            last = i;\n        }\n        if (count != 100) throw new AssertionError("iterations: " + count);\n        if (last != 1) throw new AssertionError("last value: " + last);\n    }\n}',
+        'public class Main {\n    public static void main(String[] args) {\n        int next = 100;\n        {{answer}} {\n            if (next < 1 || i != next) throw new AssertionError("unexpected value: " + i);\n            next--;\n        }\n        if (next != 0) throw new AssertionError("missing value: " + next);\n    }\n}',
       explanation: {
         en: 'Counting down needs a start above the end (100), an inclusive condition (i >= 1) and the update i--, which lowers i by 1 after each repetition.',
         da: 'En nedtælling kræver en startværdi over slutværdien (100), en inklusiv betingelse (i >= 1) og opdateringen i--, som sænker i med 1 efter hver gentagelse.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'cd-write-header-block',
+      section: 'Counting Down',
+      prompt: {
+        en: 'Complete the loop header so the code prints every integer from 100 down to 1.',
+        da: 'Fuldfør løkkens hoved, så koden udskriver alle heltal fra 100 ned til 1.',
+      },
+      code: 'for ({{header}}) {\n    System.out.println(i);\n}',
+      tokens: ['int i = 100; i >= 1; i--', 'int i = 100; i > 1; i--', 'int i = 100; i >= 1; i -= 2', 'int i = 1; i <= 100; i++'],
+      answers: { header: 0 },
+      explanation: {
+        en: '`i` starts at 100 and `i--` subtracts 1 after each print. The condition `i >= 1` lets the loop print 1 before stopping at 0.',
+        da: '`i` starter på 100, og `i--` trækker 1 fra efter hver udskrift. Betingelsen `i >= 1` lader løkken udskrive 1, før den stopper ved 0.',
       },
     }),
     b.matrix({
       slug: 'cd-matrix-headers',
       section: 'Counting Down',
       prompt: {
-        en: 'Which loop headers print a countdown from 4 down to 1, that is 4, 3, 2, 1?',
-        da: 'Hvilke løkkehoveder udskriver en nedtælling fra 4 ned til 1, altså 4, 3, 2, 1?',
+        en: 'Each loop prints i once per iteration. Which headers produce exactly 4, 3, 2, 1?',
+        da: 'Hver løkke udskriver i én gang pr. gennemløb. Hvilke løkkehoveder giver præcis 4, 3, 2, 1?',
       },
       rows: [
         [{ en: 'for (int i = 4; i >= 1; i--)', da: 'for (int i = 4; i >= 1; i--)' }, 0],
@@ -163,8 +178,8 @@ export const pool: NotePool = {
       slug: 'steps-match-headers',
       section: 'Using Different Steps',
       prompt: {
-        en: 'Match each loop header to the numbers it prints.',
-        da: 'Match hvert løkkehoved med de tal, det udskriver.',
+        en: 'Each loop prints i once per iteration. Match each header to its sequence.',
+        da: 'Hver løkke udskriver i én gang pr. gennemløb. Match hvert løkkehoved med dets talrække.',
       },
       pairs: [
         [{ code: 'for (int i = 1; i <= 4; i++)' }, { en: '1 2 3 4', da: '1 2 3 4' }],
@@ -192,7 +207,7 @@ export const pool: NotePool = {
         'for (int i = 3; i < 16; i = i + 3)',
       ],
       codeCheck:
-        'public class Main {\n    public static void main(String[] args) {\n        int count = 0;\n        int last = 0;\n        {{answer}} {\n            count++;\n            last = i;\n        }\n        if (count != 5) throw new AssertionError("iterations: " + count);\n        if (last != 15) throw new AssertionError("last value: " + last);\n    }\n}',
+        'public class Main {\n    public static void main(String[] args) {\n        int next = 3;\n        {{answer}} {\n            if (next > 15 || i != next) throw new AssertionError("unexpected value: " + i);\n            next += 3;\n        }\n        if (next != 18) throw new AssertionError("missing value: " + next);\n    }\n}',
       explanation: {
         en: 'Start i at 3 and raise it by 3 with i += 3; the inclusive condition i <= 15 lets 15 itself through, giving 3, 6, 9, 12, 15.',
         da: 'Start i på 3 og forøg den med 3 via i += 3; den inklusive betingelse i <= 15 lader 15 selv komme igennem, så det giver 3, 6, 9, 12, 15.',
@@ -273,8 +288,8 @@ export const pool: NotePool = {
       slug: 'fw-scenario-while',
       section: '`for` vs `while`',
       prompt: {
-        en: 'A program must keep halving a number until it is below 1. The number starts at 8 and is halved once per repetition. How many halvings that takes is not known beforehand. Which loop header fits best?',
-        da: 'Et program skal blive ved med at halvere et tal, indtil det er under 1. Tallet starter på 8 og halveres én gang per gentagelse. Hvor mange halveringer det kræver, er ikke kendt på forhånd. Hvilket løkkehoved passer bedst?',
+        en: 'number starts at 8 and is halved each step until it is below 1. The starting value can vary. Which loop header fits?',
+        da: 'number starter ved 8 og halveres hvert trin, indtil det er under 1. Startværdien kan variere. Hvilket løkkehoved passer?',
       },
       options: [
         { en: 'while (number >= 1)', da: 'while (number >= 1)' },
@@ -284,8 +299,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'The number of repetitions is unknown, so a while loop that continues as long as number >= 1 fits. With a starting value of 8 the inverted condition number < 1 is false from the start, so that loop would never run its body, and a fixed for loop would just guess the count.',
-        da: 'Antallet af gentagelser er ukendt, så en while-løkke, der fortsætter, mens number >= 1, passer. Med startværdien 8 er den omvendte betingelse number < 1 falsk fra starten, så løkkens indhold aldrig kører, og en for-løkke med fast antal gætter kun gentagelserne.',
+        en: '`while (number >= 1)` runs the body as long as `number` is at least 1. The body halves `number` each time. With a starting value of 8, `number < 1` is false from the start, so its body would never run.',
+        da: '`while (number >= 1)` kører løkkens krop, så længe `number` er mindst 1. Kroppen halverer `number` hver gang. Med startværdien 8 er `number < 1` falsk fra starten, så løkkens krop ville aldrig køre.',
       },
     }),
     b.matrix({
@@ -343,8 +358,8 @@ export const pool: NotePool = {
       slug: 'break-multi-facts',
       section: '`break`',
       prompt: {
-        en: 'Which statements about break are correct? Select all that apply.',
-        da: 'Hvilke udsagn om break er rigtige? Vælg alle, der passer.',
+        en: 'An unlabeled `break` runs inside a `for` loop, with no inner loop or `switch` around it. Which statements are correct? Select all that apply.',
+        da: 'Et `break` uden label kører i en `for`-løkke, uden en indre løkke eller `switch` omkring sig. Hvilke udsagn er rigtige? Vælg alle, der passer.',
       },
       options: [
         { en: 'break stops the loop immediately, even though the condition is still true.', da: 'break stopper løkken med det samme, selv om betingelsen stadig er sand.' },
@@ -379,8 +394,8 @@ export const pool: NotePool = {
       slug: 'break-order-bug',
       section: '`break`',
       prompt: {
-        en: 'The loop should stop before printing 5, so only 1 to 4 appear. But it prints 5 too. Mark the line with the bug.',
-        da: 'Løkken skal stoppe, før den udskriver 5, så kun 1 til 4 kommer med. Men den udskriver også 5. Markér linjen med fejlen.',
+        en: 'The loop should print only 1 to 4, but it prints 5 too. Mark the statement that runs too early.',
+        da: 'Løkken skal kun udskrive 1 til 4, men den udskriver også 5. Markér sætningen, der kører for tidligt.',
       },
       code: 'for (int i = 1; i <= 10; i++) {\n    System.out.println(i);\n    if (i == 5) {\n        break;\n    }\n}',
       line: 2,

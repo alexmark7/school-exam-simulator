@@ -15,8 +15,8 @@ export const pool: NotePool = {
       options: ['undefined\n15', 'null\n15', '0\n15', 'undefined\nundefined'],
       answer: 0,
       explanation: {
-        en: 'The declaration creates the binding without a value, so it reads undefined. Assignment gives it 10, and += adds 5 before the second log.',
-        da: 'Deklarationen opretter bindingen uden en værdi, så den læses som undefined. Tildelingen giver den 10, og += lægger 5 til før den anden log.',
+        en: 'let total; initializes total to undefined. The assignment sets it to 10, then += 5 raises it to 15.',
+        da: 'let total; giver total startværdien undefined. Tildelingen sætter total til 10, og += 5 hæver værdien til 15.',
       },
     }),
     b.single({
@@ -39,7 +39,7 @@ export const pool: NotePool = {
         da: 'En normal const-deklaration skal have en initialisering. Kun let (og var) må deklareres uden en værdi.',
       },
     }),
-    b.typed({
+    { ...b.typed({
       slug: 'declare-tax-rate',
       section: 'Declaration and assignment',
       prompt: {
@@ -54,6 +54,21 @@ export const pool: NotePool = {
       explanation: {
         en: 'const keeps the binding fixed and must be initialized in the same declaration. let would work but would allow a later reassignment the task does not want.',
         da: 'const holder bindingen fast og skal initialiseres i samme deklaration. let ville virke, men tillade en senere gentildeling, som opgaven ikke ønsker.',
+      },
+    }), retired: true },
+    b.tokens({
+      slug: 'declare-tax-rate-blocks',
+      section: 'Declaration and assignment',
+      prompt: {
+        en: 'Complete the declaration so `taxRate` starts at 0.25 and cannot be reassigned.',
+        da: 'Fuldfør deklarationen, så `taxRate` starter med værdien 0,25 og ikke kan tildeles en ny værdi.',
+      },
+      code: '{{keyword}} taxRate = {{rate}};\nconsole.log(taxRate);',
+      tokens: ['const', 'let', 'var', '0.25', '25', '0.025'],
+      answers: { keyword: 0, rate: 3 },
+      explanation: {
+        en: '`const` prevents reassignment and needs a value in the declaration. Set it to `0.25`, which is one quarter.',
+        da: '`const` forhindrer, at variablen får en ny værdi, og kræver en værdi i deklarationen. Sæt den til `0.25`, som er en fjerdedel.',
       },
     }),
     b.bug({
@@ -118,8 +133,8 @@ export const pool: NotePool = {
       slug: 'const-guarantees',
       section: '`const` and mutable values',
       prompt: {
-        en: 'Are these statements about const true or false?',
-        da: 'Er disse udsagn om const sande eller falske?',
+        en: 'Given `const person = { name: "Alex" };`, are these statements about `const` true or false?',
+        da: 'For `const person = { name: "Alex" };`: Er udsagnene om `const` sande eller falske?',
       },
       rows: [
         [{ en: 'const stops the binding from being reassigned.', da: 'const forhindrer, at bindingen gentildeles.' }, 0],
@@ -167,8 +182,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Both let and const are block-scoped, so bonus is gone once the if block ends. It was declared, just in a narrower scope.',
-        da: 'Både let og const har blokscope, så bonus forsvinder, når if-blokken slutter. Den blev deklareret, blot i et smallere scope.',
+        en: 'bonus is declared inside the if block. Code outside that block cannot access the name.',
+        da: 'bonus er deklareret inde i if-blokken. Kode uden for blokken kan ikke bruge navnet.',
       },
     }),
     b.typed({

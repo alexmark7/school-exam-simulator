@@ -12,6 +12,7 @@ import type { AnswerValue, CourseRegistration, Question } from '../../domain/typ
 import type { AppStore, AppState, CourseSession, ExamUiState } from '../state/app-store';
 import { answerProgress, emptyAnswerFor, type AnswerProgress } from '../state/answer-status';
 import { ExamOverview, type OverviewPage } from './ExamOverview';
+import '../components/exam-navigation.css';
 
 const freshExamUi = (): ExamUiState => ({
   overviewOpen: false,
@@ -89,6 +90,8 @@ export function ExamScreen({
   const pageIndex = savedPageIndex < pageCount ? savedPageIndex : 0;
   const questionId = attempt?.resumePosition?.questionId;
   const examRef = useRef<HTMLDivElement>(null);
+  const pageHeadingRef = useRef<HTMLHeadingElement>(null);
+  const keyboardPageChange = useRef(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const questions = useMemo(() => {
@@ -118,7 +121,9 @@ export function ExamScreen({
   useLayoutEffect(() => {
     if (!questionId || !showQuestion(questionId)) {
       examRef.current?.scrollIntoView?.({ block: 'start' });
+      if (keyboardPageChange.current) pageHeadingRef.current?.focus();
     }
+    keyboardPageChange.current = false;
   }, [attemptId, pageIndex, questionId]);
 
   useEffect(() => {
@@ -245,6 +250,16 @@ export function ExamScreen({
     setSubmitError(null);
     store.setSubmissionOpen(courseId, true);
   };
+  const navigatePage = (next: number): void => {
+    keyboardPageChange.current = true;
+    store.goToPage(courseId, next, undefined, kind);
+  };
+  const jumpToQuestion = (targetPage: number, localNumber: number): void => {
+    const targetId = snapshot.pages[targetPage]?.questionIds[localNumber - 1];
+    if (!targetId) return;
+    store.goToPage(courseId, targetPage, targetId, kind);
+    if (targetId === questionId) showQuestion(targetId);
+  };
 
   const confirmSubmission = (): void => {
     const result = store.submitCurrent(courseId, kind);
@@ -289,8 +304,14 @@ export function ExamScreen({
       ) : null}
 
       <section className="exam-page" aria-label={`Page ${pageIndex + 1}: ${page.title}`}>
+        <h3 ref={pageHeadingRef} className="page-title" tabIndex={-1}>{page.title}</h3>
         {page.materials && page.materials.length > 0 ? (
-          <section className="page-materials" role="region" aria-label="Shared page materials">
+          <section
+            className="page-materials"
+            role="region"
+            aria-label="Shared page materials"
+            data-pair={page.materials.length === 2 && page.materials.every(({ type }) => type === 'code') || undefined}
+          >
             {page.materials.map((material) => (
               <MaterialView
                 key={material.id}
@@ -300,7 +321,6 @@ export function ExamScreen({
             ))}
           </section>
         ) : null}
-        {page.title ? <p className="page-title">{page.title}</p> : null}
         {pageQuestionViews.map((view) => (
           <section
             className="exam-question"
@@ -354,21 +374,18 @@ export function ExamScreen({
       <PageNavigator
         pageIndex={pageIndex}
         pageCount={pageCount}
-        onPrevious={() => store.goToPage(courseId, pageIndex - 1, undefined, kind)}
-        onNext={() => store.goToPage(courseId, pageIndex + 1, undefined, kind)}
+        onPrevious={() => navigatePage(pageIndex - 1)}
+        onNext={() => navigatePage(pageIndex + 1)}
         onFinish={requestSubmission}
         practice={practice}
+        onOverview={() => store.setOverviewOpen(courseId, true)}
       />
 
       {examUi.overviewOpen ? (
         <ExamOverview
           title={practice ? 'Practice overview' : 'Exam overview'}
           pages={overviewPages}
-          onJumpTo={(targetPage, localNumber) => {
-            const targetId = snapshot.pages[targetPage].questionIds[localNumber - 1];
-            store.goToPage(courseId, targetPage, targetId, kind);
-            if (targetId && targetId === questionId) showQuestion(targetId);
-          }}
+          onJumpTo={jumpToQuestion}
           onClose={() => store.setOverviewOpen(courseId, false)}
         />
       ) : null}
@@ -380,6 +397,10 @@ export function ExamScreen({
           flagged={flaggedEntries}
           onConfirm={confirmSubmission}
           onCancel={() => store.setSubmissionOpen(courseId, false)}
+          onJumpTo={(entry) => {
+            store.setSubmissionOpen(courseId, false);
+            jumpToQuestion(entry.pageIndex, entry.localNumber);
+          }}
         />
       ) : null}
     </div>

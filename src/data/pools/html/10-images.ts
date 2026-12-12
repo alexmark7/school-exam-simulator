@@ -123,8 +123,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: '`img` is void and replaced: its content comes from the image resource, not child HTML, so the text must be the `alt` (or real HTML text near the image). `src` may be a relative path or an absolute URL.',
-        da: '`img` er void og replaced: dets indhold kommer fra billedressourcen og ikke fra indhold mellem taggene, så teksten skal være `alt` (eller rigtig HTML-tekst ved siden af billedet). `src` må være en relativ sti eller en absolut URL.',
+        en: 'img has no child content or closing tag. Put the wording in alt="Our team in 2026" so it becomes the text alternative for the image.',
+        da: 'img har hverken underliggende indhold eller lukketag. Skriv alt="Our team in 2026", så teksten bliver billedets tekstalternativ.',
       },
     }),
 
@@ -171,8 +171,8 @@ export const pool: NotePool = {
       slug: 'preserve-aspect-ratio',
       section: 'Dimensions and aspect ratio',
       prompt: {
-        en: 'Complete the rule so the image never grows wider than its container and its height keeps the aspect ratio when the width changes.',
-        da: 'Udfyld reglen, så billedet aldrig bliver bredere end sin container, og så højden bevarer proportionerne, når bredden ændres.',
+        en: 'The width is already capped at the container width. Complete the height declaration so the image keeps its proportions as its width changes.',
+        da: 'Billedets bredde er allerede begrænset til containerens bredde. Udfyld højdereglen, så billedet bevarer proportionerne, når bredden ændres.',
       },
       code: 'img {\n    display: block;\n    max-width: 100%;\n    {{answer}}\n}',
       expected: 'height: auto;',
@@ -283,8 +283,8 @@ export const pool: NotePool = {
       slug: 'svg-logo-choice',
       section: 'Formats and file size',
       prompt: {
-        en: 'A logo must stay sharp at every size and be as small as possible. Which format fits best?',
-        da: 'Et logo skal være skarpt i alle størrelser og så lille som muligt. Hvilket format passer bedst?',
+        en: 'A logo consists of vector shapes and must stay sharp at different sizes. Which format keeps those shapes instead of storing pixels?',
+        da: 'Et logo består af vektorformer og skal fremstå skarpt i forskellige størrelser. Hvilket format bevarer formerne i stedet for at gemme pixels?',
       },
       options: [
         { en: 'SVG', da: 'SVG' },
@@ -339,16 +339,16 @@ export const pool: NotePool = {
       slug: 'sizes-viewport-token',
       section: '`srcset` and `sizes`',
       prompt: {
-        en: 'Below 600 pixels the image should fill the viewport width. Choose the value that completes `sizes`.',
-        da: 'Under 600 pixels skal billedet fylde viewportens bredde. Vælg den værdi, der udfylder `sizes`.',
+        en: 'At viewport widths of 600 px or less, CSS makes the image fill the viewport. Choose the matching value for sizes.',
+        da: 'Ved viewportbredder på 600 px eller derunder får CSS billedet til at fylde hele viewporten. Vælg den tilsvarende værdi for sizes.',
       },
       code: '<img src="images/bridge-800.jpg"\n     srcset="images/bridge-400.jpg 400w, images/bridge-800.jpg 800w"\n     sizes="(max-width: 600px) {{width}}, 600px"\n     alt="A stone bridge with three arches" width="800" height="500">',
       tokens: ['100vw', '100%', '400w', '600px'],
       answers: { width: 0 },
       language: 'html',
       explanation: {
-        en: '`100vw` means the full viewport width, which is what a full-width image needs. `400w` is a `srcset` descriptor and does not belong in `sizes`.',
-        da: '`100vw` betyder hele viewportens bredde, som et billede i fuld bredde har brug for. `400w` er en `srcset`-deskriptor og hører ikke hjemme i `sizes`.',
+        en: '100vw is the full viewport width. In sizes, it describes the expected display width so the browser can pick a source. The CSS controls the actual width.',
+        da: '100vw svarer til hele viewportens bredde. I sizes beskriver værdien den forventede visningsbredde, så browseren kan vælge en billedkilde. CSS styrer den faktiske bredde.',
       },
     }),
     b.single({
@@ -454,8 +454,8 @@ export const pool: NotePool = {
       slug: 'jpeg-source-before-avif',
       section: '`picture`',
       prompt: {
-        en: 'On large screens the browser should prefer the smaller AVIF file, but it always picks the JPEG. Mark the line with the bug.',
-        da: 'På store skærme skal browseren foretrække den mindre AVIF-fil, men den vælger altid JPEG. Markér linjen med fejlen.',
+        en: 'At 800 px and above, a browser that supports both formats should prefer the AVIF. Mark the line that makes it choose a different source first.',
+        da: 'Ved 800 px og derover skal en browser, der understøtter begge formater, foretrække AVIF. Markér linjen, der får browseren til først at vælge en anden kilde.',
       },
       code: '<picture>\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.jpg" type="image/jpeg">\n    <source media="(min-width: 800px)" srcset="images/bridge-wide.avif" type="image/avif">\n    <img src="images/bridge-square.jpg" alt="A stone bridge with three arches"\n         width="600" height="600">\n</picture>',
       line: 2,

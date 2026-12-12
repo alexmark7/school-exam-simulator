@@ -148,8 +148,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'rel says what kind of file the link loads, defer holds the external classic script back until the HTML is parsed, and the image dimensions reserve space before the image loads.',
-        da: 'rel angiver, hvilken slags fil linket loader, defer holder det eksterne klassiske script tilbage, til HTML’en er parset, og billedets dimensioner reserverer plads, før billedet loads.',
+        en: 'rel="stylesheet" links the document to a stylesheet. With defer, the external classic script runs after HTML parsing. The image dimensions reserve space before the image loads.',
+        da: 'rel="stylesheet" knytter et stilark til dokumentet. Med defer kører det eksterne klassiske script, efter at browseren har fortolket HTML-koden. Billedets dimensioner reserverer plads, før billedet indlæses.',
       },
     }),
     b.single({
@@ -167,8 +167,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'href and src values are paths resolved against the document’s base URL, so about.html sits next to index.html. CSS URLs are the exception: they resolve against the stylesheet.',
-        da: 'href- og src-værdier er stier, der oversættes ud fra dokumentets base-URL, så about.html ligger ved siden af index.html. CSS-URLs er undtagelsen: De oversættes i forhold til stylesheetet.',
+        en: 'The browser resolves relative href and src values against the document’s base URL. Without a base element, about.html points to the same folder as index.html.',
+        da: 'Browseren fortolker relative href- og src-værdier ud fra dokumentets basis-URL. Uden et base-element peger about.html på samme mappe som index.html.',
       },
     }),
     b.multi({
@@ -297,8 +297,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Lowercase words joined by hyphens, as in about-me.html, are the recommended style. Spaces and capital letters cause trouble.',
-        da: 'Ord med små bogstaver forbundet med bindestreger, som i about-me.html, er den anbefalede stil. Mellemrum og store bogstaver skaber problemer.',
+        en: 'Use lowercase letters and join words with hyphens, as in mine-hobbyer.html. This convention avoids case mismatches and spaces that a URL must encode.',
+        da: 'Brug små bogstaver og sæt bindestreg mellem ordene, som i mine-hobbyer.html. Så undgår du forskelle i store og små bogstaver og mellemrum, der skal kodes i en URL.',
       },
     }),
 
@@ -318,8 +318,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Opening the whole site folder lets relative paths and search work together across the site. This is an editor setting; the browser does not depend on how the editor opened the files.',
-        da: 'Når hele webstedsmappen åbnes, kan relative stier og søgning arbejde sammen på tværs af sitet. Det er en indstilling i editoren; browseren afhænger ikke af, hvordan editoren åbnede filerne.',
+        en: 'Open the site folder so the editor can search its files and offer path completion. The browser resolves URLs the same way regardless of what you open in the editor.',
+        da: 'Åbn hele mappen, så editoren kan søge i filerne og foreslå stier. Browseren fortolker URL’er på samme måde, uanset hvad du åbner i editoren.',
       },
     }),
     b.single({

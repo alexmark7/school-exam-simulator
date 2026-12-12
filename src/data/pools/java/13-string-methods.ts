@@ -118,8 +118,8 @@ export const pool: NotePool = {
       slug: 'contains-true-false',
       section: '`contains()`',
       prompt: {
-        en: 'Given String text = "Hello"; — is each expression true or false?',
-        da: 'Med String text = "Hello"; — er hvert udtryk sandt eller falsk?',
+        en: 'Given `String text = "Hello";`, is each expression true or false?',
+        da: 'For `String text = "Hello";`: Er hvert udtryk sandt eller falsk?',
       },
       rows: [
         [{ en: 'text.contains("ell")', da: 'text.contains("ell")' }, 0],
@@ -157,8 +157,8 @@ export const pool: NotePool = {
       slug: 'startsend-true-false',
       section: '`startsWith()` and `endsWith()`',
       prompt: {
-        en: 'Given String file = "report.txt"; — is each expression true or false?',
-        da: 'Med String file = "report.txt"; — er hvert udtryk sandt eller falsk?',
+        en: 'Given `String file = "report.txt";`, is each expression true or false?',
+        da: 'For `String file = "report.txt";`: Er hvert udtryk sandt eller falsk?',
       },
       rows: [
         [{ en: 'file.startsWith("re")', da: 'file.startsWith("re")' }, 0],
@@ -267,8 +267,8 @@ export const pool: NotePool = {
       slug: 'substring-first-name-equivalents',
       section: '`substring()`',
       prompt: {
-        en: 'Complete the call so firstName becomes "Anna" while fullName stays unchanged. The two indices may also be found with indexOf or lastIndexOf.',
-        da: 'Færdiggør kaldet, så firstName bliver "Anna", mens fullName forbliver uændret. De to indeks kan også findes med indexOf eller lastIndexOf.',
+        en: 'Complete the call so `firstName` becomes `"Anna"` and `fullName` stays unchanged. Use `0` as the starting index. You can also find the end index with `indexOf` or `lastIndexOf`.',
+        da: 'Fuldfør kaldet, så `firstName` bliver `"Anna"`, og `fullName` beholder sin værdi. Brug `0` som startindeks. Du kan også finde slutindekset med `indexOf` eller `lastIndexOf`.',
       },
       code: 'String fullName = "Anna Jensen";\nString firstName = fullName.substring({{answer}});',
       expected: '0, 4',
@@ -436,8 +436,8 @@ export const pool: NotePool = {
         [{ code: 'text.substring(0, 2)' }, { en: 'String', da: 'String' }],
       ],
       explanation: {
-        en: 'length() and indexOf() return an int, charAt() returns a char, contains() returns a boolean, and substring() returns a String.',
-        da: 'length() og indexOf() returnerer et int, charAt() returnerer et char, contains() returnerer en boolean, og substring() returnerer en String.',
+        en: 'length() returns an int, charAt() returns a char, contains() returns a boolean, and substring() returns a String.',
+        da: 'length() returnerer et int, charAt() returnerer et char, contains() returnerer en boolean, og substring() returnerer en String.',
       },
     }),
     b.categorise({
@@ -472,7 +472,7 @@ export const pool: NotePool = {
       section: 'Return Types',
       prompt: {
         en: 'Which declaration compiles?',
-        da: 'Hvilken erklæring kan kompilere?',
+        da: 'Hvilken deklaration kompilerer?',
       },
       code: 'String text = "Hello";',
       options: [

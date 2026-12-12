@@ -486,7 +486,7 @@ export const pool: NotePool = {
         da: 'Interfaces har hverken konstruktører eller instansfelter og kan ikke instansieres; en reference af interface-typen, der ikke er null, peger på et objekt, der implementerer interfacet. Static- og private-medlemmer hører til interfacet selv og nedarves ikke.',
       },
     }),
-    b.match({
+    retire(b.match({
       slug: 'interface-member-meanings',
       section: 'Interfaces',
       prompt: {
@@ -500,8 +500,26 @@ export const pool: NotePool = {
         [{ code: 'Playable.MAX_VOLUME' }, { en: 'Reaches the constant through the interface name', da: 'Når konstanten gennem interfacenavnet' }],
       ],
       explanation: {
-        en: 'Ordinary declarations are public abstract, fields are public static final constants, and default methods carry behaviour into every implementing class.',
-        da: 'Almindelige erklæringer er public abstract, felter er public static final-konstanter, og default-metoder bærer adfærd ind i hver implementerende klasse.',
+        en: '`void play();` is `public abstract`. A concrete class can declare or inherit its implementation. The interface field is a `public static final` constant, and `replay()` supplies a default method body.',
+        da: '`void play();` er `public abstract`. En konkret klasse kan selv erklære eller arve implementeringen. Feltet i interfacet er en `public static final`-konstant, og `replay()` har en standardimplementering.',
+      },
+    })),
+    b.match({
+      slug: 'interface-member-meanings-inherited',
+      section: 'Interfaces',
+      prompt: {
+        en: 'Match each Java snippet with its role in the `Playable` interface or in code using it.',
+        da: 'Match hvert Java-udsnit med dets rolle i interfacet `Playable` eller i kode, der bruger det.',
+      },
+      pairs: [
+        [{ code: 'void play();' }, { en: 'Abstract method that a concrete class must implement or inherit', da: 'Abstrakt metode, som en konkret klasse skal implementere eller arve en implementering af' }],
+        [{ code: 'int MAX_VOLUME = 100;' }, { en: 'Declares a public static final field', da: 'Erklærer et public static final-felt' }],
+        [{ code: 'default void replay() { play(); }' }, { en: 'Supplies a method body that implementing classes can inherit', da: 'Leverer en metodekrop, som implementerende klasser kan arve' }],
+        [{ code: 'Playable.MAX_VOLUME' }, { en: 'Reads the field through the interface name', da: 'Læser feltet via interfacets navn' }],
+      ],
+      explanation: {
+        en: 'A concrete class can declare `play()` itself or inherit an implementation. `replay()` supplies a default implementation, and `Playable.MAX_VOLUME` reads the constant declared in the interface.',
+        da: 'En konkret klasse kan selv implementere `play()` eller arve en implementering. `replay()` har en standardimplementering, og `Playable.MAX_VOLUME` læser den konstant, der er erklæret i interfacet.',
       },
     }),
 
@@ -690,7 +708,7 @@ export const pool: NotePool = {
       answer: 0,
       explanation: {
         en: 'Lollipop notation represents a provided interface without listing its operations.',
-        da: 'Lollipop-notation repræsenterer en leveret interface uden at vise dens operationer.',
+        da: 'Lollipop-notation viser et leveret interface uden at liste dets operationer.',
       },
     }),
     b.single({
@@ -804,8 +822,8 @@ export const pool: NotePool = {
       slug: 'contract-change-ripples-inheritance-chain',
       section: 'Choosing between an abstract class and an interface',
       prompt: {
-        en: 'Shape declares `public abstract double getArea();`. You change it to `public abstract double getArea(double scale);`. Which classes have to change?',
-        da: 'Shape erklærer `public abstract double getArea();`. Du ændrer den til `public abstract double getArea(double scale);`. Hvilke klasser skal ændres?',
+        en: '`Shape` changes its abstract method from `getArea()` to `getArea(double scale)`. One concrete subclass implements `getArea()`, and all the others inherit that implementation. Which subclass code needs to change to provide the new method?',
+        da: '`Shape` ændrer sin abstrakte metode fra `getArea()` til `getArea(double scale)`. Én konkret subklasse implementerer `getArea()`, og alle de andre arver implementeringen. Hvilken kode i subklasserne skal ændres for at give dem den nye metode?',
       },
       options: [
         {
@@ -818,8 +836,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Changing an abstract method\u2019s contract can require changes to existing implementations; the guarantee is that each concrete class supplies a compatible implementation somewhere in its inheritance chain, not that every concrete class edits its own code.',
-        da: 'At ændre en abstrakt metodes kontrakt kan kræve ændringer i eksisterende implementeringer; garantien er, at hver konkret klasse leverer en kompatibel implementering et sted i sin arvegang, ikke at hver konkret klasse ændrer sin egen kode.',
+        en: 'Update the subclass that declares `getArea()`. The other subclasses can inherit the new method instead of declaring it themselves. Java will not turn the old no-argument method into an implementation of `getArea(double)`.',
+        da: 'Opdatér den subklasse, der erklærer `getArea()`. De andre subklasser kan arve den nye metode i stedet for selv at erklære den. Java omdanner ikke den gamle metode uden argumenter til en implementering af `getArea(double)`.',
       },
     }),
 

@@ -203,8 +203,8 @@ export const pool: NotePool = {
       ],
       answers: [0, 1, 2],
       explanation: {
-        en: 'nav and main are landmarks that identify regions of the page; the h1 is the heading that places the content in the hierarchy.',
-        da: 'nav og main er landmarks, der identificerer regioner på siden; h1 er overskriften, der placerer indholdet i hierarkiet.',
+        en: 'nav identifies the navigation region, and main identifies the main content region. h1 gives that content its top-level heading.',
+        da: 'nav angiver navigationsområdet, og main angiver hovedindholdet. h1 er hovedindholdets øverste overskrift.',
       },
     }),
 
@@ -342,8 +342,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'Flexible layouts and wrapping text support reflow better than fixed-height containers, so content survives enlargement.',
-        da: 'Fleksible layouts og ombrydende tekst understøtter reflow bedre end beholdere med fast højde, så indholdet tåler forstørrelse.',
+        en: 'When text gets larger, a flexible layout lets it wrap and gives the container room to grow. A fixed height can cut off the text.',
+        da: 'Når teksten bliver større, kan et fleksibelt layout ombryde den og give beholderen plads til at vokse. En fast højde kan afskære teksten.',
       },
     }),
     b.bug({
@@ -442,8 +442,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'An automated score is not a conformance claim; tools cannot reliably judge every description, keyboard interaction or user task.',
-        da: 'En automatisk score er ikke en erklæring om overholdelse; værktøjer kan ikke pålideligt vurdere hver beskrivelse, tastaturinteraktion eller brugeropgave.',
+        en: 'The score reflects the checks the tool can run. Can you finish the checkout with a keyboard? Does an image description make sense? Those questions need human review.',
+        da: 'Scoren afspejler de kontroller, værktøjet kan køre. Om du kan gennemføre et køb med tastaturet, og om en billedbeskrivelse giver mening, skal du teste manuelt.',
       },
     }),
     b.single({

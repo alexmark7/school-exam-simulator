@@ -63,8 +63,8 @@ export const pool: NotePool = {
       codeCheck:
         'function check(input) {\n    let result = false;\n    if ({{answer}}) {\n        result = true;\n    }\n    return result;\n}\n\nif (check("20") !== true) throw new Error("20 should match");\nif (check("21") !== false) throw new Error("21 should not match");\nif (check("20.5") !== false) throw new Error("20.5 should not match");',
       explanation: {
-        en: 'Convert the string explicitly and then compare strictly. Using input === 20 would fail for every string, because the types differ.',
-        da: 'Konvertér strengen eksplicit og sammenlign derefter med ===. input === 20 ville fejle for enhver streng, fordi typerne er forskellige.',
+        en: 'Convert input to a number first, for example with Number(input). Then === can compare two numbers. Directly testing input === 20 would compare a string with a number and return false.',
+        da: 'Konvertér først input til et tal, f.eks. med Number(input). Derefter kan === sammenligne to tal. input === 20 sammenligner derimod en streng med et tal og giver false.',
       },
     }),
     b.single({
@@ -93,8 +93,8 @@ export const pool: NotePool = {
       options: ['false\ntrue\ntrue', 'true\ntrue\ntrue', 'false\nfalse\nfalse', 'false\ntrue\nfalse'],
       answer: 0,
       explanation: {
-        en: 'NaN never equals itself, and Number.isNaN exists for that case. Strict equality treats 0 and -0 as equal.',
-        da: 'NaN er aldrig lig sig selv, og Number.isNaN findes netop til det. Strict equality behandler 0 og -0 som ens.',
+        en: 'NaN === NaN is false, but Number.isNaN(NaN) is true. Strict equality treats 0 and -0 as equal.',
+        da: 'NaN === NaN giver false, men Number.isNaN(NaN) giver true. Med === er 0 og -0 ens.',
       },
     }),
     b.matrix({
@@ -125,8 +125,8 @@ export const pool: NotePool = {
       options: ['true\ntrue\ntrue\nfalse', 'true\nfalse\ntrue\nfalse', 'false\ntrue\ntrue\ntrue', 'true\ntrue\nfalse\nfalse'],
       answer: 0,
       explanation: {
-        en: 'Loose equality follows type-specific rules: false becomes 0, the empty string becomes 0, and null equals only undefined. null == 0 is therefore false.',
-        da: 'Loose equality følger typespecifikke regler: false bliver 0, den tomme streng bliver 0, og null er kun lig undefined. null == 0 er derfor falsk.',
+        en: 'When compared with 0, false and "" convert to 0. null follows a different rule: it equals itself and undefined, but it does not convert to 0 for ==.',
+        da: 'Ved sammenligning med 0 konverteres false og "" til 0. null følger en anden regel: Det er lig sig selv og undefined, men konverteres ikke til 0 med ==.',
       },
     }),
     b.single({
@@ -153,8 +153,8 @@ export const pool: NotePool = {
       slug: 'null-check-intent',
       section: 'Loose equality: `==` and `!=`',
       prompt: {
-        en: 'What is the effect of this check?',
-        da: 'Hvad er effekten af denne kontrol?',
+        en: 'For ordinary JavaScript values, which inputs make this check return true?',
+        da: 'Hvilke almindelige JavaScript-værdier får kontrollen til at returnere true?',
       },
       code: 'function isMissing(value) {\n    return value == null;\n}',
       options: [

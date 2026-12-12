@@ -1,4 +1,4 @@
-import { Fragment, useId } from 'react';
+import { Fragment, useId, useMemo } from 'react';
 import type { DragEvent } from 'react';
 import type { CodeCompletionQuestion as CodeCompletionModel, CodeSlot } from '../../domain/types';
 import type { QuestionRendererProps } from './renderer-registry';
@@ -6,8 +6,8 @@ import {
   assignPlacement,
   emitZoneKeyedAnswer,
   findKeyForValue,
-  placedBlockDrag,
   placementMessage,
+  questionDrag,
   readAnswerRecord,
   removalMessage,
   removeZoneAssignment,
@@ -15,6 +15,9 @@ import {
   writeAnswerRecord,
 } from './drag-state';
 import { Announcer, Bilingual, TileButton, ZoneButton } from './answer-controls';
+import { CodeText } from './CodeBlock';
+import { highlightCode } from './code-syntax';
+import { danish } from './danish';
 
 /**
  * Code completion renderer: the code as inert text with inline slot buttons,
@@ -28,7 +31,7 @@ import { Announcer, Bilingual, TileButton, ZoneButton } from './answer-controls'
  * occupies one slot at a time and placing it elsewhere moves it.
  */
 
-type CodeSegment = { kind: 'text'; text: string } | { kind: 'slot'; slotId: string };
+type CodeSegment = { kind: 'text'; text: string; start: number } | { kind: 'slot'; slotId: string };
 
 function parseCodeSegments(code: string, slotIds: ReadonlySet<string>): CodeSegment[] {
   const segments: CodeSegment[] = [];
@@ -39,17 +42,17 @@ function parseCodeSegments(code: string, slotIds: ReadonlySet<string>): CodeSegm
     const slotId = match[1].trim();
     const start = match.index ?? 0;
     if (start > cursor) {
-      segments.push({ kind: 'text', text: code.slice(cursor, start) });
+      segments.push({ kind: 'text', text: code.slice(cursor, start), start: cursor });
     }
     if (slotIds.has(slotId)) {
       segments.push({ kind: 'slot', slotId });
     } else {
-      segments.push({ kind: 'text', text: raw });
+      segments.push({ kind: 'text', text: raw, start });
     }
     cursor = start + raw.length;
   }
   if (cursor < code.length) {
-    segments.push({ kind: 'text', text: code.slice(cursor) });
+    segments.push({ kind: 'text', text: code.slice(cursor), start: cursor });
   }
   return segments;
 }
@@ -72,7 +75,12 @@ export function CodeCompletionQuestion({
   const typed = question.inputMode === 'typed';
   const rawAnswer = typeof answer === 'object' && answer !== null && !Array.isArray(answer) ? answer : {};
   const tokenById = new Map(tokens.map((token) => [token.id, token]));
-  const segments = parseCodeSegments(question.code, new Set(slotsById.keys()));
+  const { code, language, slots } = question;
+  const segments = useMemo(() => parseCodeSegments(code, new Set(slots.map(({ id }) => id))), [code, slots]);
+  const syntax = useMemo(() => highlightCode(code, language), [code, language]);
+  const tokenSyntax = useMemo(() => new Map(
+    (question.tokens ?? []).map(({ label }) => [label, highlightCode(label, language)]),
+  ), [question.tokens, language]);
   const languageLabel = question.language ?? 'code';
   const slotOccurrences = new Map<string, number>();
   for (const segment of segments) {
@@ -96,29 +104,27 @@ export function CodeCompletionQuestion({
 
   const place = (slotId: string, tokenId: string, sourceId?: string) => {
     if (sourceId === slotId) return;
-    const remaining = sourceId === undefined ? record : removeZoneAssignment(record, sourceId).record;
-    const result = assignPlacement(remaining, { direction: 'zone-keyed', reuseAllowed }, slotId, tokenId);
-    const movedFrom = sourceId ?? result.movedFromZoneId;
+    const result = assignPlacement(record, { direction: 'zone-keyed', reuseAllowed }, slotId, tokenId, sourceId);
     onChange(writeAnswerRecord(result.record));
     selection.announce(
       placementMessage(
         tokenLabel(tokenId),
         slotName(slotId),
         result.replacedItemId !== undefined ? tokenLabel(result.replacedItemId) : undefined,
-        movedFrom !== undefined ? slotName(movedFrom) : undefined,
+        result.movedFromZoneId !== undefined ? slotName(result.movedFromZoneId) : undefined,
       ),
     );
     selection.clear();
   };
 
-  const dropPlace = (event: DragEvent<HTMLButtonElement>, slotId: string) => {
-    event.preventDefault();
+  const dropPlace = (event: DragEvent, slotId: string) => {
     const sourceId = drag.sourceOf(event);
-    const tokenId = sourceId ? record[sourceId] : event.dataTransfer.getData('text/plain');
+    const tokenId = sourceId ? record[sourceId] : drag.optionOf(event);
     if (!tokenId || !tokenById.has(tokenId)) {
       selection.announce('That code block does not belong to this question.');
       return;
     }
+    event.preventDefault();
     place(slotId, tokenId, sourceId || undefined);
   };
 
@@ -128,17 +134,17 @@ export function CodeCompletionQuestion({
     emitZoneKeyedAnswer(onChange, removed.record);
     selection.announce(removalMessage(tokenLabel(removed.removedItemId), slotName(slotId)));
   };
-  const drag = placedBlockDrag(questionInstanceId, remove);
+  const drag = questionDrag(questionInstanceId, remove);
 
   return (
     <div className="code-completion">
       <div className="code-frame" data-language={languageLabel}>
-        <span className="code-language">{languageLabel}</span>
+        <div className="code-caption"><span className="code-language">{languageLabel}</span></div>
         <pre className="code-pre">
           <code>
             {segments.map((segment, index) => {
               if (segment.kind === 'text') {
-                return <Fragment key={index}>{segment.text}</Fragment>;
+                return <CodeText key={index} code={segment.text} tokens={syntax} start={segment.start} />;
               }
               const slot = slotsById.get(segment.slotId);
               if (slot === undefined) {
@@ -183,6 +189,9 @@ export function CodeCompletionQuestion({
               const descriptionId = linkedBlank === undefined && placedLabel !== undefined
                 ? `${questionInstanceId}-placed-${index}`
                 : undefined;
+              const labelContent = placedLabel === undefined ? blankLabel : (
+                <CodeText code={placedLabel} tokens={tokenSyntax.get(placedLabel)} />
+              );
               return (
                 <ZoneButton
                   key={index}
@@ -197,7 +206,7 @@ export function CodeCompletionQuestion({
                       place(segment.slotId, selected);
                     }
                   }}
-                  onDropItem={(event) => dropPlace(event, segment.slotId)}
+                  dropProps={drag.dropProps((event) => dropPlace(event, segment.slotId))}
                   onDragStart={placedTokenId ? (event) => drag.start(event, segment.slotId) : undefined}
                   onRemove={() => remove(segment.slotId)}
                   clickToRemove
@@ -206,7 +215,7 @@ export function CodeCompletionQuestion({
                   reviewState={reviewState}
                   className="code-slot"
                 >
-                  {descriptionId ? <span id={descriptionId}>{placedLabel}</span> : placedLabel ?? blankLabel}
+                  {descriptionId ? <span id={descriptionId}>{labelContent}</span> : labelContent}
                 </ZoneButton>
               );
             })}
@@ -232,11 +241,13 @@ export function CodeCompletionQuestion({
                     usedSomewhere={used}
                     onSelect={() => selection.select(token.id, token.label)}
                     onCancel={selection.cancel}
-                    onDragStart={(event) => {
-                      event.dataTransfer.setData('text/plain', token.id);
-                      event.dataTransfer.effectAllowed = 'copy';
-                    }}
-                  />
+                    onDragStart={(event) => drag.startFromBank(event, token.id)}
+                  >
+                    <Bilingual
+                      en={<code className="code-token"><CodeText code={token.label} tokens={tokenSyntax.get(token.label)} /></code>}
+                      da={danish(token.label, token.labelDa)}
+                    />
+                  </TileButton>
                 </li>
               );
             })}

@@ -143,8 +143,8 @@ export const pool: NotePool = {
         [{ en: 'position: static; z-index: 5', da: 'position: static; z-index: 5' }, 1],
       ],
       explanation: {
-        en: 'A positioned box needs a non-auto z-index to create a context, and a static box gains nothing from z-index. opacity below 1, transforms, filters, blend modes and isolation all create contexts.',
-        da: 'En positioneret boks kræver en z-index forskellig fra auto for at skabe en kontekst, og en statisk boks får intet ud af z-index. Opacity under 1, transforms, filtre, blend modes og isolation skaber alle kontekster.',
+        en: 'The original key assumed the static box was not a flex or grid item. Those items can create a stacking context with z-index: 5 even when static. Fixed and sticky boxes also create a context with z-index: auto.',
+        da: 'Det oprindelige facit antog, at den statiske boks ikke var et flex- eller grid-element. De elementer kan danne en stacking context med z-index: 5, selv når de er statiske. Fixed- og sticky-bokse danner også en kontekst med z-index: auto.',
       },
     }), retired: true },
     b.categorise({
@@ -208,8 +208,8 @@ export const pool: NotePool = {
       slug: 'context-not-containing-block',
       section: 'Creating a context',
       prompt: {
-        en: 'An unpositioned wrapper gets `opacity: 0.9`. The child is absolutely positioned, and its nearest positioned ancestor is outside the wrapper. Which containing block does it use?',
-        da: 'En ikke-positioneret wrapper får `opacity: 0.9`. Barnet er absolut positioneret, og dets nærmeste positionerede forfader er uden for wrapperen. Hvilket containing block bruger barnet?',
+        en: 'An unpositioned wrapper gets `opacity: 0.9` and contains an absolutely positioned child. The wrapper’s parent is relatively positioned. No other properties affect positioning. Which containing block does the child use?',
+        da: 'En ikke-positioneret wrapper får `opacity: 0.9` og indeholder et absolut positioneret barn. Wrapperens forælder er relativt positioneret. Ingen andre egenskaber påvirker positioneringen. Hvilket containing block bruger barnet?',
       },
       options: [
         {
@@ -225,8 +225,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'A new stacking context is not necessarily a new positioning containing block. Opacity stacks the wrapper\'s contents as one group, but absolute positioning still resolves against the nearest positioned ancestor.',
-        da: 'En ny stacking context er ikke nødvendigvis også en ny containing block for positionering. Opacity stakker wrapperens indhold som én gruppe, men absolut positionering opløses stadig i forhold til den nærmeste positionerede forfader.',
+        en: 'The child uses the relatively positioned ancestor as its containing block. Opacity groups the wrapper and its contents for painting, but does not change the child’s positioning reference.',
+        da: 'Barnet bruger den relativt positionerede forfader som containing block. Opacity samler wrapperen og dens indhold, når browseren tegner dem, men ændrer ikke barnets reference for positionering.',
       },
     }),
     { ...b.match({
@@ -423,8 +423,8 @@ export const pool: NotePool = {
       ],
       answer: 0,
       explanation: {
-        en: 'isolation: isolate creates a context without changing the box\'s appearance. The tags\' z-index is then resolved inside .media and cannot clash with elements outside it.',
-        da: 'isolation: isolate skaber en kontekst uden at ændre boksens udseende. Niveauet for taggene opløses derefter inde i .media og kan ikke støde sammen med elementer udenfor.',
+        en: 'isolation: isolate makes .media a stacking context. The tags’ z-index sorts them within .media. Outside it, the browser stacks the whole .media group together.',
+        da: 'isolation: isolate gør .media til en stacking context. Mærkernes z-index bestemmer deres rækkefølge inde i .media. Uden for den placerer browseren hele .media som én gruppe.',
       },
     }),
     b.matrix({
